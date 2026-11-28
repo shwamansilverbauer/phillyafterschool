@@ -1,0 +1,1147 @@
+{
+ "run": "new-schools-2026-11-28-held",
+ "items": [
+  {
+   "item": "school:morton",
+   "kind": "new-listing",
+   "listing": "p:sunrise-morton",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Sunrise of Philadelphia at Morton",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Free after-school program inside Morton, with small-group academic help, a snack, STEM and social-emotional activities",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Our school year program offers students the opportunity to receive small-group academic support, daily snacks, and the opportunity to participate in STEM and social emotional learning activities.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "aftercare"
+     ],
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "aftercare",
+      "after school",
+      "before care",
+      "free",
+      "Sunrise",
+      "homework help",
+      "Morton",
+      "Elmwood",
+      "Southwest Philadelphia",
+      "childcare"
+     ],
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "2501 S 63rd St",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 445-942-8547",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "2501 S 63rd St",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "2501 S 63RD ST Philadelphia, PA19142",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-5",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "For Morton students",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Registration: Program only open to students attending this school Registration start: Wednesday, Jul 29, 2026 Registration end: Tuesday, Jun 1, 2027",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "For Morton students",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "3:30 to 5:45 pm, Monday to Friday, September 1, 2026 to June 8, 2027, according to the City’s program locator. Sunrise’s own page says it also runs before care and mini-break programming at Morton.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "3:30 to 5:45 pm, Monday to Friday, September 1, 2026 to June 8, 2027, according to the City’s program locator. Sunrise’s own page says it also runs before care and mini-break programming at Morton.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "days",
+     "old": null,
+     "new": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "pickupBy",
+     "old": null,
+     "new": "5:45 pm",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Free",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Free",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "free",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "free",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "445-942-8547",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 445-942-8547",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/school-year",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "online",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Registration: Program only open to students attending this school Registration start: Wednesday, Jul 29, 2026 Registration end: Tuesday, Jun 1, 2027",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "register.url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/services-8",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Registration: Program only open to students attending this school Registration start: Wednesday, Jul 29, 2026 Registration end: Tuesday, Jun 1, 2027",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Sunrise’s enrollment page has its application; choose Morton. The City’s locator says the program is only open to students at the school and registration is open until June 1, 2027.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Registration: Program only open to students attending this school Registration start: Wednesday, Jul 29, 2026 Registration end: Tuesday, Jun 1, 2027",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sunrise’s own page lists Thomas G. Morton School among its sites, with before care and mini-break programming, and says its after-school programs are free at all of its sites. The City’s locator lists it at the school for kindergarten to 5th grade, with healthy snacks and no transportation.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sunrise’s own page lists Thomas G. Morton School among its sites, with before care and mini-break programming, and says its after-school programs are free at all of its sites. The City’s locator lists it at the school for kindergarten to 5th grade, with healthy snacks and no transportation.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sunrise’s own page lists Thomas G. Morton School among its sites, with before care and mini-break programming, and says its after-school programs are free at all of its sites. The City’s locator lists it at the school for kindergarten to 5th grade, with healthy snacks and no transportation.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sunrise’s own page lists Thomas G. Morton School among its sites, with before care and mini-break programming, and says its after-school programs are free at all of its sites. The City’s locator lists it at the school for kindergarten to 5th grade, with healthy snacks and no transportation.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Transportation: No Transportation Provided Meals: Healthy snacks provided",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sunrise’s own page lists Thomas G. Morton School among its sites, with before care and mini-break programming, and says its after-school programs are free at all of its sites. The City’s locator lists it at the school for kindergarten to 5th grade, with healthy snacks and no transportation.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "2501 S 63RD ST Philadelphia, PA19142",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/school-year].label",
+     "old": null,
+     "new": "Sunrise of Philadelphia: school-year program and sites",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/school-year].url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/school-year",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/services-8].label",
+     "old": null,
+     "new": "Sunrise enrollment",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/services-8].url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/services-8",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246].label",
+     "old": null,
+     "new": "City program locator: Sunrise @ Thomas G. Morton",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246].url",
+     "old": null,
+     "new": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.note",
+     "old": null,
+     "new": "Sunrise’s own list of sites names Thomas G. Morton School, and the City’s locator lists Sunrise at Morton this school year.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.note",
+     "old": null,
+     "new": "Sunrise’s own list of sites names Thomas G. Morton School, and the City’s locator lists Sunrise at Morton this school year.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.sources[https://www.sunriseofphila.org/school-year].label",
+     "old": null,
+     "new": "Sunrise of Philadelphia: school-year program and sites",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.sources[https://www.sunriseofphila.org/school-year].label",
+     "old": null,
+     "new": "Sunrise of Philadelphia: school-year program and sites",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.sources[https://www.sunriseofphila.org/school-year].url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/school-year",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.sources[https://www.sunriseofphila.org/school-year].url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/school-year",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.sources[https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246].label",
+     "old": null,
+     "new": "City program locator: Sunrise @ Thomas G. Morton",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.sources[https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246].url",
+     "old": null,
+     "new": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "school:morton",
+   "kind": "new-listing",
+   "listing": "p:morton-clubs",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "School clubs and teams",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "name",
+     "old": null,
+     "new": "School clubs and teams",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Clubs and teams Thomas G. Morton School names on its own site: Girls on the Run, cheer and chess",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Clubs and teams Thomas G. Morton School names on its own site: Girls on the Run, cheer and chess",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "clubs"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "clubs"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "clubs",
+      "Girls on the Run",
+      "running",
+      "cheer",
+      "chess",
+      "Morton"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "clubs",
+      "Girls on the Run",
+      "running",
+      "cheer",
+      "chess",
+      "Morton"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-8160",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://morton.philasd.org/extracurricular/",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://morton.philasd.org/extracurricular/",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "school",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Ask the school office (215-400-8160).",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Morton’s extracurricular page was last modified on December 6, 2023. It says the school’s Girls on the Run and cheer teams practiced every Tuesday and Wednesday that fall, and names cheer and chess clubs. Ask the office which of these run this year.",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Morton’s extracurricular page was last modified on December 6, 2023. It says the school’s Girls on the Run and cheer teams practiced every Tuesday and Wednesday that fall, and names cheer and chess clubs. Ask the office which of these run this year.",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Our running and cheer team have practiced every Tuesday and Wednesday since mid-September",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Morton’s extracurricular page was last modified on December 6, 2023. It says the school’s Girls on the Run and cheer teams practiced every Tuesday and Wednesday that fall, and names cheer and chess clubs. Ask the office which of these run this year.",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://morton.philasd.org/extracurricular/].label",
+     "old": null,
+     "new": "Thomas G. Morton School: Extracurricular",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://morton.philasd.org/extracurricular/].label",
+     "old": null,
+     "new": "Thomas G. Morton School: Extracurricular",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://morton.philasd.org/extracurricular/].url",
+     "old": null,
+     "new": "https://morton.philasd.org/extracurricular/",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://morton.philasd.org/extracurricular/].url",
+     "old": null,
+     "new": "https://morton.philasd.org/extracurricular/",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Thomas G. Morton School Extracurricular",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].name",
+     "old": null,
+     "new": "Girls on the Run",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].name",
+     "old": null,
+     "new": "Girls on the Run",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].what",
+     "old": null,
+     "new": "Running, with a 5k at the end of the season (named on the school’s 2023 page)",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].what",
+     "old": null,
+     "new": "Running, with a 5k at the end of the season (named on the school’s 2023 page)",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].note",
+     "old": null,
+     "new": "Ask the school whether there is a team this year.",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].note",
+     "old": null,
+     "new": "Ask the school whether there is a team this year.",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cheer].name",
+     "old": null,
+     "new": "Cheer",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cheer].what",
+     "old": null,
+     "new": "Cheer team",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cheer].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Chess Club].name",
+     "old": null,
+     "new": "Chess Club",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Chess Club].what",
+     "old": null,
+     "new": "Chess",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Chess Club].tags",
+     "old": null,
+     "new": [
+      "games"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:morton",
+   "kind": "new-school",
+   "listing": "s:morton",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Thomas G. Morton School",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "shortName",
+     "old": null,
+     "new": "Morton",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "aliases",
+     "old": null,
+     "new": [
+      "Thomas G. Morton",
+      "Thomas Morton",
+      "Morton Elementary",
+      "Morton School"
+     ],
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "2501 S 63rd St, Philadelphia, PA 19142",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "neighborhood",
+     "old": null,
+     "new": "Elmwood",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-5",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissal",
+     "old": null,
+     "new": "3:39 pm",
+     "source": "https://morton.philasd.org/bell-and-breakfast-schedule/",
+     "quote": "2:54 - 3:39",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissalNote",
+     "old": null,
+     "new": "the school’s daily bell schedule runs from breakfast at 8:30 am to the last period ending at 3:39 pm",
+     "source": "https://morton.philasd.org/bell-and-breakfast-schedule/",
+     "quote": "8:30 - 8:55",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissalNote",
+     "old": null,
+     "new": "the school’s daily bell schedule runs from breakfast at 8:30 am to the last period ending at 3:39 pm",
+     "source": "https://morton.philasd.org/bell-and-breakfast-schedule/",
+     "quote": "2:54 - 3:39",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-8160",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://morton.philasd.org/",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Our running and cheer team have practiced every Tuesday and Wednesday since mid-September",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-11-28",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "news:new-schools-2026-11-28",
+   "kind": "news",
+   "listing": "n:2026-11-28|Three more schools: Sheppard, Ludlow and Morton",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "date",
+     "old": null,
+     "new": "2026-11-28",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "title",
+     "old": null,
+     "new": "Three more schools: Sheppard, Ludlow and Morton",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "text",
+     "old": null,
+     "new": "Isaac A. Sheppard, James R. Ludlow and Thomas G. Morton each have their own page with what runs there, what picks up from it and what’s a short walk away. New to the site are the YMCA’s free after care at Sheppard, the Boys & Girls Club’s site at Ludlow, with Dendy Recreation Center a short walk away, and Sunrise’s free after-school program at Morton. Each school’s own programs and partners are listed too. That makes 94 schools in all.",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "href",
+     "old": null,
+     "new": "sheppard/",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "link",
+     "old": null,
+     "new": "See Sheppard",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  }
+ ]
+}
