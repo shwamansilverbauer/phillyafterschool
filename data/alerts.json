@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-11-27",
+  "generated": "2026-11-28",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -2566,140 +2566,6 @@
   },
   "alerts": [
     {
-      "id": "added-barry",
-      "kind": "added",
-      "date": "2026-11-25",
-      "sendOn": "2026-11-25",
-      "expires": "2026-11-27",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "john-barry-school"
-      ],
-      "when": "New",
-      "title": "Barry now has a page",
-      "text": "You asked to be told. 2 programs are listed for Barry so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/barry/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-bregy",
-      "kind": "added",
-      "date": "2026-11-25",
-      "sendOn": "2026-11-25",
-      "expires": "2026-11-27",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "f-amedee-bregy-school"
-      ],
-      "when": "New",
-      "title": "Bregy now has a page",
-      "text": "You asked to be told. 2 programs are listed for Bregy so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/bregy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-hartranft",
-      "kind": "added",
-      "date": "2026-11-25",
-      "sendOn": "2026-11-25",
-      "expires": "2026-11-27",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "john-f-hartranft-school"
-      ],
-      "when": "New",
-      "title": "Hartranft now has a page",
-      "text": "You asked to be told. 2 programs are listed for Hartranft so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/hartranft/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-peirce",
-      "kind": "added",
-      "date": "2026-11-25",
-      "sendOn": "2026-11-25",
-      "expires": "2026-11-27",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "thomas-m-peirce-school"
-      ],
-      "when": "New",
-      "title": "Peirce now has a page",
-      "text": "You asked to be told. 3 programs are listed for Peirce so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/peirce/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-welsh",
-      "kind": "added",
-      "date": "2026-11-25",
-      "sendOn": "2026-11-25",
-      "expires": "2026-11-27",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "john-welsh-school"
-      ],
-      "when": "New",
-      "title": "Welsh now has a page",
-      "text": "You asked to be told. 2 programs are listed for Welsh so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/welsh/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "reg-arden-drama-school-2026-11-27",
-      "schools": [],
-      "programs": [
-        "arden-drama-school"
-      ],
-      "part": "weekend",
-      "title": "Arden Drama School",
-      "url": "https://phillyafterschool.org/programs/arden-drama-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "register",
-      "date": "2026-11-27",
-      "sendOn": "2026-11-22",
-      "when": "Friday, November 27",
-      "text": "Arden early-bird ends: $15 off each winter Play-in-a-Day (code WINTERPIAD15) and $25 off 8-week classes (code WINTERSTAGE) when you enroll by November 27."
-    },
-    {
-      "id": "reg-arden-drama-school-2026-11-27-day",
-      "schools": [],
-      "programs": [
-        "arden-drama-school"
-      ],
-      "part": "weekend",
-      "title": "Arden Drama School",
-      "url": "https://phillyafterschool.org/programs/arden-drama-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "today",
-      "date": "2026-11-27",
-      "sendOn": "2026-11-27",
-      "when": "Today, Friday, November 27",
-      "text": "Arden early-bird ends: $15 off each winter Play-in-a-Day (code WINTERPIAD15) and $25 off 8-week classes (code WINTERSTAGE) when you enroll by November 27."
-    },
-    {
-      "id": "reg-arden-drama-school-2026-11-27-eve",
-      "schools": [],
-      "programs": [
-        "arden-drama-school"
-      ],
-      "part": "weekend",
-      "title": "Arden Drama School",
-      "url": "https://phillyafterschool.org/programs/arden-drama-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "soon",
-      "date": "2026-11-27",
-      "sendOn": "2026-11-26",
-      "expires": "2026-11-26",
-      "when": "Tomorrow, Friday, November 27",
-      "text": "Arden early-bird ends: $15 off each winter Play-in-a-Day (code WINTERPIAD15) and $25 off 8-week classes (code WINTERSTAGE) when you enroll by November 27."
-    },
-    {
       "id": "campreg-macguffin-camps-2026-11-30",
       "schools": [],
       "programs": [],
@@ -4176,6 +4042,194 @@
       "expires": "2026-12-17",
       "when": "Tomorrow, Friday, December 18",
       "text": "Last day of winter term registration for new students."
+    },
+    {
+      "id": "week-coppin-2026-12-14",
+      "kind": "week",
+      "date": "2026-12-18",
+      "sendOn": "2026-12-13",
+      "expires": "2026-12-16",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "coppin"
+      ],
+      "when": "Week of December 14",
+      "title": "This week at Coppin",
+      "text": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+        }
+      ],
+      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "url": "https://phillyafterschool.org/coppin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Coppin’s week"
+    },
+    {
+      "id": "week-gla-southwest-2026-12-14",
+      "kind": "week",
+      "date": "2026-12-18",
+      "sendOn": "2026-12-13",
+      "expires": "2026-12-16",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "gla-southwest"
+      ],
+      "when": "Week of December 14",
+      "title": "This week at GLA Southwest",
+      "text": "Monday: No school: Intersession 1, school closed. Tuesday: No school: Intersession 1, school closed. Wednesday: No school: Intersession 1, school closed. Thursday: No school: Intersession 1, school closed. Friday: No school: Intersession 1, school closed.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Intersession 1, school closed"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Intersession 1, school closed"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Intersession 1, school closed"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Intersession 1, school closed"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Intersession 1, school closed"
+        }
+      ],
+      "first": "Monday: no school, Intersession 1, school closed; Tuesday: no school, Intersession 1, school closed",
+      "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "week-kirkbride-2026-12-14",
+      "kind": "week",
+      "date": "2026-12-18",
+      "sendOn": "2026-12-13",
+      "expires": "2026-12-16",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "kirkbride"
+      ],
+      "when": "Week of December 14",
+      "title": "This week at Kirkbride",
+      "text": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+        }
+      ],
+      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "url": "https://phillyafterschool.org/kirkbride/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Kirkbride’s week"
+    },
+    {
+      "id": "week-mccall-2026-12-14",
+      "kind": "week",
+      "date": "2026-12-18",
+      "sendOn": "2026-12-13",
+      "expires": "2026-12-16",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mccall"
+      ],
+      "when": "Week of December 14",
+      "title": "This week at McCall",
+      "text": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+        }
+      ],
+      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "url": "https://phillyafterschool.org/mccall/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See McCall’s week"
+    },
+    {
+      "id": "week-meredith-2026-12-14",
+      "kind": "week",
+      "date": "2026-12-18",
+      "sendOn": "2026-12-13",
+      "expires": "2026-12-16",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "meredith"
+      ],
+      "when": "Week of December 14",
+      "title": "This week at Meredith",
+      "text": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+        }
+      ],
+      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "url": "https://phillyafterschool.org/meredith/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Meredith’s week"
+    },
+    {
+      "id": "week-nebinger-2026-12-14",
+      "kind": "week",
+      "date": "2026-12-18",
+      "sendOn": "2026-12-13",
+      "expires": "2026-12-16",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "nebinger"
+      ],
+      "when": "Week of December 14",
+      "title": "This week at Nebinger",
+      "text": "Wednesday: Pretzel day. Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "Pretzel day"
+        },
+        {
+          "when": "Friday",
+          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+        }
+      ],
+      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "url": "https://phillyafterschool.org/nebinger/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Nebinger’s week"
+    },
+    {
+      "id": "week-vare-washington-2026-12-14",
+      "kind": "week",
+      "date": "2026-12-18",
+      "sendOn": "2026-12-13",
+      "expires": "2026-12-16",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "vare-washington"
+      ],
+      "when": "Week of December 14",
+      "title": "This week at Vare-Washington",
+      "text": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+        }
+      ],
+      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "url": "https://phillyafterschool.org/vare-washington/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Vare-Washington’s week"
     },
     {
       "id": "off-belmont-academy-2026-12-21",
