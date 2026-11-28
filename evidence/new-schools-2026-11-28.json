@@ -1,0 +1,3435 @@
+{
+ "run": "new-schools-2026-11-28",
+ "items": [
+  {
+   "item": "school:ludlow",
+   "kind": "link",
+   "listing": "p:dendy-rec",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "schools.ludlow.relation",
+     "old": null,
+     "new": "nearby",
+     "source": "https://phl.carto.com/api/v2/sql?format=json&q=select%20public_name%2C%20address%2C%20contact_phone%20from%20ppr_facilities%20where%20id%20in%20%28%2756a8f84f7a8cee5e3a25afe3%27%29",
+     "quote": "\"public_name\":\"Dendy Recreation Center\"",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.ludlow.distance",
+     "old": null,
+     "new": "about a third of a mile northwest",
+     "source": "https://phl.carto.com/api/v2/sql?format=json&q=select%20public_name%2C%20address%2C%20contact_phone%20from%20ppr_facilities%20where%20id%20in%20%28%2756a8f84f7a8cee5e3a25afe3%27%29",
+     "quote": "\"public_name\":\"Dendy Recreation Center\"",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.ludlow.note",
+     "old": null,
+     "new": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
+     "source": "https://phl.carto.com/api/v2/sql?format=json&q=select%20public_name%2C%20address%2C%20contact_phone%20from%20ppr_facilities%20where%20id%20in%20%28%2756a8f84f7a8cee5e3a25afe3%27%29",
+     "quote": "\"public_name\":\"Dendy Recreation Center\"",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:sheppard",
+   "kind": "new-listing",
+   "listing": "p:ymca-sheppard",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "YMCA Out of School Time at Sheppard",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Free after care inside Sheppard from the Greater Philadelphia YMCA: homework help, STEM, literacy, art, fitness and social-emotional learning",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "aftercare"
+     ],
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "aftercare",
+      "after school",
+      "free",
+      "homework",
+      "STEM",
+      "art",
+      "YMCA",
+      "Y",
+      "OST",
+      "Sheppard",
+      "Fairhill"
+     ],
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "120 W Cambria St",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-4",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "The YMCA lists Isaac Sheppard School for kindergarten to 4th grade",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "From the end of the school day to 5:30 pm, according to the YMCA’s page. Sheppard’s own site gives 3:39 pm to 5:30 pm.",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "All programs run from the end of the school day to 5:30 PM.",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "From the end of the school day to 5:30 pm, according to the YMCA’s page. Sheppard’s own site gives 3:39 pm to 5:30 pm.",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "After School Program YMCA Program, from 3:39 pm to 5:30 pm *all programs are free unless otherwise indicated",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "days",
+     "old": null,
+     "new": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "pickupBy",
+     "old": null,
+     "new": "5:30 pm",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "All programs run from the end of the school day to 5:30 PM.",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Free. The YMCA says the program is offered at no charge at the schools it lists, and Sheppard’s site calls it the free YMCA after school club.",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "to offer Funded Out of School Time and After School Enrichment at no charge for select school locations.",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Free. The YMCA says the program is offered at no charge at the schools it lists, and Sheppard’s site calls it the free YMCA after school club.",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "There is no supervision available after school hours unless the student is registered for the free YMCA after school club.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "free",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "to offer Funded Out of School Time and After School Enrichment at no charge for select school locations.",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-608-5823",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "(215) 608-5823",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "online",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Please note, submitting an application does not guarantee enrollment.",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "register.url",
+     "old": null,
+     "new": "https://gpy.tfaforms.net/134",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Please note, submitting an application does not guarantee enrollment.",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "register.label",
+     "old": null,
+     "new": "Apply",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Please note, submitting an application does not guarantee enrollment.",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "The YMCA’s page links this application. Applying doesn’t guarantee a place: the YMCA confirms enrollment afterwards.",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Please note, submitting an application does not guarantee enrollment.",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The YMCA’s page lists Isaac Sheppard School among the District schools where it runs its free, City-funded after-school program. Sheppard’s own site says there is no supervision after school hours unless a child is registered for the free YMCA after school club.",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The YMCA’s page lists Isaac Sheppard School among the District schools where it runs its free, City-funded after-school program. Sheppard’s own site says there is no supervision after school hours unless a child is registered for the free YMCA after school club.",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "There is no supervision available after school hours unless the student is registered for the free YMCA after school club.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/].label",
+     "old": null,
+     "new": "Greater Philadelphia YMCA: Funded Out of School Time and After School Enrichment",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/].url",
+     "old": null,
+     "new": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://sheppard.philasd.org/programs-services/].label",
+     "old": null,
+     "new": "Isaac A. Sheppard School: Programs and Services",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "After School Program YMCA Program, from 3:39 pm to 5:30 pm *all programs are free unless otherwise indicated",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://sheppard.philasd.org/programs-services/].url",
+     "old": null,
+     "new": "https://sheppard.philasd.org/programs-services/",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "After School Program YMCA Program, from 3:39 pm to 5:30 pm *all programs are free unless otherwise indicated",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.sheppard.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.sheppard.note",
+     "old": null,
+     "new": "The Greater Philadelphia YMCA’s own page lists Isaac Sheppard School as one of its funded after-school sites, for kindergarten to 4th grade, and Sheppard’s own site lists the YMCA program from 3:39 pm to 5:30 pm.",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.sheppard.note",
+     "old": null,
+     "new": "The Greater Philadelphia YMCA’s own page lists Isaac Sheppard School as one of its funded after-school sites, for kindergarten to 4th grade, and Sheppard’s own site lists the YMCA program from 3:39 pm to 5:30 pm.",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "After School Program YMCA Program, from 3:39 pm to 5:30 pm *all programs are free unless otherwise indicated",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.sheppard.sources[https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/].label",
+     "old": null,
+     "new": "Greater Philadelphia YMCA: Funded Out of School Time and After School Enrichment",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.sheppard.sources[https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/].label",
+     "old": null,
+     "new": "Greater Philadelphia YMCA: Funded Out of School Time and After School Enrichment",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "After School Program YMCA Program, from 3:39 pm to 5:30 pm *all programs are free unless otherwise indicated",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.sheppard.sources[https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/].url",
+     "old": null,
+     "new": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "source": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "quote": "Isaac Sheppard School Kindergarten - 4th Grade 120 W Cambria St, Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.sheppard.sources[https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/].url",
+     "old": null,
+     "new": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "After School Program YMCA Program, from 3:39 pm to 5:30 pm *all programs are free unless otherwise indicated",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.sheppard.sources[https://sheppard.philasd.org/programs-services/].label",
+     "old": null,
+     "new": "Isaac A. Sheppard School: Programs and Services",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "After School Program YMCA Program, from 3:39 pm to 5:30 pm *all programs are free unless otherwise indicated",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.sheppard.sources[https://sheppard.philasd.org/programs-services/].url",
+     "old": null,
+     "new": "https://sheppard.philasd.org/programs-services/",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "After School Program YMCA Program, from 3:39 pm to 5:30 pm *all programs are free unless otherwise indicated",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:sheppard",
+   "kind": "new-listing",
+   "listing": "p:sheppard-clubs",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "School programs",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Programs Isaac A. Sheppard School names on its own site: art classes, violin lessons, a DEA dance program, PAFA museum visits and the Kensington Soccer Club",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "clubs"
+     ],
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "art",
+      "violin",
+      "music",
+      "dance",
+      "DEA",
+      "PAFA",
+      "museum",
+      "soccer",
+      "Kensington Soccer Club",
+      "Sheppard"
+     ],
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-7070",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "call us at 215-400-7070 Grades: K-4",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://sheppard.philasd.org/programs-services/",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "school",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "call us at 215-400-7070 Grades: K-4",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Ask the school office (215-400-7070).",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "call us at 215-400-7070 Grades: K-4",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sheppard’s own Programs and Services page lists these as in-school programs and says all its programs are free unless noted. It gives no days or times, so ask the office whether any of them meet after school.",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sheppard’s own Programs and Services page lists these as in-school programs and says all its programs are free unless noted. It gives no days or times, so ask the office whether any of them meet after school.",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "*all programs are free unless otherwise indicated",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://sheppard.philasd.org/programs-services/].label",
+     "old": null,
+     "new": "Isaac A. Sheppard School: Programs and Services",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://sheppard.philasd.org/programs-services/].url",
+     "old": null,
+     "new": "https://sheppard.philasd.org/programs-services/",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.sheppard.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "Isaac A. Sheppard School Programs and Services",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.sheppard.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Art classes].name",
+     "old": null,
+     "new": "Art classes",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Art classes].what",
+     "old": null,
+     "new": "Art, listed as an in-school program",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Art classes].tags",
+     "old": null,
+     "new": [
+      "art"
+     ],
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Art classes].roster",
+     "old": null,
+     "new": false,
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Violin lessons].name",
+     "old": null,
+     "new": "Violin lessons",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Violin lessons].what",
+     "old": null,
+     "new": "Violin, listed as an in-school program",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Violin lessons].tags",
+     "old": null,
+     "new": [
+      "music"
+     ],
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Violin lessons].roster",
+     "old": null,
+     "new": false,
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[DEA Dance Program].name",
+     "old": null,
+     "new": "DEA Dance Program",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[DEA Dance Program].what",
+     "old": null,
+     "new": "Dance, run in partnership and listed as an in-school program",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[DEA Dance Program].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[DEA Dance Program].roster",
+     "old": null,
+     "new": false,
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[PAFA museum visits].name",
+     "old": null,
+     "new": "PAFA museum visits",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[PAFA museum visits].what",
+     "old": null,
+     "new": "Visits to the Pennsylvania Academy of the Fine Arts museum, listed as an in-school program",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[PAFA museum visits].tags",
+     "old": null,
+     "new": [
+      "art"
+     ],
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[PAFA museum visits].roster",
+     "old": null,
+     "new": false,
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Kensington Soccer Club].name",
+     "old": null,
+     "new": "Kensington Soccer Club",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Kensington Soccer Club].what",
+     "old": null,
+     "new": "Soccer, listed as an in-school program",
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Kensington Soccer Club].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Kensington Soccer Club].roster",
+     "old": null,
+     "new": false,
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:ludlow",
+   "kind": "new-listing",
+   "listing": "p:bgc-ludlow",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Boys & Girls Club at Ludlow",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "A Boys & Girls Clubs of Philadelphia school extension site inside Ludlow, for students enrolled at the school",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "School Extension Sites *Must Be Enrolled*",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "A Boys & Girls Clubs of Philadelphia school extension site inside Ludlow, for students enrolled at the school",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "aftercare"
+     ],
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "aftercare",
+      "after school",
+      "Boys & Girls Club",
+      "Boys and Girls Club",
+      "BGC",
+      "Ludlow",
+      "North Philadelphia"
+     ],
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "550 W Master St",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "550 Master St Philadelphia, PA 19122 (215) 594-1586",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "For students enrolled at Ludlow",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "School Extension Sites *Must Be Enrolled*",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "For students enrolled at Ludlow",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not posted yet; ask the program",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not posted yet",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-594-1586",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "550 Master St Philadelphia, PA 19122 (215) 594-1586",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://bgcphila.org/club-locations/",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "phone",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "550 Master St Philadelphia, PA 19122 (215) 594-1586",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "The Boys & Girls Clubs give 215-594-1586 for the Ludlow site, and say students must be enrolled at the school.",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "550 Master St Philadelphia, PA 19122 (215) 594-1586",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The Boys & Girls Clubs of Philadelphia list James R. Ludlow School among their school extension sites, which are for students enrolled at the school. Their list doesn’t give days, hours, grades or cost, and the City’s program locator lists nothing at the school this year, so call the site. Ludlow’s own site names the Boys & Girls Club among its community partnerships and its clubs.",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The Boys & Girls Clubs of Philadelphia list James R. Ludlow School among their school extension sites, which are for students enrolled at the school. Their list doesn’t give days, hours, grades or cost, and the City’s program locator lists nothing at the school this year, so call the site. Ludlow’s own site names the Boys & Girls Club among its community partnerships and its clubs.",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "550 Master St Philadelphia, PA 19122 (215) 594-1586",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The Boys & Girls Clubs of Philadelphia list James R. Ludlow School among their school extension sites, which are for students enrolled at the school. Their list doesn’t give days, hours, grades or cost, and the City’s program locator lists nothing at the school this year, so call the site. Ludlow’s own site names the Boys & Girls Club among its community partnerships and its clubs.",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://bgcphila.org/club-locations/].label",
+     "old": null,
+     "new": "Boys & Girls Clubs of Philadelphia: club locations",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://bgcphila.org/club-locations/].url",
+     "old": null,
+     "new": "https://bgcphila.org/club-locations/",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://ludlow.philasd.org/].label",
+     "old": null,
+     "new": "James R. Ludlow School: partners and clubs",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://ludlow.philasd.org/].url",
+     "old": null,
+     "new": "https://ludlow.philasd.org/",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.ludlow.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.ludlow.note",
+     "old": null,
+     "new": "The Boys & Girls Clubs’ own list of locations names James R. Ludlow School, 550 Master Street, as a school extension site, and Ludlow’s own site names the Boys & Girls Club among its community partnerships.",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "James R. Ludlow School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.ludlow.note",
+     "old": null,
+     "new": "The Boys & Girls Clubs’ own list of locations names James R. Ludlow School, 550 Master Street, as a school extension site, and Ludlow’s own site names the Boys & Girls Club among its community partnerships.",
+     "source": "https://bgcphila.org/club-locations/",
+     "quote": "550 Master St Philadelphia, PA 19122 (215) 594-1586",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.ludlow.note",
+     "old": null,
+     "new": "The Boys & Girls Clubs’ own list of locations names James R. Ludlow School, 550 Master Street, as a school extension site, and Ludlow’s own site names the Boys & Girls Club among its community partnerships.",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:ludlow",
+   "kind": "new-listing",
+   "listing": "p:ludlow-clubs",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "School clubs, teams and partners",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "name",
+     "old": null,
+     "new": "School clubs, teams and partners",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Clubs, teams and partners James R. Ludlow School names on its own site: Taller Puertorriqueño, the Clay Studio, the Stars of Honor Program, cheerleading, student council, safety patrol and sports",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Clubs, teams and partners James R. Ludlow School names on its own site: Taller Puertorriqueño, the Clay Studio, the Stars of Honor Program, cheerleading, student council, safety patrol and sports",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Clubs, teams and partners James R. Ludlow School names on its own site: Taller Puertorriqueño, the Clay Studio, the Stars of Honor Program, cheerleading, student council, safety patrol and sports",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Clubs, teams and partners James R. Ludlow School names on its own site: Taller Puertorriqueño, the Clay Studio, the Stars of Honor Program, cheerleading, student council, safety patrol and sports",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "clubs"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "clubs"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "clubs",
+      "Taller Puertorriqueño",
+      "arts",
+      "music",
+      "dance",
+      "Clay Studio",
+      "clay",
+      "Stars of Honor",
+      "cheerleading",
+      "student council",
+      "safety patrol",
+      "football",
+      "basketball",
+      "intramural",
+      "Ludlow"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "clubs",
+      "Taller Puertorriqueño",
+      "arts",
+      "music",
+      "dance",
+      "Clay Studio",
+      "clay",
+      "Stars of Honor",
+      "cheerleading",
+      "student council",
+      "safety patrol",
+      "football",
+      "basketball",
+      "intramural",
+      "Ludlow"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "clubs",
+      "Taller Puertorriqueño",
+      "arts",
+      "music",
+      "dance",
+      "Clay Studio",
+      "clay",
+      "Stars of Honor",
+      "cheerleading",
+      "student council",
+      "safety patrol",
+      "football",
+      "basketball",
+      "intramural",
+      "Ludlow"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "clubs",
+      "Taller Puertorriqueño",
+      "arts",
+      "music",
+      "dance",
+      "Clay Studio",
+      "clay",
+      "Stars of Honor",
+      "cheerleading",
+      "student council",
+      "safety patrol",
+      "football",
+      "basketball",
+      "intramural",
+      "Ludlow"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-7430",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Phone: 215-400-7430",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://ludlow.philasd.org/",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://ludlow.philasd.org/",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "school",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Phone: 215-400-7430",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Ask the school office (215-400-7430).",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Phone: 215-400-7430",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Ludlow’s own site lists Taller Puertorriqueño under arts, music and dance, the Clay Studio and the Stars of Honor Program among its community partnerships, and these clubs and teams, without days or times. Sports need a physical form signed by a doctor. Ask the office what meets after school.",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Ludlow’s own site lists Taller Puertorriqueño under arts, music and dance, the Clay Studio and the Stars of Honor Program among its community partnerships, and these clubs and teams, without days or times. Sports need a physical form signed by a doctor. Ask the office what meets after school.",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Ludlow’s own site lists Taller Puertorriqueño under arts, music and dance, the Clay Studio and the Stars of Honor Program among its community partnerships, and these clubs and teams, without days or times. Sports need a physical form signed by a doctor. Ask the office what meets after school.",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Ludlow’s own site lists Taller Puertorriqueño under arts, music and dance, the Clay Studio and the Stars of Honor Program among its community partnerships, and these clubs and teams, without days or times. Sports need a physical form signed by a doctor. Ask the office what meets after school.",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Participation in sports requires a completed physical form signed by a doctor.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://ludlow.philasd.org/].label",
+     "old": null,
+     "new": "James R. Ludlow School: partners and clubs",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://ludlow.philasd.org/].label",
+     "old": null,
+     "new": "James R. Ludlow School: partners and clubs",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://ludlow.philasd.org/].url",
+     "old": null,
+     "new": "https://ludlow.philasd.org/",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://ludlow.philasd.org/].url",
+     "old": null,
+     "new": "https://ludlow.philasd.org/",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.ludlow.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Welcome to James R. Ludlow!",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.ludlow.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Taller Puertorriqueño].name",
+     "old": null,
+     "new": "Taller Puertorriqueño",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Taller Puertorriqueño].name",
+     "old": null,
+     "new": "Taller Puertorriqueño",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Taller Puertorriqueño].what",
+     "old": null,
+     "new": "Arts, music and dance with Taller Puertorriqueño, named as a partner",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Taller Puertorriqueño].what",
+     "old": null,
+     "new": "Arts, music and dance with Taller Puertorriqueño, named as a partner",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Taller Puertorriqueño].what",
+     "old": null,
+     "new": "Arts, music and dance with Taller Puertorriqueño, named as a partner",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Taller Puertorriqueño].what",
+     "old": null,
+     "new": "Arts, music and dance with Taller Puertorriqueño, named as a partner",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Taller Puertorriqueño].tags",
+     "old": null,
+     "new": [
+      "art",
+      "music"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Taller Puertorriqueño].tags",
+     "old": null,
+     "new": [
+      "art",
+      "music"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Clay Studio].name",
+     "old": null,
+     "new": "Clay Studio",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Clay Studio].name",
+     "old": null,
+     "new": "Clay Studio",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Clay Studio].what",
+     "old": null,
+     "new": "Clay with the Clay Studio (its Clay Mobile is also listed among the clubs)",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Clay Studio].what",
+     "old": null,
+     "new": "Clay with the Clay Studio (its Clay Mobile is also listed among the clubs)",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Clay Studio].tags",
+     "old": null,
+     "new": [
+      "art"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Clay Studio].tags",
+     "old": null,
+     "new": [
+      "art"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Stars of Honor Program].name",
+     "old": null,
+     "new": "Stars of Honor Program",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Stars of Honor Program].name",
+     "old": null,
+     "new": "Stars of Honor Program",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Stars of Honor Program].what",
+     "old": null,
+     "new": "Named among the school’s community partnerships",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Stars of Honor Program].what",
+     "old": null,
+     "new": "Named among the school’s community partnerships",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Stars of Honor Program].what",
+     "old": null,
+     "new": "Named among the school’s community partnerships",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Stars of Honor Program].what",
+     "old": null,
+     "new": "Named among the school’s community partnerships",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Stars of Honor Program].tags",
+     "old": null,
+     "new": [],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Stars of Honor Program].tags",
+     "old": null,
+     "new": [],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Lady Jaguars Cheerleading Squad].name",
+     "old": null,
+     "new": "Lady Jaguars Cheerleading Squad",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Lady Jaguars Cheerleading Squad].what",
+     "old": null,
+     "new": "Cheerleading",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Lady Jaguars Cheerleading Squad].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Student Council].name",
+     "old": null,
+     "new": "Student Council",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Student Council].what",
+     "old": null,
+     "new": "Student council",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Student Council].tags",
+     "old": null,
+     "new": [],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Student Council].roster",
+     "old": null,
+     "new": false,
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Safety Patrol].name",
+     "old": null,
+     "new": "Safety Patrol",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Safety Patrol].what",
+     "old": null,
+     "new": "Safety patrol",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Safety Patrol].tags",
+     "old": null,
+     "new": [],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Safety Patrol].roster",
+     "old": null,
+     "new": false,
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Football].name",
+     "old": null,
+     "new": "Football",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Football].what",
+     "old": null,
+     "new": "Football",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Football].grades",
+     "old": null,
+     "new": "6-8",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Football].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Basketball].name",
+     "old": null,
+     "new": "Basketball",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Basketball].what",
+     "old": null,
+     "new": "Basketball",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Basketball].grades",
+     "old": null,
+     "new": "6-8",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Basketball].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Elementary intramural sports].name",
+     "old": null,
+     "new": "Elementary intramural sports",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Elementary intramural sports].what",
+     "old": null,
+     "new": "Fundamentals, sportsmanship and team-building",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Elementary intramural sports].grades",
+     "old": null,
+     "new": "K-5",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Elementary intramural sports].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:morton",
+   "kind": "new-listing",
+   "listing": "p:sunrise-morton",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Sunrise of Philadelphia at Morton",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Free after-school program inside Morton, with small-group academic help, a snack, STEM and social-emotional activities",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Our school year program offers students the opportunity to receive small-group academic support, daily snacks, and the opportunity to participate in STEM and social emotional learning activities.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "aftercare"
+     ],
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "aftercare",
+      "after school",
+      "before care",
+      "free",
+      "Sunrise",
+      "homework help",
+      "Morton",
+      "Elmwood",
+      "Southwest Philadelphia",
+      "childcare"
+     ],
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "2501 S 63rd St",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 445-942-8547",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "2501 S 63rd St",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "2501 S 63RD ST Philadelphia, PA19142",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-5",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "For Morton students",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Registration: Program only open to students attending this school Registration start: Wednesday, Jul 29, 2026 Registration end: Tuesday, Jun 1, 2027",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "For Morton students",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "3:30 to 5:45 pm, Monday to Friday, September 1, 2026 to June 8, 2027, according to the City’s program locator. Sunrise’s own page says it also runs before care and mini-break programming at Morton.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "3:30 to 5:45 pm, Monday to Friday, September 1, 2026 to June 8, 2027, according to the City’s program locator. Sunrise’s own page says it also runs before care and mini-break programming at Morton.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "days",
+     "old": null,
+     "new": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "pickupBy",
+     "old": null,
+     "new": "5:45 pm",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Free",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Free",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "free",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "free",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "445-942-8547",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 445-942-8547",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/school-year",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "online",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Registration: Program only open to students attending this school Registration start: Wednesday, Jul 29, 2026 Registration end: Tuesday, Jun 1, 2027",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "register.url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/services-8",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Registration: Program only open to students attending this school Registration start: Wednesday, Jul 29, 2026 Registration end: Tuesday, Jun 1, 2027",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Sunrise’s enrollment page has its application; choose Morton. The City’s locator says the program is only open to students at the school and registration is open until June 1, 2027.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Registration: Program only open to students attending this school Registration start: Wednesday, Jul 29, 2026 Registration end: Tuesday, Jun 1, 2027",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sunrise’s own page lists Thomas G. Morton School among its sites, with before care and mini-break programming, and says its after-school programs are free at all of its sites. The City’s locator lists it at the school for kindergarten to 5th grade, with healthy snacks and no transportation.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sunrise’s own page lists Thomas G. Morton School among its sites, with before care and mini-break programming, and says its after-school programs are free at all of its sites. The City’s locator lists it at the school for kindergarten to 5th grade, with healthy snacks and no transportation.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sunrise’s own page lists Thomas G. Morton School among its sites, with before care and mini-break programming, and says its after-school programs are free at all of its sites. The City’s locator lists it at the school for kindergarten to 5th grade, with healthy snacks and no transportation.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sunrise’s own page lists Thomas G. Morton School among its sites, with before care and mini-break programming, and says its after-school programs are free at all of its sites. The City’s locator lists it at the school for kindergarten to 5th grade, with healthy snacks and no transportation.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Transportation: No Transportation Provided Meals: Healthy snacks provided",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Sunrise’s own page lists Thomas G. Morton School among its sites, with before care and mini-break programming, and says its after-school programs are free at all of its sites. The City’s locator lists it at the school for kindergarten to 5th grade, with healthy snacks and no transportation.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "2501 S 63RD ST Philadelphia, PA19142",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/school-year].label",
+     "old": null,
+     "new": "Sunrise of Philadelphia: school-year program and sites",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/school-year].url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/school-year",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/services-8].label",
+     "old": null,
+     "new": "Sunrise enrollment",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/services-8].url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/services-8",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246].label",
+     "old": null,
+     "new": "City program locator: Sunrise @ Thomas G. Morton",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246].url",
+     "old": null,
+     "new": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.note",
+     "old": null,
+     "new": "Sunrise’s own list of sites names Thomas G. Morton School, and the City’s locator lists Sunrise at Morton this school year.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.note",
+     "old": null,
+     "new": "Sunrise’s own list of sites names Thomas G. Morton School, and the City’s locator lists Sunrise at Morton this school year.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.sources[https://www.sunriseofphila.org/school-year].label",
+     "old": null,
+     "new": "Sunrise of Philadelphia: school-year program and sites",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.sources[https://www.sunriseofphila.org/school-year].label",
+     "old": null,
+     "new": "Sunrise of Philadelphia: school-year program and sites",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.sources[https://www.sunriseofphila.org/school-year].url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/school-year",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Thomas G. Morton School** W. C. Bryant Elementary School * Denotes Before Care Programming ** Denotes Before Care and Mini Break Programming",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.sources[https://www.sunriseofphila.org/school-year].url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/school-year",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.sources[https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246].label",
+     "old": null,
+     "new": "City program locator: Sunrise @ Thomas G. Morton",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    },
+    {
+     "path": "schools.morton.sources[https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246].url",
+     "old": null,
+     "new": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Sunrise @ Thomas G. Morton After School",
+     "read": "2026-11-28",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "school:morton",
+   "kind": "new-listing",
+   "listing": "p:morton-clubs",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "School clubs and teams",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "name",
+     "old": null,
+     "new": "School clubs and teams",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Clubs and teams Thomas G. Morton School names on its own site: Girls on the Run, cheer and chess",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Clubs and teams Thomas G. Morton School names on its own site: Girls on the Run, cheer and chess",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "clubs"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "clubs"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "clubs",
+      "Girls on the Run",
+      "running",
+      "cheer",
+      "chess",
+      "Morton"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "clubs",
+      "Girls on the Run",
+      "running",
+      "cheer",
+      "chess",
+      "Morton"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-8160",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://morton.philasd.org/extracurricular/",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://morton.philasd.org/extracurricular/",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "school",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Ask the school office (215-400-8160).",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Morton’s extracurricular page was last modified on December 6, 2023. It says the school’s Girls on the Run and cheer teams practiced every Tuesday and Wednesday that fall, and names cheer and chess clubs. Ask the office which of these run this year.",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Morton’s extracurricular page was last modified on December 6, 2023. It says the school’s Girls on the Run and cheer teams practiced every Tuesday and Wednesday that fall, and names cheer and chess clubs. Ask the office which of these run this year.",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Our running and cheer team have practiced every Tuesday and Wednesday since mid-September",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Morton’s extracurricular page was last modified on December 6, 2023. It says the school’s Girls on the Run and cheer teams practiced every Tuesday and Wednesday that fall, and names cheer and chess clubs. Ask the office which of these run this year.",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://morton.philasd.org/extracurricular/].label",
+     "old": null,
+     "new": "Thomas G. Morton School: Extracurricular",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://morton.philasd.org/extracurricular/].label",
+     "old": null,
+     "new": "Thomas G. Morton School: Extracurricular",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://morton.philasd.org/extracurricular/].url",
+     "old": null,
+     "new": "https://morton.philasd.org/extracurricular/",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://morton.philasd.org/extracurricular/].url",
+     "old": null,
+     "new": "https://morton.philasd.org/extracurricular/",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Thomas G. Morton School Extracurricular",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morton.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].name",
+     "old": null,
+     "new": "Girls on the Run",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].name",
+     "old": null,
+     "new": "Girls on the Run",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].what",
+     "old": null,
+     "new": "Running, with a 5k at the end of the season (named on the school’s 2023 page)",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].what",
+     "old": null,
+     "new": "Running, with a 5k at the end of the season (named on the school’s 2023 page)",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].note",
+     "old": null,
+     "new": "Ask the school whether there is a team this year.",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Girls on the Run].note",
+     "old": null,
+     "new": "Ask the school whether there is a team this year.",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cheer].name",
+     "old": null,
+     "new": "Cheer",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cheer].what",
+     "old": null,
+     "new": "Cheer team",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cheer].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Chess Club].name",
+     "old": null,
+     "new": "Chess Club",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Chess Club].what",
+     "old": null,
+     "new": "Chess",
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Chess Club].tags",
+     "old": null,
+     "new": [
+      "games"
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:sheppard",
+   "kind": "new-school",
+   "listing": "s:sheppard",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Isaac A. Sheppard School",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "call us at 215-400-7070 Grades: K-4",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "shortName",
+     "old": null,
+     "new": "Sheppard",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "call us at 215-400-7070 Grades: K-4",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "aliases",
+     "old": null,
+     "new": [
+      "Isaac A. Sheppard",
+      "Isaac Sheppard",
+      "Isaac Sheppard School",
+      "Sheppard Elementary",
+      "Sheppard School"
+     ],
+     "source": "https://sheppard.philasd.org/",
+     "quote": "call us at 215-400-7070 Grades: K-4",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "120 W Cambria St, Philadelphia, PA 19133",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "120 West Cambria Street Philadelphia, PA 19133",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "neighborhood",
+     "old": null,
+     "new": "Fairhill",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "call us at 215-400-7070 Grades: K-4",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-4",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "call us at 215-400-7070 Grades: K-4",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissal",
+     "old": null,
+     "new": "3:39 pm",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "Students in grades 3-4 are dismissed from the front schoolyard at 3:39 PM.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissalNote",
+     "old": null,
+     "new": "kindergarten 3:30 pm from the back door; grades 1–2 3:35 pm and grades 3–4 3:39 pm from the front schoolyard",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "Kindergarten students are dismissed at 3:30 PM from the back door",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissalNote",
+     "old": null,
+     "new": "kindergarten 3:30 pm from the back door; grades 1–2 3:35 pm and grades 3–4 3:39 pm from the front schoolyard",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "Students in grades 1-2 are dismissed from the front schoolyard at 3:35 PM.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissalNote",
+     "old": null,
+     "new": "kindergarten 3:30 pm from the back door; grades 1–2 3:35 pm and grades 3–4 3:39 pm from the front schoolyard",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "Students in grades 3-4 are dismissed from the front schoolyard at 3:39 PM.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-7070",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "call us at 215-400-7070 Grades: K-4",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://sheppard.philasd.org/",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "call us at 215-400-7070 Grades: K-4",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sheppard’s own site says there is no supervision after school hours unless a child is registered for the free YMCA after school club, which it lists as running from 3:39 pm to 5:30 pm. The Greater Philadelphia YMCA lists Isaac Sheppard School among its free, City-funded after-school sites for kindergarten to 4th grade.",
+      "Sheppard’s site lists art classes, violin lessons, a DEA dance program, PAFA museum visits and the Kensington Soccer Club as in-school programs, and says all its programs are free unless noted. They are listed here as the school’s own programs; ask the office whether any meet after school.",
+      "Sheppard doesn’t allow early dismissals after 3:00 pm, and kindergarten children must be signed out by an adult.",
+      "If you know a program that serves Sheppard and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://sheppard.philasd.org/",
+     "quote": "There is no supervision available after school hours unless the student is registered for the free YMCA after school club.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sheppard’s own site says there is no supervision after school hours unless a child is registered for the free YMCA after school club, which it lists as running from 3:39 pm to 5:30 pm. The Greater Philadelphia YMCA lists Isaac Sheppard School among its free, City-funded after-school sites for kindergarten to 4th grade.",
+      "Sheppard’s site lists art classes, violin lessons, a DEA dance program, PAFA museum visits and the Kensington Soccer Club as in-school programs, and says all its programs are free unless noted. They are listed here as the school’s own programs; ask the office whether any meet after school.",
+      "Sheppard doesn’t allow early dismissals after 3:00 pm, and kindergarten children must be signed out by an adult.",
+      "If you know a program that serves Sheppard and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "After School Program YMCA Program, from 3:39 pm to 5:30 pm *all programs are free unless otherwise indicated",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sheppard’s own site says there is no supervision after school hours unless a child is registered for the free YMCA after school club, which it lists as running from 3:39 pm to 5:30 pm. The Greater Philadelphia YMCA lists Isaac Sheppard School among its free, City-funded after-school sites for kindergarten to 4th grade.",
+      "Sheppard’s site lists art classes, violin lessons, a DEA dance program, PAFA museum visits and the Kensington Soccer Club as in-school programs, and says all its programs are free unless noted. They are listed here as the school’s own programs; ask the office whether any meet after school.",
+      "Sheppard doesn’t allow early dismissals after 3:00 pm, and kindergarten children must be signed out by an adult.",
+      "If you know a program that serves Sheppard and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://sheppard.philasd.org/programs-services/",
+     "quote": "In School Programs Art classes Violin lessons DEA Dance Program in Partnership PAFA Museum Visits Kensington Soccer Club",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sheppard’s own site says there is no supervision after school hours unless a child is registered for the free YMCA after school club, which it lists as running from 3:39 pm to 5:30 pm. The Greater Philadelphia YMCA lists Isaac Sheppard School among its free, City-funded after-school sites for kindergarten to 4th grade.",
+      "Sheppard’s site lists art classes, violin lessons, a DEA dance program, PAFA museum visits and the Kensington Soccer Club as in-school programs, and says all its programs are free unless noted. They are listed here as the school’s own programs; ask the office whether any meet after school.",
+      "Sheppard doesn’t allow early dismissals after 3:00 pm, and kindergarten children must be signed out by an adult.",
+      "If you know a program that serves Sheppard and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://sheppard.philasd.org/",
+     "quote": "Student early dismissals are not permitted after 3:00 pm for safety reasons.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sheppard’s own site says there is no supervision after school hours unless a child is registered for the free YMCA after school club, which it lists as running from 3:39 pm to 5:30 pm. The Greater Philadelphia YMCA lists Isaac Sheppard School among its free, City-funded after-school sites for kindergarten to 4th grade.",
+      "Sheppard’s site lists art classes, violin lessons, a DEA dance program, PAFA museum visits and the Kensington Soccer Club as in-school programs, and says all its programs are free unless noted. They are listed here as the school’s own programs; ask the office whether any meet after school.",
+      "Sheppard doesn’t allow early dismissals after 3:00 pm, and kindergarten children must be signed out by an adult.",
+      "If you know a program that serves Sheppard and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://sheppard.philasd.org/",
+     "quote": "Kindergarten students must be signed out by an adult.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sheppard’s own site says there is no supervision after school hours unless a child is registered for the free YMCA after school club, which it lists as running from 3:39 pm to 5:30 pm. The Greater Philadelphia YMCA lists Isaac Sheppard School among its free, City-funded after-school sites for kindergarten to 4th grade.",
+      "Sheppard’s site lists art classes, violin lessons, a DEA dance program, PAFA museum visits and the Kensington Soccer Club as in-school programs, and says all its programs are free unless noted. They are listed here as the school’s own programs; ask the office whether any meet after school.",
+      "Sheppard doesn’t allow early dismissals after 3:00 pm, and kindergarten children must be signed out by an adult.",
+      "If you know a program that serves Sheppard and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://sheppard.philasd.org/",
+     "quote": "call us at 215-400-7070 Grades: K-4",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:ludlow",
+   "kind": "new-school",
+   "listing": "s:ludlow",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "James R. Ludlow School",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Phone: 215-400-7430",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "shortName",
+     "old": null,
+     "new": "Ludlow",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Phone: 215-400-7430",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "aliases",
+     "old": null,
+     "new": [
+      "James R. Ludlow",
+      "James Ludlow",
+      "Ludlow Elementary",
+      "Ludlow School"
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Phone: 215-400-7430",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "550 W Master St, Philadelphia, PA 19122",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "550 W. Master Street Philadelphia, PA 19122",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "neighborhood",
+     "old": null,
+     "new": "Ludlow",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "550 W. Master Street Philadelphia, PA 19122",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-8",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "We’re excited to welcome new students in Kindergarten and Grades 1–8.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissal",
+     "old": null,
+     "new": "3:24 pm",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "School Day: 8:45 AM – 3:24 PM Breakfast: 8:15 – 8:40 AM",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissalNote",
+     "old": null,
+     "new": "the school day runs 8:45 am to 3:24 pm, with breakfast from 8:15 am",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "School Day: 8:45 AM – 3:24 PM Breakfast: 8:15 – 8:40 AM",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-7430",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Phone: 215-400-7430",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://ludlow.philasd.org/",
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Phone: 215-400-7430",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "The Boys & Girls Clubs of Philadelphia list James R. Ludlow School as one of their school extension sites, and Ludlow’s own site names the Boys & Girls Club among its community partners and its clubs.",
+      "Ludlow’s own site also names Taller Puertorriqueño for arts, music and dance, the Clay Studio, Freedom Church and the Stars of Honor Program as partners, and its clubs and teams: student council, safety patrol, cheerleading, football and basketball for grades 6–8, and intramural sports for K–5. They are listed here as the school’s own; ask the office what meets after school.",
+      "For early dismissals, Ludlow’s site points to its parent and student handbook.",
+      "If you know a program that serves Ludlow and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Community Partnerships Boys & Girls Club Clay Studios Freedom Church Stars of Honor Program",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "The Boys & Girls Clubs of Philadelphia list James R. Ludlow School as one of their school extension sites, and Ludlow’s own site names the Boys & Girls Club among its community partners and its clubs.",
+      "Ludlow’s own site also names Taller Puertorriqueño for arts, music and dance, the Clay Studio, Freedom Church and the Stars of Honor Program as partners, and its clubs and teams: student council, safety patrol, cheerleading, football and basketball for grades 6–8, and intramural sports for K–5. They are listed here as the school’s own; ask the office what meets after school.",
+      "For early dismissals, Ludlow’s site points to its parent and student handbook.",
+      "If you know a program that serves Ludlow and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Arts, Music, Dance Taller Puertorriqueño Community Partnerships Boys & Girls Club Clay Studios",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "The Boys & Girls Clubs of Philadelphia list James R. Ludlow School as one of their school extension sites, and Ludlow’s own site names the Boys & Girls Club among its community partners and its clubs.",
+      "Ludlow’s own site also names Taller Puertorriqueño for arts, music and dance, the Clay Studio, Freedom Church and the Stars of Honor Program as partners, and its clubs and teams: student council, safety patrol, cheerleading, football and basketball for grades 6–8, and intramural sports for K–5. They are listed here as the school’s own; ask the office what meets after school.",
+      "For early dismissals, Ludlow’s site points to its parent and student handbook.",
+      "If you know a program that serves Ludlow and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Student Council Safety Patrol Lady Jaguars Cheerleading Squad Clay Mobile",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "The Boys & Girls Clubs of Philadelphia list James R. Ludlow School as one of their school extension sites, and Ludlow’s own site names the Boys & Girls Club among its community partners and its clubs.",
+      "Ludlow’s own site also names Taller Puertorriqueño for arts, music and dance, the Clay Studio, Freedom Church and the Stars of Honor Program as partners, and its clubs and teams: student council, safety patrol, cheerleading, football and basketball for grades 6–8, and intramural sports for K–5. They are listed here as the school’s own; ask the office what meets after school.",
+      "For early dismissals, Ludlow’s site points to its parent and student handbook.",
+      "If you know a program that serves Ludlow and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "Available Sports Football (6–8) Basketball (6–8) Elementary Intramural Sports Grades K–5 learn fundamentals, good sportsmanship, and team-building skills.",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "The Boys & Girls Clubs of Philadelphia list James R. Ludlow School as one of their school extension sites, and Ludlow’s own site names the Boys & Girls Club among its community partners and its clubs.",
+      "Ludlow’s own site also names Taller Puertorriqueño for arts, music and dance, the Clay Studio, Freedom Church and the Stars of Honor Program as partners, and its clubs and teams: student council, safety patrol, cheerleading, football and basketball for grades 6–8, and intramural sports for K–5. They are listed here as the school’s own; ask the office what meets after school.",
+      "For early dismissals, Ludlow’s site points to its parent and student handbook.",
+      "If you know a program that serves Ludlow and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://ludlow.philasd.org/",
+     "quote": "For details on early dismissals, inclement weather procedures, delayed openings, and emergency closings, please refer to the Parent & Student Handbook",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:morton",
+   "kind": "new-school",
+   "listing": "s:morton",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Thomas G. Morton School",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "shortName",
+     "old": null,
+     "new": "Morton",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "aliases",
+     "old": null,
+     "new": [
+      "Thomas G. Morton",
+      "Thomas Morton",
+      "Morton Elementary",
+      "Morton School"
+     ],
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "2501 S 63rd St, Philadelphia, PA 19142",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "neighborhood",
+     "old": null,
+     "new": "Elmwood",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-5",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissal",
+     "old": null,
+     "new": "3:39 pm",
+     "source": "https://morton.philasd.org/bell-and-breakfast-schedule/",
+     "quote": "2:54 - 3:39",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissalNote",
+     "old": null,
+     "new": "the school’s daily bell schedule runs from breakfast at 8:30 am to the last period ending at 3:39 pm",
+     "source": "https://morton.philasd.org/bell-and-breakfast-schedule/",
+     "quote": "8:30 - 8:55",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissalNote",
+     "old": null,
+     "new": "the school’s daily bell schedule runs from breakfast at 8:30 am to the last period ending at 3:39 pm",
+     "source": "https://morton.philasd.org/bell-and-breakfast-schedule/",
+     "quote": "2:54 - 3:39",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-8160",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://morton.philasd.org/",
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Last modified: December 6, 2023",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Our running and cheer team have practiced every Tuesday and Wednesday since mid-September",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "Congratulations to the Girls on the Run for completing a 5k (3.11 miles) at the Navy Yard",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://morton.philasd.org/extracurricular/",
+     "quote": "More extracurricular activities: Cheer, and Chess clubs",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://morton.philasd.org/",
+     "quote": "2501 S 63rd St, Philadelphia, PA 19142 call us at 215-400-8160 Grades: K-5",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-11-28",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "news:new-schools-2026-11-28",
+   "kind": "news",
+   "listing": "n:2026-11-28|Three more schools: Sheppard, Ludlow and Morton",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "date",
+     "old": null,
+     "new": "2026-11-28",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "title",
+     "old": null,
+     "new": "Three more schools: Sheppard, Ludlow and Morton",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "text",
+     "old": null,
+     "new": "Isaac A. Sheppard, James R. Ludlow and Thomas G. Morton each have their own page with what runs there, what picks up from it and what’s a short walk away. New to the site are the YMCA’s free after care at Sheppard, the Boys & Girls Club’s site at Ludlow, with Dendy Recreation Center a short walk away, and Sunrise’s free after-school program at Morton. Each school’s own programs and partners are listed too. That makes 94 schools in all.",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "href",
+     "old": null,
+     "new": "sheppard/",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "link",
+     "old": null,
+     "new": "See Sheppard",
+     "source": "https://sheppard.philasd.org/",
+     "quote": "",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  }
+ ]
+}

@@ -3858,55 +3858,6 @@
     ]
   },
   {
-    "id": "pollock",
-    "name": "Robert B. Pollock School",
-    "shortName": "Pollock",
-    "aliases": [
-      "Robert B. Pollock",
-      "Robert Pollock",
-      "Pollock Elementary",
-      "Pollack Elementary",
-      "Pollock School"
-    ],
-    "address": "2875 Welsh Rd, Philadelphia, PA 19152",
-    "neighborhood": "Rhawnhurst",
-    "grades": "K-8",
-    "dismissalNote": "the school’s site links a bell schedule but doesn’t post the times as text; ask the office",
-    "phone": "215-400-3210",
-    "website": "https://pollock.philasd.org/",
-    "lastReviewed": "2026-11-28",
-    "added": "2026-11-28",
-    "notes": [
-      "Young Achievers Learning Center lists Pollock Elementary among the schools where it runs before- and after-school care, and Zhang Sah lists Robert Pollock among its school-based martial arts programs. Both have listings here.",
-      "Pollock’s own site doesn’t name an after-school program, so ask the office which of these runs in the building this year.",
-      "If you know a program that serves Pollock and isn’t here, send it in and it goes on this page."
-    ]
-  },
-  {
-    "id": "pennypacker",
-    "name": "Samuel Pennypacker School",
-    "shortName": "Pennypacker",
-    "aliases": [
-      "Samuel Pennypacker",
-      "Samuel W. Pennypacker",
-      "Pennypacker Elementary",
-      "Pennypacker School"
-    ],
-    "address": "1858 E Washington Ln, Philadelphia, PA 19138",
-    "neighborhood": "East Germantown",
-    "grades": "K-8",
-    "dismissalNote": "the school’s site doesn’t post a bell schedule; ask the office",
-    "phone": "215-400-3510",
-    "website": "https://pennypacker.philasd.org/",
-    "lastReviewed": "2026-11-28",
-    "added": "2026-11-28",
-    "notes": [
-      "The Boys & Girls Clubs of Philadelphia list Samuel Pennypacker School as one of their school extension sites, and Zhang Sah lists Samuel Pennypacker among its school-based martial arts programs. Both have listings here.",
-      "Pennypacker’s own site doesn’t name an after-school program, so ask the office what runs in the building this year. Its site says kindergarten to 2nd grade are dismissed from the auditorium, through the Washington Lane doors.",
-      "If you know a program that serves Pennypacker and isn’t here, send it in and it goes on this page."
-    ]
-  },
-  {
     "id": "ludlow",
     "name": "James R. Ludlow School",
     "shortName": "Ludlow",
@@ -3930,6 +3881,31 @@
       "Ludlow’s own site also names Taller Puertorriqueño for arts, music and dance, the Clay Studio, Freedom Church and the Stars of Honor Program as partners, and its clubs and teams: student council, safety patrol, cheerleading, football and basketball for grades 6–8, and intramural sports for K–5. They are listed here as the school’s own; ask the office what meets after school.",
       "For early dismissals, Ludlow’s site points to its parent and student handbook.",
       "If you know a program that serves Ludlow and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
+    "id": "morton",
+    "name": "Thomas G. Morton School",
+    "shortName": "Morton",
+    "aliases": [
+      "Thomas G. Morton",
+      "Thomas Morton",
+      "Morton Elementary",
+      "Morton School"
+    ],
+    "address": "2501 S 63rd St, Philadelphia, PA 19142",
+    "neighborhood": "Elmwood",
+    "grades": "K-5",
+    "dismissal": "3:39 pm",
+    "dismissalNote": "the school’s daily bell schedule runs from breakfast at 8:30 am to the last period ending at 3:39 pm",
+    "phone": "215-400-8160",
+    "website": "https://morton.philasd.org/",
+    "lastReviewed": "2026-11-28",
+    "added": "2026-11-28",
+    "notes": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
     ]
   }
 ]
