@@ -3829,5 +3829,107 @@
       "Barry’s own site names its clubs (an early-morning homework club, girls’ flag football, intramural basketball, chess, a run club, tutoring and gardening) and partners that work with children, including Big Brothers Big Sisters’ Power Up, WePAC and two youth football teams. They are listed here as school clubs and partners.",
       "If you know a program that serves Barry and isn’t here, send it in and it goes on this page."
     ]
+  },
+  {
+    "id": "sheppard",
+    "name": "Isaac A. Sheppard School",
+    "shortName": "Sheppard",
+    "aliases": [
+      "Isaac A. Sheppard",
+      "Isaac Sheppard",
+      "Isaac Sheppard School",
+      "Sheppard Elementary",
+      "Sheppard School"
+    ],
+    "address": "120 W Cambria St, Philadelphia, PA 19133",
+    "neighborhood": "Fairhill",
+    "grades": "K-4",
+    "dismissal": "3:39 pm",
+    "dismissalNote": "kindergarten 3:30 pm from the back door; grades 1–2 3:35 pm and grades 3–4 3:39 pm from the front schoolyard",
+    "phone": "215-400-7070",
+    "website": "https://sheppard.philasd.org/",
+    "lastReviewed": "2026-11-28",
+    "added": "2026-11-28",
+    "notes": [
+      "Sheppard’s own site says there is no supervision after school hours unless a child is registered for the free YMCA after school club, which it lists as running from 3:39 pm to 5:30 pm. The Greater Philadelphia YMCA lists Isaac Sheppard School among its free, City-funded after-school sites for kindergarten to 4th grade.",
+      "Sheppard’s site lists art classes, violin lessons, a DEA dance program, PAFA museum visits and the Kensington Soccer Club as in-school programs, and says all its programs are free unless noted. They are listed here as the school’s own programs; ask the office whether any meet after school.",
+      "Sheppard doesn’t allow early dismissals after 3:00 pm, and kindergarten children must be signed out by an adult.",
+      "If you know a program that serves Sheppard and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
+    "id": "pollock",
+    "name": "Robert B. Pollock School",
+    "shortName": "Pollock",
+    "aliases": [
+      "Robert B. Pollock",
+      "Robert Pollock",
+      "Pollock Elementary",
+      "Pollack Elementary",
+      "Pollock School"
+    ],
+    "address": "2875 Welsh Rd, Philadelphia, PA 19152",
+    "neighborhood": "Rhawnhurst",
+    "grades": "K-8",
+    "dismissalNote": "the school’s site links a bell schedule but doesn’t post the times as text; ask the office",
+    "phone": "215-400-3210",
+    "website": "https://pollock.philasd.org/",
+    "lastReviewed": "2026-11-28",
+    "added": "2026-11-28",
+    "notes": [
+      "Young Achievers Learning Center lists Pollock Elementary among the schools where it runs before- and after-school care, and Zhang Sah lists Robert Pollock among its school-based martial arts programs. Both have listings here.",
+      "Pollock’s own site doesn’t name an after-school program, so ask the office which of these runs in the building this year.",
+      "If you know a program that serves Pollock and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
+    "id": "pennypacker",
+    "name": "Samuel Pennypacker School",
+    "shortName": "Pennypacker",
+    "aliases": [
+      "Samuel Pennypacker",
+      "Samuel W. Pennypacker",
+      "Pennypacker Elementary",
+      "Pennypacker School"
+    ],
+    "address": "1858 E Washington Ln, Philadelphia, PA 19138",
+    "neighborhood": "East Germantown",
+    "grades": "K-8",
+    "dismissalNote": "the school’s site doesn’t post a bell schedule; ask the office",
+    "phone": "215-400-3510",
+    "website": "https://pennypacker.philasd.org/",
+    "lastReviewed": "2026-11-28",
+    "added": "2026-11-28",
+    "notes": [
+      "The Boys & Girls Clubs of Philadelphia list Samuel Pennypacker School as one of their school extension sites, and Zhang Sah lists Samuel Pennypacker among its school-based martial arts programs. Both have listings here.",
+      "Pennypacker’s own site doesn’t name an after-school program, so ask the office what runs in the building this year. Its site says kindergarten to 2nd grade are dismissed from the auditorium, through the Washington Lane doors.",
+      "If you know a program that serves Pennypacker and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
+    "id": "ludlow",
+    "name": "James R. Ludlow School",
+    "shortName": "Ludlow",
+    "aliases": [
+      "James R. Ludlow",
+      "James Ludlow",
+      "Ludlow Elementary",
+      "Ludlow School"
+    ],
+    "address": "550 W Master St, Philadelphia, PA 19122",
+    "neighborhood": "Ludlow",
+    "grades": "K-8",
+    "dismissal": "3:24 pm",
+    "dismissalNote": "the school day runs 8:45 am to 3:24 pm, with breakfast from 8:15 am",
+    "phone": "215-400-7430",
+    "website": "https://ludlow.philasd.org/",
+    "lastReviewed": "2026-11-28",
+    "added": "2026-11-28",
+    "notes": [
+      "The Boys & Girls Clubs of Philadelphia list James R. Ludlow School as one of their school extension sites, and Ludlow’s own site names the Boys & Girls Club among its community partners and its clubs.",
+      "Ludlow’s own site also names Taller Puertorriqueño for arts, music and dance, the Clay Studio, Freedom Church and the Stars of Honor Program as partners, and its clubs and teams: student council, safety patrol, cheerleading, football and basketball for grades 6–8, and intramural sports for K–5. They are listed here as the school’s own; ask the office what meets after school.",
+      "For early dismissals, Ludlow’s site points to its parent and student handbook.",
+      "If you know a program that serves Ludlow and isn’t here, send it in and it goes on this page."
+    ]
   }
 ]

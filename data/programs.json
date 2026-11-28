@@ -13170,6 +13170,28 @@
           }
         ],
         "checked": "2026-11-22"
+      },
+      "pollock": {
+        "relation": "onsite",
+        "note": "Zhang Sah’s own page lists Robert Pollock among its school-based programs. It doesn’t give days, hours or grades for each school, so ask Zhang Sah.",
+        "sources": [
+          {
+            "label": "Zhang Sah after-school program",
+            "url": "https://zhangsah.org/after-school-program/"
+          }
+        ],
+        "checked": "2026-11-28"
+      },
+      "pennypacker": {
+        "relation": "onsite",
+        "note": "Zhang Sah’s own page lists Samuel Pennypacker among its school-based programs. It doesn’t give days, hours or grades for each school, so ask Zhang Sah.",
+        "sources": [
+          {
+            "label": "Zhang Sah after-school program",
+            "url": "https://zhangsah.org/after-school-program/"
+          }
+        ],
+        "checked": "2026-11-28"
       }
     },
     "pickupLists": [
@@ -13177,7 +13199,7 @@
         "where": "Zhang Sah school-based programs",
         "text": "Francis Willard, Samuel Pennypacker, Robert Pollock, John B. Kelly, Elizabeth Waring, Joseph Catharine",
         "url": "https://zhangsah.org/after-school-program/",
-        "read": "2026-11-12",
+        "read": "2026-11-28",
         "how": "browser"
       }
     ]
@@ -15238,6 +15260,12 @@
         "distance": "about a third of a mile southeast",
         "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
         "checked": "2026-11-15"
+      },
+      "ludlow": {
+        "relation": "nearby",
+        "distance": "about a third of a mile northwest",
+        "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
+        "checked": "2026-11-28"
       }
     }
   },
@@ -24948,5 +24976,457 @@
         "roster": false
       }
     ]
+  },
+  {
+    "id": "ymca-sheppard",
+    "name": "YMCA Out of School Time at Sheppard",
+    "what": "Free after care inside Sheppard from the Greater Philadelphia YMCA: homework help, STEM, literacy, art, fitness and social-emotional learning",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "homework",
+      "STEM",
+      "art",
+      "YMCA",
+      "Y",
+      "OST",
+      "Sheppard",
+      "Fairhill"
+    ],
+    "address": "120 W Cambria St",
+    "grades": "K-4",
+    "gradeNote": "The YMCA lists Isaac Sheppard School for kindergarten to 4th grade",
+    "hours": "From the end of the school day to 5:30 pm, according to the YMCA’s page. Sheppard’s own site gives 3:39 pm to 5:30 pm.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "5:30 pm",
+    "cost": "Free. The YMCA says the program is offered at no charge at the schools it lists, and Sheppard’s site calls it the free YMCA after school club.",
+    "price": "free",
+    "phone": "215-608-5823",
+    "email": "",
+    "website": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+    "register": {
+      "how": "online",
+      "url": "https://gpy.tfaforms.net/134",
+      "label": "Apply",
+      "note": "The YMCA’s page links this application. Applying doesn’t guarantee a place: the YMCA confirms enrollment afterwards."
+    },
+    "note": "The YMCA’s page lists Isaac Sheppard School among the District schools where it runs its free, City-funded after-school program. Sheppard’s own site says there is no supervision after school hours unless a child is registered for the free YMCA after school club.",
+    "sources": [
+      {
+        "label": "Greater Philadelphia YMCA: Funded Out of School Time and After School Enrichment",
+        "url": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/"
+      },
+      {
+        "label": "Isaac A. Sheppard School: Programs and Services",
+        "url": "https://sheppard.philasd.org/programs-services/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "sheppard": {
+        "relation": "onsite",
+        "note": "The Greater Philadelphia YMCA’s own page lists Isaac Sheppard School as one of its funded after-school sites, for kindergarten to 4th grade, and Sheppard’s own site lists the YMCA program from 3:39 pm to 5:30 pm.",
+        "sources": [
+          {
+            "label": "Greater Philadelphia YMCA: Funded Out of School Time and After School Enrichment",
+            "url": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/"
+          },
+          {
+            "label": "Isaac A. Sheppard School: Programs and Services",
+            "url": "https://sheppard.philasd.org/programs-services/"
+          }
+        ],
+        "checked": "2026-11-28"
+      }
+    }
+  },
+  {
+    "id": "sheppard-clubs",
+    "name": "School programs",
+    "what": "Programs Isaac A. Sheppard School names on its own site: art classes, violin lessons, a DEA dance program, PAFA museum visits and the Kensington Soccer Club",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "art",
+      "violin",
+      "music",
+      "dance",
+      "DEA",
+      "PAFA",
+      "museum",
+      "soccer",
+      "Kensington Soccer Club",
+      "Sheppard"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-7070",
+    "email": "",
+    "website": "https://sheppard.philasd.org/programs-services/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-7070)."
+    },
+    "note": "Sheppard’s own Programs and Services page lists these as in-school programs and says all its programs are free unless noted. It gives no days or times, so ask the office whether any of them meet after school.",
+    "sources": [
+      {
+        "label": "Isaac A. Sheppard School: Programs and Services",
+        "url": "https://sheppard.philasd.org/programs-services/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "sheppard": {
+        "relation": "onsite",
+        "checked": "2026-11-28"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Art classes",
+        "what": "Art, listed as an in-school program",
+        "tags": [
+          "art"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Violin lessons",
+        "what": "Violin, listed as an in-school program",
+        "tags": [
+          "music"
+        ],
+        "roster": false
+      },
+      {
+        "name": "DEA Dance Program",
+        "what": "Dance, run in partnership and listed as an in-school program",
+        "tags": [
+          "movement"
+        ],
+        "roster": false
+      },
+      {
+        "name": "PAFA museum visits",
+        "what": "Visits to the Pennsylvania Academy of the Fine Arts museum, listed as an in-school program",
+        "tags": [
+          "art"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Kensington Soccer Club",
+        "what": "Soccer, listed as an in-school program",
+        "tags": [
+          "movement"
+        ],
+        "roster": false
+      }
+    ]
+  },
+  {
+    "id": "bgc-pennypacker",
+    "name": "Boys & Girls Club at Pennypacker",
+    "what": "A Boys & Girls Clubs of Philadelphia school extension site inside Pennypacker, for students enrolled at the school",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "Boys & Girls Club",
+      "Boys and Girls Club",
+      "BGC",
+      "Pennypacker",
+      "East Germantown"
+    ],
+    "address": "1858 E Washington Ln",
+    "grades": null,
+    "gradeNote": "For students enrolled at Pennypacker",
+    "hours": "Not posted yet; ask the program",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-594-1479",
+    "email": "",
+    "website": "https://bgcphila.org/club-locations/",
+    "register": {
+      "how": "phone",
+      "note": "The Boys & Girls Clubs give 215-594-1479 for the Pennypacker site, and say students must be enrolled at the school."
+    },
+    "note": "The Boys & Girls Clubs of Philadelphia list Samuel Pennypacker School among their school extension sites, which are for students enrolled at the school. Their list doesn’t give days, hours, grades or cost, and the City’s program locator lists nothing at the school this year, so call the site.",
+    "sources": [
+      {
+        "label": "Boys & Girls Clubs of Philadelphia: club locations",
+        "url": "https://bgcphila.org/club-locations/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "pennypacker": {
+        "relation": "onsite",
+        "note": "The Boys & Girls Clubs’ own list of locations names Samuel Pennypacker School, 1858 Washington Lane, as a school extension site.",
+        "checked": "2026-11-28"
+      }
+    }
+  },
+  {
+    "id": "bgc-ludlow",
+    "name": "Boys & Girls Club at Ludlow",
+    "what": "A Boys & Girls Clubs of Philadelphia school extension site inside Ludlow, for students enrolled at the school",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "Boys & Girls Club",
+      "Boys and Girls Club",
+      "BGC",
+      "Ludlow",
+      "North Philadelphia"
+    ],
+    "address": "550 W Master St",
+    "grades": null,
+    "gradeNote": "For students enrolled at Ludlow",
+    "hours": "Not posted yet; ask the program",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-594-1586",
+    "email": "",
+    "website": "https://bgcphila.org/club-locations/",
+    "register": {
+      "how": "phone",
+      "note": "The Boys & Girls Clubs give 215-594-1586 for the Ludlow site, and say students must be enrolled at the school."
+    },
+    "note": "The Boys & Girls Clubs of Philadelphia list James R. Ludlow School among their school extension sites, which are for students enrolled at the school. Their list doesn’t give days, hours, grades or cost, and the City’s program locator lists nothing at the school this year, so call the site. Ludlow’s own site names the Boys & Girls Club among its community partnerships and its clubs.",
+    "sources": [
+      {
+        "label": "Boys & Girls Clubs of Philadelphia: club locations",
+        "url": "https://bgcphila.org/club-locations/"
+      },
+      {
+        "label": "James R. Ludlow School: partners and clubs",
+        "url": "https://ludlow.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "ludlow": {
+        "relation": "onsite",
+        "note": "The Boys & Girls Clubs’ own list of locations names James R. Ludlow School, 550 Master Street, as a school extension site, and Ludlow’s own site names the Boys & Girls Club among its community partnerships.",
+        "checked": "2026-11-28"
+      }
+    }
+  },
+  {
+    "id": "ludlow-clubs",
+    "name": "School clubs, teams and partners",
+    "what": "Clubs, teams and partners James R. Ludlow School names on its own site: Taller Puertorriqueño, the Clay Studio, the Stars of Honor Program, cheerleading, student council, safety patrol and sports",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "clubs",
+      "Taller Puertorriqueño",
+      "arts",
+      "music",
+      "dance",
+      "Clay Studio",
+      "clay",
+      "Stars of Honor",
+      "cheerleading",
+      "student council",
+      "safety patrol",
+      "football",
+      "basketball",
+      "intramural",
+      "Ludlow"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-7430",
+    "email": "",
+    "website": "https://ludlow.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-7430)."
+    },
+    "note": "Ludlow’s own site lists Taller Puertorriqueño under arts, music and dance, the Clay Studio and the Stars of Honor Program among its community partnerships, and these clubs and teams, without days or times. Sports need a physical form signed by a doctor. Ask the office what meets after school.",
+    "sources": [
+      {
+        "label": "James R. Ludlow School: partners and clubs",
+        "url": "https://ludlow.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "ludlow": {
+        "relation": "onsite",
+        "checked": "2026-11-28"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Taller Puertorriqueño",
+        "what": "Arts, music and dance with Taller Puertorriqueño, named as a partner",
+        "tags": [
+          "art",
+          "music"
+        ]
+      },
+      {
+        "name": "Clay Studio",
+        "what": "Clay with the Clay Studio (its Clay Mobile is also listed among the clubs)",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Stars of Honor Program",
+        "what": "Named among the school’s community partnerships",
+        "tags": []
+      },
+      {
+        "name": "Lady Jaguars Cheerleading Squad",
+        "what": "Cheerleading",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Student Council",
+        "what": "Student council",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "Safety Patrol",
+        "what": "Safety patrol",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "Football",
+        "what": "Football",
+        "grades": "6-8",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Basketball",
+        "what": "Basketball",
+        "grades": "6-8",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Elementary intramural sports",
+        "what": "Fundamentals, sportsmanship and team-building",
+        "grades": "K-5",
+        "tags": [
+          "movement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yalc-pollock",
+    "name": "Young Achievers Learning Center at Pollock",
+    "what": "Before and after care inside Pollock from Young Achievers Learning Center: a snack, homework help and project-based activities",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "before care",
+      "homework help",
+      "YALC",
+      "Young Achievers",
+      "Pollock",
+      "Rhawnhurst"
+    ],
+    "address": "2875 Welsh Rd",
+    "grades": null,
+    "gradeNote": "Not published for Pollock; ask Young Achievers",
+    "hours": "From school dismissal until about 5:45 pm, according to Young Achievers’ own site, which gives “approximately 2:45 – 5:45pm”, including scheduled early dismissals. Its before-school program starts at 7:15 am.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "5:45 pm",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "cost",
+      "grades"
+    ],
+    "phone": "215-698-2347",
+    "email": "",
+    "website": "https://yalcpa.org/",
+    "register": {
+      "how": "online",
+      "url": "https://yalcpa.org/enroll-form/",
+      "label": "Enroll",
+      "note": "Young Achievers’ own site links this enrollment form."
+    },
+    "note": "Young Achievers’ own site lists Pollock Elementary among its locations (once spelled “Pollack”). It doesn’t give a price, and the City’s program locator doesn’t list the program at Pollock this year, so ask Young Achievers what it costs and whether there is room.",
+    "sources": [
+      {
+        "label": "Young Achievers Learning Center",
+        "url": "https://yalcpa.org/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "pollock": {
+        "relation": "onsite",
+        "note": "Young Achievers’ own site lists Pollock Elementary among its before- and after-school locations.",
+        "checked": "2026-11-28"
+      }
+    }
   }
 ]
