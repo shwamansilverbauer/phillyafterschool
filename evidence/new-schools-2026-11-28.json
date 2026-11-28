@@ -2288,6 +2288,775 @@
      "how": "fetch"
     }
    ]
+  },
+  {
+   "item": "school:stephen-girard",
+   "kind": "new-listing",
+   "listing": "p:girard-partners",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "School partners",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Partners Stephen Girard School names on its own site: Young Chances Foundation, Rock Reach, Dance Exchange and BalletX, and Al-Bustan Seeds of Culture",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "clubs"
+     ],
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "partners",
+      "Young Chances",
+      "Rock Reach",
+      "music",
+      "Dance Exchange",
+      "BalletX",
+      "dance",
+      "Al-Bustan",
+      "Al Bustan",
+      "Arab arts",
+      "Girard"
+     ],
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-8180",
+     "source": "https://girard.philasd.org/",
+     "quote": "call us at 215-400-8180",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://girard.philasd.org/",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "school",
+     "source": "https://girard.philasd.org/",
+     "quote": "call us at 215-400-8180",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Ask the school office (215-400-8180).",
+     "source": "https://girard.philasd.org/",
+     "quote": "call us at 215-400-8180",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Girard’s own site lists these among its community partnerships, without saying what each runs at the school or when. The City’s locator lists Al-Bustan’s after-school program at another school this year, not Girard. Ask the office which of these meet after school.",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://girard.philasd.org/].label",
+     "old": null,
+     "new": "Stephen Girard School: community partnerships",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://girard.philasd.org/].url",
+     "old": null,
+     "new": "https://girard.philasd.org/",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.stephen-girard.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://girard.philasd.org/",
+     "quote": "Stephen Girard Elementary School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.stephen-girard.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Young Chances Foundation].name",
+     "old": null,
+     "new": "Young Chances Foundation",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Young Chances Foundation].what",
+     "old": null,
+     "new": "A Grays Ferry youth organization, named as a community partner",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Young Chances Foundation].tags",
+     "old": null,
+     "new": [],
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Young Chances Foundation].roster",
+     "old": null,
+     "new": false,
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Rock Reach].name",
+     "old": null,
+     "new": "Rock Reach",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Rock Reach].what",
+     "old": null,
+     "new": "Named as a community partner",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Rock Reach].tags",
+     "old": null,
+     "new": [
+      "music"
+     ],
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Rock Reach].roster",
+     "old": null,
+     "new": false,
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Dance Exchange / BalletX].name",
+     "old": null,
+     "new": "Dance Exchange / BalletX",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Dance Exchange / BalletX].what",
+     "old": null,
+     "new": "Dance, named as a community partner",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Dance Exchange / BalletX].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Dance Exchange / BalletX].roster",
+     "old": null,
+     "new": false,
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Al-Bustan Seeds of Culture].name",
+     "old": null,
+     "new": "Al-Bustan Seeds of Culture",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Al-Bustan Seeds of Culture].what",
+     "old": null,
+     "new": "Arab arts, named as a community partner",
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Al-Bustan Seeds of Culture].tags",
+     "old": null,
+     "new": [
+      "art",
+      "music"
+     ],
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Al-Bustan Seeds of Culture].roster",
+     "old": null,
+     "new": false,
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:hackett",
+   "kind": "new-listing",
+   "listing": "p:hackett-partners",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "After-school programs the school names",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Programs Horatio B. Hackett School lists under after-school and summer programming on its own site: After-School All-Stars, First Class Learning Academy, Cione Recreation Center and STEM Prep Academy",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "clubs"
+     ],
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "after school",
+      "After-School All-Stars",
+      "ASAS",
+      "First Class Learning Academy",
+      "Cione",
+      "recreation center",
+      "STEM Prep",
+      "Hackett"
+     ],
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-7470",
+     "source": "https://hackett.philasd.org/",
+     "quote": "Phone: 215-400-7470",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://hackett.philasd.org/",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "school",
+     "source": "https://hackett.philasd.org/",
+     "quote": "Phone: 215-400-7470",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Ask the school office (215-400-7470).",
+     "source": "https://hackett.philasd.org/",
+     "quote": "Phone: 215-400-7470",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Hackett’s own site lists these under after-school and summer programming, with PlayArts and Shissler Recreation Center (which have listings of their own here), without saying where each meets or whether it picks up. The City’s program locator lists no After-School All-Stars program at Hackett this year. Ask the program or the office.",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://hackett.philasd.org/].label",
+     "old": null,
+     "new": "Horatio B. Hackett School: after-school and summer programming",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://hackett.philasd.org/].url",
+     "old": null,
+     "new": "https://hackett.philasd.org/",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.hackett.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://hackett.philasd.org/",
+     "quote": "Horatio B. Hackett School",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.hackett.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[After-School All-Stars].name",
+     "old": null,
+     "new": "After-School All-Stars",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[After-School All-Stars].what",
+     "old": null,
+     "new": "Named under after-school programming",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[After-School All-Stars].tags",
+     "old": null,
+     "new": [],
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[After-School All-Stars].roster",
+     "old": null,
+     "new": false,
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[First Class Learning Academy].name",
+     "old": null,
+     "new": "First Class Learning Academy",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[First Class Learning Academy].what",
+     "old": null,
+     "new": "Named under after-school programming",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[First Class Learning Academy].tags",
+     "old": null,
+     "new": [],
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[First Class Learning Academy].roster",
+     "old": null,
+     "new": false,
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cione Recreation Center].name",
+     "old": null,
+     "new": "Cione Recreation Center",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cione Recreation Center].what",
+     "old": null,
+     "new": "A City recreation center about half a mile away, named under after-school programming",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cione Recreation Center].tags",
+     "old": null,
+     "new": [],
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cione Recreation Center].roster",
+     "old": null,
+     "new": false,
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[STEM Prep Academy].name",
+     "old": null,
+     "new": "STEM Prep Academy",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[STEM Prep Academy].what",
+     "old": null,
+     "new": "Named under after-school programming; it has a listing of its own here, for Adaire",
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[STEM Prep Academy].tags",
+     "old": null,
+     "new": [
+      "stem"
+     ],
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[STEM Prep Academy].roster",
+     "old": null,
+     "new": false,
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:stephen-girard",
+   "kind": "update",
+   "listing": "s:stephen-girard",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "alsoListed.title",
+     "old": "Also named by Stephen Girard",
+     "new": null,
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "alsoListed.intro",
+     "old": "Girard’s site lists these among its community partners, but we couldn’t confirm an after-school program at the school on the program’s own page or the City’s locator this time.",
+     "new": null,
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "alsoListed.items",
+     "old": [
+      "Al-Bustan Seeds of Culture: Arab arts classes. The City’s locator lists Al-Bustan’s after-school program at another school this year, not Girard. albustanseeds.org",
+      "Young Chances Foundation: a Grays Ferry youth organization. Its site doesn’t mention Girard. youngchances.org",
+      "Rock Reach and Dance Exchange / BalletX: named as partners, with no details on Girard’s site."
+     ],
+     "new": null,
+     "source": "https://girard.philasd.org/",
+     "quote": "Community Partnerships Young Chances Foundation Boys and Girls Club of Philadelphia Rock Reach Dance Exchange/ Ballet X Al Bustan: Seeds of Culture Philadelphia Animal Hospital",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:hackett",
+   "kind": "update",
+   "listing": "s:hackett",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "alsoListed.title",
+     "old": "Also named on Hackett’s site",
+     "new": null,
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "alsoListed.intro",
+     "old": "Hackett’s site lists these under after-school programs without saying where they meet or whether they pick up. Ask the program or the school office.",
+     "new": null,
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    },
+    {
+     "path": "alsoListed.items",
+     "old": [
+      "After-School All-Stars. The City’s program locator lists no After-School All-Stars program at Hackett this year. afterschoolallstars.org",
+      "Cione Recreation Center (Cione Playground, 2600 E Aramingo Ave, about half a mile away). The City’s Parks & Rec data lists an after-school program there for ages 5 to 12 (entered in 2019 and 2023, $100 to $150 a month) without mentioning Hackett.",
+      "First Class Learning Academy.",
+      "STEM Prep Academy (604 E Girard Ave). It has a listing here for Adaire, but its own site doesn’t name the schools it picks up from, so it isn’t linked to Hackett."
+     ],
+     "new": null,
+     "source": "https://hackett.philasd.org/",
+     "quote": "After-School & Summer Programming After-School All-Stars Cione Recreation Center First Class Learning Academy PlayArts Shissler Recreation Center Stem Prep Academy",
+     "read": "2026-11-28",
+     "how": "fetch"
+    }
+   ]
   }
  ]
 }

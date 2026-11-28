@@ -25297,5 +25297,169 @@
         ]
       }
     ]
+  },
+  {
+    "id": "girard-partners",
+    "name": "School partners",
+    "what": "Partners Stephen Girard School names on its own site: Young Chances Foundation, Rock Reach, Dance Exchange and BalletX, and Al-Bustan Seeds of Culture",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "partners",
+      "Young Chances",
+      "Rock Reach",
+      "music",
+      "Dance Exchange",
+      "BalletX",
+      "dance",
+      "Al-Bustan",
+      "Al Bustan",
+      "Arab arts",
+      "Girard"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-8180",
+    "email": "",
+    "website": "https://girard.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-8180)."
+    },
+    "note": "Girard’s own site lists these among its community partnerships, without saying what each runs at the school or when. The City’s locator lists Al-Bustan’s after-school program at another school this year, not Girard. Ask the office which of these meet after school.",
+    "sources": [
+      {
+        "label": "Stephen Girard School: community partnerships",
+        "url": "https://girard.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "stephen-girard": {
+        "relation": "onsite",
+        "checked": "2026-11-28"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Young Chances Foundation",
+        "what": "A Grays Ferry youth organization, named as a community partner",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "Rock Reach",
+        "what": "Named as a community partner",
+        "tags": [
+          "music"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Dance Exchange / BalletX",
+        "what": "Dance, named as a community partner",
+        "tags": [
+          "movement"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Al-Bustan Seeds of Culture",
+        "what": "Arab arts, named as a community partner",
+        "tags": [
+          "art",
+          "music"
+        ],
+        "roster": false
+      }
+    ]
+  },
+  {
+    "id": "hackett-partners",
+    "name": "After-school programs the school names",
+    "what": "Programs Horatio B. Hackett School lists under after-school and summer programming on its own site: After-School All-Stars, First Class Learning Academy, Cione Recreation Center and STEM Prep Academy",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "after school",
+      "After-School All-Stars",
+      "ASAS",
+      "First Class Learning Academy",
+      "Cione",
+      "recreation center",
+      "STEM Prep",
+      "Hackett"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-7470",
+    "email": "",
+    "website": "https://hackett.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-7470)."
+    },
+    "note": "Hackett’s own site lists these under after-school and summer programming, with PlayArts and Shissler Recreation Center (which have listings of their own here), without saying where each meets or whether it picks up. The City’s program locator lists no After-School All-Stars program at Hackett this year. Ask the program or the office.",
+    "sources": [
+      {
+        "label": "Horatio B. Hackett School: after-school and summer programming",
+        "url": "https://hackett.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "hackett": {
+        "relation": "onsite",
+        "checked": "2026-11-28"
+      }
+    },
+    "clubs": [
+      {
+        "name": "After-School All-Stars",
+        "what": "Named under after-school programming",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "First Class Learning Academy",
+        "what": "Named under after-school programming",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "Cione Recreation Center",
+        "what": "A City recreation center about half a mile away, named under after-school programming",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "STEM Prep Academy",
+        "what": "Named under after-school programming; it has a listing of its own here, for Adaire",
+        "tags": [
+          "stem"
+        ],
+        "roster": false
+      }
+    ]
   }
 ]
