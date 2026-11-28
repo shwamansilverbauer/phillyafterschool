@@ -3882,30 +3882,5 @@
       "For early dismissals, Ludlow’s site points to its parent and student handbook.",
       "If you know a program that serves Ludlow and isn’t here, send it in and it goes on this page."
     ]
-  },
-  {
-    "id": "morton",
-    "name": "Thomas G. Morton School",
-    "shortName": "Morton",
-    "aliases": [
-      "Thomas G. Morton",
-      "Thomas Morton",
-      "Morton Elementary",
-      "Morton School"
-    ],
-    "address": "2501 S 63rd St, Philadelphia, PA 19142",
-    "neighborhood": "Elmwood",
-    "grades": "K-5",
-    "dismissal": "3:39 pm",
-    "dismissalNote": "the school’s daily bell schedule runs from breakfast at 8:30 am to the last period ending at 3:39 pm",
-    "phone": "215-400-8160",
-    "website": "https://morton.philasd.org/",
-    "lastReviewed": "2026-11-28",
-    "added": "2026-11-28",
-    "notes": [
-      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
-      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
-      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
-    ]
   }
 ]
