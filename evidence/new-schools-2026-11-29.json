@@ -1,0 +1,1181 @@
+{
+  "run": "new-schools-2026-11-29",
+  "items": [
+    {
+      "item": "school:new-foundations",
+      "kind": "new-school",
+      "listing": "s:new-foundations",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "New Foundations Charter School",
+          "source": "https://www.newfoundations.org/",
+          "quote": "Welcome to New Foundations Charter School",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "shortName",
+          "old": null,
+          "new": "New Foundations",
+          "source": "https://www.newfoundations.org/",
+          "quote": "Welcome to New Foundations Charter School",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "aliases",
+          "old": null,
+          "new": [
+            "New Foundations",
+            "New Foundations Charter",
+            "NFCS"
+          ],
+          "source": "https://www.newfoundations.org/",
+          "quote": "Welcome to New Foundations Charter School",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "8001 Torresdale Ave, Philadelphia, PA 19136",
+          "source": "https://www.newfoundations.org/",
+          "quote": "K-8 Campus 8001 Torresdale Ave Philadelphia, PA 19136 P: (215) 624-8100",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhood",
+          "old": null,
+          "new": "Holmesburg",
+          "source": "https://www.newfoundations.org/",
+          "quote": "K-8 Campus 8001 Torresdale Ave Philadelphia, PA 19136 P: (215) 624-8100",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-8",
+          "source": "https://www.newfoundations.org/",
+          "quote": "K-8 Campus 8001 Torresdale Ave Philadelphia, PA 19136 P: (215) 624-8100",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-624-8100",
+          "source": "https://www.newfoundations.org/",
+          "quote": "K-8 Campus 8001 Torresdale Ave Philadelphia, PA 19136 P: (215) 624-8100",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.newfoundations.org/",
+          "source": "https://www.newfoundations.org/",
+          "quote": "K-8 Campus 8001 Torresdale Ave Philadelphia, PA 19136 P: (215) 624-8100",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissal",
+          "old": null,
+          "new": "2:30 pm",
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "K-8 7:30 AM - 2:30 PM 7:30 AM - 11:30 AM",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "the K-8 school day is 7:30 am to 2:30 pm, and 7:30 to 11:30 am on early-dismissal days",
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "K-8 7:30 AM - 2:30 PM 7:30 AM - 11:30 AM",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.source",
+          "old": null,
+          "new": {
+            "label": "New Foundations 2026-2027 academic calendar",
+            "url": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view?usp=sharing"
+          },
+          "source": "https://www.newfoundations.org/",
+          "quote": "The 2026-2027 Academic Calendar is now available!",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.lastDay",
+          "old": null,
+          "new": "2027-06-09",
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "JUNE | 2027 9: Early Dismissal - Last Day of School",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-07]",
+          "old": null,
+          "new": {
+            "date": "2026-09-07",
+            "name": "Labor Day"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "SEPTEMBER | 2026 ... 7: School & Admin Offices Closed - Labor Day",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-21]",
+          "old": null,
+          "new": {
+            "date": "2026-09-21",
+            "name": "Yom Kippur"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "21: School & Admin Offices Closed - Yom Kippur",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-09]",
+          "old": null,
+          "new": {
+            "date": "2026-10-09",
+            "name": "Staff professional development"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "OCTOBER | 2026 9: School Closed- Staff PD",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-12]",
+          "old": null,
+          "new": {
+            "date": "2026-10-12",
+            "name": "Indigenous Peoples’ Day / Columbus Day"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "12: School & Admin Offices Closed - Indigenous People's Day / Columbus Day",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-02]",
+          "old": null,
+          "new": {
+            "date": "2026-11-02",
+            "name": "Staff professional development"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "NOVEMBER | 2026 2: School Closed- Staff PD",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-03]",
+          "old": null,
+          "new": {
+            "date": "2026-11-03",
+            "name": "Election Day"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "3: School & Admin Offices Closed - Election Day",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-11]",
+          "old": null,
+          "new": {
+            "date": "2026-11-11",
+            "name": "Veterans Day"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "11: School & Admin Offices Closed - Veterans Day",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-25]",
+          "old": null,
+          "new": {
+            "date": "2026-11-25",
+            "end": "2026-11-27",
+            "name": "Thanksgiving break"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "25-27: School & Admin Offices Closed - Thanksgiving Break",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-23]",
+          "old": null,
+          "new": {
+            "date": "2026-12-23",
+            "end": "2027-01-01",
+            "name": "Winter break"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "23-25: School & Admin Offices Closed - Winter Break 28-30: School Closed - Winter Break 31: School & Admin Offices Closed - Winter Break 1: School & Admin Offices Closed - New Year's Day",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-15]",
+          "old": null,
+          "new": {
+            "date": "2027-01-15",
+            "name": "Staff professional development"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "15: School Closed - Staff PD",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-18]",
+          "old": null,
+          "new": {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "18: School & Admin Offices Closed- Martin Luther King Jr. Day",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-12]",
+          "old": null,
+          "new": {
+            "date": "2027-02-12",
+            "name": "Staff professional development"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "12: School Closed - Staff PD",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-15]",
+          "old": null,
+          "new": {
+            "date": "2027-02-15",
+            "name": "Presidents’ Day"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "15: School & Admin Offices Closed - President's Day",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-10]",
+          "old": null,
+          "new": {
+            "date": "2027-03-10",
+            "name": "Eid al-Fitr"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "10: School & Admin Offices Closed - Eid al-Fitr",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-22]",
+          "old": null,
+          "new": {
+            "date": "2027-03-22",
+            "end": "2027-03-26",
+            "name": "Spring break"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "22-24: School Closed - Spring Break 25-26: School & Admin Offices Closed - Spring Break",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-29]",
+          "old": null,
+          "new": {
+            "date": "2027-03-29",
+            "name": "Closed (the calendar marks this day tentative)"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "29*: Tentative School & Admin Offices Closed",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-17]",
+          "old": null,
+          "new": {
+            "date": "2027-05-17",
+            "name": "Eid al-Adha"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "17: School & Admin Offices Closed - Eid-al-Adha",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-18]",
+          "old": null,
+          "new": {
+            "date": "2027-05-18",
+            "name": "Election Day"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "18: School & Admin Offices Closed - Election Day",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-31]",
+          "old": null,
+          "new": {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          "source": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view",
+          "quote": "31: School & Admin Offices Closed - Memorial Day",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "New Foundations runs its own aftercare, Paw Pals, for grades K to 5 in the K-8 building: dismissal to 5:30 pm, Monday to Friday, including half days, for $250 a month. Kindergartners and children who aren’t eligible for the yellow bus get first places, and the school keeps a waiting list. It has a listing here.",
+            "The school also runs Morning CARES from 6:45 to 7:15 am at $5 a day, with drop-off at the Torresdale Avenue gate.",
+            "Paw Pals follows the school’s own calendar, and is also closed the day before Thanksgiving break, winter break and spring break, and on the last day of school. New Foundations keeps its own calendar, which differs from the District’s, with its own staff days and closings for Eid al-Fitr and Eid al-Adha. The days off on this page come from its calendar; the days-off planner goes by the District’s.",
+            "Middle-school teams (grades 5 to 8) are run by the school’s athletics department and need a PIAA physical before tryouts.",
+            "The City’s after-school locator lists nothing at this address this year. Ask the office who else picks up here.",
+            "If you know a program that serves New Foundations and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "Our enrollment plan is $250/month and includes aftercare, with a snack, Mon-Friday from dismissal-5:30pm (including half days).",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "New Foundations runs its own aftercare, Paw Pals, for grades K to 5 in the K-8 building: dismissal to 5:30 pm, Monday to Friday, including half days, for $250 a month. Kindergartners and children who aren’t eligible for the yellow bus get first places, and the school keeps a waiting list. It has a listing here.",
+            "The school also runs Morning CARES from 6:45 to 7:15 am at $5 a day, with drop-off at the Torresdale Avenue gate.",
+            "Paw Pals follows the school’s own calendar, and is also closed the day before Thanksgiving break, winter break and spring break, and on the last day of school. New Foundations keeps its own calendar, which differs from the District’s, with its own staff days and closings for Eid al-Fitr and Eid al-Adha. The days off on this page come from its calendar; the days-off planner goes by the District’s.",
+            "Middle-school teams (grades 5 to 8) are run by the school’s athletics department and need a PIAA physical before tryouts.",
+            "The City’s after-school locator lists nothing at this address this year. Ask the office who else picks up here.",
+            "If you know a program that serves New Foundations and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "Students who are in Kindergarten will have enrollment priority as they are not yellow bus eligible. As well as students in grades 1-5 who are not yellow bus eligible. To apply, you will first fill out the New Foundations Request for Aftercare.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "New Foundations runs its own aftercare, Paw Pals, for grades K to 5 in the K-8 building: dismissal to 5:30 pm, Monday to Friday, including half days, for $250 a month. Kindergartners and children who aren’t eligible for the yellow bus get first places, and the school keeps a waiting list. It has a listing here.",
+            "The school also runs Morning CARES from 6:45 to 7:15 am at $5 a day, with drop-off at the Torresdale Avenue gate.",
+            "Paw Pals follows the school’s own calendar, and is also closed the day before Thanksgiving break, winter break and spring break, and on the last day of school. New Foundations keeps its own calendar, which differs from the District’s, with its own staff days and closings for Eid al-Fitr and Eid al-Adha. The days off on this page come from its calendar; the days-off planner goes by the District’s.",
+            "Middle-school teams (grades 5 to 8) are run by the school’s athletics department and need a PIAA physical before tryouts.",
+            "The City’s after-school locator lists nothing at this address this year. Ask the office who else picks up here.",
+            "If you know a program that serves New Foundations and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.newfoundations.org/morning-cares",
+          "quote": "Morning CARES will be available from 6:45AM to 7:15AM daily. Students can be dropped off at our Torresdale Avenue gate",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "New Foundations runs its own aftercare, Paw Pals, for grades K to 5 in the K-8 building: dismissal to 5:30 pm, Monday to Friday, including half days, for $250 a month. Kindergartners and children who aren’t eligible for the yellow bus get first places, and the school keeps a waiting list. It has a listing here.",
+            "The school also runs Morning CARES from 6:45 to 7:15 am at $5 a day, with drop-off at the Torresdale Avenue gate.",
+            "Paw Pals follows the school’s own calendar, and is also closed the day before Thanksgiving break, winter break and spring break, and on the last day of school. New Foundations keeps its own calendar, which differs from the District’s, with its own staff days and closings for Eid al-Fitr and Eid al-Adha. The days off on this page come from its calendar; the days-off planner goes by the District’s.",
+            "Middle-school teams (grades 5 to 8) are run by the school’s athletics department and need a PIAA physical before tryouts.",
+            "The City’s after-school locator lists nothing at this address this year. Ask the office who else picks up here.",
+            "If you know a program that serves New Foundations and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.newfoundations.org/morning-cares",
+          "quote": "The cost of Morning CARES is $5/day per child.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "New Foundations runs its own aftercare, Paw Pals, for grades K to 5 in the K-8 building: dismissal to 5:30 pm, Monday to Friday, including half days, for $250 a month. Kindergartners and children who aren’t eligible for the yellow bus get first places, and the school keeps a waiting list. It has a listing here.",
+            "The school also runs Morning CARES from 6:45 to 7:15 am at $5 a day, with drop-off at the Torresdale Avenue gate.",
+            "Paw Pals follows the school’s own calendar, and is also closed the day before Thanksgiving break, winter break and spring break, and on the last day of school. New Foundations keeps its own calendar, which differs from the District’s, with its own staff days and closings for Eid al-Fitr and Eid al-Adha. The days off on this page come from its calendar; the days-off planner goes by the District’s.",
+            "Middle-school teams (grades 5 to 8) are run by the school’s athletics department and need a PIAA physical before tryouts.",
+            "The City’s after-school locator lists nothing at this address this year. Ask the office who else picks up here.",
+            "If you know a program that serves New Foundations and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "Please note: Paw Pals operates on the New Foundations school calendar. Aftercare will close for emergency and scheduled school closings. Paw Pals will also be closed the day before: Thanksgiving break, winter break, spring break, and the last day of school.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "New Foundations runs its own aftercare, Paw Pals, for grades K to 5 in the K-8 building: dismissal to 5:30 pm, Monday to Friday, including half days, for $250 a month. Kindergartners and children who aren’t eligible for the yellow bus get first places, and the school keeps a waiting list. It has a listing here.",
+            "The school also runs Morning CARES from 6:45 to 7:15 am at $5 a day, with drop-off at the Torresdale Avenue gate.",
+            "Paw Pals follows the school’s own calendar, and is also closed the day before Thanksgiving break, winter break and spring break, and on the last day of school. New Foundations keeps its own calendar, which differs from the District’s, with its own staff days and closings for Eid al-Fitr and Eid al-Adha. The days off on this page come from its calendar; the days-off planner goes by the District’s.",
+            "Middle-school teams (grades 5 to 8) are run by the school’s athletics department and need a PIAA physical before tryouts.",
+            "The City’s after-school locator lists nothing at this address this year. Ask the office who else picks up here.",
+            "If you know a program that serves New Foundations and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:new-foundations",
+      "kind": "new-listing",
+      "listing": "p:new-foundations-paw-pals",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Paw Pals Aftercare at New Foundations",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "New Foundations is offering an in-house aftercare program to students in grades K-5 to further support our K-8 families beyond the school day. Students who participate in this program will socialize with friends, and enjoy a variety of games and activities.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "New Foundations Charter’s own aftercare for its K-5 students, with a snack, games and activities",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "New Foundations is offering an in-house aftercare program to students in grades K-5 to further support our K-8 families beyond the school day. Students who participate in this program will socialize with friends, and enjoy a variety of games and activities.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "aftercare"
+          ],
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "New Foundations is offering an in-house aftercare program to students in grades K-5 to further support our K-8 families beyond the school day. Students who participate in this program will socialize with friends, and enjoy a variety of games and activities.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "aftercare",
+            "after school",
+            "Paw Pals",
+            "New Foundations",
+            "NFCS",
+            "childcare",
+            "snack",
+            "Holmesburg"
+          ],
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "New Foundations is offering an in-house aftercare program to students in grades K-5 to further support our K-8 families beyond the school day. Students who participate in this program will socialize with friends, and enjoy a variety of games and activities.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "K-8 Campus 8001 Torresdale Ave Philadelphia, PA 19136 P: (215) 624-8100",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-5",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "New Foundations is offering an in-house aftercare program to students in grades K-5 to further support our K-8 families beyond the school day. Students who participate in this program will socialize with friends, and enjoy a variety of games and activities.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "For New Foundations students in grades K to 5",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "New Foundations is offering an in-house aftercare program to students in grades K-5 to further support our K-8 families beyond the school day. Students who participate in this program will socialize with friends, and enjoy a variety of games and activities.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Dismissal to 5:30 pm, Monday to Friday, including half days",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "Our enrollment plan is $250/month and includes aftercare, with a snack, Mon-Friday from dismissal-5:30pm (including half days).",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "days",
+          "old": null,
+          "new": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "Our enrollment plan is $250/month and includes aftercare, with a snack, Mon-Friday from dismissal-5:30pm (including half days).",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "pickupBy",
+          "old": null,
+          "new": "5:30 pm",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "Our enrollment plan is $250/month and includes aftercare, with a snack, Mon-Friday from dismissal-5:30pm (including half days).",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$250 a month, with a snack; a one-month deposit of $250 holds a place. The school doesn’t accept subsidies.",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "Our enrollment plan is $250/month and includes aftercare, with a snack, Mon-Friday from dismissal-5:30pm (including half days).",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$250 a month, with a snack; a one-month deposit of $250 holds a place. The school doesn’t accept subsidies.",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "families accepted into the program will be required to put down a one month deposit of $250 to hold their child's spot We currently do not accept any subsidies",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "Our enrollment plan is $250/month and includes aftercare, with a snack, Mon-Friday from dismissal-5:30pm (including half days).",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "rate",
+          "old": null,
+          "new": {
+            "per": "month",
+            "flat": 250
+          },
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "Our enrollment plan is $250/month and includes aftercare, with a snack, Mon-Friday from dismissal-5:30pm (including half days).",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-624-8100",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "K-8 Campus 8001 Torresdale Ave Philadelphia, PA 19136 P: (215) 624-8100",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "info@newfoundations.org",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "info@newfoundations.org",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.newfoundations.org/aftercare",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "New Foundations is offering an in-house aftercare program to students in grades K-5 to further support our K-8 families beyond the school day. Students who participate in this program will socialize with friends, and enjoy a variety of games and activities.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "register",
+          "old": null,
+          "new": {
+            "how": "online",
+            "url": "https://www.newfoundations.org/aftercare",
+            "note": "Fill in the school’s Request for Aftercare form from its aftercare page. Kindergartners and children who aren’t eligible for the yellow bus get first places; others may be waitlisted."
+          },
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "Students who are in Kindergarten will have enrollment priority as they are not yellow bus eligible. As well as students in grades 1-5 who are not yellow bus eligible. To apply, you will first fill out the New Foundations Request for Aftercare.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "From the school’s own page. Paw Pals follows New Foundations’ calendar, and is also closed the day before Thanksgiving, winter and spring breaks and on the last day of school.",
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "Please note: Paw Pals operates on the New Foundations school calendar. Aftercare will close for emergency and scheduled school closings. Paw Pals will also be closed the day before: Thanksgiving break, winter break, spring break, and the last day of school.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "sources",
+          "old": null,
+          "new": [
+            {
+              "label": "New Foundations: Paw Pals Aftercare Program",
+              "url": "https://www.newfoundations.org/aftercare"
+            }
+          ],
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "New Foundations is offering an in-house aftercare program to students in grades K-5 to further support our K-8 families beyond the school day. Students who participate in this program will socialize with friends, and enjoy a variety of games and activities.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "schools",
+          "old": null,
+          "new": {
+            "new-foundations": {
+              "relation": "onsite",
+              "checked": "2026-11-29"
+            }
+          },
+          "source": "https://www.newfoundations.org/aftercare",
+          "quote": "New Foundations is offering an in-house aftercare program to students in grades K-5 to further support our K-8 families beyond the school day. Students who participate in this program will socialize with friends, and enjoy a variety of games and activities.",
+          "read": "2026-11-29",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:new-foundations",
+      "kind": "new-listing",
+      "listing": "p:new-foundations-clubs",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "School teams",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Middle-school teams New Foundations names on its own athletics page: volleyball, soccer, cross country, basketball, cheerleading, bowling, softball, baseball and track",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Middle-school teams New Foundations names on its own athletics page: volleyball, soccer, cross country, basketball, cheerleading, bowling, softball, baseball and track",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "JV Girls Basketball (5th-6th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Middle-school teams New Foundations names on its own athletics page: volleyball, soccer, cross country, basketball, cheerleading, bowling, softball, baseball and track",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Boys and Girls Bowling (6th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "clubs",
+            "movement"
+          ],
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "sports",
+            "teams",
+            "volleyball",
+            "soccer",
+            "cross country",
+            "basketball",
+            "cheerleading",
+            "bowling",
+            "softball",
+            "baseball",
+            "track",
+            "New Foundations",
+            "NFCS",
+            "Bulldogs"
+          ],
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "sports",
+            "teams",
+            "volleyball",
+            "soccer",
+            "cross country",
+            "basketball",
+            "cheerleading",
+            "bowling",
+            "softball",
+            "baseball",
+            "track",
+            "New Foundations",
+            "NFCS",
+            "Bulldogs"
+          ],
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "JV Girls Basketball (5th-6th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "sports",
+            "teams",
+            "volleyball",
+            "soccer",
+            "cross country",
+            "basketball",
+            "cheerleading",
+            "bowling",
+            "softball",
+            "baseball",
+            "track",
+            "New Foundations",
+            "NFCS",
+            "Bulldogs"
+          ],
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Boys and Girls Bowling (6th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "K-8 Campus 8001 Torresdale Ave Philadelphia, PA 19136 P: (215) 624-8100",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "5-8",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "Grades 5 to 8; each team gives its own grades",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Not published; ask the school office",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not published",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "notPosted",
+          "old": null,
+          "new": [
+            "hours",
+            "cost"
+          ],
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-624-8100",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "K-8 Campus 8001 Torresdale Ave Philadelphia, PA 19136 P: (215) 624-8100",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.newfoundations.org/athletics",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "register",
+          "old": null,
+          "new": {
+            "how": "school",
+            "note": "Register on the school’s athletics page. A PIAA physical is needed before tryouts."
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "PIAA Physical Form",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "New Foundations’ athletics page lists these middle-school teams by season, in the Metropolitan Philadelphia Athletic Association, without practice days or times.",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "and Metropolitan Philadelphia Athletic Association (MPAA)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "New Foundations’ athletics page lists these middle-school teams by season, in the Metropolitan Philadelphia Athletic Association, without practice days or times.",
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "sources",
+          "old": null,
+          "new": [
+            {
+              "label": "New Foundations: Athletics",
+              "url": "https://www.newfoundations.org/athletics"
+            }
+          ],
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "schools",
+          "old": null,
+          "new": {
+            "new-foundations": {
+              "relation": "onsite",
+              "checked": "2026-11-29"
+            }
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Middle School Coed Volleyball (6th-8th) Coed Soccer (6th-8th) Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "schools",
+          "old": null,
+          "new": {
+            "new-foundations": {
+              "relation": "onsite",
+              "checked": "2026-11-29"
+            }
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "2026 New Foundations All rights reserved",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Coed Volleyball]",
+          "old": null,
+          "new": {
+            "name": "Coed Volleyball",
+            "what": "Coed Volleyball",
+            "grades": "6-8",
+            "when": "Fall",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Coed Volleyball (6th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Coed Soccer]",
+          "old": null,
+          "new": {
+            "name": "Coed Soccer",
+            "what": "Coed Soccer",
+            "grades": "6-8",
+            "when": "Fall",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Coed Soccer (6th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Cross Country]",
+          "old": null,
+          "new": {
+            "name": "Cross Country",
+            "what": "Cross Country",
+            "grades": "5-8",
+            "when": "Fall",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Boys and Girls Cross Country (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[JV Girls Basketball]",
+          "old": null,
+          "new": {
+            "name": "JV Girls Basketball",
+            "what": "JV Girls Basketball",
+            "grades": "5-6",
+            "when": "Winter",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "JV Girls Basketball (5th-6th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Varsity Girls Basketball]",
+          "old": null,
+          "new": {
+            "name": "Varsity Girls Basketball",
+            "what": "Varsity Girls Basketball",
+            "grades": "7-8",
+            "when": "Winter",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "V Girls Basketball (7th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[JV Boys Basketball]",
+          "old": null,
+          "new": {
+            "name": "JV Boys Basketball",
+            "what": "JV Boys Basketball",
+            "grades": "5-6",
+            "when": "Winter",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "JV Boys Basketball (5th-6th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Varsity Boys Basketball]",
+          "old": null,
+          "new": {
+            "name": "Varsity Boys Basketball",
+            "what": "Varsity Boys Basketball",
+            "grades": "7-8",
+            "when": "Winter",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "V Boys Basketball (7th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Cheerleading]",
+          "old": null,
+          "new": {
+            "name": "Cheerleading",
+            "what": "Cheerleading",
+            "grades": "5-8",
+            "when": "Winter",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Cheerleading (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Bowling]",
+          "old": null,
+          "new": {
+            "name": "Bowling",
+            "what": "Bowling",
+            "grades": "6-8",
+            "when": "Spring",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Boys and Girls Bowling (6th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Softball]",
+          "old": null,
+          "new": {
+            "name": "Softball",
+            "what": "Softball",
+            "grades": "6-8",
+            "when": "Spring",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Softball (6th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Baseball]",
+          "old": null,
+          "new": {
+            "name": "Baseball",
+            "what": "Baseball",
+            "grades": "6-8",
+            "when": "Spring",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Baseball (6th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Track]",
+          "old": null,
+          "new": {
+            "name": "Track",
+            "what": "Track",
+            "grades": "5-8",
+            "when": "Spring",
+            "tags": [
+              "movement"
+            ]
+          },
+          "source": "https://www.newfoundations.org/athletics",
+          "quote": "Boys and Girls Track (5th-8th)",
+          "read": "2026-11-29",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:new-foundations",
+      "kind": "news",
+      "listing": "n:2026-11-29|One more school: New Foundations",
+      "outcome": "held",
+      "fields": []
+    }
+  ]
+}

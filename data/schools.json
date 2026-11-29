@@ -3829,5 +3829,121 @@
       "Barry’s own site names its clubs (an early-morning homework club, girls’ flag football, intramural basketball, chess, a run club, tutoring and gardening) and partners that work with children, including Big Brothers Big Sisters’ Power Up, WePAC and two youth football teams. They are listed here as school clubs and partners.",
       "If you know a program that serves Barry and isn’t here, send it in and it goes on this page."
     ]
+  },
+  {
+    "id": "new-foundations",
+    "name": "New Foundations Charter School",
+    "shortName": "New Foundations",
+    "aliases": [
+      "New Foundations",
+      "New Foundations Charter",
+      "NFCS"
+    ],
+    "address": "8001 Torresdale Ave, Philadelphia, PA 19136",
+    "neighborhood": "Holmesburg",
+    "grades": "K-8",
+    "dismissal": "2:30 pm",
+    "dismissalNote": "the K-8 school day is 7:30 am to 2:30 pm, and 7:30 to 11:30 am on early-dismissal days",
+    "phone": "215-624-8100",
+    "website": "https://www.newfoundations.org/",
+    "calendar": {
+      "source": {
+        "label": "New Foundations 2026-2027 academic calendar",
+        "url": "https://drive.google.com/file/d/1KlxPRVDHG0OqiH-cQ9bwwgTp_jKEuLi3/view?usp=sharing"
+      },
+      "checked": "2026-11-29",
+      "lastDay": "2027-06-09",
+      "days": [
+        {
+          "date": "2026-09-07",
+          "name": "Labor Day"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Yom Kippur"
+        },
+        {
+          "date": "2026-10-09",
+          "name": "Staff professional development"
+        },
+        {
+          "date": "2026-10-12",
+          "name": "Indigenous Peoples’ Day / Columbus Day"
+        },
+        {
+          "date": "2026-11-02",
+          "name": "Staff professional development"
+        },
+        {
+          "date": "2026-11-03",
+          "name": "Election Day"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Veterans Day"
+        },
+        {
+          "date": "2026-11-25",
+          "end": "2026-11-27",
+          "name": "Thanksgiving break"
+        },
+        {
+          "date": "2026-12-23",
+          "end": "2027-01-01",
+          "name": "Winter break"
+        },
+        {
+          "date": "2027-01-15",
+          "name": "Staff professional development"
+        },
+        {
+          "date": "2027-01-18",
+          "name": "Martin Luther King Jr. Day"
+        },
+        {
+          "date": "2027-02-12",
+          "name": "Staff professional development"
+        },
+        {
+          "date": "2027-02-15",
+          "name": "Presidents’ Day"
+        },
+        {
+          "date": "2027-03-10",
+          "name": "Eid al-Fitr"
+        },
+        {
+          "date": "2027-03-22",
+          "end": "2027-03-26",
+          "name": "Spring break"
+        },
+        {
+          "date": "2027-03-29",
+          "name": "Closed (the calendar marks this day tentative)"
+        },
+        {
+          "date": "2027-05-17",
+          "name": "Eid al-Adha"
+        },
+        {
+          "date": "2027-05-18",
+          "name": "Election Day"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Memorial Day"
+        }
+      ]
+    },
+    "lastReviewed": "2026-11-29",
+    "added": "2026-11-29",
+    "notes": [
+      "New Foundations runs its own aftercare, Paw Pals, for grades K to 5 in the K-8 building: dismissal to 5:30 pm, Monday to Friday, including half days, for $250 a month. Kindergartners and children who aren’t eligible for the yellow bus get first places, and the school keeps a waiting list. It has a listing here.",
+      "The school also runs Morning CARES from 6:45 to 7:15 am at $5 a day, with drop-off at the Torresdale Avenue gate.",
+      "Paw Pals follows the school’s own calendar, and is also closed the day before Thanksgiving break, winter break and spring break, and on the last day of school. New Foundations keeps its own calendar, which differs from the District’s, with its own staff days and closings for Eid al-Fitr and Eid al-Adha. The days off on this page come from its calendar; the days-off planner goes by the District’s.",
+      "Middle-school teams (grades 5 to 8) are run by the school’s athletics department and need a PIAA physical before tryouts.",
+      "The City’s after-school locator lists nothing at this address this year. Ask the office who else picks up here.",
+      "If you know a program that serves New Foundations and isn’t here, send it in and it goes on this page."
+    ]
   }
 ]
