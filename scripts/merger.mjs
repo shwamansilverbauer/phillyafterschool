@@ -25,7 +25,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { gh, ghOk, eligible, CFG, READY, REPO } from './gate.mjs';
+import { gh, ghOk, eligible, CFG, READY, REPO, copyMain } from './gate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BOT = process.env.GATE_BOT || 'github-actions[bot]';   // who GitHub credits the gate's comment to
@@ -107,7 +107,7 @@ async function stage(dir) {
     // main's code, with the batch's data: the same stage the gate builds and tests in.
     fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
     if (batch.prs.length) {
-      for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts', 'tests']) if (fs.existsSync(path.join(ROOT, f))) fs.cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true });
+      copyMain(dir);
       fs.rmSync(path.join(dir, 'tests/.scratch'), { recursive: true, force: true });
       for (const f of CFG.allow) { const from = path.join(trial, f); if (fs.existsSync(from)) fs.copyFileSync(from, path.join(dir, f)); }
       git(['init', '-q'], dir); git(['add', '-A'], dir);   // the tests list the files a repository tracks
