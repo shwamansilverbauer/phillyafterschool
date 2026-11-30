@@ -23118,13 +23118,13 @@
         "url": "https://www.roxboroughchurch.org/roxyafterschool"
       }
     ],
-    "lastVerified": "2026-11-24",
+    "lastVerified": "2026-11-30",
     "pickupLists": [
       {
         "where": "Roxy After-School",
         "text": "Students are picked up each day from Shawmont Elementary and Green Woods Charter Schools and are taken back to Roxborough Church.",
         "url": "https://www.roxboroughchurch.org/roxyafterschool",
-        "read": "2026-11-24",
+        "read": "2026-11-30",
         "how": "fetch"
       }
     ],
@@ -23139,6 +23139,17 @@
           }
         ],
         "checked": "2026-11-24"
+      },
+      "green-woods": {
+        "relation": "pickup",
+        "note": "Roxborough Church’s own page says students are picked up each day from Green Woods Charter and taken back to the church, and lists Green Woods among its participating schools.",
+        "sources": [
+          {
+            "label": "Roxborough Church: Roxy After-School",
+            "url": "https://www.roxboroughchurch.org/roxyafterschool"
+          }
+        ],
+        "checked": "2026-11-30"
       }
     }
   },
@@ -25965,6 +25976,390 @@
           "movement"
         ],
         "roster": false
+      }
+    ]
+  },
+  {
+    "id": "baywaycares-northwood",
+    "name": "Baywaycares at Northwood",
+    "what": "Before- and after-school care that Northwood Academy Charter School names as one of its two care partners",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after care",
+      "before care",
+      "childcare",
+      "Baywaycares",
+      "BayWay Cares",
+      "Bayway",
+      "Northwood",
+      "Frankford"
+    ],
+    "address": "4621 Castor Ave",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-289-5606",
+    "email": "",
+    "website": "https://www.northwoodcs.org/",
+    "register": {
+      "how": "school",
+      "note": "Northwood’s handbook says to contact the provider or check the school’s website; ask the office (215-289-5606) how to reach Baywaycares."
+    },
+    "note": "Northwood’s 2026–27 handbook says the school partners with BayWay Cares and CORA Services for before- and after-school care for eligible families. It doesn’t say where Baywaycares’ care meets, who is eligible, or what it costs, and we couldn’t find a website for Baywaycares. The phone number is Northwood’s main office.",
+    "sources": [
+      {
+        "label": "Northwood 2026–27 student and parent handbook",
+        "url": "https://docs.google.com/document/d/1pOKdS912fVj19PajTgZx76Eg1EOQmfS7pXruLQ7wQ-Y/edit?usp=sharing"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "schools": {
+      "northwood": {
+        "relation": "onsite",
+        "note": "Northwood’s 2026–27 handbook names BayWay Cares, with CORA Services, for before- and after-school care. It doesn’t say whether the care meets in the building, so ask the office.",
+        "sources": [
+          {
+            "label": "Northwood 2026–27 student and parent handbook",
+            "url": "https://docs.google.com/document/d/1pOKdS912fVj19PajTgZx76Eg1EOQmfS7pXruLQ7wQ-Y/edit?usp=sharing"
+          }
+        ],
+        "checked": "2026-11-30"
+      }
+    }
+  },
+  {
+    "id": "green-woods-clubs",
+    "name": "After-school clubs and teams",
+    "what": "Green Woods Charter School’s own free after-school clubs for kindergarten to 8th grade, Monday to Thursday in three 10-week sessions, with Philadelphia Ballet’s Just Dance and a Settlement Music School piano class for middle schoolers, and middle-school sports teams",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "clubs",
+      "after school",
+      "free",
+      "arts and crafts",
+      "board games",
+      "choir",
+      "running",
+      "sewing",
+      "STEM",
+      "watercolor",
+      "debate",
+      "drama",
+      "yearbook",
+      "cheerleading",
+      "Philadelphia Ballet",
+      "Just Dance",
+      "dance",
+      "Settlement Music School",
+      "piano",
+      "soccer",
+      "volleyball",
+      "cross country",
+      "basketball",
+      "baseball",
+      "softball",
+      "golf",
+      "Green Woods"
+    ],
+    "address": "468 Domino Ln",
+    "grades": "K-8",
+    "gradeNote": "Each club names its grades; sports are for 5th to 8th grade",
+    "hours": "After school, Monday to Thursday, September 28, 2026 to May 14, 2027. Most clubs don’t post times; the Junior Running Club runs 3:30 to 4:30 pm.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+    ],
+    "daysNote": "Each club meets on one or two days.",
+    "cost": "Free",
+    "price": "free",
+    "phone": "215-482-6337",
+    "email": "",
+    "website": "https://www.greenwoodscharter.org/apps/pages/afterschoolactivities",
+    "register": {
+      "how": "school",
+      "note": "Green Woods sends club forms home in September; ask the office (215-482-6337) about sessions 2 and 3. Sports need a physical and two waivers before tryouts."
+    },
+    "note": "This comes from Green Woods’ own After-School Activities and After-School Sports pages. Sessions run September 28 to December 4, December 7 to February 26 and March 1 to May 14. Spots in Debate, Just Dance and Beginner Piano are limited, and the school picks by random drawing when more students sign up than there are places.",
+    "sources": [
+      {
+        "label": "Green Woods: After-School Activities",
+        "url": "https://www.greenwoodscharter.org/apps/pages/afterschoolactivities"
+      },
+      {
+        "label": "Green Woods: After-School Sports",
+        "url": "https://www.greenwoodscharter.org/apps/pages/afterschoolsports"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "schools": {
+      "green-woods": {
+        "relation": "onsite",
+        "checked": "2026-11-30"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Arts and Crafts Club",
+        "what": "Painting, gluing, cutting and seasonal crafts",
+        "days": [
+          "mon"
+        ],
+        "grades": "K-3",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Storybook STEM",
+        "what": "A storybook each week, then a hands-on STEM activity",
+        "days": [
+          "mon"
+        ],
+        "grades": "K-2",
+        "tags": [
+          "stem"
+        ]
+      },
+      {
+        "name": "Board Games",
+        "what": "Board, trivia, logic, card and memory games",
+        "days": [
+          "mon"
+        ],
+        "grades": "1-4",
+        "tags": [
+          "games"
+        ]
+      },
+      {
+        "name": "Watercolor Club",
+        "what": "Watercolor painting",
+        "days": [
+          "mon"
+        ],
+        "grades": "3-4",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Choir",
+        "what": "Singing in harmony and performing as a group",
+        "days": [
+          "wed"
+        ],
+        "grades": "3-4",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Sewing Club",
+        "what": "Plushies and simple accessories",
+        "days": [
+          "wed"
+        ],
+        "grades": "4",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Battle of the Books",
+        "what": "Reading teams training for the school’s reading competition",
+        "days": [
+          "wed"
+        ],
+        "grades": "3-5",
+        "tags": [
+          "academics"
+        ],
+        "when": "February to May",
+        "gradeNote": "3rd and 4th grade, and a 5th-grade team"
+      },
+      {
+        "name": "Junior Running Club",
+        "what": "Running games and stretches, working up to a mile in the fall and a 5K in the spring",
+        "days": [
+          "thu"
+        ],
+        "grades": "3-4",
+        "tags": [
+          "movement"
+        ],
+        "time": "3:30 to 4:30 pm"
+      },
+      {
+        "name": "STEM Club",
+        "what": "Engineering design challenges",
+        "days": [
+          "thu"
+        ],
+        "grades": "3-4",
+        "tags": [
+          "stem"
+        ]
+      },
+      {
+        "name": "Middle school choir",
+        "what": "Singing in harmony and performing as a group",
+        "days": [
+          "wed"
+        ],
+        "grades": "5-8",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Cheerleading",
+        "what": "Performs at home basketball games and school events",
+        "days": [
+          "thu"
+        ],
+        "grades": "5-8",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Debate Club",
+        "what": "Research, persuasive arguments and debates",
+        "days": [
+          "wed"
+        ],
+        "grades": "6-8",
+        "tags": [
+          "academics"
+        ],
+        "note": "Limited spots, for all three sessions"
+      },
+      {
+        "name": "Drama Club",
+        "what": "Acting and the school play",
+        "grades": "5-8",
+        "tags": [
+          "theater"
+        ],
+        "note": "For students trying out for a role in this year’s play"
+      },
+      {
+        "name": "Philadelphia Ballet Just Dance",
+        "what": "Philadelphia Ballet’s after-school program: ballet, jazz, Latin, African dance and hip-hop",
+        "days": [
+          "mon",
+          "wed"
+        ],
+        "grades": "5-8",
+        "tags": [
+          "movement"
+        ],
+        "note": "Limited spots, for all three sessions"
+      },
+      {
+        "name": "Settlement Music School Beginner Piano",
+        "what": "A group piano class with Settlement Music School",
+        "days": [
+          "tue"
+        ],
+        "grades": "6-8",
+        "tags": [
+          "music"
+        ],
+        "note": "Limited spots, for all three sessions"
+      },
+      {
+        "name": "Middle school sewing club",
+        "what": "Plushies and simple accessories",
+        "days": [
+          "wed"
+        ],
+        "grades": "5-6",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Middle school watercolor club",
+        "what": "Watercolor painting",
+        "days": [
+          "thu"
+        ],
+        "grades": "5-6",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Yearbook",
+        "what": "Photos at school events and yearbook design",
+        "days": [
+          "wed"
+        ],
+        "grades": "7-8",
+        "tags": [
+          "art"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Soccer and volleyball",
+        "what": "Coed teams",
+        "grades": "6-8",
+        "tags": [
+          "movement"
+        ],
+        "when": "Fall"
+      },
+      {
+        "name": "Cross country and running club",
+        "what": "JV for 5th and 6th grade, varsity for 7th and 8th",
+        "grades": "5-8",
+        "tags": [
+          "movement"
+        ],
+        "when": "Fall"
+      },
+      {
+        "name": "Basketball",
+        "what": "Boys’ and girls’ JV (5th and 6th grade) and varsity (7th and 8th grade) teams",
+        "grades": "5-8",
+        "tags": [
+          "movement"
+        ],
+        "when": "Winter"
+      },
+      {
+        "name": "Baseball and softball",
+        "what": "Varsity baseball and softball",
+        "grades": "7-8",
+        "tags": [
+          "movement"
+        ],
+        "when": "Spring"
+      },
+      {
+        "name": "Golf",
+        "what": "Golf",
+        "grades": "5-8",
+        "tags": [
+          "movement"
+        ],
+        "when": "Spring"
       }
     ]
   }
