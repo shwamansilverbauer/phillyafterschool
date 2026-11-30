@@ -286,5 +286,35 @@
     "how": "person",
     "why": "A plain fetch answered HTTP 403 on 2026-11-24.",
     "seen": "2026-11-24"
+  },
+  {
+    "match": "hisawyer.com/coco-academy",
+    "how": "person",
+    "why": "CoCo Academy’s Sawyer sign-up page answered HTTP 403 to the link sweep on 2026-11-30, so it is read by a person.",
+    "seen": "2026-11-30"
+  },
+  {
+    "match": "hisawyer.com/macguffin-theatre",
+    "how": "person",
+    "why": "MacGuffin Theatre’s Sawyer camp page answered HTTP 403 to the link sweep on 2026-11-30, so it is read by a person.",
+    "seen": "2026-11-30"
+  },
+  {
+    "match": "clients.mindbodyonline.com/classic/ws?studioid=5728353",
+    "how": "person",
+    "why": "Movemakers’ Mindbody sign-up pages answered HTTP 403 to the link sweep on 2026-11-30, so they are read by a person.",
+    "seen": "2026-11-30"
+  },
+  {
+    "match": "www.bravoenrollment.com",
+    "how": "person",
+    "why": "The ESF camps sign-up page answered HTTP 403 to the link sweep on 2026-11-30, so it is read by a person.",
+    "seen": "2026-11-30"
+  },
+  {
+    "match": "secure.harlemlacrosse.org",
+    "how": "person",
+    "why": "Harlem Lacrosse’s sign-up page answered HTTP 403 to the link sweep on 2026-11-30, so it is read by a person.",
+    "seen": "2026-11-30"
   }
 ]
