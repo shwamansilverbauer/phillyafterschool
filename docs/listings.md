@@ -505,7 +505,9 @@ from the pull request is run. Then `scripts/gate.mjs`:
    `--split`, a held review goes into no pull request at all: the run answers it `held`, and its words stay on the host.
 6. **Size.** No more than `limits` in `scripts/gate.config.json` for that kind of run.
 7. **Build and tests.** A second job builds and tests `main`'s code with the pull request's data, with a read-only
-   token. A note from the build that the change caused, or a failed test, holds it.
+   token. A note from the build that the change caused, or a failed test, holds it. "`main`'s code" is every file
+   `main` tracks except `evidence/` (`copyMain` in `scripts/gate.mjs`, which the hourly merge uses too), so a test that
+   reads the mailbox script, `docs/runs/` or the README finds them in the stage as it does in the pull request's own Test.
 
 It then posts one comment in plain words (what would publish, what is held, and why; replaced, never repeated, when the
 pull request changes) and adds the label `needs-josh` when anything is held. Its comment carries the commit it checked
