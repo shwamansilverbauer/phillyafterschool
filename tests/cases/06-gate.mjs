@@ -313,7 +313,7 @@ test('the gate in the workflow: shadow mode comments and labels and merges nothi
   const gateCli = (where, ...a) => run('node', [path.join(where, 'scripts/gate.mjs'), ...a], { cwd: where, env, encoding: 'utf8', maxBuffer: 64e6 });
   try {
     fs.mkdirSync(work);
-    for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
+    for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts', 'mail', 'README.md', '.gitignore']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
     // The test sets its own switch: the copied data/ carries whatever the live site's switch is (Josh turned it on Nov 29).
     fs.writeFileSync(path.join(work, 'data/autopilot.json'), JSON.stringify({ mode: 'shadow' }));
     execFileSync('git', ['init', '-q', '--bare', bare]);
@@ -344,6 +344,8 @@ test('the gate in the workflow: shadow mode comments and labels and merges nothi
     await gateCli(mainco, '--pr', '1', '--stage', stage);
     ok(fs.existsSync(path.join(stage, 'build.mjs')) && JSON.parse(fs.readFileSync(path.join(stage, 'data/programs.json'), 'utf8')).find(x => x.id === p.id).hours === p.hours, 'the stage has main’s code and the pull request’s data');
     ok(!fs.existsSync(path.join(stage, 'evidence')), 'nothing but the allowlisted data comes from the pull request');
+    const missing = sh(mainco, 'ls-files').split('\n').filter(f => f && !f.startsWith('evidence/') && !fs.existsSync(path.join(stage, f)));
+    eq(missing.join(', '), '', 'every file main tracks is in the stage, the mailbox script and the README among them, so the tests there can read them');
     let j = await gateCli(mainco, '--pr', '1', '--judge', stage, '--tests', 'passed', '--post');
     const v = JSON.parse(fs.readFileSync(path.join(stage, 'verdict.json'), 'utf8'));
     eq(v.verdict, 'publish', [...v.whole, ...v.items.flatMap(i => i.held)].join(' | '));

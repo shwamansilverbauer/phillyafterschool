@@ -64,6 +64,7 @@ test('the hourly merge: everything ready is laid on main together and merged at 
     fs.cpSync(path.join(ROOT, 'scripts'), path.join(work, 'scripts'), { recursive: true });
     writeJson('data/programs.json', [{ id: 'alpha', name: 'Alpha', hours: '3:00 to 6:00 pm' }, { id: 'beta', name: 'Beta', hours: '3:00 to 5:00 pm' }]);
     writeJson('data/autopilot.json', { mode: 'on' });
+    for (const [f, t] of [['mail/Code.gs', '// the mailbox script\n'], ['docs/runs/queue-run.md', '# The queue run\n'], ['README.md', '# Index\n']]) { fs.mkdirSync(path.dirname(path.join(work, f)), { recursive: true }); fs.writeFileSync(path.join(work, f), t); }
     execFileSync('git', ['init', '-q', '--bare', bare]);
     g('init', '-q', '-b', 'main'); g('add', '-A'); g('commit', '-q', '-m', 'main'); g('remote', 'add', 'origin', 'file://' + bare); g('push', '-q', 'origin', 'main');
     gh.main = g('rev-parse', 'HEAD');
@@ -98,6 +99,7 @@ test('the hourly merge: everything ready is laid on main together and merged at 
     const staged = JSON.parse(fs.readFileSync(path.join(stage, 'data/programs.json'), 'utf8'));
     eq(staged.find(x => x.id === 'alpha').hours, '3:00 to 6:30 pm', 'the stage has #1’s data'); eq(staged.find(x => x.id === 'beta').hours, '3:00 to 5:30 pm', 'and #2’s, together');
     ok(fs.existsSync(path.join(stage, 'scripts/merger.mjs')) && !fs.existsSync(path.join(stage, 'evidence')), 'main’s code and the data, nothing else');
+    ok(['mail/Code.gs', 'docs/runs/queue-run.md', 'README.md'].every(f => fs.existsSync(path.join(stage, f))), 'every file main tracks, not only a list of folders: the tests read the mailbox script, the runs’ prompts and the README');
     const why = n => (batch.dropped.find(d => d.n === n) || {});
     eq(why(3).act, 'wait'); includes(why(3).why, 'clashes with #1');
     eq(why(4).act, 'hold'); includes(why(4).why, 'scripts/gate.config.json');
