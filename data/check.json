@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 421,
-    "pagesNeedingABrowser": 77,
+    "pages": 440,
+    "pagesNeedingABrowser": 83,
     "pagesNeedingAPerson": 21,
-    "links": 406,
+    "links": 416,
     "pickupLinks": 135,
     "pickupOnAStoredList": 114,
     "pickupFromAThirdPartyList": 0,
@@ -3225,6 +3225,66 @@
       "school": "hartranft",
       "relation": "onsite",
       "checked": "2026-11-25"
+    },
+    {
+      "program": "ellwood-clubs",
+      "school": "ellwood",
+      "relation": "onsite",
+      "checked": "2026-11-26"
+    },
+    {
+      "program": "lamberton-clubs",
+      "school": "lamberton",
+      "relation": "onsite",
+      "checked": "2026-11-26"
+    },
+    {
+      "program": "legacy-oec",
+      "school": "oec",
+      "relation": "onsite",
+      "checked": "2026-11-26"
+    },
+    {
+      "program": "legacy-pennell",
+      "school": "pennell",
+      "relation": "onsite",
+      "checked": "2026-11-26"
+    },
+    {
+      "program": "mural-arts-lamberton",
+      "school": "lamberton",
+      "relation": "onsite",
+      "checked": "2026-11-26"
+    },
+    {
+      "program": "oec-clubs",
+      "school": "oec",
+      "relation": "onsite",
+      "checked": "2026-11-26"
+    },
+    {
+      "program": "pennell-clubs",
+      "school": "pennell",
+      "relation": "onsite",
+      "checked": "2026-11-26"
+    },
+    {
+      "program": "prince-hall-clubs",
+      "school": "prince-hall",
+      "relation": "onsite",
+      "checked": "2026-11-26"
+    },
+    {
+      "program": "right-at-school-prince-hall",
+      "school": "prince-hall",
+      "relation": "onsite",
+      "checked": "2026-11-26"
+    },
+    {
+      "program": "yalc-ellwood",
+      "school": "ellwood",
+      "relation": "onsite",
+      "checked": "2026-11-26"
     }
   ],
   "pages": [
@@ -3438,6 +3498,17 @@
         "girls-on-the-run",
         "nebinger-arts-partners",
         "zhang-sah"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://legacyyte.org/community-programs/after-school-program/",
+      "how": "fetch",
+      "programs": [
+        "legacy-champions-on-the-rise",
+        "legacy-mcclure",
+        "legacy-oec",
+        "legacy-pennell"
       ],
       "lists": []
     },
@@ -3773,21 +3844,21 @@
       "lists": []
     },
     {
+      "url": "https://lamberton.philasd.org/",
+      "how": "fetch",
+      "programs": [
+        "mural-arts-lamberton",
+        "lamberton-clubs"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://launchphilly.org/",
       "how": "person",
       "why": "A plain fetch answered HTTP 403 on 2026-11-24.",
       "programs": [
         "launch-philly-dick",
         "launch-philly-peirce"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://legacyyte.org/community-programs/after-school-program/",
-      "how": "fetch",
-      "programs": [
-        "legacy-champions-on-the-rise",
-        "legacy-mcclure"
       ],
       "lists": []
     },
@@ -3918,11 +3989,29 @@
       "lists": []
     },
     {
+      "url": "https://oec.philasd.org/",
+      "how": "fetch",
+      "programs": [
+        "legacy-oec",
+        "oec-clubs"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://olney.philasd.org/about-us/",
       "how": "fetch",
       "programs": [
         "harlem-lacrosse-olney",
         "cora-olney"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://princehall.philasd.org/",
+      "how": "fetch",
+      "programs": [
+        "right-at-school-prince-hall",
+        "prince-hall-clubs"
       ],
       "lists": []
     },
@@ -4548,6 +4637,14 @@
       "lists": []
     },
     {
+      "url": "https://ellwood.philasd.org/",
+      "how": "fetch",
+      "programs": [
+        "ellwood-clubs"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://evolvedancephilly.com/youth-programs",
       "how": "fetch",
       "programs": [
@@ -4878,6 +4975,22 @@
       "lists": []
     },
     {
+      "url": "https://legacyyte.org/ost-schools/overbrook-educational-center/",
+      "how": "fetch",
+      "programs": [
+        "legacy-oec"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://legacyyte.org/ost-schools/the-joseph-pennell-school/",
+      "how": "fetch",
+      "programs": [
+        "legacy-pennell"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://libwww.freelibrary.org/programs/leap/",
       "how": "person",
       "why": "A plain fetch answered HTTP 403 twice on 2026-11-01, so the page must not be read with a workaround; Josh checks it.",
@@ -5064,6 +5177,14 @@
       "lists": []
     },
     {
+      "url": "https://muralarts.org/programs/art-education/",
+      "how": "fetch",
+      "programs": [
+        "mural-arts-lamberton"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://mya.philasd.org/mya-sports/",
       "how": "fetch",
       "programs": [
@@ -5140,6 +5261,14 @@
       "how": "fetch",
       "programs": [
         "penn-alexander-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://pennell.philasd.org/",
+      "how": "fetch",
+      "programs": [
+        "pennell-clubs"
       ],
       "lists": []
     },
@@ -5888,6 +6017,22 @@
       "lists": []
     },
     {
+      "url": "https://www.cognitoforms.com/LegacyYouthTennisAndEducation1/OSTOEC20252026Application",
+      "how": "fetch",
+      "programs": [
+        "legacy-oec"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.cognitoforms.com/LegacyYouthTennisAndEducation1/OSTPennell20252026Application",
+      "how": "fetch",
+      "programs": [
+        "legacy-pennell"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://www.cognitoforms.com/SunriseOfPhiladelphia1/SchoolYear202627SunriseOfPhiladelphiaApplication",
       "how": "fetch",
       "programs": [
@@ -6341,6 +6486,24 @@
       "lists": []
     },
     {
+      "url": "https://www.phila.gov/ost/program-locator/?address=1800+Nedro+Ave&resource=ost_158",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "legacy-pennell"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phila.gov/ost/program-locator/?address=1800+Nedro+Ave&resource=ost_159",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "legacy-pennell"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://www.phila.gov/ost/program-locator/?address=1800+Snyder+Ave&resource=ost_24",
       "how": "browser",
       "why": "A JavaScript app: a plain fetch returns no listings.",
@@ -6634,6 +6797,42 @@
       "why": "A JavaScript app: a plain fetch returns no listings.",
       "programs": [
         "legacy-mcclure"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phila.gov/ost/program-locator/?address=6101+N+Gratz+St&resource=ost_235",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "right-at-school-prince-hall"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phila.gov/ost/program-locator/?address=6701+N+13th+St&resource=ost_283",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "yalc-ellwood"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phila.gov/ost/program-locator/?address=6722+Lansdowne+Ave&resource=ost_155",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "legacy-oec"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phila.gov/ost/program-locator/?address=6722+Lansdowne+Ave&resource=ost_156",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "legacy-oec"
       ],
       "lists": []
     },
@@ -6958,6 +7157,14 @@
       "lists": []
     },
     {
+      "url": "https://www.rightatschool.com/school/?school=prince-hall&district=pa-philadelphia-city&tab=2026-27-after-school",
+      "how": "fetch",
+      "programs": [
+        "right-at-school-prince-hall"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://www.roxboroughchurch.org/roxyafterschool",
       "how": "fetch",
       "programs": [
@@ -7135,6 +7342,22 @@
       "how": "fetch",
       "programs": [
         "xiente-moffet"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://yalcpa.org/",
+      "how": "fetch",
+      "programs": [
+        "yalc-ellwood"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://yalcpa.org/enroll-form/",
+      "how": "fetch",
+      "programs": [
+        "yalc-ellwood"
       ],
       "lists": []
     },

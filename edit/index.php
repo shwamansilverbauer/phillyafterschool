@@ -447,6 +447,11 @@ if (!edit_signed_in()) {
     <li><a href="../bregy/">Bregy page</a></li>
     <li><a href="../peirce/">Peirce page</a></li>
     <li><a href="../welsh/">Welsh page</a></li>
+    <li><a href="../oec/">OEC page</a></li>
+    <li><a href="../pennell/">Pennell page</a></li>
+    <li><a href="../prince-hall/">Prince Hall page</a></li>
+    <li><a href="../lamberton/">Lamberton page</a></li>
+    <li><a href="../ellwood/">Ellwood page</a></li>
     <li><a href="../hartranft/">Hartranft page</a></li>
     <li><a href="../barry/">Barry page</a></li>
     <li><a href="../types/">Program types</a></li>

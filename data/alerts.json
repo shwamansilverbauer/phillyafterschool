@@ -362,6 +362,26 @@
       "name": "Welsh"
     },
     {
+      "id": "oec",
+      "name": "OEC"
+    },
+    {
+      "id": "pennell",
+      "name": "Pennell"
+    },
+    {
+      "id": "prince-hall",
+      "name": "Prince Hall"
+    },
+    {
+      "id": "lamberton",
+      "name": "Lamberton"
+    },
+    {
+      "id": "ellwood",
+      "name": "Ellwood"
+    },
+    {
       "id": "hartranft",
       "name": "Hartranft"
     },
@@ -2312,6 +2332,76 @@
     {
       "id": "bayard-taylor-partners",
       "name": "School partners at Bayard Taylor",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "legacy-oec",
+      "name": "LEGACY Champions on the Rise at OEC",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "oec-clubs",
+      "name": "School clubs, teams and partners at OEC",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "legacy-pennell",
+      "name": "LEGACY Champions on the Rise at Pennell",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "pennell-clubs",
+      "name": "School clubs and partners at Pennell",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "right-at-school-prince-hall",
+      "name": "Right At School at Prince Hall",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "prince-hall-clubs",
+      "name": "School clubs and partners at Prince Hall",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "mural-arts-lamberton",
+      "name": "Mural Arts after school at Lamberton",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "lamberton-clubs",
+      "name": "School clubs and partners at Lamberton",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "yalc-ellwood",
+      "name": "Young Achievers Learning Center at Ellwood",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "ellwood-clubs",
+      "name": "School clubs at Ellwood",
       "parts": [
         "after"
       ]
