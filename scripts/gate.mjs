@@ -854,6 +854,22 @@ const mode = () => { const m = (parse(fs.readFileSync(path.join(ROOT, 'data/auto
 const output = (k, v) => { if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); };
 const filesAt = (ref, cwd) => Object.fromEntries(CFG.allow.map(f => [f, parse(gitShow(ref, f, cwd))]));
 
+// main's code for a stage (here and in scripts/merger.mjs): every file main tracks, because a test can read any of them
+// (the mailbox script, docs/runs/, the README, .gitignore). Only the evidence files stay out: they are runs' data, not code.
+// A fixed list of folders here once left out mail/ and docs/, and 13 tests failed in every stage while the PR's own Test passed.
+export function copyMain(dir) {
+  let files = null;
+  try { files = git(['ls-files', '-z']).split('\0').filter(Boolean); } catch { /* not a git checkout: the folders the build and tests need */ }
+  if (!files) { for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts', 'tests', 'mail', 'docs', 'README.md', 'CLAUDE.md', '.gitignore']) if (fs.existsSync(path.join(ROOT, f))) fs.cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true }); return; }
+  for (const f of files) {
+    if (f.startsWith(CFG.evidenceDir)) continue;
+    const from = path.join(ROOT, f);
+    if (!fs.existsSync(from)) continue;
+    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
+    fs.copyFileSync(from, path.join(dir, f));
+  }
+}
+
 async function prStage(n, dir) {
   const m = mode();
   if (m === 'off') { console.log('Autopilot is off (data/autopilot.json): nothing to do.'); output('skip', 'true'); return; }
@@ -863,7 +879,7 @@ async function prStage(n, dir) {
   for (let i = 0; i < 12 && pr.mergeable === null; i++) { await new Promise(r => setTimeout(r, 5000)); pr = await ghOk('GET', `/repos/${REPO}/pulls/${n}`); }
   const state = { pr: n, branch: pr.head.ref, head: pr.head.sha, mode: m, conflict: pr.mergeable === false };
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts', 'tests']) if (fs.existsSync(path.join(ROOT, f))) fs.cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true });
+  copyMain(dir);
   fs.rmSync(path.join(dir, 'tests/.scratch'), { recursive: true, force: true });
   if (!state.conflict) {
     git(['fetch', '--no-tags', '--depth=2', 'origin', `+refs/pull/${n}/merge:refs/gate/merge`]);
