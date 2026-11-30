@@ -314,6 +314,8 @@ test('the gate in the workflow: shadow mode comments and labels and merges nothi
   try {
     fs.mkdirSync(work);
     for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
+    // The test sets its own switch: the copied data/ carries whatever the live site's switch is (Josh turned it on Nov 29).
+    fs.writeFileSync(path.join(work, 'data/autopilot.json'), JSON.stringify({ mode: 'shadow' }));
     execFileSync('git', ['init', '-q', '--bare', bare]);
     const g0 = (...a) => execFileSync('git', a, { cwd: work, env, stdio: ['ignore', 'pipe', 'pipe'] });
     g0('init', '-q', '-b', 'main'); g0('add', '-A'); g0('commit', '-q', '-m', 'main'); g0('remote', 'add', 'origin', 'file://' + bare); g0('push', '-q', 'origin', 'main');
