@@ -4112,5 +4112,120 @@
       "Forrest’s own site names its clubs and partners: choir, a dance club, instrumental music, a cooking club and a running club, and partners that work with children: Settlement Music School, Girls on the Run, the Vetri Cooking Club and Philadelphia Youth Basketball. They are listed here as school clubs and partners; ask the office which meet after school.",
       "If you know a program that serves Forrest and isn’t here, send it in and it goes on this page."
     ]
+  },
+  {
+    "id": "webster",
+    "name": "John H. Webster School",
+    "shortName": "Webster",
+    "aliases": [
+      "John H. Webster",
+      "John Webster",
+      "Webster Elementary",
+      "Webster Elementary Community School",
+      "Webster School"
+    ],
+    "address": "3400 Frankford Ave, Philadelphia, PA 19134",
+    "neighborhood": "Kensington",
+    "grades": "K-5",
+    "dismissal": "2:09 pm",
+    "dismissalNote": "Webster’s bell schedule runs 7:30 am to 2:09 pm, with morning entry and breakfast from 7:30 to 7:45",
+    "phone": "215-400-7170",
+    "website": "https://webster.philasd.org/",
+    "lastReviewed": "2026-12-01",
+    "added": "2026-12-01",
+    "notes": [
+      "Early Life Academy runs free after care inside Webster, 2:00 to 6:00 pm on school days, according to the City’s program locator, and its own page lists John H. Webster School among the schools it serves. The City also lists a free Early Life Academy winter mini camp at Webster, December 23 to 30.",
+      "Webster’s own Students page lists soccer and basketball as after-school clubs and says more are coming. It gives no days or times, so ask the office.",
+      "Webster’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days, and whether Early Life Academy picks up earlier on those days.",
+      "If you know a program that serves Webster and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
+    "id": "hostos",
+    "name": "Eugenio Maria de Hostos Charter School",
+    "shortName": "Hostos",
+    "aliases": [
+      "Eugenio Maria de Hostos",
+      "Hostos Charter",
+      "Hostos Charter School",
+      "de Hostos",
+      "Eugenio María de Hostos Charter School"
+    ],
+    "address": "6301 N 2nd St, Philadelphia, PA 19120",
+    "neighborhood": "Olney",
+    "grades": "K-8",
+    "dismissalNote": "Hostos’s site doesn’t post its daily dismissal time; on its early-dismissal days students leave at 1 pm",
+    "phone": "215-268-3102",
+    "website": "https://hostoscharter.org/",
+    "lastReviewed": "2026-12-01",
+    "added": "2026-12-01",
+    "notes": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+    ],
+    "calendar": {
+      "source": {
+        "label": "Hostos 2026–27 academic calendar",
+        "url": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true"
+      },
+      "checked": "2026-12-01",
+      "lastDay": "2027-06-04",
+      "days": [
+        {
+          "date": "2026-09-07",
+          "name": "Labor Day"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Grito de Lares (observed)"
+        },
+        {
+          "date": "2026-10-05",
+          "name": "Staff professional learning"
+        },
+        {
+          "date": "2026-10-12",
+          "name": "Indigenous Peoples’ Day / Día de la Raza"
+        },
+        {
+          "date": "2026-11-23",
+          "end": "2026-11-27",
+          "name": "Fall break"
+        },
+        {
+          "date": "2026-12-21",
+          "end": "2027-01-06",
+          "name": "Winter break"
+        },
+        {
+          "date": "2027-01-18",
+          "name": "Martin Luther King Jr. Day"
+        },
+        {
+          "date": "2027-02-08",
+          "name": "Staff professional learning"
+        },
+        {
+          "date": "2027-02-15",
+          "name": "Presidents’ Day"
+        },
+        {
+          "date": "2027-03-26",
+          "end": "2027-04-02",
+          "name": "Spring break"
+        },
+        {
+          "date": "2027-04-12",
+          "name": "Staff professional learning"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Memorial Day"
+        }
+      ]
+    }
   }
 ]

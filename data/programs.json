@@ -14484,6 +14484,150 @@
     }
   },
   {
+    "id": "ela-webster",
+    "name": "Early Life Academy at Webster",
+    "what": "Free after care inside Webster, with a meal and club-based enrichment",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "clubs",
+      "STEM",
+      "Early Life Academy",
+      "ELA",
+      "EDEY",
+      "Webster",
+      "Kensington"
+    ],
+    "address": "3400 Frankford Ave",
+    "grades": "K-5",
+    "gradeNote": "Kindergarten to 5th grade, according to the City’s listing",
+    "hours": "2:00–6:00 pm, Monday to Friday, September 1, 2026 to June 9, 2027, according to the City’s listing.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "6:00 pm",
+    "cost": "Free",
+    "price": "free",
+    "phone": "215-992-2162",
+    "email": "",
+    "website": "https://www.earlylifeacademy.org/school-age-program",
+    "register": {
+      "how": "online",
+      "url": "https://schools.procareconnect.com/form/4077cbcf-e34b-498d-b2ad-dde9b36ba7d6",
+      "label": "Register",
+      "note": "The City’s listing links this sign-up form and says registration is required. Early Life Academy’s own page asks families to fill in its online registration form first, then a paper application once the child is accepted."
+    },
+    "note": "The hours and dates come from the City’s program locator, which says the program is free, provides meals and no transportation, and runs in 8 to 12 week club sessions that end in a showcase for families. Early Life Academy’s own page lists Webster among the schools it serves and says it follows the District’s closings and holidays. The City also lists a free Early Life Academy winter mini camp at Webster, December 23 to 30.",
+    "sources": [
+      {
+        "label": "Early Life Academy: schools we serve",
+        "url": "https://www.earlylifeacademy.org/schools-we-serve"
+      },
+      {
+        "label": "Early Life Academy: school age program",
+        "url": "https://www.earlylifeacademy.org/school-age-program"
+      },
+      {
+        "label": "City program locator: ELA at Webster EDEY",
+        "url": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88"
+      },
+      {
+        "label": "City program locator: ELA Youth @ Webster Winter Mini Camp",
+        "url": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_89"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "webster": {
+        "relation": "onsite",
+        "note": "Early Life Academy’s own page lists John H. Webster School, 3400 Frankford Ave, among the schools it serves, and the City’s program locator lists its after care at the school.",
+        "sources": [
+          {
+            "label": "Early Life Academy: schools we serve",
+            "url": "https://www.earlylifeacademy.org/schools-we-serve"
+          },
+          {
+            "label": "City program locator: ELA at Webster EDEY",
+            "url": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88"
+          }
+        ],
+        "checked": "2026-12-01"
+      }
+    }
+  },
+  {
+    "id": "webster-clubs",
+    "name": "After-school clubs",
+    "what": "After-school clubs John H. Webster School lists on its own site: soccer and basketball",
+    "types": [
+      "clubs",
+      "movement"
+    ],
+    "keywords": [
+      "soccer",
+      "basketball",
+      "sports",
+      "clubs",
+      "Webster"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-7170",
+    "email": "",
+    "website": "https://webster.philasd.org/students/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-7170)."
+    },
+    "note": "Webster’s own Students page lists soccer and basketball under “Afterschool Clubs” and says more are coming soon. It gives no days, times or grades, so ask the office.",
+    "sources": [
+      {
+        "label": "John H. Webster School: Students",
+        "url": "https://webster.philasd.org/students/"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "webster": {
+        "relation": "onsite",
+        "checked": "2026-12-01"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Soccer",
+        "what": "Soccer, listed as an after-school club",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Basketball",
+        "what": "Basketball, listed as an after-school club",
+        "tags": [
+          "movement"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bgc-stephen-girard",
     "name": "Boys & Girls Club at Stephen Girard",
     "what": "A Boys & Girls Clubs of Philadelphia school extension site inside Stephen Girard",
@@ -18360,6 +18504,198 @@
         "checked": "2026-11-18"
       }
     }
+  },
+  {
+    "id": "aspira-hostos",
+    "name": "Hostos After School Program (ASPIRA)",
+    "what": "Free after-school program inside Hostos, run with ASPIRA of PA: academic enrichment, homework help, counseling and social activities, with a hot meal",
+    "types": [
+      "aftercare",
+      "academics"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "homework",
+      "ASPIRA",
+      "After School Success Center",
+      "CHP Schools",
+      "Hostos",
+      "Olney"
+    ],
+    "address": "6301 N 2nd St",
+    "grades": "K-8",
+    "gradeNote": "Hostos students; ASPIRA’s page describes its program for kindergarten to 5th grade and for 6th to 8th grade",
+    "hours": "Three hours a day after dismissal, according to Hostos’s page. Neither page gives clock times, so ask when pickup ends.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "cost": "Free. Hostos’s page says the program is at no cost to families.",
+    "price": "free",
+    "phone": "215-455-1300",
+    "email": "",
+    "website": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+    "register": {
+      "how": "online",
+      "url": "https://www.aspirapa.org/apps/form/form.ASPIOP.vmaJYtb.Ya_",
+      "label": "Apply",
+      "note": "ASPIRA’s page links this application and says it is accepting applications only from families whose children attend CHP Schools."
+    },
+    "notPosted": [
+      "hours"
+    ],
+    "note": "Hostos’s own page says ASPIRA of PA’s After School Success Center at Hostos serves over 150 students for 38 weeks, three hours a day, five days a week, at no cost to families; the page isn’t dated. ASPIRA’s own page describes its after-school program and a daily hot meal and snack, but doesn’t name the schools where it meets, so ask either one before counting on it.",
+    "sources": [
+      {
+        "label": "Hostos Charter: Hostos After School Program",
+        "url": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612"
+      },
+      {
+        "label": "ASPIRA of Pennsylvania: After-School Program",
+        "url": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "hostos": {
+        "relation": "onsite",
+        "note": "Hostos’s own site describes ASPIRA of PA’s After School Success Center at Hostos Charter.",
+        "sources": [
+          {
+            "label": "Hostos Charter: Hostos After School Program",
+            "url": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612"
+          }
+        ],
+        "checked": "2026-12-01"
+      }
+    }
+  },
+  {
+    "id": "hostos-clubs",
+    "name": "After-school sports clubs",
+    "what": "Intramural after-school sports clubs Hostos lists on its athletics site, by season",
+    "types": [
+      "clubs",
+      "movement"
+    ],
+    "keywords": [
+      "sports",
+      "flag football",
+      "cheer",
+      "golf",
+      "soccer",
+      "esports",
+      "basketball",
+      "ultimate frisbee",
+      "jiu jitsu",
+      "Feliz Filadelfia",
+      "Street Soccer USA",
+      "Hostos"
+    ],
+    "address": "",
+    "grades": "K-8",
+    "gradeNote": "Each club lists its own grades",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost"
+    ],
+    "phone": "215-268-3102",
+    "email": "",
+    "website": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+    "register": {
+      "how": "school",
+      "note": "The athletics site says students must be registered on Final Forms; ask the office (215-268-3102)."
+    },
+    "note": "Hostos’s athletics site lists these intramural after-school sports clubs, run through school programs and outside partnerships, and says a club runs only when at least 15 students register. It gives no days or times for most clubs, so ask the office.",
+    "sources": [
+      {
+        "label": "Hostos Athletics: Sports Clubs",
+        "url": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "hostos": {
+        "relation": "onsite",
+        "checked": "2026-12-01"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Flag Football",
+        "grades": "3-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Cheer Club",
+        "grades": "3-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Golf",
+        "grades": "4-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Indoor Soccer",
+        "what": "In partnership with Feliz Filadelfia and Street Soccer USA",
+        "grades": "K-8",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Esports",
+        "grades": "5-8",
+        "when": "Winter",
+        "status": "Coming soon",
+        "tags": [
+          "stem"
+        ]
+      },
+      {
+        "name": "Basketball",
+        "grades": "3-8",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Ultimate Frisbee",
+        "grades": "3-7",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Jiu Jitsu",
+        "grades": "5-6",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      }
+    ]
   },
   {
     "id": "esperanza-elementary-clubs",
