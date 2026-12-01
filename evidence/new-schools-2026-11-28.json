@@ -3057,6 +3057,3323 @@
      "how": "fetch"
     }
    ]
+  },
+  {
+   "item": "school:key",
+   "kind": "link",
+   "listing": "p:girls-on-the-run",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "schools.key.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "quote": "For the last several years, Key school has participated in our local Girls on the Run Philadelphia chapter.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.key.note",
+     "old": null,
+     "new": "Key’s own site says the school has taken part in Girls on the Run for several years, and a recent post covers the team’s 5K at the Navy Yard. Key isn’t on GOTR’s list of team sites for this fall, so ask the school which season it runs.",
+     "source": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "quote": "For the last several years, Key school has participated in our local Girls on the Run Philadelphia chapter.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.key.note",
+     "old": null,
+     "new": "Key’s own site says the school has taken part in Girls on the Run for several years, and a recent post covers the team’s 5K at the Navy Yard. Key isn’t on GOTR’s list of team sites for this fall, so ask the school which season it runs.",
+     "source": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "quote": "It was an absolutely beautiful day Sunday morning for a 5K run at the Navy Yard",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.key.sources[https://key.philasd.org/2026/06/01/girls-on-the-run-2026/].label",
+     "old": null,
+     "new": "Key School: Girls on the Run 2026",
+     "source": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "quote": "For the last several years, Key school has participated in our local Girls on the Run Philadelphia chapter.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.key.sources[https://key.philasd.org/2026/06/01/girls-on-the-run-2026/].url",
+     "old": null,
+     "new": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "source": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "quote": "For the last several years, Key school has participated in our local Girls on the Run Philadelphia chapter.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.key.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "quote": "© Francis Scott Key School 2230 S. 8th Street",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.key.note",
+     "old": null,
+     "new": "Key’s own site says the school has taken part in Girls on the Run for several years, and a recent post covers the team’s 5K at the Navy Yard. Key isn’t on GOTR’s list of team sites for this fall, so ask the school which season it runs.",
+     "source": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "quote": "© Francis Scott Key School 2230 S. 8th Street",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.key.sources[https://key.philasd.org/2026/06/01/girls-on-the-run-2026/].label",
+     "old": null,
+     "new": "Key School: Girls on the Run 2026",
+     "source": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "quote": "© Francis Scott Key School 2230 S. 8th Street",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.key.sources[https://key.philasd.org/2026/06/01/girls-on-the-run-2026/].url",
+     "old": null,
+     "new": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "source": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "quote": "© Francis Scott Key School 2230 S. 8th Street",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:key",
+   "kind": "new-listing",
+   "listing": "p:sunrise-key",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Sunrise of Philadelphia at Key",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Sunrise @ Key OST",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Free after-school program inside Key: small-group academic support, snacks, STEM and social-emotional learning",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Our school year program offers students the opportunity to receive small-group academic support, daily snacks, and the opportunity to participate in STEM and social emotional learning activities.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "aftercare"
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Sunrise @ Key OST",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "aftercare",
+      "after school",
+      "free",
+      "homework help",
+      "STEM",
+      "Sunrise",
+      "OST",
+      "Key",
+      "South Philadelphia"
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Sunrise @ Key OST",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "2230 S 8th St",
+     "source": "https://key.philasd.org/",
+     "quote": "2230 S. 8th Street Philadelphia PA 19148 call us at 215-400-8250 Grades: K-6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-6",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Grades: K, 1, 2, 3, 4, 5, 6 Costs: Free",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Key students, kindergarten to 6th grade, according to the City’s listing",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Grades: K, 1, 2, 3, 4, 5, 6 Costs: Free",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "3:30–5:45 pm, Monday to Friday, September 1, 2026 to June 8, 2027, according to the City’s listing.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "days",
+     "old": null,
+     "new": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "daysNote",
+     "old": null,
+     "new": "Sunrise asks grades K–5 to attend at least 4 days a week, and grades 6–8 at least 3.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Students K-5 must attend at least 4 days per week Students 6th-8th must attend at least 3 days per week",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "pickupBy",
+     "old": null,
+     "new": "5:45 pm",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Free, per Sunrise and the City’s listing.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Free, per Sunrise and the City’s listing.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Grades: K, 1, 2, 3, 4, 5, 6 Costs: Free",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "free",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "free",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Grades: K, 1, 2, 3, 4, 5, 6 Costs: Free",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "267-294-3119",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Activity Phone: (267) 294-3119",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "Info@sunriseofphila.org",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Email: Info@sunriseofphila.org",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/school-year",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Sunrise @ Key OST",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "online",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Registration: Registration required, Program only open to students attending this school",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "register.url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/services-8",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "The City’s listing says registration is required and the program is open only to Key students. Use Sunrise’s application and choose Key.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Registration: Registration required, Program only open to students attending this school",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The hours and dates come from the City’s program locator, which says the program is free, provides healthy snacks and no transportation. Sunrise’s own site lists Francis Scott Key Elementary School among its sites, with this phone number, and says its programs run on all open school days through June 8.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Transportation: No Transportation Provided Meals: Healthy snacks provided",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The hours and dates come from the City’s program locator, which says the program is free, provides healthy snacks and no transportation. Sunrise’s own site lists Francis Scott Key Elementary School among its sites, with this phone number, and says its programs run on all open school days through June 8.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Sunrise of Philadelphia is offered on all open school days unless otherwise noted. Programs will begin either Aug 31st or Sept. 1st depending on the school. The last day of programming is June 8th.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The hours and dates come from the City’s program locator, which says the program is free, provides healthy snacks and no transportation. Sunrise’s own site lists Francis Scott Key Elementary School among its sites, with this phone number, and says its programs run on all open school days through June 8.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Eliza B. Kirkbride School Francis Scott Key Elementary School",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/school-year].label",
+     "old": null,
+     "new": "Sunrise of Philadelphia: school year programs",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Sunrise @ Key OST",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/school-year].url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/school-year",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Sunrise @ Key OST",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/services-8].label",
+     "old": null,
+     "new": "Sunrise enrollment and program sites",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Sunrise @ Key OST",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.sunriseofphila.org/services-8].url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/services-8",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Sunrise @ Key OST",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244].label",
+     "old": null,
+     "new": "City program locator: Sunrise @ Key OST",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Registration: Registration required, Program only open to students attending this school",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244].url",
+     "old": null,
+     "new": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Registration: Registration required, Program only open to students attending this school",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "schools.key.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Eliza B. Kirkbride School Francis Scott Key Elementary School",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "schools.key.note",
+     "old": null,
+     "new": "Sunrise’s own site lists Francis Scott Key Elementary School, 2230 S 8th Street, among its sites, and the City’s program locator lists Sunrise’s after-school program at Key.",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Eliza B. Kirkbride School Francis Scott Key Elementary School",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "schools.key.sources[https://www.sunriseofphila.org/school-year].label",
+     "old": null,
+     "new": "Sunrise of Philadelphia: school year programs",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Eliza B. Kirkbride School Francis Scott Key Elementary School",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "schools.key.sources[https://www.sunriseofphila.org/school-year].url",
+     "old": null,
+     "new": "https://www.sunriseofphila.org/school-year",
+     "source": "https://www.sunriseofphila.org/school-year",
+     "quote": "Eliza B. Kirkbride School Francis Scott Key Elementary School",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "schools.key.sources[https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244].label",
+     "old": null,
+     "new": "City program locator: Sunrise @ Key OST",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Registration: Registration required, Program only open to students attending this school",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "schools.key.sources[https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244].url",
+     "old": null,
+     "new": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Registration: Registration required, Program only open to students attending this school",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "schools.key.note",
+     "old": null,
+     "new": "Sunrise’s own site lists Francis Scott Key Elementary School, 2230 S 8th Street, among its sites, and the City’s program locator lists Sunrise’s after-school program at Key.",
+     "source": "https://key.philasd.org/",
+     "quote": "2230 S. 8th Street Philadelphia PA 19148 call us at 215-400-8250 Grades: K-6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:webster",
+   "kind": "new-listing",
+   "listing": "p:ela-webster",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Early Life Academy at Webster",
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Free after care inside Webster, with a meal and club-based enrichment",
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "aftercare"
+     ],
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "aftercare",
+      "after school",
+      "free",
+      "clubs",
+      "STEM",
+      "Early Life Academy",
+      "ELA",
+      "EDEY",
+      "Webster",
+      "Kensington"
+     ],
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "3400 Frankford Ave",
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-5",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Kindergarten to 5th grade, according to the City’s listing",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "2:00–6:00 pm, Monday to Friday, September 1, 2026 to June 9, 2027, according to the City’s listing.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Wednesday, Jun 9, 2027 Days offered: M, Tu, W, Th, F Time offered: 2:00 PM - 6:00 PM",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "days",
+     "old": null,
+     "new": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Wednesday, Jun 9, 2027 Days offered: M, Tu, W, Th, F Time offered: 2:00 PM - 6:00 PM",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "pickupBy",
+     "old": null,
+     "new": "6:00 pm",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Wednesday, Jun 9, 2027 Days offered: M, Tu, W, Th, F Time offered: 2:00 PM - 6:00 PM",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Free",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "free",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "Grades: K, 1, 2, 3, 4, 5 Costs: Free",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-992-2162",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "Organization Phone: (215) 992-2162",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.earlylifeacademy.org/school-age-program",
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "online",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "ELA at Webster EDEY",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "register.url",
+     "old": null,
+     "new": "https://www.earlylifeacademy.org/school-age-program",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "ELA at Webster EDEY",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "register.label",
+     "old": null,
+     "new": "Register",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "ELA at Webster EDEY",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "The City’s listing says registration is required. Early Life Academy’s own page asks families to fill in its online registration form first, then a paper application once the child is accepted.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "ELA at Webster EDEY",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "The City’s listing says registration is required. Early Life Academy’s own page asks families to fill in its online registration form first, then a paper application once the child is accepted.",
+     "source": "https://www.earlylifeacademy.org/school-age-program",
+     "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The hours and dates come from the City’s program locator, which says the program is free, provides meals and no transportation, and runs in 8 to 12 week club sessions that end in a showcase for families. Early Life Academy’s own page lists Webster among the schools it serves and says it follows the District’s closings and holidays. The City also lists a free Early Life Academy winter mini camp at Webster from December 23 to December 30, 2026.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "Each 8–12 week club session builds real skills through hands-on projects, teamwork, and youth leadership roles, culminating in an Innovation Showcase",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The hours and dates come from the City’s program locator, which says the program is free, provides meals and no transportation, and runs in 8 to 12 week club sessions that end in a showcase for families. Early Life Academy’s own page lists Webster among the schools it serves and says it follows the District’s closings and holidays. The City also lists a free Early Life Academy winter mini camp at Webster from December 23 to December 30, 2026.",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_89",
+     "quote": "Program runs from: Wednesday, Dec 23, 2026 - Wednesday, Dec 30, 2026",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The hours and dates come from the City’s program locator, which says the program is free, provides meals and no transportation, and runs in 8 to 12 week club sessions that end in a showcase for families. Early Life Academy’s own page lists Webster among the schools it serves and says it follows the District’s closings and holidays. The City also lists a free Early Life Academy winter mini camp at Webster from December 23 to December 30, 2026.",
+     "source": "https://www.earlylifeacademy.org/school-age-program",
+     "quote": "Early Life Academy will operate according to the Philadelphia Public School District closings & holiday schedule.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.earlylifeacademy.org/schools-we-serve].label",
+     "old": null,
+     "new": "Early Life Academy: schools we serve",
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.earlylifeacademy.org/schools-we-serve].url",
+     "old": null,
+     "new": "https://www.earlylifeacademy.org/schools-we-serve",
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.earlylifeacademy.org/school-age-program].label",
+     "old": null,
+     "new": "Early Life Academy: school age program",
+     "source": "https://www.earlylifeacademy.org/school-age-program",
+     "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.earlylifeacademy.org/school-age-program].url",
+     "old": null,
+     "new": "https://www.earlylifeacademy.org/school-age-program",
+     "source": "https://www.earlylifeacademy.org/school-age-program",
+     "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88].label",
+     "old": null,
+     "new": "City program locator: ELA at Webster EDEY",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "ELA at Webster EDEY",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88].url",
+     "old": null,
+     "new": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "ELA at Webster EDEY",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_89].label",
+     "old": null,
+     "new": "City program locator: ELA Youth @ Webster Winter Mini Camp",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_89",
+     "quote": "Program runs from: Wednesday, Dec 23, 2026 - Wednesday, Dec 30, 2026",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_89].url",
+     "old": null,
+     "new": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_89",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_89",
+     "quote": "Program runs from: Wednesday, Dec 23, 2026 - Wednesday, Dec 30, 2026",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "schools.webster.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.webster.note",
+     "old": null,
+     "new": "Early Life Academy’s own page lists John H. Webster School, 3400 Frankford Ave, among the schools it serves, and the City’s program locator lists its after care at the school.",
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.webster.sources[https://www.earlylifeacademy.org/schools-we-serve].label",
+     "old": null,
+     "new": "Early Life Academy: schools we serve",
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.webster.sources[https://www.earlylifeacademy.org/schools-we-serve].url",
+     "old": null,
+     "new": "https://www.earlylifeacademy.org/schools-we-serve",
+     "source": "https://www.earlylifeacademy.org/schools-we-serve",
+     "quote": "John H. Webster School 3400 Frankford Ave, Philadelphia, PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.webster.sources[https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88].label",
+     "old": null,
+     "new": "City program locator: ELA at Webster EDEY",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "ELA at Webster EDEY",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "schools.webster.sources[https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88].url",
+     "old": null,
+     "new": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "ELA at Webster EDEY",
+     "read": "2026-12-01",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "school:webster",
+   "kind": "new-listing",
+   "listing": "p:webster-clubs",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "After-school clubs",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "After-school clubs John H. Webster School lists on its own site: soccer and basketball",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "clubs",
+      "movement"
+     ],
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "soccer",
+      "basketball",
+      "sports",
+      "clubs",
+      "Webster"
+     ],
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-7170",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "call us at 215-400-7170 Grades: K-5",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://webster.philasd.org/students/",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "school",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Ask the school office (215-400-7170).",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Webster’s own Students page lists soccer and basketball under “Afterschool Clubs” and says more are coming soon. It gives no days, times or grades, so ask the office.",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://webster.philasd.org/students/].label",
+     "old": null,
+     "new": "John H. Webster School: Students",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://webster.philasd.org/students/].url",
+     "old": null,
+     "new": "https://webster.philasd.org/students/",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.webster.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Soccer].name",
+     "old": null,
+     "new": "Soccer",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Soccer].what",
+     "old": null,
+     "new": "Soccer, listed as an after-school club",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Soccer].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Basketball].name",
+     "old": null,
+     "new": "Basketball",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Basketball].what",
+     "old": null,
+     "new": "Basketball, listed as an after-school club",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Basketball].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Ask the school office (215-400-7170).",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "© John H. Webster School 3400 Frankford Avenue Philadelphia PA 19134 call us at 215-400-7170",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.webster.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "© John H. Webster School 3400 Frankford Avenue Philadelphia PA 19134 call us at 215-400-7170",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:rhoads",
+   "kind": "new-listing",
+   "listing": "p:ace-rhoads",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Community Council ACE Program at Rhoads",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Community Council’s Artistic and Cultural Enrichment (ACE) program, which Rhoads’s own site lists among its community partnerships",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "aftercare",
+      "art"
+     ],
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "aftercare",
+      "after school",
+      "arts",
+      "Community Council",
+      "ACE",
+      "Artistic & Cultural Enrichment",
+      "Rhoads",
+      "West Philadelphia"
+     ],
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "4901 Parrish St",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-7680",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "215-400-7680",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.cchss.org/",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "school",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "215-400-7680",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Ask the Rhoads office (215-400-7680).",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "215-400-7680",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Rhoads’s own site lists ACE under its community partnerships, next to Safe Haven, without days, hours or grades. The City’s listings for this school year show Community Council’s ACE program at Locke and Martha Washington, not at Rhoads, so ask the office whether it runs at Rhoads this year.",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://rhoads.philasd.org/].label",
+     "old": null,
+     "new": "James Rhoads School: community partnerships",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://rhoads.philasd.org/].url",
+     "old": null,
+     "new": "https://rhoads.philasd.org/",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.rhoads.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "4901 Parrish St",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "© James Rhoads School 4901 Parrish Street Philadelphia, Pa 19139 call us at 215-400-7680",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.rhoads.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://rhoads.philasd.org/",
+     "quote": "© James Rhoads School 4901 Parrish Street Philadelphia, Pa 19139 call us at 215-400-7680",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:olney",
+   "kind": "new-listing",
+   "listing": "p:dance-exchange-olney",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Dance Exchange at Olney",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "A dance partner Olney Elementary’s own site lists among its partnerships",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "dance",
+      "Dance Exchange",
+      "Olney"
+     ],
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "5301 N Water St",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ask the school",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-3790",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "215-400-3790",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://olney.philasd.org/about-us/",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "school",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "215-400-3790",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Ask the Olney office (215-400-3790).",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "215-400-3790",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Olney’s own About Us page lists Dance Exchange among its partnerships (the page was last modified September 10, 2025). It doesn’t say what Dance Exchange runs, for which grades, or whether it meets after school, and gives no website for it, so ask the office.",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Olney’s own About Us page lists Dance Exchange among its partnerships (the page was last modified September 10, 2025). It doesn’t say what Dance Exchange runs, for which grades, or whether it meets after school, and gives no website for it, so ask the office.",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Last modified: September 10, 2025",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://olney.philasd.org/about-us/].label",
+     "old": null,
+     "new": "Olney Elementary School: About Us (Olney Partnerships)",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://olney.philasd.org/about-us/].url",
+     "old": null,
+     "new": "https://olney.philasd.org/about-us/",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.olney.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "5301 N Water St",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "© Olney Elementary School 5301 North Water Street Philadelphia, PA 19120 call us at 215-400-3790",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.olney.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "© Olney Elementary School 5301 North Water Street Philadelphia, PA 19120 call us at 215-400-3790",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:hostos",
+   "kind": "new-listing",
+   "listing": "p:aspira-hostos",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Hostos After School Program (ASPIRA)",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Free after-school program inside Hostos, run with ASPIRA of PA: academic enrichment, homework help, counseling and social activities, with a hot meal",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "the Hostos After School Program delivers academic enrichment, counseling, homework help, and social exercises",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Free after-school program inside Hostos, run with ASPIRA of PA: academic enrichment, homework help, counseling and social activities, with a hot meal",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "Hot meal and snack service daily",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "aftercare",
+      "academics"
+     ],
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "aftercare",
+      "after school",
+      "free",
+      "homework",
+      "ASPIRA",
+      "After School Success Center",
+      "CHP Schools",
+      "Hostos",
+      "Olney"
+     ],
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "6301 N 2nd St",
+     "source": "https://hostoscharter.org/",
+     "quote": "6301 N 2nd Street Philadelphia, PA 19120 Phone: (215) 268-3102",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-8",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407537&type=d&pREC_ID=1581568",
+     "quote": "Since 1998, Eugenio Maria de Hostos Charter School has been a stronghold of K-8 educational improvement and cultural enrichment in North Philadelphia.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Hostos students; ASPIRA’s page describes its program for kindergarten to 5th grade and for 6th to 8th grade",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "Elementary Grades (K–5)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Hostos students; ASPIRA’s page describes its program for kindergarten to 5th grade and for 6th to 8th grade",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "Middle School Grades (6–8)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Three hours a day after dismissal, according to Hostos’s page. Neither page gives clock times, so ask when pickup ends.",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "days",
+     "old": null,
+     "new": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Free. Hostos’s page says the program is at no cost to families.",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "free",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-455-1300",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "4322 N. 5th St. 3rd Floor, Philadelphia, PA 19140 Phone: (215) 455-1300",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "If you are interested in applying for the ASPIRA Afterschool Program please click",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "online",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "If you are interested in applying for the ASPIRA Afterschool Program please click",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.url",
+     "old": null,
+     "new": "https://www.aspirapa.org/apps/form/form.ASPIOP.vmaJYtb.Ya_",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "If you are interested in applying for the ASPIRA Afterschool Program please click",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.label",
+     "old": null,
+     "new": "Apply",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "If you are interested in applying for the ASPIRA Afterschool Program please click",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "ASPIRA’s page links this application and says it is accepting applications only from families whose children attend CHP Schools.",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "If you are interested in applying for the ASPIRA Afterschool Program please click",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "ASPIRA’s page links this application and says it is accepting applications only from families whose children attend CHP Schools.",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "As of now, we are only accepting applications from families whose children attend CHP Schools.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "hours"
+     ],
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Hostos’s own page says ASPIRA of PA’s After School Success Center at Hostos serves over 150 students for 38 weeks, three hours a day, five days a week, at no cost to families; the page isn’t dated. ASPIRA’s own page describes its after-school program and a daily hot meal and snack, but doesn’t name the schools where it meets, so ask either one before counting on it.",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Hostos’s own page says ASPIRA of PA’s After School Success Center at Hostos serves over 150 students for 38 weeks, three hours a day, five days a week, at no cost to families; the page isn’t dated. ASPIRA’s own page describes its after-school program and a daily hot meal and snack, but doesn’t name the schools where it meets, so ask either one before counting on it.",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "Hot meal and snack service daily",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612].label",
+     "old": null,
+     "new": "Hostos Charter: Hostos After School Program",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612].url",
+     "old": null,
+     "new": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974].label",
+     "old": null,
+     "new": "ASPIRA of Pennsylvania: After-School Program",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "If you are interested in applying for the ASPIRA Afterschool Program please click",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974].url",
+     "old": null,
+     "new": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "If you are interested in applying for the ASPIRA Afterschool Program please click",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.hostos.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.hostos.note",
+     "old": null,
+     "new": "Hostos’s own site describes ASPIRA of PA’s After School Success Center at Hostos Charter.",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.hostos.sources[https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612].label",
+     "old": null,
+     "new": "Hostos Charter: Hostos After School Program",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.hostos.sources[https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612].url",
+     "old": null,
+     "new": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:hostos",
+   "kind": "new-listing",
+   "listing": "p:hostos-clubs",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "After-school sports clubs",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Intramural after-school sports clubs Hostos lists on its athletics site, by season",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "clubs",
+      "movement"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "sports",
+      "flag football",
+      "cheer",
+      "golf",
+      "soccer",
+      "esports",
+      "basketball",
+      "ultimate frisbee",
+      "jiu jitsu",
+      "Feliz Filadelfia",
+      "Street Soccer USA",
+      "Hostos"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "sports",
+      "flag football",
+      "cheer",
+      "golf",
+      "soccer",
+      "esports",
+      "basketball",
+      "ultimate frisbee",
+      "jiu jitsu",
+      "Feliz Filadelfia",
+      "Street Soccer USA",
+      "Hostos"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Indoor Soccer (Partnership with Feliz Filadelfia & Street Soccer USA) - ( K - 8th Grades)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-8",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Indoor Soccer (Partnership with Feliz Filadelfia & Street Soccer USA) - ( K - 8th Grades)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Each club lists its own grades",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Indoor Soccer (Partnership with Feliz Filadelfia & Street Soccer USA) - ( K - 8th Grades)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-268-3102",
+     "source": "https://hostoscharter.org/",
+     "quote": "6301 N 2nd Street Philadelphia, PA 19120 Phone: (215) 268-3102",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "school",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "The athletics site says students must be registered on Final Forms; ask the office (215-268-3102).",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Students must also be registered to be eligible to participate on FINAL FORMS.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Hostos’s athletics site lists these intramural after-school sports clubs, run through school programs and outside partnerships, and says a club runs only when at least 15 students register. It gives no days or times for most clubs, so ask the office.",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Hostos’s athletics site lists these intramural after-school sports clubs, run through school programs and outside partnerships, and says a club runs only when at least 15 students register. It gives no days or times for most clubs, so ask the office.",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "A minimum of 15 students must be registered per club for the program to be active.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://sites.google.com/chpschools.org/hostosathletics/sportsclubs].label",
+     "old": null,
+     "new": "Hostos Athletics: Sports Clubs",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://sites.google.com/chpschools.org/hostosathletics/sportsclubs].url",
+     "old": null,
+     "new": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.hostos.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Flag Football].name",
+     "old": null,
+     "new": "Flag Football",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Flag Football - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Flag Football].grades",
+     "old": null,
+     "new": "3-8",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Flag Football - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Flag Football].when",
+     "old": null,
+     "new": "Fall",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Flag Football - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Flag Football].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Flag Football - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cheer Club].name",
+     "old": null,
+     "new": "Cheer Club",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Cheer Club - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cheer Club].grades",
+     "old": null,
+     "new": "3-8",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Cheer Club - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cheer Club].when",
+     "old": null,
+     "new": "Fall",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Cheer Club - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Cheer Club].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Cheer Club - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Golf].name",
+     "old": null,
+     "new": "Golf",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Golf - (4th - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Golf].grades",
+     "old": null,
+     "new": "4-8",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Golf - (4th - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Golf].when",
+     "old": null,
+     "new": "Fall",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Golf - (4th - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Golf].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Golf - (4th - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Indoor Soccer].name",
+     "old": null,
+     "new": "Indoor Soccer",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Indoor Soccer (Partnership with Feliz Filadelfia & Street Soccer USA) - ( K - 8th Grades)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Indoor Soccer].what",
+     "old": null,
+     "new": "In partnership with Feliz Filadelfia and Street Soccer USA",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Indoor Soccer (Partnership with Feliz Filadelfia & Street Soccer USA) - ( K - 8th Grades)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Indoor Soccer].grades",
+     "old": null,
+     "new": "K-8",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Indoor Soccer (Partnership with Feliz Filadelfia & Street Soccer USA) - ( K - 8th Grades)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Indoor Soccer].when",
+     "old": null,
+     "new": "Winter",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Indoor Soccer (Partnership with Feliz Filadelfia & Street Soccer USA) - ( K - 8th Grades)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Indoor Soccer].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Indoor Soccer (Partnership with Feliz Filadelfia & Street Soccer USA) - ( K - 8th Grades)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Esports].name",
+     "old": null,
+     "new": "Esports",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Esports - (5th - 8th Grade) - Coming Soon!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Esports].grades",
+     "old": null,
+     "new": "5-8",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Esports - (5th - 8th Grade) - Coming Soon!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Esports].when",
+     "old": null,
+     "new": "Winter",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Esports - (5th - 8th Grade) - Coming Soon!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Esports].status",
+     "old": null,
+     "new": "Coming soon",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Esports - (5th - 8th Grade) - Coming Soon!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Esports].tags",
+     "old": null,
+     "new": [
+      "stem"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Esports - (5th - 8th Grade) - Coming Soon!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Basketball].name",
+     "old": null,
+     "new": "Basketball",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Basketball - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Basketball].grades",
+     "old": null,
+     "new": "3-8",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Basketball - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Basketball].when",
+     "old": null,
+     "new": "Spring",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Basketball - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Basketball].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Basketball - (3rd - 8th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Ultimate Frisbee].name",
+     "old": null,
+     "new": "Ultimate Frisbee",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Ultimate Frisbee - (3rd - 7th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Ultimate Frisbee].grades",
+     "old": null,
+     "new": "3-7",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Ultimate Frisbee - (3rd - 7th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Ultimate Frisbee].when",
+     "old": null,
+     "new": "Spring",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Ultimate Frisbee - (3rd - 7th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Ultimate Frisbee].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Ultimate Frisbee - (3rd - 7th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Jiu Jitsu].name",
+     "old": null,
+     "new": "Jiu Jitsu",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Jiu Jitsu - (5th - 6th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Jiu Jitsu].grades",
+     "old": null,
+     "new": "5-6",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Jiu Jitsu - (5th - 6th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Jiu Jitsu].when",
+     "old": null,
+     "new": "Spring",
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Jiu Jitsu - (5th - 6th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "clubs[Jiu Jitsu].tags",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Jiu Jitsu - (5th - 6th Grade)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "The athletics site says students must be registered on Final Forms; ask the office (215-268-3102).",
+     "source": "https://hostoscharter.org/",
+     "quote": "6301 N 2nd Street Philadelphia, PA 19120 Phone: (215) 268-3102",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:rhoads",
+   "kind": "update",
+   "listing": "s:rhoads",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "notes",
+     "old": [
+      "To Our Children’s Future with Health runs Safe Haven IV, free before and after care in the building, part of the City’s Extended Day program. Rhoads’s own site names its Safe Haven partnership.",
+      "Rebel Arts Movement runs Rebel Tumblers, a free tumbling class, at Rhoads on Monday and Tuesday afternoons.",
+      "The principal’s letter on the school’s site, written for 2025–26, also named the Community Council’s Artistic and Cultural Enrichment (A.C.E.) program at Rhoads. The City’s 2026–27 listings show A.C.E. at Locke and Martha Washington instead, so ask the office whether it runs at Rhoads this year.",
+      "If you know a program that serves Rhoads and isn’t here, send it in and it goes on this page."
+     ],
+     "new": [
+      "To Our Children’s Future with Health runs Safe Haven IV, free before and after care in the building, part of the City’s Extended Day program. Rhoads’s own site names its Safe Haven partnership.",
+      "Rebel Arts Movement runs Rebel Tumblers, a free tumbling class, at Rhoads on Monday and Tuesday afternoons.",
+      "Rhoads’s own site lists Community Council’s Artistic and Cultural Enrichment (ACE) program among its community partnerships, and it has a listing here. The City’s listings for this school year show ACE at Locke and Martha Washington instead, so ask the office whether it runs at Rhoads this year.",
+      "If you know a program that serves Rhoads and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "alsoListed.title",
+     "old": "Also named by Rhoads",
+     "new": null,
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "alsoListed.intro",
+     "old": "The school’s site names this program, but we couldn’t confirm it for this school year.",
+     "new": null,
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "alsoListed.items",
+     "old": [
+      "The Community Council’s Artistic and Cultural Enrichment (A.C.E.) program, named in the principal’s 2025–26 letter as free before and after care. cchss.org"
+     ],
+     "new": null,
+     "source": "https://rhoads.philasd.org/",
+     "quote": "Community Partnerships Safe Haven ACE",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:olney",
+   "kind": "update",
+   "listing": "s:olney",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "notes",
+     "old": [
+      "Olney’s own page lists its partners, among them CORA Services for before and after care and Harlem Lacrosse. The page was last updated in September 2025, and CORA isn’t on the City’s program locator for Olney this year, so ask the office whether CORA’s care is running in 2026–27. It has a listing here.",
+      "The City’s program locator lists Harlem Lacrosse at Olney Elementary for 2026–27: lacrosse with academic coaching for 6th to 8th graders enrolled at the school, Monday to Thursday, 3:45 to 5:30 pm. It has a listing here.",
+      "Ziehler Playground, about a third of a mile northeast on E Olney Ave, has an after-school program for ages 5 to 12, 3:00 to 6:00 pm, $20 a month, in the City’s Parks & Rec data (entered August 2026). It doesn’t say it picks up from Olney.",
+      "Olney’s site doesn’t post this year’s bell schedule (its link is to 2024–25). Ask the office when the day ends before you plan a pickup.",
+      "If you know a program that serves Olney Elementary and isn’t here, send it in and it goes on this page."
+     ],
+     "new": [
+      "Olney’s own page lists its partners, among them CORA Services for before and after care, Harlem Lacrosse and Dance Exchange. The page was last updated in September 2025, and CORA isn’t on the City’s program locator for Olney this year, so ask the office whether CORA’s care is running in 2026–27. It has a listing here.",
+      "The City’s program locator lists Harlem Lacrosse at Olney Elementary for 2026–27: lacrosse with academic coaching for 6th to 8th graders enrolled at the school, Monday to Thursday, 3:45 to 5:30 pm. It has a listing here.",
+      "Ziehler Playground, about a third of a mile northeast on E Olney Ave, has an after-school program for ages 5 to 12, 3:00 to 6:00 pm, $20 a month, in the City’s Parks & Rec data (entered August 2026). It doesn’t say it picks up from Olney.",
+      "Olney’s site doesn’t post this year’s bell schedule (its link is to 2024–25). Ask the office when the day ends before you plan a pickup.",
+      "If you know a program that serves Olney Elementary and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "alsoListed.items",
+     "old": [
+      "Beyond Literacy",
+      "Dance Exchange",
+      "Children’s Hospital of Philadelphia"
+     ],
+     "new": [
+      "Beyond Literacy",
+      "Children’s Hospital of Philadelphia"
+     ],
+     "source": "https://olney.philasd.org/about-us/",
+     "quote": "Olney Partnerships Beyond Literacy Dance Exchange Harlem Lacrosse Cora before and after care",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:webster",
+   "kind": "new-school",
+   "listing": "s:webster",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "John H. Webster School",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "call us at 215-400-7170 Grades: K-5",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "shortName",
+     "old": null,
+     "new": "Webster",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "call us at 215-400-7170 Grades: K-5",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "aliases",
+     "old": null,
+     "new": [
+      "John H. Webster",
+      "John Webster",
+      "Webster Elementary",
+      "Webster Elementary Community School",
+      "Webster School"
+     ],
+     "source": "https://webster.philasd.org/students/",
+     "quote": "call us at 215-400-7170 Grades: K-5",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "3400 Frankford Ave, Philadelphia, PA 19134",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "3400 Frankford Avenue Philadelphia PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "neighborhood",
+     "old": null,
+     "new": "Kensington",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "3400 Frankford Avenue Philadelphia PA 19134",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-5",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "call us at 215-400-7170 Grades: K-5",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissal",
+     "old": null,
+     "new": "2:09 pm",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "2:09 Dismissal Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissalNote",
+     "old": null,
+     "new": "Webster’s bell schedule runs 7:30 am to 2:09 pm, with morning entry and breakfast from 7:30 to 7:45",
+     "source": "https://webster.philasd.org/bell-schedule/",
+     "quote": "7:30 – 2:09 7:30 – 7:45 Morning entry and breakfast during homeroom",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-7170",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "call us at 215-400-7170 Grades: K-5",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://webster.philasd.org/",
+     "source": "https://webster.philasd.org/students/",
+     "quote": "call us at 215-400-7170 Grades: K-5",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Early Life Academy runs free after care inside Webster, 2:00 to 6:00 pm on school days, according to the City’s program locator. The City also lists a free Early Life Academy winter mini camp at Webster, from December 23 to December 30, 2026. It has a listing here.",
+      "Webster’s own Students page lists soccer and basketball as after-school clubs and says more are coming. It gives no days or times, so ask the office.",
+      "Webster’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days, and whether Early Life Academy picks up earlier on those days.",
+      "If you know a program that serves Webster and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Wednesday, Jun 9, 2027 Days offered: M, Tu, W, Th, F Time offered: 2:00 PM - 6:00 PM",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Early Life Academy runs free after care inside Webster, 2:00 to 6:00 pm on school days, according to the City’s program locator. The City also lists a free Early Life Academy winter mini camp at Webster, from December 23 to December 30, 2026. It has a listing here.",
+      "Webster’s own Students page lists soccer and basketball as after-school clubs and says more are coming. It gives no days or times, so ask the office.",
+      "Webster’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days, and whether Early Life Academy picks up earlier on those days.",
+      "If you know a program that serves Webster and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_89",
+     "quote": "Program runs from: Wednesday, Dec 23, 2026 - Wednesday, Dec 30, 2026",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Early Life Academy runs free after care inside Webster, 2:00 to 6:00 pm on school days, according to the City’s program locator. The City also lists a free Early Life Academy winter mini camp at Webster, from December 23 to December 30, 2026. It has a listing here.",
+      "Webster’s own Students page lists soccer and basketball as after-school clubs and says more are coming. It gives no days or times, so ask the office.",
+      "Webster’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days, and whether Early Life Academy picks up earlier on those days.",
+      "If you know a program that serves Webster and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://webster.philasd.org/students/",
+     "quote": "Extracurricular Activities Afterschool Clubs Soccer Basketball MORE COMING SOON",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Early Life Academy runs free after care inside Webster, 2:00 to 6:00 pm on school days, according to the City’s program locator. The City also lists a free Early Life Academy winter mini camp at Webster, from December 23 to December 30, 2026. It has a listing here.",
+      "Webster’s own Students page lists soccer and basketball as after-school clubs and says more are coming. It gives no days or times, so ask the office.",
+      "Webster’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days, and whether Early Life Academy picks up earlier on those days.",
+      "If you know a program that serves Webster and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://webster.philasd.org/students/",
+     "quote": "call us at 215-400-7170 Grades: K-5",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:hostos",
+   "kind": "new-school",
+   "listing": "s:hostos",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Eugenio Maria de Hostos Charter School",
+     "source": "https://hostoscharter.org/",
+     "quote": "6301 N 2nd Street Philadelphia, PA 19120 Phone: (215) 268-3102",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "shortName",
+     "old": null,
+     "new": "Hostos",
+     "source": "https://hostoscharter.org/",
+     "quote": "6301 N 2nd Street Philadelphia, PA 19120 Phone: (215) 268-3102",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "aliases",
+     "old": null,
+     "new": [
+      "Eugenio Maria de Hostos",
+      "Hostos Charter",
+      "Hostos Charter School",
+      "de Hostos",
+      "Eugenio María de Hostos Charter School"
+     ],
+     "source": "https://hostoscharter.org/",
+     "quote": "6301 N 2nd Street Philadelphia, PA 19120 Phone: (215) 268-3102",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "6301 N 2nd St, Philadelphia, PA 19120",
+     "source": "https://hostoscharter.org/",
+     "quote": "6301 N 2nd Street Philadelphia, PA 19120 Phone: (215) 268-3102",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "neighborhood",
+     "old": null,
+     "new": "Olney",
+     "source": "https://hostoscharter.org/",
+     "quote": "6301 N 2nd Street Philadelphia, PA 19120 Phone: (215) 268-3102",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-8",
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407537&type=d&pREC_ID=1581568",
+     "quote": "Since 1998, Eugenio Maria de Hostos Charter School has been a stronghold of K-8 educational improvement and cultural enrichment in North Philadelphia.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissalNote",
+     "old": null,
+     "new": "Hostos’s site doesn’t post its daily dismissal time; on its early-dismissal days students leave at 1 pm",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "March 11-12 Early Dismissal Grades K-8 Parent Conferences Grade K-8 Students dismissed at 1pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-268-3102",
+     "source": "https://hostoscharter.org/",
+     "quote": "6301 N 2nd Street Philadelphia, PA 19120 Phone: (215) 268-3102",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://hostoscharter.org/",
+     "source": "https://hostoscharter.org/",
+     "quote": "6301 N 2nd Street Philadelphia, PA 19120 Phone: (215) 268-3102",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://hostoscharter.org/",
+     "quote": "Happy Thanksgiving from CHP Schools!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "September 21 Holiday – Grito De Lares Observed Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "November 23-27 Holiday – Fall Break Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "June 4 Last Day for Staff and Students Students dismissed at 1pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612",
+     "quote": "ASPIRA of PA’s After School Success Center at Hostos Charter serves over 150 students for 38 weeks, 3 hours per day, five days per week at no cost to the families.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+     "quote": "As of now, we are only accepting applications from families whose children attend CHP Schools.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Through a combination of school programs and outside partnerships, students can participate in in the following Intramural after school sports clubs:",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "A minimum of 15 students must be registered per club for the program to be active.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "March 11-12 Early Dismissal Grades K-8 Parent Conferences Grade K-8 Students dismissed at 1pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+     "quote": "Indoor Soccer (Partnership with Feliz Filadelfia & Street Soccer USA) - ( K - 8th Grades)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.source.label",
+     "old": null,
+     "new": "Hostos 2026–27 academic calendar",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "June 4 Last Day for Staff and Students Students dismissed at 1pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.source.url",
+     "old": null,
+     "new": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "June 4 Last Day for Staff and Students Students dismissed at 1pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.lastDay",
+     "old": null,
+     "new": "2027-06-04",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "June 4 Last Day for Staff and Students Students dismissed at 1pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-09-07].date",
+     "old": null,
+     "new": "2026-09-07",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "September 7 Holiday – Labor Day Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-09-07].name",
+     "old": null,
+     "new": "Labor Day",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "September 7 Holiday – Labor Day Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-09-21].date",
+     "old": null,
+     "new": "2026-09-21",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "September 21 Holiday – Grito De Lares Observed Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-09-21].name",
+     "old": null,
+     "new": "Grito de Lares (observed)",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "September 21 Holiday – Grito De Lares Observed Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-10-05].date",
+     "old": null,
+     "new": "2026-10-05",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "October 5 Full Day Professional Learning Schools Closed – Staff Only",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-10-05].name",
+     "old": null,
+     "new": "Staff professional learning",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "October 5 Full Day Professional Learning Schools Closed – Staff Only",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-10-12].date",
+     "old": null,
+     "new": "2026-10-12",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "October 12 Holiday – Indigenous Peoples Day/Dia de la Raza Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-10-12].name",
+     "old": null,
+     "new": "Indigenous Peoples’ Day / Día de la Raza",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "October 12 Holiday – Indigenous Peoples Day/Dia de la Raza Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-11-23].date",
+     "old": null,
+     "new": "2026-11-23",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "November 23-27 Holiday – Fall Break Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-11-23].end",
+     "old": null,
+     "new": "2026-11-27",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "November 23-27 Holiday – Fall Break Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-11-23].name",
+     "old": null,
+     "new": "Fall break",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "November 23-27 Holiday – Fall Break Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-12-21].date",
+     "old": null,
+     "new": "2026-12-21",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "December 21-31 Winter Break Schools Closed 2027 January 1-6 Winter Break",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-12-21].end",
+     "old": null,
+     "new": "2027-01-06",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "December 21-31 Winter Break Schools Closed 2027 January 1-6 Winter Break",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2026-12-21].name",
+     "old": null,
+     "new": "Winter break",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "December 21-31 Winter Break Schools Closed 2027 January 1-6 Winter Break",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-01-18].date",
+     "old": null,
+     "new": "2027-01-18",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "January 18 Holiday – Martin Luther King Day Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-01-18].name",
+     "old": null,
+     "new": "Martin Luther King Jr. Day",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "January 18 Holiday – Martin Luther King Day Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-02-08].date",
+     "old": null,
+     "new": "2027-02-08",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "February 8 Full Day Professional Learning Schools Closed – Staff Only",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-02-08].name",
+     "old": null,
+     "new": "Staff professional learning",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "February 8 Full Day Professional Learning Schools Closed – Staff Only",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-02-15].date",
+     "old": null,
+     "new": "2027-02-15",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "February 15 Holiday – Presidents Day Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-02-15].name",
+     "old": null,
+     "new": "Presidents’ Day",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "February 15 Holiday – Presidents Day Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-03-26].date",
+     "old": null,
+     "new": "2027-03-26",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "March 26-April 2 Spring Break Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-03-26].end",
+     "old": null,
+     "new": "2027-04-02",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "March 26-April 2 Spring Break Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-03-26].name",
+     "old": null,
+     "new": "Spring break",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "March 26-April 2 Spring Break Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-04-12].date",
+     "old": null,
+     "new": "2027-04-12",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "April 12 Full Day Professional Learning Schools Closed – Staff Only",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-04-12].name",
+     "old": null,
+     "new": "Staff professional learning",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "April 12 Full Day Professional Learning Schools Closed – Staff Only",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-05-31].date",
+     "old": null,
+     "new": "2027-05-31",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "May 31 Holiday – Memorial Day Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "calendar.days[2027-05-31].name",
+     "old": null,
+     "new": "Memorial Day",
+     "source": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true",
+     "quote": "May 31 Holiday – Memorial Day Schools Closed",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:key",
+   "kind": "new-school",
+   "listing": "s:key",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Francis Scott Key School",
+     "source": "https://key.philasd.org/",
+     "quote": "2230 S. 8th Street Philadelphia PA 19148 call us at 215-400-8250 Grades: K-6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "shortName",
+     "old": null,
+     "new": "Key",
+     "source": "https://key.philasd.org/",
+     "quote": "2230 S. 8th Street Philadelphia PA 19148 call us at 215-400-8250 Grades: K-6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "aliases",
+     "old": null,
+     "new": [
+      "Francis S. Key",
+      "Francis Scott Key",
+      "Francis Scott Key Elementary School",
+      "F.S. Key",
+      "Key Elementary",
+      "Key School"
+     ],
+     "source": "https://key.philasd.org/",
+     "quote": "2230 S. 8th Street Philadelphia PA 19148 call us at 215-400-8250 Grades: K-6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "2230 S 8th St, Philadelphia, PA 19148",
+     "source": "https://key.philasd.org/",
+     "quote": "2230 S. 8th Street Philadelphia PA 19148 call us at 215-400-8250 Grades: K-6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "neighborhood",
+     "old": null,
+     "new": "Lower Moyamensing",
+     "source": "https://key.philasd.org/",
+     "quote": "2230 S. 8th Street Philadelphia PA 19148 call us at 215-400-8250 Grades: K-6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "grades",
+     "old": null,
+     "new": "K-6",
+     "source": "https://key.philasd.org/",
+     "quote": "2230 S. 8th Street Philadelphia PA 19148 call us at 215-400-8250 Grades: K-6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissal",
+     "old": null,
+     "new": "3:39 pm",
+     "source": "https://key.philasd.org/about-us/bell-schedule/",
+     "quote": "3:39 pm Dismissal in the school yard",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dismissalNote",
+     "old": null,
+     "new": "Key’s bell schedule has dismissal in the school yard at 3:39 pm",
+     "source": "https://key.philasd.org/about-us/bell-schedule/",
+     "quote": "3:39 pm Dismissal in the school yard",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-400-8250",
+     "source": "https://key.philasd.org/",
+     "quote": "2230 S. 8th Street Philadelphia PA 19148 call us at 215-400-8250 Grades: K-6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://key.philasd.org/",
+     "source": "https://key.philasd.org/",
+     "quote": "2230 S. 8th Street Philadelphia PA 19148 call us at 215-400-8250 Grades: K-6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Key, 3:30 to 5:45 pm on school days for kindergarten to 6th grade, according to the City’s program locator, which says it is open only to Key students. It has a listing here.",
+      "Key’s own site says the school has taken part in Girls on the Run for several years, and a recent post covers the team’s 5K at the Navy Yard. Ask the school which season the team meets.",
+      "Key’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days and whether Sunrise runs on those days.",
+      "If you know a program that serves Key and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Program runs from: Tuesday, Sep 1, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 5:45 PM",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Key, 3:30 to 5:45 pm on school days for kindergarten to 6th grade, according to the City’s program locator, which says it is open only to Key students. It has a listing here.",
+      "Key’s own site says the school has taken part in Girls on the Run for several years, and a recent post covers the team’s 5K at the Navy Yard. Ask the school which season the team meets.",
+      "Key’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days and whether Sunrise runs on those days.",
+      "If you know a program that serves Key and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+     "quote": "Grades: K, 1, 2, 3, 4, 5, 6 Costs: Free",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Key, 3:30 to 5:45 pm on school days for kindergarten to 6th grade, according to the City’s program locator, which says it is open only to Key students. It has a listing here.",
+      "Key’s own site says the school has taken part in Girls on the Run for several years, and a recent post covers the team’s 5K at the Navy Yard. Ask the school which season the team meets.",
+      "Key’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days and whether Sunrise runs on those days.",
+      "If you know a program that serves Key and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "quote": "For the last several years, Key school has participated in our local Girls on the Run Philadelphia chapter.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Key, 3:30 to 5:45 pm on school days for kindergarten to 6th grade, according to the City’s program locator, which says it is open only to Key students. It has a listing here.",
+      "Key’s own site says the school has taken part in Girls on the Run for several years, and a recent post covers the team’s 5K at the Navy Yard. Ask the school which season the team meets.",
+      "Key’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days and whether Sunrise runs on those days.",
+      "If you know a program that serves Key and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+     "quote": "It was an absolutely beautiful day Sunday morning for a 5K run at the Navy Yard",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": null,
+     "new": [
+      "Sunrise of Philadelphia runs a free after-school program inside Key, 3:30 to 5:45 pm on school days for kindergarten to 6th grade, according to the City’s program locator, which says it is open only to Key students. It has a listing here.",
+      "Key’s own site says the school has taken part in Girls on the Run for several years, and a recent post covers the team’s 5K at the Navy Yard. Ask the school which season the team meets.",
+      "Key’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days and whether Sunrise runs on those days.",
+      "If you know a program that serves Key and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://key.philasd.org/",
+     "quote": "2230 S. 8th Street Philadelphia PA 19148 call us at 215-400-8250 Grades: K-6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:sheppard",
+   "kind": "news",
+   "listing": "n:2026-12-01|Five more schools: Sheppard, Ludlow, Webster, Hostos and Key",
+   "outcome": "held",
+   "fields": []
   }
  ]
 }

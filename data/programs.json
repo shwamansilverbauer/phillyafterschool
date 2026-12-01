@@ -553,20 +553,9 @@
         ],
         "checked": "2026-11-27"
       },
-      "adaire": {
-        "relation": "onsite",
-        "note": "Adaire’s 2025–26 family handbook, linked from its site, lists Girls on the Run among its after-school activities. GOTR’s own Fall 2026 list of team sites doesn’t include Adaire, so ask the school whether there is a team this spring.",
-        "sources": [
-          {
-            "label": "Adaire family handbook (2025–26)",
-            "url": "https://docs.google.com/document/d/1An3hiO7hUIEciW9wIM0vp1SzocfmYl8cDN3TvNdJeHU/edit?usp=sharing"
-          }
-        ],
-        "checked": "2026-12-01"
-      },
       "key": {
         "relation": "onsite",
-        "note": "Key’s own site says the school has taken part in Girls on the Run for several years, and its June 2026 post covers the team’s 5K. Key isn’t on GOTR’s Fall 2026 list of team sites, so ask the school which season it runs.",
+        "note": "Key’s own site says the school has taken part in Girls on the Run for several years, and a recent post covers the team’s 5K at the Navy Yard. Key isn’t on GOTR’s list of team sites for this fall, so ask the school which season it runs.",
         "sources": [
           {
             "label": "Key School: Girls on the Run 2026",
@@ -14607,11 +14596,11 @@
     "website": "https://www.earlylifeacademy.org/school-age-program",
     "register": {
       "how": "online",
-      "url": "https://schools.procareconnect.com/form/4077cbcf-e34b-498d-b2ad-dde9b36ba7d6",
+      "url": "https://www.earlylifeacademy.org/school-age-program",
       "label": "Register",
-      "note": "The City’s listing links this sign-up form and says registration is required. Early Life Academy’s own page asks families to fill in its online registration form first, then a paper application once the child is accepted."
+      "note": "The City’s listing says registration is required. Early Life Academy’s own page asks families to fill in its online registration form first, then a paper application once the child is accepted."
     },
-    "note": "The hours and dates come from the City’s program locator, which says the program is free, provides meals and no transportation, and runs in 8 to 12 week club sessions that end in a showcase for families. Early Life Academy’s own page lists Webster among the schools it serves and says it follows the District’s closings and holidays. The City also lists a free Early Life Academy winter mini camp at Webster, December 23 to 30.",
+    "note": "The hours and dates come from the City’s program locator, which says the program is free, provides meals and no transportation, and runs in 8 to 12 week club sessions that end in a showcase for families. Early Life Academy’s own page lists Webster among the schools it serves and says it follows the District’s closings and holidays. The City also lists a free Early Life Academy winter mini camp at Webster from December 23 to December 30, 2026.",
     "sources": [
       {
         "label": "Early Life Academy: schools we serve",
@@ -17306,7 +17295,7 @@
       "how": "school",
       "note": "Ask the Rhoads office (215-400-7680)."
     },
-    "note": "Rhoads’s own site lists ACE under its community partnerships, next to Safe Haven, without days, hours or grades. The City’s 2026–27 listings show Community Council’s ACE program at Locke and Martha Washington, not at Rhoads, so ask the office whether it runs at Rhoads this year.",
+    "note": "Rhoads’s own site lists ACE under its community partnerships, next to Safe Haven, without days, hours or grades. The City’s listings for this school year show Community Council’s ACE program at Locke and Martha Washington, not at Rhoads, so ask the office whether it runs at Rhoads this year.",
     "sources": [
       {
         "label": "James Rhoads School: community partnerships",
