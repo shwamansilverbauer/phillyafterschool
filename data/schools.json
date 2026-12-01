@@ -4227,5 +4227,33 @@
         }
       ]
     }
+  },
+  {
+    "id": "key",
+    "name": "Francis Scott Key School",
+    "shortName": "Key",
+    "aliases": [
+      "Francis S. Key",
+      "Francis Scott Key",
+      "Francis Scott Key Elementary School",
+      "F.S. Key",
+      "Key Elementary",
+      "Key School"
+    ],
+    "address": "2230 S 8th St, Philadelphia, PA 19148",
+    "neighborhood": "Lower Moyamensing",
+    "grades": "K-6",
+    "dismissal": "3:39 pm",
+    "dismissalNote": "Key’s bell schedule has dismissal in the school yard at 3:39 pm",
+    "phone": "215-400-8250",
+    "website": "https://key.philasd.org/",
+    "lastReviewed": "2026-12-01",
+    "added": "2026-12-01",
+    "notes": [
+      "Sunrise of Philadelphia runs a free after-school program inside Key, 3:30 to 5:45 pm on school days for kindergarten to 6th grade, according to the City’s program locator, and Sunrise’s own site lists Francis Scott Key Elementary School among its sites. Sunrise asks K–5 students to attend at least 4 days a week.",
+      "Key’s own site says the school has taken part in Girls on the Run for several years; its June 2026 post covers the team’s 5K at the Navy Yard. Ask the school which season the team meets.",
+      "Key’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days and whether Sunrise runs on those days.",
+      "If you know a program that serves Key and isn’t here, send it in and it goes on this page."
+    ]
   }
 ]
