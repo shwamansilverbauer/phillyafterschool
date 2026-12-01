@@ -552,6 +552,17 @@
           }
         ],
         "checked": "2026-11-27"
+      },
+      "adaire": {
+        "relation": "onsite",
+        "note": "Adaire’s 2025–26 family handbook, linked from its site, lists Girls on the Run among its after-school activities. GOTR’s own Fall 2026 list of team sites doesn’t include Adaire, so ask the school whether there is a team this spring.",
+        "sources": [
+          {
+            "label": "Adaire family handbook (2025–26)",
+            "url": "https://docs.google.com/document/d/1An3hiO7hUIEciW9wIM0vp1SzocfmYl8cDN3TvNdJeHU/edit?usp=sharing"
+          }
+        ],
+        "checked": "2026-12-01"
       }
     },
     "price": "paid",
@@ -17026,6 +17037,102 @@
           }
         ],
         "checked": "2026-11-17"
+      }
+    }
+  },
+  {
+    "id": "ace-rhoads",
+    "name": "Community Council ACE Program at Rhoads",
+    "what": "Community Council’s Artistic and Cultural Enrichment (ACE) program, which Rhoads’s own site lists among its community partnerships",
+    "types": [
+      "aftercare",
+      "art"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "arts",
+      "Community Council",
+      "ACE",
+      "Artistic & Cultural Enrichment",
+      "Rhoads",
+      "West Philadelphia"
+    ],
+    "address": "4901 Parrish St",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-7680",
+    "email": "",
+    "website": "https://www.cchss.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the Rhoads office (215-400-7680)."
+    },
+    "note": "Rhoads’s own site lists ACE under its community partnerships, next to Safe Haven, without days, hours or grades. The City’s 2026–27 listings show Community Council’s ACE program at Locke and Martha Washington, not at Rhoads, so ask the office whether it runs at Rhoads this year.",
+    "sources": [
+      {
+        "label": "James Rhoads School: community partnerships",
+        "url": "https://rhoads.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "rhoads": {
+        "relation": "onsite",
+        "checked": "2026-12-01"
+      }
+    }
+  },
+  {
+    "id": "dance-exchange-olney",
+    "name": "Dance Exchange at Olney",
+    "what": "A dance partner Olney Elementary’s own site lists among its partnerships",
+    "types": [
+      "movement"
+    ],
+    "keywords": [
+      "dance",
+      "Dance Exchange",
+      "Olney"
+    ],
+    "address": "5301 N Water St",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-3790",
+    "email": "",
+    "website": "https://olney.philasd.org/about-us/",
+    "register": {
+      "how": "school",
+      "note": "Ask the Olney office (215-400-3790)."
+    },
+    "note": "Olney’s own About Us page lists Dance Exchange among its partnerships (the page was last modified September 10, 2025). It doesn’t say what Dance Exchange runs, for which grades, or whether it meets after school, and gives no website for it, so ask the office.",
+    "sources": [
+      {
+        "label": "Olney Elementary School: About Us (Olney Partnerships)",
+        "url": "https://olney.philasd.org/about-us/"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "olney": {
+        "relation": "onsite",
+        "checked": "2026-12-01"
       }
     }
   },
