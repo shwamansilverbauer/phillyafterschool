@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -388,6 +388,26 @@
     {
       "id": "barry",
       "name": "Barry"
+    },
+    {
+      "id": "ben-franklin",
+      "name": "Ben Franklin"
+    },
+    {
+      "id": "carnell",
+      "name": "Carnell"
+    },
+    {
+      "id": "sullivan",
+      "name": "Sullivan"
+    },
+    {
+      "id": "farrell",
+      "name": "Farrell"
+    },
+    {
+      "id": "forrest",
+      "name": "Forrest"
     }
   ],
   "programs": [
@@ -2433,6 +2453,118 @@
       "parts": [
         "after"
       ]
+    },
+    {
+      "id": "bgc-ben-franklin",
+      "name": "Boys & Girls Club at Ben Franklin",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "bgc-sullivan",
+      "name": "Boys & Girls Club at Sullivan",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "bgc-forrest",
+      "name": "Boys & Girls Club at Forrest",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "methodist-services-farrell",
+      "name": "Methodist Services after school at Farrell",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "al-bustan-farrell",
+      "name": "Al-Bustan Arab Arts at Farrell",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "occcda-carnell",
+      "name": "OCCCDA After School at Carnell",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "yalc-carnell",
+      "name": "Young Achievers Learning Center at Carnell",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "tarken-rec",
+      "name": "Tarken Recreation Center",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "carmella-playground",
+      "name": "Carmella Playground",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "gambrel-playground",
+      "name": "Gambrel Playground",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "russo-park",
+      "name": "Russo Park",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "ben-franklin-clubs",
+      "name": "School clubs and partners at Ben Franklin",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "sullivan-clubs",
+      "name": "School clubs and partners at Sullivan",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "farrell-clubs",
+      "name": "School clubs and partners at Farrell",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "forrest-clubs",
+      "name": "School clubs and partners at Forrest",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "carnell-clubs",
+      "name": "School partners at Carnell",
+      "parts": [
+        "after"
+      ]
     }
   ],
   "camps": [
@@ -2655,84 +2787,6 @@
     "reason": "you asked to be told when this school was added"
   },
   "alerts": [
-    {
-      "id": "campreg-macguffin-camps-2026-11-30",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "macguffin-camps"
-      ],
-      "title": "MacGuffin Theatre & Film Company",
-      "url": "https://phillyafterschool.org/programs/macguffin-theatre/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "kind": "register",
-      "date": "2026-11-30",
-      "sendOn": "2026-11-29",
-      "when": "Monday, November 30",
-      "text": "Last day for $75 off the teen Musical Theatre Camp and $50 off the one-week teen camps."
-    },
-    {
-      "id": "campreg-macguffin-camps-2026-11-30-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "macguffin-camps"
-      ],
-      "title": "MacGuffin Theatre & Film Company",
-      "url": "https://phillyafterschool.org/programs/macguffin-theatre/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "kind": "today",
-      "date": "2026-11-30",
-      "sendOn": "2026-11-30",
-      "when": "Today, Monday, November 30",
-      "text": "Last day for $75 off the teen Musical Theatre Camp and $50 off the one-week teen camps."
-    },
-    {
-      "id": "reg-butchers-sew-shop-2026-11-30",
-      "schools": [
-        "nebinger",
-        "meredith",
-        "coppin",
-        "mccall",
-        "southwark",
-        "columbus-charter"
-      ],
-      "programs": [
-        "butchers-sew-shop"
-      ],
-      "part": "after",
-      "title": "Butcher’s Sew Shop Junior",
-      "url": "https://phillyafterschool.org/programs/butchers-sew-shop/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "register",
-      "date": "2026-11-30",
-      "sendOn": "2026-11-29",
-      "when": "Monday, November 30",
-      "text": "Last day of early-bird pricing for Winter and Spring sessions."
-    },
-    {
-      "id": "reg-butchers-sew-shop-2026-11-30-day",
-      "schools": [
-        "nebinger",
-        "meredith",
-        "coppin",
-        "mccall",
-        "southwark",
-        "columbus-charter"
-      ],
-      "programs": [
-        "butchers-sew-shop"
-      ],
-      "part": "after",
-      "title": "Butcher’s Sew Shop Junior",
-      "url": "https://phillyafterschool.org/programs/butchers-sew-shop/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "today",
-      "date": "2026-11-30",
-      "sendOn": "2026-11-30",
-      "when": "Today, Monday, November 30",
-      "text": "Last day of early-bird pricing for Winter and Spring sessions."
-    },
     {
       "id": "campreg-hawk-hill-day-camp-2026-12-01",
       "schools": [],
