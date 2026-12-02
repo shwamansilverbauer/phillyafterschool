@@ -1,0 +1,58 @@
+{
+  "run": "weekly-2026-11-30-1459-held",
+  "items": [
+    {
+      "item": "news:2026-11-25",
+      "kind": "news",
+      "listing": "n:2026-11-25|Programs that haven’t posted every detail yet",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "date",
+          "old": null,
+          "new": "2026-11-25",
+          "source": "https://phillyafterschool.org/programs/mural-arts-lamberton/",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "title",
+          "old": null,
+          "new": "Programs that haven’t posted every detail yet",
+          "source": "https://phillyafterschool.org/programs/mural-arts-lamberton/",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "text",
+          "old": null,
+          "new": "A program can now be listed once its own site shows it is real, runs something for school-age kids, and gives an address and a way to reach it. Where it hasn’t posted its days, hours, cost or grades, its card and page say “Not posted yet, ask the program” instead of guessing. In Build your week, such a program is marked “Days not posted, check with the program” rather than shown as open every day.",
+          "source": "https://phillyafterschool.org/programs/mural-arts-lamberton/",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "href",
+          "old": null,
+          "new": "programs/",
+          "source": "https://phillyafterschool.org/programs/mural-arts-lamberton/",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "link",
+          "old": null,
+          "new": "See after-school programs, A to Z",
+          "source": "https://phillyafterschool.org/programs/mural-arts-lamberton/",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
