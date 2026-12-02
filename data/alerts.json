@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -390,6 +390,14 @@
       "name": "Barry"
     },
     {
+      "id": "sheppard",
+      "name": "Sheppard"
+    },
+    {
+      "id": "ludlow",
+      "name": "Ludlow"
+    },
+    {
       "id": "ben-franklin",
       "name": "Ben Franklin"
     },
@@ -408,6 +416,14 @@
     {
       "id": "forrest",
       "name": "Forrest"
+    },
+    {
+      "id": "webster",
+      "name": "Webster"
+    },
+    {
+      "id": "key",
+      "name": "Key"
     }
   ],
   "programs": [
@@ -1060,6 +1076,13 @@
       ]
     },
     {
+      "id": "sunrise-key",
+      "name": "Sunrise of Philadelphia at Key",
+      "parts": [
+        "after"
+      ]
+    },
+    {
       "id": "kirkbride-clubs",
       "name": "Kirkbride clubs and teams",
       "parts": [
@@ -1520,6 +1543,20 @@
       ]
     },
     {
+      "id": "ela-webster",
+      "name": "Early Life Academy at Webster",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "webster-clubs",
+      "name": "After-school clubs at Webster",
+      "parts": [
+        "after"
+      ]
+    },
+    {
       "id": "bgc-stephen-girard",
       "name": "Boys & Girls Club at Stephen Girard",
       "parts": [
@@ -1741,6 +1778,20 @@
     {
       "id": "ace-martha-washington",
       "name": "Community Council ACE Program at Martha Washington",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "ace-rhoads",
+      "name": "Community Council ACE Program at Rhoads",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "dance-exchange-olney",
+      "name": "Dance Exchange at Olney at Olney Elementary",
       "parts": [
         "after"
       ]
@@ -2455,6 +2506,48 @@
       ]
     },
     {
+      "id": "ymca-sheppard",
+      "name": "YMCA Out of School Time at Sheppard",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "sheppard-clubs",
+      "name": "School programs at Sheppard",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "bgc-ludlow",
+      "name": "Boys & Girls Club at Ludlow",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "ludlow-clubs",
+      "name": "School clubs, teams and partners at Ludlow",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "girard-partners",
+      "name": "School partners at Stephen Girard",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "hackett-partners",
+      "name": "After-school programs the school names at Hackett",
+      "parts": [
+        "after"
+      ]
+    },
+    {
       "id": "bgc-ben-franklin",
       "name": "Boys & Girls Club at Ben Franklin",
       "parts": [
@@ -2788,328 +2881,72 @@
   },
   "alerts": [
     {
-      "id": "campreg-hawk-hill-day-camp-2026-12-01",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "hawk-hill-day-camp"
-      ],
-      "title": "Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
-      "url": "https://phillyafterschool.org/summer-camps/hawk-hill-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "kind": "register",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-29",
-      "when": "Tuesday, December 1",
-      "text": "Last day for the $375 weekly rate; $435 a week after."
-    },
-    {
-      "id": "campreg-hawk-hill-day-camp-2026-12-01-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "hawk-hill-day-camp"
-      ],
-      "title": "Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
-      "url": "https://phillyafterschool.org/summer-camps/hawk-hill-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "kind": "today",
+      "id": "added-key",
+      "kind": "added",
       "date": "2026-12-01",
       "sendOn": "2026-12-01",
-      "when": "Today, Tuesday, December 1",
-      "text": "Last day for the $375 weekly rate; $435 a week after."
-    },
-    {
-      "id": "campreg-hawk-hill-day-camp-2026-12-01-eve",
+      "expires": "2026-12-03",
       "schools": [],
       "programs": [],
-      "camps": [
-        "hawk-hill-day-camp"
+      "waiting": [
+        "francis-s-key-school"
       ],
-      "title": "Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
-      "url": "https://phillyafterschool.org/summer-camps/hawk-hill-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "kind": "soon",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-30",
-      "expires": "2026-11-30",
-      "when": "Tomorrow, Tuesday, December 1",
-      "text": "Last day for the $375 weekly rate; $435 a week after."
+      "when": "New",
+      "title": "Key now has a page",
+      "text": "You asked to be told. 2 programs are listed for Key so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/key/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
     },
     {
-      "id": "campreg-macguffin-camps-2026-12-01",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "macguffin-camps"
-      ],
-      "title": "MacGuffin Theatre & Film Company",
-      "url": "https://phillyafterschool.org/programs/macguffin-theatre/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "kind": "register",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-29",
-      "when": "Tuesday, December 1",
-      "text": "Registration opens for the one-week Youth Musical Theatre Camps (ages 7–10/11)."
-    },
-    {
-      "id": "campreg-macguffin-camps-2026-12-01-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "macguffin-camps"
-      ],
-      "title": "MacGuffin Theatre & Film Company",
-      "url": "https://phillyafterschool.org/programs/macguffin-theatre/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "kind": "today",
+      "id": "added-ludlow",
+      "kind": "added",
       "date": "2026-12-01",
       "sendOn": "2026-12-01",
-      "when": "Today, Tuesday, December 1",
-      "text": "Registration opens for the one-week Youth Musical Theatre Camps (ages 7–10/11)."
-    },
-    {
-      "id": "campreg-macguffin-camps-2026-12-01-eve",
+      "expires": "2026-12-03",
       "schools": [],
       "programs": [],
-      "camps": [
-        "macguffin-camps"
+      "waiting": [
+        "james-r-ludlow-school"
       ],
-      "title": "MacGuffin Theatre & Film Company",
-      "url": "https://phillyafterschool.org/programs/macguffin-theatre/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "kind": "soon",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-30",
-      "expires": "2026-11-30",
-      "when": "Tomorrow, Tuesday, December 1",
-      "text": "Registration opens for the one-week Youth Musical Theatre Camps (ages 7–10/11)."
+      "when": "New",
+      "title": "Ludlow now has a page",
+      "text": "You asked to be told. 3 programs are listed for Ludlow so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/ludlow/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
     },
     {
-      "id": "campreg-philadelphia-ballet-camps-2026-12-01",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "philadelphia-ballet-camps"
-      ],
-      "title": "School of Philadelphia Ballet dance camps",
-      "url": "https://phillyafterschool.org/programs/school-of-philadelphia-ballet/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "kind": "register",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-29",
-      "when": "Tuesday, December 1",
-      "text": "Registration opens for the 2027 summer dance camps."
-    },
-    {
-      "id": "campreg-philadelphia-ballet-camps-2026-12-01-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "philadelphia-ballet-camps"
-      ],
-      "title": "School of Philadelphia Ballet dance camps",
-      "url": "https://phillyafterschool.org/programs/school-of-philadelphia-ballet/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "kind": "today",
+      "id": "added-sheppard",
+      "kind": "added",
       "date": "2026-12-01",
       "sendOn": "2026-12-01",
-      "when": "Today, Tuesday, December 1",
-      "text": "Registration opens for the 2027 summer dance camps."
-    },
-    {
-      "id": "campreg-philadelphia-ballet-camps-2026-12-01-eve",
+      "expires": "2026-12-03",
       "schools": [],
       "programs": [],
-      "camps": [
-        "philadelphia-ballet-camps"
+      "waiting": [
+        "isaac-a-sheppard-school"
       ],
-      "title": "School of Philadelphia Ballet dance camps",
-      "url": "https://phillyafterschool.org/programs/school-of-philadelphia-ballet/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "kind": "soon",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-30",
-      "expires": "2026-11-30",
-      "when": "Tomorrow, Tuesday, December 1",
-      "text": "Registration opens for the 2027 summer dance camps."
+      "when": "New",
+      "title": "Sheppard now has a page",
+      "text": "You asked to be told. 2 programs are listed for Sheppard so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/sheppard/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
     },
     {
-      "id": "campreg-philadelphia-dance-academy-2026-12-01",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "philadelphia-dance-academy"
-      ],
-      "title": "The Philadelphia Dance Academy",
-      "url": "https://phillyafterschool.org/programs/philadelphia-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "kind": "register",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-29",
-      "when": "Tuesday, December 1",
-      "text": "Summer 2027 enrollment opens."
-    },
-    {
-      "id": "campreg-philadelphia-dance-academy-2026-12-01-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "philadelphia-dance-academy"
-      ],
-      "title": "The Philadelphia Dance Academy",
-      "url": "https://phillyafterschool.org/programs/philadelphia-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "kind": "today",
+      "id": "added-webster",
+      "kind": "added",
       "date": "2026-12-01",
       "sendOn": "2026-12-01",
-      "when": "Today, Tuesday, December 1",
-      "text": "Summer 2027 enrollment opens."
-    },
-    {
-      "id": "campreg-philadelphia-dance-academy-2026-12-01-eve",
+      "expires": "2026-12-03",
       "schools": [],
       "programs": [],
-      "camps": [
-        "philadelphia-dance-academy"
+      "waiting": [
+        "john-h-webster-school"
       ],
-      "title": "The Philadelphia Dance Academy",
-      "url": "https://phillyafterschool.org/programs/philadelphia-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "kind": "soon",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-30",
-      "expires": "2026-11-30",
-      "when": "Tomorrow, Tuesday, December 1",
-      "text": "Summer 2027 enrollment opens."
-    },
-    {
-      "id": "reg-fitness-alive-south-philly-2026-12-01",
-      "schools": [],
-      "programs": [
-        "fitness-alive-south-philly"
-      ],
-      "part": "weekend",
-      "title": "Fitness Alive: swim lessons in South Philly",
-      "url": "https://phillyafterschool.org/programs/fitness-alive-south-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "register",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-29",
-      "when": "Tuesday, December 1",
-      "text": "Spring swim session: early registration for returning fall swimmers."
-    },
-    {
-      "id": "reg-fitness-alive-south-philly-2026-12-01-day",
-      "schools": [],
-      "programs": [
-        "fitness-alive-south-philly"
-      ],
-      "part": "weekend",
-      "title": "Fitness Alive: swim lessons in South Philly",
-      "url": "https://phillyafterschool.org/programs/fitness-alive-south-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "today",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-01",
-      "when": "Today, Tuesday, December 1",
-      "text": "Spring swim session: early registration for returning fall swimmers."
-    },
-    {
-      "id": "reg-fitness-alive-south-philly-2026-12-01-eve",
-      "schools": [],
-      "programs": [
-        "fitness-alive-south-philly"
-      ],
-      "part": "weekend",
-      "title": "Fitness Alive: swim lessons in South Philly",
-      "url": "https://phillyafterschool.org/programs/fitness-alive-south-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "soon",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-30",
-      "expires": "2026-11-30",
-      "when": "Tomorrow, Tuesday, December 1",
-      "text": "Spring swim session: early registration for returning fall swimmers."
-    },
-    {
-      "id": "reg-mister-johns-music-2026-12-01",
-      "schools": [
-        "nebinger",
-        "meredith",
-        "coppin",
-        "vare-washington",
-        "stanton",
-        "mccall",
-        "columbus-charter",
-        "marian-anderson",
-        "independence-charter"
-      ],
-      "programs": [
-        "mister-johns-music"
-      ],
-      "part": "after",
-      "title": "Mister John’s Music",
-      "url": "https://phillyafterschool.org/programs/mister-johns-music/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "register",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-29",
-      "when": "Tuesday, December 1",
-      "text": "Winter/Spring balance is refundable until this day (50% until January 3)."
-    },
-    {
-      "id": "reg-mister-johns-music-2026-12-01-day",
-      "schools": [
-        "nebinger",
-        "meredith",
-        "coppin",
-        "vare-washington",
-        "stanton",
-        "mccall",
-        "columbus-charter",
-        "marian-anderson",
-        "independence-charter"
-      ],
-      "programs": [
-        "mister-johns-music"
-      ],
-      "part": "after",
-      "title": "Mister John’s Music",
-      "url": "https://phillyafterschool.org/programs/mister-johns-music/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "today",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-01",
-      "when": "Today, Tuesday, December 1",
-      "text": "Winter/Spring balance is refundable until this day (50% until January 3)."
-    },
-    {
-      "id": "reg-mister-johns-music-2026-12-01-eve",
-      "schools": [
-        "nebinger",
-        "meredith",
-        "coppin",
-        "vare-washington",
-        "stanton",
-        "mccall",
-        "columbus-charter",
-        "marian-anderson",
-        "independence-charter"
-      ],
-      "programs": [
-        "mister-johns-music"
-      ],
-      "part": "after",
-      "title": "Mister John’s Music",
-      "url": "https://phillyafterschool.org/programs/mister-johns-music/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "soon",
-      "date": "2026-12-01",
-      "sendOn": "2026-11-30",
-      "expires": "2026-11-30",
-      "when": "Tomorrow, Tuesday, December 1",
-      "text": "Winter/Spring balance is refundable until this day (50% until January 3)."
+      "when": "New",
+      "title": "Webster now has a page",
+      "text": "You asked to be told. 2 programs are listed for Webster so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/webster/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
     },
     {
       "id": "reg-fitness-alive-south-philly-2026-12-02",

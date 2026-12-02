@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 451,
-    "pagesNeedingABrowser": 87,
+    "pages": 458,
+    "pagesNeedingABrowser": 90,
     "pagesNeedingAPerson": 21,
-    "links": 434,
+    "links": 447,
     "pickupLinks": 136,
     "pickupOnAStoredList": 114,
     "pickupFromAThirdPartyList": 0,
@@ -3394,6 +3394,84 @@
       "school": "carnell",
       "relation": "onsite",
       "checked": "2026-11-27"
+    },
+    {
+      "program": "bgc-ludlow",
+      "school": "ludlow",
+      "relation": "onsite",
+      "checked": "2026-11-28"
+    },
+    {
+      "program": "dendy-rec",
+      "school": "ludlow",
+      "relation": "nearby",
+      "checked": "2026-11-28"
+    },
+    {
+      "program": "girard-partners",
+      "school": "stephen-girard",
+      "relation": "onsite",
+      "checked": "2026-11-28"
+    },
+    {
+      "program": "hackett-partners",
+      "school": "hackett",
+      "relation": "onsite",
+      "checked": "2026-11-28"
+    },
+    {
+      "program": "ludlow-clubs",
+      "school": "ludlow",
+      "relation": "onsite",
+      "checked": "2026-11-28"
+    },
+    {
+      "program": "sheppard-clubs",
+      "school": "sheppard",
+      "relation": "onsite",
+      "checked": "2026-11-28"
+    },
+    {
+      "program": "ymca-sheppard",
+      "school": "sheppard",
+      "relation": "onsite",
+      "checked": "2026-11-28"
+    },
+    {
+      "program": "ace-rhoads",
+      "school": "rhoads",
+      "relation": "onsite",
+      "checked": "2026-12-01"
+    },
+    {
+      "program": "dance-exchange-olney",
+      "school": "olney",
+      "relation": "onsite",
+      "checked": "2026-12-01"
+    },
+    {
+      "program": "ela-webster",
+      "school": "webster",
+      "relation": "onsite",
+      "checked": "2026-12-01"
+    },
+    {
+      "program": "girls-on-the-run",
+      "school": "key",
+      "relation": "onsite",
+      "checked": "2026-12-01"
+    },
+    {
+      "program": "sunrise-key",
+      "school": "key",
+      "relation": "onsite",
+      "checked": "2026-12-01"
+    },
+    {
+      "program": "webster-clubs",
+      "school": "webster",
+      "relation": "onsite",
+      "checked": "2026-12-01"
     }
   ],
   "pages": [
@@ -3466,6 +3544,42 @@
       "lists": []
     },
     {
+      "url": "https://gpy.tfaforms.net/134",
+      "how": "fetch",
+      "programs": [
+        "ymca-juniata-park",
+        "ymca-dunbar",
+        "ymca-kelley",
+        "ymca-gideon",
+        "ymca-blaine",
+        "ymca-hopkinson",
+        "ymca-rhodes",
+        "ymca-duckrey",
+        "ymca-potter-thomas",
+        "ymca-hartranft",
+        "ymca-sheppard"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.sunriseofphila.org/school-year",
+      "how": "fetch",
+      "programs": [
+        "sunrise-mccall",
+        "sunrise-stanton",
+        "sunrise-kirkbride",
+        "sunrise-key",
+        "sunrise-southwark",
+        "sunrise-blankenburg",
+        "sunrise-mcmichael",
+        "sunrise-bluford",
+        "sunrise-bryant",
+        "sunrise-bregy",
+        "sunrise-barry"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://coppin.philasd.org/wp-content/uploads/sites/413/2024/05/Coppin-After-Care-Pickup-Programs.pdf",
       "how": "fetch",
       "programs": [
@@ -3483,10 +3597,10 @@
       "lists": []
     },
     {
-      "url": "https://gpy.tfaforms.net/134",
-      "how": "fetch",
+      "url": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+      "how": "browser",
+      "why": "The page shows only six of its funded after-school schools until “Show all locations” is pressed, so read it in a browser and open the full list.",
       "programs": [
-        "ymca-juniata-park",
         "ymca-dunbar",
         "ymca-kelley",
         "ymca-gideon",
@@ -3495,24 +3609,24 @@
         "ymca-rhodes",
         "ymca-duckrey",
         "ymca-potter-thomas",
-        "ymca-hartranft"
+        "ymca-hartranft",
+        "ymca-sheppard"
       ],
       "lists": []
     },
     {
-      "url": "https://www.sunriseofphila.org/school-year",
+      "url": "https://bgcphila.org/club-locations/",
       "how": "fetch",
       "programs": [
-        "sunrise-mccall",
-        "sunrise-stanton",
-        "sunrise-kirkbride",
-        "sunrise-southwark",
-        "sunrise-blankenburg",
-        "sunrise-mcmichael",
-        "sunrise-bluford",
-        "sunrise-bryant",
-        "sunrise-bregy",
-        "sunrise-barry"
+        "bgc-emlen",
+        "bgc-greenberg",
+        "bgc-stephen-girard",
+        "bgc-mifflin",
+        "bgc-bayard-taylor",
+        "bgc-ludlow",
+        "bgc-ben-franklin",
+        "bgc-sullivan",
+        "bgc-forrest"
       ],
       "lists": []
     },
@@ -3529,38 +3643,6 @@
         "martial-posture",
         "greenfield-clubs",
         "philly-art-center-fairmount"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
-      "how": "browser",
-      "why": "The page shows only six of its funded after-school schools until “Show all locations” is pressed, so read it in a browser and open the full list.",
-      "programs": [
-        "ymca-dunbar",
-        "ymca-kelley",
-        "ymca-gideon",
-        "ymca-blaine",
-        "ymca-hopkinson",
-        "ymca-rhodes",
-        "ymca-duckrey",
-        "ymca-potter-thomas",
-        "ymca-hartranft"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://bgcphila.org/club-locations/",
-      "how": "fetch",
-      "programs": [
-        "bgc-emlen",
-        "bgc-greenberg",
-        "bgc-stephen-girard",
-        "bgc-mifflin",
-        "bgc-bayard-taylor",
-        "bgc-ben-franklin",
-        "bgc-sullivan",
-        "bgc-forrest"
       ],
       "lists": []
     },
@@ -3586,6 +3668,7 @@
         "sunrise-mccall",
         "sunrise-stanton",
         "sunrise-kirkbride",
+        "sunrise-key",
         "sunrise-southwark",
         "sunrise-bluford",
         "sunrise-bryant",
@@ -3614,6 +3697,17 @@
         "girls-on-the-run",
         "nebinger-arts-partners",
         "zhang-sah"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://hackett.philasd.org/",
+      "how": "fetch",
+      "programs": [
+        "playarts-afterschool",
+        "shissler-rec",
+        "hackett-clubs",
+        "hackett-partners"
       ],
       "lists": []
     },
@@ -3660,16 +3754,6 @@
       "lists": []
     },
     {
-      "url": "https://hackett.philasd.org/",
-      "how": "fetch",
-      "programs": [
-        "playarts-afterschool",
-        "shissler-rec",
-        "hackett-clubs"
-      ],
-      "lists": []
-    },
-    {
       "url": "https://kirkbride.philasd.org/",
       "how": "fetch",
       "programs": [
@@ -3686,6 +3770,16 @@
         "girls-on-the-run",
         "bgc-mifflin",
         "pyb-mifflin"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://olney.philasd.org/about-us/",
+      "how": "fetch",
+      "programs": [
+        "dance-exchange-olney",
+        "harlem-lacrosse-olney",
+        "cora-olney"
       ],
       "lists": []
     },
@@ -3742,6 +3836,26 @@
         "girls-on-the-run",
         "bgc-bayard-taylor",
         "bayard-taylor-partners"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.earlylifeacademy.org/school-age-program",
+      "how": "fetch",
+      "programs": [
+        "ela-willard",
+        "ela-richmond",
+        "ela-webster"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.earlylifeacademy.org/schools-we-serve",
+      "how": "fetch",
+      "programs": [
+        "ela-willard",
+        "ela-richmond",
+        "ela-webster"
       ],
       "lists": []
     },
@@ -3990,6 +4104,15 @@
       "lists": []
     },
     {
+      "url": "https://girard.philasd.org/",
+      "how": "fetch",
+      "programs": [
+        "bgc-stephen-girard",
+        "girard-partners"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://hamilton.philasd.org/",
       "how": "fetch",
       "programs": [
@@ -4023,6 +4146,15 @@
       "programs": [
         "launch-philly-dick",
         "launch-philly-peirce"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://ludlow.philasd.org/",
+      "how": "fetch",
+      "programs": [
+        "bgc-ludlow",
+        "ludlow-clubs"
       ],
       "lists": []
     },
@@ -4171,20 +4303,20 @@
       "lists": []
     },
     {
-      "url": "https://olney.philasd.org/about-us/",
-      "how": "fetch",
-      "programs": [
-        "harlem-lacrosse-olney",
-        "cora-olney"
-      ],
-      "lists": []
-    },
-    {
       "url": "https://princehall.philasd.org/",
       "how": "fetch",
       "programs": [
         "right-at-school-prince-hall",
         "prince-hall-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://rhoads.philasd.org/",
+      "how": "fetch",
+      "programs": [
+        "safe-haven-rhoads",
+        "ace-rhoads"
       ],
       "lists": []
     },
@@ -4203,6 +4335,15 @@
       "programs": [
         "zhang-sah",
         "zhang-sah-mt-airy"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://sheppard.philasd.org/programs-services/",
+      "how": "fetch",
+      "programs": [
+        "ymca-sheppard",
+        "sheppard-clubs"
       ],
       "lists": []
     },
@@ -4270,30 +4411,21 @@
       "lists": []
     },
     {
+      "url": "https://www.cchss.org/",
+      "how": "fetch",
+      "programs": [
+        "ace-locke",
+        "ace-rhoads"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://www.coraservices.org/",
       "how": "person",
       "why": "The site answered HTTP 403 with a “confirm you are human” check to a headless browser on 2026-11-01.",
       "programs": [
         "cora-northwood",
         "cora-olney"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://www.earlylifeacademy.org/school-age-program",
-      "how": "fetch",
-      "programs": [
-        "ela-willard",
-        "ela-richmond"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://www.earlylifeacademy.org/schools-we-serve",
-      "how": "fetch",
-      "programs": [
-        "ela-willard",
-        "ela-richmond"
       ],
       "lists": []
     },
@@ -4965,14 +5097,6 @@
       "lists": []
     },
     {
-      "url": "https://girard.philasd.org/",
-      "how": "fetch",
-      "programs": [
-        "bgc-stephen-girard"
-      ],
-      "lists": []
-    },
-    {
       "url": "https://girlsincpa-nj.org/what-we-do/our-programs/ost",
       "how": "fetch",
       "programs": [
@@ -5115,6 +5239,14 @@
       "how": "fetch",
       "programs": [
         "kelley-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/",
+      "how": "fetch",
+      "programs": [
+        "girls-on-the-run"
       ],
       "lists": []
     },
@@ -5788,14 +5920,6 @@
       "lists": []
     },
     {
-      "url": "https://rhoads.philasd.org/",
-      "how": "fetch",
-      "programs": [
-        "safe-haven-rhoads"
-      ],
-      "lists": []
-    },
-    {
       "url": "https://roxboroughchurch.breezechms.com/form/dbd378",
       "how": "fetch",
       "programs": [
@@ -5980,6 +6104,14 @@
       "lists": []
     },
     {
+      "url": "https://webster.philasd.org/students/",
+      "how": "fetch",
+      "programs": [
+        "webster-clubs"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://welsh.philasd.org/community-partnership/",
       "how": "fetch",
       "programs": [
@@ -6098,14 +6230,6 @@
       "how": "fetch",
       "programs": [
         "cpa-south-bgc"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://www.cchss.org/",
-      "how": "fetch",
-      "programs": [
-        "ace-locke"
       ],
       "lists": []
     },
@@ -6785,6 +6909,15 @@
       "lists": []
     },
     {
+      "url": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "sunrise-key"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://www.phila.gov/ost/program-locator/?address=2300+W+Cambria+St&resource=ost_56",
       "how": "browser",
       "why": "A JavaScript app: a plain fetch returns no listings.",
@@ -6835,6 +6968,24 @@
       "why": "A JavaScript app: a plain fetch returns no listings.",
       "programs": [
         "right-at-school-ethel-allen"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "ela-webster"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_89",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "ela-webster"
       ],
       "lists": []
     },
@@ -7942,7 +8093,7 @@
         "schools.*.address"
       ],
       "says": "Old Pine Community Center and The Neighborhub are the same building after a rebrand, at 401 Lombard St; Fall II starts November 2, 2026, registration is open, and families can join whenever there is space, with the fee pro-rated.",
-      "daysAgo": 43,
+      "daysAgo": 44,
       "stale": false
     },
     {
@@ -7957,7 +8108,7 @@
         "daysNote"
       ],
       "says": "After-school care is $250 a month for full time, 4 or more days a week, or $175 a month for part time, 3 days a week, with a snack included.",
-      "daysAgo": 27,
+      "daysAgo": 28,
       "stale": false
     },
     {
@@ -7978,7 +8129,7 @@
         "schools.meredith"
       ],
       "says": "Homework Club is Everland’s Monday aftercare, run with Prep Academy Tutors, for 2nd to 4th graders at Meredith only: staff pick up from Meredith and walk the group to Everland, children do homework in small groups with certified teachers and then have organized downtime, parents pick up from Everland between 5:45 and 6:00 pm, 1:1 tutoring during the club is $65 per 40-minute session, and the 2027 semester is 17 Mondays from January 4 to June 7, ending with a showcase.",
-      "daysAgo": 22,
+      "daysAgo": 23,
       "stale": false
     },
     {
@@ -7993,7 +8144,7 @@
         "rate"
       ],
       "says": "The base cost of Homework Club for the 2027 semester is $1,190, which works out to $70 per 3-hour session over its 17 Mondays.",
-      "daysAgo": 22,
+      "daysAgo": 23,
       "stale": false
     },
     {
@@ -8015,7 +8166,7 @@
         "schools.childs"
       ],
       "says": "Makom is aftercare and a day camp, at 2401 Washington Ave, Unit C1. Aftercare runs 4 to 6 pm, five days a week, with days that differ by age group; K–5 starts at $280 a month for Fridays only and grades 6 and 7 at $746 a month for 3 days, with tuition assistance. Day camps are for ages 4 and up. It does not pick up at Nebinger or Coppin (it needs at least four children from a school to pick up there); at Independence Charter it picks up for early dismissal on Wednesdays, and at Childs it has a special early Friday pickup for pre-K children. It also picks up at The Philadelphia School, and runs summer camp.",
-      "daysAgo": 20,
+      "daysAgo": 21,
       "stale": false
     },
     {
@@ -8032,7 +8183,7 @@
         "note"
       ],
       "says": "Enrollment is open. Dandelion After School runs 3 to 6 pm and costs $165 a month for each weekday enrolled, and tuition includes certain day-off camps. It is a self-directed space with cooking, group games, park trips, arts and crafts, messy science and building projects, and each child decides how to spend their afternoon.",
-      "daysAgo": 19,
+      "daysAgo": 20,
       "stale": false
     },
     {
@@ -8051,7 +8202,7 @@
         "schools"
       ],
       "says": "Dates: After school enrollment for K-5 students at Coppin and K-2 students at Nebinger open in March for the upcoming school year.  There is a non-refundable deposit due by June 1 for newly enrolled students or July 1 for return students.  The deposit is applied to September's tuition and then renewal is on the 1st of each month after that. Cost: PT at $175/mo for 3 set days or FT at $250/mo for 4+ days Days and hours: Monday to Friday, dismissal to 5:45pm.  We operate on the SDP closure schedule. Other: We operate on-site for students who attend Fanny Jackson Coppin or George W Nebinger. In addition, we offer a 6 week summer camp at either SDP school location.",
-      "daysAgo": 6,
+      "daysAgo": 7,
       "stale": false
     }
   ],

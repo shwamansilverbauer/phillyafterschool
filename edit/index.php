@@ -454,11 +454,15 @@ if (!edit_signed_in()) {
     <li><a href="../ellwood/">Ellwood page</a></li>
     <li><a href="../hartranft/">Hartranft page</a></li>
     <li><a href="../barry/">Barry page</a></li>
+    <li><a href="../sheppard/">Sheppard page</a></li>
+    <li><a href="../ludlow/">Ludlow page</a></li>
     <li><a href="../ben-franklin/">Ben Franklin page</a></li>
     <li><a href="../carnell/">Carnell page</a></li>
     <li><a href="../sullivan/">Sullivan page</a></li>
     <li><a href="../farrell/">Farrell page</a></li>
     <li><a href="../forrest/">Forrest page</a></li>
+    <li><a href="../webster/">Webster page</a></li>
+    <li><a href="../key/">Key page</a></li>
     <li><a href="../types/">Program types</a></li>
     <li><a href="../types/aftercare/">A type page (Aftercare)</a></li>
     <li><a href="../by-day/">By day of the week</a></li>
