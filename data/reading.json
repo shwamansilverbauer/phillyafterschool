@@ -298,5 +298,17 @@
     "how": "person",
     "why": "A plain fetch of the Bushrod branch page answered HTTP 403 on 2026-11-27.",
     "seen": "2026-11-27"
+  },
+  {
+    "match": "mbacs.org",
+    "how": "person",
+    "why": "Mariana Bracetti Academy Charter School’s robots.txt asks every automated reader to stay out of the whole site (“Disallow: /”), so its clubs, bell schedule and calendar need a person.",
+    "seen": "2026-12-02"
+  },
+  {
+    "match": "philadelphiaacademy.org",
+    "how": "person",
+    "why": "Philadelphia Academy Charter School’s robots.txt asks every automated reader to stay out of the whole site (“Disallow: /”), so its after-school program and calendar need a person.",
+    "seen": "2026-12-02"
   }
 ]
