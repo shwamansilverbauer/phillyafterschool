@@ -1,0 +1,224 @@
+{
+  "run": "weekly-2026-11-30-1459",
+  "items": [
+    {
+      "item": "link:code-ninjas-south-philly",
+      "kind": "link",
+      "listing": "p:code-ninjas-south-philly",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "sources[https://www.codeninjas.com/pa-south-philadelphia/after-school].label",
+          "old": "Code Ninjas South Philadelphia: after-school program",
+          "new": null,
+          "source": "https://www.codeninjas.com/pa-south-philadelphia/after-school-programs",
+          "quote": "AFTER SCHOOL PROGRAMS at Code Ninjas South Philadelphia",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.codeninjas.com/pa-south-philadelphia/after-school].url",
+          "old": "https://www.codeninjas.com/pa-south-philadelphia/after-school",
+          "new": null,
+          "source": "https://www.codeninjas.com/pa-south-philadelphia/after-school-programs",
+          "quote": "AFTER SCHOOL PROGRAMS at Code Ninjas South Philadelphia",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.codeninjas.com/pa-south-philadelphia/after-school-programs].label",
+          "old": null,
+          "new": "Code Ninjas South Philadelphia: after-school program",
+          "source": "https://www.codeninjas.com/pa-south-philadelphia/after-school-programs",
+          "quote": "AFTER SCHOOL PROGRAMS at Code Ninjas South Philadelphia",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.codeninjas.com/pa-south-philadelphia/after-school-programs].url",
+          "old": null,
+          "new": "https://www.codeninjas.com/pa-south-philadelphia/after-school-programs",
+          "source": "https://www.codeninjas.com/pa-south-philadelphia/after-school-programs",
+          "quote": "AFTER SCHOOL PROGRAMS at Code Ninjas South Philadelphia",
+          "read": "2026-11-30",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "link:hisawyer.com/coco-academy",
+      "kind": "link",
+      "listing": "reading:hisawyer.com/coco-academy",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "match",
+          "old": null,
+          "new": "hisawyer.com/coco-academy",
+          "source": "https://www.hisawyer.com/coco-academy/schedules?location_id%5B%5D=154921&widget_tags=afterschool+winter+spring+2027",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "how",
+          "old": null,
+          "new": "person",
+          "source": "https://www.hisawyer.com/coco-academy/schedules?location_id%5B%5D=154921&widget_tags=afterschool+winter+spring+2027",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "why",
+          "old": null,
+          "new": "CoCo Academy’s Sawyer sign-up page answered HTTP 403 to the link sweep on 2026-11-30, so it is read by a person.",
+          "source": "https://www.hisawyer.com/coco-academy/schedules?location_id%5B%5D=154921&widget_tags=afterschool+winter+spring+2027",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "link:hisawyer.com/macguffin-theatre",
+      "kind": "link",
+      "listing": "reading:hisawyer.com/macguffin-theatre",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "match",
+          "old": null,
+          "new": "hisawyer.com/macguffin-theatre",
+          "source": "https://www.hisawyer.com/macguffin-theatre/schedules?schedule_id=camps",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "how",
+          "old": null,
+          "new": "person",
+          "source": "https://www.hisawyer.com/macguffin-theatre/schedules?schedule_id=camps",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "why",
+          "old": null,
+          "new": "MacGuffin Theatre’s Sawyer camp page answered HTTP 403 to the link sweep on 2026-11-30, so it is read by a person.",
+          "source": "https://www.hisawyer.com/macguffin-theatre/schedules?schedule_id=camps",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "link:clients.mindbodyonline.com/classic/ws?studioid=5728353",
+      "kind": "link",
+      "listing": "reading:clients.mindbodyonline.com/classic/ws?studioid=5728353",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "match",
+          "old": null,
+          "new": "clients.mindbodyonline.com/classic/ws?studioid=5728353",
+          "source": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100712",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "how",
+          "old": null,
+          "new": "person",
+          "source": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100712",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "why",
+          "old": null,
+          "new": "Movemakers’ Mindbody sign-up pages answered HTTP 403 to the link sweep on 2026-11-30, so they are read by a person.",
+          "source": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100712",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "link:www.bravoenrollment.com",
+      "kind": "link",
+      "listing": "reading:www.bravoenrollment.com",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "match",
+          "old": null,
+          "new": "www.bravoenrollment.com",
+          "source": "https://www.bravoenrollment.com/?redirectTo=esf",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "how",
+          "old": null,
+          "new": "person",
+          "source": "https://www.bravoenrollment.com/?redirectTo=esf",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "why",
+          "old": null,
+          "new": "The ESF camps sign-up page answered HTTP 403 to the link sweep on 2026-11-30, so it is read by a person.",
+          "source": "https://www.bravoenrollment.com/?redirectTo=esf",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "link:secure.harlemlacrosse.org",
+      "kind": "link",
+      "listing": "reading:secure.harlemlacrosse.org",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "match",
+          "old": null,
+          "new": "secure.harlemlacrosse.org",
+          "source": "https://secure.harlemlacrosse.org/signup",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "how",
+          "old": null,
+          "new": "person",
+          "source": "https://secure.harlemlacrosse.org/signup",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        },
+        {
+          "path": "why",
+          "old": null,
+          "new": "Harlem Lacrosse’s sign-up page answered HTTP 403 to the link sweep on 2026-11-30, so it is read by a person.",
+          "source": "https://secure.harlemlacrosse.org/signup",
+          "quote": "",
+          "read": "2026-11-30",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
