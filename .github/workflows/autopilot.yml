@@ -15,9 +15,11 @@
 # tests, nothing is merged and the batch is held for Josh.
 #
 # Why it is built this way:
-# - pull_request_target runs this file as it is on main, so a pull request can't rewrite its own gate. Its token can
-#   write, so nothing from the pull request is ever run with it: the script fetches GitHub's test merge as git objects
-#   and copies only the allowlisted data files out of it, next to main's code.
+# - It starts by workflow_dispatch on main, so a pull request can't rewrite its own gate: gate-kick.yml asks for this
+#   run on each run's pull request (it used to be pull_request_target, which GitHub blocks by default in public
+#   repositories since December 2, 2026). Its token can write, so nothing from the pull request is ever run with it:
+#   the script fetches GitHub's test merge as git objects and copies only the allowlisted data files out of it, next to
+#   main's code.
 # - The build and the tests, which do read the pull request's data, run in a job of their own with a read-only token.
 # - A merge made with this workflow's token starts no other workflow (only workflow_dispatch and repository_dispatch
 #   do), so the hourly merge starts publish.yml itself after merging.
@@ -29,9 +31,6 @@
 name: Autopilot gate
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
-    branches: [main]
   schedule:
     - cron: '17 * * * *'   # the hourly merge; GitHub's scheduler often runs late, which only delays it
   workflow_dispatch:
@@ -55,16 +54,15 @@ permissions:
 # One check per pull request at a time (a newer push cancels the older check); the hourly merges one after another,
 # never cancelled part way.
 concurrency:
-  group: autopilot-${{ github.event.pull_request.number || inputs.pr || ((github.event_name == 'schedule' || inputs.merge != '') && 'hourly-merge') || github.run_id }}
+  group: autopilot-${{ inputs.pr || ((github.event_name == 'schedule' || inputs.merge != '') && 'hourly-merge') || github.run_id }}
   cancel-in-progress: ${{ github.event_name != 'schedule' && inputs.merge == '' }}
 
 jobs:
   # Main's code with the pull request's data: build and test. Read-only.
   test:
-    if: >-
-      (github.event_name == 'workflow_dispatch' && inputs.pr != '') ||
-      (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name == github.repository &&
-       (startsWith(github.head_ref, 'queue-') || startsWith(github.head_ref, 'new-schools-') || startsWith(github.head_ref, 'weekly-') || startsWith(github.head_ref, 'monthly-check-') || startsWith(github.head_ref, 'manager-edit-')))
+    # Started for one pull request by gate-kick.yml, or by hand ("Check this pull request again"). The gate itself
+    # leaves alone anything that isn't a run's pull request from this repository.
+    if: github.event_name == 'workflow_dispatch' && inputs.pr != ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -75,7 +73,7 @@ jobs:
       head: ${{ steps.stage.outputs.head }}
       result: ${{ steps.tests.outputs.result }}
     env:
-      PR: ${{ github.event.pull_request.number || inputs.pr }}
+      PR: ${{ inputs.pr }}
     steps:
       - name: Main, never the pull request
         uses: actions/checkout@v4
@@ -123,7 +121,7 @@ jobs:
       pull-requests: write   # the comment
       issues: write          # the labels
     env:
-      PR: ${{ github.event.pull_request.number || inputs.pr }}
+      PR: ${{ inputs.pr }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Main, never the pull request

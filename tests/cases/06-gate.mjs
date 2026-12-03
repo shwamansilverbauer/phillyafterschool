@@ -390,3 +390,23 @@ test('the gate in the workflow: shadow mode comments and labels and merges nothi
     includes(rep.stdout, '| #1 queue-2026-11-21-0610 |'); includes(rep.stdout, 'Not passed yet');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
+
+test('how the gate starts: never pull_request_target (GitHub blocks it in public repositories); gate-kick.yml asks for main’s autopilot.yml with the pull request’s number, for the run branches only', () => {
+  const dir = path.join(ROOT, '.github/workflows');
+  for (const f of fs.readdirSync(dir).filter(f => /\.ya?ml$/.test(f))) {
+    const on = (fs.readFileSync(path.join(dir, f), 'utf8').match(/^on:\n((?:[ #].*\n|\n)+)/m) || [, ''])[1];
+    excludes(on, 'pull_request_target', `${f} doesn't start from pull_request_target`);
+  }
+  const kick = fs.readFileSync(path.join(dir, 'gate-kick.yml'), 'utf8');
+  matches(kick, /^on:\n  pull_request:\n/m, 'it starts from an ordinary pull_request event');
+  matches(kick, /^permissions:\n  actions: write\b[^\n]*\n\n/m, 'its token can only start workflows');
+  excludes(kick, 'actions/checkout', 'it checks out nothing from the pull request');
+  includes(kick, 'gh workflow run autopilot.yml --repo "$GITHUB_REPOSITORY" --ref main -f pr="$PR"', 'it asks for main’s gate, for this pull request');
+  includes(kick, 'github.event.pull_request.head.repo.full_name == github.repository', 'never for a fork');
+  const starts = [...kick.matchAll(/startsWith\(github\.head_ref, '([^']+)'\)/g)].map(m => m[1]);
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/gate.config.json'), 'utf8'));
+  eq(starts.sort().join(' '), [...cfg.branches].sort().join(' '), 'the same branch starts as the gate’s own list');
+  const gate = fs.readFileSync(path.join(dir, 'autopilot.yml'), 'utf8');
+  matches(gate, /^  test:\n(?:    #.*\n)*    if: github\.event_name == 'workflow_dispatch' && inputs\.pr != ''\n/m, 'the gate’s check starts only from a run for one pull request');
+  excludes(gate, 'github.event.pull_request', 'nothing in the gate reads a pull_request event any more');
+});

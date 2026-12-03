@@ -1,0 +1,34 @@
+# Starts the autopilot gate for a run's pull request (docs/listings.md, "What the gate checks").
+#
+# The gate used to start from pull_request_target, which GitHub blocks by default in public repositories since
+# December 2, 2026. This starts it the other way: on an ordinary pull_request event, it asks for one run of
+# autopilot.yml *on main* (workflow_dispatch with the pull request's number), so the gate that judges is still main's
+# file and main's code, never the pull request's. This file does nothing else: it checks nothing out and runs nothing
+# from the pull request.
+#
+# Why that's safe: only someone who can push to this repository can open a pull request from one of its branches, and a
+# fork's pull request gets a read-only token, so its request to start the gate is refused (the gate leaves forks alone
+# anyway). The branch starts below match `branches` in scripts/gate.config.json; the gate checks them again itself.
+name: Start the autopilot gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  actions: write   # to start autopilot.yml; nothing else
+
+jobs:
+  kick:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (startsWith(github.head_ref, 'queue-') || startsWith(github.head_ref, 'new-schools-') || startsWith(github.head_ref, 'weekly-') || startsWith(github.head_ref, 'monthly-check-') || startsWith(github.head_ref, 'manager-edit-'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask main's gate to check this pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh workflow run autopilot.yml --repo "$GITHUB_REPOSITORY" --ref main -f pr="$PR"
