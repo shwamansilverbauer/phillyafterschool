@@ -4723,7 +4723,7 @@
       },
       {
         "label": "Code Ninjas South Philadelphia: after-school program",
-        "url": "https://www.codeninjas.com/pa-south-philadelphia/after-school"
+        "url": "https://www.codeninjas.com/pa-south-philadelphia/after-school-programs"
       },
       {
         "label": "Coppin aftercare pickup sheet",
@@ -17544,7 +17544,7 @@
     "schools": {
       "mya": {
         "relation": "onsite",
-        "note": "The City’s program locator lists ECS’s after-school program at MYA’s address, and MYA’s own site names ECS.",
+        "note": "The City’s program locator lists ECS’s after-school program at MYA’s address. MYA’s own Points of Pride page, last modified May 13, 2024, says ECS’s out-of-school programming there includes a boxing club, chess and cooking.",
         "sources": [
           {
             "label": "City program locator: ECS OST at MYA",
@@ -17555,7 +17555,75 @@
             "url": "https://mya.philasd.org/points-of-pride/"
           }
         ],
-        "checked": "2026-11-17"
+        "checked": "2026-12-02"
+      }
+    }
+  },
+  {
+    "id": "auni-cooking-club",
+    "name": "AUNI after-school cooking club (Netter Center)",
+    "what": "The Agatston Urban Nutrition Initiative’s after-school cooking club, part of Penn’s Netter Center work in West Philadelphia schools",
+    "types": [
+      "nature",
+      "academics"
+    ],
+    "keywords": [
+      "cooking",
+      "cooking club",
+      "nutrition",
+      "healthy eating",
+      "garden",
+      "AUNI",
+      "Agatston",
+      "Netter Center",
+      "Penn",
+      "MYA"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "At MYA, the school’s students (5th to 8th grade)",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-898-5351",
+    "email": "nettercenter@upenn.edu",
+    "website": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+    "register": {
+      "how": "school",
+      "note": "AUNI runs its clubs inside partner schools; at MYA, ask the office (215-400-7720)."
+    },
+    "note": "AUNI’s own page says it offers after-school activities, including cooking clubs, garden clubs and fruit stands, at university-assisted community schools in West Philadelphia. It doesn’t name its schools or post days and times. MYA’s own site names AUNI’s after-school cooking club, on a page last updated on May 13, 2024, so ask the office whether it runs this year.",
+    "sources": [
+      {
+        "label": "Netter Center: Agatston Urban Nutrition Initiative",
+        "url": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative"
+      },
+      {
+        "label": "Netter Center: AUNI School Food Education",
+        "url": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative/school-food"
+      },
+      {
+        "label": "MYA: Points of Pride",
+        "url": "https://mya.philasd.org/points-of-pride/"
+      }
+    ],
+    "lastVerified": "2026-12-02",
+    "schools": {
+      "mya": {
+        "relation": "onsite",
+        "note": "MYA’s Points of Pride page, last modified May 13, 2024, says its partnership with AUNI offers in-school nutrition education and an after-school cooking club. Ask the office whether it runs this year.",
+        "sources": [
+          {
+            "label": "MYA: Points of Pride",
+            "url": "https://mya.philasd.org/points-of-pride/"
+          }
+        ],
+        "checked": "2026-12-02"
       }
     }
   },

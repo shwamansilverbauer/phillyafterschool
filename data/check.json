@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 462,
+    "pages": 464,
     "pagesNeedingABrowser": 91,
-    "pagesNeedingAPerson": 21,
-    "links": 450,
+    "pagesNeedingAPerson": 26,
+    "links": 451,
     "pickupLinks": 136,
     "pickupOnAStoredList": 114,
     "pickupFromAThirdPartyList": 0,
@@ -2029,12 +2029,6 @@
       "checked": "2026-11-17"
     },
     {
-      "program": "ecs-mya",
-      "school": "mya",
-      "relation": "onsite",
-      "checked": "2026-11-17"
-    },
-    {
       "program": "girls-on-the-run",
       "school": "ad-prima",
       "relation": "onsite",
@@ -3490,6 +3484,18 @@
         "how": "fetch",
         "by": "provider"
       }
+    },
+    {
+      "program": "auni-cooking-club",
+      "school": "mya",
+      "relation": "onsite",
+      "checked": "2026-12-02"
+    },
+    {
+      "program": "ecs-mya",
+      "school": "mya",
+      "relation": "onsite",
+      "checked": "2026-12-02"
     }
   ],
   "pages": [
@@ -3788,6 +3794,16 @@
         "girls-on-the-run",
         "bgc-mifflin",
         "pyb-mifflin"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://mya.philasd.org/points-of-pride/",
+      "how": "fetch",
+      "programs": [
+        "ecs-mya",
+        "auni-cooking-club",
+        "mya-clubs"
       ],
       "lists": []
     },
@@ -4303,15 +4319,6 @@
       "lists": []
     },
     {
-      "url": "https://mya.philasd.org/points-of-pride/",
-      "how": "fetch",
-      "programs": [
-        "ecs-mya",
-        "mya-clubs"
-      ],
-      "lists": []
-    },
-    {
       "url": "https://oec.philasd.org/",
       "how": "fetch",
       "programs": [
@@ -4806,7 +4813,8 @@
     },
     {
       "url": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100712",
-      "how": "fetch",
+      "how": "person",
+      "why": "Movemakers’ Mindbody sign-up pages answered HTTP 403 to the link sweep on 2026-11-30, so they are read by a person.",
       "programs": [
         "movemakers"
       ],
@@ -4814,7 +4822,8 @@
     },
     {
       "url": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100713",
-      "how": "fetch",
+      "how": "person",
+      "why": "Movemakers’ Mindbody sign-up pages answered HTTP 403 to the link sweep on 2026-11-30, so they are read by a person.",
       "programs": [
         "movemakers"
       ],
@@ -4822,7 +4831,8 @@
     },
     {
       "url": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100714",
-      "how": "fetch",
+      "how": "person",
+      "why": "Movemakers’ Mindbody sign-up pages answered HTTP 403 to the link sweep on 2026-11-30, so they are read by a person.",
       "programs": [
         "movemakers"
       ],
@@ -5979,7 +5989,8 @@
     },
     {
       "url": "https://secure.harlemlacrosse.org/signup",
-      "how": "fetch",
+      "how": "person",
+      "why": "Harlem Lacrosse’s sign-up page answered HTTP 403 to the link sweep on 2026-11-30, so it is read by a person.",
       "programs": [
         "harlem-lacrosse-olney"
       ],
@@ -6319,7 +6330,7 @@
       "lists": []
     },
     {
-      "url": "https://www.codeninjas.com/pa-south-philadelphia/after-school",
+      "url": "https://www.codeninjas.com/pa-south-philadelphia/after-school-programs",
       "how": "fetch",
       "programs": [
         "code-ninjas-south-philly"
@@ -6515,7 +6526,8 @@
     },
     {
       "url": "https://www.hisawyer.com/coco-academy/schedules?location_id%5B%5D=154921&widget_tags=afterschool+winter+spring+2027",
-      "how": "fetch",
+      "how": "person",
+      "why": "CoCo Academy’s Sawyer sign-up page answered HTTP 403 to the link sweep on 2026-11-30, so it is read by a person.",
       "programs": [
         "coco-academy"
       ],
@@ -6684,6 +6696,22 @@
       "how": "fetch",
       "programs": [
         "nebinger-arts-partners"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+      "how": "fetch",
+      "programs": [
+        "auni-cooking-club"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative/school-food",
+      "how": "fetch",
+      "programs": [
+        "auni-cooking-club"
       ],
       "lists": []
     },

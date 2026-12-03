@@ -1773,6 +1773,13 @@
       ]
     },
     {
+      "id": "auni-cooking-club",
+      "name": "AUNI after-school cooking club (Netter Center) at MYA",
+      "parts": [
+        "after"
+      ]
+    },
+    {
       "id": "mya-clubs",
       "name": "School clubs and teams at MYA",
       "parts": [
