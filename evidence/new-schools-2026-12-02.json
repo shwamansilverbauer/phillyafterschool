@@ -1,0 +1,505 @@
+{
+ "run": "new-schools-2026-12-02",
+ "items": [
+  {
+   "item": "school:mya",
+   "kind": "link",
+   "listing": "p:ecs-mya",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "schools.mya.note",
+     "old": "The City’s program locator lists ECS’s after-school program at MYA’s address, and MYA’s own site names ECS.",
+     "new": "The City’s program locator lists ECS’s after-school program at MYA’s address. MYA’s own Points of Pride page, last modified May 13, 2024, says ECS’s out-of-school programming there includes a boxing club, chess and cooking.",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences!",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.mya.note",
+     "old": "The City’s program locator lists ECS’s after-school program at MYA’s address, and MYA’s own site names ECS.",
+     "new": "The City’s program locator lists ECS’s after-school program at MYA’s address. MYA’s own Points of Pride page, last modified May 13, 2024, says ECS’s out-of-school programming there includes a boxing club, chess and cooking.",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:mya",
+   "kind": "new-listing",
+   "listing": "p:auni-cooking-club",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "AUNI after-school cooking club (Netter Center)",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "The Agatston Urban Nutrition Initiative’s after-school cooking club, part of Penn’s Netter Center work in West Philadelphia schools",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "nature",
+      "academics"
+     ],
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "cooking",
+      "cooking club",
+      "nutrition",
+      "healthy eating",
+      "garden",
+      "AUNI",
+      "Agatston",
+      "Netter Center",
+      "Penn",
+      "MYA"
+     ],
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "At MYA, the school’s students (5th to 8th grade)",
+     "source": "https://mya.philasd.org/",
+     "quote": "call us at 215-400-7720 Grades: 5-8",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "Not published; ask the school office",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not published",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+     ],
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-898-5351",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "3819-33 Chestnut Street, Suite 120 Philadelphia, PA 19104-3171 215-898-5351 nettercenter@upenn.edu",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "nettercenter@upenn.edu",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "3819-33 Chestnut Street, Suite 120 Philadelphia, PA 19104-3171 215-898-5351 nettercenter@upenn.edu",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "school",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "AUNI runs its clubs inside partner schools; at MYA, ask the office (215-400-7720).",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "AUNI offers hands-on school day, after school, and summer learning opportunities for students K-12 and their families at university-assisted community schools (UACS) in West Philadelphia.",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "AUNI runs its clubs inside partner schools; at MYA, ask the office (215-400-7720).",
+     "source": "https://mya.philasd.org/",
+     "quote": "call us at 215-400-7720 Grades: 5-8",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "AUNI’s own page says it offers after-school activities, including cooking clubs, garden clubs and fruit stands, at university-assisted community schools in West Philadelphia. It doesn’t name its schools or post days and times. MYA’s own site names AUNI’s after-school cooking club, on a page last updated on May 13, 2024, so ask the office whether it runs this year.",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "AUNI’s own page says it offers after-school activities, including cooking clubs, garden clubs and fruit stands, at university-assisted community schools in West Philadelphia. It doesn’t name its schools or post days and times. MYA’s own site names AUNI’s after-school cooking club, on a page last updated on May 13, 2024, so ask the office whether it runs this year.",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "AUNI’s own page says it offers after-school activities, including cooking clubs, garden clubs and fruit stands, at university-assisted community schools in West Philadelphia. It doesn’t name its schools or post days and times. MYA’s own site names AUNI’s after-school cooking club, on a page last updated on May 13, 2024, so ask the office whether it runs this year.",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "7th Grade at MYA. The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences! Our Partnership with Agatston Urban Nutrition Initiative offers in-school nutrition education and after school cooking club! Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative].label",
+     "old": null,
+     "new": "Netter Center: Agatston Urban Nutrition Initiative",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative].url",
+     "old": null,
+     "new": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative",
+     "quote": "Through our signature after-school activities — which include fruit stands, project clubs, cooking clubs, and garden clubs — students of all ages develop advanced skills",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative/school-food].label",
+     "old": null,
+     "new": "Netter Center: AUNI School Food Education",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative/school-food",
+     "quote": "Nutrition educators work in 15 schools throughout Philadelphia",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative/school-food].url",
+     "old": null,
+     "new": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative/school-food",
+     "source": "https://www.nettercenter.upenn.edu/what-we-do/university-assisted-community-schools/agatston-urban-nutrition-initiative/school-food",
+     "quote": "Nutrition educators work in 15 schools throughout Philadelphia",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://mya.philasd.org/points-of-pride/].label",
+     "old": null,
+     "new": "MYA: Points of Pride",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "7th Grade at MYA. The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences! Our Partnership with Agatston Urban Nutrition Initiative offers in-school nutrition education and after school cooking club! Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://mya.philasd.org/points-of-pride/].url",
+     "old": null,
+     "new": "https://mya.philasd.org/points-of-pride/",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "7th Grade at MYA. The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences! Our Partnership with Agatston Urban Nutrition Initiative offers in-school nutrition education and after school cooking club! Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.mya.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "7th Grade at MYA. The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences! Our Partnership with Agatston Urban Nutrition Initiative offers in-school nutrition education and after school cooking club! Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.mya.relation",
+     "old": null,
+     "new": "onsite",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.mya.note",
+     "old": null,
+     "new": "MYA’s Points of Pride page, last modified May 13, 2024, says its partnership with AUNI offers in-school nutrition education and an after-school cooking club. Ask the office whether it runs this year.",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "7th Grade at MYA. The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences! Our Partnership with Agatston Urban Nutrition Initiative offers in-school nutrition education and after school cooking club! Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.mya.note",
+     "old": null,
+     "new": "MYA’s Points of Pride page, last modified May 13, 2024, says its partnership with AUNI offers in-school nutrition education and an after-school cooking club. Ask the office whether it runs this year.",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.mya.sources[https://mya.philasd.org/points-of-pride/].label",
+     "old": null,
+     "new": "MYA: Points of Pride",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "7th Grade at MYA. The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences! Our Partnership with Agatston Urban Nutrition Initiative offers in-school nutrition education and after school cooking club! Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.mya.sources[https://mya.philasd.org/points-of-pride/].label",
+     "old": null,
+     "new": "MYA: Points of Pride",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.mya.sources[https://mya.philasd.org/points-of-pride/].url",
+     "old": null,
+     "new": "https://mya.philasd.org/points-of-pride/",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "7th Grade at MYA. The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences! Our Partnership with Agatston Urban Nutrition Initiative offers in-school nutrition education and after school cooking club! Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.mya.sources[https://mya.philasd.org/points-of-pride/].url",
+     "old": null,
+     "new": "https://mya.philasd.org/points-of-pride/",
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:mya",
+   "kind": "update",
+   "listing": "s:mya",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "notes",
+     "old": [
+      "MYA is a middle school, 5th to 8th grade, with citywide admission. Episcopal Community Services runs a free after-school program in the building, 3:00 to 6:00 pm on weekdays, according to the City’s program locator, and MYA’s own site names ECS’s out-of-school programming. It has a listing here, as do MYA’s sports teams and music groups.",
+      "MYA’s site doesn’t post a half-day schedule. Ask the office, and ask ECS whether its program runs on half days.",
+      "If you know a program that serves MYA and isn’t here, send it in and it goes on this page."
+     ],
+     "new": [
+      "MYA is a middle school, 5th to 8th grade, with citywide admission. Episcopal Community Services runs a free after-school program in the building, 3:00 to 6:00 pm on weekdays, according to the City’s program locator, and MYA’s own site names ECS’s out-of-school programming. MYA’s own site says ECS’s programming includes a boxing club, chess and cooking, and names an after-school cooking club with the Agatston Urban Nutrition Initiative (AUNI). Each has a listing here, as do MYA’s sports teams and music groups. MYA’s page was last updated on May 13, 2024, so ask the office which run this year.",
+      "MYA’s site doesn’t post a half-day schedule. Ask the office, and ask ECS whether its program runs on half days.",
+      "If you know a program that serves MYA and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences!",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": [
+      "MYA is a middle school, 5th to 8th grade, with citywide admission. Episcopal Community Services runs a free after-school program in the building, 3:00 to 6:00 pm on weekdays, according to the City’s program locator, and MYA’s own site names ECS’s out-of-school programming. It has a listing here, as do MYA’s sports teams and music groups.",
+      "MYA’s site doesn’t post a half-day schedule. Ask the office, and ask ECS whether its program runs on half days.",
+      "If you know a program that serves MYA and isn’t here, send it in and it goes on this page."
+     ],
+     "new": [
+      "MYA is a middle school, 5th to 8th grade, with citywide admission. Episcopal Community Services runs a free after-school program in the building, 3:00 to 6:00 pm on weekdays, according to the City’s program locator, and MYA’s own site names ECS’s out-of-school programming. MYA’s own site says ECS’s programming includes a boxing club, chess and cooking, and names an after-school cooking club with the Agatston Urban Nutrition Initiative (AUNI). Each has a listing here, as do MYA’s sports teams and music groups. MYA’s page was last updated on May 13, 2024, so ask the office which run this year.",
+      "MYA’s site doesn’t post a half-day schedule. Ask the office, and ask ECS whether its program runs on half days.",
+      "If you know a program that serves MYA and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "7th Grade at MYA. The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences! Our Partnership with Agatston Urban Nutrition Initiative offers in-school nutrition education and after school cooking club! Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "notes",
+     "old": [
+      "MYA is a middle school, 5th to 8th grade, with citywide admission. Episcopal Community Services runs a free after-school program in the building, 3:00 to 6:00 pm on weekdays, according to the City’s program locator, and MYA’s own site names ECS’s out-of-school programming. It has a listing here, as do MYA’s sports teams and music groups.",
+      "MYA’s site doesn’t post a half-day schedule. Ask the office, and ask ECS whether its program runs on half days.",
+      "If you know a program that serves MYA and isn’t here, send it in and it goes on this page."
+     ],
+     "new": [
+      "MYA is a middle school, 5th to 8th grade, with citywide admission. Episcopal Community Services runs a free after-school program in the building, 3:00 to 6:00 pm on weekdays, according to the City’s program locator, and MYA’s own site names ECS’s out-of-school programming. MYA’s own site says ECS’s programming includes a boxing club, chess and cooking, and names an after-school cooking club with the Agatston Urban Nutrition Initiative (AUNI). Each has a listing here, as do MYA’s sports teams and music groups. MYA’s page was last updated on May 13, 2024, so ask the office which run this year.",
+      "MYA’s site doesn’t post a half-day schedule. Ask the office, and ask ECS whether its program runs on half days.",
+      "If you know a program that serves MYA and isn’t here, send it in and it goes on this page."
+     ],
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "alsoListed.title",
+     "old": "Also on MYA’s own site",
+     "new": null,
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "7th Grade at MYA. The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences! Our Partnership with Agatston Urban Nutrition Initiative offers in-school nutrition education and after school cooking club! Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "alsoListed.intro",
+     "old": "MYA’s “Points of Pride” page, last updated in May 2024, names these too. We couldn’t confirm them for this year.",
+     "new": null,
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "7th Grade at MYA. The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences! Our Partnership with Agatston Urban Nutrition Initiative offers in-school nutrition education and after school cooking club! Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "alsoListed.items",
+     "old": [
+      "An after-school cooking club with the Agatston Urban Nutrition Initiative at Penn’s Netter Center. The Netter Center’s page doesn’t name MYA. nettercenter.upenn.edu",
+      "Boxing club and chess, which the page lists as part of Episcopal Community Services’ out-of-school programming. The City’s 2026–27 listing for ECS at MYA names cooking, basketball and field trips instead."
+     ],
+     "new": null,
+     "source": "https://mya.philasd.org/points-of-pride/",
+     "quote": "7th Grade at MYA. The Episcopal Community Services offers out of school programming including boxing club, chess, and cooking experiences! Our Partnership with Agatston Urban Nutrition Initiative offers in-school nutrition education and after school cooking club! Last modified: May 13, 2024",
+     "read": "2026-12-02",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:bracetti",
+   "kind": "note",
+   "listing": "reading:mbacs.org",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "match",
+     "old": null,
+     "new": "mbacs.org",
+     "source": "https://www.mbacs.org/robots.txt",
+     "quote": "User-agent: * Disallow: / Allow: /robots.txt",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "how",
+     "old": null,
+     "new": "person",
+     "source": "https://www.mbacs.org/robots.txt",
+     "quote": "User-agent: * Disallow: / Allow: /robots.txt",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "why",
+     "old": null,
+     "new": "Mariana Bracetti Academy Charter School’s robots.txt asks every automated reader to stay out of the whole site (“Disallow: /”), so its clubs, bell schedule and calendar need a person.",
+     "source": "https://www.mbacs.org/robots.txt",
+     "quote": "User-agent: * Disallow: / Allow: /robots.txt",
+     "read": "2026-12-02",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "school:philadelphia-academy",
+   "kind": "note",
+   "listing": "reading:philadelphiaacademy.org",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "match",
+     "old": null,
+     "new": "philadelphiaacademy.org",
+     "source": "https://www.philadelphiaacademy.org/robots.txt",
+     "quote": "User-agent: * Disallow: / Allow: /robots.txt",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "how",
+     "old": null,
+     "new": "person",
+     "source": "https://www.philadelphiaacademy.org/robots.txt",
+     "quote": "User-agent: * Disallow: / Allow: /robots.txt",
+     "read": "2026-12-02",
+     "how": "fetch"
+    },
+    {
+     "path": "why",
+     "old": null,
+     "new": "Philadelphia Academy Charter School’s robots.txt asks every automated reader to stay out of the whole site (“Disallow: /”), so its after-school program and calendar need a person.",
+     "source": "https://www.philadelphiaacademy.org/robots.txt",
+     "quote": "User-agent: * Disallow: / Allow: /robots.txt",
+     "read": "2026-12-02",
+     "how": "fetch"
+    }
+   ]
+  }
+ ]
+}

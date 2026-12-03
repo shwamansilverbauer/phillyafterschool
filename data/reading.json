@@ -330,6 +330,18 @@
     "seen": "2026-11-27"
   },
   {
+    "match": "mbacs.org",
+    "how": "person",
+    "why": "Mariana Bracetti Academy Charter School’s robots.txt asks every automated reader to stay out of the whole site (“Disallow: /”), so its clubs, bell schedule and calendar need a person.",
+    "seen": "2026-12-02"
+  },
+  {
+    "match": "philadelphiaacademy.org",
+    "how": "person",
+    "why": "Philadelphia Academy Charter School’s robots.txt asks every automated reader to stay out of the whole site (“Disallow: /”), so its after-school program and calendar need a person.",
+    "seen": "2026-12-02"
+  },
+  {
     "match": "www.flips4kidz.com/book-online",
     "how": "browser",
     "why": "A Wix booking page: a plain fetch returns only part of the session list, without most times, ages and prices, so it can read as unchanged while classes change (2026-12-01: the fetch missed a removed class).",

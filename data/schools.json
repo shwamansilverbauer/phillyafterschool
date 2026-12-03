@@ -1689,21 +1689,13 @@
     "dismissalNote": "the school’s site posts no bell schedule; it says students won’t be released early after 2:15 pm, so ask the office for the dismissal time",
     "phone": "215-400-7720",
     "website": "https://mya.philasd.org/",
-    "lastReviewed": "2026-11-17",
+    "lastReviewed": "2026-12-02",
     "added": "2026-11-21",
     "notes": [
-      "MYA is a middle school, 5th to 8th grade, with citywide admission. Episcopal Community Services runs a free after-school program in the building, 3:00 to 6:00 pm on weekdays, according to the City’s program locator, and MYA’s own site names ECS’s out-of-school programming. It has a listing here, as do MYA’s sports teams and music groups.",
+      "MYA is a middle school, 5th to 8th grade, with citywide admission. Episcopal Community Services runs a free after-school program in the building, 3:00 to 6:00 pm on weekdays, according to the City’s program locator, and MYA’s own site names ECS’s out-of-school programming. MYA’s own site says ECS’s programming includes a boxing club, chess and cooking, and names an after-school cooking club with the Agatston Urban Nutrition Initiative (AUNI). Each has a listing here, as do MYA’s sports teams and music groups. MYA’s page was last updated on May 13, 2024, so ask the office which run this year.",
       "MYA’s site doesn’t post a half-day schedule. Ask the office, and ask ECS whether its program runs on half days.",
       "If you know a program that serves MYA and isn’t here, send it in and it goes on this page."
-    ],
-    "alsoListed": {
-      "title": "Also on MYA’s own site",
-      "intro": "MYA’s “Points of Pride” page, last updated in May 2024, names these too. We couldn’t confirm them for this year.",
-      "items": [
-        "An after-school cooking club with the Agatston Urban Nutrition Initiative at Penn’s Netter Center. The Netter Center’s page doesn’t name MYA. nettercenter.upenn.edu",
-        "Boxing club and chess, which the page lists as part of Episcopal Community Services’ out-of-school programming. The City’s 2026–27 listing for ECS at MYA names cooking, basketball and field trips instead."
-      ]
-    }
+    ]
   },
   {
     "id": "martha-washington",
