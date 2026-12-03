@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-02",
+  "generated": "2026-12-03",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -396,6 +396,10 @@
     {
       "id": "ludlow",
       "name": "Ludlow"
+    },
+    {
+      "id": "new-foundations",
+      "name": "New Foundations"
     },
     {
       "id": "ben-franklin",
@@ -2548,6 +2552,20 @@
       ]
     },
     {
+      "id": "new-foundations-paw-pals",
+      "name": "Paw Pals Aftercare at New Foundations",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "new-foundations-clubs",
+      "name": "School teams at New Foundations",
+      "parts": [
+        "after"
+      ]
+    },
+    {
       "id": "bgc-ben-franklin",
       "name": "Boys & Girls Club at Ben Franklin",
       "parts": [
@@ -2949,55 +2967,6 @@
       "button": "See the page"
     },
     {
-      "id": "reg-fitness-alive-south-philly-2026-12-02",
-      "schools": [],
-      "programs": [
-        "fitness-alive-south-philly"
-      ],
-      "part": "weekend",
-      "title": "Fitness Alive: swim lessons in South Philly",
-      "url": "https://phillyafterschool.org/programs/fitness-alive-south-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "register",
-      "date": "2026-12-02",
-      "sendOn": "2026-11-29",
-      "when": "Wednesday, December 2",
-      "text": "Spring swim session: early registration for waitlisted swimmers."
-    },
-    {
-      "id": "reg-fitness-alive-south-philly-2026-12-02-day",
-      "schools": [],
-      "programs": [
-        "fitness-alive-south-philly"
-      ],
-      "part": "weekend",
-      "title": "Fitness Alive: swim lessons in South Philly",
-      "url": "https://phillyafterschool.org/programs/fitness-alive-south-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "today",
-      "date": "2026-12-02",
-      "sendOn": "2026-12-02",
-      "when": "Today, Wednesday, December 2",
-      "text": "Spring swim session: early registration for waitlisted swimmers."
-    },
-    {
-      "id": "reg-fitness-alive-south-philly-2026-12-02-eve",
-      "schools": [],
-      "programs": [
-        "fitness-alive-south-philly"
-      ],
-      "part": "weekend",
-      "title": "Fitness Alive: swim lessons in South Philly",
-      "url": "https://phillyafterschool.org/programs/fitness-alive-south-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "soon",
-      "date": "2026-12-02",
-      "sendOn": "2026-12-01",
-      "expires": "2026-12-01",
-      "when": "Tomorrow, Wednesday, December 2",
-      "text": "Spring swim session: early registration for waitlisted swimmers."
-    },
-    {
       "id": "reg-fitness-alive-south-philly-2026-12-03",
       "schools": [],
       "programs": [
@@ -3045,302 +3014,6 @@
       "expires": "2026-12-02",
       "when": "Tomorrow, Thursday, December 3",
       "text": "Spring swim session: general registration opens."
-    },
-    {
-      "id": "week-columbus-charter-2026-11-30",
-      "kind": "week",
-      "date": "2026-12-04",
-      "sendOn": "2026-11-29",
-      "expires": "2026-12-02",
-      "schools": [],
-      "programs": [],
-      "weeks": [
-        "columbus-charter"
-      ],
-      "when": "Week of November 30",
-      "title": "This week at Columbus Charter",
-      "text": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions. Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3).",
-      "lines": [
-        {
-          "when": "Monday",
-          "what": "Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions"
-        },
-        {
-          "when": "Tuesday",
-          "what": "Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)"
-        }
-      ],
-      "first": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions; Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)",
-      "url": "https://phillyafterschool.org/columbus-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Columbus Charter’s week"
-    },
-    {
-      "id": "week-coppin-2026-11-30",
-      "kind": "week",
-      "date": "2026-12-04",
-      "sendOn": "2026-11-29",
-      "expires": "2026-12-02",
-      "schools": [],
-      "programs": [],
-      "weeks": [
-        "coppin"
-      ],
-      "when": "Week of November 30",
-      "title": "This week at Coppin",
-      "text": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions. Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3).",
-      "lines": [
-        {
-          "when": "Monday",
-          "what": "Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions"
-        },
-        {
-          "when": "Tuesday",
-          "what": "Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)"
-        }
-      ],
-      "first": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions; Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)",
-      "url": "https://phillyafterschool.org/coppin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Coppin’s week"
-    },
-    {
-      "id": "week-esperanza-elementary-2026-11-30",
-      "kind": "week",
-      "date": "2026-12-04",
-      "sendOn": "2026-11-29",
-      "expires": "2026-12-02",
-      "schools": [],
-      "programs": [],
-      "weeks": [
-        "esperanza-elementary"
-      ],
-      "when": "Week of November 30",
-      "title": "This week at Esperanza Elementary",
-      "text": "Wednesday: Early release at 1:00 pm (Most Wednesdays (professional learning days); the calendar lists each one). Friday: Early release: professional development.",
-      "lines": [
-        {
-          "when": "Wednesday",
-          "what": "Early release at 1:00 pm (Most Wednesdays (professional learning days); the calendar lists each one)"
-        },
-        {
-          "when": "Friday",
-          "what": "Early release: professional development"
-        }
-      ],
-      "first": "Friday: Early release: professional development",
-      "url": "https://phillyafterschool.org/esperanza-elementary/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Esperanza Elementary’s week"
-    },
-    {
-      "id": "week-independence-charter-2026-11-30",
-      "kind": "week",
-      "date": "2026-12-04",
-      "sendOn": "2026-11-29",
-      "expires": "2026-12-02",
-      "schools": [],
-      "programs": [],
-      "weeks": [
-        "independence-charter"
-      ],
-      "when": "Week of November 30",
-      "title": "This week at Independence Charter",
-      "text": "Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3). Wednesday: Early dismissal.",
-      "lines": [
-        {
-          "when": "Tuesday",
-          "what": "Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)"
-        },
-        {
-          "when": "Wednesday",
-          "what": "Early dismissal"
-        }
-      ],
-      "first": "Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)",
-      "url": "https://phillyafterschool.org/independence-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Independence Charter’s week"
-    },
-    {
-      "id": "week-marian-anderson-2026-11-30",
-      "kind": "week",
-      "date": "2026-12-04",
-      "sendOn": "2026-11-29",
-      "expires": "2026-12-02",
-      "schools": [],
-      "programs": [],
-      "weeks": [
-        "marian-anderson"
-      ],
-      "when": "Week of November 30",
-      "title": "This week at Marian Anderson",
-      "text": "Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3).",
-      "lines": [
-        {
-          "when": "Tuesday",
-          "what": "Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)"
-        }
-      ],
-      "first": "Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)",
-      "url": "https://phillyafterschool.org/marian-anderson/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Marian Anderson’s week"
-    },
-    {
-      "id": "week-mccall-2026-11-30",
-      "kind": "week",
-      "date": "2026-12-04",
-      "sendOn": "2026-11-29",
-      "expires": "2026-12-02",
-      "schools": [],
-      "programs": [],
-      "weeks": [
-        "mccall"
-      ],
-      "when": "Week of November 30",
-      "title": "This week at McCall",
-      "text": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions. Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3).",
-      "lines": [
-        {
-          "when": "Monday",
-          "what": "Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions"
-        },
-        {
-          "when": "Tuesday",
-          "what": "Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)"
-        }
-      ],
-      "first": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions; Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)",
-      "url": "https://phillyafterschool.org/mccall/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See McCall’s week"
-    },
-    {
-      "id": "week-meredith-2026-11-30",
-      "kind": "week",
-      "date": "2026-12-04",
-      "sendOn": "2026-11-29",
-      "expires": "2026-12-02",
-      "schools": [],
-      "programs": [],
-      "weeks": [
-        "meredith"
-      ],
-      "when": "Week of November 30",
-      "title": "This week at Meredith",
-      "text": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions. Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3).",
-      "lines": [
-        {
-          "when": "Monday",
-          "what": "Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions"
-        },
-        {
-          "when": "Tuesday",
-          "what": "Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)"
-        }
-      ],
-      "first": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions; Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)",
-      "url": "https://phillyafterschool.org/meredith/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Meredith’s week"
-    },
-    {
-      "id": "week-nebinger-2026-11-30",
-      "kind": "week",
-      "date": "2026-12-04",
-      "sendOn": "2026-11-29",
-      "expires": "2026-12-02",
-      "schools": [],
-      "programs": [],
-      "weeks": [
-        "nebinger"
-      ],
-      "when": "Week of November 30",
-      "title": "This week at Nebinger",
-      "text": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions. Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3). Wednesday: Pretzel day.",
-      "lines": [
-        {
-          "when": "Monday",
-          "what": "Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions"
-        },
-        {
-          "when": "Tuesday",
-          "what": "Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)"
-        },
-        {
-          "when": "Wednesday",
-          "what": "Pretzel day"
-        }
-      ],
-      "first": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions; Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)",
-      "url": "https://phillyafterschool.org/nebinger/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Nebinger’s week"
-    },
-    {
-      "id": "week-southwark-2026-11-30",
-      "kind": "week",
-      "date": "2026-12-04",
-      "sendOn": "2026-11-29",
-      "expires": "2026-12-02",
-      "schools": [],
-      "programs": [],
-      "weeks": [
-        "southwark"
-      ],
-      "when": "Week of November 30",
-      "title": "This week at Southwark",
-      "text": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions.",
-      "lines": [
-        {
-          "when": "Monday",
-          "what": "Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions"
-        }
-      ],
-      "first": "Monday: Sign-ups, Butcher’s Sew Shop Junior: Last day of early-bird pricing for Winter and Spring sessions",
-      "url": "https://phillyafterschool.org/southwark/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Southwark’s week"
-    },
-    {
-      "id": "week-stanton-2026-11-30",
-      "kind": "week",
-      "date": "2026-12-04",
-      "sendOn": "2026-11-29",
-      "expires": "2026-12-02",
-      "schools": [],
-      "programs": [],
-      "weeks": [
-        "stanton"
-      ],
-      "when": "Week of November 30",
-      "title": "This week at Stanton",
-      "text": "Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3).",
-      "lines": [
-        {
-          "when": "Tuesday",
-          "what": "Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)"
-        }
-      ],
-      "first": "Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)",
-      "url": "https://phillyafterschool.org/stanton/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Stanton’s week"
-    },
-    {
-      "id": "week-vare-washington-2026-11-30",
-      "kind": "week",
-      "date": "2026-12-04",
-      "sendOn": "2026-11-29",
-      "expires": "2026-12-02",
-      "schools": [],
-      "programs": [],
-      "weeks": [
-        "vare-washington"
-      ],
-      "when": "Week of November 30",
-      "title": "This week at Vare-Washington",
-      "text": "Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3).",
-      "lines": [
-        {
-          "when": "Tuesday",
-          "what": "Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)"
-        }
-      ],
-      "first": "Tuesday: Sign-ups, Mister John’s Music: Winter/Spring balance is refundable until this day (50% until January 3)",
-      "url": "https://phillyafterschool.org/vare-washington/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Vare-Washington’s week"
     },
     {
       "id": "reg-philly-art-center-qv-2026-12-07",
@@ -4564,7 +4237,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Wednesday, December 23 to Friday, January 1",
       "title": "No school: Winter recess",
@@ -4601,6 +4275,21 @@
       "text": "From Esperanza Elementary’s own calendar. 15 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/esperanza-elementary/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Esperanza Elementary’s week"
+    },
+    {
+      "id": "off-new-foundations-2026-12-23",
+      "kind": "dayoff",
+      "date": "2026-12-23",
+      "sendOn": "2026-12-13",
+      "schools": [
+        "new-foundations"
+      ],
+      "programs": [],
+      "when": "Wednesday, December 23 to Friday, January 1",
+      "title": "No school at New Foundations: Winter break",
+      "text": "From New Foundations’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
     },
     {
       "id": "off-northwood-2026-12-23",
@@ -5202,13 +4891,29 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Friday, January 15",
       "title": "No school: Staff professional development",
       "text": "8 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/days-off/staff-professional-development-2027-01-15/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See who’s open"
+    },
+    {
+      "id": "off-new-foundations-2027-01-15",
+      "kind": "dayoff",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-03",
+      "schools": [
+        "new-foundations"
+      ],
+      "programs": [],
+      "when": "Friday, January 15",
+      "title": "No school at New Foundations: Staff professional development",
+      "text": "From New Foundations’s own calendar. 8 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
     },
     {
       "id": "camp-arden-drama-school-2027-01-18",
@@ -5353,7 +5058,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Monday, January 18",
       "title": "No school: Dr. Martin Luther King Jr. Day",
@@ -5570,6 +5276,21 @@
       "text": "From Mastery Wister’s own calendar. 7 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/mastery-wister/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Mastery Wister’s week"
+    },
+    {
+      "id": "off-new-foundations-2027-01-18",
+      "kind": "dayoff",
+      "date": "2027-01-18",
+      "sendOn": "2027-01-03",
+      "schools": [
+        "new-foundations"
+      ],
+      "programs": [],
+      "when": "Monday, January 18",
+      "title": "No school at New Foundations: Martin Luther King Jr. Day",
+      "text": "From New Foundations’s own calendar. 7 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
     },
     {
       "id": "off-northwood-2027-01-18",
@@ -5932,7 +5653,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Friday, January 29",
       "title": "No school: Report card conferences",
@@ -6243,7 +5965,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Friday, February 12",
       "title": "No school: Staff professional development",
@@ -6280,6 +6003,21 @@
       "text": "From GLA Southwest’s own calendar. 8 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "off-new-foundations-2027-02-12",
+      "kind": "dayoff",
+      "date": "2027-02-12",
+      "sendOn": "2027-01-31",
+      "schools": [
+        "new-foundations"
+      ],
+      "programs": [],
+      "when": "Friday, February 12",
+      "title": "No school at New Foundations: Staff professional development",
+      "text": "From New Foundations’s own calendar. 8 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
     },
     {
       "id": "camp-arden-drama-school-2027-02-15",
@@ -6492,7 +6230,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Monday, February 15",
       "title": "No school: Presidents’ Day",
@@ -6709,6 +6448,21 @@
       "text": "From Mastery Wister’s own calendar. 11 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village, PlayArts day camps, The Schuylkill Center for Environmental Education and Walnut Street Theatre School.",
       "url": "https://phillyafterschool.org/mastery-wister/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Mastery Wister’s week"
+    },
+    {
+      "id": "off-new-foundations-2027-02-15",
+      "kind": "dayoff",
+      "date": "2027-02-15",
+      "sendOn": "2027-01-31",
+      "schools": [
+        "new-foundations"
+      ],
+      "programs": [],
+      "when": "Monday, February 15",
+      "title": "No school at New Foundations: Presidents’ Day",
+      "text": "From New Foundations’s own calendar. 11 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village, PlayArts day camps, The Schuylkill Center for Environmental Education and Walnut Street Theatre School.",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
     },
     {
       "id": "off-northwood-2027-02-15",
@@ -7143,7 +6897,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Wednesday, March 10",
       "title": "No school: Eid al-Fitr",
@@ -7315,6 +7070,21 @@
       "text": "From Mastery Wister’s own calendar. 10 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/mastery-wister/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Mastery Wister’s week"
+    },
+    {
+      "id": "off-new-foundations-2027-03-10",
+      "kind": "dayoff",
+      "date": "2027-03-10",
+      "sendOn": "2027-02-28",
+      "schools": [
+        "new-foundations"
+      ],
+      "programs": [],
+      "when": "Wednesday, March 10",
+      "title": "No school at New Foundations: Eid al-Fitr",
+      "text": "From New Foundations’s own calendar. 10 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
     },
     {
       "id": "off-northwood-2027-03-10",
@@ -7649,7 +7419,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Monday, March 22 to Friday, March 26",
       "title": "No school: Spring recess and Good Friday",
@@ -7853,6 +7624,21 @@
       "button": "See Mastery Wister’s week"
     },
     {
+      "id": "off-new-foundations-2027-03-22",
+      "kind": "dayoff",
+      "date": "2027-03-22",
+      "sendOn": "2027-03-07",
+      "schools": [
+        "new-foundations"
+      ],
+      "programs": [],
+      "when": "Monday, March 22 to Friday, March 26",
+      "title": "No school at New Foundations: Spring break",
+      "text": "From New Foundations’s own calendar. 11 listed programs have posted a camp: Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Movement Callowhill, Philadelphia Youth Basketball, Philly Art Center, Queen Village, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
+    },
+    {
       "id": "off-northwood-2027-03-22",
       "kind": "dayoff",
       "date": "2027-03-22",
@@ -8025,7 +7811,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Monday, March 29",
       "title": "No school: Staff professional development",
@@ -8047,6 +7834,21 @@
       "text": "From Esperanza Elementary’s own calendar. 7 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/esperanza-elementary/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Esperanza Elementary’s week"
+    },
+    {
+      "id": "off-new-foundations-2027-03-29",
+      "kind": "dayoff",
+      "date": "2027-03-29",
+      "sendOn": "2027-03-14",
+      "schools": [
+        "new-foundations"
+      ],
+      "programs": [],
+      "when": "Monday, March 29",
+      "title": "No school at New Foundations: Closed (the calendar marks this day tentative)",
+      "text": "From New Foundations’s own calendar. 7 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
     },
     {
       "id": "off-northwood-2027-03-29",
@@ -8388,7 +8190,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Friday, April 16",
       "title": "No school: Report card conferences",
@@ -8705,7 +8508,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Monday, May 17",
       "title": "No school: Eid al-Adha",
@@ -8832,6 +8636,21 @@
       "text": "From Mastery Wister’s own calendar. 10 listed programs have posted a camp: Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/mastery-wister/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Mastery Wister’s week"
+    },
+    {
+      "id": "off-new-foundations-2027-05-17",
+      "kind": "dayoff",
+      "date": "2027-05-17",
+      "sendOn": "2027-05-02",
+      "schools": [
+        "new-foundations"
+      ],
+      "programs": [],
+      "when": "Monday, May 17",
+      "title": "No school at New Foundations: Eid al-Adha",
+      "text": "From New Foundations’s own calendar. 10 listed programs have posted a camp: Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
     },
     {
       "id": "camp-awbury-arboretum-2027-05-18",
@@ -9027,7 +8846,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Tuesday, May 18",
       "title": "No school: Election Day",
@@ -9141,6 +8961,21 @@
       "button": "See Mastery Wister’s week"
     },
     {
+      "id": "off-new-foundations-2027-05-18",
+      "kind": "dayoff",
+      "date": "2027-05-18",
+      "sendOn": "2027-05-02",
+      "schools": [
+        "new-foundations"
+      ],
+      "programs": [],
+      "when": "Tuesday, May 18",
+      "title": "No school at New Foundations: Election Day",
+      "text": "From New Foundations’s own calendar. 10 listed programs have posted a camp: Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
+    },
+    {
       "id": "off-community-academy-2027-05-28",
       "kind": "dayoff",
       "date": "2027-05-28",
@@ -9196,7 +9031,8 @@
         "northwood",
         "mastery-clymer",
         "belmont-academy",
-        "mastery-mann"
+        "mastery-mann",
+        "new-foundations"
       ],
       "when": "Monday, May 31",
       "title": "No school: Memorial Day",
@@ -9398,6 +9234,21 @@
       "text": "From Mastery Wister’s own calendar. One listed program has posted a camp: Elite Sports Factory.",
       "url": "https://phillyafterschool.org/mastery-wister/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Mastery Wister’s week"
+    },
+    {
+      "id": "off-new-foundations-2027-05-31",
+      "kind": "dayoff",
+      "date": "2027-05-31",
+      "sendOn": "2027-05-16",
+      "schools": [
+        "new-foundations"
+      ],
+      "programs": [],
+      "when": "Monday, May 31",
+      "title": "No school at New Foundations: Memorial Day",
+      "text": "From New Foundations’s own calendar. One listed program has posted a camp: Elite Sports Factory.",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
     },
     {
       "id": "off-northwood-2027-05-31",

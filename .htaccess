@@ -114,6 +114,7 @@ RewriteRule ^schools/mastery-prep-elementary-charter-school/?$ /mastery-prep/ [R
 RewriteRule ^schools/mastery-school-thomas-campus/?$ /mastery-thomas/ [R=301,L]
 RewriteRule ^schools/middle-years-alternative-school/?$ /mya/ [R=301,L]
 RewriteRule ^schools/morton-mcmichael-school/?$ /mcmichael/ [R=301,L]
+RewriteRule ^schools/new-foundations-charter-school/?$ /new-foundations/ [R=301,L]
 RewriteRule ^schools/northwood-academy-charter-school/?$ /northwood/ [R=301,L]
 RewriteRule ^schools/olney-school/?$ /olney/ [R=301,L]
 RewriteRule ^schools/overbrook-educational-center/?$ /oec/ [R=301,L]

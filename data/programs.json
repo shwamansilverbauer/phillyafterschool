@@ -28027,6 +28027,243 @@
     "offers": []
   },
   {
+    "id": "new-foundations-paw-pals",
+    "name": "Paw Pals Aftercare at New Foundations",
+    "what": "New Foundations Charter’s own aftercare for its K-5 students, with a snack, games and activities",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "Paw Pals",
+      "New Foundations",
+      "NFCS",
+      "childcare",
+      "snack",
+      "Holmesburg"
+    ],
+    "address": "",
+    "grades": "K-5",
+    "gradeNote": "For New Foundations students in grades K to 5",
+    "hours": "Dismissal to 5:30 pm, Monday to Friday, including half days",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "5:30 pm",
+    "cost": "$250 a month, with a snack; a one-month deposit of $250 holds a place. The school doesn’t accept subsidies.",
+    "price": "paid",
+    "rate": {
+      "per": "month",
+      "flat": 250
+    },
+    "phone": "215-624-8100",
+    "email": "info@newfoundations.org",
+    "website": "https://www.newfoundations.org/aftercare",
+    "register": {
+      "how": "online",
+      "url": "https://www.newfoundations.org/aftercare",
+      "note": "Fill in the school’s Request for Aftercare form from its aftercare page. Kindergartners and children who aren’t eligible for the yellow bus get first places; others may be waitlisted."
+    },
+    "note": "From the school’s own page. Paw Pals follows New Foundations’ calendar, and is also closed the day before Thanksgiving, winter and spring breaks and on the last day of school.",
+    "sources": [
+      {
+        "label": "New Foundations: Paw Pals Aftercare Program",
+        "url": "https://www.newfoundations.org/aftercare"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "schools": {
+      "new-foundations": {
+        "relation": "onsite",
+        "checked": "2026-11-29"
+      }
+    }
+  },
+  {
+    "id": "new-foundations-clubs",
+    "name": "School teams",
+    "what": "Middle-school teams New Foundations names on its own athletics page: volleyball, soccer, cross country, basketball, cheerleading, bowling, softball, baseball and track",
+    "types": [
+      "clubs",
+      "movement"
+    ],
+    "keywords": [
+      "sports",
+      "teams",
+      "volleyball",
+      "soccer",
+      "cross country",
+      "basketball",
+      "cheerleading",
+      "bowling",
+      "softball",
+      "baseball",
+      "track",
+      "New Foundations",
+      "NFCS",
+      "Bulldogs"
+    ],
+    "address": "",
+    "grades": "5-8",
+    "gradeNote": "Grades 5 to 8; each team gives its own grades",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "hours",
+      "cost"
+    ],
+    "phone": "215-624-8100",
+    "email": "",
+    "website": "https://www.newfoundations.org/athletics",
+    "register": {
+      "how": "school",
+      "note": "Register on the school’s athletics page. A PIAA physical is needed before tryouts."
+    },
+    "note": "New Foundations’ athletics page lists these middle-school teams by season, in the Metropolitan Philadelphia Athletic Association, without practice days or times.",
+    "sources": [
+      {
+        "label": "New Foundations: Athletics",
+        "url": "https://www.newfoundations.org/athletics"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "schools": {
+      "new-foundations": {
+        "relation": "onsite",
+        "checked": "2026-11-29"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Coed Volleyball",
+        "what": "Coed Volleyball",
+        "grades": "6-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Coed Soccer",
+        "what": "Coed Soccer",
+        "grades": "6-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Cross Country",
+        "what": "Cross Country",
+        "grades": "5-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "JV Girls Basketball",
+        "what": "JV Girls Basketball",
+        "grades": "5-6",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Varsity Girls Basketball",
+        "what": "Varsity Girls Basketball",
+        "grades": "7-8",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "JV Boys Basketball",
+        "what": "JV Boys Basketball",
+        "grades": "5-6",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Varsity Boys Basketball",
+        "what": "Varsity Boys Basketball",
+        "grades": "7-8",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Cheerleading",
+        "what": "Cheerleading",
+        "grades": "5-8",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Bowling",
+        "what": "Bowling",
+        "grades": "6-8",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Softball",
+        "what": "Softball",
+        "grades": "6-8",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Baseball",
+        "what": "Baseball",
+        "grades": "6-8",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Track",
+        "what": "Track",
+        "grades": "5-8",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      }
+    ],
+    "offers": [
+      "Coed Volleyball",
+      "Coed Soccer",
+      "Cross Country",
+      "JV Girls Basketball",
+      "Varsity Girls Basketball",
+      "JV Boys Basketball",
+      "Varsity Boys Basketball",
+      "Cheerleading",
+      "Bowling",
+      "Softball",
+      "Baseball",
+      "Track"
+    ]
+  },
+  {
     "id": "bgc-ben-franklin",
     "name": "Boys & Girls Club at Ben Franklin",
     "what": "A Boys & Girls Clubs of Philadelphia school extension site inside Ben Franklin, for students enrolled at the school",
