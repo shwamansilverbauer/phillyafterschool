@@ -1,0 +1,1851 @@
+{
+ "run": "monthly-check-2026-12",
+ "items": [
+  {
+   "item": "monthly:butchers-sew-shop",
+   "kind": "update",
+   "listing": "p:butchers-sew-shop",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "cost",
+     "old": "Fall session: $741–$912 per weekday slot, plus a materials fee",
+     "new": "Winter session: $488–$671 per weekday slot",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Tuesday 3:45 pm - 5:45 pm Jan 05, 2027 - Mar 16, 2027 $671.00 Winter only",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": "Fall session: $741–$912 per weekday slot, plus a materials fee",
+     "new": "Winter session: $488–$671 per weekday slot",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Friday 3:45 pm - 5:45 pm Jan 08, 2027 - Mar 19, 2027 $488.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "rate.eachDay",
+     "old": [
+      741,
+      912
+     ],
+     "new": [
+      488,
+      671
+     ],
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Tuesday 3:45 pm - 5:45 pm Jan 05, 2027 - Mar 16, 2027 $671.00 Winter only",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "rate.eachDay",
+     "old": [
+      741,
+      912
+     ],
+     "new": [
+      488,
+      671
+     ],
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Friday 3:45 pm - 5:45 pm Jan 08, 2027 - Mar 19, 2027 $488.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "rate.extra",
+     "old": "Fall session prices. A materials fee is extra.",
+     "new": "Winter session prices.",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Tuesday 3:45 pm - 5:45 pm Jan 05, 2027 - Mar 16, 2027 $671.00 Winter only",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "rate.extra",
+     "old": "Fall session prices. A materials fee is extra.",
+     "new": "Winter session prices.",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Friday 3:45 pm - 5:45 pm Jan 08, 2027 - Mar 19, 2027 $488.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.nextTerm",
+     "old": "Winter (Jan 4–Mar 19, 2027) and Spring (Mar 30–June 9, 2027) sessions are open for registration now. Early-bird pricing ends November 30.",
+     "new": "Winter (Jan 4–Mar 19, 2027) and Spring (Mar 30–June 9, 2027) sessions are open for registration now.",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "(A) Monday Afterschool Sewing Winter 2027 Monday 3:45 pm - 5:45 pm Jan 04, 2027 - Mar 15, 2027",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-30].date",
+     "old": "2026-11-30",
+     "new": null,
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/vacation-camps",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-30].label",
+     "old": "Last day of early-bird pricing for Winter and Spring sessions",
+     "new": null,
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/vacation-camps",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "pickupLists[https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes].text",
+     "old": "Meredith School, Coppin School, Nebinger School, McCall School (Tuesdays & Thursdays ONLY), Southwark School (Mondays, Wednesdays & Fridays ONLY)",
+     "new": "Meredith School, Coppin School, Nebinger School, McCall School (Tuesdays & Thursdays ONLY), Southwark School (Wednesdays & Fridays ONLY), Independence Charter School (Mondays ONLY)",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "AFTER SCHOOL PICK UP ON WEEKDAYS FROM: • Meredith School • Coppin School • Nebinger School • McCall School (Tuesdays & Thursdays ONLY) • Southwark School (Wednesdays & Fridays ONLY) • Independence Charter School (Mondays ONLY)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Southwark School (Wednesdays & Fridays ONLY) • Independence Charter School (Mondays ONLY)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Friday 3:45 pm - 5:45 pm Jan 08, 2027 - Mar 19, 2027 $488.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Jan 05, 2027 - Mar 16, 2027 $671.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Butcher’s Sew Shop now lists pickup from Independence Charter School on Mondays, and Southwark pickup is now Wednesdays and Fridays only. Winter session prices are $488 to $671 per weekday.",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Southwark School (Wednesdays & Fridays ONLY) • Independence Charter School (Mondays ONLY)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Butcher’s Sew Shop now lists pickup from Independence Charter School on Mondays, and Southwark pickup is now Wednesdays and Fridays only. Winter session prices are $488 to $671 per weekday.",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Friday 3:45 pm - 5:45 pm Jan 08, 2027 - Mar 19, 2027 $488.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Butcher’s Sew Shop now lists pickup from Independence Charter School on Mondays, and Southwark pickup is now Wednesdays and Fridays only. Winter session prices are $488 to $671 per weekday.",
+     "source": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
+     "quote": "Jan 05, 2027 - Mar 16, 2027 $671.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:mister-johns-music",
+   "kind": "update",
+   "listing": "p:mister-johns-music",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "register.nextTerm",
+     "old": "The Winter/Spring session (Jan 4–June 13, 2027) goes on sale to new students on November 2. Returning families are emailed about re-enrollment first.",
+     "new": "The Winter/Spring session (Jan 4–June 13, 2027) has been on sale to new students since November 2. Returning families are emailed about re-enrollment first.",
+     "source": "https://misterjohnsmusic.com/kids-group-classes-26-27/",
+     "quote": "WINTER SESSION – On sale for new students on November 2nd!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:arden-drama-school",
+   "kind": "update",
+   "listing": "p:arden-drama-school",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "register.dates[2026-11-27].date",
+     "old": "2026-11-27",
+     "new": null,
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-27].label",
+     "old": "Arden early-bird ends: $15 off each winter Play-in-a-Day (code WINTERPIAD15) and $25 off 8-week classes (code WINTERSTAGE) when you enroll by November 27",
+     "new": null,
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:queen-and-rook",
+   "kind": "update",
+   "listing": "p:queen-and-rook",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "cost",
+     "old": "$51 a day. For the Fall 2026 session (Aug 31 to Dec 22), each weekday is its own enrollment: $663 for Mondays or Fridays (13 days), $714 for Wednesdays (14), $765 for Thursdays (15), $816 for Tuesdays (16), paid in four monthly payments ($165.75 to $204 a month). 10% sibling discount. Need-based scholarships available.",
+     "new": "$53 a day. For Winter & Spring 2027, each weekday is its own enrollment: $848 for Mondays (16 days), $1060 for Tuesdays or Wednesdays (20), $1113 for Thursdays (21), $901 for Fridays (17), paid in five monthly payments. 10% sibling discount. Scholarships are available based on need.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "The daily cost of the program is $53/day.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": "$51 a day. For the Fall 2026 session (Aug 31 to Dec 22), each weekday is its own enrollment: $663 for Mondays or Fridays (13 days), $714 for Wednesdays (14), $765 for Thursdays (15), $816 for Tuesdays (16), paid in four monthly payments ($165.75 to $204 a month). 10% sibling discount. Need-based scholarships available.",
+     "new": "$53 a day. For Winter & Spring 2027, each weekday is its own enrollment: $848 for Mondays (16 days), $1060 for Tuesdays or Wednesdays (20), $1113 for Thursdays (21), $901 for Fridays (17), paid in five monthly payments. 10% sibling discount. Scholarships are available based on need.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "$848 total, $169.60/month (5 payments)",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": "$51 a day. For the Fall 2026 session (Aug 31 to Dec 22), each weekday is its own enrollment: $663 for Mondays or Fridays (13 days), $714 for Wednesdays (14), $765 for Thursdays (15), $816 for Tuesdays (16), paid in four monthly payments ($165.75 to $204 a month). 10% sibling discount. Need-based scholarships available.",
+     "new": "$53 a day. For Winter & Spring 2027, each weekday is its own enrollment: $848 for Mondays (16 days), $1060 for Tuesdays or Wednesdays (20), $1113 for Thursdays (21), $901 for Fridays (17), paid in five monthly payments. 10% sibling discount. Scholarships are available based on need.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "$1060 total, $212/month (5 payments)",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": "$51 a day. For the Fall 2026 session (Aug 31 to Dec 22), each weekday is its own enrollment: $663 for Mondays or Fridays (13 days), $714 for Wednesdays (14), $765 for Thursdays (15), $816 for Tuesdays (16), paid in four monthly payments ($165.75 to $204 a month). 10% sibling discount. Need-based scholarships available.",
+     "new": "$53 a day. For Winter & Spring 2027, each weekday is its own enrollment: $848 for Mondays (16 days), $1060 for Tuesdays or Wednesdays (20), $1113 for Thursdays (21), $901 for Fridays (17), paid in five monthly payments. 10% sibling discount. Scholarships are available based on need.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "$1113 total, $222.60/month (5 payments)",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": "$51 a day. For the Fall 2026 session (Aug 31 to Dec 22), each weekday is its own enrollment: $663 for Mondays or Fridays (13 days), $714 for Wednesdays (14), $765 for Thursdays (15), $816 for Tuesdays (16), paid in four monthly payments ($165.75 to $204 a month). 10% sibling discount. Need-based scholarships available.",
+     "new": "$53 a day. For Winter & Spring 2027, each weekday is its own enrollment: $848 for Mondays (16 days), $1060 for Tuesdays or Wednesdays (20), $1113 for Thursdays (21), $901 for Fridays (17), paid in five monthly payments. 10% sibling discount. Scholarships are available based on need.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "$901 total, $180.20/month (5 payments)",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": "$51 a day. For the Fall 2026 session (Aug 31 to Dec 22), each weekday is its own enrollment: $663 for Mondays or Fridays (13 days), $714 for Wednesdays (14), $765 for Thursdays (15), $816 for Tuesdays (16), paid in four monthly payments ($165.75 to $204 a month). 10% sibling discount. Need-based scholarships available.",
+     "new": "$53 a day. For Winter & Spring 2027, each weekday is its own enrollment: $848 for Mondays (16 days), $1060 for Tuesdays or Wednesdays (20), $1113 for Thursdays (21), $901 for Fridays (17), paid in five monthly payments. 10% sibling discount. Scholarships are available based on need.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "We are happy to offer a 10% sibling discount.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": "$51 a day. For the Fall 2026 session (Aug 31 to Dec 22), each weekday is its own enrollment: $663 for Mondays or Fridays (13 days), $714 for Wednesdays (14), $765 for Thursdays (15), $816 for Tuesdays (16), paid in four monthly payments ($165.75 to $204 a month). 10% sibling discount. Need-based scholarships available.",
+     "new": "$53 a day. For Winter & Spring 2027, each weekday is its own enrollment: $848 for Mondays (16 days), $1060 for Tuesdays or Wednesdays (20), $1113 for Thursdays (21), $901 for Fridays (17), paid in five monthly payments. 10% sibling discount. Scholarships are available based on need.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "Scholarships are available based on need.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": "$51 a day. For the Fall 2026 session (Aug 31 to Dec 22), each weekday is its own enrollment: $663 for Mondays or Fridays (13 days), $714 for Wednesdays (14), $765 for Thursdays (15), $816 for Tuesdays (16), paid in four monthly payments ($165.75 to $204 a month). 10% sibling discount. Need-based scholarships available.",
+     "new": "$53 a day. For Winter & Spring 2027, each weekday is its own enrollment: $848 for Mondays (16 days), $1060 for Tuesdays or Wednesdays (20), $1113 for Thursdays (21), $901 for Fridays (17), paid in five monthly payments. 10% sibling discount. Scholarships are available based on need.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "from January to June 2027!",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "register.url",
+     "old": "https://www.queenrookkeep.com/product/WInterAfterschool/FGRQPCBNZJCILGV4A5OGMYL7?cp=true&sa=false&sbp=false&q=true",
+     "new": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "source": "https://www.queenandrookcafe.com/youth-programs/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": "Fall 2026 sign-up (Aug 31 to Dec 22): pick a weekday, pay the first month now and the rest by payment plan or invoice.",
+     "new": "Winter & Spring 2027 sign-up (January to June): pick a weekday, make one payment now and the rest by payment plan or invoice.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "you will make one payment now at registration and on January 7, 2026, the remaining payments will either be set up through subscription (payment plan) or sent by invoice (remaining balance).",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "register.note",
+     "old": "Fall 2026 sign-up (Aug 31 to Dec 22): pick a weekday, pay the first month now and the rest by payment plan or invoice.",
+     "new": "Winter & Spring 2027 sign-up (January to June): pick a weekday, make one payment now and the rest by payment plan or invoice.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "from January to June 2027!",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "register.nextTerm",
+     "old": "Only the Fall 2026 session is posted. Winter and spring sign-ups are not listed yet.",
+     "new": "Winter and Spring 2027 afterschool (January to June 2027) is open for registration now.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "Queen & Rook Youth Programs is now accepting registrations for our Board Game and RPG Afterschool Program, from January to June 2027!",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false].label",
+     "old": null,
+     "new": "Winter & Spring 2027 Afterschool sign-up",
+     "source": "https://www.queenandrookcafe.com/youth-programs/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false].url",
+     "old": null,
+     "new": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "source": "https://www.queenandrookcafe.com/youth-programs/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "The daily cost of the program is $53/day.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "from January to June 2027!",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Queen & Rook’s afterschool price went from $51 to $53 a day for Winter and Spring 2027 (January to June), and sign-ups are open now.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "The daily cost of the program is $53/day.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Queen & Rook’s afterschool price went from $51 to $53 a day for Winter and Spring 2027 (January to June), and sign-ups are open now.",
+     "source": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+     "quote": "from January to June 2027!",
+     "read": "2026-12-01",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "monthly:fleisher-art-memorial",
+   "kind": "update",
+   "listing": "p:fleisher-art-memorial",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "register.nextTerm",
+     "old": "Winter 2027 term (January 9 to March 6, Saturdays): current students register November 14 to 21, new students November 24 to December 18.",
+     "new": "Winter 2027 term (January 9 to March 6, Saturdays): new students can register until December 18.",
+     "source": "https://reg137.imperisoft.com/Fleisher/Search/Registration.aspx",
+     "quote": "Saturday Youth Class | Registration Deadline : 12/18/2026",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-14].date",
+     "old": "2026-11-14",
+     "new": null,
+     "source": "https://fleisher.org/day-off-camps/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-14].label",
+     "old": "Winter term registration opens for enrolled students",
+     "new": null,
+     "source": "https://fleisher.org/day-off-camps/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-21].date",
+     "old": "2026-11-21",
+     "new": null,
+     "source": "https://fleisher.org/day-off-camps/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-21].label",
+     "old": "Last day of winter term registration for enrolled students",
+     "new": null,
+     "source": "https://fleisher.org/day-off-camps/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-24].date",
+     "old": "2026-11-24",
+     "new": null,
+     "source": "https://fleisher.org/day-off-camps/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-24].label",
+     "old": "Winter term registration opens for new students",
+     "new": null,
+     "source": "https://fleisher.org/day-off-camps/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:flips-4-kidz",
+   "kind": "update",
+   "listing": "p:flips-4-kidz",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "hours",
+     "old": "Saturday 9:50 am to 2:20 pm, in four one-hour classes by age. Weekday classes run 5 to 7:10 pm, Tuesday to Friday.",
+     "new": "Saturday 11 am to 2:20 pm, in three one-hour classes by age. Weekday classes run 5 to 7:10 pm, Tuesday to Friday.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th 11am - 12pm, ages 5-6",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": "Saturday 9:50 am to 2:20 pm, in four one-hour classes by age. Weekday classes run 5 to 7:10 pm, Tuesday to Friday.",
+     "new": "Saturday 11 am to 2:20 pm, in three one-hour classes by age. Weekday classes run 5 to 7:10 pm, Tuesday to Friday.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th **on hold--contact for booking** 1:20pm - 2:20pm, ages 7-12",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": "$270 a class for the session; $240 for some classes, including the Saturday ages 3–4 class.",
+     "new": "$270 a class for the session; two weekday 6:10 pm classes for ages 7–12 show $180.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "6:10pm - 7:10pm, ages 7-12 Started Oct 20 180 US dollars $180",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": "$270 a class for the session; $240 for some classes, including the Saturday ages 3–4 class.",
+     "new": "$270 a class for the session; two weekday 6:10 pm classes for ages 7–12 show $180.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "270 US dollars $270",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.summary",
+     "old": "Saturday gymnastics at East Passyunk Community Center: ages 3–4 at 9:50, ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour.",
+     "new": "Saturday gymnastics at East Passyunk Community Center: ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour. All three Saturday classes show as fully booked.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th 11am - 12pm, ages 5-6",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.summary",
+     "old": "Saturday gymnastics at East Passyunk Community Center: ages 3–4 at 9:50, ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour.",
+     "new": "Saturday gymnastics at East Passyunk Community Center: ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour. All three Saturday classes show as fully booked.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th 12:10pm - 1:10pm, ages 7-12",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.summary",
+     "old": "Saturday gymnastics at East Passyunk Community Center: ages 3–4 at 9:50, ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour.",
+     "new": "Saturday gymnastics at East Passyunk Community Center: ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour. All three Saturday classes show as fully booked.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th **on hold--contact for booking** 1:20pm - 2:20pm, ages 7-12",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.summary",
+     "old": "Saturday gymnastics at East Passyunk Community Center: ages 3–4 at 9:50, ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour.",
+     "new": "Saturday gymnastics at East Passyunk Community Center: ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour. All three Saturday classes show as fully booked.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "270 US dollars $270 Fully booked",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.grades",
+     "old": "PK-6",
+     "new": "K-6",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th 11am - 12pm, ages 5-6",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.grades",
+     "old": "PK-6",
+     "new": "K-6",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th 12:10pm - 1:10pm, ages 7-12",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.grades",
+     "old": "PK-6",
+     "new": "K-6",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th **on hold--contact for booking** 1:20pm - 2:20pm, ages 7-12",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.grades",
+     "old": "PK-6",
+     "new": "K-6",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "270 US dollars $270 Fully booked",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.times.sat",
+     "old": "9:50 am to 2:20 pm",
+     "new": "11 am to 2:20 pm",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th 11am - 12pm, ages 5-6",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.times.sat",
+     "old": "9:50 am to 2:20 pm",
+     "new": "11 am to 2:20 pm",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th 12:10pm - 1:10pm, ages 7-12",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.times.sat",
+     "old": "9:50 am to 2:20 pm",
+     "new": "11 am to 2:20 pm",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th **on hold--contact for booking** 1:20pm - 2:20pm, ages 7-12",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.times.sat",
+     "old": "9:50 am to 2:20 pm",
+     "new": "11 am to 2:20 pm",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "270 US dollars $270 Fully booked",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.cost",
+     "old": "$270 for the session; $240 for the ages 3–4 class.",
+     "new": "$270 for the session.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th 11am - 12pm, ages 5-6",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.cost",
+     "old": "$270 for the session; $240 for the ages 3–4 class.",
+     "new": "$270 for the session.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th 12:10pm - 1:10pm, ages 7-12",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.cost",
+     "old": "$270 for the session; $240 for the ages 3–4 class.",
+     "new": "$270 for the session.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th **on hold--contact for booking** 1:20pm - 2:20pm, ages 7-12",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekend.cost",
+     "old": "$270 for the session; $240 for the ages 3–4 class.",
+     "new": "$270 for the session.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "270 US dollars $270 Fully booked",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th 11am - 12pm, ages 5-6",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Fully booked",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "The Saturday 9:50 am class for ages 3–4 is no longer listed in the fall 2 session, and the other Saturday classes show as fully booked.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Saturday - October 24th - December 19th 11am - 12pm, ages 5-6",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "The Saturday 9:50 am class for ages 3–4 is no longer listed in the fall 2 session, and the other Saturday classes show as fully booked.",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "Fully booked",
+     "read": "2026-12-01",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "monthly:equilibrium-dance-academy",
+   "kind": "update",
+   "listing": "p:equilibrium-dance-academy",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "register.note",
+     "old": "Registration for the 2026–27 season is open on its classes page.",
+     "new": "Registration for the 2026–27 season is closed; the studio says to check back for summer classes.",
+     "source": "https://www.equilibriumdanceacademy.com/classes",
+     "quote": "Registration is closed for our 2026-2027 dance season. check back for summer classes.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weekend.term",
+     "old": "2026–27 season, from September 14 to June. Registration is open.",
+     "new": "2026–27 season, from September 14 to June. Registration is closed.",
+     "source": "https://www.equilibriumdanceacademy.com/classes",
+     "quote": "Registration is closed for our 2026-2027 dance season.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://www.equilibriumdanceacademy.com/classes",
+     "quote": "Registration is closed for our 2026-2027 dance season. check back for summer classes.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Equilibrium Dance Academy has closed registration for its 2026–27 season and says to check back for summer classes.",
+     "source": "https://www.equilibriumdanceacademy.com/classes",
+     "quote": "Registration is closed for our 2026-2027 dance season. check back for summer classes.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:magic-gardens-family-jams",
+   "kind": "update",
+   "listing": "p:magic-gardens-family-jams",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "weekend.summary",
+     "old": "A drop-in art project for families inside the museum, noon to 4 on the second Sunday of the month, free once you’ve paid admission. Next up: November 8, foam plate block printing.",
+     "new": "A drop-in art project for families inside the museum, noon to 4 on the second Sunday of the month, free once you’ve paid admission. Next up: December 13, mixed-media painting.",
+     "source": "https://www.phillymagicgardens.org/events/peco-family-jams/",
+     "quote": "Upcoming PECO Family Jams Events: PECO Family Jams: Mixed-Media Painting",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weekend.summary",
+     "old": "A drop-in art project for families inside the museum, noon to 4 on the second Sunday of the month, free once you’ve paid admission. Next up: November 8, foam plate block printing.",
+     "new": "A drop-in art project for families inside the museum, noon to 4 on the second Sunday of the month, free once you’ve paid admission. Next up: December 13, mixed-media painting.",
+     "source": "https://www.phillymagicgardens.org/events/peco-family-jams/",
+     "quote": "Sunday, December 13, 2026",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weekend.term",
+     "old": "Second Sunday of each month. The next listed is November 8, 2026.",
+     "new": "Second Sunday of each month. The next listed is December 13, 2026.",
+     "source": "https://www.phillymagicgardens.org/events/peco-family-jams/",
+     "quote": "featured every second Sunday of the month",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weekend.term",
+     "old": "Second Sunday of each month. The next listed is November 8, 2026.",
+     "new": "Second Sunday of each month. The next listed is December 13, 2026.",
+     "source": "https://www.phillymagicgardens.org/events/peco-family-jams/",
+     "quote": "Sunday, December 13, 2026",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:the-philadelphia-school",
+   "kind": "update",
+   "listing": "p:the-philadelphia-school",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "daysOff.summary",
+     "old": "Winter Break Camp December 21–23 and 28–30 (closed December 24, 25, 31 and January 1), 9 am to 4 pm, with week-long themed camps such as ice skating, STEM engineering, a winter wonderland week, gymnastics, clay and cooking, and volleyball; registration is for a full three-day week. $200 to $450 a week by camp. Online registration is open until Sunday, November 15 at midnight; later enrollments pay in full and may be charged a $50 late fee. Spring Break Camp runs March 22–26, with the catalog posted later and registration opening November 23. The first two winter days fall before the district’s break.",
+     "new": "Winter Break Camp December 21–23 and 28–30 (closed December 24, 25, 31 and January 1), 9 am to 4 pm, with week-long themed camps such as ice skating, STEM engineering, a winter wonderland week, gymnastics, clay and cooking, and volleyball; registration is for a full three-day week. $200 to $450 a week by camp. Winter registration ran online until November 15; later enrollments pay in full and may be charged a $50 late fee. Spring Break Camp runs March 22–26, 2027, $500 to $600 a week by camp, with registration open through Sunday, January 17 at midnight. The first two winter days fall before the district’s break.",
+     "source": "https://www.tpschool.org/tps-experience/camptps/spring-break-camp",
+     "quote": "Join us for Spring Break Camp at The Philadelphia School from March 22 – 26, 2027.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "daysOff.summary",
+     "old": "Winter Break Camp December 21–23 and 28–30 (closed December 24, 25, 31 and January 1), 9 am to 4 pm, with week-long themed camps such as ice skating, STEM engineering, a winter wonderland week, gymnastics, clay and cooking, and volleyball; registration is for a full three-day week. $200 to $450 a week by camp. Online registration is open until Sunday, November 15 at midnight; later enrollments pay in full and may be charged a $50 late fee. Spring Break Camp runs March 22–26, with the catalog posted later and registration opening November 23. The first two winter days fall before the district’s break.",
+     "new": "Winter Break Camp December 21–23 and 28–30 (closed December 24, 25, 31 and January 1), 9 am to 4 pm, with week-long themed camps such as ice skating, STEM engineering, a winter wonderland week, gymnastics, clay and cooking, and volleyball; registration is for a full three-day week. $200 to $450 a week by camp. Winter registration ran online until November 15; later enrollments pay in full and may be charged a $50 late fee. Spring Break Camp runs March 22–26, 2027, $500 to $600 a week by camp, with registration open through Sunday, January 17 at midnight. The first two winter days fall before the district’s break.",
+     "source": "https://www.tpschool.org/tps-experience/camptps/spring-break-camp",
+     "quote": "Costs range from $500 - $600 per week.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "daysOff.summary",
+     "old": "Winter Break Camp December 21–23 and 28–30 (closed December 24, 25, 31 and January 1), 9 am to 4 pm, with week-long themed camps such as ice skating, STEM engineering, a winter wonderland week, gymnastics, clay and cooking, and volleyball; registration is for a full three-day week. $200 to $450 a week by camp. Online registration is open until Sunday, November 15 at midnight; later enrollments pay in full and may be charged a $50 late fee. Spring Break Camp runs March 22–26, with the catalog posted later and registration opening November 23. The first two winter days fall before the district’s break.",
+     "new": "Winter Break Camp December 21–23 and 28–30 (closed December 24, 25, 31 and January 1), 9 am to 4 pm, with week-long themed camps such as ice skating, STEM engineering, a winter wonderland week, gymnastics, clay and cooking, and volleyball; registration is for a full three-day week. $200 to $450 a week by camp. Winter registration ran online until November 15; later enrollments pay in full and may be charged a $50 late fee. Spring Break Camp runs March 22–26, 2027, $500 to $600 a week by camp, with registration open through Sunday, January 17 at midnight. The first two winter days fall before the district’s break.",
+     "source": "https://www.tpschool.org/tps-experience/camptps/spring-break-camp",
+     "quote": "Registration is now open through Sunday, January 17 at midnight.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "daysOff.cost",
+     "old": "$200 to $450 a week, by camp",
+     "new": "$200 to $450 a week for winter camps, $500 to $600 for spring break, by camp",
+     "source": "https://www.tpschool.org/tps-experience/camptps/spring-break-camp",
+     "quote": "Costs range from $500 - $600 per week.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": "Winter registration is open online through ActiveWorks until November 15 at midnight; spring registration opens November 23. Deposits are non-refundable.",
+     "new": "Spring Break Camp registration is open online through ActiveWorks until January 17 at midnight. Deposits are non-refundable.",
+     "source": "https://www.tpschool.org/tps-experience/camptps/spring-break-camp",
+     "quote": "Registration is now open through Sunday, January 17 at midnight. Registration must be completed online through ActiveWorks.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": "Winter registration is open online through ActiveWorks until November 15 at midnight; spring registration opens November 23. Deposits are non-refundable.",
+     "new": "Spring Break Camp registration is open online through ActiveWorks until January 17 at midnight. Deposits are non-refundable.",
+     "source": "https://www.tpschool.org/tps-experience/camptps/spring-break-camp",
+     "quote": "All deposits are non-refundable.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-15].date",
+     "old": "2026-11-15",
+     "new": null,
+     "source": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-15].label",
+     "old": "Camp TPS: last day to register online for Winter Break Camp (closes at midnight; later enrollments pay in full and may incur a $50 late fee)",
+     "new": null,
+     "source": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-23].date",
+     "old": "2026-11-23",
+     "new": null,
+     "source": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2026-11-23].label",
+     "old": "Camp TPS: Spring Break Camp (March 22–26) registration opens",
+     "new": null,
+     "source": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2027-01-17].date",
+     "old": null,
+     "new": "2027-01-17",
+     "source": "https://www.tpschool.org/tps-experience/camptps/spring-break-camp",
+     "quote": "Registration is now open through Sunday, January 17 at midnight.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "register.dates[2027-01-17].label",
+     "old": null,
+     "new": "Camp TPS: last day to register for Spring Break Camp (March 22–26)",
+     "source": "https://www.tpschool.org/tps-experience/camptps/spring-break-camp",
+     "quote": "Registration is now open through Sunday, January 17 at midnight.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:nlarts",
+   "kind": "update",
+   "listing": "p:nlarts",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "daysOff.summary",
+     "old": "School’s Out day camps for K–5: hands-on art projects tied to what kids learn in school, and outdoor play, led by teaching artists. $60 for 9 to 3:30 or $75 for 9 to 5:30 (second sibling $50 or $65); 8:30 drop-off is $5. Days posted are November 11 (more spots added), 16 (sold out) and 25, then December 21 and 22 before the district’s break, and a four-day winter break package December 28–31 for pre-K 4 to 5th grade ($200 or $250; second sibling $160 or $210). Bring a peanut-free lunch, water and snacks.",
+     "new": "School’s Out day camps for K–5: hands-on art projects tied to what kids learn in school, and outdoor play, led by teaching artists. $60 for 9 to 3:30 or $75 for 9 to 5:30 (second sibling $50 or $65); 8:30 drop-off is $5. Days posted are December 21 and 22 before the district’s break (both sold out), and a four-day winter break package December 28–31 for pre-K 4 to 5th grade ($200 or $250; second sibling $160 or $210). Bring a peanut-free lunch, water and snacks.",
+     "source": "https://www.nlarts.org/schools-out-day-camp",
+     "quote": "SOLD OUT Monday, December 21st Day Camp SOLD OUT Tuesday, December 22nd Day Camp",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:philly-art-center",
+   "kind": "update",
+   "listing": "c:philly-art-center",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Summer 2027 registration opens January 6, 2027 at 10 am; more information is due December 28.",
+     "source": "https://phillyartcenter.com/camps/summer-camps/",
+     "quote": "2027 REGISTRATION LAUNCHES JANUARY 6TH AT 10AM! More info releasing December 28th!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-06].date",
+     "old": null,
+     "new": "2027-01-06",
+     "source": "https://phillyartcenter.com/camps/summer-camps/",
+     "quote": "2027 REGISTRATION LAUNCHES JANUARY 6TH AT 10AM!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-06].label",
+     "old": null,
+     "new": "Summer 2027 registration opens at 10 am",
+     "source": "https://phillyartcenter.com/camps/summer-camps/",
+     "quote": "2027 REGISTRATION LAUNCHES JANUARY 6TH AT 10AM!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://phillyartcenter.com/camps/summer-camps/",
+     "quote": "2027 REGISTRATION LAUNCHES JANUARY 6TH AT 10AM!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Summer 2027 sign-ups open January 6.",
+     "source": "https://phillyartcenter.com/camps/summer-camps/",
+     "quote": "2027 REGISTRATION LAUNCHES JANUARY 6TH AT 10AM!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:queen-and-rook-camp",
+   "kind": "update",
+   "listing": "c:queen-and-rook-camp",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "signup",
+     "old": null,
+     "new": "The cafe’s youth programs page says the summer 2027 sign-up link is coming in January.",
+     "source": "https://www.queenandrookcafe.com/youth-programs/",
+     "quote": "SUMMER 2027 LINK COMING IN JANUARY",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:arden-summer-camp",
+   "kind": "update",
+   "listing": "c:arden-summer-camp",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "season",
+     "old": 2026,
+     "new": 2027,
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Arden Summer Camp 2027 Sessions begin June 21!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": "June 22 to August 21, 2026. Grades 1–5 studios run July 6 to August 21.",
+     "new": "June 14 to August 27, 2027. Grades 1–5 camps run June 21 to August 27; grades 6–8 masterclasses start June 14 and studios run June 28 to August 20.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Arden Summer Camp 2027 Sessions begin June 21!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": "June 22 to August 21, 2026. Grades 1–5 studios run July 6 to August 21.",
+     "new": "June 14 to August 27, 2027. Grades 1–5 camps run June 21 to August 27; grades 6–8 masterclasses start June 14 and studios run June 28 to August 20.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Rising 1st – 5th Grade",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": "June 22 to August 21, 2026. Grades 1–5 studios run July 6 to August 21.",
+     "new": "June 14 to August 27, 2027. Grades 1–5 camps run June 21 to August 27; grades 6–8 masterclasses start June 14 and studios run June 28 to August 20.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "July 6-9 (Session 1, 4-day Week) and August 23-27 (Session 2- 5-day Week)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": "June 22 to August 21, 2026. Grades 1–5 studios run July 6 to August 21.",
+     "new": "June 14 to August 27, 2027. Grades 1–5 camps run June 21 to August 27; grades 6–8 masterclasses start June 14 and studios run June 28 to August 20.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Rising 6th – 8th Grade Masterclasses",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": "June 22 to August 21, 2026. Grades 1–5 studios run July 6 to August 21.",
+     "new": "June 14 to August 27, 2027. Grades 1–5 camps run June 21 to August 27; grades 6–8 masterclasses start June 14 and studios run June 28 to August 20.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "June 14-25 10:00am-5:00pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": "June 22 to August 21, 2026. Grades 1–5 studios run July 6 to August 21.",
+     "new": "June 14 to August 27, 2027. Grades 1–5 camps run June 21 to August 27; grades 6–8 masterclasses start June 14 and studios run June 28 to August 20.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "June 28-July 2 (One Week)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": "June 22 to August 21, 2026. Grades 1–5 studios run July 6 to August 21.",
+     "new": "June 14 to August 27, 2027. Grades 1–5 camps run June 21 to August 27; grades 6–8 masterclasses start June 14 and studios run June 28 to August 20.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "August 16-20 (One Week)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": "$400 to $450 for a one-week session; $800 for two weeks; $90 for a single day",
+     "new": "$460 for a one-week camp, $820 for two weeks; a four-day studio week for grades 6–8 is $360, and a single masterclass day $95",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "One Week Camp: $460 Two Week Camp: $820",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": "$400 to $450 for a one-week session; $800 for two weeks; $90 for a single day",
+     "new": "$460 for a one-week camp, $820 for two weeks; a four-day studio week for grades 6–8 is $360, and a single masterclass day $95",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "4-Day Week Studio: $360 One Week Studio: $460 Two Week Studio: $820",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": "$400 to $450 for a one-week session; $800 for two weeks; $90 for a single day",
+     "new": "$460 for a one-week camp, $820 for two weeks; a four-day studio week for grades 6–8 is $360, and a single masterclass day $95",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Take one day for $95; Register for 5 Masterclasses and SAVE $50!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": "$400 to $450 for a one-week session; $800 for two weeks; $90 for a single day",
+     "new": "$460 for a one-week camp, $820 for two weeks; a four-day studio week for grades 6–8 is $360, and a single masterclass day $95",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Rising 6th – 8th Grade Masterclasses",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weekly",
+     "old": 400,
+     "new": 460,
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "One Week Camp: $460",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "aid",
+     "old": "$50 off a session for signing up by March 1. Scholarships by application.",
+     "new": "Financial aid and scholarships by application.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "For financial aid and scholarships, please fill out a scholarship application",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "extended",
+     "old": null,
+     "new": "Grades 1–5: 8 to 9:30 am and 4:30 to 6 pm. Grades 6–8: 8 to 10 am and 5 to 6 pm.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Camps are held Monday-Friday from 9:30am-4:30pm Extended Day options from 8:00-9:30am and 4:30-6:00pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "extended",
+     "old": null,
+     "new": "Grades 1–5: 8 to 9:30 am and 4:30 to 6 pm. Grades 6–8: 8 to 10 am and 5 to 6 pm.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Studios are held Monday-Friday from 10:00am-5:00pm Extended Day Options from 8:00-10:00am and 5:00-6:00pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "extended",
+     "old": null,
+     "new": "Grades 1–5: 8 to 9:30 am and 4:30 to 6 pm. Grades 6–8: 8 to 10 am and 5 to 6 pm.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Rising 1st – 5th Grade",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "extended",
+     "old": null,
+     "new": "Grades 1–5: 8 to 9:30 am and 4:30 to 6 pm. Grades 6–8: 8 to 10 am and 5 to 6 pm.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Rising 6th – 8th Grade Masterclasses",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Arden Summer Camp 2027 Sessions begin June 21!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "One Week Camp: $460",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "July 6-9 (Session 1, 4-day Week) and August 23-27 (Session 2- 5-day Week)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Summer 2027 is posted: ten weeks from June 21, $460 a week.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "Arden Summer Camp 2027 Sessions begin June 21!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Summer 2027 is posted: ten weeks from June 21, $460 a week.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "One Week Camp: $460",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Summer 2027 is posted: ten weeks from June 21, $460 a week.",
+     "source": "https://ardentheatre.org/arden-drama-school/",
+     "quote": "July 6-9 (Session 1, 4-day Week) and August 23-27 (Session 2- 5-day Week)",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:macguffin-camps",
+   "kind": "update",
+   "listing": "c:macguffin-camps",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "dates[2026-11-30].date",
+     "old": "2026-11-30",
+     "new": null,
+     "source": "https://macguffintf.com/camps/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2026-11-30].label",
+     "old": "Last day for $75 off the teen Musical Theatre Camp and $50 off the one-week teen camps",
+     "new": null,
+     "source": "https://macguffintf.com/camps/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:philadelphia-ballet-camps",
+   "kind": "update",
+   "listing": "c:philadelphia-ballet-camps",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "signup",
+     "old": "Registration for the 2027 camps opens December 1, 2026.",
+     "new": "Registration for the 2027 camps opened December 1, 2026.",
+     "source": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
+     "quote": "2027 Summer Camps Monday, June 14 – Friday, June 18, 2027 Register",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": "The page misprints the fourth camp’s end date as “July 13”; we take it as Friday, August 13.",
+     "new": null,
+     "source": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
+     "quote": "Monday, August 9 – Friday, August 13, 2027",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:camp-schuylkill",
+   "kind": "update",
+   "listing": "c:camp-schuylkill",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "extended",
+     "old": "Before care 8 to 9 am, $55 a week. After care 3:30 to 6 pm, $110 a week.",
+     "new": "Before care 8 to 9 am, $75 a week. After care 3:30 to 6 pm, $125 a week.",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Before care : Monday-Friday, 8:00-9:00 am | $75/week Aftercare: Monday-Friday, 3:30-6:00 pm | $125/week",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": "$475 a week for ages 4–9; $525 for ages 10–11; $585 for ages 12–13",
+     "new": "$500 a week for ages 4–9 ($375 for the half day for ages 4–5); $550 for ages 10–11; $610 for ages 12–13",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Age 4-5 • Full Day: $500.00 • Half Day: $375.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": "$475 a week for ages 4–9; $525 for ages 10–11; $585 for ages 12–13",
+     "new": "$500 a week for ages 4–9 ($375 for the half day for ages 4–5); $550 for ages 10–11; $610 for ages 12–13",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Age 6-9 • Standard: $500.00 Age 10-11 • Standard $550.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": "$475 a week for ages 4–9; $525 for ages 10–11; $585 for ages 12–13",
+     "new": "$500 a week for ages 4–9 ($375 for the half day for ages 4–5); $550 for ages 10–11; $610 for ages 12–13",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Age 12 – 13 • Standard $610.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weekly",
+     "old": 475,
+     "new": 500,
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Age 6-9 • Standard: $500.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "aid",
+     "old": "Takes the $200 Youth Access to Opportunity Grant and the Child Care Works subsidy.",
+     "new": "Takes the $600 Youth Access to Opportunity Grant and the Child Care Works subsidy.",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "provides Philadelphia families with children in grades K-12 with a grant of $600 towards summer programming at participating programs, including the Schuylkill Center",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "aid",
+     "old": "Takes the $200 Youth Access to Opportunity Grant and the Child Care Works subsidy.",
+     "new": "Takes the $600 Youth Access to Opportunity Grant and the Child Care Works subsidy.",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "We proudly accept Pennsylvania Child Care Works/Early Learning Resource Center subsidy payments",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "signup",
+     "old": "Registration for 2027 wasn’t open yet when we checked.",
+     "new": "Registration opened to members on November 23, 2026 and opens to the public on January 4, 2027. 5% off for registering through January 31.",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Registration opens for Schuylkill Center members of any level on November 23, 2026.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "signup",
+     "old": "Registration for 2027 wasn’t open yet when we checked.",
+     "new": "Registration opened to members on November 23, 2026 and opens to the public on January 4, 2027. 5% off for registering through January 31.",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Registration opens to the public on January 4, 2027.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "signup",
+     "old": "Registration for 2027 wasn’t open yet when we checked.",
+     "new": "Registration opened to members on November 23, 2026 and opens to the public on January 4, 2027. 5% off for registering through January 31.",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Early Bird Discount: Get 5% off if you register through January 31",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": "The dates are for 2027, but the prices may still be last summer’s.",
+     "new": null,
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Rates for Summer 2027",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-04].date",
+     "old": null,
+     "new": "2027-01-04",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Registration opens to the public on January 4, 2027.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-04].label",
+     "old": null,
+     "new": "Registration opens to the public",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Registration opens to the public on January 4, 2027.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-31].date",
+     "old": null,
+     "new": "2027-01-31",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Register through January 31, 2027 for a 5% discount!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-31].label",
+     "old": null,
+     "new": "Last day for the 5% early-bird discount",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Register through January 31, 2027 for a 5% discount!",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Rates for Summer 2027",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Age 6-9 • Standard: $500.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Summer 2027 prices are posted: $500 a week.",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Rates for Summer 2027",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Summer 2027 prices are posted: $500 a week.",
+     "source": "https://schuylkillcenter.org/education/camp-schuylkill/",
+     "quote": "Age 6-9 • Standard: $500.00",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:morris-arboretum-camp",
+   "kind": "update",
+   "listing": "c:morris-arboretum-camp",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "season",
+     "old": 2026,
+     "new": 2027,
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Weekly Camp Sessions: June 28 – August 6, 2027",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": "June 29 to August 7, 2026, in six weekly sessions",
+     "new": "June 28 to August 6, 2027, in six weekly sessions; no camp July 5",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Weekly Camp Sessions: June 28 – August 6, 2027",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": "June 29 to August 7, 2026, in six weekly sessions",
+     "new": "June 28 to August 6, 2027, in six weekly sessions; no camp July 5",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Week 2: July 6 – July 9 • Creature Feature",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": "June 29 to August 7, 2026, in six weekly sessions",
+     "new": "June 28 to August 6, 2027, in six weekly sessions; no camp July 5",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Week 6: August 2 – August 6 • Once Upon a Time",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": "$370 a week ($340 for members); the four-day July 4 week is $330 ($300 for members)",
+     "new": "$385 a week ($350 for members)",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Members*: $350 (weekly) • Non-members: $385",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "weekly",
+     "old": 370,
+     "new": 385,
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Members*: $350 (weekly) • Non-members: $385",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "signup",
+     "old": "The page says registration opens in January, with each child limited to three weeks at first and a waitlist from January 30; it doesn’t say which year.",
+     "new": "Registration opens January 26, 2027 at 12 pm for Premier members, January 27 for members with a youth add-on and January 28 for everyone. Each child is limited to three weeks at first, with a waitlist from January 30.",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Early registration begins for Premier members on January 26, 2027 at 12 pm . Registration opens for regular members with a youth add-on beginning on January 27 at 12 pm . General registration opens January 28, 2027, at 12 pm .",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "signup",
+     "old": "The page says registration opens in January, with each child limited to three weeks at first and a waitlist from January 30; it doesn’t say which year.",
+     "new": "Registration opens January 26, 2027 at 12 pm for Premier members, January 27 for members with a youth add-on and January 28 for everyone. Each child is limited to three weeks at first, with a waitlist from January 30.",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "join the waitlist beginning January 30, 2027.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "signup",
+     "old": "The page says registration opens in January, with each child limited to three weeks at first and a waitlist from January 30; it doesn’t say which year.",
+     "new": "Registration opens January 26, 2027 at 12 pm for Premier members, January 27 for members with a youth add-on and January 28 for everyone. Each child is limited to three weeks at first, with a waitlist from January 30.",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "We request that each child is registered for a MAXIMUM OF 3 WEEKS OF CAMP.",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-26].date",
+     "old": null,
+     "new": "2027-01-26",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Early registration begins for Premier members on January 26, 2027 at 12 pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-26].label",
+     "old": null,
+     "new": "Registration opens for Premier members at 12 pm",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Early registration begins for Premier members on January 26, 2027 at 12 pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-27].date",
+     "old": null,
+     "new": "2027-01-27",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Registration opens for regular members with a youth add-on beginning on January 27 at 12 pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-27].label",
+     "old": null,
+     "new": "Registration opens for members with a youth add-on at 12 pm",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Registration opens for regular members with a youth add-on beginning on January 27 at 12 pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-28].date",
+     "old": null,
+     "new": "2027-01-28",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "General registration opens January 28, 2027, at 12 pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2027-01-28].label",
+     "old": null,
+     "new": "General registration opens at 12 pm",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "General registration opens January 28, 2027, at 12 pm",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Weekly Camp Sessions: June 28 – August 6, 2027",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Non-members: $385",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Week 6: August 2 – August 6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Summer 2027 is posted: six weeks from June 28, $385 a week.",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Weekly Camp Sessions: June 28 – August 6, 2027",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Summer 2027 is posted: six weeks from June 28, $385 a week.",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Non-members: $385",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Summer 2027 is posted: six weeks from June 28, $385 a week.",
+     "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+     "quote": "Week 6: August 2 – August 6",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:lavner-tech-camp-upenn",
+   "kind": "update",
+   "listing": "c:lavner-tech-camp-upenn",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "season",
+     "old": 2026,
+     "new": 2027,
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Philadelphia’s Top STEM Camp for Kids Ages 6-14 (June 14th to August 13th, 2027)",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "extended",
+     "old": "Early arrival 8 to 9 am and an extended day 3 to 5:45 pm are add-ons.",
+     "new": "Early arrival 8 to 9 am, $10 a day; extended day 3 to 5:45 pm, $28 a day.",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Early Arrival/Extended Day: 8am to 9am – $10/day | 3pm to 5:45pm – $28/day",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": "Dates and prices weren’t on the page we read. The address for its St. Peter’s School location now leads to this UPenn page.",
+     "new": "The address for its St. Peter’s School location now leads to this UPenn page.",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 14 to August 13, 2027; no camp June 18 or July 5",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Philadelphia’s Top STEM Camp for Kids Ages 6-14 (June 14th to August 13th, 2027)",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 14 to August 13, 2027; no camp June 18 or July 5",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "June 14-17 (no 18th)",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 14 to August 13, 2027; no camp June 18 or July 5",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "July 6-9 (no 5th)",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "9 am to 3 pm",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Regular Camp Hours: Monday-Friday, 9am to 3pm",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$639 to $999 a week, depending on the camp",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "LEGO® Builders Workshop Ages 6-8 Course Description > $639",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$639 to $999 a week, depending on the camp",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Robotics with AI Take-Home Robot $999",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "paid",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "LEGO® Builders Workshop Ages 6-8 Course Description > $639",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that.",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Enroll in summer camp by December 15th, 2026 and Save $75/wk on your child’s 2nd week of camp. Save $200/wk on each additional week of camp for your child (3rd week, 4th week, 5th week, etc.).",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that.",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Enroll for Summer 2027 and Build Serious STEM Skills!",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "dates[2026-12-15].date",
+     "old": null,
+     "new": "2026-12-15",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Enroll in summer camp by December 15th, 2026 and Save $75/wk on your child’s 2nd week of camp.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "dates[2026-12-15].date",
+     "old": null,
+     "new": "2026-12-15",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Save $200/wk on each additional week of camp",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "dates[2026-12-15].label",
+     "old": null,
+     "new": "Last day to save $75 on a second week and $200 on each later week",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Enroll in summer camp by December 15th, 2026 and Save $75/wk on your child’s 2nd week of camp.",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "dates[2026-12-15].label",
+     "old": null,
+     "new": "Last day to save $75 on a second week and $200 on each later week",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Save $200/wk on each additional week of camp",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "updates[2026-12-01].date",
+     "old": null,
+     "new": "2026-12-01",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Enroll for Summer 2027 and Build Serious STEM Skills!",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "updates[2026-12-01].text",
+     "old": null,
+     "new": "Summer 2027 is posted.",
+     "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+     "quote": "Enroll for Summer 2027 and Build Serious STEM Skills!",
+     "read": "2026-12-01",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "monthly:esf-camps",
+   "kind": "update",
+   "listing": "c:esf-camps",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "dates[2026-11-16].date",
+     "old": "2026-11-16",
+     "new": null,
+     "source": "https://www.esfcamps.com/friendsselect/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    },
+    {
+     "path": "dates[2026-11-16].label",
+     "old": "Summer 2027 enrollment opens, with early-bird savings ($645 a week until February 1)",
+     "new": null,
+     "source": "https://www.esfcamps.com/friendsselect/",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "monthly:ading:www.flips4kidz.com/book-online",
+   "kind": "new-listing",
+   "listing": "reading:www.flips4kidz.com/book-online",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "match",
+     "old": null,
+     "new": "www.flips4kidz.com/book-online",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "how",
+     "old": null,
+     "new": "browser",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "browser"
+    },
+    {
+     "path": "why",
+     "old": null,
+     "new": "A Wix booking page: a plain fetch returns only part of the session list, without most times, ages and prices, so it can read as unchanged while classes change (2026-12-01: the fetch missed a removed class).",
+     "source": "https://www.flips4kidz.com/book-online",
+     "quote": "",
+     "read": "2026-12-01",
+     "how": "browser"
+    }
+   ]
+  }
+ ]
+}
