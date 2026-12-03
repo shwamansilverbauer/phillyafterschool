@@ -530,6 +530,39 @@
           }
         ],
         "checked": "2026-11-19"
+      },
+      "ben-franklin": {
+        "relation": "onsite",
+        "note": "Ben Franklin’s own site lists Girls on the Run among its sports for grades 6–8. Ask the school which season it runs.",
+        "sources": [
+          {
+            "label": "Ben Franklin School: sports",
+            "url": "https://franklin.philasd.org/"
+          }
+        ],
+        "checked": "2026-11-27"
+      },
+      "forrest": {
+        "relation": "onsite",
+        "note": "Forrest’s own site names Girls on the Run among its community partners. Ask the school which season it runs.",
+        "sources": [
+          {
+            "label": "Forrest School: community partnerships",
+            "url": "https://forrest.philasd.org/"
+          }
+        ],
+        "checked": "2026-11-27"
+      },
+      "key": {
+        "relation": "onsite",
+        "note": "Key’s own site says the school has taken part in Girls on the Run for several years, and a recent post covers the team’s 5K at the Navy Yard. Key isn’t on GOTR’s list of team sites for this fall, so ask the school which season it runs.",
+        "sources": [
+          {
+            "label": "Key School: Girls on the Run 2026",
+            "url": "https://key.philasd.org/2026/06/01/girls-on-the-run-2026/"
+          }
+        ],
+        "checked": "2026-12-01"
       }
     },
     "price": "paid",
@@ -579,7 +612,7 @@
         "url": "https://www.bachemartin.org/for-our-families/after-school-programs-extra-curriculars"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "bache-martin": {
         "relation": "onsite",
@@ -709,7 +742,7 @@
         "url": "https://www.bachemartin.org/for-our-families/after-school-programs-extra-curriculars"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "bache-martin": {
         "relation": "nearby",
@@ -925,7 +958,7 @@
         "url": "https://meredithmatters.org/internalexternal-activities/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "meredith": {
         "relation": "onsite",
@@ -2676,26 +2709,26 @@
         "url": "https://settlementmusic.org/afterschool/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "nebinger": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       }
     },
     "pickupLists": [
       {
         "text": "William M. Meredith Elementary School, George W. Nebinger Elementary School, and General George McCall Elementary School",
         "url": "https://settlementmusic.org/afterschool/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -2811,33 +2844,33 @@
     "schools": {
       "nebinger": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "coppin": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "vare-washington": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "southwark": {
         "relation": "pickup",
         "note": "Southwark is on the Queen Village pickup list, and on Southwark’s own list of programs that pick up. The studio is more than a mile north, so ask how children get there.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "independence-charter": {
         "relation": "pickup",
         "note": "Philly Art Center’s Queen Village pickup list names Independence Charter.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       }
     },
     "pickupLists": [
@@ -2845,7 +2878,7 @@
         "where": "Queen Village Pickup Schools",
         "text": "McCall, Meredith, Nebinger, Coppin, Southwark, Vare-Washington, Independence Charter",
         "url": "https://phillyartcenter.com/afterschool/program-information/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ],
@@ -2972,23 +3005,23 @@
     "schools": {
       "nebinger": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
         "distance": "about four blocks from McCall",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       }
     },
     "pickupLists": [
       {
         "text": "McCall, Meredith, Nebinger, and St. Peter’s elementary schools",
         "url": "https://oldpinecommunitycenter.org/afterschool/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -3055,7 +3088,7 @@
         "url": "https://parentinfantcenter.org/programs/after-school-center"
       }
     ],
-    "lastVerified": "2026-11-13",
+    "lastVerified": "2026-12-01",
     "schools": {
       "lea": {
         "relation": "pickup",
@@ -3084,7 +3117,7 @@
       {
         "text": "We currently provide transportation by van from the Samuel Powel School. Van space is very limited and cannot be guaranteed. Teachers meet and walk with children from Lea School and Penn Alexander School.",
         "url": "https://parentinfantcenter.org/programs/after-school-center",
-        "read": "2026-11-17",
+        "read": "2026-12-01",
         "how": "browser"
       }
     ]
@@ -3157,14 +3190,14 @@
       "ageMax": 11
     },
     "pickupBy": "5:45 pm (6:00 pm for the Friday teen class)",
-    "cost": "Fall session: $741–$912 per weekday slot, plus a materials fee",
+    "cost": "Winter session: $488–$671 per weekday slot",
     "rate": {
       "per": "term",
       "eachDay": [
-        741,
-        912
+        488,
+        671
       ],
-      "extra": "Fall session prices. A materials fee is extra."
+      "extra": "Winter session prices."
     },
     "price": "paid",
     "phone": "215-309-1866",
@@ -3174,13 +3207,7 @@
       "how": "online",
       "url": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
       "note": "50% deposit or pay in full.",
-      "nextTerm": "Winter (Jan 4–Mar 19, 2027) and Spring (Mar 30–June 9, 2027) sessions are open for registration now. Early-bird pricing ends November 30.",
-      "dates": [
-        {
-          "date": "2026-11-30",
-          "label": "Last day of early-bird pricing for Winter and Spring sessions"
-        }
-      ]
+      "nextTerm": "Winter (Jan 4–Mar 19, 2027) and Spring (Mar 30–June 9, 2027) sessions are open for registration now."
     },
     "note": "Fall 2026 is nearly full: one Tuesday spot was open, the rest are waitlist. Winter and Spring 2027 sessions are listed for registration.",
     "sources": [
@@ -3194,26 +3221,26 @@
       "nebinger": {
         "relation": "pickup",
         "distance": "a few blocks from Nebinger",
-        "checked": "2026-10-06"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
         "distance": "a few blocks from Meredith",
-        "checked": "2026-10-06"
+        "checked": "2026-12-01"
       },
       "coppin": {
         "relation": "pickup",
-        "checked": "2026-10-06"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
         "note": "Butcher’s picks up from McCall on Tuesdays and Thursdays only.",
-        "checked": "2026-10-06"
+        "checked": "2026-12-01"
       },
       "southwark": {
         "relation": "pickup",
         "note": "Pickup from Southwark is on Mondays, Wednesdays and Fridays only.",
-        "checked": "2026-10-10"
+        "checked": "2026-12-01"
       },
       "columbus-charter": {
         "relation": "nearby",
@@ -3224,10 +3251,16 @@
     },
     "pickupLists": [
       {
-        "text": "Meredith School, Coppin School, Nebinger School, McCall School (Tuesdays & Thursdays ONLY), Southwark School (Mondays, Wednesdays & Fridays ONLY)",
+        "text": "Meredith School, Coppin School, Nebinger School, McCall School (Tuesdays & Thursdays ONLY), Southwark School (Wednesdays & Fridays ONLY), Independence Charter School (Mondays ONLY)",
         "url": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
-        "read": "2026-10-06",
+        "read": "2026-12-01",
         "how": "fetch"
+      }
+    ],
+    "updates": [
+      {
+        "date": "2026-12-01",
+        "text": "Butcher’s Sew Shop now lists pickup from Independence Charter School on Mondays, and Southwark pickup is now Wednesdays and Fridays only. Winter session prices are $488 to $671 per weekday."
       }
     ]
   },
@@ -3315,7 +3348,7 @@
       "how": "online",
       "url": "https://misterjohnsmusic.com/kids-group-classes-26-27/",
       "note": "Use the registration button for each instrument on the class page.",
-      "nextTerm": "The Winter/Spring session (Jan 4–June 13, 2027) goes on sale to new students on November 2. Returning families are emailed about re-enrollment first.",
+      "nextTerm": "The Winter/Spring session (Jan 4–June 13, 2027) has been on sale to new students since November 2. Returning families are emailed about re-enrollment first.",
       "dates": [
         {
           "date": "2026-12-01",
@@ -3334,29 +3367,29 @@
     "schools": {
       "nebinger": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "coppin": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "vare-washington": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "columbus-charter": {
         "relation": "pickup",
         "distance": "its 904 S 9th St studio is around the corner",
         "note": "Mister John’s pickup list names “CCCS”.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "stanton": {
         "relation": "pickup",
@@ -3397,7 +3430,7 @@
       {
         "text": "CCCS, Fanny Jackson Coppin, Independence Charter School, Marian Anderson, Meredith, McCall, Nebinger, Stanton (M/W/R only) and Vare-Washington",
         "url": "https://misterjohnsmusic.com/kids-group-classes-26-27/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ],
@@ -3641,13 +3674,7 @@
       "how": "online",
       "url": "https://ardentheatre.org/arden-drama-school/",
       "label": "See dates",
-      "note": "Each camp day has its own booking link on Arden’s page.",
-      "dates": [
-        {
-          "date": "2026-11-27",
-          "label": "Arden early-bird ends: $15 off each winter Play-in-a-Day (code WINTERPIAD15) and $25 off 8-week classes (code WINTERSTAGE) when you enroll by November 27"
-        }
-      ]
+      "note": "Each camp day has its own booking link on Arden’s page."
     },
     "note": "Arden’s weekly classes are on Saturdays, so there is nothing here for a weekday afternoon.",
     "sources": [
@@ -3997,7 +4024,7 @@
         "where": "Queen Village, 615 S 3rd St",
         "text": "McCall, Meredith, Vare-Washington, St. Mary’s, St. Peter’s",
         "url": "https://www.cocoacademyphl.com/afterschool-queenvillage",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       },
       {
@@ -4057,16 +4084,16 @@
       "ageMax": 14
     },
     "pickupBy": "6:00 pm",
-    "cost": "$51 a day. For the Fall 2026 session (Aug 31 to Dec 22), each weekday is its own enrollment: $663 for Mondays or Fridays (13 days), $714 for Wednesdays (14), $765 for Thursdays (15), $816 for Tuesdays (16), paid in four monthly payments ($165.75 to $204 a month). 10% sibling discount. Need-based scholarships available.",
+    "cost": "$53 a day. For Winter & Spring 2027, each weekday is its own enrollment: $848 for Mondays (16 days), $1060 for Tuesdays or Wednesdays (20), $1113 for Thursdays (21), $901 for Fridays (17), paid in five monthly payments. 10% sibling discount. Scholarships are available based on need.",
     "price": "paid",
     "phone": "215-995-0043",
     "email": "kat@queenandrookcafe.com",
     "website": "https://www.queenandrookcafe.com/youth-programs/",
     "register": {
       "how": "online",
-      "url": "https://www.queenrookkeep.com/product/WInterAfterschool/FGRQPCBNZJCILGV4A5OGMYL7?cp=true&sa=false&sbp=false&q=true",
-      "note": "Fall 2026 sign-up (Aug 31 to Dec 22): pick a weekday, pay the first month now and the rest by payment plan or invoice.",
-      "nextTerm": "Only the Fall 2026 session is posted. Winter and spring sign-ups are not listed yet."
+      "url": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+      "note": "Winter & Spring 2027 sign-up (January to June): pick a weekday, make one payment now and the rest by payment plan or invoice.",
+      "nextTerm": "Winter and Spring 2027 afterschool (January to June 2027) is open for registration now."
     },
     "note": "The after-school program meets at the cafe’s youth space at 110 South St; the cafe is at 125 South St.",
     "sources": [
@@ -4077,6 +4104,10 @@
       {
         "label": "Fall 2026 Afterschool sign-up",
         "url": "https://www.queenrookkeep.com/product/WInterAfterschool/FGRQPCBNZJCILGV4A5OGMYL7?cp=true&sa=false&sbp=false&q=true"
+      },
+      {
+        "label": "Winter & Spring 2027 Afterschool sign-up",
+        "url": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false"
       }
     ],
     "lastVerified": "2026-11-04",
@@ -4124,6 +4155,10 @@
       {
         "date": "2026-11-01",
         "text": "Queen & Rook’s sign-up page lists the afterschool price: $51 a day, with a 10% sibling discount and need-based scholarships. It names Meredith, McCall, Nebinger, St. Peter’s and Vare-Washington for pickup, and says afterschool is held at 110 South St."
+      },
+      {
+        "date": "2026-12-01",
+        "text": "Queen & Rook’s afterschool price went from $51 to $53 a day for Winter and Spring 2027 (January to June), and sign-ups are open now."
       }
     ]
   },
@@ -4306,31 +4341,31 @@
         "relation": "pickup",
         "distance": "about a mile south of Nebinger",
         "note": "Ask how pickup from Nebinger works and whether it runs every day.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "coppin": {
         "relation": "pickup",
         "distance": "about half a mile south of Coppin",
         "note": "Ask how pickup from Coppin works and whether it runs every day.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "vare-washington": {
         "relation": "pickup",
         "distance": "about a mile southwest of Vare-Washington",
         "note": "Ask how pickup from Vare-Washington works and whether it runs every day.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "kirkbride": {
         "relation": "pickup",
         "distance": "about a 10-minute walk south of Kirkbride",
         "note": "Beehive’s 2026–27 list for Bok names Kirkbride, Monday to Friday.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "southwark": {
         "relation": "pickup",
         "distance": "in the Bok building, across Mifflin St from Southwark",
         "note": "Beehive’s 2026–27 list for Bok names Southwark, Monday to Friday. Southwark’s own page names Beehive too.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "independence-charter": {
         "relation": "pickup",
@@ -4400,14 +4435,14 @@
         "where": "Beehive @ Bok, 2026-2027",
         "text": "Monday through Friday from Kirkbride, Coppin, Nebinger, Southwark, Jenks, and Vare Washington",
         "url": "https://www.beehiveatbok.com/afterschool-and-summer-programs",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "browser"
       },
       {
         "where": "Beehive @ Ethical Society, 2026-2027",
         "text": "Monday through Friday from MANA, Stanton, Greenfield and ICS",
         "url": "https://www.beehiveatbok.com/afterschool-and-summer-programs",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "browser"
       }
     ]
@@ -5172,16 +5207,16 @@
       "nebinger": {
         "relation": "pickup",
         "registerUrl": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100714",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
         "registerUrl": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100713",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
-        "checked": "2026-11-01",
+        "checked": "2026-12-01",
         "registerUrl": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100712"
       },
       "marian-anderson": {
@@ -5231,14 +5266,14 @@
         "where": "812 Chestnut St",
         "text": "McCall Elementary, Meredith Elementary, Nebinger Elementary",
         "url": "https://www.movemakersphilly.com/youthclasses.html",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       },
       {
         "where": "2100 Chestnut St",
         "text": "Albert M. Greenfield School, Independence Charter School, Marian Anderson School",
         "url": "https://www.movemakersphilly.com/youthclasses.html",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ],
@@ -5265,7 +5300,7 @@
         "how": "fetch",
         "look": "Each studio’s weekly schedule has a Saturday row listing times and class names."
       },
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     },
     "updates": [
       {
@@ -5364,19 +5399,19 @@
         "url": "https://ko12.org/after-school-pick-up-philadelphia"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "coppin": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "independence-charter": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "greenfield": {
         "relation": "pickup",
@@ -5410,7 +5445,7 @@
       {
         "text": "Independence Charter School (ICS), McCall Elementary School, Greenfield Elementary School, Russell Byers Elementary School, Fanny Jackson Coppin Elementary School, Folk Arts Cultural Treasures Charter School (FACTS)",
         "url": "https://ko12.org/after-school-pick-up-philadelphia",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "note": "The same six schools showed in a browser on the same day."
       }
@@ -5985,20 +6020,8 @@
       "url": "https://reg137.imperisoft.com/Fleisher/Search/Registration.aspx",
       "label": "Register for classes",
       "note": "Teen Lounge needs no registration. Fall 2026 class registration closed September 12.",
-      "nextTerm": "Winter 2027 term (January 9 to March 6, Saturdays): current students register November 14 to 21, new students November 24 to December 18.",
+      "nextTerm": "Winter 2027 term (January 9 to March 6, Saturdays): new students can register until December 18.",
       "dates": [
-        {
-          "date": "2026-11-14",
-          "label": "Winter term registration opens for enrolled students"
-        },
-        {
-          "date": "2026-11-21",
-          "label": "Last day of winter term registration for enrolled students"
-        },
-        {
-          "date": "2026-11-24",
-          "label": "Winter term registration opens for new students"
-        },
         {
           "date": "2026-12-18",
           "label": "Last day of winter term registration for new students"
@@ -6269,7 +6292,7 @@
         "where": "2401 Washington Avenue",
         "text": "Greenfield Elementary School, GW Childs Elementary School, Independence Charter School, Marian Anderson Neighborhood Academy, Stanton Elementary School, The Philadelphia School, Wild Seeds ALC at The Dandelion Project, Vare Washington Elementary School",
         "url": "https://makomcommunity.org/afterschool-enrichment/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ],
@@ -6519,7 +6542,7 @@
         "url": "https://web.vwtigers.com/before-and-aftercare-at-vw/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "vare-washington": {
         "relation": "onsite",
@@ -6873,7 +6896,7 @@
         "url": "https://emstanton.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "stanton": {
         "relation": "onsite",
@@ -6937,7 +6960,7 @@
         "url": "https://mccall.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "mccall": {
         "relation": "onsite",
@@ -7244,7 +7267,7 @@
         "url": "https://www.playartsphilly.com/day-camps"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {},
     "aid": "Tuition assistance for its after-school and half-day camps for qualified families through the Child Care Works (CCW) program."
   },
@@ -7362,7 +7385,7 @@
         "url": "https://www.skatethefoundry.com/camp/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {},
     "updates": [
       {
@@ -7439,7 +7462,7 @@
           "url": "https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -7664,7 +7687,7 @@
           "url": "https://made-institute.com/weekend-sewing"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     },
     "updates": [
       {
@@ -7862,7 +7885,7 @@
         "where": "2002 Rittenhouse Square St",
         "text": "Albert M Greenfield Elementary",
         "url": "https://www.koreshdance.org/children-classes",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "fetch",
         "note": "A pickup service for children in Koresh classes, not aftercare."
       }
@@ -8266,7 +8289,7 @@
         "url": "https://beaconcenterforchildren.com/after-school-program-tuition/"
       }
     ],
-    "lastVerified": "2026-11-10",
+    "lastVerified": "2026-12-01",
     "schools": {
       "greenfield": {
         "relation": "pickup",
@@ -8289,7 +8312,7 @@
       {
         "text": "children from 5-6 years old who attend Greenfield Elementary School",
         "url": "https://beaconcenterforchildren.com/after-school-program/",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -8383,7 +8406,7 @@
       {
         "text": "Albert M Greenfield Elementary (Ages 5-6 and 7-9)",
         "url": "https://evolvedancephilly.com/youth-programs",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "fetch",
         "note": "Only for children in a 3:45 pm class that day."
       }
@@ -8519,19 +8542,19 @@
         "relation": "pickup",
         "distance": "about a quarter mile south, at 22nd and Spruce",
         "note": "Yous collects Greenfield children at 2:50 pm and walks them to Trinity Church at 22nd and Spruce.",
-        "checked": "2026-11-10"
+        "checked": "2026-12-01"
       },
       "marian-anderson": {
         "relation": "pickup",
         "note": "Yous collects Marian Anderson children at 3:20 pm and walks them to Trinity Church at 22nd and Spruce.",
-        "checked": "2026-11-10"
+        "checked": "2026-12-01"
       }
     },
     "pickupLists": [
       {
         "text": "Marian Anderson & Albert Greenfield",
         "url": "https://yous.life/after-school-programs-philadelphia/",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -8581,7 +8604,7 @@
         "url": "https://boyer.temple.edu/community/temple-music-prep/programs/community-music-scholars-program"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -8608,7 +8631,7 @@
           "url": "https://boyer.temple.edu/community/temple-music-prep/programs/community-music-scholars-program"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -8796,7 +8819,7 @@
         "url": "https://starfinderfoundation.org/programs/middle-school-programs/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -8820,7 +8843,7 @@
           "url": "https://starfinderfoundation.org/programs/middle-school-programs/"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -8864,7 +8887,7 @@
         "url": "https://fi.edu/en/science-education/youth-and-community-programs/pacts"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -8891,7 +8914,7 @@
           "url": "https://fi.edu/en/science-education/youth-and-community-programs/pacts"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -8937,7 +8960,7 @@
         "url": "https://macguffintf.com/classes/fall-2026/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -9120,11 +9143,86 @@
         "url": "https://kirkbride.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "kirkbride": {
         "relation": "onsite",
         "checked": "2026-11-01"
+      }
+    }
+  },
+  {
+    "id": "sunrise-key",
+    "name": "Sunrise of Philadelphia at Key",
+    "what": "Free after-school program inside Key: small-group academic support, snacks, STEM and social-emotional learning",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "homework help",
+      "STEM",
+      "Sunrise",
+      "OST",
+      "Key",
+      "South Philadelphia"
+    ],
+    "address": "2230 S 8th St",
+    "grades": "K-6",
+    "gradeNote": "Key students, kindergarten to 6th grade, according to the City’s listing",
+    "hours": "3:30–5:45 pm, Monday to Friday, September 1, 2026 to June 8, 2027, according to the City’s listing.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "daysNote": "Sunrise asks grades K–5 to attend at least 4 days a week, and grades 6–8 at least 3.",
+    "pickupBy": "5:45 pm",
+    "cost": "Free, per Sunrise and the City’s listing.",
+    "price": "free",
+    "phone": "267-294-3119",
+    "email": "Info@sunriseofphila.org",
+    "website": "https://www.sunriseofphila.org/school-year",
+    "register": {
+      "how": "online",
+      "url": "https://www.sunriseofphila.org/services-8",
+      "note": "The City’s listing says registration is required and the program is open only to Key students. Use Sunrise’s application and choose Key."
+    },
+    "note": "The hours and dates come from the City’s program locator, which says the program is free, provides healthy snacks and no transportation. Sunrise’s own site lists Francis Scott Key Elementary School among its sites, with this phone number, and says its programs run on all open school days through June 8.",
+    "sources": [
+      {
+        "label": "Sunrise of Philadelphia: school year programs",
+        "url": "https://www.sunriseofphila.org/school-year"
+      },
+      {
+        "label": "Sunrise enrollment and program sites",
+        "url": "https://www.sunriseofphila.org/services-8"
+      },
+      {
+        "label": "City program locator: Sunrise @ Key OST",
+        "url": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "key": {
+        "relation": "onsite",
+        "note": "Sunrise’s own site lists Francis Scott Key Elementary School, 2230 S 8th Street, among its sites, and the City’s program locator lists Sunrise’s after-school program at Key.",
+        "sources": [
+          {
+            "label": "Sunrise of Philadelphia: school year programs",
+            "url": "https://www.sunriseofphila.org/school-year"
+          },
+          {
+            "label": "City program locator: Sunrise @ Key OST",
+            "url": "https://www.phila.gov/ost/program-locator/?address=2230+S+8th+St&resource=ost_244"
+          }
+        ],
+        "checked": "2026-12-01"
       }
     }
   },
@@ -9171,7 +9269,7 @@
         "url": "https://kirkbride.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "kirkbride": {
         "relation": "onsite",
@@ -9541,7 +9639,7 @@
         "url": "https://emstanton.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "stanton": {
         "relation": "onsite",
@@ -9652,7 +9750,7 @@
         "url": "https://mariananderson.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "marian-anderson": {
         "relation": "onsite",
@@ -9762,7 +9860,7 @@
         "url": "https://childs.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "childs": {
         "relation": "onsite",
@@ -9883,7 +9981,7 @@
         "url": "https://www.bachemartin.org/for-our-families/after-school-programs-extra-curriculars"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "bache-martin": {
         "relation": "onsite",
@@ -10004,7 +10102,7 @@
         "url": "https://greenfield.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-10",
+    "lastVerified": "2026-12-01",
     "schools": {
       "greenfield": {
         "relation": "onsite",
@@ -10159,7 +10257,7 @@
         "where": "Southwark School’s list of programs that pick up",
         "text": "East Passyunk Rec Center, Beehive, Butcher Sew Shop, Dandelion Project, Philly Art Center, Philly InMovement",
         "url": "https://southwark.philasd.org/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "school"
       }
@@ -10333,7 +10431,7 @@
           "url": "https://fitnessalivephilly.com/spring-session"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     },
     "updates": [
       {
@@ -10622,8 +10720,8 @@
     ],
     "grades": "PK-6",
     "gradeNote": "Ages 3–12 on Saturdays; weekday classes start at 4",
-    "hours": "Saturday 9:50 am to 2:20 pm, in four one-hour classes by age. Weekday classes run 5 to 7:10 pm, Tuesday to Friday.",
-    "cost": "$270 a class for the session; $240 for some classes, including the Saturday ages 3–4 class.",
+    "hours": "Saturday 11 am to 2:20 pm, in three one-hour classes by age. Weekday classes run 5 to 7:10 pm, Tuesday to Friday.",
+    "cost": "$270 a class for the session; two weekday 6:10 pm classes for ages 7–12 show $180.",
     "price": "paid",
     "phone": "",
     "email": "flips4kidz@gmail.com",
@@ -10641,26 +10739,26 @@
         "url": "https://www.flips4kidz.com/book-online"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
-      "summary": "Saturday gymnastics at East Passyunk Community Center: ages 3–4 at 9:50, ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour.",
+      "summary": "Saturday gymnastics at East Passyunk Community Center: ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour. All three Saturday classes show as fully booked.",
       "days": [
         "sat"
       ],
-      "grades": "PK-6",
+      "grades": "K-6",
       "term": "Fall 2 session: Saturdays October 24 to December 19, 2026. The winter session is not posted yet.",
       "times": {
-        "sat": "9:50 am to 2:20 pm"
+        "sat": "11 am to 2:20 pm"
       },
-      "cost": "$270 for the session; $240 for the ages 3–4 class.",
+      "cost": "$270 for the session.",
       "url": "https://www.flips4kidz.com/book-online",
       "check": {
         "url": "https://www.flips4kidz.com/book-online",
-        "how": "fetch",
+        "how": "browser",
         "look": "Each session block gives its day, dates, time, age group and the $270.",
-        "notes": "Sessions are named Fall 2, Winter and so on; look for the next one once this ends."
+        "notes": "Sessions are named Fall 2, Winter and so on; look for the next one once this ends. Read it in a browser: a plain fetch returns only part of the Wix session list."
       },
       "sources": [
         {
@@ -10668,12 +10766,16 @@
           "url": "https://www.flips4kidz.com/book-online"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     },
     "updates": [
       {
         "date": "2026-11-01",
         "text": "A Saturday 9:50 am class for ages 3–4 was added to the fall 2 session, $240. The 1:20 pm class for ages 7–12 is on hold; contact Flips to book it."
+      },
+      {
+        "date": "2026-12-01",
+        "text": "The Saturday 9:50 am class for ages 3–4 is no longer listed in the fall 2 session, and the other Saturday classes show as fully booked."
       }
     ]
   },
@@ -10710,7 +10812,7 @@
       "how": "online",
       "url": "https://www.equilibriumdanceacademy.com/classes",
       "label": "See the schedule and register",
-      "note": "Registration for the 2026–27 season is open on its classes page."
+      "note": "Registration for the 2026–27 season is closed; the studio says to check back for summer classes."
     },
     "note": "Registration is for the full season, which began September 14, 2026. Some classes are nearly full. The second studio is at 1711 S Broad Street, with its door on Castle Avenue.",
     "sources": [
@@ -10728,7 +10830,7 @@
         "sat"
       ],
       "grades": "PK-4",
-      "term": "2026–27 season, from September 14 to June. Registration is open.",
+      "term": "2026–27 season, from September 14 to June. Registration is closed.",
       "times": {
         "sat": "10 am to 1 pm"
       },
@@ -10746,8 +10848,14 @@
           "url": "https://www.equilibriumdanceacademy.com/classes"
         }
       ],
-      "checked": "2026-11-01"
-    }
+      "checked": "2026-12-01"
+    },
+    "updates": [
+      {
+        "date": "2026-12-01",
+        "text": "Equilibrium Dance Academy has closed registration for its 2026–27 season and says to check back for summer classes."
+      }
+    ]
   },
   {
     "id": "blue-chip-flag-south-philadelphia",
@@ -10796,7 +10904,7 @@
         "url": "https://www.bluechipyouthsports.com/south-philadelphia-registrations/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -10820,7 +10928,7 @@
           "url": "https://www.bluechipyouthsports.com/south-philadelphia-registrations/"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -10940,7 +11048,7 @@
         "url": "https://pennsportschoolofdance.com/registration-tuition/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -10971,7 +11079,7 @@
           "url": "https://pennsportschoolofdance.com/registration-tuition/"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -11029,7 +11137,7 @@
         "url": "https://www.phillypack.org/schedule/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -11056,7 +11164,7 @@
           "url": "https://www.phillypack.org/schedule/"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     },
     "updates": [
       {
@@ -11110,12 +11218,12 @@
     "scope": "weekend",
     "schools": {},
     "weekend": {
-      "summary": "A drop-in art project for families inside the museum, noon to 4 on the second Sunday of the month, free once you’ve paid admission. Next up: November 8, foam plate block printing.",
+      "summary": "A drop-in art project for families inside the museum, noon to 4 on the second Sunday of the month, free once you’ve paid admission. Next up: December 13, mixed-media painting.",
       "days": [
         "sun"
       ],
       "grades": "PK-8",
-      "term": "Second Sunday of each month. The next listed is November 8, 2026.",
+      "term": "Second Sunday of each month. The next listed is December 13, 2026.",
       "times": {
         "sun": "noon to 4 pm"
       },
@@ -11133,7 +11241,7 @@
           "url": "https://www.phillymagicgardens.org/events/peco-family-jams/"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -11301,7 +11409,7 @@
         "where": "6452 Greene St",
         "text": "C.W. Henry, Lingelbach Schools, Henry Houston, and the Waldorf School of Philadelphia in Mt. Airy",
         "url": "https://phillycircus.com/afterschool/",
-        "read": "2026-11-08",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -11648,7 +11756,7 @@
     "gradeNote": "From age 3 (potty trained), with camps grouped by the child’s 2026–27 grade",
     "hours": "Camp days run 9 am to 4 pm, with drop-off from 8:30 and pick-up until 4:30.",
     "daysOff": {
-      "summary": "Winter Break Camp December 21–23 and 28–30 (closed December 24, 25, 31 and January 1), 9 am to 4 pm, with week-long themed camps such as ice skating, STEM engineering, a winter wonderland week, gymnastics, clay and cooking, and volleyball; registration is for a full three-day week. $200 to $450 a week by camp. Online registration is open until Sunday, November 15 at midnight; later enrollments pay in full and may be charged a $50 late fee. Spring Break Camp runs March 22–26, with the catalog posted later and registration opening November 23. The first two winter days fall before the district’s break.",
+      "summary": "Winter Break Camp December 21–23 and 28–30 (closed December 24, 25, 31 and January 1), 9 am to 4 pm, with week-long themed camps such as ice skating, STEM engineering, a winter wonderland week, gymnastics, clay and cooking, and volleyball; registration is for a full three-day week. $200 to $450 a week by camp. Winter registration ran online until November 15; later enrollments pay in full and may be charged a $50 late fee. Spring Break Camp runs March 22–26, 2027, $500 to $600 a week by camp, with registration open through Sunday, January 17 at midnight. The first two winter days fall before the district’s break.",
       "url": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
       "dates": [
         "2026-12-21",
@@ -11674,7 +11782,7 @@
         }
       ],
       "hours": "9 am to 4 pm",
-      "cost": "$200 to $450 a week, by camp"
+      "cost": "$200 to $450 a week for winter camps, $500 to $600 for spring break, by camp"
     },
     "cost": "$200 to $450 a week for winter break, depending on the camp. Spring break prices come with its catalog.",
     "price": "paid",
@@ -11685,15 +11793,11 @@
       "how": "online",
       "url": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
       "label": "See winter camps",
-      "note": "Winter registration is open online through ActiveWorks until November 15 at midnight; spring registration opens November 23. Deposits are non-refundable.",
+      "note": "Spring Break Camp registration is open online through ActiveWorks until January 17 at midnight. Deposits are non-refundable.",
       "dates": [
         {
-          "date": "2026-11-15",
-          "label": "Camp TPS: last day to register online for Winter Break Camp (closes at midnight; later enrollments pay in full and may incur a $50 late fee)"
-        },
-        {
-          "date": "2026-11-23",
-          "label": "Camp TPS: Spring Break Camp (March 22–26) registration opens"
+          "date": "2027-01-17",
+          "label": "Camp TPS: last day to register for Spring Break Camp (March 22–26)"
         }
       ]
     },
@@ -11740,7 +11844,7 @@
     "gradeNote": "Kindergarten to 5th grade (the winter break package takes pre-K 4 too); a child of 4½ can come with a sibling in 2nd grade or up",
     "hours": "Camp days run 9 am to 3:30 or 5:30, with 8:30 drop-off for $5.",
     "daysOff": {
-      "summary": "School’s Out day camps for K–5: hands-on art projects tied to what kids learn in school, and outdoor play, led by teaching artists. $60 for 9 to 3:30 or $75 for 9 to 5:30 (second sibling $50 or $65); 8:30 drop-off is $5. Days posted are November 11 (more spots added), 16 (sold out) and 25, then December 21 and 22 before the district’s break, and a four-day winter break package December 28–31 for pre-K 4 to 5th grade ($200 or $250; second sibling $160 or $210). Bring a peanut-free lunch, water and snacks.",
+      "summary": "School’s Out day camps for K–5: hands-on art projects tied to what kids learn in school, and outdoor play, led by teaching artists. $60 for 9 to 3:30 or $75 for 9 to 5:30 (second sibling $50 or $65); 8:30 drop-off is $5. Days posted are December 21 and 22 before the district’s break (both sold out), and a four-day winter break package December 28–31 for pre-K 4 to 5th grade ($200 or $250; second sibling $160 or $210). Bring a peanut-free lunch, water and snacks.",
       "url": "https://www.nlarts.org/schools-out-day-camp",
       "dates": [
         "2026-09-18",
@@ -12212,7 +12316,7 @@
         "where": "Mt. Airy Pickup Schools",
         "text": "C.W. Henry, Houston, J.S. Jenks, Lingelbach, Germantown Friends, Greene Street Friends, Germantown Jewish Centre",
         "url": "https://phillyartcenter.com/locations/mt-airy/school-pick-up/",
-        "read": "2026-11-08",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -12321,7 +12425,7 @@
         "where": "Fairmount, 2333 Fairmount Ave",
         "text": "Bache-Martin, Greenfield, St. Francis Xavier, Independence Charter",
         "url": "https://phillyartcenter.com/afterschool/program-information/",
-        "read": "2026-11-07",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -14258,7 +14362,7 @@
         "where": "Out of School Time, K–8",
         "text": "Childs Elementary School, D. Newlin Fell Elementary School, George Sharswood Elementary School, Edward Steel Elementary School, Vare Washington School",
         "url": "https://www.gpca-phila.org/prek-8",
-        "read": "2026-11-14",
+        "read": "2026-12-01",
         "how": "browser",
         "by": "provider",
         "note": "The page says “We pick up children from the following schools (K-8)”, and further down lists the same schools with grade bands (Fell: K-8th grade)."
@@ -14449,6 +14553,150 @@
         "checked": "2026-11-14"
       }
     }
+  },
+  {
+    "id": "ela-webster",
+    "name": "Early Life Academy at Webster",
+    "what": "Free after care inside Webster, with a meal and club-based enrichment",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "clubs",
+      "STEM",
+      "Early Life Academy",
+      "ELA",
+      "EDEY",
+      "Webster",
+      "Kensington"
+    ],
+    "address": "3400 Frankford Ave",
+    "grades": "K-5",
+    "gradeNote": "Kindergarten to 5th grade, according to the City’s listing",
+    "hours": "2:00–6:00 pm, Monday to Friday, September 1, 2026 to June 9, 2027, according to the City’s listing.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "6:00 pm",
+    "cost": "Free",
+    "price": "free",
+    "phone": "215-992-2162",
+    "email": "",
+    "website": "https://www.earlylifeacademy.org/school-age-program",
+    "register": {
+      "how": "online",
+      "url": "https://www.earlylifeacademy.org/school-age-program",
+      "label": "Register",
+      "note": "The City’s listing says registration is required. Early Life Academy’s own page asks families to fill in its online registration form first, then a paper application once the child is accepted."
+    },
+    "note": "The hours and dates come from the City’s program locator, which says the program is free, provides meals and no transportation, and runs in 8 to 12 week club sessions that end in a showcase for families. Early Life Academy’s own page lists Webster among the schools it serves and says it follows the District’s closings and holidays. The City also lists a free Early Life Academy winter mini camp at Webster from December 23 to December 30, 2026.",
+    "sources": [
+      {
+        "label": "Early Life Academy: schools we serve",
+        "url": "https://www.earlylifeacademy.org/schools-we-serve"
+      },
+      {
+        "label": "Early Life Academy: school age program",
+        "url": "https://www.earlylifeacademy.org/school-age-program"
+      },
+      {
+        "label": "City program locator: ELA at Webster EDEY",
+        "url": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88"
+      },
+      {
+        "label": "City program locator: ELA Youth @ Webster Winter Mini Camp",
+        "url": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_89"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "webster": {
+        "relation": "onsite",
+        "note": "Early Life Academy’s own page lists John H. Webster School, 3400 Frankford Ave, among the schools it serves, and the City’s program locator lists its after care at the school.",
+        "sources": [
+          {
+            "label": "Early Life Academy: schools we serve",
+            "url": "https://www.earlylifeacademy.org/schools-we-serve"
+          },
+          {
+            "label": "City program locator: ELA at Webster EDEY",
+            "url": "https://www.phila.gov/ost/program-locator/?address=3400+Frankford+Ave&resource=ost_88"
+          }
+        ],
+        "checked": "2026-12-01"
+      }
+    }
+  },
+  {
+    "id": "webster-clubs",
+    "name": "After-school clubs",
+    "what": "After-school clubs John H. Webster School lists on its own site: soccer and basketball",
+    "types": [
+      "clubs",
+      "movement"
+    ],
+    "keywords": [
+      "soccer",
+      "basketball",
+      "sports",
+      "clubs",
+      "Webster"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-7170",
+    "email": "",
+    "website": "https://webster.philasd.org/students/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-7170)."
+    },
+    "note": "Webster’s own Students page lists soccer and basketball under “Afterschool Clubs” and says more are coming soon. It gives no days, times or grades, so ask the office.",
+    "sources": [
+      {
+        "label": "John H. Webster School: Students",
+        "url": "https://webster.philasd.org/students/"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "webster": {
+        "relation": "onsite",
+        "checked": "2026-12-01"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Soccer",
+        "what": "Soccer, listed as an after-school club",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Basketball",
+        "what": "Basketball, listed as an after-school club",
+        "tags": [
+          "movement"
+        ]
+      }
+    ]
   },
   {
     "id": "bgc-stephen-girard",
@@ -15238,6 +15486,12 @@
         "distance": "about a third of a mile southeast",
         "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
         "checked": "2026-11-15"
+      },
+      "ludlow": {
+        "relation": "nearby",
+        "distance": "about a third of a mile northwest",
+        "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
+        "checked": "2026-11-28"
       }
     }
   },
@@ -17002,6 +17256,102 @@
     }
   },
   {
+    "id": "ace-rhoads",
+    "name": "Community Council ACE Program at Rhoads",
+    "what": "Community Council’s Artistic and Cultural Enrichment (ACE) program, which Rhoads’s own site lists among its community partnerships",
+    "types": [
+      "aftercare",
+      "art"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "arts",
+      "Community Council",
+      "ACE",
+      "Artistic & Cultural Enrichment",
+      "Rhoads",
+      "West Philadelphia"
+    ],
+    "address": "4901 Parrish St",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-7680",
+    "email": "",
+    "website": "https://www.cchss.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the Rhoads office (215-400-7680)."
+    },
+    "note": "Rhoads’s own site lists ACE under its community partnerships, next to Safe Haven, without days, hours or grades. The City’s listings for this school year show Community Council’s ACE program at Locke and Martha Washington, not at Rhoads, so ask the office whether it runs at Rhoads this year.",
+    "sources": [
+      {
+        "label": "James Rhoads School: community partnerships",
+        "url": "https://rhoads.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "rhoads": {
+        "relation": "onsite",
+        "checked": "2026-12-01"
+      }
+    }
+  },
+  {
+    "id": "dance-exchange-olney",
+    "name": "Dance Exchange at Olney",
+    "what": "A dance partner Olney Elementary’s own site lists among its partnerships",
+    "types": [
+      "movement"
+    ],
+    "keywords": [
+      "dance",
+      "Dance Exchange",
+      "Olney"
+    ],
+    "address": "5301 N Water St",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-3790",
+    "email": "",
+    "website": "https://olney.philasd.org/about-us/",
+    "register": {
+      "how": "school",
+      "note": "Ask the Olney office (215-400-3790)."
+    },
+    "note": "Olney’s own About Us page lists Dance Exchange among its partnerships (the page was last modified September 10, 2025). It doesn’t say what Dance Exchange runs, for which grades, or whether it meets after school, and gives no website for it, so ask the office.",
+    "sources": [
+      {
+        "label": "Olney Elementary School: About Us (Olney Partnerships)",
+        "url": "https://olney.philasd.org/about-us/"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "olney": {
+        "relation": "onsite",
+        "checked": "2026-12-01"
+      }
+    }
+  },
+  {
     "id": "martha-washington-clubs",
     "name": "School clubs and teams",
     "what": "An after-school dance group that Martha Washington lists on its own site",
@@ -17174,7 +17524,7 @@
         "where": "Its after-school locations",
         "text": "Alexander Adaire Elementary, Horatio B. Hackett Elementary, John Moffet Elementary",
         "url": "https://www.playartsphilly.com/afterschool-program",
-        "read": "2026-11-18",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -23124,7 +23474,7 @@
         "where": "Roxy After-School",
         "text": "Students are picked up each day from Shawmont Elementary and Green Woods Charter Schools and are taken back to Roxborough Church.",
         "url": "https://www.roxboroughchurch.org/roxyafterschool",
-        "read": "2026-11-24",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ],
@@ -25964,6 +26314,2056 @@
         "tags": [
           "movement"
         ],
+        "roster": false
+      }
+    ]
+  },
+  {
+    "id": "ymca-sheppard",
+    "name": "YMCA Out of School Time at Sheppard",
+    "what": "Free after care inside Sheppard from the Greater Philadelphia YMCA: homework help, STEM, literacy, art, fitness and social-emotional learning",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "homework",
+      "STEM",
+      "art",
+      "YMCA",
+      "Y",
+      "OST",
+      "Sheppard",
+      "Fairhill"
+    ],
+    "address": "120 W Cambria St",
+    "grades": "K-4",
+    "gradeNote": "The YMCA lists Isaac Sheppard School for kindergarten to 4th grade",
+    "hours": "From the end of the school day to 5:30 pm, according to the YMCA’s page. Sheppard’s own site gives 3:39 pm to 5:30 pm.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "5:30 pm",
+    "cost": "Free. The YMCA says the program is offered at no charge at the schools it lists, and Sheppard’s site calls it the free YMCA after school club.",
+    "price": "free",
+    "phone": "215-608-5823",
+    "email": "",
+    "website": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/",
+    "register": {
+      "how": "online",
+      "url": "https://gpy.tfaforms.net/134",
+      "label": "Apply",
+      "note": "The YMCA’s page links this application. Applying doesn’t guarantee a place: the YMCA confirms enrollment afterwards."
+    },
+    "note": "The YMCA’s page lists Isaac Sheppard School among the District schools where it runs its free, City-funded after-school program. Sheppard’s own site says there is no supervision after school hours unless a child is registered for the free YMCA after school club.",
+    "sources": [
+      {
+        "label": "Greater Philadelphia YMCA: Funded Out of School Time and After School Enrichment",
+        "url": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/"
+      },
+      {
+        "label": "Isaac A. Sheppard School: Programs and Services",
+        "url": "https://sheppard.philasd.org/programs-services/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "sheppard": {
+        "relation": "onsite",
+        "note": "The Greater Philadelphia YMCA’s own page lists Isaac Sheppard School as one of its funded after-school sites, for kindergarten to 4th grade, and Sheppard’s own site lists the YMCA program from 3:39 pm to 5:30 pm.",
+        "sources": [
+          {
+            "label": "Greater Philadelphia YMCA: Funded Out of School Time and After School Enrichment",
+            "url": "https://www.philaymca.org/child-care/school-age-care-programs/funded-out-of-school-time-and-after-school-enrichment/"
+          },
+          {
+            "label": "Isaac A. Sheppard School: Programs and Services",
+            "url": "https://sheppard.philasd.org/programs-services/"
+          }
+        ],
+        "checked": "2026-11-28"
+      }
+    }
+  },
+  {
+    "id": "sheppard-clubs",
+    "name": "School programs",
+    "what": "Programs Isaac A. Sheppard School names on its own site: art classes, violin lessons, a DEA dance program, PAFA museum visits and the Kensington Soccer Club",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "art",
+      "violin",
+      "music",
+      "dance",
+      "DEA",
+      "PAFA",
+      "museum",
+      "soccer",
+      "Kensington Soccer Club",
+      "Sheppard"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-7070",
+    "email": "",
+    "website": "https://sheppard.philasd.org/programs-services/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-7070)."
+    },
+    "note": "Sheppard’s own Programs and Services page lists these as in-school programs and says all its programs are free unless noted. It gives no days or times, so ask the office whether any of them meet after school.",
+    "sources": [
+      {
+        "label": "Isaac A. Sheppard School: Programs and Services",
+        "url": "https://sheppard.philasd.org/programs-services/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "sheppard": {
+        "relation": "onsite",
+        "checked": "2026-11-28"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Art classes",
+        "what": "Art, listed as an in-school program",
+        "tags": [
+          "art"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Violin lessons",
+        "what": "Violin, listed as an in-school program",
+        "tags": [
+          "music"
+        ],
+        "roster": false
+      },
+      {
+        "name": "DEA Dance Program",
+        "what": "Dance, run in partnership and listed as an in-school program",
+        "tags": [
+          "movement"
+        ],
+        "roster": false
+      },
+      {
+        "name": "PAFA museum visits",
+        "what": "Visits to the Pennsylvania Academy of the Fine Arts museum, listed as an in-school program",
+        "tags": [
+          "art"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Kensington Soccer Club",
+        "what": "Soccer, listed as an in-school program",
+        "tags": [
+          "movement"
+        ],
+        "roster": false
+      }
+    ]
+  },
+  {
+    "id": "bgc-ludlow",
+    "name": "Boys & Girls Club at Ludlow",
+    "what": "A Boys & Girls Clubs of Philadelphia school extension site inside Ludlow, for students enrolled at the school",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "Boys & Girls Club",
+      "Boys and Girls Club",
+      "BGC",
+      "Ludlow",
+      "North Philadelphia"
+    ],
+    "address": "550 W Master St",
+    "grades": null,
+    "gradeNote": "For students enrolled at Ludlow",
+    "hours": "Not posted yet; ask the program",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-594-1586",
+    "email": "",
+    "website": "https://bgcphila.org/club-locations/",
+    "register": {
+      "how": "phone",
+      "note": "The Boys & Girls Clubs give 215-594-1586 for the Ludlow site, and say students must be enrolled at the school."
+    },
+    "note": "The Boys & Girls Clubs of Philadelphia list James R. Ludlow School among their school extension sites, which are for students enrolled at the school. Their list doesn’t give days, hours, grades or cost, and the City’s program locator lists nothing at the school this year, so call the site. Ludlow’s own site names the Boys & Girls Club among its community partnerships and its clubs.",
+    "sources": [
+      {
+        "label": "Boys & Girls Clubs of Philadelphia: club locations",
+        "url": "https://bgcphila.org/club-locations/"
+      },
+      {
+        "label": "James R. Ludlow School: partners and clubs",
+        "url": "https://ludlow.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "ludlow": {
+        "relation": "onsite",
+        "note": "The Boys & Girls Clubs’ own list of locations names James R. Ludlow School, 550 Master Street, as a school extension site, and Ludlow’s own site names the Boys & Girls Club among its community partnerships.",
+        "checked": "2026-11-28"
+      }
+    }
+  },
+  {
+    "id": "ludlow-clubs",
+    "name": "School clubs, teams and partners",
+    "what": "Clubs, teams and partners James R. Ludlow School names on its own site: Taller Puertorriqueño, the Clay Studio, the Stars of Honor Program, cheerleading, student council, safety patrol and sports",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "clubs",
+      "Taller Puertorriqueño",
+      "arts",
+      "music",
+      "dance",
+      "Clay Studio",
+      "clay",
+      "Stars of Honor",
+      "cheerleading",
+      "student council",
+      "safety patrol",
+      "football",
+      "basketball",
+      "intramural",
+      "Ludlow"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-7430",
+    "email": "",
+    "website": "https://ludlow.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-7430)."
+    },
+    "note": "Ludlow’s own site lists Taller Puertorriqueño under arts, music and dance, the Clay Studio and the Stars of Honor Program among its community partnerships, and these clubs and teams, without days or times. Sports need a physical form signed by a doctor. Ask the office what meets after school.",
+    "sources": [
+      {
+        "label": "James R. Ludlow School: partners and clubs",
+        "url": "https://ludlow.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "ludlow": {
+        "relation": "onsite",
+        "checked": "2026-11-28"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Taller Puertorriqueño",
+        "what": "Arts, music and dance with Taller Puertorriqueño, named as a partner",
+        "tags": [
+          "art",
+          "music"
+        ]
+      },
+      {
+        "name": "Clay Studio",
+        "what": "Clay with the Clay Studio (its Clay Mobile is also listed among the clubs)",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Stars of Honor Program",
+        "what": "Named among the school’s community partnerships",
+        "tags": []
+      },
+      {
+        "name": "Lady Jaguars Cheerleading Squad",
+        "what": "Cheerleading",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Student Council",
+        "what": "Student council",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "Safety Patrol",
+        "what": "Safety patrol",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "Football",
+        "what": "Football",
+        "grades": "6-8",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Basketball",
+        "what": "Basketball",
+        "grades": "6-8",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Elementary intramural sports",
+        "what": "Fundamentals, sportsmanship and team-building",
+        "grades": "K-5",
+        "tags": [
+          "movement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "girard-partners",
+    "name": "School partners",
+    "what": "Partners Stephen Girard School names on its own site: Young Chances Foundation, Rock Reach, Dance Exchange and BalletX, and Al-Bustan Seeds of Culture",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "partners",
+      "Young Chances",
+      "Rock Reach",
+      "music",
+      "Dance Exchange",
+      "BalletX",
+      "dance",
+      "Al-Bustan",
+      "Al Bustan",
+      "Arab arts",
+      "Girard"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-8180",
+    "email": "",
+    "website": "https://girard.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-8180)."
+    },
+    "note": "Girard’s own site lists these among its community partnerships, without saying what each runs at the school or when. The City’s locator lists Al-Bustan’s after-school program at another school this year, not Girard. Ask the office which of these meet after school.",
+    "sources": [
+      {
+        "label": "Stephen Girard School: community partnerships",
+        "url": "https://girard.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "stephen-girard": {
+        "relation": "onsite",
+        "checked": "2026-11-28"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Young Chances Foundation",
+        "what": "A Grays Ferry youth organization, named as a community partner",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "Rock Reach",
+        "what": "Named as a community partner",
+        "tags": [
+          "music"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Dance Exchange / BalletX",
+        "what": "Dance, named as a community partner",
+        "tags": [
+          "movement"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Al-Bustan Seeds of Culture",
+        "what": "Arab arts, named as a community partner",
+        "tags": [
+          "art",
+          "music"
+        ],
+        "roster": false
+      }
+    ]
+  },
+  {
+    "id": "hackett-partners",
+    "name": "After-school programs the school names",
+    "what": "Programs Horatio B. Hackett School lists under after-school and summer programming on its own site: After-School All-Stars, First Class Learning Academy, Cione Recreation Center and STEM Prep Academy",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "after school",
+      "After-School All-Stars",
+      "ASAS",
+      "First Class Learning Academy",
+      "Cione",
+      "recreation center",
+      "STEM Prep",
+      "Hackett"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-7470",
+    "email": "",
+    "website": "https://hackett.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-7470)."
+    },
+    "note": "Hackett’s own site lists these under after-school and summer programming, with PlayArts and Shissler Recreation Center (which have listings of their own here), without saying where each meets or whether it picks up. The City’s program locator lists no After-School All-Stars program at Hackett this year. Ask the program or the office.",
+    "sources": [
+      {
+        "label": "Horatio B. Hackett School: after-school and summer programming",
+        "url": "https://hackett.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "hackett": {
+        "relation": "onsite",
+        "checked": "2026-11-28"
+      }
+    },
+    "clubs": [
+      {
+        "name": "After-School All-Stars",
+        "what": "Named under after-school programming",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "First Class Learning Academy",
+        "what": "Named under after-school programming",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "Cione Recreation Center",
+        "what": "A City recreation center about half a mile away, named under after-school programming",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "STEM Prep Academy",
+        "what": "Named under after-school programming; it has a listing of its own here, for Adaire",
+        "tags": [
+          "stem"
+        ],
+        "roster": false
+      }
+    ]
+  },
+  {
+    "id": "new-foundations-paw-pals",
+    "name": "Paw Pals Aftercare at New Foundations",
+    "what": "New Foundations Charter’s own aftercare for its K-5 students, with a snack, games and activities",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "Paw Pals",
+      "New Foundations",
+      "NFCS",
+      "childcare",
+      "snack",
+      "Holmesburg"
+    ],
+    "address": "",
+    "grades": "K-5",
+    "gradeNote": "For New Foundations students in grades K to 5",
+    "hours": "Dismissal to 5:30 pm, Monday to Friday, including half days",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "5:30 pm",
+    "cost": "$250 a month, with a snack; a one-month deposit of $250 holds a place. The school doesn’t accept subsidies.",
+    "price": "paid",
+    "rate": {
+      "per": "month",
+      "flat": 250
+    },
+    "phone": "215-624-8100",
+    "email": "info@newfoundations.org",
+    "website": "https://www.newfoundations.org/aftercare",
+    "register": {
+      "how": "online",
+      "url": "https://www.newfoundations.org/aftercare",
+      "note": "Fill in the school’s Request for Aftercare form from its aftercare page. Kindergartners and children who aren’t eligible for the yellow bus get first places; others may be waitlisted."
+    },
+    "note": "From the school’s own page. Paw Pals follows New Foundations’ calendar, and is also closed the day before Thanksgiving, winter and spring breaks and on the last day of school.",
+    "sources": [
+      {
+        "label": "New Foundations: Paw Pals Aftercare Program",
+        "url": "https://www.newfoundations.org/aftercare"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "schools": {
+      "new-foundations": {
+        "relation": "onsite",
+        "checked": "2026-11-29"
+      }
+    }
+  },
+  {
+    "id": "new-foundations-clubs",
+    "name": "School teams",
+    "what": "Middle-school teams New Foundations names on its own athletics page: volleyball, soccer, cross country, basketball, cheerleading, bowling, softball, baseball and track",
+    "types": [
+      "clubs",
+      "movement"
+    ],
+    "keywords": [
+      "sports",
+      "teams",
+      "volleyball",
+      "soccer",
+      "cross country",
+      "basketball",
+      "cheerleading",
+      "bowling",
+      "softball",
+      "baseball",
+      "track",
+      "New Foundations",
+      "NFCS",
+      "Bulldogs"
+    ],
+    "address": "",
+    "grades": "5-8",
+    "gradeNote": "Grades 5 to 8; each team gives its own grades",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "hours",
+      "cost"
+    ],
+    "phone": "215-624-8100",
+    "email": "",
+    "website": "https://www.newfoundations.org/athletics",
+    "register": {
+      "how": "school",
+      "note": "Register on the school’s athletics page. A PIAA physical is needed before tryouts."
+    },
+    "note": "New Foundations’ athletics page lists these middle-school teams by season, in the Metropolitan Philadelphia Athletic Association, without practice days or times.",
+    "sources": [
+      {
+        "label": "New Foundations: Athletics",
+        "url": "https://www.newfoundations.org/athletics"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "schools": {
+      "new-foundations": {
+        "relation": "onsite",
+        "checked": "2026-11-29"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Coed Volleyball",
+        "what": "Coed Volleyball",
+        "grades": "6-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Coed Soccer",
+        "what": "Coed Soccer",
+        "grades": "6-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Cross Country",
+        "what": "Cross Country",
+        "grades": "5-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "JV Girls Basketball",
+        "what": "JV Girls Basketball",
+        "grades": "5-6",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Varsity Girls Basketball",
+        "what": "Varsity Girls Basketball",
+        "grades": "7-8",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "JV Boys Basketball",
+        "what": "JV Boys Basketball",
+        "grades": "5-6",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Varsity Boys Basketball",
+        "what": "Varsity Boys Basketball",
+        "grades": "7-8",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Cheerleading",
+        "what": "Cheerleading",
+        "grades": "5-8",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Bowling",
+        "what": "Bowling",
+        "grades": "6-8",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Softball",
+        "what": "Softball",
+        "grades": "6-8",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Baseball",
+        "what": "Baseball",
+        "grades": "6-8",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Track",
+        "what": "Track",
+        "grades": "5-8",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bgc-ben-franklin",
+    "name": "Boys & Girls Club at Ben Franklin",
+    "what": "A Boys & Girls Clubs of Philadelphia school extension site inside Ben Franklin, for students enrolled at the school",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "Boys & Girls Club",
+      "Boys and Girls Club",
+      "BGC",
+      "Ben Franklin",
+      "Crescentville"
+    ],
+    "address": "5737 Rising Sun Ave",
+    "grades": null,
+    "gradeNote": "For students enrolled at Ben Franklin",
+    "hours": "Not posted yet; ask the program",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-986-7268",
+    "email": "",
+    "website": "https://bgcphila.org/club-locations/",
+    "register": {
+      "how": "phone",
+      "note": "The Boys & Girls Clubs give 215-986-7268 for the Ben Franklin site, and say students must be enrolled at the school."
+    },
+    "note": "The Boys & Girls Clubs of Philadelphia list Ben Franklin Elementary School among their school extension sites, which are for students enrolled at the school. Their list doesn’t give days, hours, grades or cost, and the City’s program locator lists nothing at the school this year, so call the site. Ben Franklin’s own site names the Boys and Girls Clubs of Philadelphia among its community partners.",
+    "sources": [
+      {
+        "label": "Boys & Girls Clubs of Philadelphia: club locations",
+        "url": "https://bgcphila.org/club-locations/"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "ben-franklin": {
+        "relation": "onsite",
+        "note": "The Boys & Girls Clubs’ own list of locations names Ben Franklin Elementary School as a school extension site. Ben Franklin’s own site names the Boys and Girls Clubs of Philadelphia among its community partners.",
+        "checked": "2026-11-27"
+      }
+    }
+  },
+  {
+    "id": "bgc-sullivan",
+    "name": "Boys & Girls Club at Sullivan",
+    "what": "A Boys & Girls Clubs of Philadelphia school extension site inside Sullivan, for students enrolled at the school",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "Boys & Girls Club",
+      "Boys and Girls Club",
+      "BGC",
+      "Sullivan",
+      "Frankford"
+    ],
+    "address": "5300 Ditman St",
+    "grades": null,
+    "gradeNote": "For students enrolled at Sullivan",
+    "hours": "Not posted yet; ask the program",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-986-7254",
+    "email": "",
+    "website": "https://bgcphila.org/club-locations/",
+    "register": {
+      "how": "phone",
+      "note": "The Boys & Girls Clubs give 215-986-7254 for the Sullivan site, and say students must be enrolled at the school."
+    },
+    "note": "The Boys & Girls Clubs of Philadelphia list Sullivan Elementary School among their school extension sites, which are for students enrolled at the school. Their list doesn’t give days, hours, grades or cost, and the City’s program locator lists nothing at the school this year, so call the site. Sullivan’s own site names the Boys and Girls Club as its community partner.",
+    "sources": [
+      {
+        "label": "Boys & Girls Clubs of Philadelphia: club locations",
+        "url": "https://bgcphila.org/club-locations/"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "sullivan": {
+        "relation": "onsite",
+        "note": "The Boys & Girls Clubs’ own list of locations names Sullivan Elementary School as a school extension site. Sullivan’s own site names the Boys and Girls Club as its community partner.",
+        "checked": "2026-11-27"
+      }
+    }
+  },
+  {
+    "id": "bgc-forrest",
+    "name": "Boys & Girls Club at Forrest",
+    "what": "A Boys & Girls Clubs of Philadelphia school site inside Forrest, with free after-school programming for Forrest students as part of the City’s Extended Day, Extended Year program",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "Boys & Girls Club",
+      "Boys and Girls Club",
+      "BGC",
+      "EDEY",
+      "Extended Day",
+      "Forrest",
+      "Mayfair"
+    ],
+    "address": "7300 Cottage St",
+    "grades": "K-5",
+    "gradeNote": "For enrolled Forrest students; the City’s listing gives kindergarten to 5th grade",
+    "hours": "2:15–6:00 pm, Monday to Friday, September 1, 2026 to June 11, 2027, according to the City’s listing.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "6:00 pm",
+    "cost": "Free",
+    "price": "free",
+    "phone": "445-210-7315",
+    "email": "",
+    "website": "https://bgcphila.org/club-locations/",
+    "register": {
+      "how": "phone",
+      "note": "The City’s listing says registration is required. The phone number is the one the Boys & Girls Clubs give for the Forrest site."
+    },
+    "note": "The Boys & Girls Clubs of Philadelphia list Edwin Forrest Elementary School as a school extension site for enrolled students, and Forrest’s own site names the Boys and Girls Club among its partners. The hours come from the City’s program locator, which lists it as a free Extended Day program with healthy snacks and no transportation.",
+    "sources": [
+      {
+        "label": "Boys & Girls Clubs of Philadelphia: club locations",
+        "url": "https://bgcphila.org/club-locations/"
+      },
+      {
+        "label": "City program locator: Boys & Girls Club at Forrest EDEY Program",
+        "url": "https://www.phila.gov/ost/program-locator/?address=7300+Cottage+St&resource=ost_13"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "forrest": {
+        "relation": "onsite",
+        "note": "The Boys & Girls Clubs’ own list of locations names Edwin Forrest Elementary School as a school extension site, and the City’s program locator lists the club’s program at the school.",
+        "sources": [
+          {
+            "label": "Boys & Girls Clubs of Philadelphia: club locations",
+            "url": "https://bgcphila.org/club-locations/"
+          },
+          {
+            "label": "City program locator: Boys & Girls Club at Forrest EDEY Program",
+            "url": "https://www.phila.gov/ost/program-locator/?address=7300+Cottage+St&resource=ost_13"
+          }
+        ],
+        "checked": "2026-11-27"
+      }
+    }
+  },
+  {
+    "id": "methodist-services-farrell",
+    "name": "Methodist Services after school at Farrell",
+    "what": "Free after-school program inside Farrell from Methodist Services: homework help, enrichment and social-emotional development",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "homework help",
+      "Methodist Services",
+      "MSHN",
+      "OST",
+      "Farrell",
+      "Rhawnhurst"
+    ],
+    "address": "8300 Castor Ave",
+    "grades": "K-8",
+    "gradeNote": "The City’s locator lists kindergarten to 8th grade",
+    "hours": "Farrell’s own site gives 3:00–6:00 pm, Monday to Friday. The City’s locator lists 2:00–6:00 pm, September 1, 2026 to June 9, 2027.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "6:00 pm",
+    "cost": "Free, according to the City’s program locator.",
+    "price": "free",
+    "phone": "215-960-4496",
+    "email": "",
+    "website": "https://mshn.org/service/education/",
+    "register": {
+      "how": "contact",
+      "note": "Farrell’s own site says to email the program for registration information. The City’s locator says registration is required, from August 10, 2026 to June 9, 2027, and gives 215-960-4496 for the program."
+    },
+    "note": "Farrell’s own site says its out-of-school-time programming is provided by Methodist Services: in person, Monday to Friday, 3:00 to 6:00 pm, with academic support, enrichment and year-round support including summer. The City’s program locator lists it free, with healthy snacks and no transportation, from 2:00 pm, so ask which start time is right. Methodist Services’ own site doesn’t list its school sites.",
+    "sources": [
+      {
+        "label": "Farrell School: after-school and summer programming",
+        "url": "https://farrell.philasd.org/"
+      },
+      {
+        "label": "City program locator: Methodist Services at Farrell",
+        "url": "https://www.phila.gov/ost/program-locator/?address=8300+Castor+Ave&resource=ost_162"
+      },
+      {
+        "label": "Methodist Services: Out of School Time",
+        "url": "https://mshn.org/service/education/"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "farrell": {
+        "relation": "onsite",
+        "note": "Farrell’s own site says its after-school programming is provided by Methodist Services, and the City’s program locator lists the program at the school.",
+        "sources": [
+          {
+            "label": "Farrell School: after-school and summer programming",
+            "url": "https://farrell.philasd.org/"
+          },
+          {
+            "label": "City program locator: Methodist Services at Farrell",
+            "url": "https://www.phila.gov/ost/program-locator/?address=8300+Castor+Ave&resource=ost_162"
+          }
+        ],
+        "checked": "2026-11-27"
+      }
+    }
+  },
+  {
+    "id": "al-bustan-farrell",
+    "name": "Al-Bustan Arab Arts at Farrell",
+    "what": "Free after-school Arab percussion and visual art classes at Farrell for 5th to 8th graders, from Al-Bustan Seeds of Culture",
+    "types": [
+      "music",
+      "art"
+    ],
+    "keywords": [
+      "drumming",
+      "drums",
+      "percussion",
+      "music",
+      "visual art",
+      "art",
+      "Arab",
+      "Arabic",
+      "Al-Bustan",
+      "Al Bustan Seeds of Culture",
+      "Farrell"
+    ],
+    "offers": [
+      "Percussion",
+      "Visual art"
+    ],
+    "address": "8300 Castor Ave",
+    "grades": "5-8",
+    "gradeNote": "Farrell students in grades 5–8, according to the City’s listing",
+    "hours": "2:00–5:15 pm, Tuesdays and Thursdays, October 6, 2026 to June 8, 2027, according to the City’s listing.",
+    "days": [
+      "tue",
+      "thu"
+    ],
+    "pickupBy": "5:15 pm",
+    "cost": "Free, according to the City’s program locator.",
+    "price": "free",
+    "phone": "267-809-3668",
+    "email": "info@albustanseeds.org",
+    "website": "https://www.albustanseeds.org/",
+    "register": {
+      "how": "school",
+      "note": "The City’s listing says registration is required and the program is only open to Farrell students. Ask the Farrell office (215-400-3230) how to join."
+    },
+    "note": "The City’s program locator lists Al-Bustan’s School Arab Arts program at Farrell, open to Farrell students in grades 5 to 8, and Farrell’s own site names Al-Bustan among its programs. Al-Bustan’s own site describes its after-school Arab arts classes in Philadelphia schools without naming the schools.",
+    "sources": [
+      {
+        "label": "City program locator: School Arab Arts Program at Farrell",
+        "url": "https://www.phila.gov/ost/program-locator/?address=8300+Castor+Ave&resource=ost_4"
+      },
+      {
+        "label": "Farrell School: extracurricular programs",
+        "url": "https://farrell.philasd.org/"
+      },
+      {
+        "label": "Al-Bustan Seeds of Culture",
+        "url": "https://www.albustanseeds.org/"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "farrell": {
+        "relation": "onsite",
+        "note": "The City’s program locator lists Al-Bustan’s program at Farrell for Farrell students in grades 5 to 8, Tuesdays and Thursdays, 2:00–5:15 pm.",
+        "sources": [
+          {
+            "label": "City program locator: School Arab Arts Program at Farrell",
+            "url": "https://www.phila.gov/ost/program-locator/?address=8300+Castor+Ave&resource=ost_4"
+          }
+        ],
+        "checked": "2026-11-27"
+      }
+    }
+  },
+  {
+    "id": "occcda-carnell",
+    "name": "OCCCDA After School at Carnell",
+    "what": "After-school program inside Carnell from Oxford Circle Christian Community Development Association: homework help, tutoring, STEAM and social-emotional learning",
+    "types": [
+      "aftercare",
+      "academics"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "homework help",
+      "tutoring",
+      "STEAM",
+      "summer camp",
+      "OCCCDA",
+      "Oxford Circle Christian Community Development Association",
+      "Carnell",
+      "Oxford Circle"
+    ],
+    "address": "1100 Devereaux Ave",
+    "grades": "K-5",
+    "gradeNote": "Open to all Carnell students, kindergarten to 5th grade",
+    "hours": "3:30–5:45 pm, Monday to Friday, September 8, 2026 to June 2, 2027.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "5:45 pm",
+    "cost": "Not published",
+    "phone": "215-288-8504",
+    "email": "infoAfterSchool@occcda.org",
+    "website": "https://occcda.org/programs/afterschool/",
+    "register": {
+      "how": "online",
+      "url": "https://occcda.org/programs/afterschool/",
+      "label": "Registration form",
+      "note": "OCCCDA’s page links its registration form, in English, Spanish, Haitian Creole and Russian. Students must register. Summer camp registration opens toward the end of spring."
+    },
+    "note": "OCCCDA’s own page says its after-school and summer camp programs are at Laura H. Carnell Elementary School and are open to all Carnell students from kindergarten to 5th grade. It doesn’t give a price, so ask.",
+    "sources": [
+      {
+        "label": "OCCCDA: After School & Summer Camp",
+        "url": "https://occcda.org/programs/afterschool/"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "carnell": {
+        "relation": "onsite",
+        "note": "OCCCDA’s own page says its after-school program is at Carnell, for Carnell students in kindergarten to 5th grade. Carnell’s own site names OCCCDA among its partners.",
+        "sources": [
+          {
+            "label": "Carnell School: key partnerships",
+            "url": "https://carnell.philasd.org/about-us/"
+          }
+        ],
+        "checked": "2026-11-27"
+      }
+    }
+  },
+  {
+    "id": "yalc-carnell",
+    "name": "Young Achievers Learning Center at Carnell",
+    "what": "Free before and after care inside Carnell from Young Achievers Learning Center: a snack, homework help and project-based activities",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "before care",
+      "free",
+      "homework help",
+      "YALC",
+      "Young Achievers",
+      "Carnell",
+      "Oxford Circle"
+    ],
+    "address": "1100 Devereaux Ave",
+    "grades": "K-5",
+    "gradeNote": "Carnell students; the City’s listing gives kindergarten to 6th grade, and Carnell goes to 5th",
+    "hours": "Monday to Friday, September 1, 2026 to June 10, 2027, according to the City’s listing. Young Achievers’ own site says it takes children from dismissal until about 5:45 pm, including early dismissals, and runs a before-school program from 7:15 am.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "5:45 pm",
+    "cost": "Free",
+    "price": "free",
+    "phone": "215-698-2347",
+    "email": "",
+    "website": "https://yalcpa.org/",
+    "register": {
+      "how": "online",
+      "url": "https://yalcpa.org/enroll-form/",
+      "label": "Enroll",
+      "note": "Young Achievers’ own site links this enrollment form. The City’s listing says registration is required."
+    },
+    "note": "Young Achievers’ own site lists Carnell Elementary School among its locations. The City’s program locator lists the after-school program free, Monday to Friday, with meals and no transportation; its end time reads “6:00 AM”, a slip, so go by Young Achievers’ own “about 5:45 pm” and ask.",
+    "sources": [
+      {
+        "label": "Young Achievers Learning Center",
+        "url": "https://yalcpa.org/"
+      },
+      {
+        "label": "City program locator: YALC After School at Carnell",
+        "url": "https://www.phila.gov/ost/program-locator/?address=1100+Devereaux+Ave&resource=ost_282"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "carnell": {
+        "relation": "onsite",
+        "note": "Young Achievers’ own site lists Carnell Elementary School among its locations, and the City’s program locator lists the program for Carnell.",
+        "sources": [
+          {
+            "label": "Young Achievers Learning Center",
+            "url": "https://yalcpa.org/"
+          },
+          {
+            "label": "City program locator: YALC After School at Carnell",
+            "url": "https://www.phila.gov/ost/program-locator/?address=1100+Devereaux+Ave&resource=ost_282"
+          }
+        ],
+        "checked": "2026-11-27"
+      }
+    }
+  },
+  {
+    "id": "tarken-rec",
+    "name": "Tarken Recreation Center",
+    "what": "City rec center after-school program, with pickup from Carnell",
+    "types": [
+      "rec-center",
+      "aftercare"
+    ],
+    "keywords": [
+      "rec center",
+      "recreation",
+      "parks and rec",
+      "city",
+      "after school",
+      "aftercare",
+      "Tarken",
+      "Oxford Circle",
+      "Carnell"
+    ],
+    "address": "6250 Frontenac St",
+    "neighborhoods": [
+      "Oxford Circle"
+    ],
+    "grades": null,
+    "gradeNote": "Ages 6–12",
+    "hours": "Not posted yet; ask the program",
+    "notPosted": [
+      "days",
+      "hours"
+    ],
+    "cost": "$60 a month in the City’s listing, which dates from September 2016; registration there shows open.",
+    "price": "paid",
+    "phone": "",
+    "email": "",
+    "website": "https://www.phila.gov/parks-rec-finder/#/locations",
+    "register": {
+      "how": "contact",
+      "note": "Stop by the rec center, or find its phone number on the City’s Parks & Rec finder. There is no online sign-up."
+    },
+    "note": "The City’s Parks & Rec data lists Tarken’s After School Program for ages 6 to 12, $60 a month, open for registration, and says pickup from Carnell Elementary School is available. The entry was made in September 2016, so call to confirm the pickup, days and price this year.",
+    "sources": [
+      {
+        "label": "City Parks & Rec finder",
+        "url": "https://www.phila.gov/parks-rec-finder/#/locations"
+      },
+      {
+        "label": "City Parks & Rec program data",
+        "url": "https://phl.carto.com/api/v2/sql?format=json&q=select%20program_name%2C%20program_description%2C%20facility%2C%20age_low%2C%20age_high%2C%20fee%2C%20fee_frequency%2C%20registration_status%2C%20date_time_entered%20from%20ppr_programs%20where%20program_is_active%20and%20program_is_public%20and%20(program_name%20ilike%20'%25after%25school%25'%20or%20program_name%20ilike%20'%25afterschool%25')%20and%20(facility%20like%20'%2556a8f8607a8cee5e3a25b06b%25'%20or%20facility%20like%20'%2556a8f81f7a8cee5e3a25ae1d%25'%20or%20facility%20like%20'%2556a8f8187a8cee5e3a25ade1%25'%20or%20facility%20like%20'%2556a8f8177a8cee5e3a25add1%25')"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "carnell": {
+        "relation": "pickup",
+        "distance": "a couple of blocks northeast, on Frontenac St",
+        "note": "The City’s Parks & Rec listing says pickup from Carnell Elementary School is available. The entry dates from 2016, so confirm with the center.",
+        "sources": [
+          {
+            "label": "City Parks & Rec program data",
+            "url": "https://phl.carto.com/api/v2/sql?format=json&q=select%20program_name%2C%20program_description%2C%20facility%2C%20age_low%2C%20age_high%2C%20fee%2C%20fee_frequency%2C%20registration_status%2C%20date_time_entered%20from%20ppr_programs%20where%20program_is_active%20and%20program_is_public%20and%20(program_name%20ilike%20'%25after%25school%25'%20or%20program_name%20ilike%20'%25afterschool%25')%20and%20(facility%20like%20'%2556a8f8607a8cee5e3a25b06b%25'%20or%20facility%20like%20'%2556a8f81f7a8cee5e3a25ae1d%25'%20or%20facility%20like%20'%2556a8f8187a8cee5e3a25ade1%25'%20or%20facility%20like%20'%2556a8f8177a8cee5e3a25add1%25')"
+          }
+        ],
+        "checked": "2026-11-27"
+      }
+    }
+  },
+  {
+    "id": "carmella-playground",
+    "name": "Carmella Playground",
+    "what": "City rec center after-school program: homework, activities, art projects and a snack",
+    "types": [
+      "rec-center",
+      "aftercare"
+    ],
+    "keywords": [
+      "rec center",
+      "recreation",
+      "parks and rec",
+      "city",
+      "after school",
+      "aftercare",
+      "homework",
+      "art",
+      "Carmella",
+      "Frankford"
+    ],
+    "address": "2100 Wakeling St",
+    "neighborhoods": [
+      "Frankford"
+    ],
+    "grades": null,
+    "gradeNote": "Ages 5–12",
+    "hours": "Not posted yet; ask the program",
+    "notPosted": [
+      "days",
+      "hours"
+    ],
+    "cost": "$20 a month in the City’s listing, which dates from September 2017; registration there shows open.",
+    "price": "paid",
+    "phone": "",
+    "email": "",
+    "website": "https://www.phila.gov/parks-rec-finder/#/locations",
+    "register": {
+      "how": "contact",
+      "note": "Stop by the rec center, or find its phone number on the City’s Parks & Rec finder. There is no online sign-up."
+    },
+    "note": "The City’s Parks & Rec data lists an after-school program at Carmella for ages 5 to 12, with homework, activities, art projects and snacks, $20 a month, open for registration. The entry was made in September 2017, so call to confirm this year’s days and price.",
+    "sources": [
+      {
+        "label": "City Parks & Rec finder",
+        "url": "https://www.phila.gov/parks-rec-finder/#/locations"
+      },
+      {
+        "label": "City Parks & Rec program data",
+        "url": "https://phl.carto.com/api/v2/sql?format=json&q=select%20program_name%2C%20program_description%2C%20facility%2C%20age_low%2C%20age_high%2C%20fee%2C%20fee_frequency%2C%20registration_status%2C%20date_time_entered%20from%20ppr_programs%20where%20program_is_active%20and%20program_is_public%20and%20(program_name%20ilike%20'%25after%25school%25'%20or%20program_name%20ilike%20'%25afterschool%25')%20and%20(facility%20like%20'%2556a8f8607a8cee5e3a25b06b%25'%20or%20facility%20like%20'%2556a8f81f7a8cee5e3a25ae1d%25'%20or%20facility%20like%20'%2556a8f8187a8cee5e3a25ade1%25'%20or%20facility%20like%20'%2556a8f8177a8cee5e3a25add1%25')"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "sullivan": {
+        "relation": "nearby",
+        "distance": "about a third of a mile southwest, on Wakeling St",
+        "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
+        "checked": "2026-11-27"
+      }
+    }
+  },
+  {
+    "id": "gambrel-playground",
+    "name": "Gambrel Playground",
+    "what": "City rec center after-school program: sports, games, arts, reading and STEM",
+    "types": [
+      "rec-center",
+      "aftercare"
+    ],
+    "keywords": [
+      "rec center",
+      "recreation",
+      "parks and rec",
+      "city",
+      "after school",
+      "aftercare",
+      "sports",
+      "Gambrel",
+      "Frankford"
+    ],
+    "address": "1900 Wakeling St",
+    "neighborhoods": [
+      "Frankford"
+    ],
+    "grades": null,
+    "gradeNote": "Ages 6–12",
+    "hours": "Not posted yet; ask the program",
+    "notPosted": [
+      "days",
+      "hours"
+    ],
+    "cost": "$15 a week in the City’s listing, which dates from November 2016; registration there shows open.",
+    "price": "paid",
+    "phone": "",
+    "email": "",
+    "website": "https://www.phila.gov/parks-rec-finder/#/locations",
+    "register": {
+      "how": "contact",
+      "note": "Stop by the rec center, or find its phone number on the City’s Parks & Rec finder. There is no online sign-up."
+    },
+    "note": "The City’s Parks & Rec data lists an after-school program at Gambrel for ages 6 to 12, $15 a week, open for registration. The entry was made in November 2016, so call to confirm this year’s days and price.",
+    "sources": [
+      {
+        "label": "City Parks & Rec finder",
+        "url": "https://www.phila.gov/parks-rec-finder/#/locations"
+      },
+      {
+        "label": "City Parks & Rec program data",
+        "url": "https://phl.carto.com/api/v2/sql?format=json&q=select%20program_name%2C%20program_description%2C%20facility%2C%20age_low%2C%20age_high%2C%20fee%2C%20fee_frequency%2C%20registration_status%2C%20date_time_entered%20from%20ppr_programs%20where%20program_is_active%20and%20program_is_public%20and%20(program_name%20ilike%20'%25after%25school%25'%20or%20program_name%20ilike%20'%25afterschool%25')%20and%20(facility%20like%20'%2556a8f8607a8cee5e3a25b06b%25'%20or%20facility%20like%20'%2556a8f81f7a8cee5e3a25ae1d%25'%20or%20facility%20like%20'%2556a8f8187a8cee5e3a25ade1%25'%20or%20facility%20like%20'%2556a8f8177a8cee5e3a25add1%25')"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "sullivan": {
+        "relation": "nearby",
+        "distance": "about half a mile west, on Wakeling St",
+        "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
+        "checked": "2026-11-27"
+      }
+    }
+  },
+  {
+    "id": "russo-park",
+    "name": "Russo Park",
+    "what": "City rec center after-school program: homework, games, sports and trips",
+    "types": [
+      "rec-center",
+      "aftercare"
+    ],
+    "keywords": [
+      "rec center",
+      "recreation",
+      "parks and rec",
+      "city",
+      "after school",
+      "aftercare",
+      "homework",
+      "sports",
+      "Russo",
+      "Holmesburg",
+      "Mayfair"
+    ],
+    "address": "7321 Torresdale Ave",
+    "neighborhoods": [
+      "Holmesburg"
+    ],
+    "grades": null,
+    "gradeNote": "Ages 5–12",
+    "hours": "Not posted yet; ask the program",
+    "notPosted": [
+      "days",
+      "hours"
+    ],
+    "cost": "$100 a month in the City’s listing, which dates from September 2016; registration there shows open.",
+    "price": "paid",
+    "phone": "",
+    "email": "",
+    "website": "https://www.phila.gov/parks-rec-finder/#/locations",
+    "register": {
+      "how": "contact",
+      "note": "Stop by the rec center, or find its phone number on the City’s Parks & Rec finder. There is no online sign-up."
+    },
+    "note": "The City’s Parks & Rec data lists an after-school program at Russo Park for ages 5 to 12, with homework, games, sports and educational trips, $100 a month, open for registration. The entry was made in September 2016, so call to confirm this year’s days and price.",
+    "sources": [
+      {
+        "label": "City Parks & Rec finder",
+        "url": "https://www.phila.gov/parks-rec-finder/#/locations"
+      },
+      {
+        "label": "City Parks & Rec program data",
+        "url": "https://phl.carto.com/api/v2/sql?format=json&q=select%20program_name%2C%20program_description%2C%20facility%2C%20age_low%2C%20age_high%2C%20fee%2C%20fee_frequency%2C%20registration_status%2C%20date_time_entered%20from%20ppr_programs%20where%20program_is_active%20and%20program_is_public%20and%20(program_name%20ilike%20'%25after%25school%25'%20or%20program_name%20ilike%20'%25afterschool%25')%20and%20(facility%20like%20'%2556a8f8607a8cee5e3a25b06b%25'%20or%20facility%20like%20'%2556a8f81f7a8cee5e3a25ae1d%25'%20or%20facility%20like%20'%2556a8f8187a8cee5e3a25ade1%25'%20or%20facility%20like%20'%2556a8f8177a8cee5e3a25add1%25')"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "forrest": {
+        "relation": "nearby",
+        "distance": "about a third of a mile southeast, on Torresdale Ave",
+        "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
+        "checked": "2026-11-27"
+      }
+    }
+  },
+  {
+    "id": "ben-franklin-clubs",
+    "name": "School clubs and partners",
+    "what": "Clubs, sports, arts and partners Benjamin Franklin School names on its own site: strings, cheerleading, art club, step team, middle-grades sports, History Hunters, Project Thrive and The Barnes Foundation",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "clubs",
+      "strings",
+      "music",
+      "cheerleading",
+      "art",
+      "step team",
+      "yearbook",
+      "baseball",
+      "basketball",
+      "soccer",
+      "track",
+      "volleyball",
+      "History Hunters",
+      "Project Thrive",
+      "Barnes Foundation",
+      "Lawncrest",
+      "Ben Franklin"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-3760",
+    "email": "",
+    "website": "https://franklin.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-3760)."
+    },
+    "note": "Ben Franklin’s own site lists these clubs, sports, arts and community partners without days or times. It gives grades for some: cheerleading for grades 3–5, art club and step team for grades 3–8, yearbook for 8th grade, and sports for grades 6–8. Ask the office what meets after school.",
+    "sources": [
+      {
+        "label": "Benjamin Franklin School: clubs and community partners",
+        "url": "https://franklin.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "ben-franklin": {
+        "relation": "onsite",
+        "checked": "2026-11-27"
+      }
+    },
+    "clubs": [
+      {
+        "name": "String Instrument",
+        "what": "String instruments",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Wind Instruments",
+        "what": "Wind instruments",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Seasonal School Shows",
+        "what": "School shows",
+        "tags": [
+          "theater"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Studio Visual Arts",
+        "what": "Visual arts",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Cheerleading",
+        "what": "Cheerleading",
+        "tags": [
+          "movement"
+        ],
+        "grades": "3-5"
+      },
+      {
+        "name": "Art Club",
+        "what": "Art",
+        "tags": [
+          "art"
+        ],
+        "grades": "3-8"
+      },
+      {
+        "name": "Step Team",
+        "what": "Step",
+        "tags": [
+          "movement"
+        ],
+        "grades": "3-8"
+      },
+      {
+        "name": "Yearbook Committee",
+        "what": "Yearbook",
+        "tags": [
+          "art"
+        ],
+        "grades": "8",
+        "roster": false
+      },
+      {
+        "name": "Baseball",
+        "what": "Baseball",
+        "tags": [
+          "movement"
+        ],
+        "grades": "6-8"
+      },
+      {
+        "name": "Basketball",
+        "what": "Basketball",
+        "tags": [
+          "movement"
+        ],
+        "grades": "6-8"
+      },
+      {
+        "name": "Soccer",
+        "what": "Soccer",
+        "tags": [
+          "movement"
+        ],
+        "grades": "6-8"
+      },
+      {
+        "name": "Track",
+        "what": "Track",
+        "tags": [
+          "movement"
+        ],
+        "grades": "6-8"
+      },
+      {
+        "name": "Volleyball",
+        "what": "Volleyball",
+        "tags": [
+          "movement"
+        ],
+        "grades": "6-8"
+      },
+      {
+        "name": "Project GIVE Community Service Network",
+        "what": "Community service, named as a community partner",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "History Hunters",
+        "what": "Named as a community partner",
+        "tags": [
+          "academics"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Project Thrive",
+        "what": "Named as a community partner",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "The Barnes Foundation",
+        "what": "An art museum, named as a community partner",
+        "tags": [
+          "art"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Lawncrest Recreation Center",
+        "what": "A City rec center, named as a community partner",
+        "tags": [
+          "rec-center"
+        ],
+        "roster": false
+      }
+    ]
+  },
+  {
+    "id": "sullivan-clubs",
+    "name": "School clubs and partners",
+    "what": "Clubs James J. Sullivan School names on its own site: Sun Up Sharks, drama, art and a Saturday enrichment program",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "clubs",
+      "drama",
+      "art",
+      "Saturday enrichment",
+      "Sun Up Sharks",
+      "Sullivan"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-3960",
+    "email": "",
+    "website": "https://sullivan.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-3960)."
+    },
+    "note": "Sullivan’s own site lists these clubs without days, times or grades. Its art and drama club gives students a way to express their creativity, and students take part in the District’s Young Artists showcase each year. Ask the office what meets after school.",
+    "sources": [
+      {
+        "label": "James J. Sullivan School: clubs and community partners",
+        "url": "https://sullivan.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "sullivan": {
+        "relation": "onsite",
+        "checked": "2026-11-27"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Sun Up Sharks",
+        "what": "Named as a club",
+        "tags": []
+      },
+      {
+        "name": "Drama Club",
+        "what": "Drama",
+        "tags": [
+          "theater"
+        ]
+      },
+      {
+        "name": "Art Club",
+        "what": "Art",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Saturday Enrichment Program",
+        "what": "Saturday enrichment",
+        "tags": [
+          "academics"
+        ],
+        "roster": false
+      }
+    ]
+  },
+  {
+    "id": "farrell-clubs",
+    "name": "School clubs and partners",
+    "what": "Clubs, music and sports Louis H. Farrell School names on its own site: Kensington Soccer, Musicopia Dance, STEAM, archery, rock band, choir, strings and Brazilian and Korean drums",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "clubs",
+      "soccer",
+      "dance",
+      "STEAM",
+      "archery",
+      "rock band",
+      "choir",
+      "strings",
+      "drums",
+      "drumming",
+      "basketball",
+      "volleyball",
+      "track",
+      "Kensington Soccer",
+      "Musicopia",
+      "Farrell"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-3230",
+    "email": "",
+    "website": "https://farrell.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-3230)."
+    },
+    "note": "Farrell’s own site says it offers these programs during the school day, and lists them without days or times. Sports need a physical form signed by a doctor; kindergarten to 5th grade play intramural sports and grades 6–8 play in the Middle Grades Conference. Ask the office which meet after school.",
+    "sources": [
+      {
+        "label": "Louis H. Farrell School: clubs and community partners",
+        "url": "https://farrell.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "farrell": {
+        "relation": "onsite",
+        "checked": "2026-11-27"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Kensington Soccer",
+        "what": "Soccer, named among the school’s programs",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Musicopia Dance",
+        "what": "Dance, named among the school’s programs",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "STEAM",
+        "what": "STEAM",
+        "tags": [
+          "stem"
+        ]
+      },
+      {
+        "name": "Archery",
+        "what": "Archery",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Student Council",
+        "what": "Student council",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "Rock Band",
+        "what": "Rock band",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Art Club",
+        "what": "Art",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Choir",
+        "what": "Choir",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Strings",
+        "what": "String instruments",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Instrumental",
+        "what": "Instrumental music",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Brazilian Drums",
+        "what": "Brazilian drumming",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Korean Drums",
+        "what": "Korean drumming",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Soccer",
+        "what": "Soccer",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Basketball",
+        "what": "Basketball",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Volleyball",
+        "what": "Volleyball",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Track",
+        "what": "Track",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Mamadele Foundation",
+        "what": "Named as a community partner",
+        "tags": [],
+        "roster": false
+      }
+    ]
+  },
+  {
+    "id": "forrest-clubs",
+    "name": "School clubs and partners",
+    "what": "Clubs and partners Edwin Forrest School names on its own site: choir, dance, instrumental music, cooking, running, Settlement Music School, the Vetri Cooking Club and Philadelphia Youth Basketball",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "clubs",
+      "choir",
+      "dance",
+      "music",
+      "cooking",
+      "running",
+      "Settlement Music School",
+      "Vetri",
+      "Philadelphia Youth Basketball",
+      "PYB",
+      "basketball",
+      "Forrest"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-3330",
+    "email": "",
+    "website": "https://forrest.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-3330)."
+    },
+    "note": "Forrest’s own site lists these clubs and community partners without days, times or grades. Ask the office what meets after school.",
+    "sources": [
+      {
+        "label": "Edwin Forrest School: clubs and community partners",
+        "url": "https://forrest.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "forrest": {
+        "relation": "onsite",
+        "checked": "2026-11-27"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Choir",
+        "what": "Choir",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Dance Club",
+        "what": "Dance",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Instrumental",
+        "what": "Instrumental music",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Cooking Club",
+        "what": "Cooking",
+        "tags": [
+          "games"
+        ]
+      },
+      {
+        "name": "Running Club",
+        "what": "Running",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Settlement Music School",
+        "what": "Music, named as a community partner",
+        "tags": [
+          "music"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Vetri Cooking Club",
+        "what": "Cooking, named as a community partner",
+        "tags": [],
+        "roster": false
+      },
+      {
+        "name": "Philadelphia Youth Basketball (PYB)",
+        "what": "Basketball, named as a community partner",
+        "tags": [
+          "movement"
+        ],
+        "roster": false
+      }
+    ]
+  },
+  {
+    "id": "carnell-clubs",
+    "name": "School partners",
+    "what": "A partner Laura H. Carnell School names on its own site: CADEkids",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "partners",
+      "CADEkids",
+      "prevention education",
+      "Carnell"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-3150",
+    "email": "",
+    "website": "https://carnell.philasd.org/about-us/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-3150)."
+    },
+    "note": "Carnell’s own site names CADEkids among its key partnerships, without saying what it runs at the school. Ask the office.",
+    "sources": [
+      {
+        "label": "Laura H. Carnell School: key partnerships",
+        "url": "https://carnell.philasd.org/about-us/"
+      }
+    ],
+    "lastVerified": "2026-11-27",
+    "schools": {
+      "carnell": {
+        "relation": "onsite",
+        "checked": "2026-11-27"
+      }
+    },
+    "clubs": [
+      {
+        "name": "CADEkids",
+        "what": "Social-emotional skills and prevention education, named as a key partner",
+        "tags": [],
         "roster": false
       }
     ]

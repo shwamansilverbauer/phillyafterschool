@@ -316,5 +316,23 @@
     "how": "person",
     "why": "Harlem Lacrosse’s sign-up page answered HTTP 403 to the link sweep on 2026-11-30, so it is read by a person.",
     "seen": "2026-11-30"
+  },
+  {
+    "match": "www.greenwoodscharter.org/apps/events",
+    "how": "person",
+    "why": "Green Woods Charter’s events calendar answered a Cloudflare block page on 2026-11-30, in a plain fetch and in a browser, so a person has to read it. The school’s other pages and its calendar PDF opened normally.",
+    "seen": "2026-11-30"
+  },
+  {
+    "match": "libwww.freelibrary.org/locations",
+    "how": "person",
+    "why": "A plain fetch of the Bushrod branch page answered HTTP 403 on 2026-11-27.",
+    "seen": "2026-11-27"
+  },
+  {
+    "match": "www.flips4kidz.com/book-online",
+    "how": "browser",
+    "why": "A Wix booking page: a plain fetch returns only part of the session list, without most times, ages and prices, so it can read as unchanged while classes change (2026-12-01: the fetch missed a removed class).",
+    "seen": "2026-12-01"
   }
 ]
