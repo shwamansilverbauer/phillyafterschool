@@ -1,0 +1,202 @@
+{
+  "run": "queue-2026-12-03-1435",
+  "items": [
+    {
+      "item": "s831444fd96",
+      "kind": "new-listing",
+      "listing": "c:neighborhub-summer-in-the-city",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "The NeighborHub: Summer in the City",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Summer Camp Summer in the City is a nine-week camp",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A nine-week day camp with traditional summer camp activities each week, plus field trips and outings around Philadelphia.",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "meaningful summer adventure! Each week, campers enjoy a variety of traditional summer camp activities and fun, combined with field trips and experiences unique to Philadelphia.",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp"
+          ],
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "meaningful summer adventure! Each week, campers enjoy a variety of traditional summer camp activities and fun, combined with field trips and experiences unique to Philadelphia.",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 5–12",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Open to children aged 5-12",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 5,
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Open to children aged 5-12",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 12,
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Open to children aged 5-12",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "Nine weeks through the summer; dates not posted",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Summer in the City is a nine-week camp - operating from 8:30am-6:00pm each day",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8:30 am to 6 pm",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Summer in the City is a nine-week camp - operating from 8:30am-6:00pm each day",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$325 a week per child, with $50 a week off for each additional sibling. Breakfast, lunch, snacks and field trip fees included.",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "$325/child weekly rate Sibling discount ($50 off per week for each additional child) Breakfast, lunch, & snacks provided All field trip fees included",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 325,
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "$325/child weekly rate Sibling discount ($50 off per week for each additional child) Breakfast, lunch, & snacks provided All field trip fees included",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "$325/child weekly rate Sibling discount ($50 off per week for each additional child) Breakfast, lunch, & snacks provided All field trip fees included",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "Financial aid for families in need.",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Financial aid to families in need",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "401 Lombard St",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Old Pine Community Center 401 Lombard Street Philadelphia PA 19147",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Society Hill"
+          ],
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Old Pine Community Center 401 Lombard Street Philadelphia PA 19147",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-627-2493",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Old Pine Community Center 401 Lombard Street Philadelphia PA 19147 215-627-2493",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://oldpinecommunitycenter.org/summer/",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://opcc.jumbula.com/",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Formerly Old Pine Community Center. The camp page gives no year or dates, so ask the camp which weeks it runs next summer.",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Old Pine Community Center 401 Lombard Street Philadelphia PA 19147",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "program",
+          "old": null,
+          "new": "old-pine",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "Old Pine Community Center 401 Lombard Street Philadelphia PA 19147",
+          "read": "2026-12-03",
+          "how": "fetch"
+        },
+        {
+          "path": "sources",
+          "old": null,
+          "new": [
+            {
+              "label": "The NeighborHub summer camp (formerly Old Pine)",
+              "url": "https://oldpinecommunitycenter.org/summer/"
+            }
+          ],
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "",
+          "read": "2026-12-03",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
