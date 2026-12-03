@@ -398,6 +398,14 @@
       "name": "Ludlow"
     },
     {
+      "id": "green-woods",
+      "name": "Green Woods"
+    },
+    {
+      "id": "morton",
+      "name": "Morton"
+    },
+    {
       "id": "new-foundations",
       "name": "New Foundations"
     },
@@ -428,6 +436,10 @@
     {
       "id": "key",
       "name": "Key"
+    },
+    {
+      "id": "hostos",
+      "name": "Hostos"
     }
   ],
   "programs": [
@@ -1887,6 +1899,20 @@
       ]
     },
     {
+      "id": "aspira-hostos",
+      "name": "Hostos After School Program (ASPIRA)",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "hostos-clubs",
+      "name": "After-school sports clubs at Hostos",
+      "parts": [
+        "after"
+      ]
+    },
+    {
       "id": "esperanza-elementary-clubs",
       "name": "School clubs and teams at Esperanza Elementary",
       "parts": [
@@ -2559,6 +2585,34 @@
       ]
     },
     {
+      "id": "baywaycares-northwood",
+      "name": "Baywaycares at Northwood",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "green-woods-clubs",
+      "name": "After-school clubs and teams at Green Woods",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "sunrise-morton",
+      "name": "Sunrise of Philadelphia at Morton",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "morton-clubs",
+      "name": "School clubs and teams at Morton",
+      "parts": [
+        "after"
+      ]
+    },
+    {
       "id": "new-foundations-paw-pals",
       "name": "Paw Pals Aftercare at New Foundations",
       "parts": [
@@ -2905,6 +2959,23 @@
     "reason": "you asked to be told when this school was added"
   },
   "alerts": [
+    {
+      "id": "added-hostos",
+      "kind": "added",
+      "date": "2026-12-01",
+      "sendOn": "2026-12-01",
+      "expires": "2026-12-03",
+      "schools": [],
+      "programs": [],
+      "waiting": [
+        "eugenio-maria-de-hostos-charter-school"
+      ],
+      "when": "New",
+      "title": "Hostos now has a page",
+      "text": "You asked to be told. 2 programs are listed for Hostos so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
+    },
     {
       "id": "added-key",
       "kind": "added",
@@ -4155,6 +4226,21 @@
       "button": "See GLA Southwest’s week"
     },
     {
+      "id": "off-hostos-2026-12-21",
+      "kind": "dayoff",
+      "date": "2026-12-21",
+      "sendOn": "2026-12-06",
+      "schools": [
+        "hostos"
+      ],
+      "programs": [],
+      "when": "Monday, December 21 to Wednesday, January 6",
+      "title": "No school at Hostos: Winter break",
+      "text": "From Hostos’s own calendar. 15 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hostos’s week"
+    },
+    {
       "id": "off-independence-charter-2026-12-21",
       "kind": "dayoff",
       "date": "2026-12-21",
@@ -4447,7 +4533,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Wednesday, December 23 to Friday, January 1",
       "title": "No school: Winter recess",
@@ -4484,6 +4572,21 @@
       "text": "From Esperanza Elementary’s own calendar. 15 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/esperanza-elementary/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Esperanza Elementary’s week"
+    },
+    {
+      "id": "off-green-woods-2026-12-23",
+      "kind": "dayoff",
+      "date": "2026-12-23",
+      "sendOn": "2026-12-13",
+      "schools": [
+        "green-woods"
+      ],
+      "programs": [],
+      "when": "Wednesday, December 23 to Friday, January 1",
+      "title": "No school at Green Woods: Winter break",
+      "text": "From Green Woods’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
     },
     {
       "id": "off-new-foundations-2026-12-23",
@@ -4845,6 +4948,21 @@
       "button": "See GLA Southwest’s week"
     },
     {
+      "id": "off-green-woods-2027-01-04",
+      "kind": "dayoff",
+      "date": "2027-01-04",
+      "sendOn": "2026-12-20",
+      "schools": [
+        "green-woods"
+      ],
+      "programs": [],
+      "when": "Monday, January 4",
+      "title": "No school at Green Woods: Staff professional development",
+      "text": "From Green Woods’s own calendar. One listed program has posted a camp: The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
+    },
+    {
       "id": "off-independence-charter-2027-01-04",
       "kind": "dayoff",
       "date": "2027-01-04",
@@ -5182,7 +5300,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Friday, January 15",
       "title": "No school: Staff professional development",
@@ -5398,7 +5518,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Monday, January 18",
       "title": "No school: Dr. Martin Luther King Jr. Day",
@@ -5495,6 +5617,36 @@
       "text": "From GLA Southwest’s own calendar. 7 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "off-green-woods-2027-01-18",
+      "kind": "dayoff",
+      "date": "2027-01-18",
+      "sendOn": "2027-01-03",
+      "schools": [
+        "green-woods"
+      ],
+      "programs": [],
+      "when": "Monday, January 18",
+      "title": "No school at Green Woods: Martin Luther King Jr. Day",
+      "text": "From Green Woods’s own calendar. 7 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
+    },
+    {
+      "id": "off-hostos-2027-01-18",
+      "kind": "dayoff",
+      "date": "2027-01-18",
+      "sendOn": "2027-01-03",
+      "schools": [
+        "hostos"
+      ],
+      "programs": [],
+      "when": "Monday, January 18",
+      "title": "No school at Hostos: Martin Luther King Jr. Day",
+      "text": "From Hostos’s own calendar. 7 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hostos’s week"
     },
     {
       "id": "off-independence-charter-2027-01-18",
@@ -6140,7 +6292,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Friday, January 29",
       "title": "No school: Report card conferences",
@@ -6341,6 +6495,21 @@
       "button": "See Belmont Academy’s week"
     },
     {
+      "id": "off-hostos-2027-02-08",
+      "kind": "dayoff",
+      "date": "2027-02-08",
+      "sendOn": "2027-01-24",
+      "schools": [
+        "hostos"
+      ],
+      "programs": [],
+      "when": "Monday, February 8",
+      "title": "No school at Hostos: Staff professional learning",
+      "text": "From Hostos’s own calendar. No listed program has posted a camp for it yet.",
+      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hostos’s week"
+    },
+    {
       "id": "camp-butchers-sew-shop-2027-02-12",
       "kind": "camp",
       "part": "off",
@@ -6501,7 +6670,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Friday, February 12",
       "title": "No school: Staff professional development",
@@ -6538,6 +6709,21 @@
       "text": "From GLA Southwest’s own calendar. 8 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "off-green-woods-2027-02-12",
+      "kind": "dayoff",
+      "date": "2027-02-12",
+      "sendOn": "2027-01-31",
+      "schools": [
+        "green-woods"
+      ],
+      "programs": [],
+      "when": "Friday, February 12",
+      "title": "No school at Green Woods: Trimester 2 parent conferences",
+      "text": "From Green Woods’s own calendar. 8 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
     },
     {
       "id": "off-new-foundations-2027-02-12",
@@ -6766,7 +6952,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Monday, February 15",
       "title": "No school: Presidents’ Day",
@@ -6863,6 +7051,36 @@
       "text": "From GLA Southwest’s own calendar. 11 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village, PlayArts day camps, The Schuylkill Center for Environmental Education and Walnut Street Theatre School.",
       "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "off-green-woods-2027-02-15",
+      "kind": "dayoff",
+      "date": "2027-02-15",
+      "sendOn": "2027-01-31",
+      "schools": [
+        "green-woods"
+      ],
+      "programs": [],
+      "when": "Monday, February 15",
+      "title": "No school at Green Woods: Presidents’ Day",
+      "text": "From Green Woods’s own calendar. 11 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village, PlayArts day camps, The Schuylkill Center for Environmental Education and Walnut Street Theatre School.",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
+    },
+    {
+      "id": "off-hostos-2027-02-15",
+      "kind": "dayoff",
+      "date": "2027-02-15",
+      "sendOn": "2027-01-31",
+      "schools": [
+        "hostos"
+      ],
+      "programs": [],
+      "when": "Monday, February 15",
+      "title": "No school at Hostos: Presidents’ Day",
+      "text": "From Hostos’s own calendar. 11 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village, PlayArts day camps, The Schuylkill Center for Environmental Education and Walnut Street Theatre School.",
+      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hostos’s week"
     },
     {
       "id": "off-independence-charter-2027-02-15",
@@ -7239,6 +7457,21 @@
       "button": "See GLA Southwest’s week"
     },
     {
+      "id": "off-green-woods-2027-03-05",
+      "kind": "dayoff",
+      "date": "2027-03-05",
+      "sendOn": "2027-02-21",
+      "schools": [
+        "green-woods"
+      ],
+      "programs": [],
+      "when": "Friday, March 5",
+      "title": "No school at Green Woods: Staff professional development",
+      "text": "From Green Woods’s own calendar. One listed program has posted a camp: The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
+    },
+    {
       "id": "camp-arden-drama-school-2027-03-10",
       "kind": "camp",
       "part": "off",
@@ -7433,7 +7666,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Wednesday, March 10",
       "title": "No school: Eid al-Fitr",
@@ -7500,6 +7735,21 @@
       "text": "From GLA Southwest’s own calendar. 10 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "off-green-woods-2027-03-10",
+      "kind": "dayoff",
+      "date": "2027-03-10",
+      "sendOn": "2027-02-28",
+      "schools": [
+        "green-woods"
+      ],
+      "programs": [],
+      "when": "Wednesday, March 10",
+      "title": "No school at Green Woods: Eid al-Fitr",
+      "text": "From Green Woods’s own calendar. 10 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
     },
     {
       "id": "off-mastery-cleveland-2027-03-10",
@@ -7955,7 +8205,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Monday, March 22 to Friday, March 26",
       "title": "No school: Spring recess and Good Friday",
@@ -8037,6 +8289,21 @@
       "text": "From GLA Southwest’s own calendar. 11 listed programs have posted a camp: Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Movement Callowhill, Philadelphia Youth Basketball, Philly Art Center, Queen Village, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "off-green-woods-2027-03-22",
+      "kind": "dayoff",
+      "date": "2027-03-22",
+      "sendOn": "2027-03-07",
+      "schools": [
+        "green-woods"
+      ],
+      "programs": [],
+      "when": "Monday, March 22 to Friday, March 26",
+      "title": "No school at Green Woods: Spring break",
+      "text": "From Green Woods’s own calendar. 11 listed programs have posted a camp: Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Movement Callowhill, Philadelphia Youth Basketball, Philly Art Center, Queen Village, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
     },
     {
       "id": "off-independence-charter-2027-03-22",
@@ -8204,6 +8471,21 @@
       "button": "See Community Academy’s week"
     },
     {
+      "id": "off-hostos-2027-03-26",
+      "kind": "dayoff",
+      "date": "2027-03-26",
+      "sendOn": "2027-03-14",
+      "schools": [
+        "hostos"
+      ],
+      "programs": [],
+      "when": "Friday, March 26 to Friday, April 2",
+      "title": "No school at Hostos: Spring break",
+      "text": "From Hostos’s own calendar. 11 listed programs have posted a camp: Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Movement Callowhill, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hostos’s week"
+    },
+    {
       "id": "camp-butchers-sew-shop-2027-03-29",
       "kind": "camp",
       "part": "off",
@@ -8347,7 +8629,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Monday, March 29",
       "title": "No school: Staff professional development",
@@ -8369,6 +8653,21 @@
       "text": "From Esperanza Elementary’s own calendar. 7 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/esperanza-elementary/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Esperanza Elementary’s week"
+    },
+    {
+      "id": "off-green-woods-2027-03-29",
+      "kind": "dayoff",
+      "date": "2027-03-29",
+      "sendOn": "2027-03-14",
+      "schools": [
+        "green-woods"
+      ],
+      "programs": [],
+      "when": "Monday, March 29",
+      "title": "No school at Green Woods: Staff professional development",
+      "text": "From Green Woods’s own calendar. 7 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
     },
     {
       "id": "off-new-foundations-2027-03-29",
@@ -8551,6 +8850,21 @@
       "button": "See Belmont Academy’s week"
     },
     {
+      "id": "off-hostos-2027-04-12",
+      "kind": "dayoff",
+      "date": "2027-04-12",
+      "sendOn": "2027-03-28",
+      "schools": [
+        "hostos"
+      ],
+      "programs": [],
+      "when": "Monday, April 12",
+      "title": "No school at Hostos: Staff professional learning",
+      "text": "From Hostos’s own calendar. No listed program has posted a camp for it yet.",
+      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hostos’s week"
+    },
+    {
       "id": "off-esperanza-elementary-2027-04-14",
       "kind": "dayoff",
       "date": "2027-04-14",
@@ -8726,7 +9040,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Friday, April 16",
       "title": "No school: Report card conferences",
@@ -9044,7 +9360,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Monday, May 17",
       "title": "No school: Eid al-Adha",
@@ -9066,6 +9384,21 @@
       "text": "From Russell Byers’s own calendar. 10 listed programs have posted a camp: Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/byers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Russell Byers’s week"
+    },
+    {
+      "id": "off-green-woods-2027-05-17",
+      "kind": "dayoff",
+      "date": "2027-05-17",
+      "sendOn": "2027-05-02",
+      "schools": [
+        "green-woods"
+      ],
+      "programs": [],
+      "when": "Monday, May 17",
+      "title": "No school at Green Woods: Eid al-Adha",
+      "text": "From Green Woods’s own calendar. 10 listed programs have posted a camp: Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
     },
     {
       "id": "off-mastery-cleveland-2027-05-17",
@@ -9382,7 +9715,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Tuesday, May 18",
       "title": "No school: Election Day",
@@ -9526,6 +9861,21 @@
       "button": "See Community Academy’s week"
     },
     {
+      "id": "off-green-woods-2027-05-28",
+      "kind": "dayoff",
+      "date": "2027-05-28",
+      "sendOn": "2027-05-16",
+      "schools": [
+        "green-woods"
+      ],
+      "programs": [],
+      "when": "Friday, May 28 to Monday, May 31",
+      "title": "No school at Green Woods: Memorial Day",
+      "text": "From Green Woods’s own calendar. 2 listed programs have posted a camp: Elite Sports Factory and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
+    },
+    {
       "id": "camp-elite-sports-factory-2027-05-31",
       "kind": "camp",
       "part": "off",
@@ -9567,7 +9917,9 @@
         "mastery-clymer",
         "belmont-academy",
         "mastery-mann",
-        "new-foundations"
+        "green-woods",
+        "new-foundations",
+        "hostos"
       ],
       "when": "Monday, May 31",
       "title": "No school: Memorial Day",
@@ -9649,6 +10001,21 @@
       "text": "From GLA Southwest’s own calendar. One listed program has posted a camp: Elite Sports Factory.",
       "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "off-hostos-2027-05-31",
+      "kind": "dayoff",
+      "date": "2027-05-31",
+      "sendOn": "2027-05-16",
+      "schools": [
+        "hostos"
+      ],
+      "programs": [],
+      "when": "Monday, May 31",
+      "title": "No school at Hostos: Memorial Day",
+      "text": "From Hostos’s own calendar. One listed program has posted a camp: Elite Sports Factory.",
+      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hostos’s week"
     },
     {
       "id": "off-independence-charter-2027-05-31",

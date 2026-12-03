@@ -570,6 +570,17 @@
         ],
         "checked": "2026-11-27"
       },
+      "adaire": {
+        "relation": "onsite",
+        "note": "Adaire’s 2025–26 family handbook, linked from its site, lists Girls on the Run among its after-school activities. GOTR’s own Fall 2026 list of team sites doesn’t include Adaire, so ask the school whether there is a team this spring.",
+        "sources": [
+          {
+            "label": "Adaire family handbook (2025–26)",
+            "url": "https://docs.google.com/document/d/1An3hiO7hUIEciW9wIM0vp1SzocfmYl8cDN3TvNdJeHU/edit?usp=sharing"
+          }
+        ],
+        "checked": "2026-12-01"
+      },
       "key": {
         "relation": "onsite",
         "note": "Key’s own site says the school has taken part in Girls on the Run for several years, and a recent post covers the team’s 5K at the Navy Yard. Key isn’t on GOTR’s list of team sites for this fall, so ask the school which season it runs.",
@@ -19360,6 +19371,209 @@
     }
   },
   {
+    "id": "aspira-hostos",
+    "name": "Hostos After School Program (ASPIRA)",
+    "what": "Free after-school program inside Hostos, run with ASPIRA of PA: academic enrichment, homework help, counseling and social activities, with a hot meal",
+    "types": [
+      "aftercare",
+      "academics"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "homework",
+      "ASPIRA",
+      "After School Success Center",
+      "CHP Schools",
+      "Hostos",
+      "Olney"
+    ],
+    "address": "6301 N 2nd St",
+    "grades": "K-8",
+    "gradeNote": "Hostos students; ASPIRA’s page describes its program for kindergarten to 5th grade and for 6th to 8th grade",
+    "hours": "Three hours a day after dismissal, according to Hostos’s page. Neither page gives clock times, so ask when pickup ends.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "cost": "Free. Hostos’s page says the program is at no cost to families.",
+    "price": "free",
+    "phone": "215-455-1300",
+    "email": "",
+    "website": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974",
+    "register": {
+      "how": "online",
+      "url": "https://www.aspirapa.org/apps/form/form.ASPIOP.vmaJYtb.Ya_",
+      "label": "Apply",
+      "note": "ASPIRA’s page links this application and says it is accepting applications only from families whose children attend CHP Schools."
+    },
+    "notPosted": [
+      "hours"
+    ],
+    "note": "Hostos’s own page says ASPIRA of PA’s After School Success Center at Hostos serves over 150 students for 38 weeks, three hours a day, five days a week, at no cost to families; the page isn’t dated. ASPIRA’s own page describes its after-school program and a daily hot meal and snack, but doesn’t name the schools where it meets, so ask either one before counting on it.",
+    "sources": [
+      {
+        "label": "Hostos Charter: Hostos After School Program",
+        "url": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612"
+      },
+      {
+        "label": "ASPIRA of Pennsylvania: After-School Program",
+        "url": "https://www.aspirapa.org/apps/pages/index.jsp?uREC_ID=1415541&type=d&pREC_ID=1585974"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "hostos": {
+        "relation": "onsite",
+        "note": "Hostos’s own site describes ASPIRA of PA’s After School Success Center at Hostos Charter.",
+        "sources": [
+          {
+            "label": "Hostos Charter: Hostos After School Program",
+            "url": "https://hostoscharter.org/apps/pages/index.jsp?uREC_ID=1407565&type=d&pREC_ID=1581612"
+          }
+        ],
+        "checked": "2026-12-01"
+      }
+    }
+  },
+  {
+    "id": "hostos-clubs",
+    "name": "After-school sports clubs",
+    "what": "Intramural after-school sports clubs Hostos lists on its athletics site, by season",
+    "types": [
+      "clubs",
+      "movement",
+      "stem"
+    ],
+    "keywords": [
+      "sports",
+      "flag football",
+      "cheer",
+      "golf",
+      "soccer",
+      "esports",
+      "basketball",
+      "ultimate frisbee",
+      "jiu jitsu",
+      "Feliz Filadelfia",
+      "Street Soccer USA",
+      "Hostos"
+    ],
+    "address": "",
+    "grades": "K-8",
+    "gradeNote": "Each club lists its own grades",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost"
+    ],
+    "phone": "215-268-3102",
+    "email": "",
+    "website": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs",
+    "register": {
+      "how": "school",
+      "note": "The athletics site says students must be registered on Final Forms; ask the office (215-268-3102)."
+    },
+    "note": "Hostos’s athletics site lists these intramural after-school sports clubs, run through school programs and outside partnerships, and says a club runs only when at least 15 students register. It gives no days or times for most clubs, so ask the office.",
+    "sources": [
+      {
+        "label": "Hostos Athletics: Sports Clubs",
+        "url": "https://sites.google.com/chpschools.org/hostosathletics/sportsclubs"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "schools": {
+      "hostos": {
+        "relation": "onsite",
+        "checked": "2026-12-01"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Flag Football",
+        "grades": "3-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Cheer Club",
+        "grades": "3-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Golf",
+        "grades": "4-8",
+        "when": "Fall",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Indoor Soccer",
+        "what": "In partnership with Feliz Filadelfia and Street Soccer USA",
+        "grades": "K-8",
+        "when": "Winter",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Esports",
+        "grades": "5-8",
+        "when": "Winter",
+        "status": "Coming soon",
+        "tags": [
+          "stem"
+        ]
+      },
+      {
+        "name": "Basketball",
+        "grades": "3-8",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Ultimate Frisbee",
+        "grades": "3-7",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Jiu Jitsu",
+        "grades": "5-6",
+        "when": "Spring",
+        "tags": [
+          "movement"
+        ]
+      }
+    ],
+    "offers": [
+      "Flag Football",
+      "Cheer Club",
+      "Golf",
+      "Indoor Soccer",
+      "Esports",
+      "Basketball",
+      "Ultimate Frisbee",
+      "Jiu Jitsu"
+    ]
+  },
+  {
     "id": "esperanza-elementary-clubs",
     "name": "School clubs and teams",
     "what": "Robotics and chess clubs for Esperanza’s elementary students, led by its own teachers",
@@ -24584,7 +24798,7 @@
         "url": "https://www.roxboroughchurch.org/roxyafterschool"
       }
     ],
-    "lastVerified": "2026-11-24",
+    "lastVerified": "2026-11-30",
     "pickupLists": [
       {
         "where": "Roxy After-School",
@@ -24605,6 +24819,17 @@
           }
         ],
         "checked": "2026-11-24"
+      },
+      "green-woods": {
+        "relation": "pickup",
+        "note": "Roxborough Church’s own page says students are picked up each day from Green Woods Charter and taken back to the church, and lists Green Woods among its participating schools.",
+        "sources": [
+          {
+            "label": "Roxborough Church: Roxy After-School",
+            "url": "https://www.roxboroughchurch.org/roxyafterschool"
+          }
+        ],
+        "checked": "2026-11-30"
       }
     }
   },
@@ -28102,6 +28327,626 @@
       }
     ],
     "offers": []
+  },
+  {
+    "id": "baywaycares-northwood",
+    "name": "Baywaycares at Northwood",
+    "what": "Before- and after-school care that Northwood Academy Charter School names as one of its two care partners",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after care",
+      "before care",
+      "childcare",
+      "Baywaycares",
+      "BayWay Cares",
+      "Bayway",
+      "Northwood",
+      "Frankford"
+    ],
+    "address": "4621 Castor Ave",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-289-5606",
+    "email": "",
+    "website": "https://www.northwoodcs.org/",
+    "register": {
+      "how": "school",
+      "note": "Northwood’s handbook says to contact the provider or check the school’s website; ask the office (215-289-5606) how to reach Baywaycares."
+    },
+    "note": "Northwood’s 2026–27 handbook says the school partners with BayWay Cares and CORA Services for before- and after-school care for eligible families. It doesn’t say where Baywaycares’ care meets, who is eligible, or what it costs, and we couldn’t find a website for Baywaycares. The phone number is Northwood’s main office.",
+    "sources": [
+      {
+        "label": "Northwood 2026–27 student and parent handbook",
+        "url": "https://docs.google.com/document/d/1pOKdS912fVj19PajTgZx76Eg1EOQmfS7pXruLQ7wQ-Y/edit?usp=sharing"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "schools": {
+      "northwood": {
+        "relation": "onsite",
+        "note": "Northwood’s 2026–27 handbook names BayWay Cares, with CORA Services, for before- and after-school care. It doesn’t say whether the care meets in the building, so ask the office.",
+        "sources": [
+          {
+            "label": "Northwood 2026–27 student and parent handbook",
+            "url": "https://docs.google.com/document/d/1pOKdS912fVj19PajTgZx76Eg1EOQmfS7pXruLQ7wQ-Y/edit?usp=sharing"
+          }
+        ],
+        "checked": "2026-11-30"
+      }
+    }
+  },
+  {
+    "id": "green-woods-clubs",
+    "name": "After-school clubs and teams",
+    "what": "Green Woods Charter School’s own free after-school clubs for kindergarten to 8th grade, Monday to Thursday in three 10-week sessions, with Philadelphia Ballet’s Just Dance and a Settlement Music School piano class for middle schoolers, and middle-school sports teams",
+    "types": [
+      "clubs",
+      "art",
+      "stem",
+      "games",
+      "music",
+      "academics",
+      "movement",
+      "theater"
+    ],
+    "keywords": [
+      "clubs",
+      "after school",
+      "free",
+      "arts and crafts",
+      "board games",
+      "choir",
+      "running",
+      "sewing",
+      "STEM",
+      "watercolor",
+      "debate",
+      "drama",
+      "yearbook",
+      "cheerleading",
+      "Philadelphia Ballet",
+      "Just Dance",
+      "dance",
+      "Settlement Music School",
+      "piano",
+      "soccer",
+      "volleyball",
+      "cross country",
+      "basketball",
+      "baseball",
+      "softball",
+      "golf",
+      "Green Woods"
+    ],
+    "address": "468 Domino Ln",
+    "grades": "K-8",
+    "gradeNote": "Each club names its grades; sports are for 5th to 8th grade",
+    "hours": "After school, Monday to Thursday, September 28, 2026 to May 14, 2027. Most clubs don’t post times; the Junior Running Club runs 3:30 to 4:30 pm.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+    ],
+    "daysNote": "Each club meets on one or two days.",
+    "cost": "Free",
+    "price": "free",
+    "phone": "215-482-6337",
+    "email": "",
+    "website": "https://www.greenwoodscharter.org/apps/pages/afterschoolactivities",
+    "register": {
+      "how": "school",
+      "note": "Green Woods sends club forms home in September; ask the office (215-482-6337) about sessions 2 and 3. Sports need a physical and two waivers before tryouts."
+    },
+    "note": "This comes from Green Woods’ own After-School Activities and After-School Sports pages. Sessions run September 28 to December 4, December 7 to February 26 and March 1 to May 14. Spots in Debate, Just Dance and Beginner Piano are limited, and the school picks by random drawing when more students sign up than there are places.",
+    "sources": [
+      {
+        "label": "Green Woods: After-School Activities",
+        "url": "https://www.greenwoodscharter.org/apps/pages/afterschoolactivities"
+      },
+      {
+        "label": "Green Woods: After-School Sports",
+        "url": "https://www.greenwoodscharter.org/apps/pages/afterschoolsports"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "schools": {
+      "green-woods": {
+        "relation": "onsite",
+        "checked": "2026-11-30"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Arts and Crafts Club",
+        "what": "Painting, gluing, cutting and seasonal crafts",
+        "days": [
+          "mon"
+        ],
+        "grades": "K-3",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Storybook STEM",
+        "what": "A storybook each week, then a hands-on STEM activity",
+        "days": [
+          "mon"
+        ],
+        "grades": "K-2",
+        "tags": [
+          "stem"
+        ]
+      },
+      {
+        "name": "Board Games",
+        "what": "Board, trivia, logic, card and memory games",
+        "days": [
+          "mon"
+        ],
+        "grades": "1-4",
+        "tags": [
+          "games"
+        ]
+      },
+      {
+        "name": "Watercolor Club",
+        "what": "Watercolor painting",
+        "days": [
+          "mon"
+        ],
+        "grades": "3-4",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Choir",
+        "what": "Singing in harmony and performing as a group",
+        "days": [
+          "wed"
+        ],
+        "grades": "3-4",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Sewing Club",
+        "what": "Plushies and simple accessories",
+        "days": [
+          "wed"
+        ],
+        "grades": "4",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Battle of the Books",
+        "what": "Reading teams training for the school’s reading competition",
+        "days": [
+          "wed"
+        ],
+        "grades": "3-5",
+        "tags": [
+          "academics"
+        ],
+        "when": "February to May",
+        "gradeNote": "3rd and 4th grade, and a 5th-grade team"
+      },
+      {
+        "name": "Junior Running Club",
+        "what": "Running games and stretches, working up to a mile in the fall and a 5K in the spring",
+        "days": [
+          "thu"
+        ],
+        "grades": "3-4",
+        "tags": [
+          "movement"
+        ],
+        "time": "3:30 to 4:30 pm"
+      },
+      {
+        "name": "STEM Club",
+        "what": "Engineering design challenges",
+        "days": [
+          "thu"
+        ],
+        "grades": "3-4",
+        "tags": [
+          "stem"
+        ]
+      },
+      {
+        "name": "Middle school choir",
+        "what": "Singing in harmony and performing as a group",
+        "days": [
+          "wed"
+        ],
+        "grades": "5-8",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Cheerleading",
+        "what": "Performs at home basketball games and school events",
+        "days": [
+          "thu"
+        ],
+        "grades": "5-8",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Debate Club",
+        "what": "Research, persuasive arguments and debates",
+        "days": [
+          "wed"
+        ],
+        "grades": "6-8",
+        "tags": [
+          "academics"
+        ],
+        "note": "Limited spots, for all three sessions"
+      },
+      {
+        "name": "Drama Club",
+        "what": "Acting and the school play",
+        "grades": "5-8",
+        "tags": [
+          "theater"
+        ],
+        "note": "For students trying out for a role in this year’s play"
+      },
+      {
+        "name": "Philadelphia Ballet Just Dance",
+        "what": "Philadelphia Ballet’s after-school program: ballet, jazz, Latin, African dance and hip-hop",
+        "days": [
+          "mon",
+          "wed"
+        ],
+        "grades": "5-8",
+        "tags": [
+          "movement"
+        ],
+        "note": "Limited spots, for all three sessions"
+      },
+      {
+        "name": "Settlement Music School Beginner Piano",
+        "what": "A group piano class with Settlement Music School",
+        "days": [
+          "tue"
+        ],
+        "grades": "6-8",
+        "tags": [
+          "music"
+        ],
+        "note": "Limited spots, for all three sessions"
+      },
+      {
+        "name": "Middle school sewing club",
+        "what": "Plushies and simple accessories",
+        "days": [
+          "wed"
+        ],
+        "grades": "5-6",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Middle school watercolor club",
+        "what": "Watercolor painting",
+        "days": [
+          "thu"
+        ],
+        "grades": "5-6",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Yearbook",
+        "what": "Photos at school events and yearbook design",
+        "days": [
+          "wed"
+        ],
+        "grades": "7-8",
+        "tags": [
+          "art"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Soccer and volleyball",
+        "what": "Coed teams",
+        "grades": "6-8",
+        "tags": [
+          "movement"
+        ],
+        "when": "Fall"
+      },
+      {
+        "name": "Cross country and running club",
+        "what": "JV for 5th and 6th grade, varsity for 7th and 8th",
+        "grades": "5-8",
+        "tags": [
+          "movement"
+        ],
+        "when": "Fall"
+      },
+      {
+        "name": "Basketball",
+        "what": "Boys’ and girls’ JV (5th and 6th grade) and varsity (7th and 8th grade) teams",
+        "grades": "5-8",
+        "tags": [
+          "movement"
+        ],
+        "when": "Winter"
+      },
+      {
+        "name": "Baseball and softball",
+        "what": "Varsity baseball and softball",
+        "grades": "7-8",
+        "tags": [
+          "movement"
+        ],
+        "when": "Spring"
+      },
+      {
+        "name": "Golf",
+        "what": "Golf",
+        "grades": "5-8",
+        "tags": [
+          "movement"
+        ],
+        "when": "Spring"
+      }
+    ],
+    "offers": [
+      "Arts and Crafts Club",
+      "Storybook STEM",
+      "Board Games",
+      "Watercolor Club",
+      "Choir",
+      "Sewing Club",
+      "Battle of the Books",
+      "Junior Running Club",
+      "STEM Club",
+      "Middle school choir",
+      "Cheerleading",
+      "Debate Club",
+      "Drama Club",
+      "Philadelphia Ballet Just Dance",
+      "Settlement Music School Beginner Piano",
+      "Middle school sewing club",
+      "Middle school watercolor club",
+      "Soccer and volleyball",
+      "Cross country and running club",
+      "Basketball",
+      "Baseball and softball",
+      "Golf"
+    ],
+    "offerDays": {
+      "Arts and Crafts Club": [
+        "mon"
+      ],
+      "Storybook STEM": [
+        "mon"
+      ],
+      "Board Games": [
+        "mon"
+      ],
+      "Watercolor Club": [
+        "mon"
+      ],
+      "Choir": [
+        "wed"
+      ],
+      "Sewing Club": [
+        "wed"
+      ],
+      "Battle of the Books": [
+        "wed"
+      ],
+      "Junior Running Club": [
+        "thu"
+      ],
+      "STEM Club": [
+        "thu"
+      ],
+      "Middle school choir": [
+        "wed"
+      ],
+      "Cheerleading": [
+        "thu"
+      ],
+      "Debate Club": [
+        "wed"
+      ],
+      "Philadelphia Ballet Just Dance": [
+        "mon",
+        "wed"
+      ],
+      "Settlement Music School Beginner Piano": [
+        "tue"
+      ],
+      "Middle school sewing club": [
+        "wed"
+      ],
+      "Middle school watercolor club": [
+        "thu"
+      ]
+    }
+  },
+  {
+    "id": "sunrise-morton",
+    "name": "Sunrise of Philadelphia at Morton",
+    "what": "Free after-school program inside Morton, with small-group academic help, a snack, STEM and social-emotional activities",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "before care",
+      "free",
+      "Sunrise",
+      "homework help",
+      "Morton",
+      "Elmwood",
+      "Southwest Philadelphia",
+      "childcare"
+    ],
+    "address": "2501 S 63rd St",
+    "grades": "K-5",
+    "gradeNote": "For Morton students",
+    "hours": "3:30 to 5:45 pm, Monday to Friday, September 1, 2026 to June 8, 2027, according to the City’s program locator. Sunrise’s own page says it also runs before care and mini-break programming at Morton.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "5:45 pm",
+    "cost": "Free",
+    "price": "free",
+    "phone": "445-942-8547",
+    "email": "",
+    "website": "https://www.sunriseofphila.org/school-year",
+    "register": {
+      "how": "online",
+      "url": "https://www.sunriseofphila.org/services-8",
+      "note": "Sunrise’s enrollment page has its application; choose Morton. The City’s locator says the program is only open to students at the school and registration is open until June 1, 2027."
+    },
+    "note": "Sunrise’s own page lists Thomas G. Morton School among its sites, with before care and mini-break programming, and says its after-school programs are free at all of its sites. The City’s locator lists it at the school for kindergarten to 5th grade, with healthy snacks and no transportation.",
+    "sources": [
+      {
+        "label": "Sunrise of Philadelphia: school-year program and sites",
+        "url": "https://www.sunriseofphila.org/school-year"
+      },
+      {
+        "label": "Sunrise enrollment",
+        "url": "https://www.sunriseofphila.org/services-8"
+      },
+      {
+        "label": "City program locator: Sunrise @ Thomas G. Morton",
+        "url": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "morton": {
+        "relation": "onsite",
+        "note": "Sunrise’s own list of sites names Thomas G. Morton School, and the City’s locator lists Sunrise at Morton this school year.",
+        "sources": [
+          {
+            "label": "Sunrise of Philadelphia: school-year program and sites",
+            "url": "https://www.sunriseofphila.org/school-year"
+          },
+          {
+            "label": "City program locator: Sunrise @ Thomas G. Morton",
+            "url": "https://www.phila.gov/ost/program-locator/?address=2501+S+63rd+St&resource=ost_246"
+          }
+        ],
+        "checked": "2026-11-28"
+      }
+    }
+  },
+  {
+    "id": "morton-clubs",
+    "name": "School clubs and teams",
+    "what": "Clubs and teams Thomas G. Morton School names on its own site: Girls on the Run, cheer and chess",
+    "types": [
+      "clubs",
+      "movement",
+      "games"
+    ],
+    "keywords": [
+      "clubs",
+      "Girls on the Run",
+      "running",
+      "cheer",
+      "chess",
+      "Morton"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-8160",
+    "email": "",
+    "website": "https://morton.philasd.org/extracurricular/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-8160)."
+    },
+    "note": "Morton’s extracurricular page was last modified on December 6, 2023. It says the school’s Girls on the Run and cheer teams practiced every Tuesday and Wednesday that fall, and names cheer and chess clubs. Ask the office which of these run this year.",
+    "sources": [
+      {
+        "label": "Thomas G. Morton School: Extracurricular",
+        "url": "https://morton.philasd.org/extracurricular/"
+      }
+    ],
+    "lastVerified": "2026-11-28",
+    "schools": {
+      "morton": {
+        "relation": "onsite",
+        "checked": "2026-11-28"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Girls on the Run",
+        "what": "Running, with a 5k at the end of the season (named on the school’s 2023 page)",
+        "tags": [
+          "movement"
+        ],
+        "note": "Ask the school whether there is a team this year."
+      },
+      {
+        "name": "Cheer",
+        "what": "Cheer team",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Chess Club",
+        "what": "Chess",
+        "tags": [
+          "games"
+        ]
+      }
+    ],
+    "offers": [
+      "Girls on the Run",
+      "Cheer",
+      "Chess Club"
+    ]
   },
   {
     "id": "new-foundations-paw-pals",

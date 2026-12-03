@@ -1750,14 +1750,7 @@
       "The handbook also says clubs meet after school for 60 to 90 minutes on different days through the year (drama, Catapult STEM for 3rd and 4th grade, journalism, flag football, basketball, and a STEAM program for 5th to 8th grade), and that these are not full-time care. Which ones run changes during the year, so ask your child’s teacher.",
       "PlayArts says the School Board dropped the scheduled half days from the 2026–27 District calendar, so its program at Adaire runs from dismissal every school day; when the District is closed, its full-day camps are at the Maas Building. Ask the rec centers and STEM Prep what they do on days off.",
       "If you know a program that serves Adaire and isn’t here, send it in and it goes on this page."
-    ],
-    "alsoListed": {
-      "title": "Also named in Adaire’s handbook",
-      "intro": "Adaire’s 2025–26 handbook lists this among its after-school activities. We couldn’t confirm it for this year.",
-      "items": [
-        "Girls on the Run. Its own Fall 2026 list of team sites doesn’t include Adaire, so ask the school whether there is a team this spring."
-      ]
-    }
+    ]
   },
   {
     "id": "community-academy",
@@ -2825,19 +2818,12 @@
     "lastReviewed": "2026-11-21",
     "added": "2026-11-21",
     "notes": [
-      "Northwood’s 2026–27 handbook says the school partners with CORA Services and BayWay Cares for before- and after-school care. The City’s program locator lists CORA’s free after-school program (YouthCOR) at the school, 3:00 to 6:00 pm, for kindergarten to 8th grade. It has a listing here. The handbook doesn’t say where BayWay Cares’ care meets or what it costs, so ask the office.",
+      "Northwood’s 2026–27 handbook says the school partners with CORA Services and BayWay Cares for before- and after-school care. The City’s program locator lists CORA’s free after-school program (YouthCOR) at the school, 3:00 to 6:00 pm, for kindergarten to 8th grade. Both have a listing here. The handbook doesn’t say where Baywaycares’ care meets or what it costs, so ask the office.",
       "Northwood’s own site lists its clubs and sports: soccer, baseball, softball, basketball, cross country, cheerleading and track, and clubs from a Percy Jackson book club to gardening, magic and Dungeons & Dragons. They have a listing here. Families sign up on forms sent home, and the current list is in the weekly Bulldog Blast newsletter.",
       "Northwood keeps its own calendar, not the District’s. Its days off on this page come from its 2026–27 academic calendar: it closes for Yom Kippur and Eid al-Fitr, on professional learning days (October 9, December 23 and May 14), and its spring break is March 22 to 26 and March 29. The days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Northwood’s.",
       "The calendar marks dismissal at 12:00 pm every Wednesday, on the conference days (December 10–11 and March 18–19), through the state testing weeks in late April and early May, and on the last day, June 11. Ask CORA whether it starts early on those days.",
       "If you know a program that serves Northwood and isn’t here, send it in and it goes on this page."
     ],
-    "alsoListed": {
-      "title": "Also named in Northwood’s handbook",
-      "intro": "Northwood’s 2026–27 handbook names this provider for before- and after-school care, with CORA Services, but doesn’t say where it meets or what it costs.",
-      "items": [
-        "BayWay Cares. We couldn’t find a website for it; ask the school office."
-      ]
-    },
     "calendar": {
       "source": {
         "label": "Northwood Academy Charter School 2026–27 academic calendar",
@@ -3974,6 +3960,140 @@
     ]
   },
   {
+    "id": "green-woods",
+    "name": "Green Woods Charter School",
+    "shortName": "Green Woods",
+    "aliases": [
+      "Green Woods Charter",
+      "Green Woods Charter School",
+      "Green Woods Charter Schools",
+      "GWCS"
+    ],
+    "address": "468 Domino Ln, Philadelphia, PA 19128",
+    "neighborhood": "Roxborough",
+    "grades": "K-8",
+    "dismissal": "3:15 pm",
+    "dismissalNote": "the school day runs 8:00 am to 3:15 pm, by the school’s 2026–27 handbook",
+    "phone": "215-482-6337",
+    "website": "https://www.greenwoodscharter.org/",
+    "calendar": {
+      "source": {
+        "label": "Green Woods 2026–27 school calendar",
+        "url": "https://4.files.edl.io/3609/01/21/26/144459-747ffb97-a44f-432d-aac9-8b82d581a6c5.pdf"
+      },
+      "checked": "2026-11-30",
+      "lastDay": "2027-06-10",
+      "days": [
+        {
+          "date": "2026-09-07",
+          "name": "Labor Day"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Yom Kippur"
+        },
+        {
+          "date": "2026-10-30",
+          "name": "Trimester 1 parent conferences"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Veterans Day observed"
+        },
+        {
+          "date": "2026-11-25",
+          "end": "2026-11-27",
+          "name": "Thanksgiving"
+        },
+        {
+          "date": "2026-11-30",
+          "name": "Staff professional development"
+        },
+        {
+          "date": "2026-12-23",
+          "end": "2027-01-01",
+          "name": "Winter break"
+        },
+        {
+          "date": "2027-01-04",
+          "name": "Staff professional development"
+        },
+        {
+          "date": "2027-01-18",
+          "name": "Martin Luther King Jr. Day"
+        },
+        {
+          "date": "2027-02-12",
+          "name": "Trimester 2 parent conferences"
+        },
+        {
+          "date": "2027-02-15",
+          "name": "Presidents’ Day"
+        },
+        {
+          "date": "2027-03-05",
+          "name": "Staff professional development"
+        },
+        {
+          "date": "2027-03-10",
+          "name": "Eid al-Fitr"
+        },
+        {
+          "date": "2027-03-22",
+          "end": "2027-03-26",
+          "name": "Spring break"
+        },
+        {
+          "date": "2027-03-29",
+          "name": "Staff professional development"
+        },
+        {
+          "date": "2027-05-17",
+          "name": "Eid al-Adha"
+        },
+        {
+          "date": "2027-05-28",
+          "end": "2027-05-31",
+          "name": "Memorial Day"
+        }
+      ]
+    },
+    "lastReviewed": "2026-11-30",
+    "added": "2026-11-30",
+    "notes": [
+      "Green Woods runs its own free after-school clubs for kindergarten to 8th grade, Monday to Thursday, in three 10-week sessions from September 28, 2026 to May 14, 2027. Forms go out in September, and spots in some clubs are limited. Its middle-school teams play in the fall, winter and spring for 5th to 8th graders. Both have a listing here.",
+      "The school’s 2026–27 handbook says the day runs 8:00 am to 3:15 pm, and that the school doesn’t supervise children on school property after dismissal except in approved after-school activities. Its site names no aftercare of its own. Roxborough Church’s Roxy After-School picks up from Green Woods each day.",
+      "Green Woods keeps its own calendar, not the District’s. It closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for parent conferences on October 30 and February 12, and for staff days on November 30, January 4, March 5 and March 29. Spring break is March 22 to 26, and the last day, June 10, ends at noon. The days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Green Woods’.",
+      "Green Woods’ calendar names no other early-dismissal days for 2026–27. Ask the office before you plan a pickup on a day the school marks as special.",
+      "If you know a program that serves Green Woods and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
+    "id": "morton",
+    "name": "Thomas G. Morton School",
+    "shortName": "Morton",
+    "aliases": [
+      "Thomas G. Morton",
+      "Thomas Morton",
+      "Morton Elementary",
+      "Morton School"
+    ],
+    "address": "2501 S 63rd St, Philadelphia, PA 19142",
+    "neighborhood": "Elmwood",
+    "grades": "K-5",
+    "dismissal": "3:39 pm",
+    "dismissalNote": "the school’s daily bell schedule runs from breakfast at 8:30 am to the last period ending at 3:39 pm",
+    "phone": "215-400-8160",
+    "website": "https://morton.philasd.org/",
+    "lastReviewed": "2026-11-28",
+    "added": "2026-11-28",
+    "notes": [
+      "Sunrise of Philadelphia runs a free after-school program inside Morton, and also offers before care and mini-break programming there. The City’s program locator lists it from 3:30 to 5:45 pm, Monday to Friday, for Morton students only.",
+      "Morton’s extracurricular page, last modified on December 6, 2023, names a Girls on the Run team that practiced on Tuesdays and Wednesdays, a cheer team and a chess club. They are listed here as school clubs; ask the office which run this year.",
+      "If you know a program that serves Morton and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
     "id": "new-foundations",
     "name": "New Foundations Charter School",
     "shortName": "New Foundations",
@@ -4282,5 +4402,93 @@
       "Key’s site doesn’t post a half-day schedule. Ask the office what time children leave on early-dismissal days and whether Sunrise runs on those days.",
       "If you know a program that serves Key and isn’t here, send it in and it goes on this page."
     ]
+  },
+  {
+    "id": "hostos",
+    "name": "Eugenio Maria de Hostos Charter School",
+    "shortName": "Hostos",
+    "aliases": [
+      "Eugenio Maria de Hostos",
+      "Hostos Charter",
+      "Hostos Charter School",
+      "de Hostos",
+      "Eugenio María de Hostos Charter School"
+    ],
+    "address": "6301 N 2nd St, Philadelphia, PA 19120",
+    "neighborhood": "Olney",
+    "grades": "K-8",
+    "dismissalNote": "Hostos’s site doesn’t post its daily dismissal time; on its early-dismissal days students leave at 1 pm",
+    "phone": "215-268-3102",
+    "website": "https://hostoscharter.org/",
+    "lastReviewed": "2026-12-01",
+    "added": "2026-12-01",
+    "notes": [
+      "Hostos is a charter school, part of CHP Schools, and keeps its own calendar, so its days off differ from the District’s. Its 2026–27 calendar closes school for Grito de Lares (September 21) and for a fall break of November 23 to 27, and the last day of school is June 4, 2027.",
+      "Hostos’s own site describes the Hostos After School Program, run with ASPIRA of PA inside the school: three hours a day, five days a week, at no cost to families. ASPIRA’s own page says it is accepting applications only from families whose children attend CHP Schools.",
+      "The school’s athletics site lists intramural after-school sports clubs by season, from flag football and cheer in the fall to indoor soccer in the winter (with Feliz Filadelfia and Street Soccer USA) and basketball, ultimate frisbee and jiu jitsu in the spring. A club runs only when at least 15 students sign up.",
+      "K–8 students are dismissed at 1 pm on parent conference days (March 11 and 12, 2027) and on the last day of school. Ask the office, or ASPIRA, whether the after-school program runs on those days.",
+      "If you know a program that serves Hostos and isn’t here, send it in and it goes on this page."
+    ],
+    "calendar": {
+      "source": {
+        "label": "Hostos 2026–27 academic calendar",
+        "url": "https://docs.google.com/document/d/e/2PACX-1vTpOD_kOviw8u3tziS7MCxp4X9_W6V5HlURyhL3ukUsU6aG64PnelJcrlzf4GBB1Pg7DcsN-7tl3HTy/pub?embedded=true"
+      },
+      "checked": "2026-12-01",
+      "lastDay": "2027-06-04",
+      "days": [
+        {
+          "date": "2026-09-07",
+          "name": "Labor Day"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Grito de Lares (observed)"
+        },
+        {
+          "date": "2026-10-05",
+          "name": "Staff professional learning"
+        },
+        {
+          "date": "2026-10-12",
+          "name": "Indigenous Peoples’ Day / Día de la Raza"
+        },
+        {
+          "date": "2026-11-23",
+          "end": "2026-11-27",
+          "name": "Fall break"
+        },
+        {
+          "date": "2026-12-21",
+          "end": "2027-01-06",
+          "name": "Winter break"
+        },
+        {
+          "date": "2027-01-18",
+          "name": "Martin Luther King Jr. Day"
+        },
+        {
+          "date": "2027-02-08",
+          "name": "Staff professional learning"
+        },
+        {
+          "date": "2027-02-15",
+          "name": "Presidents’ Day"
+        },
+        {
+          "date": "2027-03-26",
+          "end": "2027-04-02",
+          "name": "Spring break"
+        },
+        {
+          "date": "2027-04-12",
+          "name": "Staff professional learning"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Memorial Day"
+        }
+      ]
+    }
   }
 ]
