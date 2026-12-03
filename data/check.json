@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 461,
+    "pages": 462,
     "pagesNeedingABrowser": 91,
     "pagesNeedingAPerson": 21,
-    "links": 449,
+    "links": 450,
     "pickupLinks": 136,
     "pickupOnAStoredList": 114,
     "pickupFromAThirdPartyList": 0,
@@ -2879,6 +2879,12 @@
       "program": "forrest-clubs",
       "school": "forrest",
       "relation": "onsite",
+      "checked": "2026-11-27"
+    },
+    {
+      "program": "free-library-leap",
+      "school": "carnell",
+      "relation": "nearby",
       "checked": "2026-11-27"
     },
     {
@@ -6016,6 +6022,14 @@
       "how": "fetch",
       "programs": [
         "everland-homework-club"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://sites.google.com/philasd.org/carnell-counselor-corner/parent-resources/before-and-after-school",
+      "how": "fetch",
+      "programs": [
+        "free-library-leap"
       ],
       "lists": []
     },
