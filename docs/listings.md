@@ -223,7 +223,7 @@ and late August (rec centers post their listings).
 
 ### The scheduled runs
 
-Four scheduled tasks in the owner's Claude app do the research (scaling plan, Phase 4). None of them pushes to `main` or
+Five scheduled tasks in the owner's Claude app do the research (scaling plan, Phase 4; the camp run since December 2026). None of them pushes to `main` or
 to `live`, and none merges: each ends in a pull request with an evidence file, which the autopilot gate checks (see
 "The autopilot gate"). With the switch `on`, a clean one is merged at the next hourly merge and the site publishes;
 anything the gate holds waits for Josh on the Needs-you page. Each run checks itself first (`node scripts/gate.mjs
@@ -237,7 +237,8 @@ the live copy: a change to a prompt is made in the file by pull request, then pa
 | Task | When | What it does | Connectors it keeps | Prompt |
 |---|---|---|---|---|
 | The queue run | 5:41 am and 12:41 pm | Works `queue/open.json`: suggestions, proposed changes, notes and mail. Ends within a minute when the queue is empty | GitHub (Claude Code Remote) | [`queue-run.md`](runs/queue-run.md) |
-| Five schools a day | 3:23 am | Adds five schools, in the order parents asked | GitHub, Google Sheets | [`five-schools.md`](runs/five-schools.md) |
+| The camp run | Every night, 3:41 am | Re-reads the camps still on last summer, adds the sign-up dates camps announce (emailed to followers), and adds two to four new camps, free and low-cost ones first. Branches `camps-` | GitHub | [`camps.md`](runs/camps.md) |
+| The school run | Mondays and Thursdays, 3:23 am | Adds up to three schools someone is waiting for (`next-schools.mjs --wanted`: Josh's list, families' asks, schools a stored pickup list names); with none, it stops at once. Until December 2026 it was "five schools a day" | GitHub, Google Sheets | [`five-schools.md`](runs/five-schools.md) |
 | The weekly run | Mondays, 6:59 am | The link sweep and the What's new drafts | GitHub | [`weekly-run.md`](runs/weekly-run.md) |
 | The monthly check | The 1st, 8:53 am, after the free pre-read | Re-reads every listing, weekend block and summer camp, and the district calendar, starting from the pre-read | GitHub | [`monthly-check.md`](runs/monthly-check.md) |
 
@@ -468,7 +469,11 @@ and new values filled in, for the run to add the source, quote and how.
 `.github/workflows/autopilot.yml` runs on every pull request whose branch starts with `queue-`, `new-schools-`,
 `weekly-`, `monthly-check-` or `manager-edit-` (`branches` in `scripts/gate.config.json`), from this repository (never a
 fork) and from the account the runs use. Anything else is left alone, so a code pull request is never named with one of
-those starts: the gate would take it for a run's and comment. It runs the workflow file and the gate as they are on `main`: GitHub's test merge of the pull request is
+those starts: the gate would take it for a run's and comment. What starts it is `.github/workflows/gate-kick.yml`: on
+each such pull request being opened or pushed to, it asks for one run of `autopilot.yml` on `main` with the pull
+request's number (the same as Actions > Autopilot gate > Run workflow, "Check this pull request again"), and does
+nothing else. It used to start from `pull_request_target`, which GitHub blocks by default in public repositories since
+December 2, 2026; between then and the fix, run pull requests got no verdict. It runs the workflow file and the gate as they are on `main`: GitHub's test merge of the pull request is
 fetched as git objects and only the allowlisted data files are copied out of it, next to `main`'s code. Nothing else
 from the pull request is run. Then `scripts/gate.mjs`:
 

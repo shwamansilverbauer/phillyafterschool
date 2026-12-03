@@ -29,7 +29,8 @@ for (const [key, address] of want) {
   } catch (e) { missed.push(address + ' (' + e.message + ')'); }
   await new Promise(r => setTimeout(r, 250));
 }
-geo.checked = new Date().toISOString().slice(0, 10);
+// No run date is written: nothing reads one, and every run's pull request rewriting the same line made any two of them
+// conflict ("checked" stays as it was, for history).
 geo.places = Object.fromEntries(Object.entries(geo.places).sort(([a], [b]) => a.localeCompare(b)));
 fs.writeFileSync(file, JSON.stringify(geo, null, 1) + '\n');
 console.log(`${Object.keys(geo.places).length} places in data/geo.json.` + (missed.length ? ` Not found: ${missed.join('; ')}` : ''));

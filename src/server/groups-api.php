@@ -2948,7 +2948,7 @@ function owner_summary(string $today, string $clock, bool $force = false): array
 
   // Health.
   $lines = array();
-  $RUNS = array('queue-' => 'The queue run', 'new-schools-' => 'Five schools a day', 'weekly-' => 'The weekly run', 'monthly-check-' => 'The monthly check');
+  $RUNS = array('queue-' => 'The queue run', 'new-schools-' => 'The school run', 'camps-' => 'The camp run', 'weekly-' => 'The weekly run', 'monthly-check-' => 'The monthly check');
   foreach ($ctx['branches'] as $b) {
     $last = $rows('SELECT pr, created FROM ap_prs WHERE substr(branch, 1, ?) = ? ORDER BY created DESC LIMIT 1', array(strlen((string) $b), (string) $b));
     $name = isset($RUNS[$b]) ? $RUNS[$b] : $b;
