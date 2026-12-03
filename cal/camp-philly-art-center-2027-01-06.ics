@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-philly-art-center-2027-01-06@phillyafterschool.org
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Philly Art Center: Summer 2027 registration opens at
+  10 am
+DESCRIPTION:https://phillyartcenter.com/camps/summer-camps/?
+ utm_source=phillyafterschool.org&utm_medium=referral&utm_cam
+ paign=directory&utm_content=calendar\n\nFrom Philly After Sc
+ hool: https://phillyafterschool.org/
+URL:https://phillyartcenter.com/camps/summer-camps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Philly Art Center: Summer 2027 registration open
+ s at 10 am
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

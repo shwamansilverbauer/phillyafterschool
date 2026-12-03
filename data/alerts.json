@@ -2967,6 +2967,159 @@
       "button": "See the page"
     },
     {
+      "id": "campnews-arden-summer-camp-2026-12-01",
+      "kind": "update",
+      "date": "2026-12-01",
+      "sendOn": "2026-12-02",
+      "expires": "2026-12-04",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "arden-summer-camp"
+      ],
+      "when": "Update",
+      "title": "Arden Drama School",
+      "text": "Summer 2027 is posted: ten weeks from June 21, $460 a week.",
+      "url": "https://phillyafterschool.org/programs/arden-drama-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp"
+    },
+    {
+      "id": "campnews-camp-schuylkill-2026-12-01",
+      "kind": "update",
+      "date": "2026-12-01",
+      "sendOn": "2026-12-02",
+      "expires": "2026-12-04",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-schuylkill"
+      ],
+      "when": "Update",
+      "title": "Camp Schuylkill at the Schuylkill Center",
+      "text": "Summer 2027 prices are posted: $500 a week.",
+      "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp"
+    },
+    {
+      "id": "campnews-lavner-tech-camp-upenn-2026-12-01",
+      "kind": "update",
+      "date": "2026-12-01",
+      "sendOn": "2026-12-02",
+      "expires": "2026-12-04",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "lavner-tech-camp-upenn"
+      ],
+      "when": "Update",
+      "title": "Camp Tech Revolution at UPenn (Lavner)",
+      "text": "Summer 2027 is posted.",
+      "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp"
+    },
+    {
+      "id": "campnews-morris-arboretum-camp-2026-12-01",
+      "kind": "update",
+      "date": "2026-12-01",
+      "sendOn": "2026-12-02",
+      "expires": "2026-12-04",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "morris-arboretum-camp"
+      ],
+      "when": "Update",
+      "title": "Nature Explorers at Morris Arboretum & Gardens",
+      "text": "Summer 2027 is posted: six weeks from June 28, $385 a week.",
+      "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp"
+    },
+    {
+      "id": "campnews-philly-art-center-2026-12-01",
+      "kind": "update",
+      "date": "2026-12-01",
+      "sendOn": "2026-12-02",
+      "expires": "2026-12-04",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-art-center"
+      ],
+      "when": "Update",
+      "title": "Philly Art Center",
+      "text": "Summer 2027 sign-ups open January 6.",
+      "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp"
+    },
+    {
+      "id": "news-butchers-sew-shop-2026-12-01",
+      "kind": "update",
+      "part": "after",
+      "date": "2026-12-01",
+      "sendOn": "2026-12-02",
+      "expires": "2026-12-04",
+      "schools": [],
+      "programs": [
+        "butchers-sew-shop"
+      ],
+      "when": "Update",
+      "title": "Butcher’s Sew Shop Junior",
+      "text": "Butcher’s Sew Shop now lists pickup from Independence Charter School on Mondays, and Southwark pickup is now Wednesdays and Fridays only. Winter session prices are $488 to $671 per weekday.",
+      "url": "https://phillyafterschool.org/programs/butchers-sew-shop/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing"
+    },
+    {
+      "id": "news-equilibrium-dance-academy-2026-12-01",
+      "kind": "update",
+      "part": "weekend",
+      "date": "2026-12-01",
+      "sendOn": "2026-12-02",
+      "expires": "2026-12-04",
+      "schools": [],
+      "programs": [
+        "equilibrium-dance-academy"
+      ],
+      "when": "Update",
+      "title": "Equilibrium Dance Academy",
+      "text": "Equilibrium Dance Academy has closed registration for its 2026–27 season and says to check back for summer classes.",
+      "url": "https://phillyafterschool.org/programs/equilibrium-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing"
+    },
+    {
+      "id": "news-flips-4-kidz-2026-12-01",
+      "kind": "update",
+      "part": "weekend",
+      "date": "2026-12-01",
+      "sendOn": "2026-12-02",
+      "expires": "2026-12-04",
+      "schools": [],
+      "programs": [
+        "flips-4-kidz"
+      ],
+      "when": "Update",
+      "title": "Flips 4 Kidz",
+      "text": "The Saturday 9:50 am class for ages 3–4 is no longer listed in the fall 2 session, and the other Saturday classes show as fully booked.",
+      "url": "https://phillyafterschool.org/programs/flips-4-kidz/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing"
+    },
+    {
+      "id": "news-queen-and-rook-2026-12-01",
+      "kind": "update",
+      "part": "after",
+      "date": "2026-12-01",
+      "sendOn": "2026-12-02",
+      "expires": "2026-12-04",
+      "schools": [],
+      "programs": [
+        "queen-and-rook"
+      ],
+      "when": "Update",
+      "title": "Queen & Rook Game Cafe",
+      "text": "Queen & Rook’s afterschool price went from $51 to $53 a day for Winter and Spring 2027 (January to June), and sign-ups are open now.",
+      "url": "https://phillyafterschool.org/programs/queen-and-rook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing"
+    },
+    {
       "id": "reg-fitness-alive-south-philly-2026-12-03",
       "schools": [],
       "programs": [
@@ -3626,6 +3779,55 @@
       "text": "From GLA Southwest’s own calendar. No listed program has posted a camp for it yet.",
       "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "campreg-lavner-tech-camp-upenn-2026-12-15",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "lavner-tech-camp-upenn"
+      ],
+      "title": "Camp Tech Revolution at UPenn (Lavner)",
+      "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "register",
+      "date": "2026-12-15",
+      "sendOn": "2026-12-13",
+      "when": "Tuesday, December 15",
+      "text": "Last day to save $75 on a second week and $200 on each later week."
+    },
+    {
+      "id": "campreg-lavner-tech-camp-upenn-2026-12-15-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "lavner-tech-camp-upenn"
+      ],
+      "title": "Camp Tech Revolution at UPenn (Lavner)",
+      "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "today",
+      "date": "2026-12-15",
+      "sendOn": "2026-12-15",
+      "when": "Today, Tuesday, December 15",
+      "text": "Last day to save $75 on a second week and $200 on each later week."
+    },
+    {
+      "id": "campreg-lavner-tech-camp-upenn-2026-12-15-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "lavner-tech-camp-upenn"
+      ],
+      "title": "Camp Tech Revolution at UPenn (Lavner)",
+      "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "soon",
+      "date": "2026-12-15",
+      "sendOn": "2026-12-14",
+      "expires": "2026-12-14",
+      "when": "Tomorrow, Tuesday, December 15",
+      "text": "Last day to save $75 on a second week and $200 on each later week."
     },
     {
       "id": "reg-fleisher-art-memorial-2026-12-18",
@@ -4574,6 +4776,38 @@
       "text": "Summer camp registration opens."
     },
     {
+      "id": "campreg-camp-schuylkill-2027-01-04",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-schuylkill"
+      ],
+      "title": "Camp Schuylkill at the Schuylkill Center",
+      "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "kind": "register",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-03",
+      "when": "Monday, January 4",
+      "text": "Registration opens to the public."
+    },
+    {
+      "id": "campreg-camp-schuylkill-2027-01-04-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-schuylkill"
+      ],
+      "title": "Camp Schuylkill at the Schuylkill Center",
+      "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "kind": "today",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-04",
+      "when": "Today, Monday, January 4",
+      "text": "Registration opens to the public."
+    },
+    {
       "id": "off-byers-2027-01-04",
       "kind": "dayoff",
       "date": "2027-01-04",
@@ -4617,6 +4851,55 @@
       "text": "From Independence Charter’s own calendar. One listed program has posted a camp: The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/independence-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Independence Charter’s week"
+    },
+    {
+      "id": "campreg-philly-art-center-2027-01-06",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-art-center"
+      ],
+      "title": "Philly Art Center",
+      "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "kind": "register",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-03",
+      "when": "Wednesday, January 6",
+      "text": "Summer 2027 registration opens at 10 am."
+    },
+    {
+      "id": "campreg-philly-art-center-2027-01-06-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-art-center"
+      ],
+      "title": "Philly Art Center",
+      "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "kind": "today",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-06",
+      "when": "Today, Wednesday, January 6",
+      "text": "Summer 2027 registration opens at 10 am."
+    },
+    {
+      "id": "campreg-philly-art-center-2027-01-06-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-art-center"
+      ],
+      "title": "Philly Art Center",
+      "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "kind": "soon",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-05",
+      "expires": "2027-01-05",
+      "when": "Tomorrow, Wednesday, January 6",
+      "text": "Summer 2027 registration opens at 10 am."
     },
     {
       "id": "campreg-ymca-day-camps-2027-01-06",
@@ -4914,6 +5197,55 @@
       "text": "From New Foundations’s own calendar. 8 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See New Foundations’s week"
+    },
+    {
+      "id": "reg-the-philadelphia-school-2027-01-17",
+      "schools": [],
+      "programs": [
+        "the-philadelphia-school"
+      ],
+      "part": "off",
+      "title": "Camp TPS at The Philadelphia School",
+      "url": "https://phillyafterschool.org/programs/the-philadelphia-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "kind": "register",
+      "date": "2027-01-17",
+      "sendOn": "2027-01-10",
+      "when": "Sunday, January 17",
+      "text": "Camp TPS: last day to register for Spring Break Camp (March 22–26)."
+    },
+    {
+      "id": "reg-the-philadelphia-school-2027-01-17-day",
+      "schools": [],
+      "programs": [
+        "the-philadelphia-school"
+      ],
+      "part": "off",
+      "title": "Camp TPS at The Philadelphia School",
+      "url": "https://phillyafterschool.org/programs/the-philadelphia-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "kind": "today",
+      "date": "2027-01-17",
+      "sendOn": "2027-01-17",
+      "when": "Today, Sunday, January 17",
+      "text": "Camp TPS: last day to register for Spring Break Camp (March 22–26)."
+    },
+    {
+      "id": "reg-the-philadelphia-school-2027-01-17-eve",
+      "schools": [],
+      "programs": [
+        "the-philadelphia-school"
+      ],
+      "part": "off",
+      "title": "Camp TPS at The Philadelphia School",
+      "url": "https://phillyafterschool.org/programs/the-philadelphia-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "kind": "soon",
+      "date": "2027-01-17",
+      "sendOn": "2027-01-16",
+      "expires": "2027-01-16",
+      "when": "Tomorrow, Sunday, January 17",
+      "text": "Camp TPS: last day to register for Spring Break Camp (March 22–26)."
     },
     {
       "id": "camp-arden-drama-school-2027-01-18",
@@ -5494,6 +5826,153 @@
       "text": "Member registration for summer 2027 opens at 9 am."
     },
     {
+      "id": "campreg-morris-arboretum-camp-2027-01-26",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "morris-arboretum-camp"
+      ],
+      "title": "Nature Explorers at Morris Arboretum & Gardens",
+      "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "register",
+      "date": "2027-01-26",
+      "sendOn": "2027-01-24",
+      "when": "Tuesday, January 26",
+      "text": "Registration opens for Premier members at 12 pm."
+    },
+    {
+      "id": "campreg-morris-arboretum-camp-2027-01-26-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "morris-arboretum-camp"
+      ],
+      "title": "Nature Explorers at Morris Arboretum & Gardens",
+      "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "today",
+      "date": "2027-01-26",
+      "sendOn": "2027-01-26",
+      "when": "Today, Tuesday, January 26",
+      "text": "Registration opens for Premier members at 12 pm."
+    },
+    {
+      "id": "campreg-morris-arboretum-camp-2027-01-26-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "morris-arboretum-camp"
+      ],
+      "title": "Nature Explorers at Morris Arboretum & Gardens",
+      "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "soon",
+      "date": "2027-01-26",
+      "sendOn": "2027-01-25",
+      "expires": "2027-01-25",
+      "when": "Tomorrow, Tuesday, January 26",
+      "text": "Registration opens for Premier members at 12 pm."
+    },
+    {
+      "id": "campreg-morris-arboretum-camp-2027-01-27",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "morris-arboretum-camp"
+      ],
+      "title": "Nature Explorers at Morris Arboretum & Gardens",
+      "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "register",
+      "date": "2027-01-27",
+      "sendOn": "2027-01-24",
+      "when": "Wednesday, January 27",
+      "text": "Registration opens for members with a youth add-on at 12 pm."
+    },
+    {
+      "id": "campreg-morris-arboretum-camp-2027-01-27-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "morris-arboretum-camp"
+      ],
+      "title": "Nature Explorers at Morris Arboretum & Gardens",
+      "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "today",
+      "date": "2027-01-27",
+      "sendOn": "2027-01-27",
+      "when": "Today, Wednesday, January 27",
+      "text": "Registration opens for members with a youth add-on at 12 pm."
+    },
+    {
+      "id": "campreg-morris-arboretum-camp-2027-01-27-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "morris-arboretum-camp"
+      ],
+      "title": "Nature Explorers at Morris Arboretum & Gardens",
+      "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "soon",
+      "date": "2027-01-27",
+      "sendOn": "2027-01-26",
+      "expires": "2027-01-26",
+      "when": "Tomorrow, Wednesday, January 27",
+      "text": "Registration opens for members with a youth add-on at 12 pm."
+    },
+    {
+      "id": "campreg-morris-arboretum-camp-2027-01-28",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "morris-arboretum-camp"
+      ],
+      "title": "Nature Explorers at Morris Arboretum & Gardens",
+      "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "register",
+      "date": "2027-01-28",
+      "sendOn": "2027-01-24",
+      "when": "Thursday, January 28",
+      "text": "General registration opens at 12 pm."
+    },
+    {
+      "id": "campreg-morris-arboretum-camp-2027-01-28-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "morris-arboretum-camp"
+      ],
+      "title": "Nature Explorers at Morris Arboretum & Gardens",
+      "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "today",
+      "date": "2027-01-28",
+      "sendOn": "2027-01-28",
+      "when": "Today, Thursday, January 28",
+      "text": "General registration opens at 12 pm."
+    },
+    {
+      "id": "campreg-morris-arboretum-camp-2027-01-28-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "morris-arboretum-camp"
+      ],
+      "title": "Nature Explorers at Morris Arboretum & Gardens",
+      "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "kind": "soon",
+      "date": "2027-01-28",
+      "sendOn": "2027-01-27",
+      "expires": "2027-01-27",
+      "when": "Tomorrow, Thursday, January 28",
+      "text": "General registration opens at 12 pm."
+    },
+    {
       "id": "camp-butchers-sew-shop-2027-01-29",
       "kind": "camp",
       "part": "off",
@@ -5725,6 +6204,55 @@
       "expires": "2027-01-28",
       "when": "Tomorrow, Friday, January 29",
       "text": "Spring 2027 courses: registration deadline."
+    },
+    {
+      "id": "campreg-camp-schuylkill-2027-01-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-schuylkill"
+      ],
+      "title": "Camp Schuylkill at the Schuylkill Center",
+      "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "kind": "register",
+      "date": "2027-01-31",
+      "sendOn": "2027-01-24",
+      "when": "Sunday, January 31",
+      "text": "Last day for the 5% early-bird discount."
+    },
+    {
+      "id": "campreg-camp-schuylkill-2027-01-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-schuylkill"
+      ],
+      "title": "Camp Schuylkill at the Schuylkill Center",
+      "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "kind": "today",
+      "date": "2027-01-31",
+      "sendOn": "2027-01-31",
+      "when": "Today, Sunday, January 31",
+      "text": "Last day for the 5% early-bird discount."
+    },
+    {
+      "id": "campreg-camp-schuylkill-2027-01-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-schuylkill"
+      ],
+      "title": "Camp Schuylkill at the Schuylkill Center",
+      "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "kind": "soon",
+      "date": "2027-01-31",
+      "sendOn": "2027-01-30",
+      "expires": "2027-01-30",
+      "when": "Tomorrow, Sunday, January 31",
+      "text": "Last day for the 5% early-bird discount."
     },
     {
       "id": "campreg-awbury-adventures-2027-02-01",

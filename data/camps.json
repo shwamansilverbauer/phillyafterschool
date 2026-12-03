@@ -35,13 +35,26 @@
           "url": "https://phillyartcenter.com/camps/summer-camps/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://phillyartcenter.com/camps/summer-camps/",
         "how": "fetch",
         "look": "The “By-the-week” date line is near the top and prices are in the “Weekly Rates” list on the same page. Sign-up buttons go to Captyn.",
         "notes": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only."
-      }
+      },
+      "signup": "Summer 2027 registration opens January 6, 2027 at 10 am; more information is due December 28.",
+      "dates": [
+        {
+          "date": "2027-01-06",
+          "label": "Summer 2027 registration opens at 10 am"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-01",
+          "text": "Summer 2027 sign-ups open January 6."
+        }
+      ]
     },
     {
       "id": "fleisher-art-memorial-camp",
@@ -112,7 +125,7 @@
           "url": "https://misterjohnsmusic.com/summer-camp/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://misterjohnsmusic.com/summer-camp/",
         "how": "fetch",
@@ -244,13 +257,14 @@
           "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP",
         "how": "browser",
         "look": "Hours, price, aftercare and discounts are in the product description. The week dates are in the product’s option picker, which a plain fetch does not return.",
         "notes": "The camp is sold on a separate store site, not the cafe’s own. The week dates sit in the product’s option picker, which a headless browser reads (2026-11-01) and a plain fetch does not."
-      }
+      },
+      "signup": "The cafe’s youth programs page says the summer 2027 sign-up link is coming in January."
     },
     {
       "id": "parks-and-rec-camps",
@@ -276,7 +290,7 @@
           "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
         "how": "fetch",
@@ -311,7 +325,7 @@
           "url": "https://theatrehorizon.org/summer-drama-camp/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://theatrehorizon.org/summer-drama-camp/",
         "how": "browser",
@@ -389,7 +403,7 @@
           "url": "https://www.theclaystudio.org/camp-policies"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.theclaystudio.org/camp-policies",
         "how": "browser",
@@ -431,7 +445,7 @@
           "url": "https://pafa-museum.coursestorm.com/category/summer-camp-2027"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.pafa.org/education/center-for-art-education/youth-and-family/summer-art-camps",
         "how": "fetch",
@@ -542,12 +556,12 @@
       "ages": "Grades 1–8",
       "ageMin": 6,
       "ageMax": 13,
-      "season": 2026,
-      "weeks": "June 22 to August 21, 2026. Grades 1–5 studios run July 6 to August 21.",
+      "season": 2027,
+      "weeks": "June 14 to August 27, 2027. Grades 1–5 camps run June 21 to August 27; grades 6–8 masterclasses start June 14 and studios run June 28 to August 20.",
       "hours": "9:30 am to 4:30 pm for grades 1–5; 10 am to 5 pm for grades 6–8",
-      "cost": "$400 to $450 for a one-week session; $800 for two weeks; $90 for a single day",
-      "weekly": 400,
-      "aid": "$50 off a session for signing up by March 1. Scholarships by application.",
+      "cost": "$460 for a one-week camp, $820 for two weeks; a four-day studio week for grades 6–8 is $360, and a single masterclass day $95",
+      "weekly": 460,
+      "aid": "Financial aid and scholarships by application.",
       "address": "40 N 2nd St",
       "neighborhoods": [
         "Old City"
@@ -566,13 +580,20 @@
           "url": "https://ardentheatre.org/wp-content/uploads/2026/02/FY27_Summer-Camp-Kids-Digital-Brochure-compressed.pdf"
         }
       ],
-      "checked": "2026-10-07",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://ardentheatre.org/arden-drama-school",
         "how": "browser",
-        "look": "Dates, hours and prices sit in the kids summer camp brochure, a PDF linked from the summer section of the Arden Drama School page.",
-        "notes": "The page itself comes back with no camp details through a plain fetch, and the brochure’s address changes each year."
-      }
+        "look": "The Summer Camp 2027 section of the Arden Drama School page lists each camp’s dates, hours and prices by grade band.",
+        "notes": "Through 2026 the details sat in a PDF brochure; for 2027 they are in the page itself (a plain fetch of the address with a trailing slash returns them)."
+      },
+      "extended": "Grades 1–5: 8 to 9:30 am and 4:30 to 6 pm. Grades 6–8: 8 to 10 am and 5 to 6 pm.",
+      "updates": [
+        {
+          "date": "2026-12-01",
+          "text": "Summer 2027 is posted: ten weeks from June 21, $460 a week."
+        }
+      ]
     },
     {
       "id": "camp-walnut",
@@ -648,7 +669,7 @@
           "url": "https://macguffintf.com/camps/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://macguffintf.com/camps/",
         "how": "fetch",
@@ -656,10 +677,6 @@
       },
       "weekly": 450,
       "dates": [
-        {
-          "date": "2026-11-30",
-          "label": "Last day for $75 off the teen Musical Theatre Camp and $50 off the one-week teen camps"
-        },
         {
           "date": "2026-12-01",
           "label": "Registration opens for the one-week Youth Musical Theatre Camps (ages 7–10/11)"
@@ -755,7 +772,7 @@
       "phone": "215-551-7000",
       "website": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
       "price": "paid",
-      "signup": "Registration for the 2027 camps opens December 1, 2026.",
+      "signup": "Registration for the 2027 camps opened December 1, 2026.",
       "program": "school-of-philadelphia-ballet",
       "sources": [
         {
@@ -763,7 +780,7 @@
           "url": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
         "how": "fetch",
@@ -776,7 +793,6 @@
           "label": "Registration opens for the 2027 summer dance camps"
         }
       ],
-      "note": "The page misprints the fourth camp’s end date as “July 13”; we take it as Friday, August 13.",
       "updates": [
         {
           "date": "2026-11-01",
@@ -845,7 +861,7 @@
           "url": "https://philadelphiadanceacademy.com/summer-program/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://philadelphiadanceacademy.com/summer-program/",
         "how": "fetch",
@@ -924,7 +940,7 @@
           "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
         "how": "fetch",
@@ -963,7 +979,7 @@
           "url": "https://www.phieldhouse.com/youth/summer-camp/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.phieldhouse.com/youth/summer-camp/",
         "how": "fetch",
@@ -1003,7 +1019,7 @@
           "url": "https://awbury.org/summer-camp/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://awbury.org/summer-camp/",
         "how": "fetch",
@@ -1034,10 +1050,10 @@
       "season": 2027,
       "weeks": "June 21 to August 13, 2027",
       "hours": "9 am to 3:30 pm, with a half-day option for ages 4–5",
-      "extended": "Before care 8 to 9 am, $55 a week. After care 3:30 to 6 pm, $110 a week.",
-      "cost": "$475 a week for ages 4–9; $525 for ages 10–11; $585 for ages 12–13",
-      "weekly": 475,
-      "aid": "Takes the $200 Youth Access to Opportunity Grant and the Child Care Works subsidy.",
+      "extended": "Before care 8 to 9 am, $75 a week. After care 3:30 to 6 pm, $125 a week.",
+      "cost": "$500 a week for ages 4–9 ($375 for the half day for ages 4–5); $550 for ages 10–11; $610 for ages 12–13",
+      "weekly": 500,
+      "aid": "Takes the $600 Youth Access to Opportunity Grant and the Child Care Works subsidy.",
       "address": "8480 Hagy’s Mill Rd",
       "neighborhoods": [
         "Roxborough"
@@ -1045,8 +1061,7 @@
       "phone": "215-482-7300",
       "website": "https://schuylkillcenter.org/education/camp-schuylkill/",
       "price": "paid",
-      "signup": "Registration for 2027 wasn’t open yet when we checked.",
-      "note": "The dates are for 2027, but the prices may still be last summer’s.",
+      "signup": "Registration opened to members on November 23, 2026 and opens to the public on January 4, 2027. 5% off for registering through January 31.",
       "program": "schuylkill-center",
       "sources": [
         {
@@ -1054,12 +1069,28 @@
           "url": "https://schuylkillcenter.org/education/camp-schuylkill/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://schuylkillcenter.org/education/camp-schuylkill/",
         "how": "fetch",
         "look": "The season dates sit at the top of the Camp Schuylkill page and the prices are listed per age group lower down."
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-04",
+          "label": "Registration opens to the public"
+        },
+        {
+          "date": "2027-01-31",
+          "label": "Last day for the 5% early-bird discount"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-01",
+          "text": "Summer 2027 prices are posted: $500 a week."
+        }
+      ]
     },
     {
       "id": "morris-arboretum-camp",
@@ -1071,12 +1102,12 @@
       "ages": "Ages 4–10, in two groups",
       "ageMin": 4,
       "ageMax": 10,
-      "season": 2026,
-      "weeks": "June 29 to August 7, 2026, in six weekly sessions",
+      "season": 2027,
+      "weeks": "June 28 to August 6, 2027, in six weekly sessions; no camp July 5",
       "hours": "9 am to 3 pm",
       "extended": "None. The arboretum says it can’t offer before or after care.",
-      "cost": "$370 a week ($340 for members); the four-day July 4 week is $330 ($300 for members)",
-      "weekly": 370,
+      "cost": "$385 a week ($350 for members)",
+      "weekly": 385,
       "aid": "A limited amount of financial aid, first come, for families with need.",
       "address": "100 E Northwestern Ave",
       "neighborhoods": [
@@ -1091,13 +1122,33 @@
           "url": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
         "how": "fetch",
         "look": "Session dates, member and non-member prices, hours and age groups are all in the body text of the summer camp page."
       },
-      "signup": "The page says registration opens in January, with each child limited to three weeks at first and a waitlist from January 30; it doesn’t say which year."
+      "signup": "Registration opens January 26, 2027 at 12 pm for Premier members, January 27 for members with a youth add-on and January 28 for everyone. Each child is limited to three weeks at first, with a waitlist from January 30.",
+      "dates": [
+        {
+          "date": "2027-01-26",
+          "label": "Registration opens for Premier members at 12 pm"
+        },
+        {
+          "date": "2027-01-27",
+          "label": "Registration opens for members with a youth add-on at 12 pm"
+        },
+        {
+          "date": "2027-01-28",
+          "label": "General registration opens at 12 pm"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-01",
+          "text": "Summer 2027 is posted: six weeks from June 28, $385 a week."
+        }
+      ]
     },
     {
       "id": "circus-arts-camp",
@@ -1129,7 +1180,7 @@
           "url": "https://phillycircus.com/camp/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://phillycircus.com/camp/",
         "how": "browser",
@@ -1242,7 +1293,7 @@
           "url": "https://tallerpr.org/education/summer-camp/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://tallerpr.org/education/summer-camp/",
         "how": "fetch",
@@ -1386,7 +1437,7 @@
           "url": "https://www.phila.gov/2026-05-08-register-now-make-this-summer-unforgettable-with-summer-achievers-summer-camp-at-edey-schools-2/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.phila.gov/programs/extended-day-extended-year/",
         "how": "fetch",
@@ -1424,7 +1475,7 @@
           "url": "https://allenslane.org/summer-camp/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://allenslane.org/summer-camp/",
         "how": "browser",
@@ -1503,7 +1554,7 @@
           "url": "https://www.yesandcamp.org/summer-camps"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.yesandcamp.org/summer-camps",
         "how": "browser",
@@ -1572,7 +1623,7 @@
           "url": "https://www.sawubonacreativityproject.org/campinformationandschedules"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.sawubonacreativityproject.org/campinformationandschedules",
         "how": "browser",
@@ -1611,7 +1662,7 @@
           "url": "https://zoomdance.com/camps/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://zoomdance.com/camps/",
         "how": "browser",
@@ -1731,7 +1782,7 @@
           "url": "https://www.skatethefoundry.com/camp/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.skatethefoundry.com/camp/",
         "how": "browser",
@@ -1756,28 +1807,45 @@
       "ages": "Ages 6–14",
       "ageMin": 6,
       "ageMax": 14,
-      "season": 2026,
-      "extended": "Early arrival 8 to 9 am and an extended day 3 to 5:45 pm are add-ons.",
+      "season": 2027,
+      "extended": "Early arrival 8 to 9 am, $10 a day; extended day 3 to 5:45 pm, $28 a day.",
       "address": "235 S 33rd St (University of Pennsylvania)",
       "neighborhoods": [
         "University City"
       ],
       "phone": "888-854-2267",
       "website": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
-      "note": "Dates and prices weren’t on the page we read. The address for its St. Peter’s School location now leads to this UPenn page.",
+      "note": "The address for its St. Peter’s School location now leads to this UPenn page.",
       "sources": [
         {
           "label": "Camp Tech Revolution at UPenn (Lavner)",
           "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
         "how": "browser",
-        "look": "The location page describes the camp and its address. Weeks and prices are in the enrollment system behind “Enroll Now”.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
-      }
+        "look": "The location page lists the 2027 dates, hours, add-on prices and each camp’s weekly price under “Sign Up For Weekly Camps!”.",
+        "notes": "Read in a browser on 2026-12-01; the prices are next to each camp name in the weekly list."
+      },
+      "weeks": "June 14 to August 13, 2027; no camp June 18 or July 5",
+      "hours": "9 am to 3 pm",
+      "cost": "$639 to $999 a week, depending on the camp",
+      "price": "paid",
+      "signup": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that.",
+      "dates": [
+        {
+          "date": "2026-12-15",
+          "label": "Last day to save $75 on a second week and $200 on each later week"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-01",
+          "text": "Summer 2027 is posted."
+        }
+      ]
     },
     {
       "id": "philly-rock-gym-camps",
@@ -1893,7 +1961,7 @@
           "url": "https://www.phillypack.org/contact-us/"
         }
       ],
-      "checked": "2026-11-05",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.phillypack.org/summer-camp/",
         "how": "fetch",
@@ -1962,10 +2030,6 @@
       "note": "The weeks of June 14 and July 6 are four days at a reduced rate. Prices are for the day, sports and STEAM camps; the extended-day page shows two sets of Club OT rates and the higher set is taken as current.",
       "dates": [
         {
-          "date": "2026-11-16",
-          "label": "Summer 2027 enrollment opens, with early-bird savings ($645 a week until February 1)"
-        },
-        {
           "date": "2027-02-01",
           "label": "Last day of early-bird tuition ($645 a week; $695 after)"
         }
@@ -1999,7 +2063,7 @@
           "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp",
         "how": "browser",
@@ -2051,7 +2115,7 @@
           "url": "https://www.futurestars.com/"
         }
       ],
-      "checked": "2026-11-01",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
         "how": "browser",
@@ -2095,7 +2159,7 @@
           "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates"
         }
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
         "how": "browser",
@@ -2133,7 +2197,7 @@
           "url": "https://stempreparatory.org/programs"
         }
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://stempreparatory.org/programs",
         "how": "browser",
@@ -2177,7 +2241,7 @@
           "url": "https://nerdstreet.com/venues/localhost-in-philly"
         }
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-01",
       "check": {
         "url": "https://nerdstreet.com/series/camp-nerd-street-video-game-and-esports-summer-camp",
         "how": "browser",

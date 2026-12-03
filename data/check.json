@@ -1,8 +1,8 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 460,
-    "pagesNeedingABrowser": 90,
+    "pages": 461,
+    "pagesNeedingABrowser": 91,
     "pagesNeedingAPerson": 21,
     "links": 449,
     "pickupLinks": 136,
@@ -148,54 +148,6 @@
       "checked": "2026-10-05"
     },
     {
-      "program": "butchers-sew-shop",
-      "school": "coppin",
-      "relation": "pickup",
-      "checked": "2026-10-06",
-      "basis": "list",
-      "list": {
-        "read": "2026-10-06",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "butchers-sew-shop",
-      "school": "mccall",
-      "relation": "pickup",
-      "checked": "2026-10-06",
-      "basis": "list",
-      "list": {
-        "read": "2026-10-06",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "butchers-sew-shop",
-      "school": "meredith",
-      "relation": "pickup",
-      "checked": "2026-10-06",
-      "basis": "list",
-      "list": {
-        "read": "2026-10-06",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "butchers-sew-shop",
-      "school": "nebinger",
-      "relation": "pickup",
-      "checked": "2026-10-06",
-      "basis": "list",
-      "list": {
-        "read": "2026-10-06",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
       "program": "free-library-leap",
       "school": "vare-washington",
       "relation": "nearby",
@@ -209,7 +161,7 @@
       "basis": "list",
       "list": {
         "where": "2100 Chestnut St",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -231,18 +183,6 @@
       "school": "columbus-charter",
       "relation": "nearby",
       "checked": "2026-10-10"
-    },
-    {
-      "program": "butchers-sew-shop",
-      "school": "southwark",
-      "relation": "pickup",
-      "checked": "2026-10-10",
-      "basis": "list",
-      "list": {
-        "read": "2026-10-06",
-        "how": "fetch",
-        "by": "provider"
-      }
     },
     {
       "program": "free-library-leap",
@@ -324,7 +264,7 @@
       "basis": "list",
       "list": {
         "where": "2401 Washington Avenue",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -343,73 +283,8 @@
       "checked": "2026-10-26",
       "basis": "list",
       "list": {
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "beehive-at-bok",
-      "school": "coppin",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Beehive @ Bok, 2026-2027",
-        "read": "2026-11-10",
-        "how": "browser",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "beehive-at-bok",
-      "school": "kirkbride",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Beehive @ Bok, 2026-2027",
-        "read": "2026-11-10",
-        "how": "browser",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "beehive-at-bok",
-      "school": "nebinger",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Beehive @ Bok, 2026-2027",
-        "read": "2026-11-10",
-        "how": "browser",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "beehive-at-bok",
-      "school": "southwark",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Beehive @ Bok, 2026-2027",
-        "read": "2026-11-10",
-        "how": "browser",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "beehive-at-bok",
-      "school": "vare-washington",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Beehive @ Bok, 2026-2027",
-        "read": "2026-11-10",
-        "how": "browser",
         "by": "provider"
       }
     },
@@ -435,7 +310,7 @@
       "basis": "list",
       "list": {
         "where": "Queen Village, 615 S 3rd St",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -448,7 +323,7 @@
       "basis": "list",
       "list": {
         "where": "Queen Village, 615 S 3rd St",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -461,7 +336,7 @@
       "basis": "list",
       "list": {
         "where": "Queen Village, 615 S 3rd St",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -614,48 +489,12 @@
     },
     {
       "program": "kids-on-12th",
-      "school": "coppin",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "kids-on-12th",
       "school": "greenfield",
       "relation": "pickup",
       "checked": "2026-11-01",
       "basis": "list",
       "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "kids-on-12th",
-      "school": "independence-charter",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "kids-on-12th",
-      "school": "mccall",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -674,7 +513,7 @@
       "basis": "list",
       "list": {
         "where": "2401 Washington Avenue",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -687,7 +526,7 @@
       "basis": "list",
       "list": {
         "where": "2401 Washington Avenue",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -700,7 +539,7 @@
       "basis": "list",
       "list": {
         "where": "2401 Washington Avenue",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -755,72 +594,12 @@
     },
     {
       "program": "mister-johns-music",
-      "school": "columbus-charter",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "mister-johns-music",
-      "school": "coppin",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "mister-johns-music",
       "school": "independence-charter",
       "relation": "pickup",
       "checked": "2026-11-01",
       "basis": "list",
       "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "mister-johns-music",
-      "school": "mccall",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "mister-johns-music",
-      "school": "meredith",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "mister-johns-music",
-      "school": "nebinger",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -832,19 +611,7 @@
       "checked": "2026-11-01",
       "basis": "list",
       "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "mister-johns-music",
-      "school": "vare-washington",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -857,7 +624,7 @@
       "basis": "list",
       "list": {
         "where": "2100 Chestnut St",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -870,46 +637,7 @@
       "basis": "list",
       "list": {
         "where": "2100 Chestnut St",
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "movemakers",
-      "school": "mccall",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "812 Chestnut St",
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "movemakers",
-      "school": "meredith",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "812 Chestnut St",
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "movemakers",
-      "school": "nebinger",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "812 Chestnut St",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -933,137 +661,10 @@
       "checked": "2026-11-01"
     },
     {
-      "program": "old-pine",
-      "school": "mccall",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "old-pine",
-      "school": "meredith",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "old-pine",
-      "school": "nebinger",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
       "program": "philadelphia-dance-academy",
       "school": "mccall",
       "relation": "nearby",
       "checked": "2026-11-01"
-    },
-    {
-      "program": "philly-art-center-qv",
-      "school": "coppin",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Queen Village Pickup Schools",
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "philly-art-center-qv",
-      "school": "independence-charter",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Queen Village Pickup Schools",
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "philly-art-center-qv",
-      "school": "mccall",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Queen Village Pickup Schools",
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "philly-art-center-qv",
-      "school": "meredith",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Queen Village Pickup Schools",
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "philly-art-center-qv",
-      "school": "nebinger",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Queen Village Pickup Schools",
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "philly-art-center-qv",
-      "school": "southwark",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Queen Village Pickup Schools",
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "philly-art-center-qv",
-      "school": "vare-washington",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "where": "Queen Village Pickup Schools",
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
     },
     {
       "program": "philly-inmovement",
@@ -1151,42 +752,6 @@
       "basis": "list",
       "list": {
         "where": "Bok, 1901 S 9th St",
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "settlement-kaleidoscope-plus",
-      "school": "mccall",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "settlement-kaleidoscope-plus",
-      "school": "meredith",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-01",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "settlement-kaleidoscope-plus",
-      "school": "nebinger",
-      "relation": "pickup",
-      "checked": "2026-11-01",
-      "basis": "list",
-      "list": {
         "read": "2026-11-01",
         "how": "fetch",
         "by": "provider"
@@ -1368,7 +933,7 @@
       "basis": "list",
       "list": {
         "where": "6452 Greene St",
-        "read": "2026-11-08",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1381,7 +946,7 @@
       "basis": "list",
       "list": {
         "where": "Mt. Airy Pickup Schools",
-        "read": "2026-11-08",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1568,7 +1133,7 @@
       "basis": "list",
       "list": {
         "where": "Fairmount, 2333 Fairmount Ave",
-        "read": "2026-11-07",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1581,7 +1146,7 @@
       "basis": "list",
       "list": {
         "where": "Fairmount, 2333 Fairmount Ave",
-        "read": "2026-11-07",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1594,7 +1159,7 @@
       "basis": "list",
       "list": {
         "where": "Fairmount, 2333 Fairmount Ave",
-        "read": "2026-11-07",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1690,7 +1255,7 @@
       "basis": "list",
       "list": {
         "where": "6452 Greene St",
-        "read": "2026-11-08",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1703,7 +1268,7 @@
       "basis": "list",
       "list": {
         "where": "Mt. Airy Pickup Schools",
-        "read": "2026-11-08",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1740,7 +1305,7 @@
       "checked": "2026-11-10",
       "basis": "list",
       "list": {
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1753,7 +1318,7 @@
       "basis": "list",
       "list": {
         "where": "Beehive @ Ethical Society, 2026-2027",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "browser",
         "by": "provider"
       }
@@ -1766,7 +1331,7 @@
       "basis": "list",
       "list": {
         "where": "Beehive @ Ethical Society, 2026-2027",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "browser",
         "by": "provider"
       }
@@ -1779,7 +1344,7 @@
       "basis": "list",
       "list": {
         "where": "Beehive @ Ethical Society, 2026-2027",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "browser",
         "by": "provider"
       }
@@ -1792,7 +1357,7 @@
       "basis": "list",
       "list": {
         "where": "Beehive @ Ethical Society, 2026-2027",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "browser",
         "by": "provider"
       }
@@ -1804,7 +1369,7 @@
       "checked": "2026-11-10",
       "basis": "list",
       "list": {
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1829,7 +1394,7 @@
       "basis": "list",
       "list": {
         "where": "2002 Rittenhouse Square St",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1852,30 +1417,6 @@
       "relation": "pickup",
       "checked": "2026-11-10",
       "basis": "own-source"
-    },
-    {
-      "program": "yous-fitfulness",
-      "school": "greenfield",
-      "relation": "pickup",
-      "checked": "2026-11-10",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-10",
-        "how": "fetch",
-        "by": "provider"
-      }
-    },
-    {
-      "program": "yous-fitfulness",
-      "school": "marian-anderson",
-      "relation": "pickup",
-      "checked": "2026-11-10",
-      "basis": "list",
-      "list": {
-        "read": "2026-11-10",
-        "how": "fetch",
-        "by": "provider"
-      }
     },
     {
       "program": "zazz-dance",
@@ -1941,7 +1482,7 @@
       "checked": "2026-11-11",
       "basis": "list",
       "list": {
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1954,7 +1495,7 @@
       "basis": "list",
       "list": {
         "where": "2401 Washington Avenue",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1967,7 +1508,7 @@
       "basis": "list",
       "list": {
         "where": "2401 Washington Avenue",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1986,7 +1527,7 @@
       "basis": "list",
       "list": {
         "where": "Mt. Airy Pickup Schools",
-        "read": "2026-11-08",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -1999,7 +1540,7 @@
       "basis": "list",
       "list": {
         "where": "Mt. Airy Pickup Schools",
-        "read": "2026-11-08",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -2176,7 +1717,7 @@
       "checked": "2026-11-13",
       "basis": "list",
       "list": {
-        "read": "2026-11-17",
+        "read": "2026-12-01",
         "how": "browser",
         "by": "provider"
       }
@@ -2440,7 +1981,7 @@
       "checked": "2026-11-16",
       "basis": "list",
       "list": {
-        "read": "2026-11-17",
+        "read": "2026-12-01",
         "how": "browser",
         "by": "provider"
       }
@@ -3051,7 +2592,7 @@
       "basis": "list",
       "list": {
         "where": "Beehive @ Bok, 2026-2027",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "browser",
         "by": "provider"
       }
@@ -3107,7 +2648,7 @@
       "basis": "list",
       "list": {
         "where": "Roxy After-School",
-        "read": "2026-11-24",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "provider"
       }
@@ -3456,6 +2997,131 @@
       "checked": "2026-12-01"
     },
     {
+      "program": "beehive-at-bok",
+      "school": "coppin",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Beehive @ Bok, 2026-2027",
+        "read": "2026-12-01",
+        "how": "browser",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "beehive-at-bok",
+      "school": "kirkbride",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Beehive @ Bok, 2026-2027",
+        "read": "2026-12-01",
+        "how": "browser",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "beehive-at-bok",
+      "school": "nebinger",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Beehive @ Bok, 2026-2027",
+        "read": "2026-12-01",
+        "how": "browser",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "beehive-at-bok",
+      "school": "southwark",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Beehive @ Bok, 2026-2027",
+        "read": "2026-12-01",
+        "how": "browser",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "beehive-at-bok",
+      "school": "vare-washington",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Beehive @ Bok, 2026-2027",
+        "read": "2026-12-01",
+        "how": "browser",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "butchers-sew-shop",
+      "school": "coppin",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "butchers-sew-shop",
+      "school": "mccall",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "butchers-sew-shop",
+      "school": "meredith",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "butchers-sew-shop",
+      "school": "nebinger",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "butchers-sew-shop",
+      "school": "southwark",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
       "program": "dance-exchange-olney",
       "school": "olney",
       "relation": "onsite",
@@ -3474,6 +3140,316 @@
       "checked": "2026-12-01"
     },
     {
+      "program": "kids-on-12th",
+      "school": "coppin",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "kids-on-12th",
+      "school": "independence-charter",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "kids-on-12th",
+      "school": "mccall",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "mister-johns-music",
+      "school": "columbus-charter",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "mister-johns-music",
+      "school": "coppin",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "mister-johns-music",
+      "school": "mccall",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "mister-johns-music",
+      "school": "meredith",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "mister-johns-music",
+      "school": "nebinger",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "mister-johns-music",
+      "school": "vare-washington",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "movemakers",
+      "school": "mccall",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "812 Chestnut St",
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "movemakers",
+      "school": "meredith",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "812 Chestnut St",
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "movemakers",
+      "school": "nebinger",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "812 Chestnut St",
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "old-pine",
+      "school": "mccall",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "old-pine",
+      "school": "meredith",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "old-pine",
+      "school": "nebinger",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "philly-art-center-qv",
+      "school": "coppin",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Queen Village Pickup Schools",
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "philly-art-center-qv",
+      "school": "independence-charter",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Queen Village Pickup Schools",
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "philly-art-center-qv",
+      "school": "mccall",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Queen Village Pickup Schools",
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "philly-art-center-qv",
+      "school": "meredith",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Queen Village Pickup Schools",
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "philly-art-center-qv",
+      "school": "nebinger",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Queen Village Pickup Schools",
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "philly-art-center-qv",
+      "school": "southwark",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Queen Village Pickup Schools",
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "philly-art-center-qv",
+      "school": "vare-washington",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "where": "Queen Village Pickup Schools",
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "settlement-kaleidoscope-plus",
+      "school": "mccall",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "settlement-kaleidoscope-plus",
+      "school": "meredith",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "settlement-kaleidoscope-plus",
+      "school": "nebinger",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
       "program": "sunrise-key",
       "school": "key",
       "relation": "onsite",
@@ -3484,6 +3460,30 @@
       "school": "webster",
       "relation": "onsite",
       "checked": "2026-12-01"
+    },
+    {
+      "program": "yous-fitfulness",
+      "school": "greenfield",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "yous-fitfulness",
+      "school": "marian-anderson",
+      "relation": "pickup",
+      "checked": "2026-12-01",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-01",
+        "how": "fetch",
+        "by": "provider"
+      }
     }
   ],
   "pages": [
@@ -3808,7 +3808,7 @@
           "program": "philly-art-center-qv",
           "where": "Queen Village Pickup Schools",
           "text": "McCall, Meredith, Nebinger, Coppin, Southwark, Vare-Washington, Independence Charter",
-          "read": "2026-11-01",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         },
@@ -3816,7 +3816,7 @@
           "program": "philly-art-center-fairmount",
           "where": "Fairmount, 2333 Fairmount Ave",
           "text": "Bache-Martin, Greenfield, St. Francis Xavier, Independence Charter",
-          "read": "2026-11-07",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -3835,7 +3835,7 @@
           "program": "east-passyunk-rec",
           "where": "Southwark School’s list of programs that pick up",
           "text": "East Passyunk Rec Center, Beehive, Butcher Sew Shop, Dandelion Project, Philly Art Center, Philly InMovement",
-          "read": "2026-11-01",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "school"
         }
@@ -3884,7 +3884,7 @@
           "program": "gpca-fell",
           "where": "Out of School Time, K–8",
           "text": "Childs Elementary School, D. Newlin Fell Elementary School, George Sharswood Elementary School, Edward Steel Elementary School, Vare Washington School",
-          "read": "2026-11-14",
+          "read": "2026-12-01",
           "how": "browser",
           "by": "provider"
         }
@@ -4633,7 +4633,7 @@
         {
           "program": "beacon-center",
           "text": "children from 5-6 years old who attend Greenfield Elementary School",
-          "read": "2026-11-10",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -4742,8 +4742,8 @@
       "lists": [
         {
           "program": "butchers-sew-shop",
-          "text": "Meredith School, Coppin School, Nebinger School, McCall School (Tuesdays & Thursdays ONLY), Southwark School (Mondays, Wednesdays & Fridays ONLY)",
-          "read": "2026-10-06",
+          "text": "Meredith School, Coppin School, Nebinger School, McCall School (Tuesdays & Thursdays ONLY), Southwark School (Wednesdays & Fridays ONLY), Independence Charter School (Mondays ONLY)",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -4998,7 +4998,7 @@
         {
           "program": "evolve-dance",
           "text": "Albert M Greenfield Elementary (Ages 5-6 and 7-9)",
-          "read": "2026-11-10",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -5272,7 +5272,7 @@
         {
           "program": "kids-on-12th",
           "text": "Independence Charter School (ICS), McCall Elementary School, Greenfield Elementary School, Russell Byers Elementary School, Fanny Jackson Coppin Elementary School, Folk Arts Cultural Treasures Charter School (FACTS)",
-          "read": "2026-11-01",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -5386,7 +5386,7 @@
           "program": "makom-community",
           "where": "2401 Washington Avenue",
           "text": "Greenfield Elementary School, GW Childs Elementary School, Independence Charter School, Marian Anderson Neighborhood Academy, Stanton Elementary School, The Philadelphia School, Wild Seeds ALC at The Dandelion Project, Vare Washington Elementary School",
-          "read": "2026-11-01",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -5474,7 +5474,7 @@
         {
           "program": "mister-johns-music",
           "text": "CCCS, Fanny Jackson Coppin, Independence Charter School, Marian Anderson, Meredith, McCall, Nebinger, Stanton (M/W/R only) and Vare-Washington",
-          "read": "2026-11-01",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -5546,7 +5546,7 @@
         {
           "program": "old-pine",
           "text": "McCall, Meredith, Nebinger, and St. Peter’s elementary schools",
-          "read": "2026-11-01",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -5594,7 +5594,7 @@
         {
           "program": "parent-infant-center",
           "text": "We currently provide transportation by van from the Samuel Powel School. Van space is very limited and cannot be guaranteed. Teachers meet and walk with children from Lea School and Penn Alexander School.",
-          "read": "2026-11-17",
+          "read": "2026-12-01",
           "how": "browser",
           "by": "provider"
         }
@@ -5743,7 +5743,7 @@
           "program": "philly-art-center-mt-airy",
           "where": "Mt. Airy Pickup Schools",
           "text": "C.W. Henry, Houston, J.S. Jenks, Lingelbach, Germantown Friends, Greene Street Friends, Germantown Jewish Centre",
-          "read": "2026-11-08",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -5776,7 +5776,7 @@
           "program": "philadelphia-school-of-circus-arts",
           "where": "6452 Greene St",
           "text": "C.W. Henry, Lingelbach Schools, Henry Houston, and the Waldorf School of Philadelphia in Mt. Airy",
-          "read": "2026-11-08",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -5997,7 +5997,7 @@
         {
           "program": "settlement-kaleidoscope-plus",
           "text": "William M. Meredith Elementary School, George W. Nebinger Elementary School, and General George McCall Elementary School",
-          "read": "2026-11-01",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -6175,7 +6175,7 @@
           "program": "beehive-at-bok",
           "where": "Beehive @ Bok, 2026-2027",
           "text": "Monday through Friday from Kirkbride, Coppin, Nebinger, Southwark, Jenks, and Vare Washington",
-          "read": "2026-11-10",
+          "read": "2026-12-01",
           "how": "browser",
           "by": "provider"
         },
@@ -6183,7 +6183,7 @@
           "program": "beehive-at-bok",
           "where": "Beehive @ Ethical Society, 2026-2027",
           "text": "Monday through Friday from MANA, Stanton, Greenfield and ICS",
-          "read": "2026-11-10",
+          "read": "2026-12-01",
           "how": "browser",
           "by": "provider"
         }
@@ -6282,7 +6282,7 @@
           "program": "coco-academy",
           "where": "Queen Village, 615 S 3rd St",
           "text": "McCall, Meredith, Vare-Washington, St. Mary’s, St. Peter’s",
-          "read": "2026-11-01",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -6434,7 +6434,8 @@
     },
     {
       "url": "https://www.flips4kidz.com/book-online",
-      "how": "fetch",
+      "how": "browser",
+      "why": "A Wix booking page: a plain fetch returns only part of the session list, without most times, ages and prices, so it can read as unchanged while classes change (2026-12-01: the fetch missed a removed class).",
       "programs": [
         "flips-4-kidz"
       ],
@@ -6576,7 +6577,7 @@
           "program": "koresh-school-of-dance",
           "where": "2002 Rittenhouse Square St",
           "text": "Albert M Greenfield Elementary",
-          "read": "2026-11-10",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -6618,7 +6619,7 @@
           "program": "movemakers",
           "where": "812 Chestnut St",
           "text": "McCall Elementary, Meredith Elementary, Nebinger Elementary",
-          "read": "2026-11-01",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         },
@@ -6626,7 +6627,7 @@
           "program": "movemakers",
           "where": "2100 Chestnut St",
           "text": "Albert M. Greenfield School, Independence Charter School, Marian Anderson School",
-          "read": "2026-11-01",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -7501,7 +7502,7 @@
           "program": "playarts-afterschool",
           "where": "Its after-school locations",
           "text": "Alexander Adaire Elementary, Horatio B. Hackett Elementary, John Moffet Elementary",
-          "read": "2026-11-18",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -7564,6 +7565,14 @@
       ]
     },
     {
+      "url": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+      "how": "fetch",
+      "programs": [
+        "queen-and-rook"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://www.rightatschool.com/school/?school=dr-ethel-allen-school&district=pa-philadelphia-city&tab=2026-27-after-school",
       "how": "fetch",
       "programs": [
@@ -7590,7 +7599,7 @@
           "program": "roxy-after-school",
           "where": "Roxy After-School",
           "text": "Students are picked up each day from Shawmont Elementary and Green Woods Charter Schools and are taken back to Roxborough Church.",
-          "read": "2026-11-24",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -7786,7 +7795,7 @@
         {
           "program": "yous-fitfulness",
           "text": "Marian Anderson & Albert Greenfield",
-          "read": "2026-11-10",
+          "read": "2026-12-01",
           "how": "fetch",
           "by": "provider"
         }
@@ -7848,33 +7857,6 @@
       "look": "Classes are grouped by grade band under the eight-week and mini-semester headings, each with a “Saturdays” line and its own registration link."
     },
     {
-      "program": "blue-chip-flag-south-philadelphia",
-      "term": "Fall 2026: September 13 to October 25 (registration closed). Spring 2027: April 11 to May 23; register by March 15.",
-      "checked": "2026-11-01",
-      "url": "https://www.bluechipyouthsports.com/south-philadelphia-registrations/",
-      "how": "fetch",
-      "look": "The page gives each season’s dates and deadline, the divisions by age and the prices.",
-      "notes": "The sign-up forms are on sportngin.com, one per season."
-    },
-    {
-      "program": "equilibrium-dance-academy",
-      "term": "2026–27 season, from September 14 to June. Registration is open.",
-      "checked": "2026-11-01",
-      "url": "https://www.equilibriumdanceacademy.com/classes",
-      "how": "fetch",
-      "look": "The Saturday block of the class schedule lists the three classes with ages and spots left.",
-      "notes": "Classes are at two addresses; the Saturday ones are at 1802."
-    },
-    {
-      "program": "fitness-alive-south-philly",
-      "term": "Fall 2026: September 8 to December 14, with no lessons November 23–29; registration is closed, with a waitlist. Spring 2027: January 11 to May 23, with no lessons March 22–28; sign-up opens December 1 for returning swimmers, December 2 for the waitlist and December 3 for everyone.",
-      "checked": "2026-11-01",
-      "url": "https://fitnessalivephilly.com/locations",
-      "how": "fetch",
-      "look": "The locations page gives each pool’s lesson hours by day. The session pages (current-session for fall, spring-session for spring) give the dates, the prices, the registration days and whether registration is open.",
-      "notes": "South Philly hours “may vary slightly” with instructor availability."
-    },
-    {
       "program": "fleisher-art-memorial",
       "term": "Fall 2026: Saturday classes run September 19 to November 21. Winter 2027: January 9 to March 6.",
       "checked": "2026-11-01",
@@ -7882,24 +7864,6 @@
       "how": "browser",
       "look": "Dates sit in the intro text. The Saturday class grid is an embedded schedule and a “Fall listings” link to the registration system.",
       "notes": "Each term is its own page under Children and Youth Education, so the next term is a new address."
-    },
-    {
-      "program": "flips-4-kidz",
-      "term": "Fall 2 session: Saturdays October 24 to December 19, 2026. The winter session is not posted yet.",
-      "checked": "2026-11-01",
-      "url": "https://www.flips4kidz.com/book-online",
-      "how": "fetch",
-      "look": "Each session block gives its day, dates, time, age group and the $270.",
-      "notes": "Sessions are named Fall 2, Winter and so on; look for the next one once this ends."
-    },
-    {
-      "program": "franklin-institute-pacts",
-      "term": "During the school year, twice a month. The page gives no dates.",
-      "checked": "2026-11-01",
-      "url": "https://fi.edu/en/science-education/youth-and-community-programs/pacts",
-      "how": "fetch",
-      "look": "The program description gives the grades, the twice-monthly Saturday mornings and that it is free.",
-      "notes": "No dates, clock times or application deadline on the page."
     },
     {
       "program": "koresh-school-of-dance",
@@ -7920,23 +7884,6 @@
       "notes": "The page address changes each term, and the menu’s \"Winter 2027\" and \"Spring 2027\" items point at addresses ending winter-2026 and spring-2026. Its Thursday classes meet in Fort Washington, outside the city."
     },
     {
-      "program": "made-institute-sunday-sewing",
-      "term": "Winter 2027: 11 Sundays, January 3 to March 14, with no class February 14.",
-      "checked": "2026-11-01",
-      "url": "https://made-institute.com/weekend-sewing",
-      "how": "fetch",
-      "look": "Each of the two class blocks lists its ages, Sunday time, date range and monthly price."
-    },
-    {
-      "program": "magic-gardens-family-jams",
-      "term": "Second Sunday of each month. The next listed is November 8, 2026.",
-      "checked": "2026-11-01",
-      "url": "https://www.phillymagicgardens.org/events/peco-family-jams/",
-      "how": "fetch",
-      "look": "The Family Jams page gives the second-Sunday rule, the noon-to-4 hours and the next date.",
-      "notes": ""
-    },
-    {
       "program": "mister-johns-music",
       "term": "2026–27: fall runs August 31 to December 20, and winter and spring January 4 to June 13",
       "checked": "2026-11-01",
@@ -7954,14 +7901,6 @@
       "notes": "The page address carries the term (spring-2027-youth-courses); the Young Artists Workshop landing page links each term’s page."
     },
     {
-      "program": "movemakers",
-      "term": "2026–27 school year",
-      "checked": "2026-11-01",
-      "url": "https://www.movemakersphilly.com/schedule-390284.html",
-      "how": "fetch",
-      "look": "Each studio’s weekly schedule has a Saturday row listing times and class names."
-    },
-    {
       "program": "music-theatre-philly",
       "term": "Spring 2027: to June 4, starting January 31 for grades 1–4 and January 10 for grades 5–8",
       "checked": "2026-11-01",
@@ -7971,15 +7910,6 @@
       "notes": "The day headings are images, so a plain text read loses them; the fetch tool reads them."
     },
     {
-      "program": "pafa-saturday-art",
-      "term": "Fall 2026: October 24 to December 12. Spring 2027: January 30 to April 17.",
-      "checked": "2026-11-01",
-      "url": "https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes",
-      "how": "fetch",
-      "look": "Each term block gives its dates, the 10 am to noon time and the $480 price.",
-      "notes": "An older Young Artist Academy page on the same site still shows a 2025 class; ignore it."
-    },
-    {
       "program": "penn-ice-rink",
       "term": "2026–27: six sessions from September 13 to May 9. Sessions 1 and 2 are full. Session 3 runs November 22 to January 3, session 4 January 17 to February 14, session 5 February 28 to April 4 and session 6 April 11 to May 9.",
       "checked": "2026-11-01",
@@ -7987,15 +7917,6 @@
       "how": "fetch",
       "look": "The body text gives the Sunday noon start, the six lists of session dates and the $175 fee.",
       "notes": "Sessions fill and close; sessions 1 and 2 were full by November."
-    },
-    {
-      "program": "pennsport-school-of-dance",
-      "term": "2026–27 season. The schedule is marked tentative.",
-      "checked": "2026-11-01",
-      "url": "https://pennsportschoolofdance.com/class-schedule/",
-      "how": "fetch",
-      "look": "The Saturday rows of the class schedule give the three Introduction to Dance classes by age; the tuition page gives the per-class rates.",
-      "notes": ""
     },
     {
       "program": "philadelphia-martial-arts-academy",
@@ -8025,15 +7946,6 @@
       "notes": "The two schedule PDFs read cleanly with a text extractor on 2026-11-01; the Saturday column is the last one."
     },
     {
-      "program": "philly-pack",
-      "term": "Fall 2026: through Saturday, November 21. Spring 2027: the session starts January 4 and Creative Movement runs 12 weeks through Saturday, March 20. Registration opens December 12.",
-      "checked": "2026-11-01",
-      "url": "https://www.phillypack.org/schedule/",
-      "how": "fetch",
-      "look": "The classes page lists Creative Movement 1 and 2 with their Saturday times and ages, and the tuition scale by class length.",
-      "notes": "The page shows the coming session’s schedule and tuition scale; read the current session’s list."
-    },
-    {
       "program": "rizzo-rink",
       "term": "Hours are from the city’s January 2026 post for the 2025–26 season. The city posts this season’s hours when the rink opens.",
       "checked": "2026-11-01",
@@ -8061,24 +7973,6 @@
       "notes": "Classes need a minimum enrollment to run. Ages 8 and up are on the student-programs page."
     },
     {
-      "program": "starfinder-saturday-soccer",
-      "term": "Fall 2026 Saturdays: September 12 to December 5. Spring 2027 Saturdays: February 6 to May 1. Dates are from its RecDesk sign-up list, which gives no times.",
-      "checked": "2026-11-01",
-      "url": "https://starfinderfoundation.org/programs/middle-school-programs/",
-      "how": "fetch",
-      "look": "A Saturdays heading for Golazo Girls & Vamos Boys gives the ages and the $50 price.",
-      "notes": "Session dates are on its RecDesk sign-up list (starfinder.recdesk.com/Community/Program), which loads by script and needs a browser; it gives no clock times. On 2026-11-01 that list had Golazo Girls on Fridays and Vamos! Boys and Juniors (ages 6–9) on Saturdays."
-    },
-    {
-      "program": "temple-music-prep-cmsp",
-      "term": "2026–27: September to May. The upper division began September 12, the String and Brass & Wind Projects September 19.",
-      "checked": "2026-11-01",
-      "url": "https://boyer.temple.edu/community/temple-music-prep/programs/community-music-scholars-program",
-      "how": "fetch",
-      "look": "The day, building, start dates and fees are in the program description and the sections for each division.",
-      "notes": "Class times are not on the page. Temple Music Prep’s Center City class list loads by script and has not been read."
-    },
-    {
       "program": "walnut-street-theatre-school",
       "term": "Fall 2026: October 10 to December 19, with no class November 28; a five-week dance class for ages 7–11 runs November 14 to December 19. Spring 2027: February 6 to April 17, with no class March 27. Spring sign-up is open.",
       "checked": "2026-11-01",
@@ -8104,6 +7998,121 @@
       "how": "browser",
       "look": "The fall session block lists each series on one line with its ages, day, time and price.",
       "notes": "The site calls itself ZAZZ by Philly Dance Fitness. A plain fetch gets a SiteGround bot check (data/reading.json)."
+    },
+    {
+      "program": "blue-chip-flag-south-philadelphia",
+      "term": "Fall 2026: September 13 to October 25 (registration closed). Spring 2027: April 11 to May 23; register by March 15.",
+      "checked": "2026-12-01",
+      "url": "https://www.bluechipyouthsports.com/south-philadelphia-registrations/",
+      "how": "fetch",
+      "look": "The page gives each season’s dates and deadline, the divisions by age and the prices.",
+      "notes": "The sign-up forms are on sportngin.com, one per season."
+    },
+    {
+      "program": "equilibrium-dance-academy",
+      "term": "2026–27 season, from September 14 to June. Registration is closed.",
+      "checked": "2026-12-01",
+      "url": "https://www.equilibriumdanceacademy.com/classes",
+      "how": "fetch",
+      "look": "The Saturday block of the class schedule lists the three classes with ages and spots left.",
+      "notes": "Classes are at two addresses; the Saturday ones are at 1802."
+    },
+    {
+      "program": "fitness-alive-south-philly",
+      "term": "Fall 2026: September 8 to December 14, with no lessons November 23–29; registration is closed, with a waitlist. Spring 2027: January 11 to May 23, with no lessons March 22–28; sign-up opens December 1 for returning swimmers, December 2 for the waitlist and December 3 for everyone.",
+      "checked": "2026-12-01",
+      "url": "https://fitnessalivephilly.com/locations",
+      "how": "fetch",
+      "look": "The locations page gives each pool’s lesson hours by day. The session pages (current-session for fall, spring-session for spring) give the dates, the prices, the registration days and whether registration is open.",
+      "notes": "South Philly hours “may vary slightly” with instructor availability."
+    },
+    {
+      "program": "flips-4-kidz",
+      "term": "Fall 2 session: Saturdays October 24 to December 19, 2026. The winter session is not posted yet.",
+      "checked": "2026-12-01",
+      "url": "https://www.flips4kidz.com/book-online",
+      "how": "browser",
+      "look": "Each session block gives its day, dates, time, age group and the $270.",
+      "notes": "Sessions are named Fall 2, Winter and so on; look for the next one once this ends. Read it in a browser: a plain fetch returns only part of the Wix session list."
+    },
+    {
+      "program": "franklin-institute-pacts",
+      "term": "During the school year, twice a month. The page gives no dates.",
+      "checked": "2026-12-01",
+      "url": "https://fi.edu/en/science-education/youth-and-community-programs/pacts",
+      "how": "fetch",
+      "look": "The program description gives the grades, the twice-monthly Saturday mornings and that it is free.",
+      "notes": "No dates, clock times or application deadline on the page."
+    },
+    {
+      "program": "made-institute-sunday-sewing",
+      "term": "Winter 2027: 11 Sundays, January 3 to March 14, with no class February 14.",
+      "checked": "2026-12-01",
+      "url": "https://made-institute.com/weekend-sewing",
+      "how": "fetch",
+      "look": "Each of the two class blocks lists its ages, Sunday time, date range and monthly price."
+    },
+    {
+      "program": "magic-gardens-family-jams",
+      "term": "Second Sunday of each month. The next listed is December 13, 2026.",
+      "checked": "2026-12-01",
+      "url": "https://www.phillymagicgardens.org/events/peco-family-jams/",
+      "how": "fetch",
+      "look": "The Family Jams page gives the second-Sunday rule, the noon-to-4 hours and the next date.",
+      "notes": ""
+    },
+    {
+      "program": "movemakers",
+      "term": "2026–27 school year",
+      "checked": "2026-12-01",
+      "url": "https://www.movemakersphilly.com/schedule-390284.html",
+      "how": "fetch",
+      "look": "Each studio’s weekly schedule has a Saturday row listing times and class names."
+    },
+    {
+      "program": "pafa-saturday-art",
+      "term": "Fall 2026: October 24 to December 12. Spring 2027: January 30 to April 17.",
+      "checked": "2026-12-01",
+      "url": "https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes",
+      "how": "fetch",
+      "look": "Each term block gives its dates, the 10 am to noon time and the $480 price.",
+      "notes": "An older Young Artist Academy page on the same site still shows a 2025 class; ignore it."
+    },
+    {
+      "program": "pennsport-school-of-dance",
+      "term": "2026–27 season. The schedule is marked tentative.",
+      "checked": "2026-12-01",
+      "url": "https://pennsportschoolofdance.com/class-schedule/",
+      "how": "fetch",
+      "look": "The Saturday rows of the class schedule give the three Introduction to Dance classes by age; the tuition page gives the per-class rates.",
+      "notes": ""
+    },
+    {
+      "program": "philly-pack",
+      "term": "Fall 2026: through Saturday, November 21. Spring 2027: the session starts January 4 and Creative Movement runs 12 weeks through Saturday, March 20. Registration opens December 12.",
+      "checked": "2026-12-01",
+      "url": "https://www.phillypack.org/schedule/",
+      "how": "fetch",
+      "look": "The classes page lists Creative Movement 1 and 2 with their Saturday times and ages, and the tuition scale by class length.",
+      "notes": "The page shows the coming session’s schedule and tuition scale; read the current session’s list."
+    },
+    {
+      "program": "starfinder-saturday-soccer",
+      "term": "Fall 2026 Saturdays: September 12 to December 5. Spring 2027 Saturdays: February 6 to May 1. Dates are from its RecDesk sign-up list, which gives no times.",
+      "checked": "2026-12-01",
+      "url": "https://starfinderfoundation.org/programs/middle-school-programs/",
+      "how": "fetch",
+      "look": "A Saturdays heading for Golazo Girls & Vamos Boys gives the ages and the $50 price.",
+      "notes": "Session dates are on its RecDesk sign-up list (starfinder.recdesk.com/Community/Program), which loads by script and needs a browser; it gives no clock times. On 2026-11-01 that list had Golazo Girls on Fridays and Vamos! Boys and Juniors (ages 6–9) on Saturdays."
+    },
+    {
+      "program": "temple-music-prep-cmsp",
+      "term": "2026–27: September to May. The upper division began September 12, the String and Brass & Wind Projects September 19.",
+      "checked": "2026-12-01",
+      "url": "https://boyer.temple.edu/community/temple-music-prep/programs/community-music-scholars-program",
+      "how": "fetch",
+      "look": "The day, building, start dates and fees are in the program description and the sections for each division.",
+      "notes": "Class times are not on the page. Temple Music Prep’s Center City class list loads by script and has not been read."
     }
   ],
   "told": [
@@ -8239,7 +8248,7 @@
     "season": 2026,
     "summary": {
       "camps": 53,
-      "showingNextSummer": 12,
+      "showingNextSummer": 15,
       "needingABrowser": 25,
       "needingAPerson": 1,
       "notReadYet": 9
@@ -8255,16 +8264,6 @@
         "look": "The Summer Camps section has a block per camp with ages, prices and hours. Gym addresses are on each location’s own page.",
         "notes": "Read in a browser on 2026-10-07. The site could not be read by the fetch tool the same day.",
         "signup": "The page said registration is coming soon."
-      },
-      {
-        "camp": "arden-summer-camp",
-        "name": "Arden Drama School",
-        "season": 2026,
-        "checked": "2026-10-07",
-        "url": "https://ardentheatre.org/arden-drama-school",
-        "how": "browser",
-        "look": "Dates, hours and prices sit in the kids summer camp brochure, a PDF linked from the summer section of the Arden Drama School page.",
-        "notes": "The page itself comes back with no camp details through a plain fetch, and the brochure’s address changes each year."
       },
       {
         "camp": "coco-academy-summer-camp",
@@ -8299,28 +8298,6 @@
         "notes": "Three camp subpages with the year in their titles, so the addresses may change for 2027."
       },
       {
-        "camp": "allens-lane-art-camp",
-        "name": "Allens Lane Art Center summer art camp",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://allenslane.org/summer-camp/",
-        "how": "browser",
-        "look": "Dates are at the top under “About Summer Camp”. Prices, discounts and before and after care are in the “Fees & Discounts” section.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work.",
-        "signup": "Sign-ups for 2026 started January 26 at 8 am."
-      },
-      {
-        "camp": "awbury-adventures",
-        "name": "Awbury Adventures at Awbury Arboretum",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://awbury.org/summer-camp/",
-        "how": "fetch",
-        "look": "A session list grouped by age band gives each session’s dates and price. Hours, after-camp and financial aid are in the text around it.",
-        "notes": "The page is mid-changeover: the header says 2027 while the session list and prices are still 2026.",
-        "signup": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am. The page gives the 2027 season as June 14 to August 20, 2027, but its session list and prices are still 2026’s."
-      },
-      {
         "camp": "butchers-sew-shop-camp",
         "name": "Butcher’s Sew Shop Junior",
         "season": 2026,
@@ -8329,35 +8306,6 @@
         "how": "fetch",
         "look": "The Jumbula summer-camp page lists each themed week as a row with dates, age group and price, with hours, extended care and discounts in the page text.",
         "notes": "Details live on the shop’s Jumbula registration site."
-      },
-      {
-        "camp": "ceo-camp-phield-house",
-        "name": "C.E.O. Camp at Phield House",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.phieldhouse.com/youth/summer-camp/",
-        "how": "fetch",
-        "look": "The week list, weekly price and before and after care terms are in the body text of the Phield House summer camp page.",
-        "notes": "ceocampspa.com is the same camp but returns only a title to a plain fetch."
-      },
-      {
-        "camp": "circus-arts-camp",
-        "name": "Philadelphia School of Circus Arts",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://phillycircus.com/camp/",
-        "how": "browser",
-        "look": "Price, hours, age groups and care fees are in the camp page text. The week dates sit behind the enrollment link."
-      },
-      {
-        "camp": "clay-studio-camp",
-        "name": "The Clay Studio",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.theclaystudio.org/camp-policies",
-        "how": "browser",
-        "look": "Dates, hours and add-on fees are in the camp policies page. Camp weeks and tuition sit in the booking listing at public.theclaystudio.org/public/3/camps, which needs a browser.",
-        "signup": "The 2026 early-bird discount ran January 2 to February 15."
       },
       {
         "camp": "dandelion-summer-camp",
@@ -8380,48 +8328,6 @@
         "signup": "Sign-ups open January 1, 2027. $25 off for registering before March 1, and 10% off for siblings."
       },
       {
-        "camp": "lavner-tech-camp-upenn",
-        "name": "Camp Tech Revolution at UPenn (Lavner)",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
-        "how": "browser",
-        "look": "The location page describes the camp and its address. Weeks and prices are in the enrollment system behind “Enroll Now”.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
-      },
-      {
-        "camp": "legacy-tennis-camp",
-        "name": "Legacy Youth Tennis community camp",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
-        "how": "fetch",
-        "look": "Dates, hours, ages and the flat seven-week price are in the body text of the full-day camp page.",
-        "notes": "The price is one fee for the whole summer, not weekly. The page prints dates without a year.",
-        "signup": "The page says registration is open now. Its dates, June 22 to August 7, are printed without a year and are last summer’s; it no longer gives a January opening date."
-      },
-      {
-        "camp": "mister-johns-music-camp",
-        "name": "Mister John’s Music",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://misterjohnsmusic.com/summer-camp/",
-        "how": "fetch",
-        "look": "Weeks and themes are a dated list in the page body, with the weekly price and the early and late fees in the text beside it.",
-        "notes": "The Register buttons come back with empty links through a plain fetch.",
-        "signup": "Sign-ups for 2026 opened January 12."
-      },
-      {
-        "camp": "morris-arboretum-camp",
-        "name": "Nature Explorers at Morris Arboretum & Gardens",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
-        "how": "fetch",
-        "look": "Session dates, member and non-member prices, hours and age groups are all in the body text of the summer camp page.",
-        "signup": "The page says registration opens in January, with each child limited to three weeks at first and a waitlist from January 30; it doesn’t say which year."
-      },
-      {
         "camp": "nlarts-summer-camp",
         "name": "NLArts summer art camp",
         "season": 2026,
@@ -8430,36 +8336,6 @@
         "how": "browser",
         "look": "Fees by grade group are in the “Information & Fees” section. Session dates are inside the headings under “Sessions & Themes”, which open on a click.",
         "notes": "Read with a headless browser on 2026-11-01; the session dates under “Sessions & Themes” come through in the page text without clicking. The old address /summer-art-camp-program is now a menu of programs."
-      },
-      {
-        "camp": "parks-and-rec-camps",
-        "name": "Philadelphia Parks & Recreation day camps",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
-        "how": "fetch",
-        "look": "The service page gives ages, fee waivers and the steps for finding a rec center. Dates were only in a news post, and fees and hours are set per center.",
-        "notes": "The dated post was first published in 2024 and its dates may be stale; do not copy them."
-      },
-      {
-        "camp": "philly-art-center",
-        "name": "Philly Art Center",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://phillyartcenter.com/camps/summer-camps/",
-        "how": "fetch",
-        "look": "The “By-the-week” date line is near the top and prices are in the “Weekly Rates” list on the same page. Sign-up buttons go to Captyn.",
-        "notes": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only."
-      },
-      {
-        "camp": "queen-and-rook-camp",
-        "name": "Queen & Rook Game Cafe",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP",
-        "how": "browser",
-        "look": "Hours, price, aftercare and discounts are in the product description. The week dates are in the product’s option picker, which a plain fetch does not return.",
-        "notes": "The camp is sold on a separate store site, not the cafe’s own. The week dates sit in the product’s option picker, which a headless browser reads (2026-11-01) and a plain fetch does not."
       },
       {
         "camp": "rutabaga-naturearts",
@@ -8471,16 +8347,6 @@
         "look": "Ages, dates and schedule are under “Basics”, then “Pricing” and “Discounts”.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The site answered 429 to a plain fetch earlier the same day.",
         "signup": "The page says 2027 summer camp information is coming soon. For 2026 the early-bird discount ran through February 28."
-      },
-      {
-        "camp": "sawubona-summer-camp",
-        "name": "Sawubona Creativity Project",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.sawubonacreativityproject.org/campinformationandschedules",
-        "how": "browser",
-        "look": "The page lists each summer week by its theme and dates. Price, hours and ages for summer are on the page each week links to.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
         "camp": "school-of-rock-philadelphia",
@@ -8502,56 +8368,6 @@
         "look": "Weeks and themes are listed on the camp page with a registration link per week. Prices sit in a pricing section on the same page."
       },
       {
-        "camp": "skate-the-foundry-camp",
-        "name": "Skate The Foundry skateboard camp",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.skatethefoundry.com/camp/",
-        "how": "browser",
-        "look": "“Summer Camp Details” gives the price, then a week-by-week list of dates. Ages and hours are under “Additional Information”.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The page is long because it embeds reviews."
-      },
-      {
-        "camp": "skateboard-academy-rizzo-rink",
-        "name": "The Skateboard Academy summer camp at Rizzo Rink",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp",
-        "how": "browser",
-        "look": "The product page gives the two weeks, hours, ages, price and the rink. The shop front at theskateboardacademycom.bigcartel.com lists the year’s camps as products.",
-        "notes": "Read with a headless browser on 2026-11-01; a plain fetch was not tried. The product address has a typo (sumer) and may change with the year."
-      },
-      {
-        "camp": "summer-achievers-edey",
-        "name": "Summer Achievers at Extended Day, Extended Year schools",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.phila.gov/programs/extended-day-extended-year/",
-        "how": "fetch",
-        "look": "The program page shows registration status and the school list. Dates, hours and grades come from a spring phila.gov post titled “Register now… Summer Achievers”.",
-        "notes": "The dated post changes each spring (May 8 in 2026)."
-      },
-      {
-        "camp": "taller-puertorriqueno-camp",
-        "name": "Taller Puertorriqueño",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://tallerpr.org/education/summer-camp/",
-        "how": "fetch",
-        "look": "Dates, hours, age groups and the weekly rate are all in the body text of the Summer Camp page. Sign-up is a linked interest form.",
-        "notes": "The site sits behind Cloudflare: a plain curl got HTTP 403 on 2026-11-01 while a headless browser read the page; the Camp Info section is in the page text.",
-        "signup": "For 2026 the interest form opened March 1, with a May 31 deadline."
-      },
-      {
-        "camp": "theatre-horizon-woodmere",
-        "name": "Theatre Horizon drama camp at Woodmere",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://theatrehorizon.org/summer-drama-camp/",
-        "how": "browser",
-        "look": "A week-by-week table lists “Woodmere Art Museum, Chestnut Hill”. Each site’s dates, hours, ages, address, price and sign-up link sit in a pop-up opened by its button; the pop-up text is in the page for a headless browser."
-      },
-      {
         "camp": "wissahickon-figure-skating",
         "name": "Wissahickon Skating Club figure skating camp",
         "season": 2026,
@@ -8570,17 +8386,6 @@
         "how": "fetch",
         "look": "Dates sit under a “Summer Camp Dates” heading and prices are in each camp type’s line. Sign-up is by PDF forms.",
         "signup": "The page is headed 2027 and says to check back for dates."
-      },
-      {
-        "camp": "yes-and-camp",
-        "name": "Yes! And… Collaborative Arts camps",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.yesandcamp.org/summer-camps",
-        "how": "browser",
-        "look": "The summer camps page links to a page per camp (Imagination Camp, Theater Camp). Each has a “Dates” block and a “Tuition and Fees” section.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work.",
-        "signup": "For 2026, dates came out January 15 and sign-ups opened January 27 for returning families and February 1 for new ones."
       },
       {
         "camp": "ymca-day-camps",
@@ -8604,60 +8409,6 @@
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. A plain fetch came back without details earlier the same day."
       },
       {
-        "camp": "zoomdance-camp",
-        "name": "ZoomDance camp",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://zoomdance.com/camps/",
-        "how": "browser",
-        "look": "Dates, ages, hours and location are at the top. Pricing is under the “Sliding Scale Pricing” heading, whose text is in the page for a headless browser.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
-      },
-      {
-        "camp": "philly-pack-summer-camp",
-        "name": "Philly PACK",
-        "season": 2026,
-        "checked": "2026-11-05",
-        "url": "https://www.phillypack.org/summer-camp/",
-        "how": "fetch",
-        "look": "Each camp has a dated heading with the grades, the tuition and a Register link; the page says when registration opens.",
-        "notes": "The address and phone are on /contact-us/. On 2026-11-05 the page still described summer 2026: it said five weeks but listed four camps, and gave no extended-day care.",
-        "signup": "Registration opens January 15. The 2026 page lists each camp with its own Register link."
-      },
-      {
-        "camp": "camp-nerd-street",
-        "name": "Camp Nerd Street video game and esports camp",
-        "season": 2026,
-        "checked": "2026-11-09",
-        "url": "https://nerdstreet.com/series/camp-nerd-street-video-game-and-esports-summer-camp",
-        "how": "browser",
-        "look": "The series page gives the season’s span, ages, drop-off and aftercare; each week shows up under “Schedule” once it is on sale, with its price at checkout. nerdstreet.com/camps lists the series.",
-        "notes": "The same series covers venues outside Philadelphia (Rowan in New Jersey, Denver); only Localhost in Philly, 401 N Broad, is listed here.",
-        "signup": "For summer 2026, Nerd Street said in December that the camps would go on sale in January. The 2027 weeks aren’t posted yet."
-      },
-      {
-        "camp": "kids-on-12th-summer-camp",
-        "name": "Kids on 12th summer camp",
-        "season": 2026,
-        "checked": "2026-11-09",
-        "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
-        "how": "browser",
-        "look": "The camp dates, daily hours and the three weekly prices are in an image on the rates page, not in its text; early drop-off and after care are listed beside it. Ages and activities are on the summer camp page (ko12.org/kids-summer-camp-philadelphia), with hours in its “Summer Camp Regular Hours” box.",
-        "notes": "The site moved from ko12kids.com to ko12.org; ko12.org/rates-summer-camp redirects to the rates page.",
-        "signup": "The camp’s pages still describe summer 2026; the 2027 weeks and prices aren’t posted yet. In 2026 the lowest weekly price was for weeks bought by March 31, and the camp says last summer sold out."
-      },
-      {
-        "camp": "stem-prep-summer-camp",
-        "name": "STEM Prep summer camp",
-        "season": 2026,
-        "checked": "2026-11-09",
-        "url": "https://stempreparatory.org/programs",
-        "how": "browser",
-        "look": "Open the “Programs” tab under the heading; the Summer Camp card is under “Events & Camps”. Rates are behind the “View Rates” button (a JotForm).",
-        "notes": "The old address, /stem-summer-camp, returns 404. The site also has a cookie banner (decline it).",
-        "signup": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site."
-      },
-      {
         "camp": "natural-creativity-camp",
         "name": "Creativity Camp at Natural Creativity",
         "season": 2026,
@@ -8669,14 +8420,234 @@
         "signup": "Natural Creativity says its 2027 camp details go live in February 2027. The weeks shown are its 2026 ones."
       },
       {
-        "camp": "camp-schuylkill",
-        "name": "Camp Schuylkill at the Schuylkill Center",
-        "season": 2027,
-        "checked": "2026-11-01",
-        "url": "https://schuylkillcenter.org/education/camp-schuylkill/",
+        "camp": "allens-lane-art-camp",
+        "name": "Allens Lane Art Center summer art camp",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://allenslane.org/summer-camp/",
+        "how": "browser",
+        "look": "Dates are at the top under “About Summer Camp”. Prices, discounts and before and after care are in the “Fees & Discounts” section.",
+        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work.",
+        "signup": "Sign-ups for 2026 started January 26 at 8 am."
+      },
+      {
+        "camp": "awbury-adventures",
+        "name": "Awbury Adventures at Awbury Arboretum",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://awbury.org/summer-camp/",
         "how": "fetch",
-        "look": "The season dates sit at the top of the Camp Schuylkill page and the prices are listed per age group lower down.",
-        "signup": "Registration for 2027 wasn’t open yet when we checked."
+        "look": "A session list grouped by age band gives each session’s dates and price. Hours, after-camp and financial aid are in the text around it.",
+        "notes": "The page is mid-changeover: the header says 2027 while the session list and prices are still 2026.",
+        "signup": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am. The page gives the 2027 season as June 14 to August 20, 2027, but its session list and prices are still 2026’s."
+      },
+      {
+        "camp": "camp-nerd-street",
+        "name": "Camp Nerd Street video game and esports camp",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://nerdstreet.com/series/camp-nerd-street-video-game-and-esports-summer-camp",
+        "how": "browser",
+        "look": "The series page gives the season’s span, ages, drop-off and aftercare; each week shows up under “Schedule” once it is on sale, with its price at checkout. nerdstreet.com/camps lists the series.",
+        "notes": "The same series covers venues outside Philadelphia (Rowan in New Jersey, Denver); only Localhost in Philly, 401 N Broad, is listed here.",
+        "signup": "For summer 2026, Nerd Street said in December that the camps would go on sale in January. The 2027 weeks aren’t posted yet."
+      },
+      {
+        "camp": "ceo-camp-phield-house",
+        "name": "C.E.O. Camp at Phield House",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://www.phieldhouse.com/youth/summer-camp/",
+        "how": "fetch",
+        "look": "The week list, weekly price and before and after care terms are in the body text of the Phield House summer camp page.",
+        "notes": "ceocampspa.com is the same camp but returns only a title to a plain fetch."
+      },
+      {
+        "camp": "circus-arts-camp",
+        "name": "Philadelphia School of Circus Arts",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://phillycircus.com/camp/",
+        "how": "browser",
+        "look": "Price, hours, age groups and care fees are in the camp page text. The week dates sit behind the enrollment link."
+      },
+      {
+        "camp": "clay-studio-camp",
+        "name": "The Clay Studio",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://www.theclaystudio.org/camp-policies",
+        "how": "browser",
+        "look": "Dates, hours and add-on fees are in the camp policies page. Camp weeks and tuition sit in the booking listing at public.theclaystudio.org/public/3/camps, which needs a browser.",
+        "signup": "The 2026 early-bird discount ran January 2 to February 15."
+      },
+      {
+        "camp": "kids-on-12th-summer-camp",
+        "name": "Kids on 12th summer camp",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
+        "how": "browser",
+        "look": "The camp dates, daily hours and the three weekly prices are in an image on the rates page, not in its text; early drop-off and after care are listed beside it. Ages and activities are on the summer camp page (ko12.org/kids-summer-camp-philadelphia), with hours in its “Summer Camp Regular Hours” box.",
+        "notes": "The site moved from ko12kids.com to ko12.org; ko12.org/rates-summer-camp redirects to the rates page.",
+        "signup": "The camp’s pages still describe summer 2026; the 2027 weeks and prices aren’t posted yet. In 2026 the lowest weekly price was for weeks bought by March 31, and the camp says last summer sold out."
+      },
+      {
+        "camp": "legacy-tennis-camp",
+        "name": "Legacy Youth Tennis community camp",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
+        "how": "fetch",
+        "look": "Dates, hours, ages and the flat seven-week price are in the body text of the full-day camp page.",
+        "notes": "The price is one fee for the whole summer, not weekly. The page prints dates without a year.",
+        "signup": "The page says registration is open now. Its dates, June 22 to August 7, are printed without a year and are last summer’s; it no longer gives a January opening date."
+      },
+      {
+        "camp": "mister-johns-music-camp",
+        "name": "Mister John’s Music",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://misterjohnsmusic.com/summer-camp/",
+        "how": "fetch",
+        "look": "Weeks and themes are a dated list in the page body, with the weekly price and the early and late fees in the text beside it.",
+        "notes": "The Register buttons come back with empty links through a plain fetch.",
+        "signup": "Sign-ups for 2026 opened January 12."
+      },
+      {
+        "camp": "parks-and-rec-camps",
+        "name": "Philadelphia Parks & Recreation day camps",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
+        "how": "fetch",
+        "look": "The service page gives ages, fee waivers and the steps for finding a rec center. Dates were only in a news post, and fees and hours are set per center.",
+        "notes": "The dated post was first published in 2024 and its dates may be stale; do not copy them."
+      },
+      {
+        "camp": "philly-art-center",
+        "name": "Philly Art Center",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://phillyartcenter.com/camps/summer-camps/",
+        "how": "fetch",
+        "look": "The “By-the-week” date line is near the top and prices are in the “Weekly Rates” list on the same page. Sign-up buttons go to Captyn.",
+        "notes": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only.",
+        "signup": "Summer 2027 registration opens January 6, 2027 at 10 am; more information is due December 28."
+      },
+      {
+        "camp": "philly-pack-summer-camp",
+        "name": "Philly PACK",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://www.phillypack.org/summer-camp/",
+        "how": "fetch",
+        "look": "Each camp has a dated heading with the grades, the tuition and a Register link; the page says when registration opens.",
+        "notes": "The address and phone are on /contact-us/. On 2026-11-05 the page still described summer 2026: it said five weeks but listed four camps, and gave no extended-day care.",
+        "signup": "Registration opens January 15. The 2026 page lists each camp with its own Register link."
+      },
+      {
+        "camp": "queen-and-rook-camp",
+        "name": "Queen & Rook Game Cafe",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP",
+        "how": "browser",
+        "look": "Hours, price, aftercare and discounts are in the product description. The week dates are in the product’s option picker, which a plain fetch does not return.",
+        "notes": "The camp is sold on a separate store site, not the cafe’s own. The week dates sit in the product’s option picker, which a headless browser reads (2026-11-01) and a plain fetch does not.",
+        "signup": "The cafe’s youth programs page says the summer 2027 sign-up link is coming in January."
+      },
+      {
+        "camp": "sawubona-summer-camp",
+        "name": "Sawubona Creativity Project",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://www.sawubonacreativityproject.org/campinformationandschedules",
+        "how": "browser",
+        "look": "The page lists each summer week by its theme and dates. Price, hours and ages for summer are on the page each week links to.",
+        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
+      },
+      {
+        "camp": "skate-the-foundry-camp",
+        "name": "Skate The Foundry skateboard camp",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://www.skatethefoundry.com/camp/",
+        "how": "browser",
+        "look": "“Summer Camp Details” gives the price, then a week-by-week list of dates. Ages and hours are under “Additional Information”.",
+        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The page is long because it embeds reviews."
+      },
+      {
+        "camp": "skateboard-academy-rizzo-rink",
+        "name": "The Skateboard Academy summer camp at Rizzo Rink",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp",
+        "how": "browser",
+        "look": "The product page gives the two weeks, hours, ages, price and the rink. The shop front at theskateboardacademycom.bigcartel.com lists the year’s camps as products.",
+        "notes": "Read with a headless browser on 2026-11-01; a plain fetch was not tried. The product address has a typo (sumer) and may change with the year."
+      },
+      {
+        "camp": "stem-prep-summer-camp",
+        "name": "STEM Prep summer camp",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://stempreparatory.org/programs",
+        "how": "browser",
+        "look": "Open the “Programs” tab under the heading; the Summer Camp card is under “Events & Camps”. Rates are behind the “View Rates” button (a JotForm).",
+        "notes": "The old address, /stem-summer-camp, returns 404. The site also has a cookie banner (decline it).",
+        "signup": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site."
+      },
+      {
+        "camp": "summer-achievers-edey",
+        "name": "Summer Achievers at Extended Day, Extended Year schools",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://www.phila.gov/programs/extended-day-extended-year/",
+        "how": "fetch",
+        "look": "The program page shows registration status and the school list. Dates, hours and grades come from a spring phila.gov post titled “Register now… Summer Achievers”.",
+        "notes": "The dated post changes each spring (May 8 in 2026)."
+      },
+      {
+        "camp": "taller-puertorriqueno-camp",
+        "name": "Taller Puertorriqueño",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://tallerpr.org/education/summer-camp/",
+        "how": "fetch",
+        "look": "Dates, hours, age groups and the weekly rate are all in the body text of the Summer Camp page. Sign-up is a linked interest form.",
+        "notes": "The site sits behind Cloudflare: a plain curl got HTTP 403 on 2026-11-01 while a headless browser read the page; the Camp Info section is in the page text.",
+        "signup": "For 2026 the interest form opened March 1, with a May 31 deadline."
+      },
+      {
+        "camp": "theatre-horizon-woodmere",
+        "name": "Theatre Horizon drama camp at Woodmere",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://theatrehorizon.org/summer-drama-camp/",
+        "how": "browser",
+        "look": "A week-by-week table lists “Woodmere Art Museum, Chestnut Hill”. Each site’s dates, hours, ages, address, price and sign-up link sit in a pop-up opened by its button; the pop-up text is in the page for a headless browser."
+      },
+      {
+        "camp": "yes-and-camp",
+        "name": "Yes! And… Collaborative Arts camps",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://www.yesandcamp.org/summer-camps",
+        "how": "browser",
+        "look": "The summer camps page links to a page per camp (Imagination Camp, Theater Camp). Each has a “Dates” block and a “Tuition and Fees” section.",
+        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work.",
+        "signup": "For 2026, dates came out January 15 and sign-ups opened January 27 for returning families and February 1 for new ones."
+      },
+      {
+        "camp": "zoomdance-camp",
+        "name": "ZoomDance camp",
+        "season": 2026,
+        "checked": "2026-12-01",
+        "url": "https://zoomdance.com/camps/",
+        "how": "browser",
+        "look": "Dates, ages, hours and location are at the top. Pricing is under the “Sliding Scale Pricing” heading, whose text is in the page for a headless browser.",
+        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
         "camp": "camp-tps",
@@ -8700,27 +8671,6 @@
         "signup": "Registration for Camp Walnut 2027 is open on CourseStorm. Discovery divisions take sign-ups first come, first served; Development and Performance divisions need an audition the week of May 17 to 21, 2027."
       },
       {
-        "camp": "hawk-hill-day-camp",
-        "name": "Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
-        "season": 2027,
-        "checked": "2026-11-01",
-        "url": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
-        "how": "browser",
-        "look": "The season dates, the weekly rates by registration deadline and the typical day with extended-time prices are in the body of the location page. Ages are on the programs overview.",
-        "notes": "Read with a headless browser on 2026-11-01; a plain fetch was not tried. The camp has its own site, hawkhilldaycamp.com, linked from the location list on futurestars.com; the dates there carry no year.",
-        "signup": "Registration was open when we checked on November 1, 2026; the $375 rate runs until December 1."
-      },
-      {
-        "camp": "macguffin-camps",
-        "name": "MacGuffin Theatre & Film Company",
-        "season": 2027,
-        "checked": "2026-11-01",
-        "url": "https://macguffintf.com/camps/",
-        "how": "fetch",
-        "look": "The camps page lists each camp with ages and dates and links to per-camp pages with hours. Tuition appears only in the Sawyer booking widget.",
-        "signup": "Sign-ups for the 2027 teen camps opened November 1, 2026. Sign-ups for the one-week Youth Musical Theatre Camps (ages 7–10/11) open December 1, 2026."
-      },
-      {
         "camp": "moore-young-artists",
         "name": "Moore College of Art & Design youth courses",
         "season": 2027,
@@ -8742,39 +8692,6 @@
         "signup": "Sign-ups for 2027 are open. 20% off all camps with code EARLYBIRD27 for registering before January 1, 2027."
       },
       {
-        "camp": "pafa-camp",
-        "name": "PAFA summer art camp",
-        "season": 2027,
-        "checked": "2026-11-01",
-        "url": "https://www.pafa.org/education/center-for-art-education/youth-and-family/summer-art-camps",
-        "how": "fetch",
-        "look": "Dates, hours, price and discounts are in the body of the family-programs summer art camp page. Sign-up is on CourseStorm.",
-        "notes": "pafa.org/camp is a stale page still showing summer 2024. Use the family-programs address.",
-        "signup": "Registration for 2027 was open on PAFA’s CourseStorm site when we checked on November 1, 2026; the page gives no opening date."
-      },
-      {
-        "camp": "philadelphia-ballet-camps",
-        "name": "School of Philadelphia Ballet dance camps",
-        "season": 2027,
-        "checked": "2026-11-01",
-        "url": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
-        "how": "fetch",
-        "look": "Camp themes, dates, the daily schedule and tuition sit in the Summer Dance Camps section, with a registration link per camp.",
-        "notes": "Separate pages exist for the New Jersey and Bala Cynwyd locations; use the Philadelphia page only.",
-        "signup": "Registration for the 2027 camps opens December 1, 2026."
-      },
-      {
-        "camp": "philadelphia-dance-academy",
-        "name": "The Philadelphia Dance Academy",
-        "season": 2027,
-        "checked": "2026-11-01",
-        "url": "https://philadelphiadanceacademy.com/summer-program/",
-        "how": "fetch",
-        "look": "The Summer Dance Programs page lists each program with Old City and Ardmore session tables (dates, hours, tuition) that open on a click under each heading; a headless browser gets their text.",
-        "notes": "An older, undated page at /programs/summer-program2/ has prices that look like 2023. Do not use it.",
-        "signup": "The page says summer enrollment opens December 1; its programs are headed 2027."
-      },
-      {
         "camp": "esf-camps",
         "name": "ESF Camps",
         "season": 2027,
@@ -8794,6 +8711,101 @@
         "how": "fetch",
         "look": "“Camp Days for the 2026-2027 school year” is a dated list; Summer Break Camp is the last line. The $90 day price and the $100 late price are in the text above it.",
         "notes": "The site lists two addresses (2401 Washington Ave and 1311 S Juniper St) without saying which holds camp; Makom’s manager told us camp is at 2401 Washington Ave."
+      },
+      {
+        "camp": "arden-summer-camp",
+        "name": "Arden Drama School",
+        "season": 2027,
+        "checked": "2026-12-01",
+        "url": "https://ardentheatre.org/arden-drama-school",
+        "how": "browser",
+        "look": "The Summer Camp 2027 section of the Arden Drama School page lists each camp’s dates, hours and prices by grade band.",
+        "notes": "Through 2026 the details sat in a PDF brochure; for 2027 they are in the page itself (a plain fetch of the address with a trailing slash returns them)."
+      },
+      {
+        "camp": "camp-schuylkill",
+        "name": "Camp Schuylkill at the Schuylkill Center",
+        "season": 2027,
+        "checked": "2026-12-01",
+        "url": "https://schuylkillcenter.org/education/camp-schuylkill/",
+        "how": "fetch",
+        "look": "The season dates sit at the top of the Camp Schuylkill page and the prices are listed per age group lower down.",
+        "signup": "Registration opened to members on November 23, 2026 and opens to the public on January 4, 2027. 5% off for registering through January 31."
+      },
+      {
+        "camp": "hawk-hill-day-camp",
+        "name": "Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
+        "season": 2027,
+        "checked": "2026-12-01",
+        "url": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+        "how": "browser",
+        "look": "The season dates, the weekly rates by registration deadline and the typical day with extended-time prices are in the body of the location page. Ages are on the programs overview.",
+        "notes": "Read with a headless browser on 2026-11-01; a plain fetch was not tried. The camp has its own site, hawkhilldaycamp.com, linked from the location list on futurestars.com; the dates there carry no year.",
+        "signup": "Registration was open when we checked on November 1, 2026; the $375 rate runs until December 1."
+      },
+      {
+        "camp": "lavner-tech-camp-upenn",
+        "name": "Camp Tech Revolution at UPenn (Lavner)",
+        "season": 2027,
+        "checked": "2026-12-01",
+        "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+        "how": "browser",
+        "look": "The location page lists the 2027 dates, hours, add-on prices and each camp’s weekly price under “Sign Up For Weekly Camps!”.",
+        "notes": "Read in a browser on 2026-12-01; the prices are next to each camp name in the weekly list.",
+        "signup": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that."
+      },
+      {
+        "camp": "macguffin-camps",
+        "name": "MacGuffin Theatre & Film Company",
+        "season": 2027,
+        "checked": "2026-12-01",
+        "url": "https://macguffintf.com/camps/",
+        "how": "fetch",
+        "look": "The camps page lists each camp with ages and dates and links to per-camp pages with hours. Tuition appears only in the Sawyer booking widget.",
+        "signup": "Sign-ups for the 2027 teen camps opened November 1, 2026. Sign-ups for the one-week Youth Musical Theatre Camps (ages 7–10/11) open December 1, 2026."
+      },
+      {
+        "camp": "morris-arboretum-camp",
+        "name": "Nature Explorers at Morris Arboretum & Gardens",
+        "season": 2027,
+        "checked": "2026-12-01",
+        "url": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+        "how": "fetch",
+        "look": "Session dates, member and non-member prices, hours and age groups are all in the body text of the summer camp page.",
+        "signup": "Registration opens January 26, 2027 at 12 pm for Premier members, January 27 for members with a youth add-on and January 28 for everyone. Each child is limited to three weeks at first, with a waitlist from January 30."
+      },
+      {
+        "camp": "pafa-camp",
+        "name": "PAFA summer art camp",
+        "season": 2027,
+        "checked": "2026-12-01",
+        "url": "https://www.pafa.org/education/center-for-art-education/youth-and-family/summer-art-camps",
+        "how": "fetch",
+        "look": "Dates, hours, price and discounts are in the body of the family-programs summer art camp page. Sign-up is on CourseStorm.",
+        "notes": "pafa.org/camp is a stale page still showing summer 2024. Use the family-programs address.",
+        "signup": "Registration for 2027 was open on PAFA’s CourseStorm site when we checked on November 1, 2026; the page gives no opening date."
+      },
+      {
+        "camp": "philadelphia-ballet-camps",
+        "name": "School of Philadelphia Ballet dance camps",
+        "season": 2027,
+        "checked": "2026-12-01",
+        "url": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
+        "how": "fetch",
+        "look": "Camp themes, dates, the daily schedule and tuition sit in the Summer Dance Camps section, with a registration link per camp.",
+        "notes": "Separate pages exist for the New Jersey and Bala Cynwyd locations; use the Philadelphia page only.",
+        "signup": "Registration for the 2027 camps opened December 1, 2026."
+      },
+      {
+        "camp": "philadelphia-dance-academy",
+        "name": "The Philadelphia Dance Academy",
+        "season": 2027,
+        "checked": "2026-12-01",
+        "url": "https://philadelphiadanceacademy.com/summer-program/",
+        "how": "fetch",
+        "look": "The Summer Dance Programs page lists each program with Old City and Ardmore session tables (dates, hours, tuition) that open on a click under each heading; a headless browser gets their text.",
+        "notes": "An older, undated page at /programs/summer-program2/ has prices that look like 2023. Do not use it.",
+        "signup": "The page says summer enrollment opens December 1; its programs are headed 2027."
       }
     ],
     "todo": [

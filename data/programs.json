@@ -629,7 +629,7 @@
         "url": "https://www.bachemartin.org/for-our-families/after-school-programs-extra-curriculars"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "bache-martin": {
         "relation": "onsite",
@@ -759,7 +759,7 @@
         "url": "https://www.bachemartin.org/for-our-families/after-school-programs-extra-curriculars"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "bache-martin": {
         "relation": "nearby",
@@ -977,7 +977,7 @@
         "url": "https://meredithmatters.org/internalexternal-activities/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "meredith": {
         "relation": "onsite",
@@ -2807,26 +2807,26 @@
         "url": "https://settlementmusic.org/afterschool/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "nebinger": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       }
     },
     "pickupLists": [
       {
         "text": "William M. Meredith Elementary School, George W. Nebinger Elementary School, and General George McCall Elementary School",
         "url": "https://settlementmusic.org/afterschool/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -2942,33 +2942,33 @@
     "schools": {
       "nebinger": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "coppin": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "vare-washington": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "southwark": {
         "relation": "pickup",
         "note": "Southwark is on the Queen Village pickup list, and on Southwark’s own list of programs that pick up. The studio is more than a mile north, so ask how children get there.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "independence-charter": {
         "relation": "pickup",
         "note": "Philly Art Center’s Queen Village pickup list names Independence Charter.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       }
     },
     "pickupLists": [
@@ -2976,7 +2976,7 @@
         "where": "Queen Village Pickup Schools",
         "text": "McCall, Meredith, Nebinger, Coppin, Southwark, Vare-Washington, Independence Charter",
         "url": "https://phillyartcenter.com/afterschool/program-information/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ],
@@ -3103,23 +3103,23 @@
     "schools": {
       "nebinger": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
         "distance": "about four blocks from McCall",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       }
     },
     "pickupLists": [
       {
         "text": "McCall, Meredith, Nebinger, and St. Peter’s elementary schools",
         "url": "https://oldpinecommunitycenter.org/afterschool/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -3186,7 +3186,7 @@
         "url": "https://parentinfantcenter.org/programs/after-school-center"
       }
     ],
-    "lastVerified": "2026-11-13",
+    "lastVerified": "2026-12-01",
     "schools": {
       "lea": {
         "relation": "pickup",
@@ -3215,7 +3215,7 @@
       {
         "text": "We currently provide transportation by van from the Samuel Powel School. Van space is very limited and cannot be guaranteed. Teachers meet and walk with children from Lea School and Penn Alexander School.",
         "url": "https://parentinfantcenter.org/programs/after-school-center",
-        "read": "2026-11-17",
+        "read": "2026-12-01",
         "how": "browser"
       }
     ]
@@ -3288,14 +3288,14 @@
       "ageMax": 11
     },
     "pickupBy": "5:45 pm (6:00 pm for the Friday teen class)",
-    "cost": "Fall session: $741–$912 per weekday slot, plus a materials fee",
+    "cost": "Winter session: $488–$671 per weekday slot",
     "rate": {
       "per": "term",
       "eachDay": [
-        741,
-        912
+        488,
+        671
       ],
-      "extra": "Fall session prices. A materials fee is extra."
+      "extra": "Winter session prices."
     },
     "price": "paid",
     "phone": "215-309-1866",
@@ -3305,13 +3305,7 @@
       "how": "online",
       "url": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
       "note": "50% deposit or pay in full.",
-      "nextTerm": "Winter (Jan 4–Mar 19, 2027) and Spring (Mar 30–June 9, 2027) sessions are open for registration now. Early-bird pricing ends November 30.",
-      "dates": [
-        {
-          "date": "2026-11-30",
-          "label": "Last day of early-bird pricing for Winter and Spring sessions"
-        }
-      ]
+      "nextTerm": "Winter (Jan 4–Mar 19, 2027) and Spring (Mar 30–June 9, 2027) sessions are open for registration now."
     },
     "note": "Fall 2026 is nearly full: one Tuesday spot was open, the rest are waitlist. Winter and Spring 2027 sessions are listed for registration.",
     "sources": [
@@ -3325,26 +3319,26 @@
       "nebinger": {
         "relation": "pickup",
         "distance": "a few blocks from Nebinger",
-        "checked": "2026-10-06"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
         "distance": "a few blocks from Meredith",
-        "checked": "2026-10-06"
+        "checked": "2026-12-01"
       },
       "coppin": {
         "relation": "pickup",
-        "checked": "2026-10-06"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
         "note": "Butcher’s picks up from McCall on Tuesdays and Thursdays only.",
-        "checked": "2026-10-06"
+        "checked": "2026-12-01"
       },
       "southwark": {
         "relation": "pickup",
         "note": "Pickup from Southwark is on Mondays, Wednesdays and Fridays only.",
-        "checked": "2026-10-10"
+        "checked": "2026-12-01"
       },
       "columbus-charter": {
         "relation": "nearby",
@@ -3355,10 +3349,16 @@
     },
     "pickupLists": [
       {
-        "text": "Meredith School, Coppin School, Nebinger School, McCall School (Tuesdays & Thursdays ONLY), Southwark School (Mondays, Wednesdays & Fridays ONLY)",
+        "text": "Meredith School, Coppin School, Nebinger School, McCall School (Tuesdays & Thursdays ONLY), Southwark School (Wednesdays & Fridays ONLY), Independence Charter School (Mondays ONLY)",
         "url": "https://butcher-s-sew-shop-junior.jumbula.com/school-year-classes",
-        "read": "2026-10-06",
+        "read": "2026-12-01",
         "how": "fetch"
+      }
+    ],
+    "updates": [
+      {
+        "date": "2026-12-01",
+        "text": "Butcher’s Sew Shop now lists pickup from Independence Charter School on Mondays, and Southwark pickup is now Wednesdays and Fridays only. Winter session prices are $488 to $671 per weekday."
       }
     ]
   },
@@ -3446,7 +3446,7 @@
       "how": "online",
       "url": "https://misterjohnsmusic.com/kids-group-classes-26-27/",
       "note": "Use the registration button for each instrument on the class page.",
-      "nextTerm": "The Winter/Spring session (Jan 4–June 13, 2027) goes on sale to new students on November 2. Returning families are emailed about re-enrollment first.",
+      "nextTerm": "The Winter/Spring session (Jan 4–June 13, 2027) has been on sale to new students since November 2. Returning families are emailed about re-enrollment first.",
       "dates": [
         {
           "date": "2026-12-01",
@@ -3465,29 +3465,29 @@
     "schools": {
       "nebinger": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "coppin": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "vare-washington": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "columbus-charter": {
         "relation": "pickup",
         "distance": "its 904 S 9th St studio is around the corner",
         "note": "Mister John’s pickup list names “CCCS”.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "stanton": {
         "relation": "pickup",
@@ -3528,7 +3528,7 @@
       {
         "text": "CCCS, Fanny Jackson Coppin, Independence Charter School, Marian Anderson, Meredith, McCall, Nebinger, Stanton (M/W/R only) and Vare-Washington",
         "url": "https://misterjohnsmusic.com/kids-group-classes-26-27/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ],
@@ -3772,13 +3772,7 @@
       "how": "online",
       "url": "https://ardentheatre.org/arden-drama-school/",
       "label": "See dates",
-      "note": "Each camp day has its own booking link on Arden’s page.",
-      "dates": [
-        {
-          "date": "2026-11-27",
-          "label": "Arden early-bird ends: $15 off each winter Play-in-a-Day (code WINTERPIAD15) and $25 off 8-week classes (code WINTERSTAGE) when you enroll by November 27"
-        }
-      ]
+      "note": "Each camp day has its own booking link on Arden’s page."
     },
     "note": "Arden’s weekly classes are on Saturdays, so there is nothing here for a weekday afternoon.",
     "sources": [
@@ -4128,7 +4122,7 @@
         "where": "Queen Village, 615 S 3rd St",
         "text": "McCall, Meredith, Vare-Washington, St. Mary’s, St. Peter’s",
         "url": "https://www.cocoacademyphl.com/afterschool-queenvillage",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       },
       {
@@ -4188,16 +4182,16 @@
       "ageMax": 14
     },
     "pickupBy": "6:00 pm",
-    "cost": "$51 a day. For the Fall 2026 session (Aug 31 to Dec 22), each weekday is its own enrollment: $663 for Mondays or Fridays (13 days), $714 for Wednesdays (14), $765 for Thursdays (15), $816 for Tuesdays (16), paid in four monthly payments ($165.75 to $204 a month). 10% sibling discount. Need-based scholarships available.",
+    "cost": "$53 a day. For Winter & Spring 2027, each weekday is its own enrollment: $848 for Mondays (16 days), $1060 for Tuesdays or Wednesdays (20), $1113 for Thursdays (21), $901 for Fridays (17), paid in five monthly payments. 10% sibling discount. Scholarships are available based on need.",
     "price": "paid",
     "phone": "215-995-0043",
     "email": "kat@queenandrookcafe.com",
     "website": "https://www.queenandrookcafe.com/youth-programs/",
     "register": {
       "how": "online",
-      "url": "https://www.queenrookkeep.com/product/WInterAfterschool/FGRQPCBNZJCILGV4A5OGMYL7?cp=true&sa=false&sbp=false&q=true",
-      "note": "Fall 2026 sign-up (Aug 31 to Dec 22): pick a weekday, pay the first month now and the rest by payment plan or invoice.",
-      "nextTerm": "Only the Fall 2026 session is posted. Winter and spring sign-ups are not listed yet."
+      "url": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false",
+      "note": "Winter & Spring 2027 sign-up (January to June): pick a weekday, make one payment now and the rest by payment plan or invoice.",
+      "nextTerm": "Winter and Spring 2027 afterschool (January to June 2027) is open for registration now."
     },
     "note": "The after-school program meets at the cafe’s youth space at 110 South St; the cafe is at 125 South St.",
     "sources": [
@@ -4208,6 +4202,10 @@
       {
         "label": "Fall 2026 Afterschool sign-up",
         "url": "https://www.queenrookkeep.com/product/WInterAfterschool/FGRQPCBNZJCILGV4A5OGMYL7?cp=true&sa=false&sbp=false&q=true"
+      },
+      {
+        "label": "Winter & Spring 2027 Afterschool sign-up",
+        "url": "https://www.queenrookkeep.com/product/WInterAfterschool/UJWBBWSESUGUEEMQXNNSCCUL?cp=true&sa=true&sbp=false&q=false"
       }
     ],
     "lastVerified": "2026-11-04",
@@ -4255,6 +4253,10 @@
       {
         "date": "2026-11-01",
         "text": "Queen & Rook’s sign-up page lists the afterschool price: $51 a day, with a 10% sibling discount and need-based scholarships. It names Meredith, McCall, Nebinger, St. Peter’s and Vare-Washington for pickup, and says afterschool is held at 110 South St."
+      },
+      {
+        "date": "2026-12-01",
+        "text": "Queen & Rook’s afterschool price went from $51 to $53 a day for Winter and Spring 2027 (January to June), and sign-ups are open now."
       }
     ]
   },
@@ -4437,31 +4439,31 @@
         "relation": "pickup",
         "distance": "about a mile south of Nebinger",
         "note": "Ask how pickup from Nebinger works and whether it runs every day.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "coppin": {
         "relation": "pickup",
         "distance": "about half a mile south of Coppin",
         "note": "Ask how pickup from Coppin works and whether it runs every day.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "vare-washington": {
         "relation": "pickup",
         "distance": "about a mile southwest of Vare-Washington",
         "note": "Ask how pickup from Vare-Washington works and whether it runs every day.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "kirkbride": {
         "relation": "pickup",
         "distance": "about a 10-minute walk south of Kirkbride",
         "note": "Beehive’s 2026–27 list for Bok names Kirkbride, Monday to Friday.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "southwark": {
         "relation": "pickup",
         "distance": "in the Bok building, across Mifflin St from Southwark",
         "note": "Beehive’s 2026–27 list for Bok names Southwark, Monday to Friday. Southwark’s own page names Beehive too.",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "independence-charter": {
         "relation": "pickup",
@@ -4531,14 +4533,14 @@
         "where": "Beehive @ Bok, 2026-2027",
         "text": "Monday through Friday from Kirkbride, Coppin, Nebinger, Southwark, Jenks, and Vare Washington",
         "url": "https://www.beehiveatbok.com/afterschool-and-summer-programs",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "browser"
       },
       {
         "where": "Beehive @ Ethical Society, 2026-2027",
         "text": "Monday through Friday from MANA, Stanton, Greenfield and ICS",
         "url": "https://www.beehiveatbok.com/afterschool-and-summer-programs",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "browser"
       }
     ]
@@ -5375,16 +5377,16 @@
       "nebinger": {
         "relation": "pickup",
         "registerUrl": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100714",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "meredith": {
         "relation": "pickup",
         "registerUrl": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100713",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
-        "checked": "2026-11-01",
+        "checked": "2026-12-01",
         "registerUrl": "https://clients.mindbodyonline.com/classic/ws?studioid=5728353&stype=43&catid=100032&prodGroupId=100712"
       },
       "marian-anderson": {
@@ -5434,14 +5436,14 @@
         "where": "812 Chestnut St",
         "text": "McCall Elementary, Meredith Elementary, Nebinger Elementary",
         "url": "https://www.movemakersphilly.com/youthclasses.html",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       },
       {
         "where": "2100 Chestnut St",
         "text": "Albert M. Greenfield School, Independence Charter School, Marian Anderson School",
         "url": "https://www.movemakersphilly.com/youthclasses.html",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ],
@@ -5468,7 +5470,7 @@
         "how": "fetch",
         "look": "Each studio’s weekly schedule has a Saturday row listing times and class names."
       },
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     },
     "updates": [
       {
@@ -5567,19 +5569,19 @@
         "url": "https://ko12.org/after-school-pick-up-philadelphia"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "coppin": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "mccall": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "independence-charter": {
         "relation": "pickup",
-        "checked": "2026-11-01"
+        "checked": "2026-12-01"
       },
       "greenfield": {
         "relation": "pickup",
@@ -5613,7 +5615,7 @@
       {
         "text": "Independence Charter School (ICS), McCall Elementary School, Greenfield Elementary School, Russell Byers Elementary School, Fanny Jackson Coppin Elementary School, Folk Arts Cultural Treasures Charter School (FACTS)",
         "url": "https://ko12.org/after-school-pick-up-philadelphia",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "note": "The same six schools showed in a browser on the same day."
       }
@@ -6188,20 +6190,8 @@
       "url": "https://reg137.imperisoft.com/Fleisher/Search/Registration.aspx",
       "label": "Register for classes",
       "note": "Teen Lounge needs no registration. Fall 2026 class registration closed September 12.",
-      "nextTerm": "Winter 2027 term (January 9 to March 6, Saturdays): current students register November 14 to 21, new students November 24 to December 18.",
+      "nextTerm": "Winter 2027 term (January 9 to March 6, Saturdays): new students can register until December 18.",
       "dates": [
-        {
-          "date": "2026-11-14",
-          "label": "Winter term registration opens for enrolled students"
-        },
-        {
-          "date": "2026-11-21",
-          "label": "Last day of winter term registration for enrolled students"
-        },
-        {
-          "date": "2026-11-24",
-          "label": "Winter term registration opens for new students"
-        },
         {
           "date": "2026-12-18",
           "label": "Last day of winter term registration for new students"
@@ -6472,7 +6462,7 @@
         "where": "2401 Washington Avenue",
         "text": "Greenfield Elementary School, GW Childs Elementary School, Independence Charter School, Marian Anderson Neighborhood Academy, Stanton Elementary School, The Philadelphia School, Wild Seeds ALC at The Dandelion Project, Vare Washington Elementary School",
         "url": "https://makomcommunity.org/afterschool-enrichment/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ],
@@ -6722,7 +6712,7 @@
         "url": "https://web.vwtigers.com/before-and-aftercare-at-vw/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "vare-washington": {
         "relation": "onsite",
@@ -7137,7 +7127,7 @@
         "url": "https://emstanton.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "stanton": {
         "relation": "onsite",
@@ -7204,7 +7194,7 @@
         "url": "https://mccall.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "mccall": {
         "relation": "onsite",
@@ -7535,7 +7525,7 @@
         "url": "https://www.playartsphilly.com/day-camps"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {},
     "aid": "Tuition assistance for its after-school and half-day camps for qualified families through the Child Care Works (CCW) program."
   },
@@ -7653,7 +7643,7 @@
         "url": "https://www.skatethefoundry.com/camp/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {},
     "updates": [
       {
@@ -7730,7 +7720,7 @@
           "url": "https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -7955,7 +7945,7 @@
           "url": "https://made-institute.com/weekend-sewing"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     },
     "updates": [
       {
@@ -8153,7 +8143,7 @@
         "where": "2002 Rittenhouse Square St",
         "text": "Albert M Greenfield Elementary",
         "url": "https://www.koreshdance.org/children-classes",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "fetch",
         "note": "A pickup service for children in Koresh classes, not aftercare."
       }
@@ -8557,7 +8547,7 @@
         "url": "https://beaconcenterforchildren.com/after-school-program-tuition/"
       }
     ],
-    "lastVerified": "2026-11-10",
+    "lastVerified": "2026-12-01",
     "schools": {
       "greenfield": {
         "relation": "pickup",
@@ -8580,7 +8570,7 @@
       {
         "text": "children from 5-6 years old who attend Greenfield Elementary School",
         "url": "https://beaconcenterforchildren.com/after-school-program/",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -8674,7 +8664,7 @@
       {
         "text": "Albert M Greenfield Elementary (Ages 5-6 and 7-9)",
         "url": "https://evolvedancephilly.com/youth-programs",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "fetch",
         "note": "Only for children in a 3:45 pm class that day."
       }
@@ -8810,19 +8800,19 @@
         "relation": "pickup",
         "distance": "about a quarter mile south, at 22nd and Spruce",
         "note": "Yous collects Greenfield children at 2:50 pm and walks them to Trinity Church at 22nd and Spruce.",
-        "checked": "2026-11-10"
+        "checked": "2026-12-01"
       },
       "marian-anderson": {
         "relation": "pickup",
         "note": "Yous collects Marian Anderson children at 3:20 pm and walks them to Trinity Church at 22nd and Spruce.",
-        "checked": "2026-11-10"
+        "checked": "2026-12-01"
       }
     },
     "pickupLists": [
       {
         "text": "Marian Anderson & Albert Greenfield",
         "url": "https://yous.life/after-school-programs-philadelphia/",
-        "read": "2026-11-10",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -8872,7 +8862,7 @@
         "url": "https://boyer.temple.edu/community/temple-music-prep/programs/community-music-scholars-program"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -8899,7 +8889,7 @@
           "url": "https://boyer.temple.edu/community/temple-music-prep/programs/community-music-scholars-program"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -9087,7 +9077,7 @@
         "url": "https://starfinderfoundation.org/programs/middle-school-programs/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -9111,7 +9101,7 @@
           "url": "https://starfinderfoundation.org/programs/middle-school-programs/"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -9155,7 +9145,7 @@
         "url": "https://fi.edu/en/science-education/youth-and-community-programs/pacts"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -9182,7 +9172,7 @@
           "url": "https://fi.edu/en/science-education/youth-and-community-programs/pacts"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -9228,7 +9218,7 @@
         "url": "https://macguffintf.com/classes/fall-2026/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -9411,7 +9401,7 @@
         "url": "https://kirkbride.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "kirkbride": {
         "relation": "onsite",
@@ -9537,7 +9527,7 @@
         "url": "https://kirkbride.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "schools": {
       "kirkbride": {
         "relation": "onsite",
@@ -9947,7 +9937,7 @@
         "url": "https://emstanton.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "stanton": {
         "relation": "onsite",
@@ -10074,7 +10064,7 @@
         "url": "https://mariananderson.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "marian-anderson": {
         "relation": "onsite",
@@ -10199,7 +10189,7 @@
         "url": "https://childs.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "childs": {
         "relation": "onsite",
@@ -10334,7 +10324,7 @@
         "url": "https://www.bachemartin.org/for-our-families/after-school-programs-extra-curriculars"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2026-12-01",
     "schools": {
       "bache-martin": {
         "relation": "onsite",
@@ -10467,7 +10457,7 @@
         "url": "https://greenfield.philasd.org/"
       }
     ],
-    "lastVerified": "2026-11-10",
+    "lastVerified": "2026-12-01",
     "schools": {
       "greenfield": {
         "relation": "onsite",
@@ -10633,7 +10623,7 @@
         "where": "Southwark School’s list of programs that pick up",
         "text": "East Passyunk Rec Center, Beehive, Butcher Sew Shop, Dandelion Project, Philly Art Center, Philly InMovement",
         "url": "https://southwark.philasd.org/",
-        "read": "2026-11-01",
+        "read": "2026-12-01",
         "how": "fetch",
         "by": "school"
       }
@@ -10807,7 +10797,7 @@
           "url": "https://fitnessalivephilly.com/spring-session"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     },
     "updates": [
       {
@@ -11096,8 +11086,8 @@
     ],
     "grades": "PK-6",
     "gradeNote": "Ages 3–12 on Saturdays; weekday classes start at 4",
-    "hours": "Saturday 9:50 am to 2:20 pm, in four one-hour classes by age. Weekday classes run 5 to 7:10 pm, Tuesday to Friday.",
-    "cost": "$270 a class for the session; $240 for some classes, including the Saturday ages 3–4 class.",
+    "hours": "Saturday 11 am to 2:20 pm, in three one-hour classes by age. Weekday classes run 5 to 7:10 pm, Tuesday to Friday.",
+    "cost": "$270 a class for the session; two weekday 6:10 pm classes for ages 7–12 show $180.",
     "price": "paid",
     "phone": "",
     "email": "flips4kidz@gmail.com",
@@ -11115,26 +11105,26 @@
         "url": "https://www.flips4kidz.com/book-online"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
-      "summary": "Saturday gymnastics at East Passyunk Community Center: ages 3–4 at 9:50, ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour.",
+      "summary": "Saturday gymnastics at East Passyunk Community Center: ages 5–6 at 11, ages 7–12 at 12:10 and again at 1:20 (the 1:20 class is on hold; contact Flips to book). Each class is an hour. All three Saturday classes show as fully booked.",
       "days": [
         "sat"
       ],
-      "grades": "PK-6",
+      "grades": "K-6",
       "term": "Fall 2 session: Saturdays October 24 to December 19, 2026. The winter session is not posted yet.",
       "times": {
-        "sat": "9:50 am to 2:20 pm"
+        "sat": "11 am to 2:20 pm"
       },
-      "cost": "$270 for the session; $240 for the ages 3–4 class.",
+      "cost": "$270 for the session.",
       "url": "https://www.flips4kidz.com/book-online",
       "check": {
         "url": "https://www.flips4kidz.com/book-online",
-        "how": "fetch",
+        "how": "browser",
         "look": "Each session block gives its day, dates, time, age group and the $270.",
-        "notes": "Sessions are named Fall 2, Winter and so on; look for the next one once this ends."
+        "notes": "Sessions are named Fall 2, Winter and so on; look for the next one once this ends. Read it in a browser: a plain fetch returns only part of the Wix session list."
       },
       "sources": [
         {
@@ -11142,12 +11132,16 @@
           "url": "https://www.flips4kidz.com/book-online"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     },
     "updates": [
       {
         "date": "2026-11-01",
         "text": "A Saturday 9:50 am class for ages 3–4 was added to the fall 2 session, $240. The 1:20 pm class for ages 7–12 is on hold; contact Flips to book it."
+      },
+      {
+        "date": "2026-12-01",
+        "text": "The Saturday 9:50 am class for ages 3–4 is no longer listed in the fall 2 session, and the other Saturday classes show as fully booked."
       }
     ]
   },
@@ -11184,7 +11178,7 @@
       "how": "online",
       "url": "https://www.equilibriumdanceacademy.com/classes",
       "label": "See the schedule and register",
-      "note": "Registration for the 2026–27 season is open on its classes page."
+      "note": "Registration for the 2026–27 season is closed; the studio says to check back for summer classes."
     },
     "note": "Registration is for the full season, which began September 14, 2026. Some classes are nearly full. The second studio is at 1711 S Broad Street, with its door on Castle Avenue.",
     "sources": [
@@ -11202,7 +11196,7 @@
         "sat"
       ],
       "grades": "PK-4",
-      "term": "2026–27 season, from September 14 to June. Registration is open.",
+      "term": "2026–27 season, from September 14 to June. Registration is closed.",
       "times": {
         "sat": "10 am to 1 pm"
       },
@@ -11220,8 +11214,14 @@
           "url": "https://www.equilibriumdanceacademy.com/classes"
         }
       ],
-      "checked": "2026-11-01"
-    }
+      "checked": "2026-12-01"
+    },
+    "updates": [
+      {
+        "date": "2026-12-01",
+        "text": "Equilibrium Dance Academy has closed registration for its 2026–27 season and says to check back for summer classes."
+      }
+    ]
   },
   {
     "id": "blue-chip-flag-south-philadelphia",
@@ -11270,7 +11270,7 @@
         "url": "https://www.bluechipyouthsports.com/south-philadelphia-registrations/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -11294,7 +11294,7 @@
           "url": "https://www.bluechipyouthsports.com/south-philadelphia-registrations/"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -11414,7 +11414,7 @@
         "url": "https://pennsportschoolofdance.com/registration-tuition/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -11445,7 +11445,7 @@
           "url": "https://pennsportschoolofdance.com/registration-tuition/"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -11503,7 +11503,7 @@
         "url": "https://www.phillypack.org/schedule/"
       }
     ],
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-01",
     "scope": "weekend",
     "schools": {},
     "weekend": {
@@ -11530,7 +11530,7 @@
           "url": "https://www.phillypack.org/schedule/"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     },
     "updates": [
       {
@@ -11584,12 +11584,12 @@
     "scope": "weekend",
     "schools": {},
     "weekend": {
-      "summary": "A drop-in art project for families inside the museum, noon to 4 on the second Sunday of the month, free once you’ve paid admission. Next up: November 8, foam plate block printing.",
+      "summary": "A drop-in art project for families inside the museum, noon to 4 on the second Sunday of the month, free once you’ve paid admission. Next up: December 13, mixed-media painting.",
       "days": [
         "sun"
       ],
       "grades": "PK-8",
-      "term": "Second Sunday of each month. The next listed is November 8, 2026.",
+      "term": "Second Sunday of each month. The next listed is December 13, 2026.",
       "times": {
         "sun": "noon to 4 pm"
       },
@@ -11607,7 +11607,7 @@
           "url": "https://www.phillymagicgardens.org/events/peco-family-jams/"
         }
       ],
-      "checked": "2026-11-01"
+      "checked": "2026-12-01"
     }
   },
   {
@@ -11775,7 +11775,7 @@
         "where": "6452 Greene St",
         "text": "C.W. Henry, Lingelbach Schools, Henry Houston, and the Waldorf School of Philadelphia in Mt. Airy",
         "url": "https://phillycircus.com/afterschool/",
-        "read": "2026-11-08",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -12122,7 +12122,7 @@
     "gradeNote": "From age 3 (potty trained), with camps grouped by the child’s 2026–27 grade",
     "hours": "Camp days run 9 am to 4 pm, with drop-off from 8:30 and pick-up until 4:30.",
     "daysOff": {
-      "summary": "Winter Break Camp December 21–23 and 28–30 (closed December 24, 25, 31 and January 1), 9 am to 4 pm, with week-long themed camps such as ice skating, STEM engineering, a winter wonderland week, gymnastics, clay and cooking, and volleyball; registration is for a full three-day week. $200 to $450 a week by camp. Online registration is open until Sunday, November 15 at midnight; later enrollments pay in full and may be charged a $50 late fee. Spring Break Camp runs March 22–26, with the catalog posted later and registration opening November 23. The first two winter days fall before the district’s break.",
+      "summary": "Winter Break Camp December 21–23 and 28–30 (closed December 24, 25, 31 and January 1), 9 am to 4 pm, with week-long themed camps such as ice skating, STEM engineering, a winter wonderland week, gymnastics, clay and cooking, and volleyball; registration is for a full three-day week. $200 to $450 a week by camp. Winter registration ran online until November 15; later enrollments pay in full and may be charged a $50 late fee. Spring Break Camp runs March 22–26, 2027, $500 to $600 a week by camp, with registration open through Sunday, January 17 at midnight. The first two winter days fall before the district’s break.",
       "url": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
       "dates": [
         "2026-12-21",
@@ -12148,7 +12148,7 @@
         }
       ],
       "hours": "9 am to 4 pm",
-      "cost": "$200 to $450 a week, by camp"
+      "cost": "$200 to $450 a week for winter camps, $500 to $600 for spring break, by camp"
     },
     "cost": "$200 to $450 a week for winter break, depending on the camp. Spring break prices come with its catalog.",
     "price": "paid",
@@ -12159,15 +12159,11 @@
       "how": "online",
       "url": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
       "label": "See winter camps",
-      "note": "Winter registration is open online through ActiveWorks until November 15 at midnight; spring registration opens November 23. Deposits are non-refundable.",
+      "note": "Spring Break Camp registration is open online through ActiveWorks until January 17 at midnight. Deposits are non-refundable.",
       "dates": [
         {
-          "date": "2026-11-15",
-          "label": "Camp TPS: last day to register online for Winter Break Camp (closes at midnight; later enrollments pay in full and may incur a $50 late fee)"
-        },
-        {
-          "date": "2026-11-23",
-          "label": "Camp TPS: Spring Break Camp (March 22–26) registration opens"
+          "date": "2027-01-17",
+          "label": "Camp TPS: last day to register for Spring Break Camp (March 22–26)"
         }
       ]
     },
@@ -12214,7 +12210,7 @@
     "gradeNote": "Kindergarten to 5th grade (the winter break package takes pre-K 4 too); a child of 4½ can come with a sibling in 2nd grade or up",
     "hours": "Camp days run 9 am to 3:30 or 5:30, with 8:30 drop-off for $5.",
     "daysOff": {
-      "summary": "School’s Out day camps for K–5: hands-on art projects tied to what kids learn in school, and outdoor play, led by teaching artists. $60 for 9 to 3:30 or $75 for 9 to 5:30 (second sibling $50 or $65); 8:30 drop-off is $5. Days posted are November 11 (more spots added), 16 (sold out) and 25, then December 21 and 22 before the district’s break, and a four-day winter break package December 28–31 for pre-K 4 to 5th grade ($200 or $250; second sibling $160 or $210). Bring a peanut-free lunch, water and snacks.",
+      "summary": "School’s Out day camps for K–5: hands-on art projects tied to what kids learn in school, and outdoor play, led by teaching artists. $60 for 9 to 3:30 or $75 for 9 to 5:30 (second sibling $50 or $65); 8:30 drop-off is $5. Days posted are December 21 and 22 before the district’s break (both sold out), and a four-day winter break package December 28–31 for pre-K 4 to 5th grade ($200 or $250; second sibling $160 or $210). Bring a peanut-free lunch, water and snacks.",
       "url": "https://www.nlarts.org/schools-out-day-camp",
       "dates": [
         "2026-09-18",
@@ -12686,7 +12682,7 @@
         "where": "Mt. Airy Pickup Schools",
         "text": "C.W. Henry, Houston, J.S. Jenks, Lingelbach, Germantown Friends, Greene Street Friends, Germantown Jewish Centre",
         "url": "https://phillyartcenter.com/locations/mt-airy/school-pick-up/",
-        "read": "2026-11-08",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -12795,7 +12791,7 @@
         "where": "Fairmount, 2333 Fairmount Ave",
         "text": "Bache-Martin, Greenfield, St. Francis Xavier, Independence Charter",
         "url": "https://phillyartcenter.com/afterschool/program-information/",
-        "read": "2026-11-07",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -14757,7 +14753,7 @@
         "where": "Out of School Time, K–8",
         "text": "Childs Elementary School, D. Newlin Fell Elementary School, George Sharswood Elementary School, Edward Steel Elementary School, Vare Washington School",
         "url": "https://www.gpca-phila.org/prek-8",
-        "read": "2026-11-14",
+        "read": "2026-12-01",
         "how": "browser",
         "by": "provider",
         "note": "The page says “We pick up children from the following schools (K-8)”, and further down lists the same schools with grade bands (Fell: K-8th grade)."
@@ -18034,7 +18030,7 @@
         "where": "Its after-school locations",
         "text": "Alexander Adaire Elementary, Horatio B. Hackett Elementary, John Moffet Elementary",
         "url": "https://www.playartsphilly.com/afterschool-program",
-        "read": "2026-11-18",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ]
@@ -24513,7 +24509,7 @@
         "where": "Roxy After-School",
         "text": "Students are picked up each day from Shawmont Elementary and Green Woods Charter Schools and are taken back to Roxborough Church.",
         "url": "https://www.roxboroughchurch.org/roxyafterschool",
-        "read": "2026-11-24",
+        "read": "2026-12-01",
         "how": "fetch"
       }
     ],

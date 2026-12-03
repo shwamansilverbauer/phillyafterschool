@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-lavner-tech-camp-upenn-2026-12-15@phillyafterschool
+ .org
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Camp Tech Revolution at UPenn (Lavner): Last day to 
+ save $75 on a second week and $200 on each later week
+DESCRIPTION:https://www.lavnercampsandprograms.com/location/
+ philadelphia-pa-summer-camps-tech-camps-stem-camps-universit
+ y-of-pennsylvania-upenn/?utm_source=phillyafterschool.org&ut
+ m_medium=referral&utm_campaign=directory&utm_content=calenda
+ r\n\nFrom Philly After School: https://phillyafterschool.org
+ /
+URL:https://www.lavnercampsandprograms.com/location/philadel
+ phia-pa-summer-camps-tech-camps-stem-camps-university-of-pen
+ nsylvania-upenn/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Camp Tech Revolution at UPenn (Lavner): Last day
+  to save $75 on a second week and $200 on each later week
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

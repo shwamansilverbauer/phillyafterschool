@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-morris-arboretum-camp-2027-01-27@phillyafterschool.
+ org
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Nature Explorers at Morris Arboretum & Gardens: Regi
+ stration opens for members with a youth add-on at 12 pm
+DESCRIPTION:https://www.morrisarboretum.org/learn-discover/k
+ ids-families/summer-camp?utm_source=phillyafterschool.org&ut
+ m_medium=referral&utm_campaign=directory&utm_content=calenda
+ r\n\nFrom Philly After School: https://phillyafterschool.org
+ /
+URL:https://www.morrisarboretum.org/learn-discover/kids-fami
+ lies/summer-camp
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Nature Explorers at Morris Arboretum & Gardens: 
+ Registration opens for members with a youth add-on at 12 pm
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

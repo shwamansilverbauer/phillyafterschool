@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-camp-schuylkill-2027-01-31@phillyafterschool.org
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Camp Schuylkill at the Schuylkill Center: Last day f
+ or the 5% early-bird discount
+DESCRIPTION:https://schuylkillcenter.org/education/camp-schu
+ ylkill/?utm_source=phillyafterschool.org&utm_medium=referral
+ &utm_campaign=directory&utm_content=calendar\n\nFrom Philly 
+ After School: https://phillyafterschool.org/
+URL:https://schuylkillcenter.org/education/camp-schuylkill/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Camp Schuylkill at the Schuylkill Center: Last d
+ ay for the 5% early-bird discount
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
