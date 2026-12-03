@@ -23,7 +23,7 @@ jobs:
   kick:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
-      (startsWith(github.head_ref, 'queue-') || startsWith(github.head_ref, 'new-schools-') || startsWith(github.head_ref, 'weekly-') || startsWith(github.head_ref, 'monthly-check-') || startsWith(github.head_ref, 'manager-edit-'))
+      (startsWith(github.head_ref, 'queue-') || startsWith(github.head_ref, 'new-schools-') || startsWith(github.head_ref, 'camps-') || startsWith(github.head_ref, 'weekly-') || startsWith(github.head_ref, 'monthly-check-') || startsWith(github.head_ref, 'manager-edit-'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

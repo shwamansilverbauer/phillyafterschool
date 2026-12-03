@@ -55,3 +55,25 @@ test('with --asks (queue/open.json from the ops repository), the schools familie
     eq(run('3', '--asks', file).next.length, 3, 'the count still works beside --asks');
   } finally { fs.rmSync(path.dirname(file), { recursive: true, force: true }); }
 });
+
+test('with --wanted, only the schools someone is waiting for: Josh’s queue, families’ asks and schools a stored pickup list names; never a school with no reason, and an empty answer says so', () => {
+  const run = (...args) => JSON.parse(execFileSync('node', [path.join(ROOT, 'scripts/next-schools.mjs'), ...args, '--json'], { encoding: 'utf8' }));
+  const all = run('300'), wanted = run('300', '--wanted');
+  ok(wanted.next.length < all.next.length, 'fewer than the whole list');
+  ok(wanted.next.every(s => /^(queued: |asked for by |named in \d+ stored pickup list)/.test(s.why)), 'each has a reason someone is waiting');
+  const named = all.next.filter(s => /^named in /.test(s.why)).map(s => s.id);
+  ok(named.every(id => wanted.next.some(s => s.id === id)), 'every school a pickup list names is there');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'pas-wanted-')), 'open.json');
+  const far = all.next.filter(s => / mi from /.test(s.why)).slice(-1)[0];
+  fs.writeFileSync(file, JSON.stringify({ items: [], schoolsAsked: [{ id: far.id, school: far.name, n: 1, last: '2026-11-20' }] }));
+  try {
+    ok(run('300', '--wanted', '--asks', file).next.some(s => s.id === far.id && /^asked for by 1 family/.test(s.why)), 'a school a family asked for is wanted, however far');
+  } finally { fs.rmSync(path.dirname(file), { recursive: true, force: true }); }
+  const text = execFileSync('node', [path.join(ROOT, 'scripts/next-schools.mjs'), '--wanted', '3'], { encoding: 'utf8' });
+  ok(/Next \d+ wanted:|Nothing wanted:/.test(text), 'the plain answer says what it is');
+});
+
+test('geocode.mjs writes no run date into data/geo.json, so two runs’ pull requests never conflict on that line', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'scripts/geocode.mjs'), 'utf8');
+  ok(!/geo\.checked\s*=/.test(src), 'nothing assigns geo.checked');
+});
