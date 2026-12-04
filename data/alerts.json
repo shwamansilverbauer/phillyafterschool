@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -2960,91 +2960,6 @@
   },
   "alerts": [
     {
-      "id": "added-hostos",
-      "kind": "added",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-01",
-      "expires": "2026-12-03",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "eugenio-maria-de-hostos-charter-school"
-      ],
-      "when": "New",
-      "title": "Hostos now has a page",
-      "text": "You asked to be told. 2 programs are listed for Hostos so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-key",
-      "kind": "added",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-01",
-      "expires": "2026-12-03",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "francis-s-key-school"
-      ],
-      "when": "New",
-      "title": "Key now has a page",
-      "text": "You asked to be told. 2 programs are listed for Key so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/key/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-ludlow",
-      "kind": "added",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-01",
-      "expires": "2026-12-03",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "james-r-ludlow-school"
-      ],
-      "when": "New",
-      "title": "Ludlow now has a page",
-      "text": "You asked to be told. 3 programs are listed for Ludlow so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/ludlow/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-sheppard",
-      "kind": "added",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-01",
-      "expires": "2026-12-03",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "isaac-a-sheppard-school"
-      ],
-      "when": "New",
-      "title": "Sheppard now has a page",
-      "text": "You asked to be told. 2 programs are listed for Sheppard so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/sheppard/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-webster",
-      "kind": "added",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-01",
-      "expires": "2026-12-03",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "john-h-webster-school"
-      ],
-      "when": "New",
-      "title": "Webster now has a page",
-      "text": "You asked to be told. 2 programs are listed for Webster so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/webster/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
       "id": "campnews-arden-summer-camp-2026-12-01",
       "kind": "update",
       "date": "2026-12-01",
@@ -3196,55 +3111,6 @@
       "text": "Queen & Rook’s afterschool price went from $51 to $53 a day for Winter and Spring 2027 (January to June), and sign-ups are open now.",
       "url": "https://phillyafterschool.org/programs/queen-and-rook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing"
-    },
-    {
-      "id": "reg-fitness-alive-south-philly-2026-12-03",
-      "schools": [],
-      "programs": [
-        "fitness-alive-south-philly"
-      ],
-      "part": "weekend",
-      "title": "Fitness Alive: swim lessons in South Philly",
-      "url": "https://phillyafterschool.org/programs/fitness-alive-south-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "register",
-      "date": "2026-12-03",
-      "sendOn": "2026-11-29",
-      "when": "Thursday, December 3",
-      "text": "Spring swim session: general registration opens."
-    },
-    {
-      "id": "reg-fitness-alive-south-philly-2026-12-03-day",
-      "schools": [],
-      "programs": [
-        "fitness-alive-south-philly"
-      ],
-      "part": "weekend",
-      "title": "Fitness Alive: swim lessons in South Philly",
-      "url": "https://phillyafterschool.org/programs/fitness-alive-south-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "today",
-      "date": "2026-12-03",
-      "sendOn": "2026-12-03",
-      "when": "Today, Thursday, December 3",
-      "text": "Spring swim session: general registration opens."
-    },
-    {
-      "id": "reg-fitness-alive-south-philly-2026-12-03-eve",
-      "schools": [],
-      "programs": [
-        "fitness-alive-south-philly"
-      ],
-      "part": "weekend",
-      "title": "Fitness Alive: swim lessons in South Philly",
-      "url": "https://phillyafterschool.org/programs/fitness-alive-south-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "kind": "soon",
-      "date": "2026-12-03",
-      "sendOn": "2026-12-02",
-      "expires": "2026-12-02",
-      "when": "Tomorrow, Thursday, December 3",
-      "text": "Spring swim session: general registration opens."
     },
     {
       "id": "reg-philly-art-center-qv-2026-12-07",
