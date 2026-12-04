@@ -643,7 +643,8 @@
       "name": "The NeighborHub",
       "parts": [
         "after",
-        "off"
+        "off",
+        "summer"
       ]
     },
     {
@@ -2951,6 +2952,10 @@
     {
       "id": "natural-creativity-camp",
       "name": "Creativity Camp at Natural Creativity"
+    },
+    {
+      "id": "neighborhub-summer-in-the-city",
+      "name": "The NeighborHub: Summer in the City"
     }
   ],
   "added": {

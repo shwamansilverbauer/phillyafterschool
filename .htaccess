@@ -242,4 +242,7 @@ RewriteRule ^summer-camps/kids-on-12th-summer-camp/?$ /programs/kids-on-12th/#su
 RewriteCond %{QUERY_STRING} ^(.+)$
 RewriteRule ^summer-camps/makom-community-camp/?$ /programs/makom-community/?%1#summer [NE,QSD,R=301,L]
 RewriteRule ^summer-camps/makom-community-camp/?$ /programs/makom-community/#summer [NE,R=301,L]
+RewriteCond %{QUERY_STRING} ^(.+)$
+RewriteRule ^summer-camps/neighborhub-summer-in-the-city/?$ /programs/old-pine/?%1#summer [NE,QSD,R=301,L]
+RewriteRule ^summer-camps/neighborhub-summer-in-the-city/?$ /programs/old-pine/#summer [NE,R=301,L]
 </IfModule>

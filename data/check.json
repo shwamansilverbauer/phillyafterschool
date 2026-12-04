@@ -8421,7 +8421,7 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 53,
+      "camps": 54,
       "showingNextSummer": 15,
       "needingABrowser": 25,
       "needingAPerson": 1,
@@ -8438,6 +8438,16 @@
         "look": "The Summer Camps section has a block per camp with ages, prices and hours. Gym addresses are on each location’s own page.",
         "notes": "Read in a browser on 2026-10-07. The site could not be read by the fetch tool the same day.",
         "signup": "The page said registration is coming soon."
+      },
+      {
+        "camp": "neighborhub-summer-in-the-city",
+        "name": "The NeighborHub: Summer in the City",
+        "season": null,
+        "checked": "2026-12-03",
+        "url": "https://oldpinecommunitycenter.org/summer/",
+        "how": "fetch",
+        "look": "The Summer Camp page lists ages, hours, the weekly rate and the sibling discount. The register button goes to Jumbula.",
+        "notes": "Use the address with the closing slash: without it the site served a bot check on December 3, 2026. The new site, theneighborhubphilly.org/summer, still showed 2025's Discovery Camp weeks."
       },
       {
         "camp": "coco-academy-summer-camp",

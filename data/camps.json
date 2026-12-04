@@ -2319,6 +2319,45 @@
         "look": "The weeks, ages and hours are in the page’s description at the top, with the line saying when the next summer’s details go live. The address is in the footer.",
         "notes": "The camp sent its 2027 weeks and weekly price through the site’s form in November 2026, before its page posted them. Add them once the page does (February 2027), or sooner if Josh confirms them with the camp."
       }
+    },
+    {
+      "id": "neighborhub-summer-in-the-city",
+      "name": "The NeighborHub: Summer in the City",
+      "what": "A nine-week day camp with traditional summer camp activities each week, plus field trips and outings around Philadelphia.",
+      "types": [
+        "daycamp"
+      ],
+      "ages": "Ages 5–12",
+      "ageMin": 5,
+      "ageMax": 12,
+      "weeks": "Nine weeks through the summer; dates not posted",
+      "hours": "8:30 am to 6 pm",
+      "cost": "$325 a week per child, with $50 a week off for each additional sibling. Breakfast, lunch, snacks and field trip fees included.",
+      "weekly": 325,
+      "price": "paid",
+      "aid": "Financial aid for families in need.",
+      "address": "401 Lombard St",
+      "neighborhoods": [
+        "Society Hill"
+      ],
+      "phone": "215-627-2493",
+      "website": "https://oldpinecommunitycenter.org/summer/",
+      "registerUrl": "https://opcc.jumbula.com/",
+      "note": "Formerly Old Pine Community Center. The camp page gives no year or dates, so ask the camp which weeks it runs next summer.",
+      "program": "old-pine",
+      "sources": [
+        {
+          "label": "The NeighborHub summer camp (formerly Old Pine)",
+          "url": "https://oldpinecommunitycenter.org/summer/"
+        }
+      ],
+      "checked": "2026-12-03",
+      "check": {
+        "url": "https://oldpinecommunitycenter.org/summer/",
+        "how": "fetch",
+        "look": "The Summer Camp page lists ages, hours, the weekly rate and the sibling discount. The register button goes to Jumbula.",
+        "notes": "Use the address with the closing slash: without it the site served a bot check on December 3, 2026. The new site, theneighborhubphilly.org/summer, still showed 2025's Discovery Camp weeks."
+      }
     }
   ],
   "todo": [
