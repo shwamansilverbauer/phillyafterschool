@@ -346,5 +346,11 @@
     "how": "browser",
     "why": "A Wix booking page: a plain fetch returns only part of the session list, without most times, ages and prices, so it can read as unchanged while classes change (2026-12-01: the fetch missed a removed class).",
     "seen": "2026-12-01"
+  },
+  {
+    "match": "belmontcharternetwork.org",
+    "how": "browser",
+    "why": "On 2026-12-04 a plain fetch with the gate’s user agent was sent to a SiteGround captcha page (/.well-known/sgcaptcha/), while a browser showed the pages.",
+    "seen": "2026-12-04"
   }
 ]
