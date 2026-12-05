@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -2965,159 +2965,6 @@
   },
   "alerts": [
     {
-      "id": "campnews-arden-summer-camp-2026-12-01",
-      "kind": "update",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-02",
-      "expires": "2026-12-04",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "arden-summer-camp"
-      ],
-      "when": "Update",
-      "title": "Arden Drama School",
-      "text": "Summer 2027 is posted: ten weeks from June 21, $460 a week.",
-      "url": "https://phillyafterschool.org/programs/arden-drama-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp"
-    },
-    {
-      "id": "campnews-camp-schuylkill-2026-12-01",
-      "kind": "update",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-02",
-      "expires": "2026-12-04",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "camp-schuylkill"
-      ],
-      "when": "Update",
-      "title": "Camp Schuylkill at the Schuylkill Center",
-      "text": "Summer 2027 prices are posted: $500 a week.",
-      "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp"
-    },
-    {
-      "id": "campnews-lavner-tech-camp-upenn-2026-12-01",
-      "kind": "update",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-02",
-      "expires": "2026-12-04",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "lavner-tech-camp-upenn"
-      ],
-      "when": "Update",
-      "title": "Camp Tech Revolution at UPenn (Lavner)",
-      "text": "Summer 2027 is posted.",
-      "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp"
-    },
-    {
-      "id": "campnews-morris-arboretum-camp-2026-12-01",
-      "kind": "update",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-02",
-      "expires": "2026-12-04",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "morris-arboretum-camp"
-      ],
-      "when": "Update",
-      "title": "Nature Explorers at Morris Arboretum & Gardens",
-      "text": "Summer 2027 is posted: six weeks from June 28, $385 a week.",
-      "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp"
-    },
-    {
-      "id": "campnews-philly-art-center-2026-12-01",
-      "kind": "update",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-02",
-      "expires": "2026-12-04",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "philly-art-center"
-      ],
-      "when": "Update",
-      "title": "Philly Art Center",
-      "text": "Summer 2027 sign-ups open January 6.",
-      "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp"
-    },
-    {
-      "id": "news-butchers-sew-shop-2026-12-01",
-      "kind": "update",
-      "part": "after",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-02",
-      "expires": "2026-12-04",
-      "schools": [],
-      "programs": [
-        "butchers-sew-shop"
-      ],
-      "when": "Update",
-      "title": "Butcher’s Sew Shop Junior",
-      "text": "Butcher’s Sew Shop now lists pickup from Independence Charter School on Mondays, and Southwark pickup is now Wednesdays and Fridays only. Winter session prices are $488 to $671 per weekday.",
-      "url": "https://phillyafterschool.org/programs/butchers-sew-shop/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing"
-    },
-    {
-      "id": "news-equilibrium-dance-academy-2026-12-01",
-      "kind": "update",
-      "part": "weekend",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-02",
-      "expires": "2026-12-04",
-      "schools": [],
-      "programs": [
-        "equilibrium-dance-academy"
-      ],
-      "when": "Update",
-      "title": "Equilibrium Dance Academy",
-      "text": "Equilibrium Dance Academy has closed registration for its 2026–27 season and says to check back for summer classes.",
-      "url": "https://phillyafterschool.org/programs/equilibrium-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing"
-    },
-    {
-      "id": "news-flips-4-kidz-2026-12-01",
-      "kind": "update",
-      "part": "weekend",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-02",
-      "expires": "2026-12-04",
-      "schools": [],
-      "programs": [
-        "flips-4-kidz"
-      ],
-      "when": "Update",
-      "title": "Flips 4 Kidz",
-      "text": "The Saturday 9:50 am class for ages 3–4 is no longer listed in the fall 2 session, and the other Saturday classes show as fully booked.",
-      "url": "https://phillyafterschool.org/programs/flips-4-kidz/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing"
-    },
-    {
-      "id": "news-queen-and-rook-2026-12-01",
-      "kind": "update",
-      "part": "after",
-      "date": "2026-12-01",
-      "sendOn": "2026-12-02",
-      "expires": "2026-12-04",
-      "schools": [],
-      "programs": [
-        "queen-and-rook"
-      ],
-      "when": "Update",
-      "title": "Queen & Rook Game Cafe",
-      "text": "Queen & Rook’s afterschool price went from $51 to $53 a day for Winter and Spring 2027 (January to June), and sign-ups are open now.",
-      "url": "https://phillyafterschool.org/programs/queen-and-rook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing"
-    },
-    {
       "id": "reg-philly-art-center-qv-2026-12-07",
       "schools": [
         "nebinger",
@@ -4608,6 +4455,3538 @@
       "text": "From Northwood’s own calendar. 12 listed programs have posted a camp: Arden Drama School, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
       "url": "https://phillyafterschool.org/northwood/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Northwood’s week"
+    },
+    {
+      "id": "week-ad-prima-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "ad-prima"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Ad Prima",
+      "text": "Wednesday: No school: Winter recess and New Year’s Day. Thursday: No school: Winter recess and New Year’s Day. Friday: No school: Winter recess and New Year’s Day.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess and New Year’s Day"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess and New Year’s Day"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess and New Year’s Day"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess and New Year’s Day; Thursday: no school, Winter recess and New Year’s Day",
+      "url": "https://phillyafterschool.org/ad-prima/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ad Prima’s week"
+    },
+    {
+      "id": "week-adaire-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "adaire"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Adaire",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/adaire/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Adaire’s week"
+    },
+    {
+      "id": "week-add-b-anderson-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "add-b-anderson"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Add B. Anderson",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/add-b-anderson/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Add B. Anderson’s week"
+    },
+    {
+      "id": "week-anne-frank-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "anne-frank"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Anne Frank",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/anne-frank/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Anne Frank’s week"
+    },
+    {
+      "id": "week-as-jenks-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "as-jenks"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at A.S. Jenks",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/as-jenks/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See A.S. Jenks’s week"
+    },
+    {
+      "id": "week-bache-martin-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "bache-martin"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Bache-Martin",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/bache-martin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Bache-Martin’s week"
+    },
+    {
+      "id": "week-barry-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "barry"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Barry",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/barry/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Barry’s week"
+    },
+    {
+      "id": "week-bayard-taylor-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "bayard-taylor"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Bayard Taylor",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/bayard-taylor/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Bayard Taylor’s week"
+    },
+    {
+      "id": "week-belmont-academy-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "belmont-academy"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Belmont Academy",
+      "text": "Monday: No school: Winter break. Tuesday: No school: Winter break. Wednesday: No school: Winter break. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Monday: no school, Winter break; Tuesday: no school, Winter break",
+      "url": "https://phillyafterschool.org/belmont-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Belmont Academy’s week"
+    },
+    {
+      "id": "week-ben-franklin-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "ben-franklin"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Ben Franklin",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/ben-franklin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ben Franklin’s week"
+    },
+    {
+      "id": "week-blaine-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "blaine"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Blaine",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/blaine/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Blaine’s week"
+    },
+    {
+      "id": "week-blankenburg-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "blankenburg"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Blankenburg",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/blankenburg/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Blankenburg’s week"
+    },
+    {
+      "id": "week-bluford-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "bluford"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Bluford",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/bluford/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Bluford’s week"
+    },
+    {
+      "id": "week-bregy-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "bregy"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Bregy",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/bregy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Bregy’s week"
+    },
+    {
+      "id": "week-bryant-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "bryant"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Bryant",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/bryant/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Bryant’s week"
+    },
+    {
+      "id": "week-byers-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "byers"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Russell Byers",
+      "text": "Monday: No school: Interim conferences. Tuesday: No school: Winter break. Wednesday: No school: Winter break. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Interim conferences"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Monday: no school, Interim conferences; Tuesday: no school, Winter break",
+      "url": "https://phillyafterschool.org/byers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Russell Byers’s week"
+    },
+    {
+      "id": "week-carnell-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "carnell"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Carnell",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/carnell/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Carnell’s week"
+    },
+    {
+      "id": "week-catharine-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "catharine"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Catharine",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/catharine/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Catharine’s week"
+    },
+    {
+      "id": "week-cayuga-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "cayuga"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Cayuga",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/cayuga/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Cayuga’s week"
+    },
+    {
+      "id": "week-childs-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "childs"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Childs",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/childs/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Childs’s week"
+    },
+    {
+      "id": "week-columbus-charter-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "columbus-charter"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Columbus Charter",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/columbus-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Columbus Charter’s week"
+    },
+    {
+      "id": "week-comegys-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "comegys"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Comegys",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/comegys/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Comegys’s week"
+    },
+    {
+      "id": "week-community-academy-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "community-academy"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Community Academy",
+      "text": "Monday: No school: Winter break. Tuesday: No school: Winter break. Wednesday: No school: Winter break. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Monday: no school, Winter break; Tuesday: no school, Winter break",
+      "url": "https://phillyafterschool.org/community-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Community Academy’s week"
+    },
+    {
+      "id": "week-conwell-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "conwell"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Conwell",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/conwell/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Conwell’s week"
+    },
+    {
+      "id": "week-cook-wissahickon-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "cook-wissahickon"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Cook-Wissahickon",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/cook-wissahickon/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Cook-Wissahickon’s week"
+    },
+    {
+      "id": "week-coppin-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "coppin"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Coppin",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/coppin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Coppin’s week"
+    },
+    {
+      "id": "week-dick-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "dick"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at William Dick",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/dick/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See William Dick’s week"
+    },
+    {
+      "id": "week-dobson-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "dobson"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Dobson",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/dobson/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Dobson’s week"
+    },
+    {
+      "id": "week-duckrey-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "duckrey"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Duckrey",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/duckrey/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Duckrey’s week"
+    },
+    {
+      "id": "week-dunbar-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "dunbar"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Dunbar",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/dunbar/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Dunbar’s week"
+    },
+    {
+      "id": "week-edmonds-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "edmonds"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Edmonds",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/edmonds/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Edmonds’s week"
+    },
+    {
+      "id": "week-ellwood-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "ellwood"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Ellwood",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/ellwood/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ellwood’s week"
+    },
+    {
+      "id": "week-emlen-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "emlen"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Emlen",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/emlen/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Emlen’s week"
+    },
+    {
+      "id": "week-esperanza-elementary-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "esperanza-elementary"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Esperanza Elementary",
+      "text": "Tuesday: Early release at 1:00 pm. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Tuesday",
+          "what": "Early release at 1:00 pm"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Tuesday: Early release at 1:00 pm; Wednesday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/esperanza-elementary/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Esperanza Elementary’s week"
+    },
+    {
+      "id": "week-ethel-allen-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "ethel-allen"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Ethel Allen",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/ethel-allen/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ethel Allen’s week"
+    },
+    {
+      "id": "week-farrell-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "farrell"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Farrell",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/farrell/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Farrell’s week"
+    },
+    {
+      "id": "week-fell-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "fell"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Fell",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/fell/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Fell’s week"
+    },
+    {
+      "id": "week-fitzpatrick-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "fitzpatrick"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Fitzpatrick",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/fitzpatrick/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Fitzpatrick’s week"
+    },
+    {
+      "id": "week-forrest-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "forrest"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Forrest",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/forrest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Forrest’s week"
+    },
+    {
+      "id": "week-gamp-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "gamp"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at GAMP",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/gamp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See GAMP’s week"
+    },
+    {
+      "id": "week-gideon-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "gideon"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Gideon",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/gideon/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Gideon’s week"
+    },
+    {
+      "id": "week-gla-southwest-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "gla-southwest"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at GLA Southwest",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "week-green-woods-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "green-woods"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Green Woods",
+      "text": "Wednesday: No school: Winter break. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Wednesday: no school, Winter break; Thursday: no school, Winter break",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
+    },
+    {
+      "id": "week-greenberg-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "greenberg"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Greenberg",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/greenberg/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Greenberg’s week"
+    },
+    {
+      "id": "week-greenfield-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "greenfield"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Greenfield",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/greenfield/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Greenfield’s week"
+    },
+    {
+      "id": "week-hackett-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "hackett"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Hackett",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/hackett/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hackett’s week"
+    },
+    {
+      "id": "week-hamilton-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "hamilton"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Hamilton",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/hamilton/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hamilton’s week"
+    },
+    {
+      "id": "week-hartranft-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "hartranft"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Hartranft",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/hartranft/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hartranft’s week"
+    },
+    {
+      "id": "week-henry-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "henry"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at C.W. Henry",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/henry/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See C.W. Henry’s week"
+    },
+    {
+      "id": "week-heston-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "heston"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Heston",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/heston/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Heston’s week"
+    },
+    {
+      "id": "week-hopkinson-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "hopkinson"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Hopkinson",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/hopkinson/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hopkinson’s week"
+    },
+    {
+      "id": "week-hostos-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "hostos"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Hostos",
+      "text": "Monday: No school: Winter break. Tuesday: No school: Winter break. Wednesday: No school: Winter break. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Monday: no school, Winter break; Tuesday: no school, Winter break",
+      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hostos’s week"
+    },
+    {
+      "id": "week-houston-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "houston"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Houston",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/houston/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Houston’s week"
+    },
+    {
+      "id": "week-independence-charter-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "independence-charter"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Independence Charter",
+      "text": "Monday: No school: Winter break. Tuesday: No school: Winter break. Wednesday: No school: Winter break. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Monday: no school, Winter break; Tuesday: no school, Winter break",
+      "url": "https://phillyafterschool.org/independence-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Independence Charter’s week"
+    },
+    {
+      "id": "week-jb-kelly-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "jb-kelly"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at J.B. Kelly",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/jb-kelly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See J.B. Kelly’s week"
+    },
+    {
+      "id": "week-jenks-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "jenks"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at J.S. Jenks",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/jenks/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See J.S. Jenks’s week"
+    },
+    {
+      "id": "week-juniata-park-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "juniata-park"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Juniata Park",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/juniata-park/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Juniata Park’s week"
+    },
+    {
+      "id": "week-kelley-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "kelley"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Kelley",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/kelley/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Kelley’s week"
+    },
+    {
+      "id": "week-key-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "key"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Key",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/key/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Key’s week"
+    },
+    {
+      "id": "week-kirkbride-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "kirkbride"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Kirkbride",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/kirkbride/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Kirkbride’s week"
+    },
+    {
+      "id": "week-lamberton-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "lamberton"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Lamberton",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/lamberton/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Lamberton’s week"
+    },
+    {
+      "id": "week-lea-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "lea"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Lea",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/lea/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Lea’s week"
+    },
+    {
+      "id": "week-lingelbach-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "lingelbach"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Lingelbach",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/lingelbach/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Lingelbach’s week"
+    },
+    {
+      "id": "week-locke-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "locke"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Locke",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/locke/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Locke’s week"
+    },
+    {
+      "id": "week-ludlow-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "ludlow"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Ludlow",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/ludlow/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ludlow’s week"
+    },
+    {
+      "id": "week-marian-anderson-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "marian-anderson"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Marian Anderson",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/marian-anderson/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Marian Anderson’s week"
+    },
+    {
+      "id": "week-martha-washington-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "martha-washington"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Martha Washington",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/martha-washington/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Martha Washington’s week"
+    },
+    {
+      "id": "week-mastery-cleveland-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mastery-cleveland"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Mastery Cleveland",
+      "text": "Wednesday: Early dismissal. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "Early dismissal"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Wednesday: Early dismissal; Thursday: no school, Winter break",
+      "url": "https://phillyafterschool.org/mastery-cleveland/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Mastery Cleveland’s week"
+    },
+    {
+      "id": "week-mastery-clymer-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mastery-clymer"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Mastery Clymer",
+      "text": "Wednesday: Early dismissal. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "Early dismissal"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Wednesday: Early dismissal; Thursday: no school, Winter break",
+      "url": "https://phillyafterschool.org/mastery-clymer/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Mastery Clymer’s week"
+    },
+    {
+      "id": "week-mastery-harrity-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mastery-harrity"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Mastery Harrity",
+      "text": "Wednesday: Early dismissal. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "Early dismissal"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Wednesday: Early dismissal; Thursday: no school, Winter break",
+      "url": "https://phillyafterschool.org/mastery-harrity/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Mastery Harrity’s week"
+    },
+    {
+      "id": "week-mastery-mann-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mastery-mann"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Mastery Mann",
+      "text": "Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Thursday: no school, Winter break; Friday: no school, Winter break",
+      "url": "https://phillyafterschool.org/mastery-mann/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Mastery Mann’s week"
+    },
+    {
+      "id": "week-mastery-prep-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mastery-prep"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Mastery Prep",
+      "text": "Wednesday: Early dismissal. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "Early dismissal"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Wednesday: Early dismissal; Thursday: no school, Winter break",
+      "url": "https://phillyafterschool.org/mastery-prep/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Mastery Prep’s week"
+    },
+    {
+      "id": "week-mastery-thomas-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mastery-thomas"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Mastery Thomas",
+      "text": "Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Thursday: no school, Winter break; Friday: no school, Winter break",
+      "url": "https://phillyafterschool.org/mastery-thomas/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Mastery Thomas’s week"
+    },
+    {
+      "id": "week-mastery-wister-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mastery-wister"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Mastery Wister",
+      "text": "Wednesday: Early dismissal. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "Early dismissal"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Wednesday: Early dismissal; Thursday: no school, Winter break",
+      "url": "https://phillyafterschool.org/mastery-wister/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Mastery Wister’s week"
+    },
+    {
+      "id": "week-mccall-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mccall"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at McCall",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/mccall/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See McCall’s week"
+    },
+    {
+      "id": "week-mcclure-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mcclure"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at McClure",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/mcclure/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See McClure’s week"
+    },
+    {
+      "id": "week-mcdaniel-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mcdaniel"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at McDaniel",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/mcdaniel/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See McDaniel’s week"
+    },
+    {
+      "id": "week-mcmichael-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mcmichael"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at McMichael",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/mcmichael/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See McMichael’s week"
+    },
+    {
+      "id": "week-meredith-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "meredith"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Meredith",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/meredith/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Meredith’s week"
+    },
+    {
+      "id": "week-mifflin-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mifflin"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Mifflin",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/mifflin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Mifflin’s week"
+    },
+    {
+      "id": "week-moffet-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "moffet"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Moffet",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/moffet/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Moffet’s week"
+    },
+    {
+      "id": "week-morris-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "morris"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Robert Morris",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/morris/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Robert Morris’s week"
+    },
+    {
+      "id": "week-morton-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "morton"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Morton",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/morton/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Morton’s week"
+    },
+    {
+      "id": "week-mya-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mya"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at MYA",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/mya/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See MYA’s week"
+    },
+    {
+      "id": "week-nebinger-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "nebinger"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Nebinger",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/nebinger/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Nebinger’s week"
+    },
+    {
+      "id": "week-new-foundations-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "new-foundations"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at New Foundations",
+      "text": "Wednesday: No school: Winter break. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Wednesday: no school, Winter break; Thursday: no school, Winter break",
+      "url": "https://phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
+    },
+    {
+      "id": "week-northwood-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "northwood"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Northwood",
+      "text": "Wednesday: No school: Professional learning day. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Professional learning day"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Wednesday: no school, Professional learning day; Thursday: no school, Winter break",
+      "url": "https://phillyafterschool.org/northwood/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Northwood’s week"
+    },
+    {
+      "id": "week-oec-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "oec"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at OEC",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/oec/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See OEC’s week"
+    },
+    {
+      "id": "week-olney-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "olney"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Olney Elementary",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/olney/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Olney Elementary’s week"
+    },
+    {
+      "id": "week-peirce-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "peirce"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Peirce",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/peirce/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Peirce’s week"
+    },
+    {
+      "id": "week-penn-alexander-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "penn-alexander"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Penn Alexander",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/penn-alexander/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Penn Alexander’s week"
+    },
+    {
+      "id": "week-pennell-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "pennell"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Pennell",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/pennell/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Pennell’s week"
+    },
+    {
+      "id": "week-potter-thomas-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "potter-thomas"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Potter-Thomas",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/potter-thomas/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Potter-Thomas’s week"
+    },
+    {
+      "id": "week-prince-hall-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "prince-hall"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Prince Hall",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/prince-hall/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Prince Hall’s week"
+    },
+    {
+      "id": "week-rhoads-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "rhoads"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Rhoads",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/rhoads/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Rhoads’s week"
+    },
+    {
+      "id": "week-rhodes-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "rhodes"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Rhodes",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/rhodes/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Rhodes’s week"
+    },
+    {
+      "id": "week-richmond-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "richmond"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Richmond",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/richmond/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Richmond’s week"
+    },
+    {
+      "id": "week-shawmont-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "shawmont"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Shawmont",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/shawmont/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Shawmont’s week"
+    },
+    {
+      "id": "week-sheppard-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "sheppard"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Sheppard",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/sheppard/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Sheppard’s week"
+    },
+    {
+      "id": "week-southwark-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "southwark"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Southwark",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/southwark/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Southwark’s week"
+    },
+    {
+      "id": "week-stanton-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "stanton"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Stanton",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/stanton/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Stanton’s week"
+    },
+    {
+      "id": "week-steel-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "steel"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Steel",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/steel/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Steel’s week"
+    },
+    {
+      "id": "week-stephen-girard-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "stephen-girard"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Stephen Girard",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/stephen-girard/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Stephen Girard’s week"
+    },
+    {
+      "id": "week-sullivan-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "sullivan"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Sullivan",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/sullivan/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Sullivan’s week"
+    },
+    {
+      "id": "week-vare-washington-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "vare-washington"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Vare-Washington",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/vare-washington/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Vare-Washington’s week"
+    },
+    {
+      "id": "week-webster-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "webster"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Webster",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/webster/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Webster’s week"
+    },
+    {
+      "id": "week-welsh-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "welsh"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Welsh",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/welsh/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Welsh’s week"
+    },
+    {
+      "id": "week-willard-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "willard"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Willard",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/willard/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Willard’s week"
+    },
+    {
+      "id": "week-wright-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "wright"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Wright",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/wright/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wright’s week"
     },
     {
       "id": "campreg-macguffin-camps-2026-12-31",
