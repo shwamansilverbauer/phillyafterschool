@@ -3230,6 +3230,105 @@
     ]
   },
   {
+    "id": "belmont-charter",
+    "name": "Belmont Charter School",
+    "shortName": "Belmont Charter",
+    "aliases": [
+      "Belmont Charter",
+      "Belmont Charter School",
+      "Belmont Charter Elementary School",
+      "Belmont Charter Middle School",
+      "Belmont Charter School Middle School",
+      "Belmont Charter MS",
+      "BCS"
+    ],
+    "address": "4030 Brown St, Philadelphia, PA 19104",
+    "neighborhood": "West Philadelphia",
+    "grades": "1-8",
+    "dismissalNote": "the school’s pages don’t post a bell schedule, so ask the office when the day ends",
+    "phone": "215-823-8208",
+    "website": "https://www.belmontcharternetwork.org/bcs/",
+    "calendar": {
+      "source": {
+        "label": "Belmont Charter Network 2026–27 family calendar (Belmont Charter School, 4030 Brown St)",
+        "url": "https://www.belmontcharternetwork.org/wp-content/uploads/2026/05/BCN-26-27-Approved-Family-Calendar-4030.pdf"
+      },
+      "checked": "2026-12-04",
+      "lastDay": "2027-06-11",
+      "days": [
+        {
+          "date": "2026-09-07",
+          "name": "Labor Day"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Professional development day"
+        },
+        {
+          "date": "2026-10-12",
+          "name": "Indigenous Peoples’ Day"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Veterans Day"
+        },
+        {
+          "date": "2026-11-16",
+          "name": "Professional development day"
+        },
+        {
+          "date": "2026-11-25",
+          "end": "2026-11-27",
+          "name": "Fall break"
+        },
+        {
+          "date": "2026-12-21",
+          "end": "2027-01-01",
+          "name": "Winter break"
+        },
+        {
+          "date": "2027-01-18",
+          "name": "Martin Luther King Jr. Day"
+        },
+        {
+          "date": "2027-02-01",
+          "name": "Professional development day"
+        },
+        {
+          "date": "2027-02-15",
+          "name": "Presidents’ Day"
+        },
+        {
+          "date": "2027-03-10",
+          "name": "Eid al-Fitr"
+        },
+        {
+          "date": "2027-03-22",
+          "end": "2027-03-26",
+          "name": "Spring break"
+        },
+        {
+          "date": "2027-04-12",
+          "name": "Professional development day"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Memorial Day"
+        }
+      ]
+    },
+    "lastReviewed": "2026-12-04",
+    "added": "2026-12-04",
+    "notes": [
+      "Belmont Charter School is the Belmont Charter Network’s elementary school (grades 1 to 5) and middle school (grades 6 to 8), both at 4030 Brown Street. Its pages say Belmont offers before and aftercare during the school year and into the summer, with basketball, track, wrestling, drama, arts and music among the highlights.",
+      "The network runs its own out-of-school-time program here for grades 1 to 8. Its page lists sports from 5th grade (cheer, football, basketball, track and wrestling), one-to-one music lessons, art, homework help, tutoring, an annual musical, and chess, drumming and video production clubs. It has a listing here; it doesn’t post hours or a price, so ask the school.",
+      "Beat the Streets’ own page lists Belmont Charter School Middle School among its winter middle-school wrestling teams (November to March), with a team site at 4030 Brown Street. Ask the school about practice days and times.",
+      "Belmont Charter keeps the network’s calendar, not the District’s. Its days off on this page come from the 2026–27 family calendar: it closes for Eid al-Fitr and for staff days on September 21, November 16, February 1 and April 12, and its winter break starts December 21. The days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Belmont’s.",
+      "The calendar marks half days on October 9, November 23 and 24 (report card conferences), February 11 and 12, April 15 and 16, May 28, and June 10 and 11 (the last day). Ask whether after school runs on those afternoons.",
+      "If you know a program that serves Belmont Charter and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
     "id": "bluford",
     "name": "Guion S. Bluford Elementary School",
     "shortName": "Bluford",
@@ -3513,6 +3612,125 @@
       "Mastery’s calendar marks early dismissals on December 23, February 9, May 7 and June 11 (the last day). Ask Mastermindz whether it covers those afternoons.",
       "The school is in Wynnefield and takes students who live in its attendance zone in 19131; the page has the map. Students can go on to Mastery’s Shoemaker Campus after 6th grade.",
       "If you know a program that serves Mastery Mann and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
+    "id": "mastery-smedley",
+    "name": "Mastery Charter School: Smedley Elementary",
+    "shortName": "Mastery Smedley",
+    "aliases": [
+      "Mastery Smedley",
+      "Smedley Elementary",
+      "Mastery Smedley Elementary",
+      "Mastery Charter School at Smedley",
+      "Mastery Charter Smedley",
+      "Smedley"
+    ],
+    "address": "1790 Bridge St, Philadelphia, PA 19124",
+    "neighborhood": "Frankford",
+    "grades": "K-6",
+    "dismissal": "3:05 pm",
+    "dismissalNote": "the school’s page gives the school day as 8:05 am to 3:05 pm",
+    "phone": "215-537-2523",
+    "website": "https://masterycharter.org/elementary-schools/smedley",
+    "calendar": {
+      "source": {
+        "label": "Mastery Schools 2026–2027 calendar (Philadelphia)",
+        "url": "https://masterycharter.org/app/uploads/2026/09/MCS.2026-2027.Calendar.pdf"
+      },
+      "checked": "2026-12-04",
+      "lastDay": "2027-06-11",
+      "days": [
+        {
+          "date": "2026-09-07",
+          "name": "Labor Day"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Yom Kippur"
+        },
+        {
+          "date": "2026-10-12",
+          "name": "Indigenous Peoples’ Day"
+        },
+        {
+          "date": "2026-10-23",
+          "name": "Professional development day"
+        },
+        {
+          "date": "2026-11-03",
+          "name": "Election Day"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Veterans Day"
+        },
+        {
+          "date": "2026-11-25",
+          "end": "2026-11-27",
+          "name": "Thanksgiving break"
+        },
+        {
+          "date": "2026-12-11",
+          "name": "Professional development day"
+        },
+        {
+          "date": "2026-12-24",
+          "end": "2027-01-01",
+          "name": "Winter break"
+        },
+        {
+          "date": "2027-01-18",
+          "name": "Martin Luther King Jr. Day"
+        },
+        {
+          "date": "2027-01-22",
+          "name": "Professional development day"
+        },
+        {
+          "date": "2027-02-15",
+          "name": "Presidents’ Day"
+        },
+        {
+          "date": "2027-02-26",
+          "name": "Professional development day"
+        },
+        {
+          "date": "2027-03-10",
+          "name": "Eid al-Fitr"
+        },
+        {
+          "date": "2027-03-22",
+          "end": "2027-03-26",
+          "name": "Spring break"
+        },
+        {
+          "date": "2027-04-09",
+          "name": "Professional development day"
+        },
+        {
+          "date": "2027-05-17",
+          "name": "Eid al-Adha"
+        },
+        {
+          "date": "2027-05-18",
+          "name": "Primary Election Day"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Memorial Day"
+        }
+      ]
+    },
+    "lastReviewed": "2026-12-04",
+    "added": "2026-12-04",
+    "notes": [
+      "Mastery Smedley’s own page says its aftercare is run by Mastermindz, from dismissal to 6:00 pm, Monday to Friday. It needs enrollment and a monthly fee, and it qualifies for the ELRC subsidy. It has a listing here; the page doesn’t give the fee, so ask the main office.",
+      "The page also lists the school’s extracurricular and athletic programs: academic enrichment, art, ballet, ballroom and hip hop dance, boys’ basketball, Boy Scouts and Girl Scouts, a cheer team, chess, choir, creative writing, drum line, a fitness club, history club, Snider Youth Hockey, student council, theater, tutoring, yearbook, and Young Ladies and Young Men of Mastery. They have a listing here.",
+      "Mastery Smedley follows the Mastery Schools calendar, not the District’s. Its days off on this page come from Mastery’s 2026–2027 Philadelphia calendar: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, and its spring break is March 22 to March 26. The days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Mastery’s.",
+      "Mastery’s calendar marks early dismissals on December 23, May 7 and June 11 (the last day). Ask Mastermindz whether it covers those afternoons.",
+      "The school is in Frankford and takes students who live in its attendance zone in 19124; the page has the map. Students can go on to Mastery’s Lenfest Campus after 6th grade.",
+      "If you know a program that serves Mastery Smedley and isn’t here, send it in and it goes on this page."
     ]
   },
   {
@@ -4490,5 +4708,154 @@
         }
       ]
     }
+  },
+  {
+    "id": "gompers",
+    "name": "Samuel Gompers School",
+    "shortName": "Gompers",
+    "aliases": [
+      "Gompers",
+      "Samuel Gompers",
+      "Samuel Gompers Elementary School",
+      "Gompers, Samuel Elementary School",
+      "Gompers School"
+    ],
+    "address": "5701 Wynnefield Ave, Philadelphia, PA 19131",
+    "neighborhood": "West Philadelphia",
+    "grades": "K-8",
+    "dismissal": "2:54 pm",
+    "dismissalNote": "the school’s 2026–27 bell schedule runs from 8:15 am to 2:54 pm; on report card conference days dismissal is 11:54 am, and on teacher meeting days 12:19 pm",
+    "phone": "215-400-7250",
+    "website": "https://gompers.philasd.org/",
+    "lastReviewed": "2026-12-04",
+    "added": "2026-12-04",
+    "notes": [
+      "Gompers’ own site says the school offers several in-school and after-school programs but doesn’t name them. The City’s program locator lists Methodist Services’ free after-school program at the school, Monday to Friday, 3:00 to 6:00 pm, and Girls on the Run has a team at Gompers this fall. Both have listings here.",
+      "On early-dismissal days the school lets out at 11:54 am (report card conferences) or 12:19 pm (teacher meetings). Ask Methodist Services whether its program starts early on those days.",
+      "Gompers is in Wynnefield.",
+      "If you know a program that serves Gompers and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
+    "id": "tacony",
+    "name": "Tacony Academy Charter School",
+    "shortName": "Tacony Academy",
+    "aliases": [
+      "Tacony Academy",
+      "Tacony Academy Charter",
+      "Tacony Academy Charter School",
+      "Tacony Elementary",
+      "Tacony Academy Elementary",
+      "TACS"
+    ],
+    "address": "1330 Rhawn St, Philadelphia, PA 19111",
+    "neighborhood": "Rhawnhurst",
+    "grades": "K-8",
+    "dismissal": "3:30 pm",
+    "dismissalNote": "the school’s site gives 8:30 am to 3:30 pm Monday to Thursday for grades 1 to 8, with kindergarten until 3:00 pm; on Fridays school ends at 1:15 pm, and at 12:45 pm for kindergarten",
+    "phone": "215-742-5100",
+    "website": "https://www.ap-schools.org/Tacony-Academy-Charter/",
+    "calendar": {
+      "source": {
+        "label": "American Paradigm Schools 2026–2027 academic year calendar",
+        "url": "https://www.ap-schools.org/Tacony-Academy-Charter/wp-content/uploads/2026/07/APS-Academic-Year-Calendar-2026-2027.pdf"
+      },
+      "checked": "2026-12-04",
+      "lastDay": "2027-06-11",
+      "days": [
+        {
+          "date": "2026-09-07",
+          "name": "Labor Day"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Yom Kippur"
+        },
+        {
+          "date": "2026-10-12",
+          "name": "Indigenous Peoples’ Day"
+        },
+        {
+          "date": "2026-11-03",
+          "name": "Election Day"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Veterans Day"
+        },
+        {
+          "date": "2026-11-25",
+          "end": "2026-11-27",
+          "name": "Thanksgiving recess"
+        },
+        {
+          "date": "2026-12-24",
+          "end": "2027-01-01",
+          "name": "Winter recess"
+        },
+        {
+          "date": "2027-01-04",
+          "name": "Staff professional development"
+        },
+        {
+          "date": "2027-01-18",
+          "name": "Dr. Martin Luther King, Jr., Day"
+        },
+        {
+          "date": "2027-02-15",
+          "name": "Presidents’ Day"
+        },
+        {
+          "date": "2027-03-10",
+          "name": "Eid al-Fitr"
+        },
+        {
+          "date": "2027-03-22",
+          "end": "2027-03-26",
+          "name": "Spring recess"
+        },
+        {
+          "date": "2027-05-17",
+          "name": "Eid al-Adha"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Memorial Day"
+        }
+      ]
+    },
+    "lastReviewed": "2026-12-04",
+    "added": "2026-12-04",
+    "notes": [
+      "Tacony Academy is an American Paradigm charter school. Its elementary and middle grades (kindergarten to 8th) are at 1330 Rhawn Street; its high school is on Keystone Street. Its site doesn’t name an after-school care program.",
+      "Fridays are early-dismissal days: 1:15 pm for grades 1 to 8 and 12:45 pm for kindergarten.",
+      "The school’s site says its elementary students play sports in the Metropolitan Philadelphia Athletic Association, and a school flyer lists the Mane Council, a student leadership club that meets Tuesdays and Thursdays from 3:45 to 5:15 pm. These have a listing here. Girls on the Run has a team at Tacony Academy this fall, on Rhawn Street.",
+      "Tacony Academy keeps the American Paradigm Schools calendar, not the District’s. Its days off on this page come from the 2026–2027 calendar: it closes for Yom Kippur, Election Day, Eid al-Fitr and Eid al-Adha, and its winter recess starts December 24. The calendar also lists Primary Election Day, Tuesday, May 18, as a closed day, with the year printed as 2026, so check that date with the school. The days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Tacony’s.",
+      "If you know a program that serves Tacony Academy and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
+    "id": "mayfair",
+    "name": "Mayfair School",
+    "shortName": "Mayfair",
+    "aliases": [
+      "Mayfair",
+      "Mayfair Elementary",
+      "Mayfair Elementary School",
+      "Mayfair School"
+    ],
+    "address": "3001 Princeton Ave, Philadelphia, PA 19149",
+    "neighborhood": "Mayfair",
+    "grades": "K-8",
+    "dismissalNote": "the school’s bell schedule page, last modified September 15, 2017, gives K–8 dismissal at 2:54 pm, so confirm the time with the office",
+    "phone": "215-400-3280",
+    "website": "https://mayfair.philasd.org/",
+    "lastReviewed": "2026-12-04",
+    "added": "2026-12-04",
+    "notes": [
+      "Mayfair’s own site doesn’t name an after-school program. The City’s program locator lists Catholic Charities’ free after-school program at the school for its own students, kindergarten to 5th grade, Monday to Friday, 3:00 to 6:00 pm, and Girls on the Run has a team at Mayfair this fall. Both have listings here.",
+      "Mayfair is an International Baccalaureate school. Its site doesn’t say what happens on half days. Ask the office, and ask Catholic Charities whether its program runs on those afternoons.",
+      "If you know a program that serves Mayfair and isn’t here, send it in and it goes on this page."
+    ]
   }
 ]
