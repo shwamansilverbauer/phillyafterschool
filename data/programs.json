@@ -574,6 +574,28 @@
           }
         ],
         "checked": "2026-12-01"
+      },
+      "solis-cohen": {
+        "relation": "onsite",
+        "note": "Solis-Cohen’s own site has a section headed “Girls on the Run 2025/2026”. Ask the school which season it runs this year.",
+        "sources": [
+          {
+            "label": "Solis-Cohen School: home page",
+            "url": "https://soliscohen.philasd.org/"
+          }
+        ],
+        "checked": "2026-12-05"
+      },
+      "penrose": {
+        "relation": "onsite",
+        "note": "Penrose’s own site lists Girls on the Run among its extracurricular clubs and activities. Ask the school which season it runs.",
+        "sources": [
+          {
+            "label": "Penrose School: programs, clubs and activities",
+            "url": "https://penrose.philasd.org/"
+          }
+        ],
+        "checked": "2026-12-05"
       }
     },
     "price": "paid",
@@ -29191,6 +29213,359 @@
         "what": "Social-emotional skills and prevention education, named as a key partner",
         "tags": [],
         "roster": false
+      }
+    ]
+  },
+  {
+    "id": "bgc-solis-cohen",
+    "name": "Boys & Girls Club at Solis-Cohen",
+    "what": "A Boys & Girls Clubs of Philadelphia site inside Solis-Cohen, with free after-school programming for Solis-Cohen students as part of the City’s Extended Day, Extended Year program",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "Boys & Girls Club",
+      "Boys and Girls Club",
+      "BGC",
+      "EDEY",
+      "Extended Day",
+      "Solis-Cohen"
+    ],
+    "address": "7001 Horrocks St",
+    "grades": "K-5",
+    "gradeNote": "For enrolled Solis-Cohen students; the City’s listing gives kindergarten to 5th grade",
+    "hours": "2:15–6:00 pm, Monday to Friday, September 1, 2026 to June 8, 2027, according to the City’s listing.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "6:00 pm",
+    "cost": "Free",
+    "price": "free",
+    "phone": "267-258-2442",
+    "email": "",
+    "website": "https://bgcphila.org/club-locations/",
+    "register": {
+      "how": "phone",
+      "note": "The City’s listing says registration is required and that registration opened August 10, 2026. The phone number is the one the Boys & Girls Clubs give for the Solis-Cohen site."
+    },
+    "note": "The Boys & Girls Clubs of Philadelphia list Solis-Cohen Club Elementary School among their locations. The hours come from the City’s program locator, which lists it as a free Extended Day program with crafts, physical activity and science, and healthy snacks. Ask the club whether there is room.",
+    "sources": [
+      {
+        "label": "Boys & Girls Clubs of Philadelphia: club locations",
+        "url": "https://bgcphila.org/club-locations/"
+      },
+      {
+        "label": "City program locator: Boys & Girls Club at Solis-Cohen EDEY Program",
+        "url": "https://www.phila.gov/ost/program-locator/?address=7001+Horrocks+St&resource=ost_18"
+      }
+    ],
+    "lastVerified": "2026-12-05",
+    "schools": {
+      "solis-cohen": {
+        "relation": "onsite",
+        "note": "The Boys & Girls Clubs’ own list of locations names Solis-Cohen Club Elementary School, and the City’s program locator lists the club’s program at the school.",
+        "sources": [
+          {
+            "label": "Boys & Girls Clubs of Philadelphia: club locations",
+            "url": "https://bgcphila.org/club-locations/"
+          },
+          {
+            "label": "City program locator: Boys & Girls Club at Solis-Cohen EDEY Program",
+            "url": "https://www.phila.gov/ost/program-locator/?address=7001+Horrocks+St&resource=ost_18"
+          }
+        ],
+        "checked": "2026-12-05"
+      }
+    }
+  },
+  {
+    "id": "cora-jh-brown",
+    "name": "YouthCOR before and after care at J.H. Brown",
+    "what": "CORA Services’ YouthCOR before care and after care inside J.H. Brown, as the school’s own site describes it",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "before care",
+      "CORA",
+      "YouthCOR",
+      "J.H. Brown",
+      "Joseph H. Brown",
+      "Holmesburg",
+      "childcare"
+    ],
+    "address": "3600 Stanwood St",
+    "neighborhoods": [
+      "Holmesburg"
+    ],
+    "grades": null,
+    "gradeNote": "For J.H. Brown students; the school’s site doesn’t say which grades",
+    "hours": "After care 3:30–6:00 pm and before care 7:30–9:00 am, according to the school’s site.",
+    "pickupBy": "6:00 pm",
+    "cost": "Not published",
+    "phone": "215-400-3320",
+    "email": "",
+    "website": "https://www.coraservices.org/",
+    "register": {
+      "how": "school",
+      "note": "The school’s site says places are based on availability and links YouthCOR’s application for J.H. Brown. Ask the school office (the phone number here) whether there is room."
+    },
+    "notPosted": [
+      "days",
+      "cost",
+      "grades"
+    ],
+    "note": "J.H. Brown’s own site says the school has before care and after care on site, based on availability, with its partners at YouthCOR. CORA’s own site asks visitors to pass a robot check, so it couldn’t be read; the days, price and grades aren’t on the school’s site. The program’s managers can add them once they claim this listing.",
+    "sources": [
+      {
+        "label": "J.H. Brown School: welcome letter",
+        "url": "https://jhbrown.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-12-05",
+    "schools": {
+      "jh-brown": {
+        "relation": "onsite",
+        "note": "J.H. Brown’s own site names YouthCOR for before and after care on site.",
+        "sources": [
+          {
+            "label": "J.H. Brown School: welcome letter",
+            "url": "https://jhbrown.philasd.org/"
+          }
+        ],
+        "checked": "2026-12-05"
+      }
+    }
+  },
+  {
+    "id": "jh-brown-clubs",
+    "name": "School clubs and teams",
+    "what": "Students Run Philly Style, soccer, basketball, volleyball and softball, as J.H. Brown’s own site lists its extracurricular programs",
+    "types": [
+      "clubs",
+      "movement"
+    ],
+    "keywords": [
+      "clubs",
+      "sports",
+      "running",
+      "Students Run Philly Style",
+      "soccer",
+      "basketball",
+      "volleyball",
+      "softball",
+      "J.H. Brown"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Not published for each club; ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "phone": "215-400-3320",
+    "email": "",
+    "website": "https://jhbrown.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office or the coach."
+    },
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "note": "J.H. Brown’s own site lists these as its extracurricular programs, with no days, times or grades. Ask the office which are running this season. Clubs don’t cover every afternoon, so treat them as a supplement to daily care.",
+    "sources": [
+      {
+        "label": "J.H. Brown School: welcome letter",
+        "url": "https://jhbrown.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-12-05",
+    "schools": {
+      "jh-brown": {
+        "relation": "onsite",
+        "checked": "2026-12-05"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Students Run Philly Style",
+        "what": "A running and mentoring program; the school’s site lists it without days or grades",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Soccer",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Basketball",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Volleyball",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Softball",
+        "tags": [
+          "movement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "penrose-clubs",
+    "name": "School clubs, music and teams",
+    "what": "Band and drumline, choir, a PAEP STEM program, game, computer, puzzle, homework, math, chess and arts and crafts clubs, and school sports, as Penrose’s own site lists them",
+    "types": [
+      "clubs",
+      "music",
+      "stem",
+      "games",
+      "art",
+      "movement",
+      "academics"
+    ],
+    "keywords": [
+      "clubs",
+      "band",
+      "drumline",
+      "choir",
+      "STEM",
+      "PAEP",
+      "chess",
+      "computer",
+      "puzzle",
+      "homework",
+      "math",
+      "arts and crafts",
+      "basketball",
+      "track",
+      "volleyball",
+      "soccer",
+      "football",
+      "cheerleading",
+      "Penrose",
+      "Eastwick"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Not published for each club; ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "phone": "215-400-8310",
+    "email": "",
+    "website": "https://penrose.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office or the club’s teacher."
+    },
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "note": "Penrose’s own site lists these among its programs, clubs and activities, and says the school offers several programs during the school day. It gives no days, times or grades, so ask the office which meet after school. The site doesn’t say who runs the PAEP STEM program. Sports need a physical form signed by a doctor.",
+    "sources": [
+      {
+        "label": "Penrose School: programs, clubs and activities",
+        "url": "https://penrose.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-12-05",
+    "schools": {
+      "penrose": {
+        "relation": "onsite",
+        "checked": "2026-12-05"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Band and Drumline",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Choir",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "PAEP STEM Program",
+        "what": "A STEM program; the school’s site doesn’t say who runs it",
+        "tags": [
+          "stem"
+        ]
+      },
+      {
+        "name": "Game Club",
+        "tags": [
+          "games"
+        ]
+      },
+      {
+        "name": "Computer Club",
+        "tags": [
+          "stem"
+        ]
+      },
+      {
+        "name": "Puzzle Club",
+        "tags": [
+          "games"
+        ]
+      },
+      {
+        "name": "Homework Club",
+        "tags": [
+          "academics"
+        ]
+      },
+      {
+        "name": "Math Club",
+        "tags": [
+          "academics"
+        ]
+      },
+      {
+        "name": "Chess Club",
+        "tags": [
+          "games"
+        ]
+      },
+      {
+        "name": "Arts and Craft Club",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Sports",
+        "what": "Basketball, track, volleyball, soccer, football and cheerleading; K–5 intramurals and the Middle Grades Conference for 6th to 8th grade",
+        "tags": [
+          "movement"
+        ]
       }
     ]
   }
