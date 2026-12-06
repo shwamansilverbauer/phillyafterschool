@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 477,
-    "pagesNeedingABrowser": 93,
+    "pages": 486,
+    "pagesNeedingABrowser": 100,
     "pagesNeedingAPerson": 26,
-    "links": 465,
+    "links": 478,
     "pickupLinks": 137,
     "pickupOnAStoredList": 115,
     "pickupFromAThirdPartyList": 0,
@@ -3553,6 +3553,84 @@
       "checked": "2026-12-02"
     },
     {
+      "program": "beat-the-streets-wrestling",
+      "school": "belmont-charter",
+      "relation": "onsite",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "belmont-charter-ost",
+      "school": "belmont-charter",
+      "relation": "onsite",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "catholic-charities-mayfair",
+      "school": "mayfair",
+      "relation": "onsite",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "gambrel-playground",
+      "school": "mastery-smedley",
+      "relation": "nearby",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "girls-on-the-run",
+      "school": "gompers",
+      "relation": "onsite",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "girls-on-the-run",
+      "school": "mayfair",
+      "relation": "onsite",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "girls-on-the-run",
+      "school": "tacony",
+      "relation": "onsite",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "lee-cultural-center",
+      "school": "belmont-charter",
+      "relation": "nearby",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "mastermindz-mastery-smedley",
+      "school": "mastery-smedley",
+      "relation": "onsite",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "mastery-smedley-clubs",
+      "school": "mastery-smedley",
+      "relation": "onsite",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "methodist-services-gompers",
+      "school": "gompers",
+      "relation": "onsite",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "miles-mack-playground",
+      "school": "belmont-charter",
+      "relation": "nearby",
+      "checked": "2026-12-04"
+    },
+    {
+      "program": "tacony-clubs",
+      "school": "tacony",
+      "relation": "onsite",
+      "checked": "2026-12-04"
+    },
+    {
       "program": "bgc-solis-cohen",
       "school": "solis-cohen",
       "relation": "onsite",
@@ -3893,6 +3971,16 @@
       "lists": []
     },
     {
+      "url": "https://mshn.org/service/education/",
+      "how": "fetch",
+      "programs": [
+        "methodist-services-welsh",
+        "methodist-services-farrell",
+        "methodist-services-gompers"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://mya.philasd.org/points-of-pride/",
       "how": "fetch",
       "programs": [
@@ -3965,6 +4053,17 @@
         "girls-on-the-run",
         "bgc-bayard-taylor",
         "bayard-taylor-partners"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.belmontcharternetwork.org/ost-programming/",
+      "how": "browser",
+      "why": "On 2026-12-04 a plain fetch with the gate’s user agent was sent to a SiteGround captcha page (/.well-known/sgcaptcha/), while a browser showed the pages.",
+      "programs": [
+        "belmont-academy-ost",
+        "greener-partners-belmont-academy",
+        "belmont-charter-ost"
       ],
       "lists": []
     },
@@ -4150,6 +4249,15 @@
       "programs": [
         "zhang-sah-school-based",
         "catharine-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://ccphila.org/",
+      "how": "fetch",
+      "programs": [
+        "catholic-charities-cayuga",
+        "catholic-charities-mayfair"
       ],
       "lists": []
     },
@@ -4380,6 +4488,15 @@
       "lists": []
     },
     {
+      "url": "https://masterycharter.org/elementary-schools/smedley",
+      "how": "fetch",
+      "programs": [
+        "mastermindz-mastery-smedley",
+        "mastery-smedley-clubs"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://masterycharter.org/elementary-schools/thomas",
       "how": "fetch",
       "programs": [
@@ -4421,15 +4538,6 @@
       "programs": [
         "girls-on-the-run",
         "al-bustan-moffet"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://mshn.org/service/education/",
-      "how": "fetch",
-      "programs": [
-        "methodist-services-welsh",
-        "methodist-services-farrell"
       ],
       "lists": []
     },
@@ -4551,11 +4659,12 @@
       "lists": []
     },
     {
-      "url": "https://www.belmontcharternetwork.org/ost-programming/",
-      "how": "fetch",
+      "url": "https://www.belmontcharternetwork.org/after-school-daycare/",
+      "how": "browser",
+      "why": "On 2026-12-04 a plain fetch with the gate’s user agent was sent to a SiteGround captcha page (/.well-known/sgcaptcha/), while a browser showed the pages.",
       "programs": [
         "belmont-academy-ost",
-        "greener-partners-belmont-academy"
+        "belmont-charter-ost"
       ],
       "lists": []
     },
@@ -4907,14 +5016,6 @@
       "why": "A JavaScript app: a plain fetch is redirected to an Active.com loader that returns no text, so Phield House’s vacation-day dates and prices were not read.",
       "programs": [
         "phield-house"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://ccphila.org/",
-      "how": "fetch",
-      "programs": [
-        "catholic-charities-cayuga"
       ],
       "lists": []
     },
@@ -6328,6 +6429,38 @@
       "lists": []
     },
     {
+      "url": "https://www.ap-schools.org/Tacony-Academy-Charter/",
+      "how": "fetch",
+      "programs": [
+        "tacony-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.ap-schools.org/Tacony-Academy-Charter/athletics/",
+      "how": "fetch",
+      "programs": [
+        "tacony-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.ap-schools.org/Tacony-Academy-Charter/wp-content/uploads/2026/09/choir-flyer.pdf",
+      "how": "fetch",
+      "programs": [
+        "tacony-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.ap-schools.org/Tacony-Academy-Charter/wp-content/uploads/2026/09/Mane-Council.pdf",
+      "how": "fetch",
+      "programs": [
+        "tacony-clubs"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://www.aspirapa.org/apps/form/form.ASPIOP.vmaJYtb.Ya_",
       "how": "fetch",
       "programs": [
@@ -6386,18 +6519,29 @@
       "lists": []
     },
     {
-      "url": "https://www.belmontcharternetwork.org/after-school-daycare/",
-      "how": "fetch",
+      "url": "https://www.belmontcharternetwork.org/athletics/",
+      "how": "browser",
+      "why": "On 2026-12-04 a plain fetch with the gate’s user agent was sent to a SiteGround captcha page (/.well-known/sgcaptcha/), while a browser showed the pages.",
+      "programs": [
+        "belmont-charter-ost"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.belmontcharternetwork.org/bacs/",
+      "how": "browser",
+      "why": "On 2026-12-04 a plain fetch with the gate’s user agent was sent to a SiteGround captcha page (/.well-known/sgcaptcha/), while a browser showed the pages.",
       "programs": [
         "belmont-academy-ost"
       ],
       "lists": []
     },
     {
-      "url": "https://www.belmontcharternetwork.org/bacs/",
-      "how": "fetch",
+      "url": "https://www.belmontcharternetwork.org/bcs/",
+      "how": "browser",
+      "why": "On 2026-12-04 a plain fetch with the gate’s user agent was sent to a SiteGround captcha page (/.well-known/sgcaptcha/), while a browser showed the pages.",
       "programs": [
-        "belmont-academy-ost"
+        "belmont-charter-ost"
       ],
       "lists": []
     },
@@ -7221,6 +7365,15 @@
       "lists": []
     },
     {
+      "url": "https://www.phila.gov/ost/program-locator/?address=3001+Princeton+Ave&resource=ost_34",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "catholic-charities-mayfair"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://www.phila.gov/ost/program-locator/?address=3001+W+Berks+St&resource=ost_117",
       "how": "browser",
       "why": "A JavaScript app: a plain fetch returns no listings.",
@@ -7379,6 +7532,15 @@
       "why": "A JavaScript app: a plain fetch returns no listings.",
       "programs": [
         "uacs-hamilton"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phila.gov/ost/program-locator/?address=5701+Wynnefield+Ave&resource=ost_164",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "methodist-services-gompers"
       ],
       "lists": []
     },
