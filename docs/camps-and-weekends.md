@@ -6,7 +6,17 @@ Summer camps are their own list, in `data/camps.json`. `/summer-camps/` lists th
 weeks, ages, grades, neighborhood), and a camp with no `program` has its own page at `/summer-camps/ID/`
 (`campPage()`; a camp tied to a program is that program's Summer section, see "Program pages") with
 everything it posts, the weeks it runs, the camps closest to it, and the tools to suggest an update or claim it. Nothing in the file is tied
-to a school or to the after-school pages. The file has:
+to a school or to the after-school pages.
+
+**Free and low-cost camps** (`/summer-camps/free-and-low-cost/`, `freeCampsPage()`) is built from the same file: the
+free camps; camps with a posted `weekly` of $250 or less (`LOW_WEEKLY`), cheapest first; camps whose `aid` offers help
+with the cost to families who need it (scholarships, financial aid, fee waivers, a sliding scale, a subsidy:
+`HELP_WITH_COST`; a sibling or early-bird discount alone doesn't count), each row's line being the camp's own words
+about it; and the programs whose `daysOff.cost` says free, each row starting with that cost line (some are free only
+for students at the school). The camps list and the days-off camps page link to it. With fewer than three to show it is
+marked noindex, left out of the sitemap and not linked. `weeks` and `free-and-low-cost` can't be a camp's `id`.
+
+The file has:
 
 - `season`: the summer most listings describe (`2026`). A camp whose own `season` is later shows a yellow
   "Summer 2027" pill; the rest say "2026 details".

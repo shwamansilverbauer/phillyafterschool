@@ -458,6 +458,7 @@ if (!PREVIEW && (!cfg.groups || !cfg.contactEmail || !ADMINS.length)) errors.pus
     const at = `camp "${c.id || c.name || '?'}"`;
     if (!/^[a-z0-9-]+$/.test(c.id || '')) errors.push(`${at}: id must be lowercase letters, digits and dashes`);
     if (seenCamp.has(c.id)) errors.push(`${at}: duplicate id`); seenCamp.add(c.id);
+    if (['weeks', 'free-and-low-cost'].includes(c.id)) errors.push(`${at}: that id is taken by a page of its own under summer-camps/`);
     for (const k of ['name', 'what']) if (!c[k]) errors.push(`${at}: missing ${k}`);
     if (!Array.isArray(c.types) || !c.types.length || c.types.some(x => !TYPE[x])) errors.push(`${at}: types must list at least one of ${TYPES.map(t => t.id).join(', ')}`);
     if (!isUrl(c.website)) errors.push(`${at}: website must be an https URL`);
@@ -1615,9 +1616,24 @@ const programAddress = p => {
 
 // The site name carries "after school" into the title when it fits. When it doesn't, the title says it itself,
 // unless the program's own name already does or the result would run long.
+// A program that holds a summer camp says so, with next summer's year once the camp has posted it: parents search
+// "<name> summer camp" and "summer camps 2027", and a title of "hours, cost and pickup" matched neither.
+const firstFit = (...ts) => ts.find(t => t.length <= 65) || ts[ts.length - 1];
 const programTitle = p => {
+  const camp = campOf(p), yr = camp && camp.season >= summerYear ? ` ${summerYear}` : '';
+  if (campOnly(p) && camp) {
+    const parts = long => [`summer camp${yr}`, ...(p.daysOff ? [long ? 'day camps on days off' : 'day camps'] : []), ...(p.weekend ? ['weekend classes'] : [])];
+    const n = fullName(p);
+    const noYear = t => t.replace(` ${summerYear}`, '');
+    const wk = p.weekend ? [`${n}: summer camp${yr} and weekend classes`, `${n}: summer camp and weekend classes`] : [];
+    return firstFit(`${n}: ${listNames(parts(true))}`, `${n}: ${listNames(parts(false))}`, noYear(`${n}: ${listNames(parts(false))}`), ...wk, `${n}: summer camp${yr}`, `${n}: summer camp`);
+  }
   if (campOnly(p)) return p.daysOff && p.weekend ? `${fullName(p)}: day camps and weekend classes` : p.weekend ? `${fullName(p)}: weekend classes for kids` : `${fullName(p)}: day camps when school is closed`;
   const n = fullName(p), plain = `${n}: hours, cost and pickup`, said = `${n} after school: hours, cost, pickup`;
+  if (camp) {
+    const both = /after[- ]?school|aftercare/i.test(n) ? `${n} and summer camp` : `${n}: after school and summer camp`;
+    if (both.length <= 65) return firstFit(both + yr, both);
+  }
   if (`${plain} | ${cfg.siteName}`.length <= 65) return plain;
   return said.length <= 65 && !/after[- ]?school|aftercare/i.test(n) ? said : plain;
 };
@@ -2386,7 +2402,7 @@ ${ALERTS ? `<section class="section when-out" id="remind">
   return layout({
     title: cfg.siteName, pathName: '', depth: 0, current: null, hero, body, fragment: PREVIEW, showStreet: 'go', roomy: true,
     shareText: copyNow(LEDE),   // what a texted or posted link says under the picture: the lede, as it reads today
-    description: 'After-school programs and aftercare in Philadelphia, school by school: what runs at the school, who picks up at dismissal, hours, cost and how to register.',
+    description: 'Philadelphia after-school programs and aftercare, school by school, plus summer camps, day camps on days off and weekend classes: hours, cost, pickup and how to sign up.',
     jsonLd: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebSite', '@id': cfg.siteUrl + '/#website', name: cfg.siteName, url: cfg.siteUrl + '/', description: cfg.tagline, publisher: { '@id': cfg.siteUrl + '/#org' } },
       { '@type': 'Organization', '@id': cfg.siteUrl + '/#org', name: cfg.siteName, url: cfg.siteUrl + '/', logo: cfg.siteUrl + '/icon-512.png', ...(isUrl(cfg.instagram) ? { sameAs: [cfg.instagram] } : {}), ...(cfg.contactEmail ? { email: cfg.contactEmail } : {}), ...(cfg.builtBy ? { founder: { '@type': 'Person', name: cfg.builtBy.name, url: cfg.builtBy.url } } : {}) },
@@ -3355,6 +3371,7 @@ ${pageNav(`<div class="tabs view-switch page-views" id="off-page-views" role="gr
 <section class="section" id="who" data-pane="who">
   <h2>${T(`Who runs something when school is closed`)}</h2>
   <p>${T(`{n} listed programs say they run camps or full days on days off. Children from any school can go, so start from where you live. {m} of them had no dates on their site when we checked, so ask which days they cover.`, { n: campPrograms.length, m: noDates.length })}</p>
+  ${lowCost().offFree.length && lowCost().count >= 3 ? `<p><a href="${link(freeCampsPath + '#days-off', D)}">${T(`Free day camps on days off`)}</a>: ${T(`the programs whose days-off camps cost nothing, with the free summer camps.`)}</p>` : ''}
   ${filterBar({ list: campPrograms.map(p => shapeFor('off', p)), depth: D, show: { grade: false, age: true, day: false }, near: true, focus: 'near', focusNoun: 'programs', searchLabel: `Looking for a particular program?`, placeholder: 'A name or a neighborhood, or try art, chess…' }).replace('data-filters', 'data-filters data-noschool')}
   ${noMatch(D)}
   ${dc.sections}
@@ -5876,6 +5893,19 @@ const seasonPill = c => c.season ? `<span class="pill season ${campsFile && c.se
 // last summer is moved 52 weeks on, onto the same week of the calendar, and marked as last summer's dates.
 const summerPath = 'summer-schedule/';
 const weeksPath = 'summer-camps/weeks/';   // the chart of which camp runs which week, on its own page
+const freeCampsPath = 'summer-camps/free-and-low-cost/';   // free and low-cost camps on a page of their own
+// What counts as low-cost on that page: free, a posted weekly price at or under LOW_WEEKLY, or help with the cost for
+// families who need it (a sibling or early-bird discount isn't that). Day camps on days off count only when their own
+// cost line says free.
+const LOW_WEEKLY = 250;
+const HELP_WITH_COST = /scholarship|tuition assistance|financial (?:aid|assistance)|fee waiver|sliding|need-based|reduced[- ](?:price|fee|rate)|subsid/i;
+const lowCost = () => {
+  const free = summerCamps.filter(c => campPrice(c) === 'Free');
+  const cheap = summerCamps.filter(c => c.weekly > 0 && c.weekly <= LOW_WEEKLY).sort((a, b) => a.weekly - b.weekly);
+  const helped = summerCamps.filter(c => !free.includes(c) && !cheap.includes(c) && HELP_WITH_COST.test(c.aid || '')).sort((a, b) => a.name.localeCompare(b.name));
+  const offFree = campPrograms.filter(p => /\bfree\b/i.test(String(p.daysOff.cost || '')));
+  return { free, cheap, helped, offFree, count: free.length + cheap.length + helped.length + offFree.length };
+};
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const utcDay = iso => new Date(iso + 'T12:00:00Z');
 const plusDays = (iso, n) => new Date(utcDay(iso).getTime() + n * 864e5).toISOString().slice(0, 10);
@@ -6970,7 +7000,7 @@ ${near.map(([x, m]) => `<a class="prow" href="${campLink(x, D)}"><h3>${esc(x.nam
   const url = `${cfg.siteUrl}/${campPath(c)}`;
   const desc = [campAges(c), campWeeksShort(c), campHoursShort(c), campPrice(c)].filter(Boolean).join(', ');
   return layout({
-    title: `${c.name}: summer camp in Philadelphia`,
+    title: c.season >= year ? firstFit(`${c.name}: summer camp ${year} in Philadelphia`, `${c.name}: summer camp ${year}`, `${c.name}: summer camp in Philadelphia`) : `${c.name}: summer camp in Philadelphia`,
     description: `${c.name}: ${c.what.replace(/\.$/, '')}. ${desc ? desc + '. ' : ''}Weeks, hours, cost and how to sign up.`,
     pathName: campPath(c), depth: D, current: null, hero, body, showStreet: 'summer',
     jsonLd: { '@context': 'https://schema.org', '@graph': [
@@ -7002,6 +7032,7 @@ function summerCampsPage() {
   const shapeCamp = c => ({ ...shapeFor('summer', c), neighborhoods: campAreas(c) });   // what the filter bar sees: parts of the city
   const shaped = list.map(shapeCamp);
   const ahead = list.filter(c => c.season > base).length;
+  const posted = list.filter(c => c.season >= summerYear).length;   // for the description: how many have posted the summer people are planning
   // On the list each camp is one row: what it is and the handful of facts people sort by. Its own page has the rest.
   const sc = typeSections('summer', list, D, shapeCamp);
   const todo = campsFile.todo || [];
@@ -7009,6 +7040,7 @@ function summerCampsPage() {
     <p class="lede">${T(`Day camps inside the city, with the ages, weeks, hours and prices each camp posts on its own site.`)}</p>`;
   const body = `<section class="section">
   <p class="flag camp-guide"><b>${T(`Most of what’s here is from summer {year}, shown as a guide.`, { year: base })}</b> ${T(`Camps usually post next summer between December and March. Each listing changes to {year} when its camp posts dates and prices, and says so on its card.`, { year: next })}${ALERTS ? ' ' + T(`Waiting on one camp? Its page has a box to be emailed when it posts.`) : ''}</p>
+  ${lowCost().count >= 3 ? `<p><a href="${link(freeCampsPath, D)}">${T(`Free and low-cost camps`)}</a>: ${T(`the free ones, the lowest weekly prices, and the camps that help families with the cost.`)}</p>` : ''}
 </section>
 ${filterBar({ list: shaped, depth: D, show: { grade: false, age: true }, near: true, focus: 'near', focusNoun: 'camps', searchLabel: `Looking for a particular camp?`, placeholder: 'Its name, or try art, tennis, Mount Airy…' }).replace('data-filters', 'data-filters data-noun="camp" data-nouns="camps"')}
 <p class="hint">${T(`Grades here are worked out from each camp’s ages, so check the ages on the camp’s page. Each camp has its own page with everything it posts.`)}</p>
@@ -7027,11 +7059,48 @@ ${todo.length ? `<section class="section">
   <p class="hint">${T(`Listings come from each camp’s public pages and are not endorsements. Dates, prices and openings change, so confirm with the camp before you plan around it.`)}</p>
 </section>`;
   return layout({
-    title: 'Summer day camps in Philadelphia: ages, weeks, hours and prices',
-    description: `${list.length} summer day camps inside Philadelphia in one list: ages, weeks, hours, cost, before and after care, and when sign-ups open. Filter by type, grade and part of the city.`,
+    title: `Philadelphia summer day camps ${summerYear}: ages, weeks, hours and prices`,
+    description: `${list.length} summer day camps inside Philadelphia in one list${posted && posted < list.length ? `, ${posted} with ${summerYear} dates posted so far` : ''}: ages, weeks, hours, cost, before and after care, and when sign-ups open. Filter by type, grade and part of the city.`,
     pathName: campsPath, depth: D, current: null, hero, body, showStreet: 'summer',
     shareImage: { page: true, alt: `${cfg.siteName}: summer day camps in Philadelphia` },
     jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${cfg.siteUrl}/${campPath(c)}` })) },
+  });
+}
+
+// Free and low-cost camps: the free summer camps, the lowest weekly prices, the camps that offer families help with the
+// cost (each row's line is what the camp says about it), and the programs whose day camps on days off are free (each
+// row starts with its own cost line, since some are free only for students at the school). Built from the same data as
+// the camps list; with fewer than three it is marked noindex and left out of the sitemap.
+function freeCampsPage() {
+  const D = 2, { free, cheap, helped, offFree, count } = lowCost();
+  const shapeCamp = c => ({ ...shapeFor('summer', c), neighborhoods: campAreas(c) });
+  const helpLine = c => String(c.aid).split(/(?<=\.)\s+/).filter(x => HELP_WITH_COST.test(x)).join(' ') || c.aid;
+  const block = (id, h, lede, rows) => !rows.length ? '' : `<section class="section" id="${id}">
+  <h2>${h} (${rows.length})</h2>
+  <p>${lede}</p>
+  <div class="schools">
+${rows.join('\n')}
+  </div>
+</section>`;
+  const hero = `    <h1>${T(`Free and low-cost camps in Philadelphia`)}</h1>
+    <p class="lede">${T(`Summer day camps that are free, cost {low} a week or less, or help families with the cost, and the programs whose day camps on school days off are free.`, { low: '$' + LOW_WEEKLY })}</p>`;
+  const body = `<section class="section">
+  <p class="flag camp-guide">${T(`Prices and help are what each camp posts on its own site. A camp that hasn’t posted summer {year} yet shows its {last} details as a guide.`, { year: summerYear, last: summerYear - 1 })}</p>
+</section>
+${block('free', T(`Free summer camps`), T(`No fee to attend.`), free.map(c => listRow('summer', c, D, shapeCamp(c))))}
+${block('under', T(`{low} a week or less`, { low: '$' + LOW_WEEKLY }), T(`The lowest weekly prices the camps post.`), cheap.map(c => listRow('summer', c, D, shapeCamp(c))))}
+${block('help', T(`Scholarships, financial aid and fee waivers`), T(`These cost more, but each camp says on its own site that families can get help with the cost. The line under each name is what it says.`), helped.map(c => listRow('summer', { ...c, what: helpLine(c) }, D, shapeCamp(c))))}
+${block('days-off', T(`Free day camps on school days off`), T(`Programs whose day camps on the days schools are closed cost nothing. Each line starts with what the program says about the cost.`), offFree.map(p => listRow('off', { ...p, daysOff: { ...p.daysOff, summary: `${String(p.daysOff.cost).replace(/\.$/, '')}. ${p.daysOff.summary || p.what}` } }, D)))}
+${planLine(T(`See every camp, or line up a camp for each week of the summer.`), [[link(campsPath, D), T(`All summer camps`)], [link(summerPath, D), T(`Plan your summer`)]])}
+<section class="section">
+  <p class="hint">${T(`Listings come from each camp’s public pages and are not endorsements. Dates, prices and help with cost change, so confirm with the camp before you plan around it.`)}</p>
+</section>`;
+  const all = [...free, ...cheap, ...helped].map(c => [c.name, c.program ? `${programPath(programs.find(p => p.id === c.program))}#summer` : campPath(c)]).concat(offFree.map(p => [fullName(p), programPath(p) + '#days-off']));
+  return layout({
+    title: 'Free and low-cost summer camps in Philadelphia',
+    description: `${count} free and low-cost camps in Philadelphia: free summer camps, camps at $${LOW_WEEKLY} a week or less, camps with scholarships, financial aid or fee waivers, and free day camps on school days off.`,
+    pathName: freeCampsPath, depth: D, current: null, hero, body, showStreet: 'summer', noindex: count < 3,
+    jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: all.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, url: `${cfg.siteUrl}/${u}` })) },
   });
 }
 
@@ -7193,6 +7262,7 @@ write(allPath + 'index.html', allProgramsPage());
 if (daysOff) { write(offPath + 'index.html', daysOffPage()); write(dayCampsPath + 'index.html', dayCampsPage()); }
 if (daysOff) for (const d of offDays) write(dayPath(d) + 'index.html', dayOffPage(d));
 if (summerCamps.length) write(campsPath + 'index.html', summerCampsPage());
+if (summerCamps.length) write(freeCampsPath + 'index.html', freeCampsPage());
 for (const c of summerCamps) write(campPath(c) + 'index.html', c.program ? campMovedPage(c) : campPage(c));
 if (summerCamps.length) { write(summerPath + 'index.html', summerSchedulePage()); write(weeksPath + 'index.html', summerWeeksPage()); }
 if (YEAR_PAGE) write(yearPath + 'index.html', calendarPage());
@@ -7285,6 +7355,7 @@ if (!PREVIEW) {
     ['all-programs/', everything], ['programs/', listDate(citywide)], ...programs.map(p => [programPath(p), progDate(p)]),
     ['neighborhoods/', listDate(programs)], ...hoods.map(h => [hoodPath(h), newest(listDate(h.programs), h.schools.map(schoolDate))]),
     ...(daysOff ? [[dayCampsPath, offDate()], [offPath, offDate()], ...offDays.filter(d => campsOn(d).length).map(d => [dayPath(d), offDate(d)])] : []),
+    ...(summerCamps.length && lowCost().count >= 3 ? [[freeCampsPath, (lc => newest([...lc.free, ...lc.cheap, ...lc.helped].map(c => c.checked), lc.offFree.map(progDate)))(lowCost())]] : []),
     ...(summerCamps.length ? [[campsPath, campsDate], [weeksPath, campsDate], [summerPath, campsDate], ...summerCamps.filter(c => !c.program).map(c => [campPath(c), c.checked])] : []),
     ...(SCHOOL_PAGES ? uncoveredIndexed().map(x => [uncoveredPath(x), nearDate(x)]) : []),
     ...(weekendPrograms.length ? [[weekendPath, listDate(weekendPrograms)]] : []),
