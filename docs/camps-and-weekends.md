@@ -34,8 +34,60 @@ The file has:
   A camp's `id` is its address (`/summer-camps/ID/`) and what followers and saved summers point at: never change one.
 - `check`, on every camp: the quickest way to read it again. `url` (the one page to open), `how` (`fetch`,
   `browser` or `person`), `look` (where on the page the weeks and price sit) and `notes` (what tripped us up).
-- `todo`: camps known to run in the city that haven't been read yet, with why. `dropped`: camps looked at and left
-  out, with why.
+- `town`, `bus`, `vouch`: see "Camps outside the city" and "Who stands behind a camp" below.
+- `todo`: camps known to run in the city or within reach that haven't been read yet, with why. `dropped`: camps
+  looked at and left out, with why.
+- `makers` and `sweeps`: the camp run's own lists, see "Finding camps" below. Neither is shown on the site.
+
+**Camps outside the city** (December 2026). A day camp just outside Philadelphia is listed when it is within 15 miles
+of City Hall, in Pennsylvania or New Jersey (`CAMP_REACH` in `build.mjs`; Miquon Day Camp is 9.7 miles out, Cherry
+Hill 7, Moorestown 11). Farther out it is listed only with `bus`: what the camp's own site says about its bus stops
+in Philadelphia, shown as "Bus from Philadelphia". Such a camp has:
+- `town`: "Conshohocken, PA" or "Cherry Hill, NJ".
+- `address` written with its town and ZIP code ("2025 Harts Ln, Conshohocken, PA 19428"). The town stays part of the
+  address's key in `data/geo.json` (`scripts/addresses.mjs`), so a Moorestown Main Street is never placed on
+  Manayunk's; `scripts/geocode.mjs` looks it up in that town. A Philadelphia address keys as it always did.
+- no `neighborhoods`. Its area in the filter is "Pennsylvania suburbs" or "New Jersey" (`OUTSIDE_AREA`), its page
+  says "Outside Philadelphia" and its title "near Philadelphia", and the summer planner shows its town.
+
+The build refuses an outside camp without `town`, a `town` its address doesn't carry, neighborhoods on one, and one
+more than 15 miles out with no `bus`. The lists still sort by distance from a parent's ZIP code, so a South Philly
+family sees a camp in Conshohocken among the rest, by how far it is. The gate's map check takes a new place up to 16
+miles from City Hall.
+
+**Who stands behind a camp** (`vouch`, December 2026). Camps aren't overseen the way schools are, so a new camp goes
+up only when someone outside it stands behind it, and the gate checks that itself (see "What the gate checks" in
+`docs/listings.md`). `vouch` is one of:
+- `{ "kind": "city", "url" }`: the City's own page names it (Parks & Recreation, the Free Library).
+- `{ "kind": "school", "url" }`: a school's own site names it or links to it.
+- `{ "kind": "provider", "url" }`: a page on the site of a program already listed names it. A camp on that
+  program's own website needs no vouch.
+- `{ "kind": "aca", "url" }`: its page on the American Camp Association's Find a Camp (accredited).
+- `{ "kind": "nonprofit", "ein": "231234567" }`: run by a registered nonprofit in Pennsylvania or New Jersey,
+  checked against ProPublica's copy of the IRS filings; the camp's own site must name that organization.
+- `{ "kind": "since", "since": 2019 }`: the Internet Archive has its camp page (`check.url`, or its website) from that
+  year, at least a year ago.
+
+The camp's page shows it as "Backed by" (`VOUCH` in `build.mjs`, editable on `/edit/`) with a line under the camp:
+we list camps from their own websites, a new one only when someone outside it stands behind it, and we don't inspect
+camps, so ask about staff background checks. A vouch never supplies a published fact. Camps listed before December
+2026 have none yet; the camp run adds one when it re-reads them. A new camp whose site asks to be paid by Venmo, Zelle
+or Cash App, or gives only a free email address and no street address, is held for Josh whatever stands behind it.
+
+**Finding camps.** Most good camps aren't tied to a school, so the camp run finds them in a set order: the trusted
+lists (the City's Parks & Recreation camps, the Free Library, the District's summer programs, the American Camp
+Association's Find a Camp for the counties around the city), then `makers`, then `sweeps`. Parents add to it too:
+"Suggest a camp" on the camps page, and in the summer planner "Don't see your camp?" and, under a week with a camp
+written in, "Is it a camp? Suggest it" (the name goes to the suggestion form on the device, never in the address).
+- `makers`: places that run camps, `{ "name", "kind", "website", "town", "camp", "checked", "note" }`. `kind` is one
+  of `MAKER_KINDS` (school: independent and Quaker schools; nature: nature centers, arboretums, museums and zoos;
+  college; community: Ys, JCCs, Boys & Girls Clubs, township rec departments; arts; sports; city). `camp` is the
+  camp's id once it is listed, `checked` the day the run last looked (null before). The run checks those never
+  checked first, then any not checked in a year.
+- `sweeps`: `{ "kind", "area", "done" }`, a kind of place in one area ("nature", "Delaware County, PA"). One or two a
+  night, each a search that adds places to `makers`, never a camp by itself; `done` is the day it ran (null before),
+  and a sweep comes round again a year later. The file starts with every kind across Philadelphia and the six
+  counties around it.
 
 Only what a camp's own site says goes in. To update a camp: open `check.url` the way `check.how` says, change the
 fields, set `season` to the summer the page now describes, set `checked` to today, and fix `check` if the page moved.
@@ -90,7 +142,7 @@ Labor Day, and works out which of those weeks each camp runs:
   hands it over at once. If the sheet can't open (some in-app browsers), the card says so and points to "Save as
   image".
 - The one analytics event is `pas_summer` with an `action` (add, remove, age, sibling_add, copy_sibling, copy, share,
-  calendar, card_save, card_share, card_copy, card_print, print, clear, profile_keep, profile_put, profile_stop), the camp id, the week number and how many
+  calendar, card_save, card_share, card_copy, card_print, print, clear, profile_keep, profile_put, profile_stop, suggest_camp), the camp id, the week number and how many
   children there are. Names, titles and photos are never in it, and the whole section is masked in recordings.
 - The schedule switches to the next summer on September 1.
 
