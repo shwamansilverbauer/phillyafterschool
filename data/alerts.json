@@ -472,6 +472,10 @@
     {
       "id": "jh-brown",
       "name": "J.H. Brown"
+    },
+    {
+      "id": "cooke",
+      "name": "Cooke"
     }
   ],
   "programs": [
@@ -2840,6 +2844,20 @@
       "parts": [
         "after"
       ]
+    },
+    {
+      "id": "iac-cooke",
+      "name": "Indochinese American Council (IAC) Afterschool at Cooke",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "pyn-cooke",
+      "name": "PYN AIM Afterschool at Cooke",
+      "parts": [
+        "after"
+      ]
     }
   ],
   "camps": [
@@ -3200,6 +3218,23 @@
       "title": "Solis-Cohen now has a page",
       "text": "You asked to be told. 2 programs are listed for Solis-Cohen so far: the ones at the school, the ones that pick up from it and the ones close by.",
       "url": "https://phillyafterschool.org/solis-cohen/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
+    },
+    {
+      "id": "added-cooke",
+      "kind": "added",
+      "date": "2026-12-06",
+      "sendOn": "2026-12-06",
+      "expires": "2026-12-08",
+      "schools": [],
+      "programs": [],
+      "waiting": [
+        "jay-cooke-school"
+      ],
+      "when": "New",
+      "title": "Cooke now has a page",
+      "text": "You asked to be told. 2 programs are listed for Cooke so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/cooke/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the page"
     },
     {
@@ -5644,6 +5679,38 @@
       "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
       "url": "https://phillyafterschool.org/cook-wissahickon/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Cook-Wissahickon’s week"
+    },
+    {
+      "id": "week-cooke-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "cooke"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Cooke",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/cooke/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Cooke’s week"
     },
     {
       "id": "week-coppin-2026-12-21",

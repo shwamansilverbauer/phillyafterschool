@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 486,
-    "pagesNeedingABrowser": 100,
+    "pages": 487,
+    "pagesNeedingABrowser": 101,
     "pagesNeedingAPerson": 26,
-    "links": 478,
+    "links": 480,
     "pickupLinks": 137,
     "pickupOnAStoredList": 115,
     "pickupFromAThirdPartyList": 0,
@@ -3665,6 +3665,18 @@
       "school": "penrose",
       "relation": "onsite",
       "checked": "2026-12-05"
+    },
+    {
+      "program": "iac-cooke",
+      "school": "cooke",
+      "relation": "onsite",
+      "checked": "2026-12-06"
+    },
+    {
+      "program": "pyn-cooke",
+      "school": "cooke",
+      "relation": "onsite",
+      "checked": "2026-12-06"
     }
   ],
   "pages": [
@@ -3931,6 +3943,16 @@
       "lists": []
     },
     {
+      "url": "https://ct.caseworthy.net/portal/default.aspx?CustomerID=PYN",
+      "how": "fetch",
+      "programs": [
+        "pyn-conwell",
+        "pyn-fitzpatrick",
+        "pyn-cooke"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://farrell.philasd.org/",
       "how": "fetch",
       "programs": [
@@ -4118,6 +4140,16 @@
       ]
     },
     {
+      "url": "https://www.pyninc.org/aimafterschool",
+      "how": "fetch",
+      "programs": [
+        "pyn-conwell",
+        "pyn-fitzpatrick",
+        "pyn-cooke"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://zhangsah.org/after-school-program/",
       "how": "person",
       "why": "Its robots.txt closes the site to ClaudeBot and other AI agents, and a browser got HTTP 403 on 2026-11-13. A person needs to read the after-school page and its list of school-based programs.",
@@ -4267,15 +4299,6 @@
       "programs": [
         "uacs-comegys",
         "comegys-clubs"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://ct.caseworthy.net/portal/default.aspx?CustomerID=PYN",
-      "how": "fetch",
-      "programs": [
-        "pyn-conwell",
-        "pyn-fitzpatrick"
       ],
       "lists": []
     },
@@ -4697,6 +4720,15 @@
       "lists": []
     },
     {
+      "url": "https://www.iacphila.org",
+      "how": "fetch",
+      "programs": [
+        "iac-edmonds",
+        "iac-cooke"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://www.phila.gov/ost/program-locator/",
       "how": "browser",
       "why": "A JavaScript app: a plain fetch returns no listings.",
@@ -4739,15 +4771,6 @@
       "programs": [
         "philly-kidz-greenberg",
         "philly-kidz-anne-frank"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://www.pyninc.org/aimafterschool",
-      "how": "fetch",
-      "programs": [
-        "pyn-conwell",
-        "pyn-fitzpatrick"
       ],
       "lists": []
     },
@@ -6892,14 +6915,6 @@
       "lists": []
     },
     {
-      "url": "https://www.iacphila.org",
-      "how": "fetch",
-      "programs": [
-        "iac-edmonds"
-      ],
-      "lists": []
-    },
-    {
       "url": "https://www.jordanfamilylearningcenter.com/aftercare-signup",
       "how": "fetch",
       "programs": [
@@ -7190,6 +7205,15 @@
       "why": "A JavaScript app: a plain fetch returns no listings.",
       "programs": [
         "xiente-moffet"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "iac-cooke"
       ],
       "lists": []
     },

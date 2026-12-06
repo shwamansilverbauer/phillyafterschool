@@ -31698,5 +31698,138 @@
       "Arts and Craft Club",
       "Sports"
     ]
+  },
+  {
+    "id": "iac-cooke",
+    "name": "Indochinese American Council (IAC) Afterschool at Cooke",
+    "what": "An after-school program inside Cooke with homework and literacy help, a snack, physical activity, science and media clubs, Scrabble and field trips",
+    "types": [
+      "aftercare",
+      "clubs"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "homework",
+      "literacy",
+      "clubs",
+      "science",
+      "media",
+      "Scrabble",
+      "soccer",
+      "field trips",
+      "IAC",
+      "Indochinese American Council",
+      "Cooke",
+      "Logan"
+    ],
+    "address": "1300 W Loudon St",
+    "grades": "K-8",
+    "gradeNote": "Cooke students",
+    "hours": "3:30–6:00 pm, Monday to Friday, September 8, 2026 to June 8, 2027, according to the City’s listing.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "6:00 pm",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "cost"
+    ],
+    "phone": "215-457-0272",
+    "email": "",
+    "website": "https://www.iacphila.org",
+    "register": {
+      "how": "phone",
+      "note": "The City’s listing gives registration dates of August 10 to September 30, 2026, and says the program is only for Cooke students. Call IAC to ask whether it still has room."
+    },
+    "note": "The details come from the City’s program locator, which lists no cost. Ask IAC what it costs, if anything, and how it handles early dismissals. The City’s listing also gives an activity phone number for the site, 267-303-3406.",
+    "sources": [
+      {
+        "label": "City program locator: IAC Afterschool Program at Cooke",
+        "url": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147"
+      }
+    ],
+    "lastVerified": "2026-12-06",
+    "schools": {
+      "cooke": {
+        "relation": "onsite",
+        "note": "The City’s program locator lists IAC’s 2026–27 after-school program at Cooke, 1300 W Loudon St.",
+        "sources": [
+          {
+            "label": "City program locator: IAC Afterschool Program at Cooke",
+            "url": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147"
+          }
+        ],
+        "checked": "2026-12-06"
+      }
+    }
+  },
+  {
+    "id": "pyn-cooke",
+    "name": "PYN AIM Afterschool at Cooke",
+    "what": "An after-school program for Cooke’s middle schoolers run by the Philadelphia Youth Network, with homework help, mentoring, career exploration and STEAM activities",
+    "types": [
+      "aftercare",
+      "academics"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "middle school",
+      "homework",
+      "mentoring",
+      "career",
+      "STEAM",
+      "PYN",
+      "Philadelphia Youth Network",
+      "AIM",
+      "Cooke",
+      "Logan"
+    ],
+    "address": "1300 W Loudon St",
+    "grades": null,
+    "gradeNote": "Middle school students enrolled at Cooke",
+    "hours": "Not posted yet; ask the program",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "267-502-3800",
+    "email": "afterschool@pyninc.org",
+    "website": "https://www.pyninc.org/aimafterschool",
+    "register": {
+      "how": "online",
+      "url": "https://ct.caseworthy.net/portal/default.aspx?CustomerID=PYN",
+      "label": "Enroll",
+      "note": "PYN says enrollment is open all year, online only, and that youth must be enrolled at one of its participating schools."
+    },
+    "note": "PYN’s own page lists Jay Cooke Elementary School among its 2026–27 AIM Afterschool locations and says the program is for middle school students enrolled at those schools. It doesn’t give days, hours or a price, so ask PYN.",
+    "sources": [
+      {
+        "label": "PYN AIM Afterschool",
+        "url": "https://www.pyninc.org/aimafterschool"
+      }
+    ],
+    "lastVerified": "2026-12-06",
+    "schools": {
+      "cooke": {
+        "relation": "onsite",
+        "note": "PYN’s own page lists Jay Cooke Elementary School among its 2026–27 AIM Afterschool locations.",
+        "sources": [
+          {
+            "label": "PYN AIM Afterschool",
+            "url": "https://www.pyninc.org/aimafterschool"
+          }
+        ],
+        "checked": "2026-12-06"
+      }
+    }
   }
 ]

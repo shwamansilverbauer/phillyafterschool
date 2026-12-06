@@ -4938,5 +4938,30 @@
       "The site names its extracurricular programs: Students Run Philly Style, soccer, basketball, volleyball and softball. They are listed here as school clubs and teams; ask the office for days and grades.",
       "If you know a program that serves J.H. Brown and isn’t here, send it in and it goes on this page."
     ]
+  },
+  {
+    "id": "cooke",
+    "name": "Jay Cooke Elementary School",
+    "shortName": "Cooke",
+    "aliases": [
+      "Jay Cooke",
+      "Jay Cooke School",
+      "Jay Cooke Elementary",
+      "Cooke, J. School Elementary",
+      "Cooke Elementary"
+    ],
+    "address": "1300 W Loudon St, Philadelphia, PA 19141",
+    "neighborhood": "Logan",
+    "grades": "K-8",
+    "dismissalNote": "school starts at 9:00 am; the school’s site doesn’t post a dismissal time, so ask the office",
+    "phone": "215-400-8330",
+    "website": "https://cooke.philasd.org/",
+    "lastReviewed": "2026-12-06",
+    "added": "2026-12-06",
+    "notes": [
+      "Cooke’s own site doesn’t name an after-school program: its extracurricular activities page says “Information Coming!”. The City’s program locator lists the Indochinese American Council’s after-school program at Cooke for kindergarten to 8th grade, Monday to Friday, 3:30 to 6:00 pm, and the Philadelphia Youth Network lists Jay Cooke Elementary among this school year’s AIM Afterschool sites for middle schoolers. Both have listings here.",
+      "Cooke follows the District’s calendar. Its site doesn’t say what happens on early-dismissal days, so ask the office, and ask IAC and PYN whether their programs start early on those days.",
+      "If you know a program that serves Cooke and isn’t here, send it in and it goes on this page."
+    ]
   }
 ]
