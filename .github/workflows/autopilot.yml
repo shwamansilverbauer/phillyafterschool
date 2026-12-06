@@ -1,5 +1,5 @@
 # The autopilot gate (scripts/gate.mjs; docs/listings.md, "The autopilot gate"). For each research run's pull request
-# (branches queue-, new-schools-, weekly-, monthly-check-, from the runs' own account) and each program manager's edit
+# (branches queue-, new-schools-, camps-, weekly-, monthly-check-, from the runs' own account) and each program manager's edit
 # from its listing tools (manager-edit-, opened by the site through the same account's key), it re-reads every changed
 # value's quote on the provider's own page, builds and tests main's code with the pull request's data, and comments in
 # plain words: what would publish, what is held, and why. data/autopilot.json on main decides what happens next:

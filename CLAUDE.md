@@ -24,7 +24,7 @@ accounts, plans, claims and the edit pages. This repository is **public**.
 | `node tests/run.mjs` | All tests, about half a minute. `node tests/run.mjs api` runs files matching "api"; `--list` lists them |
 | `node scripts/code-map.mjs --out /tmp/code-map.md` | Fresh line numbers for your branch. Never commit `docs/code-map.md`: the publishing job writes it |
 | `node scripts/sweep.mjs <school id or address>` | The provider sweep before a school page goes up |
-| `node scripts/next-schools.mjs [n]` | Which schools to add next |
+| `node scripts/next-schools.mjs [n]` | Which schools to add next (`--wanted`: only the ones someone is waiting for) |
 | `node scripts/geocode.mjs` | Puts new addresses in `data/geo.json` (the build notes any missing) |
 | `node scripts/linkcheck.mjs` | Dead and moved links in the data |
 | `node scripts/precheck.mjs` | The free pre-read before the monthly check |
@@ -64,7 +64,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | `scripts/gate.mjs`, `scripts/gate.config.json` | The autopilot gate and its thresholds and templates |
 | `scripts/merger.mjs` | The hourly merge: everything the gate labeled `autopilot-ready`, built and tested together, merged, one publish (run by `autopilot.yml` only) |
 | `scripts/queue-work.mjs` | What the queue run has left to work, from a clone of the ops repository |
-| `docs/runs/` | The four scheduled tasks' prompts, schedules, models and connectors. The Claude app holds the live copy; change the file by pull request, then paste |
+| `docs/runs/` | The five scheduled tasks' prompts (queue, camps, schools, weekly, monthly), schedules, models and connectors. The Claude app holds the live copy; change the file by pull request, then paste |
 | `.github/workflows/` | `publish.yml` (build, test, publish to `live`), `test.yml` (every pull request), `autopilot.yml` (the gate on run pull requests, and the hourly merge), `gate-kick.yml` (starts the gate for each run pull request), `alerts.yml`, `monitor.yml`, `precheck.yml` |
 
 **How a change goes live.** A merge to `main` runs `publish.yml`: build, tests, then the finished files go to the
@@ -76,7 +76,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 |---|---|
 | Add a school | [`docs/listings.md`](docs/listings.md): "Add a school" and "Five schools a day" |
 | Edit or add a listing | [`docs/listings.md`](docs/listings.md): "Edit a listing" (every field) |
-| The scheduled runs (queue run, five schools, weekly, monthly) and their prompts | [`docs/listings.md`](docs/listings.md): "Keeping it current" and "The scheduled runs"; the prompts are in [`docs/runs/`](docs/runs/) |
+| The scheduled runs (queue run, camp run, school run, weekly, monthly) and their prompts | [`docs/listings.md`](docs/listings.md): "Keeping it current" and "The scheduled runs"; the prompts are in [`docs/runs/`](docs/runs/) |
 | The private queue, outcome files, the answers to senders | [`docs/listings.md`](docs/listings.md): "The private queue" |
 | Evidence files, the autopilot gate, what waits for Josh, the hourly merge | [`docs/listings.md`](docs/listings.md): "The autopilot gate" and "Publishing in batches" |
 | The Needs-you page, Approve, Undo, the switch | [`docs/listings.md`](docs/listings.md): "The Needs-you page, the log, Undo and the switch" |
