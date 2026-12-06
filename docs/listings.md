@@ -468,7 +468,11 @@ and new values filled in, for the run to add the source, quote and how.
 `.github/workflows/autopilot.yml` runs on every pull request whose branch starts with `queue-`, `new-schools-`,
 `weekly-`, `monthly-check-` or `manager-edit-` (`branches` in `scripts/gate.config.json`), from this repository (never a
 fork) and from the account the runs use. Anything else is left alone, so a code pull request is never named with one of
-those starts: the gate would take it for a run's and comment. It runs the workflow file and the gate as they are on `main`: GitHub's test merge of the pull request is
+those starts: the gate would take it for a run's and comment. What starts it is `.github/workflows/gate-kick.yml`: on
+each such pull request being opened or pushed to, it asks for one run of `autopilot.yml` on `main` with the pull
+request's number (the same as Actions > Autopilot gate > Run workflow, "Check this pull request again"), and does
+nothing else. It used to start from `pull_request_target`, which GitHub blocks by default in public repositories since
+December 2, 2026; between then and the fix, run pull requests got no verdict. It runs the workflow file and the gate as they are on `main`: GitHub's test merge of the pull request is
 fetched as git objects and only the allowlisted data files are copied out of it, next to `main`'s code. Nothing else
 from the pull request is run. Then `scripts/gate.mjs`:
 
