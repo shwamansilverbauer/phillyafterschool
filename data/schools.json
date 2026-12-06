@@ -4571,5 +4571,115 @@
       "The site names its extracurricular programs: Students Run Philly Style, soccer, basketball, volleyball and softball. They are listed here as school clubs and teams; ask the office for days and grades.",
       "If you know a program that serves J.H. Brown and isn’t here, send it in and it goes on this page."
     ]
+  },
+  {
+    "id": "tilden",
+    "name": "William T. Tilden Middle School",
+    "shortName": "Tilden",
+    "aliases": [
+      "William T. Tilden",
+      "Tilden Middle School",
+      "Tilden William T. Middle School",
+      "William T. Tilden School",
+      "Tilden School"
+    ],
+    "address": "6601 Elmwood Ave, Philadelphia, PA 19142",
+    "neighborhood": "Elmwood",
+    "grades": "5-8",
+    "dismissal": "3:19 pm",
+    "dismissalNote": "the school’s bell schedule runs from 8:15 am to 3:19 pm",
+    "phone": "215-400-8170",
+    "website": "https://tilden.philasd.org/",
+    "lastReviewed": "2026-12-06",
+    "added": "2026-12-06",
+    "notes": [
+      "Tilden is a middle school, 5th to 8th grade. Its own site lists the Southwest Philly PAL Center among its extracurricular activities and community partners, and the Police Athletic League’s own page lists Tilden PAL as a school-based center for current students, open after school. It also lists the school’s clubs (hydroponic gardening, crochet, robotics, homework help and cycling) and sports teams. Both have listings here.",
+      "Tilden’s site also names Methodist Services as a community partner without saying what it runs at the school. Ask the office.",
+      "For early dismissals, Tilden’s site points to its Parent and Student Handbook. Ask PAL whether the center opens early on those days.",
+      "If you know a program that serves Tilden and isn’t here, send it in and it goes on this page."
+    ]
+  },
+  {
+    "id": "ad-prima-overbrook",
+    "name": "Ad Prima Charter School, Overbrook Campus",
+    "shortName": "Ad Prima Overbrook",
+    "aliases": [
+      "Ad Prima Overbrook",
+      "Ad Prima Charter School, Overbrook Campus",
+      "Ad Prima Overbrook Campus",
+      "Ad Prima Charter School (N 63rd St)"
+    ],
+    "address": "1922 N 63rd St, Philadelphia, PA 19151",
+    "neighborhood": "Overbrook",
+    "grades": "K-8",
+    "dismissal": "4:00 pm",
+    "dismissalNote": "the school day is 8:00 am to 4:00 pm, later than most schools; its calendar shows 12:00 pm dismissal on early-dismissal days",
+    "phone": "267-403-2953",
+    "website": "https://www.adprimacharterschools.org/",
+    "calendar": {
+      "source": {
+        "label": "Ad Prima 2026–27 academic calendar",
+        "url": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf"
+      },
+      "checked": "2026-12-06",
+      "lastDay": "2027-06-08",
+      "days": [
+        {
+          "date": "2026-09-07",
+          "name": "Labor Day"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Yom Kippur"
+        },
+        {
+          "date": "2026-10-12",
+          "name": "Indigenous Peoples’ Day"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Veterans Day"
+        },
+        {
+          "date": "2026-11-25",
+          "end": "2026-11-27",
+          "name": "Thanksgiving recess"
+        },
+        {
+          "date": "2026-12-23",
+          "end": "2027-01-01",
+          "name": "Winter recess and New Year’s Day"
+        },
+        {
+          "date": "2027-01-18",
+          "name": "Dr. Martin Luther King Jr. Day"
+        },
+        {
+          "date": "2027-02-15",
+          "name": "Presidents’ Day"
+        },
+        {
+          "date": "2027-03-10",
+          "name": "Eid al-Fitr"
+        },
+        {
+          "date": "2027-03-22",
+          "end": "2027-03-26",
+          "name": "Spring recess and Good Friday"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Memorial Day"
+        }
+      ]
+    },
+    "lastReviewed": "2026-12-06",
+    "added": "2026-12-06",
+    "notes": [
+      "Ad Prima says it has no before- or after-school care: its school day runs to 4:00 pm. Its clubs meet after that, 4:00 to 5:30 pm, on the days its monthly calendar for the Overbrook campus shows. In November 2026 that was robotics on Mondays (and some Wednesdays), soccer on Mondays and Wednesdays early in the month, and chess, Legacy Tennis and Girls on the Run on Tuesdays and Thursdays. They have listings here.",
+      "Ad Prima keeps its own calendar, and its days off aren’t the District’s: it is closed for Yom Kippur, Eid al-Fitr and Good Friday, for instance, and dismisses early for report card conferences (November 16–18, February 4–5 and April 15–16). The days off on this page come from Ad Prima’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Ad Prima’s.",
+      "This page is for the Overbrook campus. Ad Prima’s other campus is in Mt. Airy, at 8034 Thouron Ave.",
+      "If you know a program that serves Ad Prima Overbrook and isn’t here, send it in and it goes on this page."
+    ]
   }
 ]

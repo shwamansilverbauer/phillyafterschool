@@ -1,0 +1,1652 @@
+{
+  "run": "new-schools-2026-12-06-held",
+  "items": [
+    {
+      "item": "school:ad-prima-overbrook",
+      "kind": "link",
+      "listing": "p:girls-on-the-run",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "schools.ad-prima-overbrook.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://www.gotrphiladelphia.org/locations",
+          "quote": "AD PRIMA CHARTER SCHOOL, OVERBROOK CAMPUS",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "schools.ad-prima-overbrook.note",
+          "old": null,
+          "new": "GOTR’s own Fall 2026 site list has an Ad Prima Overbrook team for girls in grades 3–5, “Tues & Thurs, 4:00-5:30 pm”; Ad Prima’s November calendar for the Overbrook campus shows it on Tuesdays and Thursdays. Registration for the fall season is closed.",
+          "source": "https://www.gotrphiladelphia.org/locations",
+          "quote": "Ad Prima Overbrook GOTR (Tues & Thurs, 4:00-5:30 pm) Grades 3-5",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "schools.ad-prima-overbrook.note",
+          "old": null,
+          "new": "GOTR’s own Fall 2026 site list has an Ad Prima Overbrook team for girls in grades 3–5, “Tues & Thurs, 4:00-5:30 pm”; Ad Prima’s November calendar for the Overbrook campus shows it on Tuesdays and Thursdays. Registration for the fall season is closed.",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.ad-prima-overbrook.sources[https://www.gotrphiladelphia.org/locations].label",
+          "old": null,
+          "new": "GOTR team locations (Fall 2026)",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.ad-prima-overbrook.sources[https://www.gotrphiladelphia.org/locations].url",
+          "old": null,
+          "new": "https://www.gotrphiladelphia.org/locations",
+          "source": "https://www.gotrphiladelphia.org/locations",
+          "quote": "AD PRIMA CHARTER SCHOOL, OVERBROOK CAMPUS",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "schools.ad-prima-overbrook.sources[https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf].label",
+          "old": null,
+          "new": "Ad Prima Overbrook campus calendar, November 2026",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.ad-prima-overbrook.sources[https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf].url",
+          "old": null,
+          "new": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "source": "https://www.gotrphiladelphia.org/locations",
+          "quote": "AD PRIMA CHARTER SCHOOL, OVERBROOK CAMPUS",
+          "read": "2026-12-06",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "school:tilden",
+      "kind": "new-listing",
+      "listing": "p:pal-tilden",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "PAL Center at Tilden",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A Police Athletic League center inside Tilden Middle School, for Tilden students: sports, recreation, educational activities and mentoring after school",
+          "source": "https://www.phila.gov/2026-11-18-free-after-school-and-evening-options-for-philadelphia-students/",
+          "quote": "PAL offers free sports, recreation, educational activities, and mentoring for young people ages 6–18.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "movement",
+            "academics"
+          ],
+          "source": "https://www.phila.gov/2026-11-18-free-after-school-and-evening-options-for-philadelphia-students/",
+          "quote": "PAL offers free sports, recreation, educational activities, and mentoring for young people ages 6–18.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "PAL",
+            "Police Athletic League",
+            "sports",
+            "recreation",
+            "mentoring",
+            "homework",
+            "after school",
+            "free",
+            "Tilden",
+            "Elmwood",
+            "Southwest Philadelphia",
+            "middle school"
+          ],
+          "source": "https://www.phila.gov/2026-11-18-free-after-school-and-evening-options-for-philadelphia-students/",
+          "quote": "PAL offers free sports, recreation, educational activities, and mentoring for young people ages 6–18.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "6601 Elmwood Ave",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "5-8",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Tilden Middle School, located in the Elmwood neighborhood of Southwest Philadelphia, is a public school serving students in grades 5–8.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "For current Tilden students only",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "3:00–8:00 pm, Monday to Friday, September to May: the after-school hours PAL gives for its centers",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Center After-School Program Hours - 3:00pm - 8:00pm M-F / September - May",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "days",
+          "old": null,
+          "new": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "source": "https://phillypal.org/locations/",
+          "quote": "Center After-School Program Hours - 3:00pm - 8:00pm M-F / September - May",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "pickupBy",
+          "old": null,
+          "new": "8:00 pm",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Center After-School Program Hours - 3:00pm - 8:00pm M-F / September - May",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Free, according to the City",
+          "source": "https://www.phila.gov/2026-11-18-free-after-school-and-evening-options-for-philadelphia-students/",
+          "quote": "PAL offers free sports, recreation, educational activities, and mentoring for young people ages 6–18.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "free",
+          "source": "https://www.phila.gov/2026-11-18-free-after-school-and-evening-options-for-philadelphia-students/",
+          "quote": "PAL offers free sports, recreation, educational activities, and mentoring for young people ages 6–18.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-291-9000",
+          "source": "https://phillypal.org/locations/",
+          "quote": "PAL Headquarters 3068 Belgrade Street Philadelphia, PA 19134-5034 Phone: (215) 291-9000",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://phillypal.org/locations/",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "contact",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "PAL says the Tilden center is for current Tilden students. Ask the school or PAL Headquarters how to join.",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "PAL’s own locations page lists Tilden PAL at Tilden Middle School, 6601 Elmwood Ave, as a school-based center for current students only, and gives 3:00 to 8:00 pm, Monday to Friday, September to May as its centers’ after-school hours. Tilden’s own site lists the “Southwest Philly PAL Center” among its extracurricular activities and community partners; we take that to be the same center. The City’s list of free after-school options, posted in November, says PAL’s programs are free. The phone number is PAL Headquarters.",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "PAL’s own locations page lists Tilden PAL at Tilden Middle School, 6601 Elmwood Ave, as a school-based center for current students only, and gives 3:00 to 8:00 pm, Monday to Friday, September to May as its centers’ after-school hours. Tilden’s own site lists the “Southwest Philly PAL Center” among its extracurricular activities and community partners; we take that to be the same center. The City’s list of free after-school options, posted in November, says PAL’s programs are free. The phone number is PAL Headquarters.",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Center After-School Program Hours - 3:00pm - 8:00pm M-F / September - May",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "sources[https://phillypal.org/locations/].label",
+          "old": null,
+          "new": "PAL locations",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "sources[https://phillypal.org/locations/].url",
+          "old": null,
+          "new": "https://phillypal.org/locations/",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "sources[https://tilden.philasd.org/].label",
+          "old": null,
+          "new": "Tilden Middle School: programs, clubs and sports",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "sources[https://tilden.philasd.org/].url",
+          "old": null,
+          "new": "https://tilden.philasd.org/",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "sources[https://www.phila.gov/2026-11-18-free-after-school-and-evening-options-for-philadelphia-students/].label",
+          "old": null,
+          "new": "City of Philadelphia: free after-school and evening options",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "sources[https://www.phila.gov/2026-11-18-free-after-school-and-evening-options-for-philadelphia-students/].url",
+          "old": null,
+          "new": "https://www.phila.gov/2026-11-18-free-after-school-and-evening-options-for-philadelphia-students/",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "schools.tilden.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "schools.tilden.note",
+          "old": null,
+          "new": "PAL’s own page lists Tilden PAL as a school-based center at Tilden Middle School, and Tilden’s own site names the Southwest Philly PAL Center among its activities and partners.",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "schools.tilden.sources[https://phillypal.org/locations/].label",
+          "old": null,
+          "new": "PAL locations",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "schools.tilden.sources[https://phillypal.org/locations/].url",
+          "old": null,
+          "new": "https://phillypal.org/locations/",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "schools.tilden.sources[https://tilden.philasd.org/].label",
+          "old": null,
+          "new": "Tilden Middle School: programs, clubs and sports",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        },
+        {
+          "path": "schools.tilden.sources[https://tilden.philasd.org/].url",
+          "old": null,
+          "new": "https://tilden.philasd.org/",
+          "source": "https://phillypal.org/locations/",
+          "quote": "Tilden William T. Middle School 6601 Elmwood Ave Philadelphia PA 19142",
+          "read": "2026-12-06",
+          "how": "person"
+        }
+      ]
+    },
+    {
+      "item": "school:tilden",
+      "kind": "new-listing",
+      "listing": "p:tilden-clubs",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "School clubs and teams",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Hydroponic gardening, crochet, robotics, homework help and cycling clubs, and basketball, track, soccer and girls’ flag football teams at Tilden Middle School",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "clubs",
+            "stem",
+            "movement",
+            "nature",
+            "art",
+            "academics"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "clubs",
+            "sports",
+            "gardening",
+            "hydroponics",
+            "crochet",
+            "robotics",
+            "homework help",
+            "cycling",
+            "basketball",
+            "track",
+            "soccer",
+            "flag football",
+            "Tilden",
+            "Elmwood"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "Tilden students (5th to 8th grade); not published for each club",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Tilden Middle School, located in the Elmwood neighborhood of Southwest Philadelphia, is a public school serving students in grades 5–8.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Not published; ask the school office",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not published",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "notPosted",
+          "old": null,
+          "new": [
+            "days",
+            "hours",
+            "cost"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-400-8170",
+          "source": "https://tilden.philasd.org/",
+          "quote": "© Tilden Middle School 6601 Elmwood Ave, Philadelphia, PA 19142 call us at 215-400-8170 Grades: 5-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://tilden.philasd.org/",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "school",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Ask the school office how to join. Sports need a physical form signed by a doctor.",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Tilden’s own site lists these extracurricular clubs and sports, and says sports need a completed physical form signed by a doctor. It doesn’t say which days they meet or when.",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://tilden.philasd.org/].label",
+          "old": null,
+          "new": "Tilden Middle School: programs, clubs and sports",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://tilden.philasd.org/].url",
+          "old": null,
+          "new": "https://tilden.philasd.org/",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.tilden.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Hydroponic Gardening].name",
+          "old": null,
+          "new": "Hydroponic Gardening",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Hydroponic Gardening].tags",
+          "old": null,
+          "new": [
+            "nature"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Crochet Club].name",
+          "old": null,
+          "new": "Crochet Club",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Crochet Club].tags",
+          "old": null,
+          "new": [
+            "art"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Robotics Club].name",
+          "old": null,
+          "new": "Robotics Club",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Robotics Club].tags",
+          "old": null,
+          "new": [
+            "stem"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Homework Help].name",
+          "old": null,
+          "new": "Homework Help",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Homework Help].tags",
+          "old": null,
+          "new": [
+            "academics"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Cycling Club].name",
+          "old": null,
+          "new": "Cycling Club",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Cycling Club].tags",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Basketball].name",
+          "old": null,
+          "new": "Basketball",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Basketball].tags",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Track].name",
+          "old": null,
+          "new": "Track",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Track].tags",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Soccer].name",
+          "old": null,
+          "new": "Soccer",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Soccer].tags",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Girls’ Flag Football].name",
+          "old": null,
+          "new": "Girls’ Flag Football",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Girls’ Flag Football].tags",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "Extracurricular Clubs & Activities Southwest Philly PAL Center Hydroponic Gardening Crochet Club Robotics Club Homework Help Cycling Club",
+          "read": "2026-12-06",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:ad-prima-overbrook",
+      "kind": "new-listing",
+      "listing": "p:ad-prima-overbrook-clubs",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "School clubs and teams",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Robotics, soccer, chess and tennis that meet after the 4:00 pm dismissal at Ad Prima’s Overbrook campus",
+          "source": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "quote": "Robotics Club 4:00-5:30pm Soccer Club 4:00-5:30pm",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "clubs",
+            "stem",
+            "movement",
+            "games"
+          ],
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "clubs",
+            "robotics",
+            "soccer",
+            "chess",
+            "tennis",
+            "Legacy Tennis",
+            "Ad Prima",
+            "Overbrook"
+          ],
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "Not published for each club; ask the school",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "4:00–5:30 pm on the days each club meets, according to Ad Prima’s November 2026 calendar for the Overbrook campus.",
+          "source": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "quote": "Robotics Club 4:00-5:30pm Soccer Club 4:00-5:30pm",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "4:00–5:30 pm on the days each club meets, according to Ad Prima’s November 2026 calendar for the Overbrook campus.",
+          "source": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "quote": "november 2026 AD PRIMA CHARTER SCHOOL OVERBROOK CAMPUS",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "daysNote",
+          "old": null,
+          "new": "In November 2026: robotics on Mondays (and some Wednesdays), soccer on Mondays and Wednesdays early in the month, chess and Legacy Tennis on Tuesdays and Thursdays.",
+          "source": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "quote": "november 2026 AD PRIMA CHARTER SCHOOL OVERBROOK CAMPUS",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not published",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-403-2953",
+          "source": "https://www.adprimacharterschools.org/",
+          "quote": "Overbrook Campus 1922 N 63rd Street Phone: 267-403-2953",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.adprimacharterschools.org/",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "school",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Ask the school how to join.",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Ad Prima’s FAQ lists its clubs and says activities vary by campus. Its November 2026 calendar for the Overbrook campus shows robotics, soccer, chess and Legacy Tennis from 4:00 to 5:30 pm. Ad Prima says it has no before- or after-school care.",
+          "source": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "quote": "november 2026 AD PRIMA CHARTER SCHOOL OVERBROOK CAMPUS",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Ad Prima’s FAQ lists its clubs and says activities vary by campus. Its November 2026 calendar for the Overbrook campus shows robotics, soccer, chess and Legacy Tennis from 4:00 to 5:30 pm. Ad Prima says it has no before- or after-school care.",
+          "source": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "quote": "Robotics Club 4:00-5:30pm Soccer Club 4:00-5:30pm",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497].label",
+          "old": null,
+          "new": "Ad Prima enrollment FAQ",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497].url",
+          "old": null,
+          "new": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf].label",
+          "old": null,
+          "new": "Ad Prima Overbrook campus calendar, November 2026",
+          "source": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "quote": "november 2026 AD PRIMA CHARTER SCHOOL OVERBROOK CAMPUS",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf].url",
+          "old": null,
+          "new": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.ad-prima-overbrook.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Robotics Club].name",
+          "old": null,
+          "new": "Robotics Club",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Robotics Club].tags",
+          "old": null,
+          "new": [
+            "stem"
+          ],
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Soccer Club].name",
+          "old": null,
+          "new": "Soccer Club",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Soccer Club].tags",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Chess Club].name",
+          "old": null,
+          "new": "Chess Club",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Chess Club].tags",
+          "old": null,
+          "new": [
+            "games"
+          ],
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Tennis].name",
+          "old": null,
+          "new": "Tennis",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Tennis].what",
+          "old": null,
+          "new": "Legacy Tennis, on the school’s calendar",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Tennis].tags",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "However, activities may vary by campus. Ad Prima currently offers After School Tutoring, Tennis, Robotics, a Comic Club, Spirit and Dance team, Theater, Coding Club, Chess Club, Oratorical Club.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:tilden",
+      "kind": "new-school",
+      "listing": "s:tilden",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "William T. Tilden Middle School",
+          "source": "https://tilden.philasd.org/",
+          "quote": "© Tilden Middle School 6601 Elmwood Ave, Philadelphia, PA 19142 call us at 215-400-8170 Grades: 5-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "shortName",
+          "old": null,
+          "new": "Tilden",
+          "source": "https://tilden.philasd.org/",
+          "quote": "© Tilden Middle School 6601 Elmwood Ave, Philadelphia, PA 19142 call us at 215-400-8170 Grades: 5-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "aliases",
+          "old": null,
+          "new": [
+            "William T. Tilden",
+            "Tilden Middle School",
+            "Tilden William T. Middle School",
+            "William T. Tilden School",
+            "Tilden School"
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "© Tilden Middle School 6601 Elmwood Ave, Philadelphia, PA 19142 call us at 215-400-8170 Grades: 5-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "6601 Elmwood Ave, Philadelphia, PA 19142",
+          "source": "https://tilden.philasd.org/",
+          "quote": "© Tilden Middle School 6601 Elmwood Ave, Philadelphia, PA 19142 call us at 215-400-8170 Grades: 5-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhood",
+          "old": null,
+          "new": "Elmwood",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Tilden Middle School, located in the Elmwood neighborhood of Southwest Philadelphia, is a public school serving students in grades 5–8.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "5-8",
+          "source": "https://tilden.philasd.org/",
+          "quote": "© Tilden Middle School 6601 Elmwood Ave, Philadelphia, PA 19142 call us at 215-400-8170 Grades: 5-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissal",
+          "old": null,
+          "new": "3:19 pm",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Grade 8 Period Time ADV 8:15–8:45 8:45–9:30 9:30–10:15 10:15–11:00 11:00–11:45 11:45–12:15 12:15–1:00 1:00–1:45 1:45–2:30 2:30–3:19",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "the school’s bell schedule runs from 8:15 am to 3:19 pm",
+          "source": "https://tilden.philasd.org/",
+          "quote": "Grade 8 Period Time ADV 8:15–8:45 8:45–9:30 9:30–10:15 10:15–11:00 11:00–11:45 11:45–12:15 12:15–1:00 1:00–1:45 1:45–2:30 2:30–3:19",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-400-8170",
+          "source": "https://tilden.philasd.org/",
+          "quote": "© Tilden Middle School 6601 Elmwood Ave, Philadelphia, PA 19142 call us at 215-400-8170 Grades: 5-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://tilden.philasd.org/",
+          "source": "https://tilden.philasd.org/",
+          "quote": "© Tilden Middle School 6601 Elmwood Ave, Philadelphia, PA 19142 call us at 215-400-8170 Grades: 5-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Tilden is a middle school, 5th to 8th grade. Its own site lists the Southwest Philly PAL Center among its extracurricular activities and community partners, and the Police Athletic League’s own page lists Tilden PAL as a school-based center for current students, open after school. It also lists the school’s clubs (hydroponic gardening, crochet, robotics, homework help and cycling) and sports teams. Both have listings here.",
+            "Tilden’s site also names Methodist Services as a community partner without saying what it runs at the school. Ask the office.",
+            "For early dismissals, Tilden’s site points to its Parent and Student Handbook. Ask PAL whether the center opens early on those days.",
+            "If you know a program that serves Tilden and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://tilden.philasd.org/",
+          "quote": "© Tilden Middle School 6601 Elmwood Ave, Philadelphia, PA 19142 call us at 215-400-8170 Grades: 5-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:ad-prima-overbrook",
+      "kind": "new-school",
+      "listing": "s:ad-prima-overbrook",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Ad Prima Charter School, Overbrook Campus",
+          "source": "https://www.adprimacharterschools.org/",
+          "quote": "Overbrook Campus 1922 N 63rd Street Phone: 267-403-2953",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "shortName",
+          "old": null,
+          "new": "Ad Prima Overbrook",
+          "source": "https://www.adprimacharterschools.org/",
+          "quote": "Overbrook Campus 1922 N 63rd Street Phone: 267-403-2953",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "aliases",
+          "old": null,
+          "new": [
+            "Ad Prima Overbrook",
+            "Ad Prima Charter School, Overbrook Campus",
+            "Ad Prima Overbrook Campus",
+            "Ad Prima Charter School (N 63rd St)"
+          ],
+          "source": "https://www.adprimacharterschools.org/",
+          "quote": "Overbrook Campus 1922 N 63rd Street Phone: 267-403-2953",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1922 N 63rd St, Philadelphia, PA 19151",
+          "source": "https://www.adprimacharterschools.org/",
+          "quote": "Overbrook Campus 1922 N 63rd Street Phone: 267-403-2953",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1922 N 63rd St, Philadelphia, PA 19151",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "The other campus is in the Overbrook section of Philadelphia at 1922 N. 63rd Street, Philadelphia, Pennsylvania 19151.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhood",
+          "old": null,
+          "new": "Overbrook",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "The other campus is in the Overbrook section of Philadelphia at 1922 N. 63rd Street, Philadelphia, Pennsylvania 19151.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-8",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "School bus transportation is available for eligible students in Grades 1 - 6. SEPTA Fare Cards are available for eligible students in Grades 7 and 8.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissal",
+          "old": null,
+          "new": "4:00 pm",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "Classes begin at 8:00 a.m., and students are marked tardy if they are not in their classrooms at 8:00 a.m. Dismissal is at 4:00 p.m.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "the school day is 8:00 am to 4:00 pm, later than most schools; its calendar shows 12:00 pm dismissal on early-dismissal days",
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "Classes begin at 8:00 a.m., and students are marked tardy if they are not in their classrooms at 8:00 a.m. Dismissal is at 4:00 p.m.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "the school day is 8:00 am to 4:00 pm, later than most schools; its calendar shows 12:00 pm dismissal on early-dismissal days",
+          "source": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "quote": "Report Card Conferences 12:00PM Dismissal",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-403-2953",
+          "source": "https://www.adprimacharterschools.org/",
+          "quote": "Overbrook Campus 1922 N 63rd Street Phone: 267-403-2953",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.adprimacharterschools.org/",
+          "source": "https://www.adprimacharterschools.org/",
+          "quote": "Overbrook Campus 1922 N 63rd Street Phone: 267-403-2953",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.source.label",
+          "old": null,
+          "new": "Ad Prima 2026–27 academic calendar",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.source.url",
+          "old": null,
+          "new": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.lastDay",
+          "old": null,
+          "new": "2027-06-08",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-07].date",
+          "old": null,
+          "new": "2026-09-07",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-07].name",
+          "old": null,
+          "new": "Labor Day",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-21].date",
+          "old": null,
+          "new": "2026-09-21",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-21].name",
+          "old": null,
+          "new": "Yom Kippur",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-12].date",
+          "old": null,
+          "new": "2026-10-12",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-12].name",
+          "old": null,
+          "new": "Indigenous Peoples’ Day",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-11].date",
+          "old": null,
+          "new": "2026-11-11",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-11].name",
+          "old": null,
+          "new": "Veterans Day",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-25].date",
+          "old": null,
+          "new": "2026-11-25",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-25].end",
+          "old": null,
+          "new": "2026-11-27",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-25].name",
+          "old": null,
+          "new": "Thanksgiving recess",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-23].date",
+          "old": null,
+          "new": "2026-12-23",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-23].end",
+          "old": null,
+          "new": "2027-01-01",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-23].name",
+          "old": null,
+          "new": "Winter recess and New Year’s Day",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-18].date",
+          "old": null,
+          "new": "2027-01-18",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-18].name",
+          "old": null,
+          "new": "Dr. Martin Luther King Jr. Day",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-15].date",
+          "old": null,
+          "new": "2027-02-15",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-15].name",
+          "old": null,
+          "new": "Presidents’ Day",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-10].date",
+          "old": null,
+          "new": "2027-03-10",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-10].name",
+          "old": null,
+          "new": "Eid al-Fitr",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-22].date",
+          "old": null,
+          "new": "2027-03-22",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-22].end",
+          "old": null,
+          "new": "2027-03-26",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-22].name",
+          "old": null,
+          "new": "Spring recess and Good Friday",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-31].date",
+          "old": null,
+          "new": "2027-05-31",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-31].name",
+          "old": null,
+          "new": "Memorial Day",
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Ad Prima says it has no before- or after-school care: its school day runs to 4:00 pm. Its clubs meet after that, 4:00 to 5:30 pm, on the days its monthly calendar for the Overbrook campus shows. In November 2026 that was robotics on Mondays (and some Wednesdays), soccer on Mondays and Wednesdays early in the month, and chess, Legacy Tennis and Girls on the Run on Tuesdays and Thursdays. They have listings here.",
+            "Ad Prima keeps its own calendar, and its days off aren’t the District’s: it is closed for Yom Kippur, Eid al-Fitr and Good Friday, for instance, and dismisses early for report card conferences (November 16–18, February 4–5 and April 15–16). The days off on this page come from Ad Prima’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Ad Prima’s.",
+            "This page is for the Overbrook campus. Ad Prima’s other campus is in Mt. Airy, at 8034 Thouron Ave.",
+            "If you know a program that serves Ad Prima Overbrook and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "Classes begin at 8:00 a.m., and students are marked tardy if they are not in their classrooms at 8:00 a.m. Dismissal is at 4:00 p.m.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Ad Prima says it has no before- or after-school care: its school day runs to 4:00 pm. Its clubs meet after that, 4:00 to 5:30 pm, on the days its monthly calendar for the Overbrook campus shows. In November 2026 that was robotics on Mondays (and some Wednesdays), soccer on Mondays and Wednesdays early in the month, and chess, Legacy Tennis and Girls on the Run on Tuesdays and Thursdays. They have listings here.",
+            "Ad Prima keeps its own calendar, and its days off aren’t the District’s: it is closed for Yom Kippur, Eid al-Fitr and Good Friday, for instance, and dismisses early for report card conferences (November 16–18, February 4–5 and April 15–16). The days off on this page come from Ad Prima’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Ad Prima’s.",
+            "This page is for the Overbrook campus. Ad Prima’s other campus is in Mt. Airy, at 8034 Thouron Ave.",
+            "If you know a program that serves Ad Prima Overbrook and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+          "quote": "One campus is located in the Mt. Airy section of Philadelphia at 8034 Thouron Avenue, Philadelphia, Pennsylvania 19150.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Ad Prima says it has no before- or after-school care: its school day runs to 4:00 pm. Its clubs meet after that, 4:00 to 5:30 pm, on the days its monthly calendar for the Overbrook campus shows. In November 2026 that was robotics on Mondays (and some Wednesdays), soccer on Mondays and Wednesdays early in the month, and chess, Legacy Tennis and Girls on the Run on Tuesdays and Thursdays. They have listings here.",
+            "Ad Prima keeps its own calendar, and its days off aren’t the District’s: it is closed for Yom Kippur, Eid al-Fitr and Good Friday, for instance, and dismisses early for report card conferences (November 16–18, February 4–5 and April 15–16). The days off on this page come from Ad Prima’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Ad Prima’s.",
+            "This page is for the Overbrook campus. Ad Prima’s other campus is in Mt. Airy, at 8034 Thouron Ave.",
+            "If you know a program that serves Ad Prima Overbrook and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "quote": "november 2026 AD PRIMA CHARTER SCHOOL OVERBROOK CAMPUS",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Ad Prima says it has no before- or after-school care: its school day runs to 4:00 pm. Its clubs meet after that, 4:00 to 5:30 pm, on the days its monthly calendar for the Overbrook campus shows. In November 2026 that was robotics on Mondays (and some Wednesdays), soccer on Mondays and Wednesdays early in the month, and chess, Legacy Tennis and Girls on the Run on Tuesdays and Thursdays. They have listings here.",
+            "Ad Prima keeps its own calendar, and its days off aren’t the District’s: it is closed for Yom Kippur, Eid al-Fitr and Good Friday, for instance, and dismisses early for report card conferences (November 16–18, February 4–5 and April 15–16). The days off on this page come from Ad Prima’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Ad Prima’s.",
+            "This page is for the Overbrook campus. Ad Prima’s other campus is in Mt. Airy, at 8034 Thouron Ave.",
+            "If you know a program that serves Ad Prima Overbrook and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+          "quote": "Robotics Club 4:00-5:30pm Soccer Club 4:00-5:30pm",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Ad Prima says it has no before- or after-school care: its school day runs to 4:00 pm. Its clubs meet after that, 4:00 to 5:30 pm, on the days its monthly calendar for the Overbrook campus shows. In November 2026 that was robotics on Mondays (and some Wednesdays), soccer on Mondays and Wednesdays early in the month, and chess, Legacy Tennis and Girls on the Run on Tuesdays and Thursdays. They have listings here.",
+            "Ad Prima keeps its own calendar, and its days off aren’t the District’s: it is closed for Yom Kippur, Eid al-Fitr and Good Friday, for instance, and dismisses early for report card conferences (November 16–18, February 4–5 and April 15–16). The days off on this page come from Ad Prima’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Ad Prima’s.",
+            "This page is for the Overbrook campus. Ad Prima’s other campus is in Mt. Airy, at 8034 Thouron Ave.",
+            "If you know a program that serves Ad Prima Overbrook and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "SEPTEMBER 2026 7 - Labor Day (School Closed) 21 - Yom Kippur (School Closed) OCTOBER 2026 12 – Indigenous Peoples’ Day (School Closed) NOVEMBER 2026 11 -Veterans Day (School Closed) 16-18 - Report Card Conferences (Early Dismissal) 25-27 - Thanksgiving Recess (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Ad Prima says it has no before- or after-school care: its school day runs to 4:00 pm. Its clubs meet after that, 4:00 to 5:30 pm, on the days its monthly calendar for the Overbrook campus shows. In November 2026 that was robotics on Mondays (and some Wednesdays), soccer on Mondays and Wednesdays early in the month, and chess, Legacy Tennis and Girls on the Run on Tuesdays and Thursdays. They have listings here.",
+            "Ad Prima keeps its own calendar, and its days off aren’t the District’s: it is closed for Yom Kippur, Eid al-Fitr and Good Friday, for instance, and dismisses early for report card conferences (November 16–18, February 4–5 and April 15–16). The days off on this page come from Ad Prima’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against Ad Prima’s.",
+            "This page is for the Overbrook campus. Ad Prima’s other campus is in Mt. Airy, at 8034 Thouron Ave.",
+            "If you know a program that serves Ad Prima Overbrook and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://4.files.edl.io/e8bb/04/21/26/132236-5a4b0d35-70b2-4d7b-b0a1-062454a55091.pdf",
+          "quote": "DECEMBER 2026 23-31 Winter Recess (School Closed) JANUARY 2027 01 - New Year's Day (School Closed) 18 – M.L. King Day (School Closed) FEBRUARY 2027 4-5 – Report Card Conferences (Early Dismissal) 15 – President’s Day (School Closed)",
+          "read": "2026-12-06",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:2026-12-06|Three more schools",
+      "kind": "news",
+      "listing": "n:2026-12-06|Three more schools: Cooke, Tilden and Ad Prima Overbrook",
+      "outcome": "published",
+      "fields": []
+    }
+  ]
+}

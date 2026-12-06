@@ -346,5 +346,11 @@
     "how": "browser",
     "why": "A Wix booking page: a plain fetch returns only part of the session list, without most times, ages and prices, so it can read as unchanged while classes change (2026-12-01: the fetch missed a removed class).",
     "seen": "2026-12-01"
+  },
+  {
+    "match": "phillypal.org",
+    "how": "person",
+    "why": "PAL’s site answers HTTP 403 to the gate’s reader (a plain fetch on 2026-12-06 got the page), and its robots.txt asks for a minute between requests, so its locations page is read by a person.",
+    "seen": "2026-12-06"
   }
 ]

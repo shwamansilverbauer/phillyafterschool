@@ -596,6 +596,21 @@
           }
         ],
         "checked": "2026-12-05"
+      },
+      "ad-prima-overbrook": {
+        "relation": "onsite",
+        "note": "GOTR’s own Fall 2026 site list has an Ad Prima Overbrook team for girls in grades 3–5, “Tues & Thurs, 4:00-5:30 pm”; Ad Prima’s November calendar for the Overbrook campus shows it on Tuesdays and Thursdays. Registration for the fall season is closed.",
+        "sources": [
+          {
+            "label": "GOTR team locations (Fall 2026)",
+            "url": "https://www.gotrphiladelphia.org/locations"
+          },
+          {
+            "label": "Ad Prima Overbrook campus calendar, November 2026",
+            "url": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf"
+          }
+        ],
+        "checked": "2026-12-06"
       }
     },
     "price": "paid",
@@ -29563,6 +29578,278 @@
       {
         "name": "Sports",
         "what": "Basketball, track, volleyball, soccer, football and cheerleading; K–5 intramurals and the Middle Grades Conference for 6th to 8th grade",
+        "tags": [
+          "movement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pal-tilden",
+    "name": "PAL Center at Tilden",
+    "what": "A Police Athletic League center inside Tilden Middle School, for Tilden students: sports, recreation, educational activities and mentoring after school",
+    "types": [
+      "movement",
+      "academics"
+    ],
+    "keywords": [
+      "PAL",
+      "Police Athletic League",
+      "sports",
+      "recreation",
+      "mentoring",
+      "homework",
+      "after school",
+      "free",
+      "Tilden",
+      "Elmwood",
+      "Southwest Philadelphia",
+      "middle school"
+    ],
+    "address": "6601 Elmwood Ave",
+    "grades": "5-8",
+    "gradeNote": "For current Tilden students only",
+    "hours": "3:00–8:00 pm, Monday to Friday, September to May: the after-school hours PAL gives for its centers",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "8:00 pm",
+    "cost": "Free, according to the City",
+    "price": "free",
+    "phone": "215-291-9000",
+    "email": "",
+    "website": "https://phillypal.org/locations/",
+    "register": {
+      "how": "contact",
+      "note": "PAL says the Tilden center is for current Tilden students. Ask the school or PAL Headquarters how to join."
+    },
+    "note": "PAL’s own locations page lists Tilden PAL at Tilden Middle School, 6601 Elmwood Ave, as a school-based center for current students only, and gives 3:00 to 8:00 pm, Monday to Friday, September to May as its centers’ after-school hours. Tilden’s own site lists the “Southwest Philly PAL Center” among its extracurricular activities and community partners; we take that to be the same center. The City’s list of free after-school options, posted in November, says PAL’s programs are free. The phone number is PAL Headquarters.",
+    "sources": [
+      {
+        "label": "PAL locations",
+        "url": "https://phillypal.org/locations/"
+      },
+      {
+        "label": "Tilden Middle School: programs, clubs and sports",
+        "url": "https://tilden.philasd.org/"
+      },
+      {
+        "label": "City of Philadelphia: free after-school and evening options",
+        "url": "https://www.phila.gov/2026-11-18-free-after-school-and-evening-options-for-philadelphia-students/"
+      }
+    ],
+    "lastVerified": "2026-12-06",
+    "schools": {
+      "tilden": {
+        "relation": "onsite",
+        "note": "PAL’s own page lists Tilden PAL as a school-based center at Tilden Middle School, and Tilden’s own site names the Southwest Philly PAL Center among its activities and partners.",
+        "sources": [
+          {
+            "label": "PAL locations",
+            "url": "https://phillypal.org/locations/"
+          },
+          {
+            "label": "Tilden Middle School: programs, clubs and sports",
+            "url": "https://tilden.philasd.org/"
+          }
+        ],
+        "checked": "2026-12-06"
+      }
+    }
+  },
+  {
+    "id": "tilden-clubs",
+    "name": "School clubs and teams",
+    "what": "Hydroponic gardening, crochet, robotics, homework help and cycling clubs, and basketball, track, soccer and girls’ flag football teams at Tilden Middle School",
+    "types": [
+      "clubs",
+      "stem",
+      "movement",
+      "nature",
+      "art",
+      "academics"
+    ],
+    "keywords": [
+      "clubs",
+      "sports",
+      "gardening",
+      "hydroponics",
+      "crochet",
+      "robotics",
+      "homework help",
+      "cycling",
+      "basketball",
+      "track",
+      "soccer",
+      "flag football",
+      "Tilden",
+      "Elmwood"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Tilden students (5th to 8th grade); not published for each club",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost"
+    ],
+    "phone": "215-400-8170",
+    "email": "",
+    "website": "https://tilden.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office how to join. Sports need a physical form signed by a doctor."
+    },
+    "note": "Tilden’s own site lists these extracurricular clubs and sports, and says sports need a completed physical form signed by a doctor. It doesn’t say which days they meet or when.",
+    "sources": [
+      {
+        "label": "Tilden Middle School: programs, clubs and sports",
+        "url": "https://tilden.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-12-06",
+    "schools": {
+      "tilden": {
+        "relation": "onsite",
+        "checked": "2026-12-06"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Hydroponic Gardening",
+        "tags": [
+          "nature"
+        ]
+      },
+      {
+        "name": "Crochet Club",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Robotics Club",
+        "tags": [
+          "stem"
+        ]
+      },
+      {
+        "name": "Homework Help",
+        "tags": [
+          "academics"
+        ]
+      },
+      {
+        "name": "Cycling Club",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Basketball",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Track",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Soccer",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Girls’ Flag Football",
+        "tags": [
+          "movement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ad-prima-overbrook-clubs",
+    "name": "School clubs and teams",
+    "what": "Robotics, soccer, chess and tennis that meet after the 4:00 pm dismissal at Ad Prima’s Overbrook campus",
+    "types": [
+      "clubs",
+      "stem",
+      "movement",
+      "games"
+    ],
+    "keywords": [
+      "clubs",
+      "robotics",
+      "soccer",
+      "chess",
+      "tennis",
+      "Legacy Tennis",
+      "Ad Prima",
+      "Overbrook"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Not published for each club; ask the school",
+    "hours": "4:00–5:30 pm on the days each club meets, according to Ad Prima’s November 2026 calendar for the Overbrook campus.",
+    "daysNote": "In November 2026: robotics on Mondays (and some Wednesdays), soccer on Mondays and Wednesdays early in the month, chess and Legacy Tennis on Tuesdays and Thursdays.",
+    "cost": "Not published",
+    "phone": "267-403-2953",
+    "email": "",
+    "website": "https://www.adprimacharterschools.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school how to join."
+    },
+    "note": "Ad Prima’s FAQ lists its clubs and says activities vary by campus. Its November 2026 calendar for the Overbrook campus shows robotics, soccer, chess and Legacy Tennis from 4:00 to 5:30 pm. Ad Prima says it has no before- or after-school care.",
+    "sources": [
+      {
+        "label": "Ad Prima enrollment FAQ",
+        "url": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497"
+      },
+      {
+        "label": "Ad Prima Overbrook campus calendar, November 2026",
+        "url": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf"
+      }
+    ],
+    "lastVerified": "2026-12-06",
+    "schools": {
+      "ad-prima-overbrook": {
+        "relation": "onsite",
+        "checked": "2026-12-06"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Robotics Club",
+        "tags": [
+          "stem"
+        ]
+      },
+      {
+        "name": "Soccer Club",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Chess Club",
+        "tags": [
+          "games"
+        ]
+      },
+      {
+        "name": "Tennis",
+        "what": "Legacy Tennis, on the school’s calendar",
         "tags": [
           "movement"
         ]
