@@ -467,6 +467,9 @@ if (!edit_signed_in()) {
     <li><a href="../webster/">Webster page</a></li>
     <li><a href="../key/">Key page</a></li>
     <li><a href="../hostos/">Hostos page</a></li>
+    <li><a href="../solis-cohen/">Solis-Cohen page</a></li>
+    <li><a href="../penrose/">Penrose page</a></li>
+    <li><a href="../jh-brown/">J.H. Brown page</a></li>
     <li><a href="../types/">Program types</a></li>
     <li><a href="../types/aftercare/">A type page (Aftercare)</a></li>
     <li><a href="../by-day/">By day of the week</a></li>

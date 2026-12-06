@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -440,6 +440,18 @@
     {
       "id": "hostos",
       "name": "Hostos"
+    },
+    {
+      "id": "solis-cohen",
+      "name": "Solis-Cohen"
+    },
+    {
+      "id": "penrose",
+      "name": "Penrose"
+    },
+    {
+      "id": "jh-brown",
+      "name": "J.H. Brown"
     }
   ],
   "programs": [
@@ -2738,6 +2750,34 @@
       "parts": [
         "after"
       ]
+    },
+    {
+      "id": "bgc-solis-cohen",
+      "name": "Boys & Girls Club at Solis-Cohen",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "cora-jh-brown",
+      "name": "YouthCOR before and after care at J.H. Brown",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "jh-brown-clubs",
+      "name": "School clubs and teams at J.H. Brown",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "penrose-clubs",
+      "name": "School clubs, music and teams at Penrose",
+      "parts": [
+        "after"
+      ]
     }
   ],
   "camps": [
@@ -2964,6 +3004,57 @@
     "reason": "you asked to be told when this school was added"
   },
   "alerts": [
+    {
+      "id": "added-jh-brown",
+      "kind": "added",
+      "date": "2026-12-05",
+      "sendOn": "2026-12-05",
+      "expires": "2026-12-07",
+      "schools": [],
+      "programs": [],
+      "waiting": [
+        "joseph-h-brown-school"
+      ],
+      "when": "New",
+      "title": "J.H. Brown now has a page",
+      "text": "You asked to be told. 2 programs are listed for J.H. Brown so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/jh-brown/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
+    },
+    {
+      "id": "added-penrose",
+      "kind": "added",
+      "date": "2026-12-05",
+      "sendOn": "2026-12-05",
+      "expires": "2026-12-07",
+      "schools": [],
+      "programs": [],
+      "waiting": [
+        "penrose-school"
+      ],
+      "when": "New",
+      "title": "Penrose now has a page",
+      "text": "You asked to be told. 2 programs are listed for Penrose so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/penrose/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
+    },
+    {
+      "id": "added-solis-cohen",
+      "kind": "added",
+      "date": "2026-12-05",
+      "sendOn": "2026-12-05",
+      "expires": "2026-12-07",
+      "schools": [],
+      "programs": [],
+      "waiting": [
+        "solomon-solis-cohen-school"
+      ],
+      "when": "New",
+      "title": "Solis-Cohen now has a page",
+      "text": "You asked to be told. 2 programs are listed for Solis-Cohen so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/solis-cohen/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
+    },
     {
       "id": "reg-philly-art-center-qv-2026-12-07",
       "schools": [
@@ -6301,6 +6392,38 @@
       "button": "See J.S. Jenks’s week"
     },
     {
+      "id": "week-jh-brown-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "jh-brown"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at J.H. Brown",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/jh-brown/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See J.H. Brown’s week"
+    },
+    {
       "id": "week-juniata-park-2026-12-21",
       "kind": "week",
       "date": "2026-12-25",
@@ -7445,6 +7568,38 @@
       "button": "See Pennell’s week"
     },
     {
+      "id": "week-penrose-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "penrose"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Penrose",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/penrose/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Penrose’s week"
+    },
+    {
       "id": "week-potter-thomas-2026-12-21",
       "kind": "week",
       "date": "2026-12-25",
@@ -7667,6 +7822,38 @@
       "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
       "url": "https://phillyafterschool.org/sheppard/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Sheppard’s week"
+    },
+    {
+      "id": "week-solis-cohen-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "solis-cohen"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Solis-Cohen",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/solis-cohen/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Solis-Cohen’s week"
     },
     {
       "id": "week-southwark-2026-12-21",
