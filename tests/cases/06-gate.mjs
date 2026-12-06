@@ -23,9 +23,8 @@ const siteReviews = new Map();   // id -> { sum, clean }
 // The site's answer about a program manager's own edit (told_check): by edit id, its listing, sum and whether the claim
 // behind it was made with an address at the program's own website.
 const siteTold = new Map();   // id -> { listing, sum, verified }
-// Nonprofit records by EIN (ProPublica's copy of the IRS filings) and the Internet Archive's copies by page, for a camp's "vouch".
+// Nonprofit records by EIN (ProPublica's copy of the IRS filings), for a camp's "vouch".
 const nonprofits = new Map();   // ein -> { name, city, state }
-const archived = new Map();   // page url -> snapshot date YYYYMMDD
 let server = null, origin = '';
 async function standin() {
   if (server) return;
@@ -59,7 +58,6 @@ async function standin() {
         return json(200, { ok: true, known: true, match: t.sum === u.searchParams.get('sum'), verified: t.verified });
       }
       if (host === 'projects.propublica.org') { const m = /\/organizations\/(\d{9})\.json$/.exec(u.pathname); const o = m && nonprofits.get(m[1]); return o ? json(200, { organization: { ein: +m[1], ...o } }) : json(404, {}); }
-      if (host === 'archive.org' && u.pathname === '/wayback/available') { const t = archived.get(u.searchParams.get('url')); return json(200, { url: u.searchParams.get('url'), archived_snapshots: t ? { closest: { available: true, status: '200', timestamp: t + '120000', url: 'http://web.archive.org/web/' + t + '120000/' + u.searchParams.get('url') } } : {} }); }
       if (host === 'rdap.org') { const d = decodeURIComponent(u.pathname.replace('/domain/', '')); return registered.has(d) ? json(200, { events: [{ eventAction: 'registration', eventDate: registered.get(d) + 'T00:00:00Z' }] }) : json(404, {}); }
       if (u.pathname === '/robots.txt') { res.writeHead(404); return res.end(); }
       if (u.pathname === '/moved') { res.writeHead(301, { location: '/new-home' }); return res.end(); }
@@ -160,7 +158,7 @@ async function judgeCamp(camp, { more = [] } = {}) {
   return g.judge({ before, after, changed: ['data/camps.json', 'evidence/camps-2026-12-06.json'], evidenceText: JSON.stringify({ run: 'camps-2026-12-06', items: [{ item: 'c-woods', kind: 'new-listing', listing: 'c:woods-camp', outcome: 'published', fields }] }), branch: 'camps-2026-12-06', buildCheck: false });
 }
 
-test('a new camp: an old domain, an address and a phone are not enough; someone outside it must stand behind it, and the gate checks who', async () => {
+test('a new camp: an old domain, an address and a phone are not enough; someone outside it must stand behind it (never a paid page), and the gate checks who', async () => {
   let v = await judgeCamp(woods());
   eq(v.verdict, 'held'); includes(reasons(v), 'Nothing outside the camp stands behind it');
   // A registered nonprofit, under a name the camp's own site uses.
@@ -174,15 +172,36 @@ test('a new camp: an old domain, an address and a phone are not enough; someone 
   nonprofits.set('238888888', { name: 'WOODS LEARNING CENTER INC', city: 'DOVER', state: 'DE' });
   v = await judgeCamp(woods({ vouch: { kind: 'nonprofit', ein: '238888888' } }));
   includes(reasons(v), 'is in DE');
-  // Its camp page in the Internet Archive from the year it gives, at least a year back.
-  archived.set('https://woodscamp.example/camp', '20190612');
-  v = await judgeCamp(woods({ vouch: { kind: 'since', since: 2019 } }));
+  // A newsroom's own camp roundup: the Inquirer naming it counts; its paid section, a page that says it's sponsored,
+  // a newsroom not on the list, and the years a camp page has been up don't.
+  page('https://www.inquirer.com/life/summer-camps-near-philadelphia-2027.html', '<h1>Summer camps near Philadelphia</h1><p>Woods Day Camp in Conshohocken runs nature weeks for ages 5 to 10.</p><p>Advertisement</p>');
+  v = await judgeCamp(woods({ vouch: { kind: 'guide', url: 'https://www.inquirer.com/life/summer-camps-near-philadelphia-2027.html' } }));
   eq(v.verdict, 'publish', reasons(v));
-  v = await judgeCamp(woods({ vouch: { kind: 'since', since: 2017 } }));
-  eq(v.verdict, 'held'); includes(reasons(v), 'is from 2019-06-12, not 2017');
-  // The American Camp Association's page for it, or a school's page naming it; a page on some other site doesn't count.
-  page('https://find.acacamps.org/camp/woods-day-camp', '<h1>Woods Day Camp</h1><p>Accredited day camp, Conshohocken, PA.</p>');
+  page('https://www.phillymag.com/sponsor-content/guide-to-camps/', '<h1>Guide to camps</h1><p>Woods Day Camp</p>');
+  v = await judgeCamp(woods({ vouch: { kind: 'guide', url: 'https://www.phillymag.com/sponsor-content/guide-to-camps/' } }));
+  eq(v.verdict, 'held'); includes(reasons(v), 'in Philadelphia Magazine’s paid section');
+  page('https://whyy.org/articles/camp-picks/', '<p>Sponsored content</p><h1>Camp picks</h1><p>Woods Day Camp</p>');
+  v = await judgeCamp(woods({ vouch: { kind: 'guide', url: 'https://whyy.org/articles/camp-picks/' } }));
+  eq(v.verdict, 'held'); includes(reasons(v), 'says it is paid for');
+  page('https://whyy.org/articles/free-camps/', '<h1>Free and affordable camps</h1><p>Woods Day Camp, Conshohocken.</p><p>WHYY thanks our sponsors — become a WHYY sponsor</p>');
+  v = await judgeCamp(woods({ vouch: { kind: 'guide', url: 'https://whyy.org/articles/free-camps/' } }));
+  eq(v.verdict, 'publish', 'a newsroom thanking its sponsors isn’t a paid page: ' + reasons(v));
+  page('https://phillyfamily.com/directory/woods-day-camp/', '<h1>Woods Day Camp</h1>');
+  v = await judgeCamp(woods({ vouch: { kind: 'guide', url: 'https://phillyfamily.com/directory/woods-day-camp/' } }));
+  eq(v.verdict, 'held'); includes(reasons(v), 'isn’t one of the newsrooms');
+  v = await judgeCamp(woods({ vouch: { kind: 'since', since: 2019 } }));
+  eq(v.verdict, 'held'); includes(reasons(v), '"since" isn’t a kind the gate knows');
+  // The American Camp Association's page showing it accredited (anyone may list a camp there), or a school's page
+  // naming it; a page on some other site doesn't count.
+  page('https://find.acacamps.org/camp/woods-day-camp', '<h1>Woods Day Camp</h1><p>Accredited Member</p><p>Day camp, Conshohocken, PA.</p>');
   v = await judgeCamp(woods({ vouch: { kind: 'aca', url: 'https://find.acacamps.org/camp/woods-day-camp' } }));
+  eq(v.verdict, 'publish', reasons(v));
+  page('https://find.acacamps.org/camp/woods-day-camp-2', '<h1>Woods Day Camp</h1><p>Member</p><p>Day camp, Conshohocken, PA.</p>');
+  v = await judgeCamp(woods({ vouch: { kind: 'aca', url: 'https://find.acacamps.org/camp/woods-day-camp-2' } }));
+  eq(v.verdict, 'held'); includes(reasons(v), 'doesn’t show it accredited');
+  // The Free Library counts as the City.
+  page('https://libwww.freelibrary.org/programs/summer/', '<p>Summer camp partners: Woods Day Camp.</p>');
+  v = await judgeCamp(woods({ vouch: { kind: 'city', url: 'https://libwww.freelibrary.org/programs/summer/' } }));
   eq(v.verdict, 'publish', reasons(v));
   page('https://campreviews.example/woods', '<h1>Woods Day Camp</h1><p>Great camp!</p>');
   v = await judgeCamp(woods({ vouch: { kind: 'aca', url: 'https://campreviews.example/woods' } }));

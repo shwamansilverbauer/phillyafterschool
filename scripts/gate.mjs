@@ -615,10 +615,11 @@ async function holdRules(it, { type, b, a, groups, after, before, schoolsAfter, 
 }
 
 // Who outside a camp stands behind it ("vouch", Josh's rule of December 2026). Each kind is checked here, never taken
-// on the run's word: a page on the City's, a school's, a known provider's or the American Camp Association's site that
-// names the camp; the nonprofit's own record (ProPublica's copy of the IRS filings) under a name the camp's site uses;
-// or the Internet Archive's copy of its camp page from the year it gives, at least a year ago.
-const CAMPS = CFG.camps || { reachMiles: 15, center: [39.9526, -75.1636], payApps: '(?!)' };
+// on the run's word: a page on the City's (or the Free Library's), a school's or a known provider's site that names
+// the camp; its American Camp Association page showing it accredited (anyone may list a camp there for free); the
+// nonprofit's own record (ProPublica's copy of the IRS filings) under a name the camp's site uses; or a camp roundup
+// by one of the newsrooms in "camps.guides", never one of their paid pages.
+const CAMPS = CFG.camps || { reachMiles: 15, center: [39.9526, -75.1636], payApps: '(?!)', guides: [] };
 const reachMiles = pt => { const rad = x => x * Math.PI / 180, [a, b] = [CAMPS.center, pt], h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2; return 2 * 3958.8 * Math.asin(Math.sqrt(h)); };
 async function jsonOf(url) {
   try { const r = await get(url, { headers: { accept: 'application/json', 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(20000) }); if (!r.ok) return null; return await r.json(); } catch { return null; }
@@ -628,13 +629,17 @@ async function vouchFor(a, { groups, before, isSchoolSite, isCity }) {
   if (!isObj(v)) return { ok: false, why: 'it names no one' };
   const others = [...(before['data/programs.json'] || []), ...((before['data/camps.json'] || {}).camps || [])].filter(o => o.id !== a.id);
   const known = new Set(others.map(o => regDomain(hostOf(o.website))).filter(Boolean));
-  if (['city', 'school', 'provider', 'aca'].includes(v.kind)) {
+  if (['city', 'school', 'provider', 'aca', 'guide'].includes(v.kind)) {
     if (!isUrl(v.url)) return { ok: false, why: 'it gives no page that names the camp' };
     const h = hostOf(v.url);
-    const fits = v.kind === 'city' ? isCity(v.url) : v.kind === 'school' ? isSchoolSite(v.url) : v.kind === 'aca' ? inHosts(h, CAMPS.acaHosts || []) : known.has(regDomain(h)) && regDomain(h) !== regDomain(hostOf(a.website));
-    if (!fits) return { ok: false, why: `${h} isn’t ${({ city: 'the City’s site', school: 'a school’s site', provider: 'the site of a program already listed', aca: 'the American Camp Association’s site' })[v.kind]}` };
+    const guide = (CAMPS.guides || []).find(g => inHosts(h, [g.host]));
+    const fits = v.kind === 'city' ? isCity(v.url) || inHosts(h, CAMPS.cityHosts || []) : v.kind === 'school' ? isSchoolSite(v.url) : v.kind === 'aca' ? inHosts(h, CAMPS.acaHosts || []) : v.kind === 'guide' ? !!guide : known.has(regDomain(h)) && regDomain(h) !== regDomain(hostOf(a.website));
+    if (!fits) return { ok: false, why: `${h} isn’t ${({ city: 'the City’s site', school: 'a school’s site', provider: 'the site of a program already listed', aca: 'the American Camp Association’s site', guide: `one of the newsrooms whose camp roundups count (${(CAMPS.guides || []).map(g => g.name).join(', ')})` })[v.kind]}` };
+    if (guide && (guide.skip || []).some(p => new URL(v.url).pathname.startsWith(p))) return { ok: false, why: `that page is in ${guide.name}’s paid section` };
     const pg = await readPage(v.url, 'fetch');
     if (!pg.ok) return { ok: false, why: whyText(pg.why, h) };
+    if (v.kind === 'guide' && CAMPS.paid && new RegExp(CAMPS.paid, 'i').test(pg.joined)) return { ok: false, why: `that ${guide.name} page says it is paid for` };
+    if (v.kind === 'aca' && (!/\baccredited\b/i.test(pg.joined) || /\b(not|non)[- ]accredited\b/i.test(pg.joined))) return { ok: false, why: 'its American Camp Association page doesn’t show it accredited (any camp may list itself there)' };
     const links = (pg.links || []).some(l => isUrl(l) && regDomain(hostOf(l)) === regDomain(hostOf(a.website)));
     if (!pg.normed.includes(norm(a.name)) && !links) return { ok: false, why: `${h} doesn’t name ${a.name} or link to its site` };
     return { ok: true };
@@ -649,16 +654,6 @@ async function vouchFor(a, { groups, before, isSchoolSite, isCity }) {
     const home = await readPage(a.website, 'fetch');
     const own = [home.ok ? home.normed : '', ...groups.flatMap(g => (g.found || []).map(f => f.pg.normed))].join(' ');
     if (!core.trim() || !own.includes(core)) return { ok: false, why: `its own site doesn’t name the nonprofit (${o.name})` };
-    return { ok: true };
-  }
-  if (v.kind === 'since') {
-    const page = (isObj(a.check) && a.check.url) || a.website;
-    if (!Number.isInteger(v.since)) return { ok: false, why: 'it gives no year' };
-    const j = await jsonOf(CAMPS.archive + '?url=' + encodeURIComponent(page) + '&timestamp=' + v.since + '0601');
-    const snap = j && j.archived_snapshots && j.archived_snapshots.closest;
-    if (!snap || !snap.available || !/^\d{8}/.test(String(snap.timestamp || ''))) return { ok: false, why: `the Internet Archive has no copy of ${page}` };
-    const d = `${snap.timestamp.slice(0, 4)}-${snap.timestamp.slice(4, 6)}-${snap.timestamp.slice(6, 8)}`;
-    if (Number(d.slice(0, 4)) > v.since || daysBetween(d, TODAY) < 365) return { ok: false, why: `the Internet Archive’s closest copy of ${page} is from ${d}, not ${v.since}` };
     return { ok: true };
   }
   return { ok: false, why: `"${v.kind}" isn’t a kind the gate knows` };
@@ -692,7 +687,7 @@ async function newListing(it, { a, type, groups, before, isSchoolSite, isCity })
   if (vouched) return;
   // A camp needs someone outside it to stand behind it; a domain's age, an address and a phone are not enough.
   if (type === 'c') {
-    if (!isObj(a.vouch)) it.held.push('Nothing outside the camp stands behind it. A new camp needs one ("vouch"): the City, a school or a program already on the site naming it, accreditation by the American Camp Association, a nonprofit record, or its camp page archived a year or more ago.');
+    if (!isObj(a.vouch)) it.held.push('Nothing outside the camp stands behind it. A new camp needs one ("vouch"): the City, a school or a program already on the site naming it, accreditation by the American Camp Association, a nonprofit record, or a local newsroom’s own camp roundup.');
     return;   // a vouch that didn't check out is held above, with its reason
   }
   if (isShared(h)) { it.held.push(`Its website is new to the site, sits on a shared host (${h}) whose age says nothing, and no school, City or known provider page names it.`); return; }

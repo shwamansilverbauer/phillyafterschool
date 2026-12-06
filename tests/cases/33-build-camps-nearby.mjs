@@ -42,7 +42,7 @@ test('addresses outside the city keep their town, so they never land on a Philad
 test('a camp just outside the city builds: its town on the list and its page, “Outside Philadelphia”, who stands behind it, the disclaimer, and an area of its own in the filter', async () => {
   const b = buildWith((d, places) => {
     d.camps.push(camp('nearby-a', { vouch: { kind: 'nonprofit', ein: '231234567' } }));
-    d.camps.push(camp('nearby-b', { address: '100 Kings Hwy, Cherry Hill, NJ 08034', town: 'Cherry Hill, NJ', vouch: { kind: 'since', since: 2015 } }));
+    d.camps.push(camp('nearby-b', { address: '100 Kings Hwy, Cherry Hill, NJ 08034', town: 'Cherry Hill, NJ', vouch: { kind: 'guide', url: 'https://www.inquirer.com/life/summer-camps-2027.html' } }));
     placeAt(places, '400 Harts Ln, Conshohocken, PA', [40.0626, -75.2569]);   // 9.7 miles from City Hall
     placeAt(places, '100 Kings Hwy, Cherry Hill, NJ', [39.9348, -75.0307]);   // 7 miles
   });
@@ -54,7 +54,8 @@ test('a camp just outside the city builds: its town on the list and its page, �
   includes(page, 'Run by a registered nonprofit');
   includes(page, 'ask any camp about its staff background checks');
   includes(page, 'near Philadelphia', 'its title says near Philadelphia, not in it');
-  includes(b.read('summer-camps/nearby-b/index.html'), 'Its camp page goes back to 2015');
+  includes(b.read('summer-camps/nearby-b/index.html'), 'Written up by The Philadelphia Inquirer');
+  includes(page, 'or a local newsroom that wrote about it');
   const list = b.read('summer-camps/index.html');
   includes(list, 'Pennsylvania suburbs');
   includes(list, 'New Jersey');
@@ -81,7 +82,8 @@ test('the build refuses a camp past 15 miles with no bus, a town its address doe
     d.camps.push(camp('nearby-e', { neighborhoods: ['Roxborough'] }));
     d.camps.push(camp('nearby-f', { vouch: { kind: 'nonprofit', ein: '12-345' } }));
     d.camps.push(camp('nearby-g', { vouch: { kind: 'school' } }));
-    d.camps.push(camp('nearby-h', { vouch: { kind: 'since', since: Number(TODAY.slice(0, 4)) } }));
+    d.camps.push(camp('nearby-h', { vouch: { kind: 'guide', url: 'https://phillyfamily.com/directory/nearby-h/' } }));
+    d.camps.push(camp('nearby-j', { vouch: { kind: 'since', since: 2015 } }));
     d.camps.push(camp('nearby-i', { vouch: { kind: 'friend' } }));
   });
   ok(!b.ok);
@@ -90,7 +92,8 @@ test('the build refuses a camp past 15 miles with no bus, a town its address doe
   includes(b.out, 'camp "nearby-e": a camp outside the city has no Philadelphia neighborhoods');
   includes(b.out, 'camp "nearby-f": a "nonprofit" vouch needs the organization\'s 9-digit EIN');
   includes(b.out, 'camp "nearby-g": a "school" vouch needs the url of the page that names the camp');
-  includes(b.out, 'camp "nearby-h": a "since" vouch needs the year');
+  includes(b.out, 'camp "nearby-h": a "guide" vouch is a page from one of these newsrooms: The Philadelphia Inquirer, Billy Penn, WHYY, Philadelphia Magazine');
+  includes(b.out, 'camp "nearby-j": "vouch" needs a kind', 'the years a camp page has been up no longer count');
   includes(b.out, 'camp "nearby-i": "vouch" needs a kind');
   done(b);
 });

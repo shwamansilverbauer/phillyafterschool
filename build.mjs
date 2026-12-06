@@ -458,20 +458,16 @@ if (!PREVIEW && (!cfg.groups || !cfg.contactEmail || !ADMINS.length)) errors.pus
 const CAMP_REACH = { center: [39.9526, -75.1636], miles: 15 };
 const reachMiles = pt => { const rad = x => x * Math.PI / 180, [a, b] = [CAMP_REACH.center, pt], h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2; return 2 * 3958.8 * Math.asin(Math.sqrt(h)); };
 // Who outside the camp stands behind it ("vouch", checked by the gate when a run adds it), and the line a parent sees.
-const VOUCH = {
-  city: 'Run or listed by the City of Philadelphia',
-  school: 'Named on a school’s own website',
-  provider: 'Run by a program already on the site',
-  aca: 'Accredited by the American Camp Association',
-  nonprofit: 'Run by a registered nonprofit',
-  since: 'Its camp page goes back to {year}',
-};
+const VOUCH = { city: 'Run or listed by the City of Philadelphia', school: 'Named on a school’s own website', provider: 'Run by a program already on the site', aca: 'Accredited by the American Camp Association', nonprofit: 'Run by a registered nonprofit', guide: 'Written up by {guide}' };
+// The newsrooms whose own camp roundups count as someone standing behind a camp ("guide"), never their paid pages:
+// the list lives with the gate's settings (scripts/gate.config.json "camps.guides"), so the gate and the pages agree.
+const CAMP_GUIDES = (() => { try { return (readJson('scripts/gate.config.json').camps || {}).guides || []; } catch { return []; } })();
+const guideOf = u => { const h = (() => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } })(); return CAMP_GUIDES.find(g => h === g.host || h.endsWith('.' + g.host)) || null; };
 // The places that run camps (campsFile.makers), by kind, and the sweeps that find them, one kind in one area at a time.
 const MAKER_KINDS = { school: 'Independent and Quaker schools', nature: 'Nature centers, arboretums, museums and zoos', college: 'Colleges and universities', community: 'Ys, JCCs, Boys & Girls Clubs and township rec departments', arts: 'Music schools, theater companies and art centers', sports: 'Sports clubs', city: 'The City’s rec centers, libraries and the District’s summer programs' };
 {
   const GEO_NOW = fs.existsSync(path.join(ROOT, 'data/geo.json')) ? readJson('data/geo.json').places || {} : {};
   const TOWN_RE = /^[A-Z][A-Za-z.'’ -]+, (PA|NJ)$/;
-  const THIS_YEAR = Number((/^\d{4}-\d{2}-\d{2}$/.test(process.env.PAS_TODAY || '') ? process.env.PAS_TODAY : new Date().toISOString()).slice(0, 4));   // TODAY is set further down
   const seenCamp = new Set();
   for (const c of summerCamps) {
     const at = `camp "${c.id || c.name || '?'}"`;
@@ -488,9 +484,9 @@ const MAKER_KINDS = { school: 'Independent and Quaker schools', nature: 'Nature 
       const v = c.vouch;
       if (!v || typeof v !== 'object' || !VOUCH[v.kind]) errors.push(`${at}: "vouch" needs a kind: ${Object.keys(VOUCH).join(', ')}`);
       else {
-        if (['city', 'school', 'provider', 'aca'].includes(v.kind) && !isUrl(v.url)) errors.push(`${at}: a "${v.kind}" vouch needs the url of the page that names the camp`);
+        if (['city', 'school', 'provider', 'aca', 'guide'].includes(v.kind) && !isUrl(v.url)) errors.push(`${at}: a "${v.kind}" vouch needs the url of the page that names the camp`);
         if (v.kind === 'nonprofit' && !/^\d{9}$/.test(String(v.ein || ''))) errors.push(`${at}: a "nonprofit" vouch needs the organization's 9-digit EIN ("ein")`);
-        if (v.kind === 'since' && !(Number.isInteger(v.since) && v.since >= 1996 && v.since < THIS_YEAR)) errors.push(`${at}: a "since" vouch needs the year ("since") of the oldest archived copy of its camp page, before this year`);
+        if (v.kind === 'guide' && isUrl(v.url) && !guideOf(v.url)) errors.push(`${at}: a "guide" vouch is a page from one of these newsrooms: ${CAMP_GUIDES.map(g => g.name).join(', ')}`);
         if (v.url !== undefined && !isUrl(v.url)) errors.push(`${at}: vouch.url must be an https URL`);
       }
     }
@@ -5944,7 +5940,7 @@ const CAMP_AREAS = [
 const OUTSIDE_AREA = t => /, NJ$/.test(t) ? 'New Jersey' : 'Pennsylvania suburbs';
 const campAreas = c => { if (c.town) return [OUTSIDE_AREA(c.town)]; const n = c.neighborhoods || []; if (!n.length) return CAMP_AREAS.map(a => a[0]); const out = new Set(n.map(x => (CAMP_AREAS.find(a => a[1].includes(x)) || ['Elsewhere in the city'])[0])); return [...out]; };
 // Who stands behind a camp, in the words a parent sees ("vouch"; only the gate's checks put one there).
-const vouchLine = c => c.vouch && VOUCH[c.vouch.kind] ? T(VOUCH[c.vouch.kind], { year: Number(c.vouch.since) || '' }) : '';   // T() marks it up; the year is a checked number
+const vouchLine = c => c.vouch && VOUCH[c.vouch.kind] ? T(VOUCH[c.vouch.kind], { guide: esc((guideOf(c.vouch.url || '') || {}).name || '') }) : '';   // T() marks it up
 const seasonPill = c => c.season ? `<span class="pill season ${campsFile && c.season > campsFile.season ? 'next' : 'nearby'}">${c.season > campsFile.season ? 'Summer ' + c.season : c.season + ' details'}</span>` : `<span class="pill season none">No dates yet</span>`;
 // ---------- summer schedule: which weeks each camp runs, worked out from the dates it lists ----------
 // A camp's weeks come from the first date range in its "weeks" line ("June 8 to August 28, 2026 … none June 29 to
@@ -7058,7 +7054,7 @@ ${near.map(([x, m]) => `<a class="prow" href="${campLink(x, D)}"><h3>${esc(x.nam
     <p><a class="btn" href="${link(campsPath, D)}">${T(`All summer camps`)}</a> <a class="btn" href="${link(summerPath, D)}">${T(`Plan your summer, week by week`)}</a></p>
   </section>` : `<section class="section"><p><a class="btn" href="${link(campsPath, D)}">${T(`All summer camps`)}</a> <a class="btn" href="${link(summerPath, D)}">${T(`Plan your summer, week by week`)}</a></p></section>`}
   <p class="src">Checked ${longDate(c.checked)}. Sources: ${sourceLinks(c.sources, c)}</p>
-  <p class="hint">${T(`We list camps from their own websites, and a new camp goes up only when someone outside it stands behind it: the City, a school, the American Camp Association, a nonprofit record, or years of its own camp pages. We don’t inspect camps, so ask any camp about its staff background checks before you sign up.`)}</p>
+  <p class="hint">${T(`We list camps from their own websites, and a new camp goes up only when someone outside it stands behind it: the City, a school, the American Camp Association, a nonprofit record, or a local newsroom that wrote about it. We don’t inspect camps, so ask any camp about its staff background checks before you sign up.`)}</p>
 </div>`;
   const url = `${cfg.siteUrl}/${campPath(c)}`;
   const desc = [campAges(c), campWeeksShort(c), campHoursShort(c), campPrice(c)].filter(Boolean).join(', ');

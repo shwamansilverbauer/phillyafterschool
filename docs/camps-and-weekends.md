@@ -62,11 +62,22 @@ up only when someone outside it stands behind it, and the gate checks that itsel
 - `{ "kind": "school", "url" }`: a school's own site names it or links to it.
 - `{ "kind": "provider", "url" }`: a page on the site of a program already listed names it. A camp on that
   program's own website needs no vouch.
-- `{ "kind": "aca", "url" }`: its page on the American Camp Association's Find a Camp (accredited).
+- `{ "kind": "aca", "url" }`: its page on the American Camp Association's Find a Camp, showing "Accredited". Any
+  camp may list itself there for free, so a listing without that word doesn't count.
 - `{ "kind": "nonprofit", "ein": "231234567" }`: run by a registered nonprofit in Pennsylvania or New Jersey,
   checked against ProPublica's copy of the IRS filings; the camp's own site must name that organization.
-- `{ "kind": "since", "since": 2019 }`: the Internet Archive has its camp page (`check.url`, or its website) from that
-  year, at least a year ago.
+- `{ "kind": "guide", "url" }`: a camp roundup written by one of a few newsrooms that don't take money for coverage
+  (`camps.guides` in `scripts/gate.config.json`: The Philadelphia Inquirer, Billy Penn, WHYY, Philadelphia
+  Magazine). Never their paid pages: each guide's `skip` paths (Philadelphia Magazine's `/sponsor-content/`, the
+  Inquirer's `/sponsored/`) and any page that says it is sponsored or paid (`camps.paid`). Philadelphia Family is
+  left off: its camp guide mixes a paid member directory and paid camp stories with no label, so the gate can't
+  tell the two apart. The years a camp's own page has been up don't count (an earlier version of this rule took the
+  Internet Archive's copy as enough; Josh ruled that out the same day).
+
+A camp in New Jersey must also hold the state's youth camp license: New Jersey's Department of Health licenses and
+inspects summer youth camps and lists them (njgov.healthinspections.us). That list sits behind a bot check the gate
+can't read, so the camp run looks a New Jersey camp up there in a browser and leaves out one it can't find. Pennsylvania
+has no such list for day camps.
 
 The camp's page shows it as "Backed by" (`VOUCH` in `build.mjs`, editable on `/edit/`) with a line under the camp:
 we list camps from their own websites, a new one only when someone outside it stands behind it, and we don't inspect
@@ -76,7 +87,8 @@ or Cash App, or gives only a free email address and no street address, is held f
 
 **Finding camps.** Most good camps aren't tied to a school, so the camp run finds them in a set order: the trusted
 lists (the City's Parks & Recreation camps, the Free Library, the District's summer programs, the American Camp
-Association's Find a Camp for the counties around the city), then `makers`, then `sweeps`. Parents add to it too:
+Association's Find a Camp for the counties around the city, its accredited camps only), then `makers`, then
+`sweeps`. Parents add to it too:
 "Suggest a camp" on the camps page, and in the summer planner "Don't see your camp?" and, under a week with a camp
 written in, "Is it a camp? Suggest it" (the name goes to the suggestion form on the device, never in the address).
 - `makers`: places that run camps, `{ "name", "kind", "website", "town", "camp", "checked", "note" }`. `kind` is one
