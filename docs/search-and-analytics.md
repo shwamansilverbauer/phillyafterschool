@@ -35,7 +35,9 @@ Five things, all built by `build.mjs` unless it says otherwise.
   summer camp 2027"). A camp's own page does the same, and the camps list's title always names next summer, with its
   description saying how many camps have posted it so far. Before this, 20 of the 30 camps that live on a program's page
   had titles that never said "camp". The free and low-cost camps page (`/summer-camps/free-and-low-cost/`, see "Summer
-  camps") is there for searches like "free day camp philadelphia".
+  camps") is there for searches like "free day camp philadelphia", and the sign-up calendar (`/sign-up-dates/`, see
+  "The sign-up calendar") for "when does summer camp registration open philadelphia": its title is "When summer camp
+  registration opens in Philadelphia (2027)", and its sitemap date is the newest check behind its dates.
 
 - **A page for each day off still ahead** (`dayOffPage()`), at `/days-off/<name>-<date>/`, such as
   `/days-off/election-day-2026-11-03/`. Its heading names the day once and the lede gives the date, with the
@@ -91,8 +93,10 @@ and "Active on Site" works; the privacy page says so. It sends no events of its 
 Set `gtmId` to load Google Tag Manager on every page. Every page view and event carries `visitor_role` and `signed_in`
 (see "Parents and program managers, told apart"). The site pushes these events to the data layer:
 
-- **Finding things.** `pas_filter` (filter_type, filter_value, school): filter_type is `kind`, `program_type`, `grade`,
-  `age`, `relation`, `neighborhood`, `cost`, `day` or `school`. `pas_filter_open` (school, from). `pas_search`
+- **Finding things.** `pas_filter` (filter_type, filter_value, school): filter_type is `kind`, `date_kind` (the
+  sign-up calendar's kind of date: `open`, `early`, `aid` or `last`), `program_type`, `grade`, `age`, `relation`,
+  `neighborhood`, `cost`, `day` or `school`. A Follow tapped on the sign-up calendar is `pas_alert_signup` with
+  `place: dates`. `pas_filter_open` (school, from). `pas_search`
   (search_term, results, school) fires when someone pauses typing in a school page's search box; searches with zero
   results show what parents want that isn't listed. `pas_near` (from: school, me, zip, hood or off) and `pas_map_open`.
   `pas_hero_tab` (hero_tab: after, off, summer or weekend) when someone picks a tab of the home page search by hand, and

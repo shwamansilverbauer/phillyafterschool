@@ -3254,3 +3254,39 @@ dialog.getapp .pas-dialog-in{text-align:left}
 .ask-pickup .ask-signin[hidden]{display:none}
 .ask-pickup .ask-signin .signin h3{font-size:1.05rem;margin:0 0 4px}
 .ff-screen .follow-check{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:1rem}
+/* ----- the sign-up calendar (/sign-up-dates/) and a date's kind beside it, wherever a date shows ----- */
+.dkind{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.3;border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:.08em;white-space:nowrap;background:var(--sky-bg);color:var(--sky-ink)}
+.dkind.dk-early{background:var(--yellow);color:var(--yellow-ink)}
+.dkind.dk-aid{background:var(--green-bg);color:var(--green-ink)}
+.dkind.dk-last{background:#FFE1D6;color:#8A2400}
+.dkind-key{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;color:var(--muted);font-size:.95rem;margin:12px 0 0}
+.dkind-key .dot{color:var(--line)}
+.drows{display:flex;flex-direction:column;gap:12px}
+.drow{display:grid;grid-template-columns:4.6rem minmax(0,1fr) auto;gap:6px 18px;align-items:start;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--sky-ink);border-radius:16px;padding:16px 20px;scroll-margin-top:110px}
+.drow.dk-early{border-left-color:var(--yellow)}
+.drow.dk-aid{border-left-color:#1F7A3A}
+.drow.dk-last{border-left-color:#CC3000}
+.drow[hidden]{display:none}
+.drow-when{margin:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.drow-when span{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.drow-when b{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--ink);white-space:nowrap}
+.drow-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.drow-main p{margin:0}
+.drow-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.drow-top .dkind{margin-right:0}
+.drow-name{font-family:var(--display);font-weight:800;font-size:1.08rem;color:var(--ink);text-decoration:none}
+.drow-name:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:4px;text-underline-offset:4px}
+.drow-kind{font-size:.85rem;color:var(--muted)}
+.drow-label{color:var(--ink)}
+.drow-acts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.92rem}
+.drow-acts a{white-space:nowrap}
+.follow.follow-mini{background:transparent;border:0;padding:0;gap:8px;align-items:flex-end;max-width:22rem}
+.follow-mini .follow-acts .btn.primary{padding-inline:20px}
+.follow-mini .follow-status{font-size:.92rem;text-align:right}
+.follow-mini .follow-signin,.follow-mini .follow-more{text-align:left}
+@media (max-width:640px){
+  .drow{grid-template-columns:minmax(0,1fr);padding:14px 16px}
+  .drow-when{flex-direction:row;align-items:baseline;gap:8px}
+  .follow.follow-mini{align-items:flex-start;max-width:none}
+  .follow-mini .follow-status{text-align:left}
+}

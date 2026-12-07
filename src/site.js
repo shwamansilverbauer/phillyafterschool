@@ -4928,6 +4928,8 @@ document.addEventListener('click', function (e) {
       WKDAYS.forEach(function (day) { var n = ((k.week.b.wk && k.week.b.wk[day[0]]) || []).map(function (e) { return name(e, false); }).filter(Boolean); if (n.length) out.push({ id: day[0], day: shortNames ? day[2] : day[1], names: n }); });
       return out;
     };
+    // what kind of date it is, once the sign-up calendar names kinds (a date that opens sign-ups carries none)
+    var regWord = function (s) { return { early: 'Price goes up', aid: 'Aid due', last: 'Last day' }[s.k] || 'Sign-ups'; };
     // every sign-up date posted by something a child is down for
     var signups = function () {
       var seen = {}, out = [];
@@ -4939,7 +4941,7 @@ document.addEventListener('click', function (e) {
       });
       Object.keys(seen).forEach(function (key) {
         var s = seen[key], from = s.kind === 'p' ? yd.programs[s.id] : S && S.camps[s.id];
-        if (from) (from.dates || []).forEach(function (dt) { if (dt.date >= today0) out.push({ date: dt.date, label: String(dt.label).replace(/\.$/, ''), name: from.n, href: from.href, who: s.who, kind: s.kind, id: s.id }); });
+        if (from) (from.dates || []).forEach(function (dt) { if (dt.date >= today0) out.push({ date: dt.date, label: String(dt.label).replace(/\.$/, ''), name: from.n, href: from.href, who: s.who, kind: s.kind, id: s.id, k: dt.k || '' }); });
       });
       return out.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.name.localeCompare(b.name); });
     };
@@ -4995,7 +4997,7 @@ document.addEventListener('click', function (e) {
       });
       if (o.signup) signups().forEach(function (s) {
         var who = many ? s.who.map(function (i) { return model.kids[i].label; }).filter(Boolean).join(', ') : '';
-        out.push({ uid: 'year-reg-' + s.kind + '-' + s.id + '-' + s.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40), start: s.date, days: 1, title: 'Sign-ups: ' + s.name + ': ' + s.label, text: who ? 'For ' + who + '.' : '', url: new URL(s.href, location.href).href });
+        out.push({ uid: 'year-reg-' + s.kind + '-' + s.id + '-' + s.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40), start: s.date, days: 1, title: regWord(s) + ': ' + s.name + ': ' + s.label, text: who ? 'For ' + who + '.' : '', url: new URL(s.href, location.href).href });
       });
       return out;
     };
@@ -5190,7 +5192,7 @@ document.addEventListener('click', function (e) {
         when.appendChild(el('b', null, it.wk.label)); when.appendChild(el('span', 'hint', 'Summer'));
         m.kids.forEach(function (k) { (k.sum[it.d] || []).forEach(function (id) { var c = S.camps[id], note = c.own ? '' : c.w.indexOf(it.i) < 0 ? ' (not a week it listed, ask)' : c.x ? '' : ' (' + c.y + ' dates, as a guide)'; what.appendChild(chip(k, sumName(id, k, it.d) + note, note ? 'ask' : '', c.href)); }); });
       } else if (it.t === 'reg') {
-        when.appendChild(el('b', null, longDay(it.d))); when.appendChild(el('span', 'hint', 'Sign-ups'));
+        when.appendChild(el('b', null, longDay(it.d))); when.appendChild(el('span', 'hint', regWord(it.s)));
         var a = el('a', null, it.s.name); a.href = it.s.href; what.appendChild(a); what.appendChild(document.createTextNode(': ' + it.s.label + '.'));
         if (m.kids.length > 1) what.appendChild(el('span', 'hint', ' For ' + it.s.who.map(function (i) { return m.kids[i].label; }).join(', ') + '.'));
       } else if (it.t === 'own') {
@@ -5230,7 +5232,7 @@ document.addEventListener('click', function (e) {
           model.kids.forEach(function (k) { var v = k.off[iso]; if (v) kidMark(k, (k.ok[iso] ? '✓ ' : '') + shortOff(v, k, iso), (postedOff(v, iso) ? '' : 'm-ask') + (isOwn(v) ? '' : k.ok[iso] ? ' m-ok' : ' m-need')); else kidMark(k, 'Not planned', 'm-todo'); });
         } else if (it.t === 'week') {
           model.kids.forEach(function (k) { (k.sum[it.d] || []).forEach(function (id) { kidMark(k, sumName(id, k, it.d), ''); }); });
-        } else if (it.t === 'reg') out.push({ cls: 'm-reg', text: 'Sign-ups: ' + it.s.name });
+        } else if (it.t === 'reg') out.push({ cls: 'm-reg', text: regWord(it.s) + ': ' + it.s.name });
         else if (it.t === 'own') out.push({ cls: 'm-own', text: (ownWho(it.o) && many ? ownWho(it.o) + ': ' : '') + it.o.t });
         else out.push({ cls: 'm-mark', text: it.title });
       });
@@ -5640,7 +5642,7 @@ document.addEventListener('click', function (e) {
     };
     var count = document.querySelector('#count'), clear = document.querySelector('#clear');
     var search = document.querySelector('#prog-search'), noMatch = document.querySelector('[data-nomatch]'), searchMore = document.querySelector('#search-more');
-    var FILTERS = ['kind', 'type', 'grade', 'age', 'rel', 'hood', 'cost', 'day', 'school'];
+    var FILTERS = ['kind', 'dkind', 'type', 'grade', 'age', 'rel', 'hood', 'cost', 'day', 'school'];   // dkind: the kind of a sign-up date, on the sign-up calendar
     // Once the filters have scrolled off the top, a slim bar takes their place: a search box, and a button back to them.
     var qbar = document.getElementById('quickbar'), quick = null;
     if (qbar) quick = { bar: qbar, search: document.getElementById('quick-search'), go: document.getElementById('quick-filters'), n: document.getElementById('quick-n'), count: document.getElementById('quick-count'), clear: document.getElementById('quick-clear'), status: qbar.querySelector('.quick-status') };
@@ -5791,7 +5793,7 @@ document.addEventListener('click', function (e) {
       afterFilter = function () { if (drawMap) drawMap(); };
       if (here) order();
     })();
-    var blank = function () { return { kind: 'ALL', type: 'ALL', grade: 'ALL', age: 'ALL', rel: 'ALL', hood: 'ALL', cost: 'ALL', day: 'ALL', school: 'ALL' }; };
+    var blank = function () { return { kind: 'ALL', dkind: 'ALL', type: 'ALL', grade: 'ALL', age: 'ALL', rel: 'ALL', hood: 'ALL', cost: 'ALL', day: 'ALL', school: 'ALL' }; };
     var state = blank();
     var terms = [];
     var findBtn = function (f, v) { for (var i = 0; i < fbtns.length; i++) if (fbtns[i].getAttribute('data-f') === f && fbtns[i].getAttribute('data-v') === v) return fbtns[i]; return null; };
@@ -5810,9 +5812,10 @@ document.addEventListener('click', function (e) {
     var apply = function () {
       var total = 0, hiddenHits = 0;
       items.forEach(function (it) {
-        var gs = it.getAttribute('data-grades') || '*', ages = it.getAttribute('data-ages') || '*', byAge = (it.getAttribute('data-kinds') || 'after') !== 'after';   // after school goes by grade; classes and camps by age
+        var gs = it.getAttribute('data-grades') || '*', ages = it.getAttribute('data-ages') || '*', byAge = !gradeAll || (it.getAttribute('data-kinds') || 'after') !== 'after';   // after school goes by grade; classes and camps by age (and everything, on a list with no grade row)
         var ok = (byAge ? (state.age === 'ALL' || ages === '*' || ageFits(it)) : (state.grade === 'ALL' || gs === '*' || gradeFits(it)))
           && (state.kind === 'ALL' || inList(it, 'data-kinds', state.kind))
+          && (state.dkind === 'ALL' || it.getAttribute('data-dkind') === state.dkind)
           && (state.type === 'ALL' || inList(it, 'data-types', state.type))
           && (state.rel === 'ALL' || it.getAttribute('data-rel') === state.rel)
           && (state.hood === 'ALL' || inList(it, 'data-hoods', state.hood))
@@ -5844,9 +5847,9 @@ document.addEventListener('click', function (e) {
       if (afterFilter) afterFilter();
       if (focusPaint) focusPaint();
       var bits = [];
-      ['kind', 'school', 'type', 'rel', 'hood', 'cost', 'day'].forEach(function (f) {
+      ['kind', 'dkind', 'school', 'type', 'rel', 'hood', 'cost', 'day'].forEach(function (f) {
         var b = state[f] !== 'ALL' ? findBtn(f, state[f]) : null;
-        if (b) bits.push(f === 'hood' ? 'in ' + b.getAttribute('data-label') : f === 'cost' || f === 'kind' ? b.getAttribute('data-label').toLowerCase() : f === 'day' ? 'on ' + DAY_FULL[state.day] + 's' : f === 'school' ? 'works for ' + b.getAttribute('data-label') : b.getAttribute('data-label'));
+        if (b) bits.push(f === 'hood' ? 'in ' + b.getAttribute('data-label') : f === 'cost' || f === 'kind' || f === 'dkind' ? b.getAttribute('data-label').toLowerCase() : f === 'day' ? 'on ' + DAY_FULL[state.day] + 's' : f === 'school' ? 'works for ' + b.getAttribute('data-label') : b.getAttribute('data-label'));
       });
       if (terms.length) bits.push('matching “' + search.value.trim() + '”');
       var what = (state.grade === 'ALL' ? '' : ' for ' + gradeLabel(state.grade)) + (state.age === 'ALL' ? '' : (state.grade === 'ALL' ? ' for ' : ' and ') + ageName(state.age)) + (bits.length ? ' (' + bits.join(', ') + ')' : '');
@@ -5912,7 +5915,7 @@ document.addEventListener('click', function (e) {
       }
       return total;
     };
-    var NAMES = { kind: 'kind', type: 'program_type', rel: 'relation', hood: 'neighborhood', grade: 'grade', age: 'age', cost: 'cost', day: 'day', school: 'school' };
+    var NAMES = { kind: 'kind', dkind: 'date_kind', type: 'program_type', rel: 'relation', hood: 'neighborhood', grade: 'grade', age: 'age', cost: 'cost', day: 'day', school: 'school' };
     wireBtn = function (b) {
       if (b.tagName !== 'BUTTON') return;
       b.addEventListener('click', function () {

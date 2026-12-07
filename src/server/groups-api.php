@@ -1520,6 +1520,9 @@ function push_note(array $items, array $feed): array {
   $a = $items[0]; $k = isset($a['kind']) ? $a['kind'] : '';
   $short = function ($iso) { $d = DateTime::createFromFormat('!Y-m-d', $iso, new DateTimeZone('UTC')); return $d ? $d->format('D, M j') : $iso; };
   $t = isset($a['title']) ? (string) $a['title'] : 'A date you follow';
+  // a sign-up date whose kind the feed words ("say", from the sign-up calendar): "Tomorrow: last day for the early price at Camp X"
+  $say = isset($a['say']) && is_string($a['say']) ? trim($a['say']) : '';
+  if ($say !== '' && in_array($k, array('register', 'soon', 'today'), true)) $t = $say;
   $title = $k === 'soon' ? 'Tomorrow: ' . $t : ($k === 'today' ? 'Today: ' . $t : ($k === 'dayoff' ? 'No school ' . $short($a['date']) : ($k === 'week' || $k === 'added' ? $t : ($k === 'update' ? $t . ': an update' : ($k === 'camp' ? preg_replace('/: camp on a day off$/', '', $t) . ' camp, ' . $short($a['date']) : $short($a['date']) . ': ' . $t)))));
   $body = $k === 'dayoff' ? preg_replace('/^No school: /', '', $t) . '. ' . (isset($a['text']) ? $a['text'] : '') : (isset($a['text']) ? (string) $a['text'] : '');
   $more = count($items) - 1;

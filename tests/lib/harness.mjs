@@ -241,9 +241,10 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   // mailbox, answers and copies included. Each switch's off side is tested on its own (test_people, test_outreach).
   cfg.mail = { ...(cfg.mail || {}), people: 'site', outreach: 'on' };
   cfg.ownerNotes = { ...(cfg.ownerNotes || {}), answerCopies: 'on' };
-  // Asks for pickup and the new account's dates screen (Phase 14, Part 1) are built switched off; the tests run them on.
-  // The build with them off is tested on its own (34-build-requests.mjs).
-  cfg.groups = { ...(cfg.groups || {}), requests: ['pickup'], firstFollow: true };
+  // Asks for pickup and the new account's dates screen (Phase 14, Part 1), and the sign-up calendar (Part 2), are built
+  // switched off; the tests run them on. The builds with them off are tested on their own (34-build-requests.mjs,
+  // 37-build-signup-dates.mjs).
+  cfg.groups = { ...(cfg.groups || {}), requests: ['pickup'], firstFollow: true, signupDates: true };
   fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + '\n');
   log(`building for ${TODAY} …`);
   const out = execFileSync('node', ['build.mjs'], { cwd: copy, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
