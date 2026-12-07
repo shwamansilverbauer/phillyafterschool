@@ -141,6 +141,9 @@ if ($have) {
   // Phase 14: the share of accounts that follow something (the first of the two numbers that say whether people come back)
   $following = $n('SELECT COUNT(DISTINCT f.user_id) FROM follows f JOIN users u ON u.id = f.user_id WHERE f.live = 1');
   $tiles[] = array($accounts ? (int) round(100 * $following / $accounts) : 0, 'percent of accounts follow something', $following . ' of ' . $accounts . ' accounts, the Sunday email included');
+  // Asks (Phase 14, Part 1): counts only, never who
+  $tiles[] = array($n("SELECT COUNT(*) FROM requests WHERE state = 'open'"), 'asks for pickup waiting', 'from ' . $n("SELECT COUNT(DISTINCT home) FROM requests WHERE state = 'open'") . ' households, at ' . $n("SELECT COUNT(DISTINCT listing) FROM requests WHERE state = 'open'") . ' listings; ' . $n("SELECT COUNT(DISTINCT r.listing) FROM requests r WHERE r.state = 'open' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')") . ' of those nobody has claimed (see Families asking)');
+  $tiles[] = array($n("SELECT COUNT(*) FROM requests WHERE state = 'answered'"), 'asks answered', $n("SELECT COUNT(*) FROM requests WHERE state = 'stopped'") . ' stopped by the family');
   $tiles[] = array($n('SELECT COUNT(*) FROM weeks'), 'weeks kept in profiles', 'by ' . $n('SELECT COUNT(DISTINCT user_id) FROM weeks') . ' people');
   $tiles[] = array($n('SELECT COUNT(*) FROM grp WHERE solo = 1 AND expires > ?', array($t)), 'weeks shared with one person or more', $n('SELECT COUNT(*) FROM members m JOIN grp g ON g.id = m.group_id WHERE g.solo = 1 AND m.role != ?', array('owner')) . ' people have opened one');
   $tiles[] = array($n('SELECT COUNT(*) FROM grp WHERE solo = 0 AND expires > ?', array($t)), 'groups', $n("SELECT COUNT(*) FROM (SELECT g.id FROM grp g JOIN members m ON m.group_id = g.id WHERE g.solo = 0 AND m.status = 'approved' GROUP BY g.id HAVING COUNT(*) >= 2)") . ' have two or more adults; the biggest has ' . $n("SELECT COALESCE(MAX(c), 0) FROM (SELECT COUNT(*) AS c FROM members m JOIN grp g ON g.id = m.group_id WHERE g.solo = 0 AND m.status = 'approved' GROUP BY m.group_id)"));
@@ -263,7 +266,7 @@ $sum = function ($key, $span) use (&$days, &$ever) {
   <?php } ?>
   <p class="hint">“Ever” counts everything since accounts began, including accounts and groups that were later deleted. Sign-ins by method and profile saves have been counted since October 6, 2026. Days are Philadelphia days, and “last 7 days” includes today.</p>
 <?php } ?>
-  <p><a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
+  <p><a class="btn" href="../requests/">Families asking</a> <a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
 </div>
 </main>
 <footer class="foot"><div class="in">
