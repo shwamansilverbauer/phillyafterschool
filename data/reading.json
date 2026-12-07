@@ -352,5 +352,11 @@
     "how": "browser",
     "why": "On 2026-12-04 a plain fetch with the gate’s user agent was sent to a SiteGround captcha page (/.well-known/sgcaptcha/), while a browser showed the pages.",
     "seen": "2026-12-04"
+  },
+  {
+    "match": "phillypal.org",
+    "how": "person",
+    "why": "PAL’s site answers HTTP 403 to the gate’s reader (a plain fetch on 2026-12-06 got the page), and its robots.txt asks for a minute between requests, so its locations page is read by a person.",
+    "seen": "2026-12-06"
   }
 ]
