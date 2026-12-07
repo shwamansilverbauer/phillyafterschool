@@ -154,6 +154,9 @@ every session and every scheduled run.
 - Every feature ships with tests in `tests/cases/`. `node build.mjs` and `node tests/run.mjs` pass before the pull
   request opens. Tests never reach a real inbox or service.
 - Every new email the site sends is editable on `/edit/emails/`, like the existing ones.
+- A feature built to be switched on and off gets its switch in `data/switches.json` (off) and a row in `SWITCHES` at
+  the top of `build.mjs`, so Josh turns it from `/edit/switches/`, even where a plan says to put it in
+  `site.config.json` (see "Switches" in `docs/setup.md`).
 - The docs change in the same pull request as the code. Never commit `docs/code-map.md`: the publishing job rewrites
   it on `main` after every merge, and a copy in a pull request would conflict with it.
 
