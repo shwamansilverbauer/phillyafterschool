@@ -34,6 +34,13 @@ test('asks on: the slot sits under a program’s schools and on a school page’
   ok(card, 'the nearby card has one'); includes(card, `data-ask-school="${pair.s.id}"`); excludes(card, 'id="ask-pickup"');
   const served = programs().find(p => p.schools && p.schools[pair.s.id] && p.schools[pair.s.id].relation === 'pickup');
   if (served) eq(slotOf(sp, 'p:' + served.id), '', 'a card for a program that picks up there has none');
+  // The All programs page: a slot after the row of each program near a school (outside its link), and one host element.
+  const all = ctx.site.read('programs/index.html');
+  const rowAt = all.indexOf(`id="${pair.p.id}"`);
+  ok(rowAt > -1, 'the program is on the All programs page');
+  const after = all.slice(all.indexOf('</a>', rowAt), all.indexOf('</a>', rowAt) + 600);
+  includes(after, `<div class="ask-pickup ask-row" data-ask="p:${pair.p.id}"`); includes(after, `data-ask-near="`); includes(after, pair.s.id);
+  includes(all, 'data-ask-host'); excludes(all, 'button class="day"');
   // The account pages know asks and the new account's dates screen are on.
   const acct = ctx.site.read('account/index.html');
   includes(acct, 'data-requests="pickup"'); includes(acct, 'data-first-follow="1"');
@@ -53,6 +60,7 @@ test('asks off: no slot, no switch on the account pages, and the owner’s page 
     const pair = nearbyPair();
     excludes(read(`${pair.s.id}/index.html`), 'data-ask=');
     excludes(read(`programs/${pair.p.id}/index.html`), 'data-ask=');
+    excludes(read('programs/index.html'), 'data-ask');
     excludes(read('account/index.html'), 'data-requests='); excludes(read('account/index.html'), 'data-first-follow');
     includes(read('edit/requests/index.php'), '$on = false;');
     // The server is told no kinds are on, so every route answers "off".

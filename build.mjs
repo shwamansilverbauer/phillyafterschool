@@ -1908,11 +1908,12 @@ ${schoolRows}
 // inside each, with a strip under the menu bar that jumps between the sections. The filters narrow the lot.
 function programsPage() {
   const list = [...citywide].sort((a, b) => a.name.localeCompare(b.name));
-  const { sections } = typeSections('after', list, 1);
+  const { sections } = typeSections('after', list, 1, null, p => askRowSlot(p));
   const hero = `    <h1>${T(`After-school programs`)}</h1>
     <p class="lede">${T(`All {n} after-school programs on this site, across every school, sorted by what they are. Narrow them by type, grade or neighborhood, then open one for its hours, cost and how to register.`, { n: list.length })}</p>`;
   const body = `${filterBar({ list, depth: 1, show: { day: true }, near: true, focus: 'school', searchLabel: `Find a program`, placeholder: 'A name, or try drums, art, chess…' })}
-${noMatch(1)}
+${noMatch(1)}${PICKUP_ASKS ? `
+<div hidden data-ask-host ${groupsAttrs(1)} data-accounts="${link('assets/groups.js', 1)}${GROUPS_V}"></div>` : ''}
 ${sections}
 ${planLine(T(`Found one? Put it on the week and see how the afternoons line up.`), [[link('board/', 1), T(`Build your week`)]])}
 <section class="section">
@@ -1951,14 +1952,15 @@ const shapedAll = byKind => KINDS.flatMap(k => (byKind[k] || []).map(x => shapeF
 // A list in sections by kind of program: each listing under the first of its types, A to Z inside, in the order
 // of the TYPES list. The hero gets a pill per section ("Here: Aftercare (10) · Music (2) …") and the page a strip
 // that jumps between them. `shape` is what the filter bar reads for a row, when it isn't the listing itself.
-const typeSections = (kind, list, depth, shape = null) => {
+// tail: more to put after a row, outside its link (the All programs page's "Ask for pickup" slot)
+const typeSections = (kind, list, depth, shape = null, tail = null) => {
   const byType = TYPES.map(t => [t, list.filter(x => x.types[0] === t.id)]).filter(([, l]) => l.length);
   return {
     pills: `<p class="runs"><span class="runs-h">${T(`Here`)}</span> ${byType.map(([t, l]) => `<a class="pill kind" style="--kc:${t.color}" href="#type-list-${t.id}">${esc(t.label)} (${l.length})</a>`).join(' ')}</p>`,
     sections: byType.map(([t, l]) => `<section class="section kind-list" id="type-list-${t.id}" data-group data-jump-to="${esc(t.label)}" style="--kc:${t.color}">
   <h2 class="kind-h"><span class="kind-dot" aria-hidden="true"></span>${esc(t.label)} <span class="n-wrap">(<span class="n">${l.length}</span>)</span></h2>
   <div class="schools">
-${l.map(x => listRow(kind, x, depth, shape ? shape(x) : null)).join('\n')}
+${l.map(x => listRow(kind, x, depth, shape ? shape(x) : null) + (tail ? tail(x) : '')).join('\n')}
   </div>
 </section>`).join('\n'),
   };
@@ -3953,6 +3955,16 @@ const askSlot = (p, depth, school = null) => {
   if (!PICKUP_ASKS || campOnly(p)) return '';
   const serves = Object.entries(p.schools || {}).filter(([, l]) => l.relation === 'pickup' || l.relation === 'onsite').map(([sid]) => sid);
   return `<div class="ask-pickup"${school ? '' : ' id="ask-pickup"'} data-ask="p:${esc(p.id)}" data-ask-name="${esc(fullName(p))}" data-ask-type="${esc(p.types[0])}" data-ask-serves="${esc(serves.join(','))}"${school ? ` data-ask-school="${esc(school.id)}" data-ask-school-name="${esc(school.shortName)}"` : ` ${groupsAttrs(depth)} data-accounts="${link('assets/groups.js', depth)}${GROUPS_V}" data-schools-src="${link('data/school-finder.json', depth)}"`} data-clarity-mask="true" hidden></div>`;
+};
+// The same ask under a row of the All programs page, for a program listed as near the school saved on the device (the
+// school the page's "Showing what works for" line names). It sits after the row's link, never inside it, and the page
+// carries one hidden element with what the accounts script needs. Nothing for a program that is near no school.
+const askRowSlot = p => {
+  if (!PICKUP_ASKS || campOnly(p)) return '';
+  const near = Object.entries(p.schools || {}).filter(([, l]) => l.relation === 'nearby').map(([sid]) => sid);
+  if (!near.length) return '';
+  return `
+<div class="ask-pickup ask-row" data-ask="p:${esc(p.id)}" data-ask-name="${esc(fullName(p))}" data-ask-type="${esc(p.types[0])}" data-ask-near="${esc(near.join(','))}" data-clarity-mask="true" hidden></div>`;
 };
 const claimedMark = (key, depth) => GROUPS && !PREVIEW ? `<span class="claimed-mark" data-claimed="${esc(key)}" data-api="${link('groups/api.php', depth)}" hidden><b>${T(`Claimed`)}</b> ${T(`by the people who run it`)}</span>` : '';
 // A strip of links to the parts of a long page. site.js fills it from every element with data-jump-to and an id.

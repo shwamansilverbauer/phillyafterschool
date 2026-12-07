@@ -1689,7 +1689,7 @@ function claim_out(array $c): array {
     'photo' => $ph ? array('status' => $ph['status'], 'alt' => $ph['alt']) : null, 'photoLive' => $live ? (int) $live['id'] : 0, 'space' => space_of($c['listing']),
     'stats' => $c['status'] === 'ok' && isset($l[$c['listing']]) ? stats_of($c['listing']) : null,
     // "Families asking" (Phase 14): the open asks by school, and the answer given; null while asks are off
-    'requests' => $c['status'] === 'ok' && isset($l[$c['listing']]) && request_on() && $c['listing'][0] === 'p' ? requests_for_listing($c['listing'], is_premium($c['listing'])) : null,
+    'requests' => $c['status'] === 'ok' && isset($l[$c['listing']]) && request_on() && $c['listing'][0] === 'p' ? requests_for_listing($c['listing']) : null,
     'premium' => $c['status'] === 'ok' && isset($l[$c['listing']]) && is_premium($c['listing']) ? premium_out($c['listing']) : null);
 }
 // What a listing's manager last said about space, while it is fresh and someone still holds the claim.
@@ -1966,26 +1966,25 @@ function requests_out(array $u): array {
   return $out;
 }
 // What a listing's managers see: for each kind and school, how many households have an open ask, and the answer they
-// gave. A premium listing also sees which days were asked for. Counts, never who.
-function requests_for_listing(string $key, bool $premium): array {
+// gave. Counts, never who. (Asks no longer carry weekdays: a program that picks up from a school picks up every day.
+// The column stays, for the few asked with days on December 6, 2026, and the premium months carry the counts.)
+function requests_for_listing(string $key): array {
   $names = school_names(); $rows = array();
   foreach (q("SELECT kind, school, days FROM requests WHERE listing = ? AND state = 'open'", array($key)) as $r) {
     if (!request_on((string) $r['kind'])) continue;
     $id = $r['kind'] . '|' . $r['school'];
-    if (!isset($rows[$id])) $rows[$id] = array('kind' => (string) $r['kind'], 'school' => (string) $r['school'], 'n' => 0, 'days' => array());
+    if (!isset($rows[$id])) $rows[$id] = array('kind' => (string) $r['kind'], 'school' => (string) $r['school'], 'n' => 0);
     $rows[$id]['n']++;
-    if ($premium) foreach ((string) $r['days'] === '' ? array('any') : explode(',', (string) $r['days']) as $d) $rows[$id]['days'][$d] = (isset($rows[$id]['days'][$d]) ? $rows[$id]['days'][$d] : 0) + 1;   // "any": no day ticked
   }
   foreach (q('SELECT kind, school FROM request_answers WHERE listing = ?', array($key)) as $a) {   // a school answered, with nobody waiting now
     $id = $a['kind'] . '|' . $a['school'];
-    if (!isset($rows[$id]) && request_on((string) $a['kind'])) $rows[$id] = array('kind' => (string) $a['kind'], 'school' => (string) $a['school'], 'n' => 0, 'days' => array());
+    if (!isset($rows[$id]) && request_on((string) $a['kind'])) $rows[$id] = array('kind' => (string) $a['kind'], 'school' => (string) $a['school'], 'n' => 0);
   }
   $out = array();
   foreach ($rows as $x) {
     if (request_serves($key, $x['school']) === 'pickup' || request_serves($key, $x['school']) === 'onsite') continue;   // answered by the listing itself
     $x['sn'] = isset($names[$x['school']]) ? $names[$x['school']] : $x['school'];
     $x['answer'] = request_answer_of($key, $x['kind'], $x['school']);
-    if (!$premium) unset($x['days']); else $x['days'] = (object) $x['days'];
     $out[] = $x;
   }
   usort($out, function ($a, $b) { return $b['n'] <=> $a['n'] ?: strcasecmp($a['sn'], $b['sn']); });
@@ -2092,7 +2091,7 @@ function mgr_prompt(string $key): array {
   $l = listings(); $x = isset($l[$key]) ? $l[$key] : array(); $page = $CFG['siteUrl'] . '/managers/';
   $v = array('site' => $CFG['siteName'], 'days' => SPACE_DAYS);
   // families waiting on an answer come first (Phase 14): the school most of them asked about
-  $asks = request_on('pickup') && $key[0] === 'p' ? array_values(array_filter(requests_for_listing($key, false), function ($r) { return $r['kind'] === 'pickup' && $r['n'] > 0; })) : array();
+  $asks = request_on('pickup') && $key[0] === 'p' ? array_values(array_filter(requests_for_listing($key), function ($r) { return $r['kind'] === 'pickup' && $r['n'] > 0; })) : array();
   if ($asks) {
     $rest = 0; foreach (array_slice($asks, 1) as $r) $rest += $r['n'];
     $va = $v + array('n' => mgr_plural($asks[0]['n'], 'family', 'families'), 'school' => $asks[0]['sn'], 'more' => mgr_plural($rest, 'more', 'more'));
@@ -2242,7 +2241,7 @@ function mgr_run(string $today, array $opts = array()): array {
     $reqNow = array(); $tell = request_rule('tell');
     foreach ($people as $uid => $p) foreach ($p['keys'] as $k => $since) {
       if ($k[0] !== 'p' || $sent['request'] >= 200) continue;
-      foreach (requests_for_listing($k, false) as $r) {
+      foreach (requests_for_listing($k) as $r) {
         $rid = $k . '|' . $r['kind'] . '|' . $r['school'];
         if ($r['kind'] !== 'pickup' || $r['n'] < $tell || isset($reqTold[$rid])) continue;
         $v = array('site' => $GLOBALS['CFG']['siteName'], 'first' => $p['first'], 'listing' => listing_plain($k), 'school' => $r['sn'], 'n' => $r['n'], 'families' => mgr_plural($r['n'], 'family', 'families'));
