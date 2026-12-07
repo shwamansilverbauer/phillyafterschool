@@ -113,6 +113,53 @@ camp). The cards are quiet on purpose, plain words with a colored dot for the ki
 label, when someone sorts by distance, is a "From you" card. Nothing on a row is a button: the row is the way
 to the listing's page, and every list opens with the way into its planner (`heroGo()`).
 
+## The sign-up calendar
+
+`/sign-up-dates/` (Phase 14, Part 2; `datesPage()` in `build.mjs`, rows from `signupDateRows()`): every date ahead
+on one page, from each program's `register.dates` and each camp's `dates`, a month at a time in date order. Each row
+has the date, its kind as a small label ("Opens", "Price goes up", "Aid due", "Last day": `kindTag()`), the label,
+the listing's name and link with its kind of program, "Add to calendar" (the same `.ics` files and Google Calendar
+link the listing has) and a Follow button (`followMini()`, the follow box's engine without its words; the first
+row carries the accounts' settings). Past dates drop off with the nightly rebuild. The order is the calendar's:
+nothing paid or popular moves a row.
+
+- **Filters** (`filterBar()`): the kind of program (after school, weekend classes, day camps, summer camps: the part
+  a program's dates belong to, `leadPart()`), the kind of date (`dkind`, a row of the page's own passed as `rows`),
+  type (music, art, sports…), age (a list with no grade row goes by age for every row, after school included) and
+  part of the city (the camps' areas, `CAMP_AREAS`; a program's neighborhoods are put in those areas). Filters show
+  in the address (`?dkind=early`). The kind of program, the type and the area are kept on the device for the next
+  visit (`data-remember`; `pas-keep:<path>:<filter>` in the browser), as the age already is on every list.
+- **It starts from the parent's school.** With a school saved (on the device or in the profile), the list opens
+  narrowed to what fits it (`data-fit`: each school's part of the city, from its `neighborhood`): the after-school
+  programs that work for that school, and the camps, weekend classes and day camps in its part of the city. A line
+  above the list says so ("Showing what fits Nebinger: its after-school programs, and camps and classes in South
+  Philly") with "Show everything", and back; in the filters it is the School row ("Fits Nebinger" / "Everything").
+  Each row with a place says how far it is from the school in a straight line ("0.4 mi from Nebinger",
+  `data-fit-ll`); the order stays the calendar's. All of it is worked out in the browser: nothing about the school
+  is sent anywhere.
+- **"On my plans", for a signed-in family.** The page asks the server once for the listings on the household's own
+  plans (`GET plan_keys`: listing keys by plan, the after-school weeks, their weekend days, the days off and the
+  summer, and never a child's name, a day or a note, because this page loads analytics). A "Plans" row joins the
+  filters first: "Everything", "On my plans", and, when the family has more than one kind of plan, "My after-school
+  week", "My weekend classes", "My days off" and "My summer", each with its count. Each row carries its listing
+  (`data-key`) to match against. The line above the list offers "Just what's on my plans (N)", says "Showing the
+  dates for what's on your plans" once chosen, and says so when nothing on the plans has a date ahead. Choosing a
+  plan lets go of the school's part of the city (a camp on the plan may be across town), and the choice is kept on
+  the device like the other remembered filters. The server reads one household's plans for that household, as the
+  profile does; nothing is counted or compared across families.
+- **"Get these by email"** at the foot: the follow box with the school picker (`datesBox()`), saying that a camp is
+  followed from its row.
+- **Linked** from the menu (Programs > Sign-up Dates) and the footer's Programs column, the summer camps list, every
+  camp's summer section, and the parents' box on the home page. It is in the sitemap; its title is written for
+  someone searching when summer camp registration opens in Philadelphia. With no date ahead it says so and is marked
+  `noindex`.
+- **The kind beside a date** shows wherever a date does: a program's card and page (`datesHtml()`), a camp's summer
+  section (`summerBlock()`), a school's "This week" ("Price goes up, Camp X: …") and My kids' calendar ("Last day"
+  in place of "Sign-ups" in its list, month view and calendar file).
+- **The switch** is `"signupDates": true` under `"groups"` in `site.config.json`. Off, there is no page, no link to
+  it, no label beside a date, and the emails read as they did before kinds; the kinds in the data are still
+  checked by the build and the gate.
+
 ## Finding programs: filters, types and the school finder
 
 The home page says each thing once: the hero (headline, one line, then the search, below), then two "Start here" boxes, one for parents
@@ -261,8 +308,8 @@ The groups are defined in `layout()` in `build.mjs` as a list of labels, a top l
 `<details>` element, so it opens without scripts. On a wide screen with a mouse (`hover: hover`, from 1100px) the
 script opens a group on hover or keyboard focus and makes its label the link to the top page (`data-top`), so the
 "All programs" / "Build a schedule" row is hidden there (`.menu-all`); on a phone, or anything without hover, a tap
-opens the group and that row is its first. The items are After-school, Weekend Activities, Day Camps and Summer
-Camps under Programs; After-school, Days off, Summer and Our Calendar under Schedule Builder. The school,
+opens the group and that row is its first. The items are After-school, Weekend Activities, Day Camps, Summer
+Camps and, with the sign-up calendar on, Sign-up Dates under Programs; After-school, Days off, Summer and Our Calendar under Schedule Builder. The school,
 neighborhood, type and day-of-week pages live in the footer. The header is the footer's navy (`.sitebar`, #0A3566,
 with the strip above it in royal blue, #0F4D90) with white type, the yellow for what is current or pressed, and the logo
 (`src/static/logo.png`, the PHILLY / AFTER SCHOOL bulb, served as `/logo.png`) on the left; from 1100px wide the menu sits on the right on the same line; below that a Menu button
@@ -272,7 +319,7 @@ open), then Suggestion Box, About and the button, so a phone sees five lines rat
 The footer (`.foot`) is the sitemap, kept short: the wordmark (`src/static/logo-text.png`, the logo without the
 bulb; the pictures the planners make carry the same wordmark on a navy tab at their top left, `drawMark()` in
 `site.js`), one line and the "Help the site keep going" button, then
-four columns: Programs (the four kinds, then By School, By Neighborhood, By Type, By Day of Week), Schedule Builder
+four columns: Programs (the four kinds, Sign-up Dates when it is on, then By School, By Neighborhood, By Type, By Day of Week), Schedule Builder
 (the three planners, My Calendar, Reminders by Email, My Profile), Account Features (Calendar & Sharing, Parent
 Portal, Kids' Playground, and "Create a free account" for someone signed out) and About (The Story, Suggestion Box,
 Write a Review, For Program Managers, Contact, Privacy, Terms of Use), then the fine print with the two credit lines

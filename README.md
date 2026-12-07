@@ -15,7 +15,7 @@ agents: the commands, the standing rules and which file to open for a task.
 | [`docs/operations.md`](docs/operations.md) | **Backups, monitoring and sending email.** The accounts database backups, the restore drill, monitoring, and how the site sends email. |
 | [`docs/listings.md`](docs/listings.md) | **Schools and listings: adding, editing, keeping current.** Adding a school, editing a listing, the scheduled research runs, the monthly check, the autopilot gate, the hourly merge and the Needs-you page. |
 | [`docs/runs/`](docs/runs/) | **The scheduled runs' prompts.** The queue run, five schools a day, the weekly run and the monthly check: each task's prompt, schedule, model and connectors, to paste into the Claude app. |
-| [`docs/pages.md`](docs/pages.md) | **The public pages.** Program, school and neighborhood pages, finding programs, the menu, the map and the small pages. |
+| [`docs/pages.md`](docs/pages.md) | **The public pages.** Program, school and neighborhood pages, the sign-up calendar, finding programs, the menu, the map and the small pages. |
 | [`docs/camps-and-weekends.md`](docs/camps-and-weekends.md) | **Summer camps and weekend classes.** The summer camp pages and plan, and the weekend classes list. |
 | [`docs/planners.md`](docs/planners.md) | **The planners.** Build your week, the days-off and summer plans, the calendar, rosters, and why planners need an account. |
 | [`docs/accounts.md`](docs/accounts.md) | **Accounts, profiles and sharing.** Sign-in, accounts, co-parents, share groups, claiming a listing, follows and favorites, the profile and account pages. |
@@ -55,6 +55,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [Terms of use](docs/pages.md#terms-of-use)
   - [Where things are: distances and the map](docs/pages.md#where-things-are-distances-and-the-map)
   - [Program pages](docs/pages.md#program-pages)
+  - [The sign-up calendar](docs/pages.md#the-sign-up-calendar)
   - [Finding programs: filters, types and the school finder](docs/pages.md#finding-programs-filters-types-and-the-school-finder)
   - [Neighborhood pages](docs/pages.md#neighborhood-pages)
   - [The menu](docs/pages.md#the-menu)

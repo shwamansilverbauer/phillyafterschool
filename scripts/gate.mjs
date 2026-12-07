@@ -59,6 +59,8 @@ const KINDS = ['update', 'new-listing', 'new-school', 'link', 'date', 'note', 't
 const OUTCOMES = ['published', 'held', 'declined', 'duplicate', 'needs-info', 'no-change'];
 const HOWS = ['fetch', 'browser', 'person'];
 const STRICT = { fetch: 0, browser: 1, person: 2 };
+const DATE_FIELDS = ['date', 'label', 'kind'];   // what a sign-up date may hold
+const DATE_KINDS = ['open', 'early', 'aid', 'last'];   // its kinds, the same four as DATE_KINDS in build.mjs
 
 // ---------------------------------------------------------------- small helpers
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -592,6 +594,18 @@ async function holdRules(it, { type, b, a, groups, after, before, schoolsAfter, 
       if (hit && !hit.date.y && !/\b20\d\d\b/.test(q) && daysBetween(TODAY, d) > CFG.dates.noYearDays) it.held.push(`The page gives no year for ${d}, which is more than ${CFG.dates.noYearDays} days away.`);
       const distinct = new Set(qd.map(t => `${t.date.m}-${t.date.d}`));
       if (distinct.size > 1) it.held.push(`The quote for ${d} holds ${distinct.size} dates, so it isn't clear which one the label means.`);
+    }
+  }
+  // A sign-up date (a program's register.dates, a camp's dates) holds a date, a label and its kind, and nothing else
+  // ("posted" is for Josh to set by hand). The kinds are the build's four (DATE_KINDS in build.mjs).
+  const signupList = type === 'p' ? /^register\.dates(\[|$)/ : type === 'c' ? /^dates(\[|$)/ : null;
+  if (signupList) for (const c of flat) {
+    if (!signupList.test(c.path) || c.new === undefined) continue;
+    const entryField = /\[[^\]]*\]\.([^.[\]]+)$/.exec(c.path);
+    const fields = entryField ? [[entryField[1], c.new]] : (Array.isArray(c.new) ? c.new : [c.new]).filter(isObj).flatMap(e => Object.entries(e));
+    for (const [f, v] of fields) {
+      if (!DATE_FIELDS.includes(f)) it.held.push(`A sign-up date may hold only ${DATE_FIELDS.map(x => `"${x}"`).join(', ')}; ${c.path} has "${f}".`);
+      else if (f === 'kind' && !DATE_KINDS.includes(v)) it.held.push(`The kind of a sign-up date is one of ${DATE_KINDS.map(x => `"${x}"`).join(', ')}; ${c.path} says ${JSON.stringify(v)}.`);
     }
   }
   const noteKind = type === 'd' ? 'school-dates' : (type === 'p' || type === 'c') ? 'updates' : null;

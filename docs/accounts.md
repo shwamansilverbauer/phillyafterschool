@@ -250,6 +250,8 @@ wide box on a school page, the home page, the days-off page and `/alerts/` (thos
   step added that passes consenting numbers across. `/edit/stats/` counts how many people have agreed.
 - **Where it is kept.** Tables `follows` and `favs` in the accounts database, keyed `p:<program>`, `c:<camp>` or
   `s:<school>` (`s:all` is every school). `GET marks` paints the buttons; `POST follow` and `POST fav` change them.
+  `GET plan_keys` gives the household the listings on its own plans, by plan (`after`, `weekend`, `off`, `summer`),
+  and nothing else, for the sign-up calendar's "On my plans" (see "The sign-up calendar" in `docs/pages.md`).
   While asks are on, `GET marks` also carries the household's asks (`requests`), so a program's page paints its Follow
   box and its "Ask for pickup" button from one request (`MK.once()` in `site.js`).
 - **The emails** are still sent from Klaviyo by `scripts/send-alerts.mjs`, which reads each address's `programs`,

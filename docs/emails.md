@@ -211,6 +211,15 @@ The pieces:
   same day, one email never carries two entries for the same date, and a "tomorrow" reminder that missed its
   morning is not sent late. Someone who starts following in between gets the date in their welcome email and
   then the reminders.
+- **Worded by kind** (Phase 14, Part 2, with `"signupDates": true`). A date's `kind` (`open`, `early`, `aid`,
+  `last`; see `register.dates` in `docs/listings.md`) changes the words, never the timing. Each of its entries in
+  the feed carries `dateKind` and `say`, the words for it: "sign-ups open at {name}", "last day for the early price
+  at {name}", "aid applications due at {name}", "last day to enroll at {name}". The email's subject leads with them
+  (`eventFor()` in `scripts/send-alerts.mjs`: "Tomorrow: last day for the early price at Camp X", "Today: …", or
+  the day for the news), and so does the notification (`push_note()`). The line above each date in the email
+  (`when`) ends with the kind's label ("Tomorrow, Thursday, December 31 · Price goes up"), so the welcome email and
+  an email with several dates say what each one is. The words are on `/edit/emails/` under "Sign-up dates by kind";
+  the Klaviyo template doesn't change. Off, none of this is in the feed and the emails read as before.
 - **"Posted" is read from the repository's history.** The build looks at every commit on the main line that
   touched `data/programs.json` or `data/camps.json` and notes the day each date (and each note in `updates`)
   first appeared (`firstSeen` in `build.mjs`), in Philadelphia time. So a date from the monthly check is announced
@@ -269,7 +278,10 @@ The things a family has to remember that aren't on the district calendar: pictur
 - **On the school's page**, `schoolWeekSection()` shows "This week at {school}" (`#this-week`): this week and the
   next, day by day, from `schoolWeek()`: district days off (or the school's own, from its `calendar`), the last day of school, the school's dates, the weekly
   things (skipped on a day off) and sign-up dates at the programs that serve the school. From Saturday it shows the
-  coming week. The nightly rebuild keeps it current.
+  coming week. The nightly rebuild keeps it current. A sign-up date reads "Sign-ups, {program}: {label}"; with the
+  sign-up calendar on (`"signupDates"`), the other kinds name themselves: "Price goes up", "Aid due", "Last day".
+  The bulletin's weekend events (up to three that weekend within `nearMiles` of the school) aren't in it yet: they
+  were left out of Phase 14, Part 2 because `data/events.json` doesn't exist until Bulletin Part 1.
 - **Kept small on purpose.** Only what runs itself is promised: district days off and sign-up dates. A school's
   own dates appear when a parent sends one in and it is approved; nobody keeps a school's calendar by hand. Reading
   schools' Google calendars automatically was looked at and dropped: Google marks those feeds off-limits to

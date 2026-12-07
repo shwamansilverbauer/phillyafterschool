@@ -419,9 +419,18 @@ if (daysOff) {
   if (!daysOff.schoolYear || !isUrl(daysOff.source?.url) || !isIso(daysOff.checked) || !Array.isArray(daysOff.days)) errors.push('data/days-off.json: needs schoolYear, source.url, checked and days');
   else for (const d of daysOff.days) if (!isIso(d.date) || !d.name || (d.end !== undefined && (!isIso(d.end) || d.end < d.date))) errors.push(`data/days-off.json: each day needs a date and a name, and an end on or after it (${d.date || '?'})`);
 }
+// A sign-up date's kind (Phase 14, Part 2): "open" (sign-ups open, and what a date without one means), "early" (a
+// lower price ends), "aid" (aid or scholarship applications due) or "last" (the last day to enroll). "signupDates":
+// true under "groups" in site.config.json shows the kinds: the /sign-up-dates/ page, the label beside each date, and
+// the emails' wording. Off, the kinds are still checked here but nothing shows them.
+const DATE_KINDS = ['open', 'early', 'aid', 'last'];
+const SIGNUP_DATES = !!(cfg.groups && cfg.groups.signupDates === true);
+const datesPath = 'sign-up-dates/';   // the sign-up calendar: every date ahead on one page (datesPage)
+const kindError = (d, where) => d.kind !== undefined && !DATE_KINDS.includes(d.kind) ? `${where}: "kind" on a date is one of ${DATE_KINDS.map(k => `"${k}"`).join(', ')} (it says "${d.kind}" for ${d.date || '?'})` : '';
 for (const p of programs) for (const d of p.register?.dates || []) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date || '') || !d.label) errors.push(`program "${p.id}": each register.dates entry needs a date (YYYY-MM-DD) and a label`);
   if (d.posted !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(d.posted)) errors.push(`program "${p.id}": "posted" on a register.dates entry is the day it was added here (YYYY-MM-DD)`);
+  if (kindError(d, `program "${p.id}"`)) errors.push(kindError(d, `program "${p.id}"`));
 }
 // A school's "added" is the day its page went up. People who asked to be told get one email that morning or the next.
 for (const s of schools) if (s.added !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(s.added)) errors.push(`school "${s.id}": added must be YYYY-MM-DD, the day its page went live`);
@@ -506,6 +515,7 @@ const MAKER_KINDS = { school: 'Independent and Quaker schools', nature: 'Nature 
     // "dates" are the camp's own sign-up dates and "updates" are short dated notes. Both are emailed to the people who asked about the camp.
     if (c.dates !== undefined && (!Array.isArray(c.dates) || c.dates.some(d => !/^\d{4}-\d{2}-\d{2}$/.test(d?.date || '') || typeof d.label !== 'string' || !d.label.trim() || d.label.length > 120))) errors.push(`${at}: each dates entry needs a date (YYYY-MM-DD) and a label of up to 120 characters`);
     if (Array.isArray(c.dates) && c.dates.some(d => d?.posted !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(d.posted))) errors.push(`${at}: "posted" on a dates entry is the day it was added here (YYYY-MM-DD)`);
+    if (Array.isArray(c.dates)) for (const d of c.dates) if (d && kindError(d, at)) errors.push(kindError(d, at));
     if (c.updates !== undefined && (!Array.isArray(c.updates) || c.updates.some(u => !/^\d{4}-\d{2}-\d{2}$/.test(u?.date || '') || typeof u.text !== 'string' || !u.text.trim() || u.text.length > 300))) errors.push(`${at}: each updates entry needs a date (YYYY-MM-DD) and a text of up to 300 characters`);
     if (!c.check || !isUrl(c.check.url) || !['fetch', 'browser', 'person'].includes(c.check.how) || !c.check.look) errors.push(`${at}: check needs url, how (fetch, browser or person) and look: the quickest way to read this camp again`);
     // Grades for the shared grade picker, worked out from ages: pre-K is 3 and 4, kindergarten 5, 1st grade 6, and so on.
@@ -724,7 +734,7 @@ function layout({ title, description, pathName, depth, current, hero, body, scri
   // the Kids' Playground button's little bulb, drawn like the bulbs on Kids' Playground
   const navHref = to => { const p = to.split(/[#?]/)[0]; return link(p, depth) + to.slice(p.length); };   // a link may carry ?kind= or #part
   const menus = [
-    ['Programs', 'all-programs/', [['all-programs/', 'All Programs'], ['programs/', 'After School'], ...(programs.some(p => p.weekend) ? [['weekends/', 'Weekend Activities']] : []), ...(daysOff ? [[dayCampsPath, 'Day Camps']] : []), ...(summerCamps.length ? [['summer-camps/', 'Summer Camps']] : [])]],
+    ['Programs', 'all-programs/', [['all-programs/', 'All Programs'], ['programs/', 'After School'], ...(programs.some(p => p.weekend) ? [['weekends/', 'Weekend Activities']] : []), ...(daysOff ? [[dayCampsPath, 'Day Camps']] : []), ...(summerCamps.length ? [['summer-camps/', 'Summer Camps']] : []), ...(SIGNUP_DATES ? [[datesPath, 'Sign-up Dates']] : [])]],
     ['Schedule Builder', 'schedules/', [['schedules/', 'Build a Schedule'], ['board/', 'After School'], ...(daysOff ? [[offPath, 'Days Off']] : []), ...(summerCamps.length ? [['summer-schedule/', 'Summer']] : []), ...(GROUPS && daysOff ? [['calendar/', 'My Calendar']] : [])]],
   ];
   // Account Features: a page for each thing an account does, for someone signed out (signed in, the Parent Portal and
@@ -804,6 +814,7 @@ ${body}
         ${programs.some(p => p.weekend) ? `<li><a href="${link('weekends/', depth)}">${T(`Weekend Activities`)}</a></li>` : ''}
         ${daysOff ? `<li><a href="${link(dayCampsPath, depth)}">${T(`Day Camps`)}</a></li>` : ''}
         ${summerCamps.length ? `<li><a href="${link('summer-camps/', depth)}">${T(`Summer Camps`)}</a></li>` : ''}
+        ${SIGNUP_DATES ? `<li><a href="${link(datesPath, depth)}">${T(`Sign-up Dates`)}</a></li>` : ''}
         <li><a href="${link('schools/', depth)}">${T(`By School`)}</a></li>
         <li><a href="${link('neighborhoods/', depth)}">${T(`By Neighborhood`)}</a></li>
         <li><a href="${link('types/', depth)}">${T(`By Type`)}</a></li>
@@ -923,6 +934,11 @@ const ymd = iso => iso.replace(/-/g, '');
 const nextDay = iso => new Date(Date.parse(iso + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10);
 const shortDate = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const upcomingDates = p => (p.register.dates || []).filter(d => d.date >= TODAY);
+// What kind of date it is (DATE_KINDS, above), and the word for it beside the date. With the sign-up calendar off,
+// every date reads as it did before kinds: no label.
+const dateKind = d => DATE_KINDS.includes(d && d.kind) ? d.kind : 'open';
+const DATE_KIND_LABEL = { open: 'Opens', early: 'Price goes up', aid: 'Aid due', last: 'Last day' };
+const kindTag = d => SIGNUP_DATES ? `<span class="dkind dk-${dateKind(d)}">${T(DATE_KIND_LABEL[dateKind(d)])}</span> ` : '';
 const calTitle = (p, d) => `${p.name}: ${d.label}`;
 const calDetails = p => `${outUrl(p.register.url || p.website, { type: 'calendar', program: p })}\n\nFrom ${cfg.siteName}: ${cfg.siteUrl}/`;
 const gcalUrl = (p, d) => 'https://calendar.google.com/calendar/render?action=TEMPLATE'
@@ -977,7 +993,7 @@ const registerText = p => {
   if (r.how === 'school') t = [t, p.phone ? `School office: ${phoneLink(p)}.` : ''].filter(Boolean).join(' ');
   return t;
 };
-const datesHtml = (p, depth) => upcomingDates(p).map(d => `<span class="cal" data-date="${d.date}"><b>${shortDate(d.date)}:</b> ${esc(d.label)}. ${PREVIEW ? '' : `<a href="${link('cal/' + p.id + '-' + d.date + '.ics', depth)}" data-track="calendar">Add to calendar</a> `}<a href="${esc(gcalUrl(p, d))}" target="_blank" rel="noopener" data-track="calendar">${PREVIEW ? 'Add to Google Calendar' : 'Google Calendar'}</a></span>`).join('');
+const datesHtml = (p, depth) => upcomingDates(p).map(d => `<span class="cal" data-date="${d.date}">${kindTag(d)}<b>${shortDate(d.date)}:</b> ${esc(d.label)}. ${PREVIEW ? '' : `<a href="${link('cal/' + p.id + '-' + d.date + '.ics', depth)}" data-track="calendar">Add to calendar</a> `}<a href="${esc(gcalUrl(p, d))}" target="_blank" rel="noopener" data-track="calendar">${PREVIEW ? 'Add to Google Calendar' : 'Google Calendar'}</a></span>`).join('');
 const average = revs => revs.reduce((a, x) => a + x.stars, 0) / revs.length;
 const reviewItems = revs => revs.map(x => `<li><span class="stars" role="img" aria-label="${x.stars} out of 5 stars">${stars(x.stars)}</span><p>${esc(x.comment)}</p><span class="by">${x.kid ? `${esc(kidBy(x))} at ${esc(schoolShort(x.school))}` : `${esc(x.name)}, ${esc(schoolShort(x.school))} parent`}, ${monthYear(x.date)}</span></li>`).join('');
 // The reviews on a program's page: parents' and kids' side by side when both exist, a switch between them.
@@ -1256,7 +1272,8 @@ function focusCard(mode, depth, noun = 'camps') {
   </div>`;
   return '';
 }
-function filterBar({ list, depth, school = null, show = {}, near = false, focus = '', focusNoun, searchLabel, placeholder = 'Its name, or try drums, art, chess…' }) {
+// rows: filter rows of a page's own, put after the Kind row (the sign-up calendar's kind of date)
+function filterBar({ list, depth, school = null, show = {}, near = false, focus = '', focusNoun, searchLabel, placeholder = 'Its name, or try drums, art, chess…', rows = '' }) {
   const on = { q: true, type: true, grade: true, age: false, hood: true, cost: true, ...show };
   const btn = (f, v, label, n, cls = 'tbtn', extra = '') => `<button type="button" class="${cls}" id="${f}-${v}" data-f="${f}" data-v="${v}" data-label="${esc(label)}" aria-pressed="${v === 'ALL'}"${extra}>${esc(label)}${n === null ? '' : ` (${n})`}</button>`;
   const KIND_LABEL = { after: 'After school', weekend: 'Weekends', off: 'Day camps', summer: 'Summer' };
@@ -1279,7 +1296,7 @@ function filterBar({ list, depth, school = null, show = {}, near = false, focus 
     return `<button type="button" class="gbtn" id="grade-${g}" data-f="grade" data-v="${g}" aria-pressed="${g === 'ALL'}" aria-label="${g === 'ALL' ? 'All grades' : g === 'PK' ? 'Pre-K' : g === 'K' ? 'Kindergarten' : 'Grade ' + g}, ${n} ${school ? 'on-site or pickup programs' : 'programs'}"><span class="g">${label}</span><span class="n">${n}</span></button>`;
   }).join('') : '';
   // The age rail counts the rows that go by age: weekend classes, day camps and summer camps. Grades are for after school.
-  const byAge = list.filter(p => p._kind && p._kind !== 'after');
+  const byAge = on.grade ? list.filter(p => p._kind && p._kind !== 'after') : list;   // with no grade row, every row goes by age (site.js does the same)
   const ageBtns = on.age ? [['ALL', 'All']].concat(AGES.map(a => [a, a === String(AGE_TOP) ? `${AGE_TOP}+` : a])).map(([a, label]) => {
     const n = (byAge.length ? byAge : list).filter(p => a === 'ALL' || p._ages === null || p._ages === undefined || p._ages.includes(a)).length;
     return `<button type="button" class="gbtn" id="age-${a}" data-f="age" data-v="${a}" aria-pressed="${a === 'ALL'}" aria-label="${a === 'ALL' ? 'All ages' : a === String(AGE_TOP) ? `Age ${AGE_TOP} and up` : 'Age ' + a}, ${n} listings"><span class="g">${label}</span><span class="n">${n}</span></button>`;
@@ -1299,7 +1316,7 @@ function filterBar({ list, depth, school = null, show = {}, near = false, focus 
       <div class="ftog-chips" id="filters-chips" role="group" aria-label="Filters in use" hidden></div>
     </div>
     </div>
-    ${kindRow}${typeRow}${relRow}${hoodRow}${costRow}${dayRow}${near ? nearRow(depth, school) : ''}
+    ${kindRow}${rows}${typeRow}${relRow}${hoodRow}${costRow}${dayRow}${near ? nearRow(depth, school) : ''}
   </div>
   ${near ? nearMap(depth) : ''}
   <section class="picker" aria-label="${both ? 'Filter by grade or age' : on.age ? 'Filter by age' : 'Filter by grade'}">
@@ -1375,7 +1392,9 @@ const sendOn = (iso, lead) => { let d = isoAdd(iso, -lead); while (weekday(d) !=
 // things that happen every week, and sign-up dates at the programs that serve the school. "special" says whether
 // anything in it is out of the ordinary: a week with only the every-week things is not worth an email.
 const weekMonday = iso => isoAdd(iso, -((weekday(iso) + 6) % 7));
-const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+// A sign-up date's line in the week names its kind once the sign-up calendar is on ("Price goes up, Camp X: …").
+const WEEK_KIND = { open: 'Sign-ups', early: 'Price goes up', aid: 'Aid due', last: 'Last day' };
+const DAY_NAMES =['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const schoolWeek = (s, monday) => {
   const sd = schoolDatesFile.schools?.[s.id] || {}, days = [0, 1, 2, 3, 4].map(n => isoAdd(monday, n)), week = [0, 1, 2, 3, 4, 5, 6].map(n => isoAdd(monday, n));
   const closed = new Map(schoolOff(s).flatMap(d => d.dates.map(x => [x, d.name]))), lastDay = schoolLastDay(s);
@@ -1387,7 +1406,7 @@ const schoolWeek = (s, monday) => {
     for (const e of sd.dates || []) if (e.date === d) lines.push({ d, kind: 'date', what: e.title.trim(), note: e.note || '', by: e.by });
     for (const e of sd.weekly || []) if (e.day === WEEKDAY_IDS[weekday(d) - 1] && (!e.from || e.from <= d) && (!e.until || e.until >= d)) lines.push({ d, kind: 'weekly', what: e.title.trim(), note: e.note || '', by: e.by });
   }
-  for (const p of forSchool(s)) for (const r of p.register.dates || []) if (week.includes(r.date)) lines.push({ d: r.date, kind: 'signup', what: `Sign-ups, ${p.name}: ${r.label.trim().replace(/\.$/, '')}`, href: programPath(p) });
+  for (const p of forSchool(s)) for (const r of p.register.dates || []) if (week.includes(r.date)) lines.push({ d: r.date, kind: 'signup', what: `${SIGNUP_DATES ? WEEK_KIND[dateKind(r)] : 'Sign-ups'}, ${p.name}: ${r.label.trim().replace(/\.$/, '')}`, href: programPath(p) });
   const order = { off: 0, last: 1, date: 2, weekly: 3, signup: 4 };
   lines.sort((a, b) => a.d.localeCompare(b.d) || order[a.kind] - order[b.kind]);
   return { monday, lines, special: lines.some(l => l.kind !== 'weekly') };
@@ -1431,15 +1450,24 @@ const dayAfter = iso => isoAdd(iso, 1);
 // Each sign-up date makes up to three entries: the news (the morning after it was posted), a reminder the day
 // before ("-eve") and one on the morning itself ("-day"). A reminder is left out when the news would already
 // land on that day. Days off are not news, so they stay in the weekly round-up.
+// With the sign-up calendar on, each entry also carries its kind ("dateKind") and "say", the words for it that the
+// email's subject and the notification lead with: "Tomorrow: last day for the early price at Camp X". The email job and
+// the notifications add "Tomorrow:", "Today:" or the day in front. "when", the line above each date in the email, ends
+// with the kind's label. All of it is edited at /edit/emails/; when it goes out doesn't change.
+const DATES_EMAIL = 'Sign-up dates by kind (in the date emails sent through Klaviyo, and the notifications)';
+const DATE_SAY = { open: 'sign-ups open at {name}', early: 'last day for the early price at {name}', aid: 'aid applications due at {name}', last: 'last day to enroll at {name}' };
+if (SIGNUP_DATES) for (const k of DATE_KINDS) { emailCopy(DATES_EMAIL, DATE_SAY[k]); emailCopy(DATES_EMAIL, DATE_KIND_LABEL[k]); }   // listed for editing even before a date of that kind exists
 const signupItems = (base, key, d, label) => {
   const posted = postedOn(key, d);
   const told = posted ? dayAfter(posted) : sendOn(d.date, LEAD.register);
   const eve = isoAdd(d.date, -1);
   const text = label + '.';
+  const k = dateKind(d), kinded = SIGNUP_DATES ? { dateKind: k, say: emailCopy(DATES_EMAIL, DATE_SAY[k], { name: base.title }) } : {};
+  const when = w => SIGNUP_DATES ? `${w} · ${emailCopy(DATES_EMAIL, DATE_KIND_LABEL[k])}` : w;
   return [
-    { ...base, id: `${base.id}-${d.date}`, kind: 'register', date: d.date, sendOn: told, when: longDay(d.date), text },
-    ...(eve > told ? [{ ...base, id: `${base.id}-${d.date}-eve`, kind: 'soon', date: d.date, sendOn: eve, expires: eve, when: 'Tomorrow, ' + longDay(d.date), text }] : []),
-    ...(d.date > told ? [{ ...base, id: `${base.id}-${d.date}-day`, kind: 'today', date: d.date, sendOn: d.date, when: 'Today, ' + longDay(d.date), text }] : []),
+    { ...base, ...kinded, id: `${base.id}-${d.date}`, kind: 'register', date: d.date, sendOn: told, when: when(longDay(d.date)), text },
+    ...(eve > told ? [{ ...base, ...kinded, id: `${base.id}-${d.date}-eve`, kind: 'soon', date: d.date, sendOn: eve, expires: eve, when: when('Tomorrow, ' + longDay(d.date)), text }] : []),
+    ...(d.date > told ? [{ ...base, ...kinded, id: `${base.id}-${d.date}-day`, kind: 'today', date: d.date, sendOn: d.date, when: when('Today, ' + longDay(d.date)), text }] : []),
   ];
 };
 // A note ("updates") goes out the morning after it reached the site, and is dropped two days after that.
@@ -2409,6 +2437,7 @@ function homePage() {
     plus: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4z',
     tent: 'M12 3 1.5 20h21zm0 7 2.6 8H9.4z',
     tick: 'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h14V5zm5.6 10.6-3.3-3.3 1.4-1.4 1.9 1.9 4.7-4.7 1.4 1.4z',
+    clock: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l3.7 2.2-1 1.7L11 13.5V7z',
   };
   // Who each box is for: a grown-up with a child, and someone holding a clipboard.
   const WHO = {
@@ -2424,6 +2453,7 @@ function homePage() {
       <div class="start-head">${who('parent')}<div><p class="kicker">${T(`Start here`)}</p> <h2>${T(`Parents`)}</h2></div></div>
       <div class="start-list">
         ${go(link(schedulesPath, 0), T(`Build a schedule`), T(`The school week, days off and the summer`), 'week')}
+        ${SIGNUP_DATES ? go(link(datesPath, 0), T(`Sign-up dates`), T(`When camps and classes open registration, and when prices go up`), 'clock') : ''}
         ${GROUPS ? `<span class="when-out" style="display:contents">${go(link('register/', 0), T(`Create a free account`), T(`Keep every plan, and get the whole year in one calendar`), 'person')}</span>` : ''}
         ${GROUPS && daysOff ? `<span class="when-in" style="display:contents">${go(link('to-do/', 0), T(`To-do list`), T(`The camp days you’ve planned and haven’t signed up for yet`), 'tick')}</span>` : ''}
       </div>
@@ -6790,10 +6820,10 @@ function calendarPage() {
     board: link('board/', D), offPage: link(offPath, D), sumPage: link(summerPath, D),
     offDays: offDays.flatMap((d, bi) => d.dates.filter(x => x >= TODAY).map(x => ({ d: x, name: d.name, b: bi }))),
     // every listing a week or a day off can name: its name, its page, the sign-up dates it has posted, and the days off it posted a camp for
-    programs: Object.fromEntries(programs.map(p => [p.id, { n: p.name, href: link(programPath(p), D), dates: upcomingDates(p).map(d => ({ date: d.date, label: d.label })), ...(p.daysOff ? { off: p.daysOff.dates.filter(x => x >= TODAY), url: p.daysOff.url, go: outUrl(p.daysOff.url, { type: 'camp', program: p }) } : {}) }])),
+    programs: Object.fromEntries(programs.map(p => [p.id, { n: p.name, href: link(programPath(p), D), dates: upcomingDates(p).map(d => ({ date: d.date, label: d.label, ...(SIGNUP_DATES && dateKind(d) !== 'open' ? { k: dateKind(d) } : {}) })), ...(p.daysOff ? { off: p.daysOff.dates.filter(x => x >= TODAY), url: p.daysOff.url, go: outUrl(p.daysOff.url, { type: 'camp', program: p }) } : {}) }])),
     summer: P ? {
       year: summerYear, weeks: P.weeks.map(w => ({ d: w, label: P.label(w) })),
-      camps: Object.fromEntries(P.camps.map(({ c, on, exact }) => [c.id, { n: c.name, w: on, x: exact ? 1 : 0, y: c.season || 0, h: shortHours(c), href: campLink(c, D), dates: (c.dates || []).filter(d => d.date >= TODAY).map(d => ({ date: d.date, label: d.label })) }])),
+      camps: Object.fromEntries(P.camps.map(({ c, on, exact }) => [c.id, { n: c.name, w: on, x: exact ? 1 : 0, y: c.season || 0, h: shortHours(c), href: campLink(c, D), dates: (c.dates || []).filter(d => d.date >= TODAY).map(d => ({ date: d.date, label: d.label, ...(SIGNUP_DATES && dateKind(d) !== 'open' ? { k: dateKind(d) } : {}) })) }])),
     } : null,
   };
   const hero = `    <h1>${T(`My kids’ calendar`)}</h1>
@@ -7107,7 +7137,7 @@ function summerBlock(c, D, inProgram = false) {
     .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`);
   const campDates = (c.dates || []).filter(d => d.date >= TODAY);
   const campCal = campAsListing(c);
-  if (campDates.length) rows.splice(-1, 0, `<dt>Dates</dt><dd class="dates">${campDates.map(d => `<span class="cal" data-date="${d.date}"><b>${shortDate(d.date)}:</b> ${esc(d.label.replace(/\.$/, ''))}. ${PREVIEW ? '' : `<a href="${link('cal/' + campCal.id + '-' + d.date + '.ics', D)}" data-track="calendar">Add to calendar</a> `}<a href="${esc(gcalUrl(campCal, d))}" target="_blank" rel="noopener" data-track="calendar">${PREVIEW ? 'Add to Google Calendar' : 'Google Calendar'}</a></span>`).join('')}</dd>`);
+  if (campDates.length) rows.splice(-1, 0, `<dt>Dates</dt><dd class="dates">${campDates.map(d => `<span class="cal" data-date="${d.date}">${kindTag(d)}<b>${shortDate(d.date)}:</b> ${esc(d.label.replace(/\.$/, ''))}. ${PREVIEW ? '' : `<a href="${link('cal/' + campCal.id + '-' + d.date + '.ics', D)}" data-track="calendar">Add to calendar</a> `}<a href="${esc(gcalUrl(campCal, d))}" target="_blank" rel="noopener" data-track="calendar">${PREVIEW ? 'Add to Google Calendar' : 'Google Calendar'}</a></span>`).join('')}</dd>`);
   const plan = summerPlan.camps.find(x => x.c.id === c.id) || { on: [], exact: false };
   const old = c.season && c.season < year;
   // on a program's page the camp's own facts, which its own page keeps in the hero
@@ -7130,7 +7160,7 @@ function summerBlock(c, D, inProgram = false) {
       ${c.note ? `<p class="flag">${esc(c.note)}</p>` : ''}
       <div class="actions"><a class="btn primary needs-js" href="${link(summerPath, D)}?add=${esc(c.id)}">${T(`Add to your summer`)}</a><a class="btn" data-track="camp" href="${esc(outUrl(c.registerUrl || c.website, { type: 'camp' }))}" target="_blank" rel="noopener">${c.registerUrl ? T(`Find or book a spot`) : T(`The camp’s website`)}</a>${c.registerUrl ? `<a class="btn" data-track="website" href="${esc(outUrl(c.website, { type: 'camp' }))}" target="_blank" rel="noopener">${T(`The camp’s website`)}</a>` : ''}</div>
     </article>
-    <p class="hint">${T(`Dates, prices and openings change, and many camps fill early. Confirm with the camp before you plan around a week.`)}</p>`;
+    <p class="hint">${T(`Dates, prices and openings change, and many camps fill early. Confirm with the camp before you plan around a week.`)}${SIGNUP_DATES ? ` <a href="${link(datesPath, D)}">${T(`Every camp’s sign-up dates, in one list.`)}</a>` : ''}</p>`;
 }
 // A camp with no school-year listing: a page of its own, the same shape as a program's, with just a Summer section.
 function campPage(c) {
@@ -7222,6 +7252,7 @@ function summerCampsPage() {
   const body = `<section class="section">
   <p class="flag camp-guide"><b>${T(`Most of what’s here is from summer {year}, shown as a guide.`, { year: base })}</b> ${T(`Camps usually post next summer between December and March. Each listing changes to {year} when its camp posts dates and prices, and says so on its card.`, { year: next })}${ALERTS ? ' ' + T(`Waiting on one camp? Its page has a box to be emailed when it posts.`) : ''}</p>
   ${lowCost().count >= 3 ? `<p><a href="${link(freeCampsPath, D)}">${T(`Free and low-cost camps`)}</a>: ${T(`the free ones, the lowest weekly prices, and the camps that help families with the cost.`)}</p>` : ''}
+  ${SIGNUP_DATES ? `<p><a href="${link(datesPath, D)}">${T(`Sign-up dates`)}</a>: ${T(`when each camp opens registration, and when its early-bird price ends, in date order.`)}</p>` : ''}
 </section>
 ${filterBar({ list: shaped, depth: D, show: { grade: false, age: true }, near: true, focus: 'near', focusNoun: 'camps', searchLabel: `Looking for a particular camp?`, placeholder: 'Its name, or try art, tennis, Mount Airy…' }).replace('data-filters', 'data-filters data-noun="camp" data-nouns="camps"')}
 <p class="hint">${T(`Grades here are worked out from each camp’s ages, so check the ages on the camp’s page. Each camp has its own page with everything it posts.`)}</p>
@@ -7285,8 +7316,83 @@ ${planLine(T(`See every camp, or line up a camp for each week of the summer.`), 
   });
 }
 
+// ---------- the sign-up calendar (Phase 14, Part 2; docs/pages.md "The sign-up calendar") ----------
+// Every date ahead on one page: each program's register.dates and each camp's dates, a month at a time in date order.
+// A row has the date, its kind as a small label, the label itself, the listing's name and link, "Add to calendar" and
+// Follow. The filters run on site.js's one engine: the kind of program, the kind of date (dkind), age and part of the
+// city. Nothing paid changes the order: it is the calendar's. Built only with "signupDates" on; past dates drop off
+// with the nightly rebuild.
+const DATE_KIND_FILTER = { open: 'Sign-ups open', early: 'Early price ends', aid: 'Aid due', last: 'Last day to enroll' };
+const signupDateRows = () => [
+  ...programs.flatMap(p => upcomingDates(p).map(d => { const kind = leadPart(p); return { d, kind, name: fullName(p), key: 'p:' + p.id, cal: p, shaped: { ...shapeFor(kind, p), neighborhoods: campAreas({ neighborhoods: programHoods(p) }) }, href: D => link(programPath(p), D), url: `${cfg.siteUrl}/${programPath(p)}` }; })),
+  ...summerCamps.flatMap(c => (c.dates || []).filter(d => d.date >= TODAY).map(d => { const prog = c.program && programs.find(x => x.id === c.program); return { d, kind: 'summer', name: c.name, key: 'c:' + c.id, cal: campAsListing(c), shaped: { ...shapeFor('summer', c), neighborhoods: campAreas(c) }, href: D => campLink(c, D), url: prog ? `${cfg.siteUrl}/${programPath(prog)}#summer` : `${cfg.siteUrl}/${campPath(c)}` }; })),
+].sort((a, b) => a.d.date.localeCompare(b.d.date) || a.name.localeCompare(b.name));
+// A Follow button on its own, for a row: the follow box's engine in site.js, without its words. The first one on a
+// page carries the accounts' settings (site.js reads them from the first follow box).
+const followMini = (depth, key, name, place, first) => !(ALERTS && GROUPS) ? '' : `<div class="follow follow-mini" data-follow="${esc(key)}" data-name="${esc(name)}" data-place="${place}"${first ? ' ' + groupsAttrs(depth) : ''} data-accounts="${link('assets/groups.js', depth)}${GROUPS_V}"${PREVIEW ? ' data-preview="1"' : ''} data-clarity-mask="true">
+      <div class="follow-acts"><button class="btn primary" type="button" data-follow-btn aria-label="${esc(copyNow(`Follow`) + ' ' + name)}">${T(`Follow`)}</button></div>
+      <div class="follow-signin" data-follow-signin hidden></div>
+      <p class="follow-status" data-follow-status aria-live="polite"></p>
+      <div class="follow-more" data-follow-more hidden></div>
+    </div>`;
+function datesPage() {
+  const D = 1, rows = signupDateRows();
+  const weekdayShort = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+  const row = (r, i) => {
+    const k = dateKind(r.d), calId = r.cal.id;
+    return `<div class="drow dk-${k}" id="d-${esc(r.key.replace(':', '-'))}-${r.d.date}" ${itemAttrs({ ...r.shaped, _kind: r.kind }, [r.d.label, DATE_KIND_FILTER[k], ...(r.shaped.neighborhoods || [])])} data-dkind="${k}" data-key="${esc(r.key)}">
+    <p class="drow-when"><span>${weekdayShort(r.d.date)}</span><b>${shortDate(r.d.date)}</b></p>
+    <div class="drow-main">
+      <p class="drow-top">${kindTag(r.d)}<a class="drow-name" href="${r.href(D)}">${esc(r.name)}</a> <span class="drow-kind">${esc(KIND_NAME[r.kind])}</span><span class="drow-mi" data-mi hidden></span></p>
+      <p class="drow-label">${esc(r.d.label.trim().replace(/\.$/, ''))}.</p>
+      <p class="drow-acts">${PREVIEW ? '' : `<a href="${link('cal/' + calId + '-' + r.d.date + '.ics', D)}" data-track="calendar">${T(`Add to calendar`)}</a>`}<a href="${esc(gcalUrl(r.cal, r.d))}" target="_blank" rel="noopener" data-track="calendar">${T(`Google Calendar`)}</a></p>
+    </div>
+    ${followMini(D, r.key, r.name, 'dates', i === 0)}
+  </div>`;
+  };
+  const months = [...new Set(rows.map(r => r.d.date.slice(0, 7)))];
+  const monthName = ym => `${MONTH_NAMES[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
+  const sections = months.map(ym => { const these = rows.filter(r => r.d.date.startsWith(ym)); return `<section class="section dmonth" id="m-${ym}" data-group data-jump-to="${esc(monthName(ym).replace(/ \d{4}$/, ''))}">
+  <h2>${monthName(ym)} <span class="n-wrap">(<span class="n">${these.length}</span>)</span></h2>
+  <div class="drows">
+  ${these.map(r => row(r, rows.indexOf(r))).join('\n  ')}
+  </div>
+</section>`; }).join('\n');
+  const counts = Object.fromEntries(DATE_KINDS.map(k => [k, rows.filter(r => dateKind(r.d) === k).length]));
+  const dbtn = (v, label, n) => `<button type="button" class="tbtn dk-btn${v === 'ALL' ? '' : ' dk-' + v}" id="dkind-${v}" data-f="dkind" data-v="${v}" data-label="${esc(label)}" aria-pressed="${v === 'ALL'}">${esc(label)}${n === null ? '' : ` (${n})`}</button>`;
+  const kindsHere = DATE_KINDS.filter(k => counts[k]);
+  // What fits each school, for a parent who has saved one (site.js): its after-school programs, and the camps and
+  // classes in its part of the city ("a": the areas as the filter names them, "n": in words).
+  const fit = Object.fromEntries(schools.filter(s => schoolHoods(s).length).map(s => { const areas = campAreas({ neighborhoods: schoolHoods(s) }); return [s.id, { a: areas.map(hoodSlug), n: listNames(areas) }]; }));
+  const dkindRow = kindsHere.length > 1 ? `<div class="frow" id="by-dkind"><span class="flabel">Date</span><div class="rail" role="group" aria-label="Kind of date">${dbtn('ALL', 'Any date', null)}${kindsHere.map(k => dbtn(k, DATE_KIND_FILTER[k], counts[k])).join('')}</div></div>` : '';
+  const hero = `    <h1>${T(`Sign-up dates`)}</h1>
+    <p class="lede">${T(`When sign-ups open, when an early price ends, when aid applications are due and the last day to enroll, for every camp and program that has posted a date. Each one comes from the program’s own site.`)}</p>`;
+  const body = `<section class="section">
+  <p class="flag camp-guide">${T(`Camps usually open sign-ups between December and March, and the popular ones fill fast. Dates move, so check with the program before you plan around one.`)}</p>
+  <p class="dkind-key">${DATE_KINDS.filter(k => counts[k]).map(k => `<span class="dkind dk-${k}">${T(DATE_KIND_LABEL[k])}</span> ${T({ open: `sign-ups open`, early: `the last day for a lower price`, aid: `aid or scholarship applications due`, last: `the last day to enroll` }[k])}`).join('<span class="dot" aria-hidden="true"> · </span>')}</p>
+</section>
+${rows.length ? `${filterBar({ list: rows.map(r => ({ ...r.shaped, _kind: r.kind })), depth: D, show: { type: true, grade: false, age: true, hood: true, cost: false, day: false }, rows: dkindRow, searchLabel: `Looking for a particular camp or program?`, placeholder: 'A name, or try dance, swim, Northwest…' }).replace('data-filters', `data-filters data-fit="${esc(JSON.stringify(fit))}" data-fit-ll="${esc(JSON.stringify(SCHOOL_LL))}" data-remember="kind type hood plan" data-noun="date" data-nouns="dates"`)}
+<p class="fit-line" data-fit-line hidden></p>
+${noMatch(D)}
+${sections}` : `<section class="section"><p class="ask">${T(`No program or camp on the site has posted a date ahead yet. They show up here as soon as one does.`)}</p></section>`}
+<section class="section">
+  ${datesBox(D, { pick: true, place: 'dates', cls: 'wide', title: T(`Get these by email`), lede: T(`Follow your school, and the sign-up dates at the programs that serve it reach you by email. For a summer camp, tap Follow on its date.`), hint: T(`Each date reaches you the morning after it’s posted here, then again the day before and at about 8 that morning. Days off come in a {day} round-up.`, { day: SEND_DAY_NAME }), old: { place: 'dates', title: T(`Get these by email`), lede: T(`Pick your school, then leave your first name and an email address. The sign-up dates at the programs that serve it come by email.`) } })}
+</section>
+${planLine(T(`Found a camp you like? See its weeks, or line one up for every week of the summer.`), [[link(campsPath, D), T(`All summer camps`)], [link(summerPath, D), T(`Plan your summer`)]])}
+<section class="section">
+  <p class="hint">${T(`Dates come from each program’s and camp’s own website, read again about once a month, or from the program itself. A camp that hasn’t posted a date yet isn’t here: its page has a box to be told when it does.`)}</p>
+</section>`;
+  const listed = [...new Map(rows.map(r => [r.key, r])).values()];
+  return layout({
+    title: `When summer camp registration opens in Philadelphia (${summerYear})`,
+    description: `When Philadelphia summer camps, after-school programs and classes open registration, when early-bird prices end, aid deadlines and last days to enroll.`,
+    pathName: datesPath, depth: D, current: null, hero, body, showStreet: 'summer', noindex: !rows.length,
+    jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: listed.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: r.url })) },
+  });
+}
+
 // ---------- weekend classes: any listing with a "weekend" block ----------
-const weekendPrograms = programs.filter(p => p.weekend).sort((a, b) => a.name.localeCompare(b.name));
+const weekendPrograms =programs.filter(p => p.weekend).sort((a, b) => a.name.localeCompare(b.name));
 const WEEKEND_DAY = { sat: 'Saturday', sun: 'Sunday' };
 // A weekend class has no school and no pickup, so where it is decides who it suits: the page groups and filters by
 // part of the city (the same areas the summer camps use) and each card names its neighborhood.
@@ -7444,6 +7550,7 @@ if (daysOff) { write(offPath + 'index.html', daysOffPage()); write(dayCampsPath 
 if (daysOff) for (const d of offDays) write(dayPath(d) + 'index.html', dayOffPage(d));
 if (summerCamps.length) write(campsPath + 'index.html', summerCampsPage());
 if (summerCamps.length) write(freeCampsPath + 'index.html', freeCampsPage());
+if (SIGNUP_DATES) write(datesPath + 'index.html', datesPage());
 for (const c of summerCamps) write(campPath(c) + 'index.html', c.program ? campMovedPage(c) : campPage(c));
 if (summerCamps.length) { write(summerPath + 'index.html', summerSchedulePage()); write(weeksPath + 'index.html', summerWeeksPage()); }
 if (YEAR_PAGE) write(yearPath + 'index.html', calendarPage());
@@ -7537,6 +7644,7 @@ if (!PREVIEW) {
     ['all-programs/', everything], ['programs/', listDate(citywide)], ...programs.map(p => [programPath(p), progDate(p)]),
     ['neighborhoods/', listDate(programs)], ...hoods.map(h => [hoodPath(h), newest(listDate(h.programs), h.schools.map(schoolDate))]),
     ...(daysOff ? [[dayCampsPath, offDate()], [offPath, offDate()], ...offDays.filter(d => campsOn(d).length).map(d => [dayPath(d), offDate(d)])] : []),
+    ...(SIGNUP_DATES && signupDateRows().length ? [[datesPath, newest(signupDateRows().map(r => r.kind === 'summer' ? (summerCamps.find(c => 'c:' + c.id === r.key) || {}).checked : progDate(programs.find(p => 'p:' + p.id === r.key))))]] : []),
     ...(summerCamps.length && lowCost().count >= 3 ? [[freeCampsPath, (lc => newest([...lc.free, ...lc.cheap, ...lc.helped].map(c => c.checked), lc.offFree.map(progDate)))(lowCost())]] : []),
     ...(summerCamps.length ? [[campsPath, campsDate], [weeksPath, campsDate], [summerPath, campsDate], ...summerCamps.filter(c => !c.program).map(c => [campPath(c), c.checked])] : []),
     ...(SCHOOL_PAGES ? uncoveredIndexed().map(x => [uncoveredPath(x), nearDate(x)]) : []),

@@ -255,6 +255,27 @@ test('the gate holds dates and notes emailed to parents: no year on a far date, 
   for (const [id, s] of Object.entries(dates.schools)) for (const d of [...(s.dates || []), ...(s.weekly || [])]) if (d.by === 'school') ok(g.onTemplate(d.title, 'school-dates', []), `${id}: “${d.title}” fits a template`);
 });
 
+test('the gate and a sign-up date’s kind (Phase 14, Part 2): one of the four passes, anything else waits, and so does a field a date can’t hold', async () => {
+  const withDate = (p, entry) => ({ ...p, register: { ...p.register, dates: [entry] } });
+  const judgeDate = entry => judgeChange(p => withDate(p, entry), [field('register.dates[2027-03-02]', null, entry, 'Spring 2027 registration opens March 2.')]);
+  for (const kind of ['open', 'early', 'aid', 'last']) {
+    const v = await judgeDate({ date: '2027-03-02', label: 'Spring 2027 registration opens', kind });
+    eq(v.verdict, 'publish', `kind "${kind}": ` + reasons(v));
+  }
+  let v = await judgeDate({ date: '2027-03-02', label: 'Spring 2027 registration opens', kind: 'lottery' });
+  eq(v.verdict, 'held'); includes(reasons(v), 'The kind of a sign-up date is one of "open", "early", "aid", "last"');
+  v = await judgeDate({ date: '2027-03-02', label: 'Spring 2027 registration opens', kind: 'open', posted: '2026-11-20' });
+  eq(v.verdict, 'held'); includes(reasons(v), 'A sign-up date may hold only "date", "label", "kind"'); includes(reasons(v), '"posted"');
+  // A kind added to a date already on the site: the same rule, and the date itself isn't treated as moved.
+  const g = await gate();
+  const plain = { date: '2027-03-02', label: 'Spring 2027 registration opens' };
+  const before = world([withDate(sunny(), plain)]);
+  v = await g.judge({ before, after: world([withDate(sunny(), { ...plain, kind: 'open' })]), changed: ['data/programs.json'], evidenceText: evidence('p:sunny-club', [field('register.dates[2027-03-02]', plain, { ...plain, kind: 'open' }, 'Spring 2027 registration opens March 2.')]), branch: 'queue-x', buildCheck: false });
+  eq(v.verdict, 'publish', reasons(v)); excludes(reasons(v), 'changes or removes');
+  v = await g.judge({ before, after: world([withDate(sunny(), { ...plain, kind: 'soon' })]), changed: ['data/programs.json'], evidenceText: evidence('p:sunny-club', [field('register.dates[2027-03-02]', plain, { ...plain, kind: 'soon' }, 'Spring 2027 registration opens March 2.')]), branch: 'queue-x', buildCheck: false });
+  eq(v.verdict, 'held'); includes(reasons(v), 'says "soon"');
+});
+
 test('the gate holds: a pickup link no quote names, what a program told us overwritten, a page that talks to an AI, a run over its size', async () => {
   const link = p => ({ ...p, schools: { ...p.schools, ridge: { relation: 'pickup', checked: TODAY } } });
   let v = await judgeChange(link, [field('schools.ridge', null, { relation: 'pickup', checked: TODAY }, 'Tuition is $200 a month.')]);

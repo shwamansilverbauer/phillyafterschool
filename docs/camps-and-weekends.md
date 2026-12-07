@@ -28,8 +28,9 @@ The file has:
   the listing counts under the "Free or offers aid" filter; discounts don't count),
   `address`, `neighborhoods` (grouped into parts of the city by `CAMP_AREAS` in `build.mjs`; leave it empty for a
   camp that runs all over), `phone`, `website`, `registerUrl`, `signup` (what the camp says about when sign-ups
-  open), `dates` (specific sign-up dates, each `{ "date", "label" }`: shown with "Add to calendar" and emailed to
-  the camp's followers), `updates` (short dated notes emailed to its followers; see "Dates by email"), `note` (the
+  open), `dates` (specific sign-up dates, each `{ "date", "label", "kind" }`: shown with "Add to calendar", emailed to
+  the camp's followers and listed on `/sign-up-dates/`; `kind` is `open`, `early`, `aid` or `last`, as a program's
+  `register.dates` in `docs/listings.md`), `updates` (short dated notes emailed to its followers; see "Dates by email"), `note` (the
   yellow caution), `program` (the id of the same provider's school-year listing), `sources`, `checked`.
   A camp's `id` is its address (`/summer-camps/ID/`) and what followers and saved summers point at: never change one.
 - `check`, on every camp: the quickest way to read it again. `url` (the one page to open), `how` (`fetch`,

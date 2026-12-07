@@ -2917,7 +2917,8 @@
       "dates": [
         {
           "date": "2026-12-07",
-          "label": "Last day to change a Winter/Spring registration"
+          "label": "Last day to change a Winter/Spring registration",
+          "kind": "last"
         }
       ]
     },
@@ -3444,7 +3445,8 @@
       "dates": [
         {
           "date": "2026-12-01",
-          "label": "Winter/Spring balance is refundable until this day (50% until January 3)"
+          "label": "Winter/Spring balance is refundable until this day (50% until January 3)",
+          "kind": "last"
         }
       ]
     },
@@ -6129,7 +6131,8 @@
       "dates": [
         {
           "date": "2026-12-18",
-          "label": "Last day of winter term registration for new students"
+          "label": "Last day of winter term registration for new students",
+          "kind": "last"
         }
       ]
     },
@@ -7610,7 +7613,8 @@
       "dates": [
         {
           "date": "2027-01-29",
-          "label": "Spring 2027 courses: registration deadline"
+          "label": "Spring 2027 courses: registration deadline",
+          "kind": "last"
         }
       ]
     },
@@ -8033,7 +8037,8 @@
       "dates": [
         {
           "date": "2027-03-01",
-          "label": "Children’s Program: enrollment for 2026–27 closes"
+          "label": "Children’s Program: enrollment for 2026–27 closes",
+          "kind": "last"
         }
       ]
     },
@@ -9153,15 +9158,18 @@
       "dates": [
         {
           "date": "2027-02-15",
-          "label": "Last day to enroll in most classes for 2026–27 (tuition prorated)"
+          "label": "Last day to enroll in most classes for 2026–27 (tuition prorated)",
+          "kind": "last"
         },
         {
           "date": "2027-03-01",
-          "label": "Last day to enroll in Creative Movement and Dance Together for 2026–27"
+          "label": "Last day to enroll in Creative Movement and Dance Together for 2026–27",
+          "kind": "last"
         },
         {
           "date": "2027-05-15",
-          "label": "Enrollment for the 2027–28 school year opens (expected, from the school’s stated May 15 rule)"
+          "label": "Enrollment for the 2027–28 school year opens (expected, from the school’s stated May 15 rule)",
+          "kind": "open"
         }
       ]
     },
@@ -10476,15 +10484,18 @@
       "dates": [
         {
           "date": "2026-12-01",
-          "label": "Spring swim session: early registration for returning fall swimmers"
+          "label": "Spring swim session: early registration for returning fall swimmers",
+          "kind": "open"
         },
         {
           "date": "2026-12-02",
-          "label": "Spring swim session: early registration for waitlisted swimmers"
+          "label": "Spring swim session: early registration for waitlisted swimmers",
+          "kind": "open"
         },
         {
           "date": "2026-12-03",
-          "label": "Spring swim session: general registration opens"
+          "label": "Spring swim session: general registration opens",
+          "kind": "open"
         }
       ]
     },
@@ -10998,7 +11009,8 @@
       "dates": [
         {
           "date": "2027-03-15",
-          "label": "Spring 2027 registration closes"
+          "label": "Spring 2027 registration closes",
+          "kind": "last"
         }
       ]
     },
@@ -11231,7 +11243,8 @@
       "dates": [
         {
           "date": "2026-12-12",
-          "label": "Spring 2027 registration opens"
+          "label": "Spring 2027 registration opens",
+          "kind": "open"
         }
       ]
     },
@@ -11902,7 +11915,8 @@
       "dates": [
         {
           "date": "2027-01-17",
-          "label": "Camp TPS: last day to register for Spring Break Camp (March 22–26)"
+          "label": "Camp TPS: last day to register for Spring Break Camp (March 22–26)",
+          "kind": "last"
         }
       ]
     },
