@@ -79,7 +79,10 @@ a grid of callouts (`spotItem()`, `.spot-item`), each an icon in a sky square (`
 label and the value — the type, where it is (address, neighborhood under it), the schools it serves with a
 colored dot for the kind of tie, grades, pick-up time, reviews, spots, the Claimed mark and the date checked.
 Spots and Claimed (`.spot-live`) stay hidden until `site.js` fills them, so the grid never shows an empty
-callout. A camp of its own (`campPage()`) has the same shape: a bare hero, a "Camp spotlight" (type, where,
+callout. While asks are on (Phase 14), a band across the bottom of the card (`.spot-foot`, `spotlight()`'s third
+argument) holds "Ask for pickup from {School}" for the school saved on the device, with optional weekday buttons,
+under the school labels and hidden when the program already serves that school (`askSlot()`, `#ask-pickup`); a school
+page's card for a program listed as nearby carries the same button for that school. See `docs/requests.md`. A camp of its own (`campPage()`) has the same shape: a bare hero, a "Camp spotlight" (type, where,
 ages, price, dates, checked), then its Follow box. The sticky strip under the menu bar (`jumpNav()`) jumps
 between the spotlight, the sections, Schools and Reviews. The sections are `kindSection()` in
 `programPage()`; the follow box ("Follow it, or save it for later", `#follow`, `.follow-first`) sits under the

@@ -1349,6 +1349,7 @@ function card(p, school) {
   ${flag ? `<p class="flag">${esc(flag)}</p>` : ''}
   <div class="actions">${regUrl ? `<a class="btn primary" data-track="register" href="${esc(regUrl)}" target="_blank" rel="noopener">${esc(r.label || 'Register')}</a>` : ''}<a class="btn" data-track="website" href="${esc(outUrl(p.website, { type: 'website', school, program: p }))}" target="_blank" rel="noopener">Website</a><button type="button" class="btn needs-js" data-board-toggle data-clarity-mask="true" aria-expanded="false">Add to roster</button>
     <div class="days" data-clarity-mask="true" hidden><span class="kid-row" hidden></span><span class="which" role="group" aria-label="Current or upcoming roster"><button type="button" class="wb" data-board="next" aria-pressed="true">Upcoming session</button><button type="button" class="wb" data-board="now" aria-pressed="false">Current session</button></span><span class="hint">Which days?</span>${BOARD_DAYS.map(([k, n]) => `<button type="button" class="day${p.days && !p.days.includes(k) ? ' off" title="Not listed for ' + DAY_NAME[k] + 's' : ''}" data-day="${k}" aria-pressed="false">${n}</button>`).join('')}${p.offers?.length ? `<span class="cls-row"><span class="hint">Which class? Optional.</span>${p.offers.map(o => `<button type="button" class="cl" data-class="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</span>` : ''}<a href="${link('board/', 1)}">See the roster</a></div></div>
+  ${l.relation === 'nearby' ? askSlot(p, 1, school) : ''}
   <div class="rev">${revHtml}</div>
   <p class="src">${checkedLine(p)} Sources: ${sourceLinks([...p.sources, ...(l.sources || [])], p, school)}${fix ? `<a href="${esc(fix)}">Suggest a correction</a>` : ''}</p>
 </article>`;
@@ -1739,12 +1740,14 @@ const SPOT_ICON = {
   checked: 'M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm-2 7v10h14V9H5zm5.8 8.2-3.3-3.3 1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4-5.7 5.7z',
 };
 const spotItem = (icon, label, value, cls = '') => value ? `<div class="spot-item${cls ? ' ' + cls : ''}"><span class="spot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="${SPOT_ICON[icon]}"/></svg></span><dt>${label}</dt><dd>${value}</dd></div>` : '';
-const spotlight = (title, items) => `<section class="section" id="snapshot" data-jump-to="Spotlight">
+// foot: a band across the bottom of the box, under the school labels (the program page's "Ask for pickup")
+const spotlight = (title, items, foot = '') => `<section class="section" id="snapshot" data-jump-to="Spotlight">
     <div class="spot">
       <div class="spot-head"><h2>${title}</h2><p>${T(`The basics, at a glance.`)}</p></div>
       <dl class="spot-grid">
         ${items.filter(Boolean).join('\n        ')}
-      </dl>
+      </dl>${foot ? `
+      <div class="spot-foot">${foot}</div>` : ''}
     </div>
   </section>`;
 function programPage(p) {
@@ -1841,7 +1844,7 @@ ${p.clubs.map(c => `      <article class="club">
     spotItem('spots', 'Spots', spaceSlot('p:' + p.id, D), 'spot-live'),
     spotItem('listing', 'Listing', claimedMark('p:' + p.id, D), 'spot-live'),
     spotItem('checked', 'Checked', longDate(checkedOn(p))),
-  ]);
+  ], camp ? '' : askSlot(p, D));
   const body = `<div data-program-page="${esc(p.id)}" style="display:contents">
   ${pageNav(jumpNav())}
   ${snapshot}
@@ -2697,7 +2700,8 @@ function privacyPage() {
     <li>${T(`You can name one co-parent, by email. Once they accept, your two accounts share every plan: the weeks, the days off, the summer, the kids list and the calendar, and either of you can change them from any device. Nothing else is shared: not your follows, emails, groups or listings. Either of you can end it at any time; the plans stay with the account that sent the invitation.`)}</li>
     <li>${T(`When an account is made, the person who runs this site gets an email with the account’s name and email address, and, for a program manager, the listing they claimed. Nothing about a child is in that email.`)}</li>
     <li>${T(`You can change the email address on your account, from your account page. We send a code to the new address to check that it’s yours. Once you type it in, you sign in with the new address, what you follow moves to it on the email list, a short note goes to the old address, and your other devices are signed out. The old address is no longer on your account, but it stays on our email list until it is unsubscribed: use the Unsubscribe link in any email, or ask us and we’ll remove it.`)}</li>${GROUPS.google ? `
-    <li>${T(`You can sign in with Google instead of an emailed code. Google’s button is loaded on the pages where you sign in, so Google can see that someone opened that page. If you use it, Google tells us your name and email address. We ask for nothing else and never see your Google password.`)}</li>` : ''}
+    <li>${T(`You can sign in with Google instead of an emailed code. Google’s button is loaded on the pages where you sign in, so Google can see that someone opened that page. If you use it, Google tells us your name and email address. We ask for nothing else and never see your Google password.`)}</li>
+    <li>${T(`If you ask a program to pick up from your school, the ask is kept with your account: which program, which school, the weekdays you ticked and the day you asked. Nothing about your child is in it. A co-parent you share plans with shares the ask. The program, if someone there has claimed its listing, sees how many families asked about each school, never who. When it answers, or adds your school, we email you once. You can stop an ask from your profile at any time, and deleting your account deletes it.`)}</li>` : ''}
     <li>${T(`If you keep your school in your profile, we store which school. If you keep your children’s grades or ages, we store the grades and ages and nothing about which child is which. An age you give a child on the summer planner is kept with your profile’s ages the same way. For a week in your profile, we store the child’s first name, the programs on their current and upcoming weeks, and the school each program was picked under, so the week can be put back on another device. Notes you type are not stored.`)}</li>
     <li>${T(`For a summer schedule in your profile, we store each child’s first name as you typed it and the camps picked for each week, so the summer is there on your other devices. The calendar’s title and photos are not stored. A summer in your profile can’t be shared with anyone except a co-parent you’ve linked (below), and it is deleted when you take it out of your profile or delete your account. The summer schedule section is hidden in session recordings, and analytics is told only that a summer was kept, never what is in it.`)}</li>
     <li>${T(`For a days-off plan in your profile, we store each child’s first name as you typed it, the place picked for each day school is closed, and which of those days you ticked as signed up. The calendar’s title and photos are not stored. The plan can’t be shared with anyone except a co-parent you’ve linked (below), and it is deleted when you take it out of your profile or delete your account. The planner is hidden in session recordings, and analytics is never told what is in a plan.`)}</li>
@@ -3552,6 +3556,25 @@ ${chartSection}
 // side, so it can be set up before it is public) or "on". PAS_PREMIUM overrides the setting for a test build.
 const premiumMode = v => v === true || v === 'on' ? 'on' : v === 'preview' ? 'preview' : 'off';
 const GROUPS = cfg.groups && cfg.contactEmail ? { premium: premiumMode(process.env.PAS_PREMIUM || cfg.groups.premium), photos: cfg.groups.photos === true || process.env.PAS_PHOTOS === '1', pilot: cfg.groups.pilot !== false, klaviyoList: cfg.groups.klaviyoList || '', google: /^[0-9a-z-]+\.apps\.googleusercontent\.com$/.test(cfg.groups.googleClientId || '') ? cfg.groups.googleClientId : '' } : null;
+// Asks (Phase 14, Part 1; docs/requests.md): "requests" under "groups" lists the kinds of ask that are on. Part 1 knows
+// one, "pickup": a parent asks a program to pick up from their school. Leave it out and nothing about asks is built,
+// and the server answers "off". "requestRules" holds the numbers that shape them (each a whole number, 1 or more).
+// "firstFollow": true adds one screen after "Finish your account" asking whether the new account wants its school's
+// dates by email. Both are off until Josh sets them.
+const REQUEST_KINDS = ['pickup'];
+const REQUESTS = (() => {
+  const want = GROUPS && !PREVIEW && Array.isArray(cfg.groups.requests) ? cfg.groups.requests : [];
+  const odd = want.filter(k => !REQUEST_KINDS.includes(k));
+  if (odd.length) console.log(`Note: site.config.json, groups.requests: ${odd.map(k => `"${k}"`).join(', ')} isn't a kind of ask this build knows (it knows ${REQUEST_KINDS.map(k => `"${k}"`).join(', ')}), so it is left off.`);
+  return REQUEST_KINDS.filter(k => want.includes(k));
+})();
+const PICKUP_ASKS = REQUESTS.includes('pickup');
+const REQUEST_RULES = (() => {
+  const d = { open: 12, tell: 3, others: 3, spaceDays: 14 }, r = (cfg.groups && cfg.groups.requestRules) || {};
+  for (const [k, v] of Object.entries(r)) if (k !== 'about' && (!(k in d) || !Number.isInteger(v) || v < 1)) { console.error(`\nsite.config.json: groups.requestRules.${k} must be one of ${Object.keys(d).join(', ')}, as a whole number of 1 or more\n`); process.exit(1); }
+  return Object.fromEntries(Object.keys(d).map(k => [k, Number.isInteger(r[k]) ? r[k] : d[k]]));
+})();
+const FIRST_FOLLOW = !!GROUPS && !PREVIEW && cfg.groups.firstFollow === true;
 // What a premium listing costs, and where it is paid for. The prices are whole dollars: "month" and "year" are what
 // is charged now, "laterMonth" and "laterYear" the regular price a founding price gives way to (leave them out and
 // nothing is said about a later price). "premiumPay" holds two Stripe Payment Links, made in Stripe by the owner: a
@@ -3852,7 +3875,7 @@ function planShow(kind, depth) {
     </div>
   </div>`;
 }
-const groupsAttrs = depth => `data-groups data-root="${link('', depth) === './' ? '' : link('', depth).replace(/index\.html$/, '')}" data-index="${PREVIEW ? 'index.html' : ''}" data-api="${PREVIEW ? '' : link('groups/api.php', depth)}"${GROUPS.klaviyoList && ALERTS?.klaviyoKey ? ` data-kl-key="${esc(ALERTS.klaviyoKey)}" data-kl-list="${esc(GROUPS.klaviyoList)}"` : ''}${ALERTS ? ` data-dates-key="${esc(ALERTS.klaviyoKey)}" data-dates-list="${esc(ALERTS.listId)}"` : ''}${GROUPS.google && !PREVIEW ? ` data-google="${esc(GROUPS.google)}"` : ''} data-pilot="${GROUPS.pilot ? 1 : 0}"${YEAR_PAGE && !PREVIEW ? ' data-year="1"' : ''}${KIDS && depth === 1 ? ` data-kids="${link('assets/kids-corner.js', depth)}${KIDS_V}" data-kids-data="${link('assets/kids-corner.json', depth)}${kidsDataV()}"` : ''}`;
+const groupsAttrs = depth => `data-groups data-root="${link('', depth) === './' ? '' : link('', depth).replace(/index\.html$/, '')}" data-index="${PREVIEW ? 'index.html' : ''}" data-api="${PREVIEW ? '' : link('groups/api.php', depth)}"${GROUPS.klaviyoList && ALERTS?.klaviyoKey ? ` data-kl-key="${esc(ALERTS.klaviyoKey)}" data-kl-list="${esc(GROUPS.klaviyoList)}"` : ''}${ALERTS ? ` data-dates-key="${esc(ALERTS.klaviyoKey)}" data-dates-list="${esc(ALERTS.listId)}"` : ''}${GROUPS.google && !PREVIEW ? ` data-google="${esc(GROUPS.google)}"` : ''} data-pilot="${GROUPS.pilot ? 1 : 0}"${YEAR_PAGE && !PREVIEW ? ' data-year="1"' : ''}${REQUESTS.length ? ` data-requests="${REQUESTS.join(',')}"` : ''}${FIRST_FOLLOW ? ' data-first-follow="1"' : ''}${KIDS && depth === 1 ? ` data-kids="${link('assets/kids-corner.js', depth)}${KIDS_V}" data-kids-data="${link('assets/kids-corner.json', depth)}${kidsDataV()}"` : ''}`;
 // ---------- directors: which listings can be claimed, and how ----------
 // Someone who runs a program claims its listing by signing in with an email address at the listing's own website
 // address. That is proof enough for a program with its own site ("match"). Where the address is shared by many
@@ -3922,6 +3945,15 @@ const photoSlot = key => GROUPS && !PREVIEW ? `${GROUPS.premium !== 'off' ? '<p 
 const premiumSlot = (key, name, depth) => GROUPS && !PREVIEW && GROUPS.premium !== 'off' ? `<div id="premium" class="pm" data-premium="${GROUPS.premium}" data-pm-key="${esc(key)}" data-pm-name="${esc(name)}" data-api="${link('groups/api.php', depth)}" hidden></div>` : '';
 // "Spots open", "Waitlist" or "Full", as the listing's own manager last said it. Empty until the page asks the server.
 const spaceSlot = (key, depth) => GROUPS && !PREVIEW ? `<span class="space-mark" data-space="${esc(key)}" data-api="${link('groups/api.php', depth)}" hidden></span>` : '';
+// "Ask for pickup from {School}" (Phase 14, Part 1; docs/requests.md). An empty slot that site.js fills in for the
+// school saved on this device, or, on a school's own page, for that school. It carries the schools the program already
+// picks up from or runs at, so those are never offered. The program page's slot also carries what the accounts script
+// needs to sign someone in where they are. Nothing at all while asks are off.
+const askSlot = (p, depth, school = null) => {
+  if (!PICKUP_ASKS || campOnly(p)) return '';
+  const serves = Object.entries(p.schools || {}).filter(([, l]) => l.relation === 'pickup' || l.relation === 'onsite').map(([sid]) => sid);
+  return `<div class="ask-pickup"${school ? '' : ' id="ask-pickup"'} data-ask="p:${esc(p.id)}" data-ask-name="${esc(fullName(p))}" data-ask-type="${esc(p.types[0])}" data-ask-serves="${esc(serves.join(','))}"${school ? ` data-ask-school="${esc(school.id)}" data-ask-school-name="${esc(school.shortName)}"` : ` ${groupsAttrs(depth)} data-accounts="${link('assets/groups.js', depth)}${GROUPS_V}" data-schools-src="${link('data/school-finder.json', depth)}"`} data-clarity-mask="true" hidden></div>`;
+};
 const claimedMark = (key, depth) => GROUPS && !PREVIEW ? `<span class="claimed-mark" data-claimed="${esc(key)}" data-api="${link('groups/api.php', depth)}" hidden><b>${T(`Claimed`)}</b> ${T(`by the people who run it`)}</span>` : '';
 // A strip of links to the parts of a long page. site.js fills it from every element with data-jump-to and an id.
 const jumpNav = () => `<nav class="jump" data-jump aria-label="On this page" hidden></nav>`;
@@ -4802,7 +4834,7 @@ function groupPage() {
 // The server side: one file, copied from src/server with the few settings it needs.
 function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
-  const conf = JSON.stringify({ siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH });
+  const conf = JSON.stringify({ siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES });
   const src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
   if (!src.includes(`'/*CONFIG*/'`)) throw new Error('src/server/groups-api.php has lost its /*CONFIG*/ marker');
   if (!src.includes('/*MAILER*/')) throw new Error('src/server/groups-api.php has lost its /*MAILER*/ marker');
@@ -5614,7 +5646,7 @@ function editStatsPhp() {
   <?php } ?>
   <p class="hint">“Ever” counts everything since accounts began, including accounts and groups that were later deleted. Sign-ins by method and profile saves have been counted since October 6, 2026. Days are Philadelphia days, and “last 7 days” includes today.</p>
 <?php } ?>
-  <p><a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
+  <p>${PICKUP_ASKS ? '<a class="btn" href="../requests/">Families asking</a> ' : ''}<a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
 </div>`;
   const page = layout({ title: 'Site numbers', description: 'Counts of accounts, shared weeks and groups.', pathName: 'edit/stats/', depth: 2, current: null, hero, body, noindex: true, quiet: true });
   const names = JSON.stringify(Object.fromEntries(schools.map(s => [s.id, s.shortName]))).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -5628,7 +5660,7 @@ $topListings = array(); $hitsSince = '';
 $file = dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
 $have = is_file($file);
 $tiles = array(); $bySchool = array(); $days = array(); $ever = array();
-$cols = array('account' => 'New accounts', 'account_parent' => 'New accounts: parents', 'account_manager' => 'New accounts: program managers', 'mgr_month' => 'Monthly emails to managers', 'mgr_review' => 'New-review emails to managers', 'mgr_follow' => 'New-follower emails to managers', 'mgr_ask' => 'Questions emailed to managers about their listing', 'mgr_stop' => 'Managers who turned those emails off', 'signin_email' => 'Sign-ins by email', 'signin_google' => 'Sign-ins with Google', 'week_saved' => 'Weeks kept', 'summer_saved' => 'Summers kept', 'daysoff_saved' => 'Days-off plans kept', 'school_saved' => 'Schools kept', 'grades_saved' => 'Grades kept', 'ages_saved' => 'Ages kept', 'kids_saved' => 'Kids kept', 'hood_saved' => 'Neighborhoods kept', 'phone_saved' => 'Phone numbers added for texts', 'follow' => 'Follows started', 'stop_one' => 'Listings stopped from an email', 'stop_all' => 'Everything stopped from an email', 'fav' => 'Favorites saved', 'share' => 'Weeks shared with one person', 'group' => 'Groups started', 'invite' => 'Invitations', 'join' => 'Invitations accepted', 'account_deleted' => 'Accounts deleted', 'email_changed' => 'Email addresses changed', 'claim' => 'Listings claimed', 'space_set' => 'Times a manager said whether there’s space', 'claim_pending' => 'Claims sent for approval', 'claim_mismatch' => 'Claims refused: address didn’t match', 'premium_ask' => 'Premium sign-ups', 'edit_proposed' => 'Changes proposed by program managers', 'photo_sent' => 'Photos sent by program managers', 'push_on' => 'Devices that turned notifications on', 'push_sent' => 'Notifications delivered', 'extra_sent' => 'Words and offer lines sent by program managers', 'ask' => 'Questions sent to programs');
+$cols = array('account' => 'New accounts', 'account_parent' => 'New accounts: parents', 'account_manager' => 'New accounts: program managers', 'mgr_month' => 'Monthly emails to managers', 'mgr_review' => 'New-review emails to managers', 'mgr_follow' => 'New-follower emails to managers', 'mgr_ask' => 'Questions emailed to managers about their listing', 'request' => 'Asks for pickup made', 'request_stop' => 'Asks stopped by the family', 'request_answer' => 'Answers to asks from managers', 'request_told' => 'Families told what became of an ask', 'mgr_request' => 'Emails to managers: three families asked', 'mgr_stop' => 'Managers who turned those emails off', 'signin_email' => 'Sign-ins by email', 'signin_google' => 'Sign-ins with Google', 'week_saved' => 'Weeks kept', 'summer_saved' => 'Summers kept', 'daysoff_saved' => 'Days-off plans kept', 'school_saved' => 'Schools kept', 'grades_saved' => 'Grades kept', 'ages_saved' => 'Ages kept', 'kids_saved' => 'Kids kept', 'hood_saved' => 'Neighborhoods kept', 'phone_saved' => 'Phone numbers added for texts', 'follow' => 'Follows started', 'stop_one' => 'Listings stopped from an email', 'stop_all' => 'Everything stopped from an email', 'fav' => 'Favorites saved', 'share' => 'Weeks shared with one person', 'group' => 'Groups started', 'invite' => 'Invitations', 'join' => 'Invitations accepted', 'account_deleted' => 'Accounts deleted', 'email_changed' => 'Email addresses changed', 'claim' => 'Listings claimed', 'space_set' => 'Times a manager said whether there’s space', 'claim_pending' => 'Claims sent for approval', 'claim_mismatch' => 'Claims refused: address didn’t match', 'premium_ask' => 'Premium sign-ups', 'edit_proposed' => 'Changes proposed by program managers', 'photo_sent' => 'Photos sent by program managers', 'push_on' => 'Devices that turned notifications on', 'push_sent' => 'Notifications delivered', 'extra_sent' => 'Words and offer lines sent by program managers', 'ask' => 'Questions sent to programs');
 if ($have) {
   try {
     $db = new PDO('sqlite:' . $file);
@@ -5666,6 +5698,12 @@ if ($have) {
   $tiles[] = array($n("SELECT COUNT(*) FROM users WHERE phone != '' AND phone_ok > 0"), 'people who agreed to texts', 'texts aren’t being sent yet');
   $tiles[] = array($n('SELECT COUNT(*) FROM follows WHERE live = 1'), 'follows', 'by ' . $n('SELECT COUNT(DISTINCT user_id) FROM follows WHERE live = 1') . ' people: ' . $n("SELECT COUNT(*) FROM follows WHERE live = 1 AND k LIKE 'p:%'") . ' programs, ' . $n("SELECT COUNT(*) FROM follows WHERE live = 1 AND k LIKE 'c:%'") . ' camps, ' . $n("SELECT COUNT(*) FROM follows WHERE live = 1 AND k LIKE 's:%'") . ' schools' . ', ' . $n("SELECT COUNT(*) FROM follows WHERE live = 1 AND k LIKE 'w:%'") . ' Sunday emails');
   $tiles[] = array($n('SELECT COUNT(*) FROM favs'), 'favorites saved', 'by ' . $n('SELECT COUNT(DISTINCT user_id) FROM favs') . ' people');
+  // Phase 14: the share of accounts that follow something (the first of the two numbers that say whether people come back)
+  $following = $n('SELECT COUNT(DISTINCT f.user_id) FROM follows f JOIN users u ON u.id = f.user_id WHERE f.live = 1');
+  $tiles[] = array($accounts ? (int) round(100 * $following / $accounts) : 0, 'percent of accounts follow something', $following . ' of ' . $accounts . ' accounts, the Sunday email included');${PICKUP_ASKS ? `
+  // Asks (Phase 14, Part 1): counts only, never who
+  $tiles[] = array($n("SELECT COUNT(*) FROM requests WHERE state = 'open'"), 'asks for pickup waiting', 'from ' . $n("SELECT COUNT(DISTINCT home) FROM requests WHERE state = 'open'") . ' households, at ' . $n("SELECT COUNT(DISTINCT listing) FROM requests WHERE state = 'open'") . ' listings; ' . $n("SELECT COUNT(DISTINCT r.listing) FROM requests r WHERE r.state = 'open' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')") . ' of those nobody has claimed (see Families asking)');
+  $tiles[] = array($n("SELECT COUNT(*) FROM requests WHERE state = 'answered'"), 'asks answered', $n("SELECT COUNT(*) FROM requests WHERE state = 'stopped'") . ' stopped by the family');` : ''}
   $tiles[] = array($n('SELECT COUNT(*) FROM weeks'), 'weeks kept in profiles', 'by ' . $n('SELECT COUNT(DISTINCT user_id) FROM weeks') . ' people');
   $tiles[] = array($n('SELECT COUNT(*) FROM grp WHERE solo = 1 AND expires > ?', array($t)), 'weeks shared with one person or more', $n('SELECT COUNT(*) FROM members m JOIN grp g ON g.id = m.group_id WHERE g.solo = 1 AND m.role != ?', array('owner')) . ' people have opened one');
   $tiles[] = array($n('SELECT COUNT(*) FROM grp WHERE solo = 0 AND expires > ?', array($t)), 'groups', $n("SELECT COUNT(*) FROM (SELECT g.id FROM grp g JOIN members m ON m.group_id = g.id WHERE g.solo = 0 AND m.status = 'approved' GROUP BY g.id HAVING COUNT(*) >= 2)") . ' have two or more adults; the biggest has ' . $n("SELECT COALESCE(MAX(c), 0) FROM (SELECT COUNT(*) AS c FROM members m JOIN grp g ON g.id = m.group_id WHERE g.solo = 0 AND m.status = 'approved' GROUP BY m.group_id)"));
@@ -5710,10 +5748,82 @@ $sum = function ($key, $span) use (&$days, &$ever) {
 ${page}`;
 }
 
+// Families' asks, for the owner (Phase 14, Part 1; docs/requests.md): every listing with open asks, by school, claimed
+// or not, newest first, with the program's public contact address from the data and a line to copy into the outreach
+// sheet. Behind the same sign-in as the numbers page. It sends nothing, and never shows who asked: counts and days only.
+function editRequestsPhp() {
+  const hero = `    <h1>Families asking</h1>
+    <p class="lede">Every listing families have asked for pickup from their school, by school, newest first. Counts only: nobody who asked is named here, and nothing on this page sends anything.</p>`;
+  const body = `<div class="prose stats">
+<?php if (!$on) { ?>
+  <div class="panel"><p>Asks are switched off: <code>"requests"</code> under <code>"groups"</code> in site.config.json doesn’t list <code>pickup</code>.</p></div>
+<?php } elseif (!$rows) { ?>
+  <div class="panel"><p>No family is waiting on an answer right now.</p></div>
+<?php } else { ?>
+  <p class="hint"><?php echo number_format($families); ?> open <?php echo $families === 1 ? 'ask' : 'asks'; ?> at <?php echo number_format(count($rows)); ?> <?php echo count($rows) === 1 ? 'listing' : 'listings'; ?>, <?php echo number_format($unclaimed); ?> of them nobody has claimed. A claimed listing’s managers see its asks on their own page and answer there.</p>
+  <?php foreach ($rows as $key => $r) { ?>
+  <section class="panel req-row">
+    <h2><?php echo htmlspecialchars($r['name'], ENT_QUOTES, 'UTF-8'); ?> <span class="hint"><?php echo $r['claimed'] ? '(claimed)' : '(not claimed)'; ?></span></h2>
+    <p class="hint"><?php if ($r['email'] !== '') { ?>Its website lists <a href="mailto:<?php echo htmlspecialchars($r['email'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($r['email'], ENT_QUOTES, 'UTF-8'); ?></a>. <?php } else { ?>Its website lists no email address. <?php } ?><a href="<?php echo htmlspecialchars($r['url'], ENT_QUOTES, 'UTF-8'); ?>">The listing</a></p>
+    <ul class="req-schools">
+    <?php foreach ($r['schools'] as $sc) { ?><li><b><?php echo htmlspecialchars($sc['name'], ENT_QUOTES, 'UTF-8'); ?></b>: <?php echo number_format($sc['n']); ?> <?php echo $sc['n'] === 1 ? 'family' : 'families'; ?>, newest <?php echo htmlspecialchars($sc['newest'], ENT_QUOTES, 'UTF-8'); ?><?php if (!$r['claimed']) { ?> <button type="button" class="btn" data-copy="<?php echo htmlspecialchars($sc['line'], ENT_QUOTES, 'UTF-8'); ?>">Copy for the outreach sheet</button><?php } ?></li><?php } ?>
+    </ul>
+  </section>
+  <?php } ?>
+  <p class="hint" data-copy-said aria-live="polite"></p>
+<?php } ?>
+  <p><a class="btn" href="../stats/">Site numbers</a> <a class="btn" href="../">Back to editing</a></p>
+</div>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('[data-copy]') : null; if (!b) return;
+  var said = document.querySelector('[data-copy-said]'), text = b.getAttribute('data-copy');
+  var done = function (m) { if (said) said.textContent = m; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done('Copied: ' + text); }, function () { done('Couldn’t copy here. The line is: ' + text); });
+  else done('Couldn’t copy here. The line is: ' + text);
+});
+</script>`;
+  const page = layout({ title: 'Families asking', description: 'Asks from families, by listing and school.', pathName: 'edit/requests/', depth: 2, current: null, hero, body, noindex: true, quiet: true });
+  const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const names = Object.fromEntries(schools.map(s => [s.id, s.shortName]));
+  const lst = Object.fromEntries([...testListings, ...programs].map(p => [`p:${p.id}`, [fullName(p), /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(p.email || '') ? p.email : '', `${cfg.siteUrl}/${programPath(p)}`]]));
+  return `<?php
+// The owner's page of families' asks. Generated by build.mjs; edit it there.
+${editAuthPhp()}
+if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+$SCHOOLS = json_decode('${php(names)}', true);
+$LISTINGS = json_decode('${php(lst)}', true);
+$on = ${PICKUP_ASKS ? 'true' : 'false'};
+$rows = array(); $families = 0; $unclaimed = 0;
+$file = dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
+if ($on && is_file($file)) {
+  try {
+    $db = new PDO('sqlite:' . $file);
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $db->exec('PRAGMA busy_timeout=3000');
+    $claimed = array(); foreach ($db->query("SELECT DISTINCT listing FROM claims WHERE status = 'ok'") as $c) $claimed[$c['listing']] = true;
+    foreach ($db->query("SELECT listing, school, COUNT(*) AS n, MAX(made) AS newest FROM requests WHERE state = 'open' AND kind = 'pickup' GROUP BY listing, school") as $q) {
+      $key = (string) $q['listing'];
+      if (!isset($LISTINGS[$key])) continue;   // a listing no longer on the site
+      if (!isset($rows[$key])) $rows[$key] = array('name' => $LISTINGS[$key][0], 'email' => $LISTINGS[$key][1], 'url' => $LISTINGS[$key][2], 'claimed' => isset($claimed[$key]), 'newest' => '', 'schools' => array());
+      $n = (int) $q['n']; $sn = isset($SCHOOLS[$q['school']]) ? $SCHOOLS[$q['school']] : (string) $q['school'];
+      $d = DateTime::createFromFormat('!Y-m-d', (string) $q['newest']);
+      $rows[$key]['schools'][] = array('name' => $sn, 'n' => $n, 'newest' => $d ? $d->format('M j') : (string) $q['newest'], 'line' => $n . ($n === 1 ? ' family at ' . $sn . ' has asked' : ' families at ' . $sn . ' have asked') . ' whether you pick up there');
+      if ((string) $q['newest'] > $rows[$key]['newest']) $rows[$key]['newest'] = (string) $q['newest'];
+      $families += $n;
+    }
+  } catch (Exception $e) { $rows = array(); /* a database from before asks existed */ }
+}
+foreach ($rows as $key => $r) { usort($rows[$key]['schools'], function ($a, $b) { return $b['n'] <=> $a['n'] ?: strcmp($a['name'], $b['name']); }); if (!$r['claimed']) $unclaimed++; }
+uasort($rows, function ($a, $b) { return strcmp($b['newest'], $a['newest']) ?: strcmp($a['name'], $b['name']); });
+?>
+${page}`;
+}
+
 // The site's own emails, each rendered once with sample values so their sentences can be edited like a page's.
 // Sentences come from __T("…") in src/server/groups-api.php (see phpCopy); {words} show the sample here and are
 // filled in for real when an email is sent.
-const EMAIL_SAMPLE = { site: cfg.siteName, subject: 'About what you sent to ' + cfg.siteName + ': Maple Street Arts Club', outcome: 'Not added (not-a-program)', code: '123 456', minutes: '20', name: 'Sam Rivera', from: 'Sam Rivera (sam@example.com)', first: 'Sam', email: 'you@example.com', contact: cfg.contactEmail || 'contact@example.com', times: '120 times', before: '96', address: 'you@example.com', newAddress: 'new@example.com', group: 'Tuesday crew', listing: 'Maple Street Arts Club', program: 'Maple Street Arts Club', count: '3', n: '3', question: 'Is the Thursday clinic still 3:30 to 5:30?', days: '7', numbers: 'Opened 120 times, 14 clicks to your sign-up page, on 9 plans.', todo: 'Mark whether there’s space.', more: '1', school: 'Nebinger', programs: '3 programs are', what: 'Maple Street Arts Club', pr: '41', title: 'Weekly queue, 30 Nov', undo: '44', list: '2 run pull requests, 1 claim', mode: 'shadow', parents: '4', managers: '1', week: '19', run: 'Five schools a day', when: 'Mon Nov 30, 6:12 am', day: 'Monday, November 30', why: 'github 502', prs: '9', files: '12', tokens: '1,840,000', emails: '212',
+const EMAIL_SAMPLE = { made: 'Dec 22', m: '2', families: '3 families', site: cfg.siteName, subject: 'About what you sent to ' + cfg.siteName + ': Maple Street Arts Club', outcome: 'Not added (not-a-program)', code: '123 456', minutes: '20', name: 'Sam Rivera', from: 'Sam Rivera (sam@example.com)', first: 'Sam', email: 'you@example.com', contact: cfg.contactEmail || 'contact@example.com', times: '120 times', before: '96', address: 'you@example.com', newAddress: 'new@example.com', group: 'Tuesday crew', listing: 'Maple Street Arts Club', program: 'Maple Street Arts Club', count: '3', n: '3', question: 'Is the Thursday clinic still 3:30 to 5:30?', days: '7', numbers: 'Opened 120 times, 14 clicks to your sign-up page, on 9 plans.', todo: 'Mark whether there’s space.', more: '1', school: 'Nebinger', programs: '3 programs are', what: 'Maple Street Arts Club', pr: '41', title: 'Weekly queue, 30 Nov', undo: '44', list: '2 run pull requests, 1 claim', mode: 'shadow', parents: '4', managers: '1', week: '19', run: 'Five schools a day', when: 'Mon Nov 30, 6:12 am', day: 'Monday, November 30', why: 'github 502', prs: '9', files: '12', tokens: '1,840,000', emails: '212',
   // the mailbox's replies and the outreach sender's emails (scaling plan, Phase 5)
   org: 'Maple Street Arts Club', link: (cfg.siteUrl || '') + '/programs/maple-street-arts-club/', domain: 'maplestreetarts.org', signature: cfg.siteName, postal: 'PO Box 100, Philadelphia, PA 19103', managers: (cfg.siteUrl || '') + '/managers/', held: '1', sent: '28', cap: '30', replied: '3', optout: '1', bounced: '0' };
 function editEmailsPage() {
@@ -5748,7 +5858,7 @@ function editPage() {
     <p id="edit-state-text">Turn it on and a bar appears at the bottom of every page.</p>
     <div class="actions"><button type="button" class="btn primary big needs-js" id="edit-start">Start editing</button><button type="button" class="btn needs-js" id="edit-stop" hidden>Stop editing</button></div>
     <noscript><p>Editing needs JavaScript turned on.</p></noscript>
-  </div>${GATED ? `\n  <?php if (edit_admin() !== '') { ?><p class="hint" id="edit-admin">You’re here through your account, <?php echo htmlspecialchars(edit_admin(), ENT_QUOTES, 'UTF-8'); ?>, which is a site admin. <a href="../account/#sign-out">Sign out of your account</a> to close these pages. Anyone who can read that address’s inbox can sign in as you, so keep 2-step verification on for it.</p><?php } elseif (edit_editor() !== null) { ?><p class="hint" id="edit-editor">You’re here through your account, <?php echo htmlspecialchars(edit_editor()['email'], ENT_QUOTES, 'UTF-8'); ?>, which is on the editors list as <?php echo htmlspecialchars(edit_editor()['name'], ENT_QUOTES, 'UTF-8'); ?>. <a href="../account/#sign-out">Sign out of your account</a> to close these pages.</p><?php } else { ?><p class="hint">You’re signed in on this device for 30 days. <a href="?out=1">Sign out</a></p><?php } ?>` : ''}${GATED && GROUPS ? '\n  <p><a class="btn primary" href="needs/">Needs you: everything waiting for your say</a> <a class="btn" href="autopilot/">What the autopilot merged</a></p>\n  <p><a class="btn" href="stats/">Site numbers: accounts, shared weeks and groups</a> <a class="btn" href="claims/">Claims and proposed changes</a></p>' : ''}
+  </div>${GATED ? `\n  <?php if (edit_admin() !== '') { ?><p class="hint" id="edit-admin">You’re here through your account, <?php echo htmlspecialchars(edit_admin(), ENT_QUOTES, 'UTF-8'); ?>, which is a site admin. <a href="../account/#sign-out">Sign out of your account</a> to close these pages. Anyone who can read that address’s inbox can sign in as you, so keep 2-step verification on for it.</p><?php } elseif (edit_editor() !== null) { ?><p class="hint" id="edit-editor">You’re here through your account, <?php echo htmlspecialchars(edit_editor()['email'], ENT_QUOTES, 'UTF-8'); ?>, which is on the editors list as <?php echo htmlspecialchars(edit_editor()['name'], ENT_QUOTES, 'UTF-8'); ?>. <a href="../account/#sign-out">Sign out of your account</a> to close these pages.</p><?php } else { ?><p class="hint">You’re signed in on this device for 30 days. <a href="?out=1">Sign out</a></p><?php } ?>` : ''}${GATED && GROUPS ? '\n  <p><a class="btn primary" href="needs/">Needs you: everything waiting for your say</a> <a class="btn" href="autopilot/">What the autopilot merged</a></p>\n  <p><a class="btn" href="stats/">Site numbers: accounts, shared weeks and groups</a> <a class="btn" href="claims/">Claims and proposed changes</a>' + (PICKUP_ASKS ? ' <a class="btn" href="requests/">Families asking: pickup asks by listing</a>' : '') + '</p>' : ''}
   <h2>How it works</h2>
   <ol>
     <li>Click any text with a dotted outline and type. Text you’ve changed turns yellow. To take a sentence off the page, click it and choose “Remove this sentence” in the bar.</li>
@@ -7335,6 +7445,7 @@ write('review/thanks/index.html', reviewThanksPage());
 write('review-policy/index.html', reviewPolicyPage());
 if (GATED) write('edit/index.php', editIndexPhp()); else write('edit/index.html', editPage());
 if (GATED && GROUPS) write('edit/stats/index.php', editStatsPhp());
+if (GATED && GROUPS) write('edit/requests/index.php', editRequestsPhp());
 if (GATED && GROUPS) write('edit/claims/index.php', editClaimsPhp());
 if (GATED) write('edit/queue/index.php', editQueuePhp());
 if (GATED && GROUPS) write('edit/needs/index.php', editNeedsPhp());

@@ -18,6 +18,9 @@
 //   a proposed edit - what a claimed listing's director asked to have changed. The site's owner reads and applies it.
 //   a listing photo - one picture a director sent for a listing they claimed, with a line describing it. It is kept
 //                    outside the public folder and shown on the listing only after the site's owner approves it.
+//   an ask         - a family asking a listing for something (pickup from their school): the listing, the school, the
+//                    weekdays they picked from a list, and the day. Choices only: nothing typed, nothing about a child.
+//                    The listing's managers see how many asked, never who.
 // Everything lives in one small database file kept outside the public folder. Nothing here is ever written into a page:
 // a group is only sent, as data, to a signed-in member the owner has approved.
 //
@@ -53,7 +56,7 @@ const MAX_CLAIMS = 12;      // listings one account can claim
 const MAX_CLAIMANTS = 5;    // accounts that can hold a claim on one listing
 const CLAIM_CODE_HOURS = 2;   // how long a code sent to a listing's own address works
 const SPACE_DAYS = 30;      // how long "spots open", "waitlist" or "full" stays up before the manager has to say it again
-const HIT_KINDS = array('view', 'site', 'signup', 'email', 'plan', 'ask');   // what is counted for a listing, a number a day ("ask" only by the server, when a question is sent)
+const HIT_KINDS = array('view', 'site', 'signup', 'email', 'plan', 'ask', 'request');   // what is counted for a listing, a number a day ("ask" and "request" only by the server, when a question is sent or a family asks for pickup)
 const PUSH_SUBS = 8;         // devices one account can get notifications on
 const PUSH_WINDOW = array('07:50', '11:50');   // Philadelphia time: when the day's notifications go out, the same hours as the emails
 const PUSH_A_RUN = 400;     // notifications sent in one go before the rest wait for the next
@@ -224,6 +227,12 @@ function db(): PDO {
     if (!in_array('fields', $ecols, true)) $db->exec("ALTER TABLE edits ADD COLUMN fields TEXT NOT NULL DEFAULT ''");
     if (!in_array('sum', $ecols, true)) $db->exec("ALTER TABLE edits ADD COLUMN sum TEXT NOT NULL DEFAULT ''");
     if (!in_array('pr', $ecols, true)) $db->exec("ALTER TABLE edits ADD COLUMN pr INTEGER NOT NULL DEFAULT 0");
+    // Asks (Phase 14, Part 1): a family asks a listing for something, pickup from their school to begin with. A choice
+    // from lists, never typed words: see "asks" below. One row for each household, listing, kind and school.
+    $db->exec("CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY, home INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, user_id INTEGER REFERENCES users(id) ON DELETE SET NULL, listing TEXT NOT NULL, kind TEXT NOT NULL, school TEXT NOT NULL DEFAULT '', days TEXT NOT NULL DEFAULT '', state TEXT NOT NULL DEFAULT 'open', made TEXT NOT NULL, told TEXT NOT NULL DEFAULT '', UNIQUE (home, listing, kind, school))");
+    $db->exec('CREATE INDEX IF NOT EXISTS requests_listing ON requests (listing, kind, state)');
+    // A listing's fixed answer to the asks for one school: "looking" (we're looking into it) or "no" (not this year).
+    $db->exec("CREATE TABLE IF NOT EXISTS request_answers (listing TEXT NOT NULL, kind TEXT NOT NULL, school TEXT NOT NULL DEFAULT '', answer TEXT NOT NULL, user_id INTEGER REFERENCES users(id) ON DELETE SET NULL, day TEXT NOT NULL, PRIMARY KEY (listing, kind, school))");
     if (!$hadTally) {   // start the daily counts from what is already here
       $day = "strftime('%Y-%m-%d', created, 'unixepoch', '-4 hours')";
       $db->exec("INSERT OR IGNORE INTO tally (k, day, n) SELECT 'account', $day, COUNT(*) FROM users GROUP BY 2");
@@ -1145,7 +1154,7 @@ function profile_out(array $u): array {
   $h = home_id($u); $hh = household($u);
   $weeks = array();
   foreach (q('SELECT * FROM weeks WHERE user_id = ? ORDER BY id', array($h)) as $w) $weeks[] = week_out($w) + array('shares' => week_shares((int) $w['id'], $hh));
-  return array('school' => $u['school'], 'hood' => isset($u['hood']) ? (string) $u['hood'] : '', 'grades' => grade_list(isset($u['grades']) ? (string) $u['grades'] : ''), 'ages' => grade_list(isset($u['ages']) ? (string) $u['ages'] : ''), 'kids' => kids_list(home_user($u)), 'weeks' => $weeks, 'summer' => summer_out($h), 'daysoff' => daysoff_out($h), 'favorites' => passport_favs($h)) + marks_out((int) $u['id']);
+  return array('school' => $u['school'], 'hood' => isset($u['hood']) ? (string) $u['hood'] : '', 'grades' => grade_list(isset($u['grades']) ? (string) $u['grades'] : ''), 'ages' => grade_list(isset($u['ages']) ? (string) $u['ages'] : ''), 'kids' => kids_list(home_user($u)), 'weeks' => $weeks, 'summer' => summer_out($h), 'daysoff' => daysoff_out($h), 'favorites' => passport_favs($h)) + (request_on() ? array('requests' => requests_out($u)) : array()) + marks_out((int) $u['id']);
 }
 function kid_out(array $k, bool $mine): array {
   return array('id' => (int) $k['id'], 'name' => unseal($k['name']), 'now' => json_decode(unseal($k['now_json']), true), 'next' => json_decode(unseal($k['next_json']), true), 'mine' => $mine);
@@ -1679,6 +1688,8 @@ function claim_out(array $c): array {
   return array('fields' => $fields, 'listing' => $c['listing'], 'asked' => $asked ? array('plan' => $asked['plan'], 't' => (int) $asked['created']) : null, 'name' => isset($l[$c['listing']]) ? $l[$c['listing']]['n'] : 'A listing no longer on the site', 'status' => $c['status'], 'via' => isset($c['via']) ? (string) $c['via'] : '', 'gone' => !isset($l[$c['listing']]), 'edits' => $edits,
     'photo' => $ph ? array('status' => $ph['status'], 'alt' => $ph['alt']) : null, 'photoLive' => $live ? (int) $live['id'] : 0, 'space' => space_of($c['listing']),
     'stats' => $c['status'] === 'ok' && isset($l[$c['listing']]) ? stats_of($c['listing']) : null,
+    // "Families asking" (Phase 14): the open asks by school, and the answer given; null while asks are off
+    'requests' => $c['status'] === 'ok' && isset($l[$c['listing']]) && request_on() && $c['listing'][0] === 'p' ? requests_for_listing($c['listing'], is_premium($c['listing'])) : null,
     'premium' => $c['status'] === 'ok' && isset($l[$c['listing']]) && is_premium($c['listing']) ? premium_out($c['listing']) : null);
 }
 // What a listing's manager last said about space, while it is fresh and someone still holds the claim.
@@ -1854,6 +1865,195 @@ function tell_owner(string $subject, string $text, string $where = 'claims', str
   if (empty($CFG['from'])) return;
   send_mail($CFG['from'], '[' . $CFG['siteName'] . '] ' . $subject, $text, email_html($subject, '<p style="margin:0;white-space:pre-line">' . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . '</p>', $where === 'stats' ? 'See the numbers' : 'Open the review page', $CFG['siteUrl'] . ($where === 'stats' ? '/edit/stats/' : '/edit/claims/'), 'You get this because you run ' . $CFG['siteName'] . '.'), '', $kind);
 }
+
+// ---------- asks: a family asks a listing for something (Phase 14, Part 1) ----------
+// A parent taps "Ask for pickup from Nebinger" on a program that doesn't pick up there yet. The ask holds choices, never
+// typed words: the listing, the kind, a school from the site's own list and, for pickup, weekdays from a list. It is the
+// household's (home_id(), so two co-parents share one ask), one row for each household, listing, kind and school.
+//   state  'open' (waiting), 'answered' (the listing now does it, or said it can't this year, and the household was
+//          told) or 'stopped' (the family took it back)
+//   made   the New York day it was asked; told: the day the household was last told something about it, or ''
+// The listing's managers see how many households asked, by school, and never who (claim_out). They answer with one of
+// two fixed words (request_answers: "looking", "no") or by adding the school to the listing; the morning job tells the
+// household (requests_run). Asks at a listing nobody has claimed wait for the owner on /edit/requests/, and nothing is
+// emailed about them. Nothing here goes to Klaviyo or to analytics. "requests" under "groups" in site.config.json lists
+// the kinds that are on; with none, every route below answers "off" and nothing about asks shows anywhere.
+const REQUEST_KINDS = array('pickup');   // what can be asked for; spots and space (Part 3) and a tax ID (Part 5) join later
+const REQUEST_ANSWERS = array('looking', 'no');
+const REQUEST_DAYS = array('mon', 'tue', 'wed', 'thu', 'fri');
+const REQUEST_TELL_A_RUN = 300;   // households told in one morning run before the rest wait for the next
+function request_on(string $kind = ''): bool {
+  global $CFG;
+  $on = isset($CFG['requests']) && is_array($CFG['requests']) ? array_values(array_intersect(REQUEST_KINDS, $CFG['requests'])) : array();
+  return $kind === '' ? count($on) > 0 : in_array($kind, $on, true);
+}
+// The numbers that shape asks ("requestRules" under "groups"): open, the most open asks a household can have; tell, the
+// count at one school that sends a listing's managers one email; others, how many other households must have asked
+// before an asker is told "you and 3 other families"; spaceDays, for Part 3.
+function request_rule(string $k): int {
+  global $CFG;
+  $d = array('open' => 12, 'tell' => 3, 'others' => 3, 'spaceDays' => 14);
+  $v = isset($CFG['requestRules'][$k]) ? (int) $CFG['requestRules'][$k] : (isset($d[$k]) ? $d[$k] : 1);
+  return max(1, $v);
+}
+// How the built listing has a school (onsite, pickup, nearby or ''), from the fields the build hands over (f.schools).
+// $over stands in for a newer build in the tests: listing => school => relation.
+function request_serves(string $key, string $school, array $over = array()): string {
+  if (isset($over[$key]) && is_array($over[$key]) && isset($over[$key][$school])) return (string) $over[$key][$school];
+  $l = listings();
+  return isset($l[$key]['f']['schools'][$school]) ? (string) $l[$key]['f']['schools'][$school] : '';
+}
+// The household an account plans with. sign_in() hands over a row without "home", so it is read here when missing.
+function request_home(array $u): int {
+  if (!array_key_exists('home', $u)) $u['home'] = (int) val('SELECT home FROM users WHERE id = ?', array($u['id']));
+  return home_id($u);
+}
+// Weekdays from the list, in weekday order, as "mon,wed"; '' for any day.
+function request_days($raw): string {
+  if (!is_array($raw)) return '';
+  $got = array(); foreach (REQUEST_DAYS as $d) if (in_array($d, $raw, true)) $got[] = $d;
+  return count($got) === count(REQUEST_DAYS) ? '' : implode(',', $got);
+}
+function request_answer_of(string $key, string $kind, string $school): ?array {
+  $a = row('SELECT answer, day FROM request_answers WHERE listing = ? AND kind = ? AND school = ?', array($key, $kind, $school));
+  return $a ? array('a' => (string) $a['answer'], 'day' => (string) $a['day']) : null;
+}
+// One ask as the asker's own pages see it. "others" is how many other households have an open ask for the same thing,
+// and only once it reaches the rule: below that it is 0, so nobody can count a small handful.
+function request_view(array $r): array {
+  $names = school_names(); $key = (string) $r['listing']; $kind = (string) $r['kind']; $school = (string) $r['school'];
+  $others = 0;
+  if ($r['state'] === 'open') {
+    $n = (int) val("SELECT COUNT(*) FROM requests WHERE listing = ? AND kind = ? AND school = ? AND state = 'open' AND home != ?", array($key, $kind, $school, (int) $r['home']));
+    if ($n >= request_rule('others')) $others = $n;
+  }
+  $rel = request_serves($key, $school);
+  return array('listing' => $key, 'n' => listing_plain($key), 'kind' => $kind, 'school' => $school, 'sn' => isset($names[$school]) ? $names[$school] : $school,
+    'days' => (string) $r['days'] === '' ? array() : explode(',', (string) $r['days']), 'state' => (string) $r['state'], 'made' => (string) $r['made'],
+    'others' => $others, 'served' => $rel === 'pickup' || $rel === 'onsite', 'answer' => request_answer_of($key, $kind, $school));
+}
+// Make an ask, or say why not: array(true, view) or array(false, error code, message). Used by the route and by
+// sign_in() (an ask started signed out), which must never fail a sign-in because of it.
+function request_make(array $u, string $kind, string $key, string $school, $days): array {
+  if (!request_on($kind)) return array(false, 'off', 'Asking isn’t available right now.');
+  $l = listings();
+  if ($kind === 'pickup') {
+    if (!preg_match('~^p:[a-z0-9-]{1,80}$~', $key) || !isset($l[$key]['f']) || !is_array($l[$key]['f'])) return array(false, 'listing', 'That isn’t a program on the site.');
+    if (!isset(school_names()[$school])) return array(false, 'school', 'Pick a school from the list.');
+    $rel = request_serves($key, $school);
+    if ($rel === 'pickup' || $rel === 'onsite') return array(false, 'served', 'It already picks up from that school, or runs there.');
+    $d = request_days($days);
+  } else return array(false, 'off', 'Asking isn’t available right now.');
+  $home = request_home($u);
+  $had = row('SELECT * FROM requests WHERE home = ? AND listing = ? AND kind = ? AND school = ?', array($home, $key, $kind, $school));
+  if ($had && $had['state'] === 'open') return array(false, 'already', 'Your household has already asked. You’ll hear when it answers.');
+  if ((int) val("SELECT COUNT(*) FROM requests WHERE home = ? AND state = 'open'", array($home)) >= request_rule('open')) return array(false, 'limit', 'That’s the most asks one household can have waiting (' . request_rule('open') . '). Stop one on your profile first.');
+  if (too_many('req:' . $u['id'], 20, 86400)) return array(false, 'slow', 'That’s a lot of asks for one day. Try again tomorrow.');
+  note('req:' . $u['id']);
+  $today = today_ny();
+  if ($had) q("UPDATE requests SET user_id = ?, days = ?, state = 'open', made = ?, told = '' WHERE id = ?", array($u['id'], $d, $today, $had['id']));   // stopped, or answered "not this year": asked again
+  else q("INSERT INTO requests (home, user_id, listing, kind, school, days, state, made, told) VALUES (?, ?, ?, ?, ?, ?, 'open', ?, '')", array($home, $u['id'], $key, $kind, $school, $d, $today));
+  // one more for the listing's numbers ("request"), as a question is counted: not from the people who hold it
+  if (!holds($u, $key)) q('INSERT INTO hits (listing, k, day, n) VALUES (?, ?, ?, 1) ON CONFLICT(listing, k, day) DO UPDATE SET n = n + 1', array($key, 'request', $today));
+  bump('request');
+  return array(true, request_view(row('SELECT * FROM requests WHERE home = ? AND listing = ? AND kind = ? AND school = ?', array($home, $key, $kind, $school))));
+}
+// The household's own asks, open and answered, newest first: the profile's "What you've asked for" and the buttons.
+function requests_out(array $u): array {
+  if (!request_on()) return array();
+  $out = array();
+  foreach (q("SELECT * FROM requests WHERE home = ? AND state != 'stopped' ORDER BY made DESC, id DESC LIMIT 40", array(request_home($u))) as $r) if (in_array($r['kind'], REQUEST_KINDS, true)) $out[] = request_view($r);
+  return $out;
+}
+// What a listing's managers see: for each kind and school, how many households have an open ask, and the answer they
+// gave. A premium listing also sees which days were asked for. Counts, never who.
+function requests_for_listing(string $key, bool $premium): array {
+  $names = school_names(); $rows = array();
+  foreach (q("SELECT kind, school, days FROM requests WHERE listing = ? AND state = 'open'", array($key)) as $r) {
+    if (!request_on((string) $r['kind'])) continue;
+    $id = $r['kind'] . '|' . $r['school'];
+    if (!isset($rows[$id])) $rows[$id] = array('kind' => (string) $r['kind'], 'school' => (string) $r['school'], 'n' => 0, 'days' => array());
+    $rows[$id]['n']++;
+    if ($premium) foreach ((string) $r['days'] === '' ? array('any') : explode(',', (string) $r['days']) as $d) $rows[$id]['days'][$d] = (isset($rows[$id]['days'][$d]) ? $rows[$id]['days'][$d] : 0) + 1;   // "any": no day ticked
+  }
+  foreach (q('SELECT kind, school FROM request_answers WHERE listing = ?', array($key)) as $a) {   // a school answered, with nobody waiting now
+    $id = $a['kind'] . '|' . $a['school'];
+    if (!isset($rows[$id]) && request_on((string) $a['kind'])) $rows[$id] = array('kind' => (string) $a['kind'], 'school' => (string) $a['school'], 'n' => 0, 'days' => array());
+  }
+  $out = array();
+  foreach ($rows as $x) {
+    if (request_serves($key, $x['school']) === 'pickup' || request_serves($key, $x['school']) === 'onsite') continue;   // answered by the listing itself
+    $x['sn'] = isset($names[$x['school']]) ? $names[$x['school']] : $x['school'];
+    $x['answer'] = request_answer_of($key, $x['kind'], $x['school']);
+    if (!$premium) unset($x['days']); else $x['days'] = (object) $x['days'];
+    $out[] = $x;
+  }
+  usort($out, function ($a, $b) { return $b['n'] <=> $a['n'] ?: strcasecmp($a['sn'], $b['sn']); });
+  return $out;
+}
+// Tell the household what became of its ask: one email, by the site's own mailer (never Klaviyo), to the adult who
+// asked, and one notification to their devices. $what: 'served' (it picks up there now), 'no' or 'looking'.
+function requests_tell(array $r, string $what): bool {
+  global $CFG;
+  $uid = $r['user_id'] !== null ? (int) $r['user_id'] : (int) $r['home'];
+  $to = row('SELECT id, email, first FROM users WHERE id = ?', array($uid));
+  if (!$to) $to = row('SELECT id, email, first FROM users WHERE id = ?', array((int) $r['home']));
+  if (!$to) return false;
+  $names = school_names(); $key = (string) $r['listing'];
+  $made = DateTime::createFromFormat('!Y-m-d', (string) $r['made'], new DateTimeZone('America/New_York'));
+  $v = array('site' => $CFG['siteName'], 'first' => (string) $to['first'], 'listing' => listing_plain($key), 'school' => isset($names[$r['school']]) ? $names[$r['school']] : (string) $r['school'], 'made' => $made ? $made->format('M j') : (string) $r['made']);
+  /*EMAIL Your ask was answered (to a family that asked a program for pickup)*/
+  $hi = $v['first'] !== '' ? t(__T("Hi {first},"), $v) : '';
+  if ($what === 'served') {
+    $subject = t(__T("{listing} now picks up from {school}"), $v);
+    $line = t(__T("{listing} now picks up from {school}. You asked on {made}, so we’re letting you know."), $v);
+    $more = t(__T("Its listing has the days, the hours and how to sign up."), $v);
+  } elseif ($what === 'no') {
+    $subject = t(__T("About pickup from {school} at {listing}"), $v);
+    $line = t(__T("{listing} says it can’t add pickup from {school} this year."), $v);
+    $more = t(__T("Your ask stays on your profile, and asking again later is one tap."), $v);
+  } else {
+    $subject = t(__T("{listing} is looking into pickup from {school}"), $v);
+    $line = t(__T("{listing} says it’s looking into pickup from {school}."), $v);
+    $more = t(__T("We’ll tell you once more if it adds the school."), $v);
+  }
+  $button = t(__T("See the listing"), $v);
+  $why = t(__T("You get this because you asked about pickup on {site}. Your asks are on your profile, where you can stop one."), $v);
+  $url = listing_url($key);
+  $text = ($hi !== '' ? $hi . "\n\n" : '') . $line . "\n\n" . $more . "\n\n" . $button . ': ' . $url . "\n\n" . $why . ' ' . $CFG['siteUrl'] . '/profile/#asked';
+  $html = email_html($subject, paras(array($hi, $line, $more)), $button, $url, $why, ' <a href="' . htmlspecialchars($CFG['siteUrl'] . '/profile/#asked', ENT_QUOTES, 'UTF-8') . '" style="color:#4D607A">' . htmlspecialchars(t(__T("Your asks"), $v), ENT_QUOTES, 'UTF-8') . '</a>');
+  $sent = send_mail((string) $to['email'], $subject, $text, $html);
+  push_to_user((int) $to['id'], array('title' => mb_substr($subject, 0, 90, 'UTF-8'), 'body' => mb_substr($line, 0, 300, 'UTF-8'), 'url' => $url . '?utm_source=push&utm_medium=notification', 'tag' => 'ask-' . (int) $r['id']), 7 * 86400);
+  return $sent;
+}
+// The morning job's part: an open ask is answered when the built listing shows the school (pickup or onsite), or when
+// its managers gave a fixed answer. "no" closes the asks made on or before it; "looking" is told once and the ask stays
+// open, so the household hears again if the school is added. Each household is told once for each of these.
+function requests_run(string $today, array $over = array()): array {
+  $out = array('served' => 0, 'no' => 0, 'looking' => 0);
+  if (!request_on()) return $out;
+  $told = 0;
+  foreach (q("SELECT * FROM requests WHERE state = 'open' ORDER BY id")->fetchAll() as $r) {
+    if ($told >= REQUEST_TELL_A_RUN) break;
+    if (!request_on((string) $r['kind'])) continue;
+    $rel = request_serves((string) $r['listing'], (string) $r['school'], $over);
+    if ($r['kind'] === 'pickup' && ($rel === 'pickup' || $rel === 'onsite')) {
+      q("UPDATE requests SET state = 'answered', told = ? WHERE id = ? AND state = 'open'", array($today, $r['id']));
+      requests_tell($r, 'served'); $out['served']++; $told++; bump('request_told');
+      continue;
+    }
+    $a = request_answer_of((string) $r['listing'], (string) $r['kind'], (string) $r['school']);
+    if (!$a || (string) $r['made'] > $a['day']) continue;   // an ask made after the answer saw it on the page already
+    if ($a['a'] === 'no') {
+      q("UPDATE requests SET state = 'answered', told = ? WHERE id = ? AND state = 'open'", array($today, $r['id']));
+      requests_tell($r, 'no'); $out['no']++; $told++; bump('request_told');
+    } elseif ($a['a'] === 'looking' && (string) $r['told'] === '') {
+      q('UPDATE requests SET told = ? WHERE id = ?', array($today, $r['id']));
+      requests_tell($r, 'looking'); $out['looking']++; $told++; bump('request_told');
+    }
+  }
+  return $out;
+}
 // ---------- emails to the people who run a listing ----------
 // Three kinds, each to every account that holds a standing claim and hasn't turned them off (users.mgr_mail):
 //   the listing's numbers, once a month; a note when a review of the listing is published; and, at most once a week,
@@ -1891,6 +2091,14 @@ function mgr_prompt(string $key): array {
   global $CFG;
   $l = listings(); $x = isset($l[$key]) ? $l[$key] : array(); $page = $CFG['siteUrl'] . '/managers/';
   $v = array('site' => $CFG['siteName'], 'days' => SPACE_DAYS);
+  // families waiting on an answer come first (Phase 14): the school most of them asked about
+  $asks = request_on('pickup') && $key[0] === 'p' ? array_values(array_filter(requests_for_listing($key, false), function ($r) { return $r['kind'] === 'pickup' && $r['n'] > 0; })) : array();
+  if ($asks) {
+    $rest = 0; foreach (array_slice($asks, 1) as $r) $rest += $r['n'];
+    $va = $v + array('n' => mgr_plural($asks[0]['n'], 'family', 'families'), 'school' => $asks[0]['sn'], 'more' => mgr_plural($rest, 'more', 'more'));
+    $first = $rest ? t(__T("{n} asked about pickup from {school}, and {more} about other schools."), $va) : t(__T("{n} asked about pickup from {school}."), $va);
+    return array($first . ' ' . t(__T("Say whether you pick up there now, are looking into it, or can’t this year. They’re told what you say, and never who asked."), $va), t(__T("Answer them"), $va), $page);
+  }
   if (!space_of($key)) {
     $had = (bool) val('SELECT 1 FROM space WHERE listing = ?', array($key));
     $first = $had ? t(__T("Your answer about space has run out, so parents no longer see one."), $v) : t(__T("Parents can see on your listing whether you have room."), $v);
@@ -1912,11 +2120,12 @@ function mgr_numbers(string $key): string {
   if ($n['plan']) $bits[] = t(__T("put on a family’s plan {n}"), array('n' => mgr_plural($n['plan'], 'time', 'times')));
   if ($n['email']) $bits[] = t(__T("{n} asked for its emails"), array('n' => mgr_plural($n['email'], 'person', 'people')));
   if ($n['ask']) $bits[] = t(__T("{n} sent to you"), array('n' => mgr_plural($n['ask'], 'question', 'questions')));
+  if ($n['request']) $bits[] = t(__T("{n} asked about pickup"), array('n' => mgr_plural($n['request'], 'family', 'families')));
   return $s . ($bits ? ' ' . t(__T("Also:"), $v) . ' ' . implode(', ', $bits) . '.' : '');
 }
 // The morning run. $today is a New York date; $opts lets the tests stand in for the calendar and the review counts.
 function mgr_run(string $today, array $opts = array()): array {
-  $sent = array('month' => 0, 'review' => 0, 'follow' => 0, 'ask' => 0);
+  $sent = array('month' => 0, 'review' => 0, 'follow' => 0, 'ask' => 0, 'request' => 0);
   $e = function ($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); };
   $l = listings();
   $fresh = isset($opts['fresh']) ? (int) $opts['fresh'] : MGR_FRESH_DAYS;
@@ -2024,6 +2233,29 @@ function mgr_run(string $today, array $opts = array()): array {
     }
   }
   if ($askedNow) meta_set('mgr_asked', json_encode((object) ($asked + $askedNow)));
+
+  // 5. Families asking (Phase 14): one email the first time a school reaches the "tell" count of open asks for a listing,
+  // to everyone holding it that morning, then remembered by listing and school in meta "mgr_req". The month's numbers
+  // and its one thing to do carry the asks after that. A count, never who.
+  if (request_on('pickup')) {
+    $reqTold = json_decode(meta_get('mgr_req') ?: '{}', true); if (!is_array($reqTold)) $reqTold = array();
+    $reqNow = array(); $tell = request_rule('tell');
+    foreach ($people as $uid => $p) foreach ($p['keys'] as $k => $since) {
+      if ($k[0] !== 'p' || $sent['request'] >= 200) continue;
+      foreach (requests_for_listing($k, false) as $r) {
+        $rid = $k . '|' . $r['kind'] . '|' . $r['school'];
+        if ($r['kind'] !== 'pickup' || $r['n'] < $tell || isset($reqTold[$rid])) continue;
+        $v = array('site' => $GLOBALS['CFG']['siteName'], 'first' => $p['first'], 'listing' => listing_plain($k), 'school' => $r['sn'], 'n' => $r['n'], 'families' => mgr_plural($r['n'], 'family', 'families'));
+        /*EMAIL Families asking about pickup (to the people who run a listing)*/
+        $hi = $p['first'] !== '' ? t(__T("Hi {first},"), $v) : '';
+        $line = t(__T("{families} on {site} have asked whether {listing} picks up from {school}."), $v);
+        $how = t(__T("Your listing’s Overview shows the count for each school, with three answers: “We pick up there now”, “We’re looking into it” and “Not this year”. Families are told what you say, and you never see who asked."), $v);
+        $html = paras(array($hi, $line, $how));
+        if (mgr_send($uid, $p['email'], t(__T("{families} asked about pickup from {school}"), $v), ($hi !== '' ? $hi . "\n\n" : '') . $line . "\n\n" . $how, $html, t(__T("Answer them"), $v), $GLOBALS['CFG']['siteUrl'] . '/managers/')) { $sent['request']++; bump('mgr_request'); $reqNow[$rid] = $today; }
+      }
+    }
+    if ($reqNow) meta_set('mgr_req', json_encode((object) ($reqTold + $reqNow)));
+  }
   return $sent;
 }
 
@@ -2903,6 +3135,12 @@ function owner_summary(string $today, string $clock, bool $force = false): array
   $lines[] = array($waiting ? t(__T("{n} things wait for your say: {list}."), $v + array('n' => $waiting, 'list' => implode(', ', $parts))) : t(__T("Nothing is waiting for you."), $v), $site . '/edit/needs/');
   if ($mode !== '') $lines[] = array(t(__T("The autopilot is {mode}."), $v + array('mode' => $mode)), '');
   elseif ($gh) $lines[] = array(t(__T("The autopilot’s switch couldn’t be read from GitHub."), $v), '');
+  // Families' asks at listings nobody has claimed (Phase 14): nothing is emailed to those programs, so they wait here.
+  if (request_on()) {
+    $un = $rows("SELECT r.listing, COUNT(*) AS n FROM requests r WHERE r.state = 'open' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok') GROUP BY r.listing");
+    $fam = 0; foreach ($un as $x) $fam += (int) $x['n'];
+    if ($fam) $lines[] = array(t(__T("{n} asks from families wait at {m} listings nobody has claimed: copy them into the outreach sheet."), $v + array('n' => $fam, 'm' => count($un))), $site . '/edit/requests/');
+  }
   $sections[] = array(t(__T("Waiting for you"), $v), $lines);
 
   // Mail (the mailbox script, Phase 5): what people wrote, the replies that went, and the outreach sender.
@@ -3038,7 +3276,11 @@ function sign_in(string $email, string $via, string $next, string $first = '', s
   // Signing in from "Ask for this school": the ask is counted as part of signing in.
   $asked = null;
   if (preg_match('~^a:([a-z0-9-]{1,80})$~', $next, $m)) { $r = school_ask_on($user['id'], $m[1]); $asked = array('school' => $m[1], 'new' => $r[0], 'count' => $r[1]); }
-  out(array('ok' => true, 'next' => $next, 'new' => $new, 'user' => me_out($user), 'groups' => my_groups($user['id']), 'asked' => $asked));
+  // Signing in from "Ask for pickup": the ask is made as part of signing in, from whichever device finishes it. A
+  // refusal (already asked, the limit) never stops the sign-in: the page shows where the ask stands.
+  $request = null;
+  if (preg_match('~^r:(pickup):(p:[a-z0-9-]{1,80}):([a-z0-9-]{1,80})(?::([a-z.]{3,19}))?$~', $next, $m)) { $r = request_make($user, $m[1], $m[2], $m[3], isset($m[4]) && $m[4] !== '' ? explode('.', $m[4]) : null); $request = $r[0] ? $r[1] : array('error' => $r[1]); }
+  out(array('ok' => true, 'next' => $next, 'new' => $new, 'user' => me_out($user), 'groups' => my_groups($user['id']), 'asked' => $asked, 'request' => $request));
 }
 function http_get(string $url): string {
   if (function_exists('curl_init')) {
@@ -3135,7 +3377,7 @@ switch ($method . ' ' . $action) {
   case 'POST hit': {
     $key = str($in, 'l', 90); $k = str($in, 'k', 12);
     $l = listings();
-    if (!isset($l[$key]) || !in_array($k, HIT_KINDS, true) || $k === 'ask') out(array('ok' => true));   // "ask" is counted by the server when a question is sent
+    if (!isset($l[$key]) || !in_array($k, HIT_KINDS, true) || $k === 'ask' || $k === 'request') out(array('ok' => true));   // "ask" and "request" are counted by the server, when a question is sent or a family asks
     $w = 'hit:' . who();
     if (too_many($w, HITS_AN_HOUR, 3600)) out(array('ok' => true));
     note($w);
@@ -3162,8 +3404,8 @@ switch ($method . ' ' . $action) {
   case 'POST login_start': {
     $email = strtolower(str($in, 'email', 150));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) fail('email', 'That email address doesn’t look right.');
-    $next = str($in, 'next', 80);
-    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|review|groups(\?g=[A-Za-z0-9]{6,24})?|[fv]:(p|c|s):[a-z0-9-]{1,80}|a:[a-z0-9-]{1,80})$~', $next)) $next = 'account';
+    $next = str($in, 'next', 200);
+    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|review|groups(\?g=[A-Za-z0-9]{6,24})?|[fv]:(p|c|s):[a-z0-9-]{1,80}|a:[a-z0-9-]{1,80}|r:pickup:p:[a-z0-9-]{1,80}:[a-z0-9-]{1,80}(?::[a-z]{3}(?:\.[a-z]{3}){0,4})?)$~', $next)) $next = 'account';
     if (too_many('mail:' . h($email), 3, 900) || too_many('mail:' . h($email), 8, 86400) || too_many('ip:' . who(), 10, 900) || too_many('ip:' . who(), 40, 86400)) {
       fail('slow', 'That’s a lot of sign-in emails. Use the newest one, or wait 15 minutes and try again.', 429);
     }
@@ -3215,8 +3457,8 @@ switch ($method . ' ' . $action) {
   case 'POST login_google': {
     if (too_many('try:' . who(), 30, 900)) fail('slow', 'Too many tries. Wait 15 minutes and try again.', 429);
     note('try:' . who());
-    $next = str($in, 'next', 80);
-    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|groups(\?g=[A-Za-z0-9]{6,24})?|[fv]:(p|c|s):[a-z0-9-]{1,80}|a:[a-z0-9-]{1,80})$~', $next)) $next = 'account';
+    $next = str($in, 'next', 200);
+    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|groups(\?g=[A-Za-z0-9]{6,24})?|[fv]:(p|c|s):[a-z0-9-]{1,80}|a:[a-z0-9-]{1,80}|r:pickup:p:[a-z0-9-]{1,80}:[a-z0-9-]{1,80}(?::[a-z]{3}(?:\.[a-z]{3}){0,4})?)$~', $next)) $next = 'account';
     $g = google_email(str($in, 'credential', 4200));
     sign_in($g['email'], 'google', $next, $g['first'], $g['last']);
   }
@@ -3376,7 +3618,7 @@ switch ($method . ' ' . $action) {
     $u = current_user();
     if (!$u) out(array('ok' => true, 'user' => null));
     // a new account is asked for its name, school and neighborhood on the spot: the page needs the two lists to offer
-    out(array('ok' => true, 'user' => me_out($u)) + marks_out($u['id']) + (ready($u) ? array() : array('lists' => array('schools' => school_names(), 'hoods' => hoods()))));
+    out(array('ok' => true, 'user' => me_out($u)) + marks_out($u['id']) + (request_on() ? array('requests' => requests_out($u)) : array()) + (ready($u) ? array() : array('lists' => array('schools' => school_names(), 'hoods' => hoods()))));
   }
 
   case 'POST follow': {
@@ -3389,6 +3631,40 @@ switch ($method . ' ' . $action) {
       follow_off($u['id'], $k);
     }
     out(array('ok' => true) + marks_out($u['id']));
+  }
+
+  // ----- asks (Phase 14, Part 1): a family asks a listing for something, pickup from its school to begin with. See
+  // "asks" above. The household's own asks also come with "marks" and "profile". -----
+  case 'POST request_add': {
+    $u = need_user();
+    $r = request_make($u, str($in, 'kind', 12), str($in, 'listing', 90), str($in, 'school', 80), isset($in['days']) ? $in['days'] : null);
+    if (!$r[0]) fail($r[1], $r[2], $r[1] === 'off' ? 403 : ($r[1] === 'slow' ? 429 : 400));
+    out(array('ok' => true, 'request' => $r[1], 'requests' => requests_out($u)));
+  }
+  case 'POST request_stop': {
+    $u = need_user();
+    if (!request_on()) fail('off', 'Asking isn’t available right now.', 403);
+    $st = q("UPDATE requests SET state = 'stopped' WHERE home = ? AND listing = ? AND kind = ? AND school = ? AND state != 'stopped'", array(request_home($u), str($in, 'listing', 90), str($in, 'kind', 12), str($in, 'school', 80)));
+    if ($st->rowCount()) bump('request_stop');
+    out(array('ok' => true, 'requests' => requests_out($u)));
+  }
+  // A listing's manager answers the asks for one school with a fixed word: "looking" (we're looking into it), "no" (not
+  // this year), or '' to take the answer back. Adding the school is done in the listing's own fields (listing_fields).
+  case 'POST request_answer': {
+    $u = need_user();
+    $key = str($in, 'listing', 90); $kind = str($in, 'kind', 12); $school = str($in, 'school', 80); $ans = str($in, 'answer', 12);
+    if (!request_on($kind)) fail('off', 'Asking isn’t available right now.', 403);
+    if (!row("SELECT id FROM claims WHERE user_id = ? AND listing = ? AND status = 'ok'", array($u['id'], $key))) fail('claim', 'You can answer once your claim on this listing stands.', 403);
+    if (!isset(school_names()[$school])) fail('school', 'Pick a school from the list.');
+    if ($ans === '') q('DELETE FROM request_answers WHERE listing = ? AND kind = ? AND school = ?', array($key, $kind, $school));
+    else {
+      if (!in_array($ans, REQUEST_ANSWERS, true)) fail('answer', 'Pick one of the answers.');
+      if (too_many('reqa:' . $u['id'], 30, 86400)) fail('slow', 'That’s a lot of changes for one day. Try again tomorrow.', 429);
+      note('reqa:' . $u['id']);
+      q('INSERT INTO request_answers (listing, kind, school, answer, user_id, day) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(listing, kind, school) DO UPDATE SET answer = excluded.answer, user_id = excluded.user_id, day = excluded.day', array($key, $kind, $school, $ans, $u['id'], today_ny()));
+      bump('request_answer');
+    }
+    out(array('ok' => true, 'claims' => my_claims($u['id'])));
   }
 
   // ----- stopping from an email, with no sign-in -----
@@ -3730,7 +4006,9 @@ switch ($method . ' ' . $action) {
     } elseif (!$test && too_many('pushdry:' . who(), 20, 3600)) out(array('ok' => true, 'ran' => false, 'why' => 'asked too often'));
     else note('pushdry:' . who());
     $mgr = $dry ? 0 : array_sum(mgr_run($test && preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', str($in, 'mgr_day', 10)) ? str($in, 'mgr_day', 10) : today_ny(), $test ? array_filter(array('fresh' => isset($in['mgr_fresh']) ? (int) $in['mgr_fresh'] : null, 'rv' => isset($in['mgr_rv']) && is_array($in['mgr_rv']) ? $in['mgr_rv'] : null, 'asks' => isset($in['mgr_asks']) && is_array($in['mgr_asks']) ? $in['mgr_asks'] : null), function ($v) { return $v !== null; }) : array()));
-    out(array('ok' => true, 'ran' => !$dry, 'dry' => $dry, 'told' => $told, 'mgr' => $mgr) + $off + push_run($today, $dry));
+    // Families whose ask was answered (Phase 14): the listing now shows their school, or its managers gave an answer.
+    $reqs = $dry ? array() : requests_run($today, $test && isset($in['req_serves']) && is_array($in['req_serves']) ? $in['req_serves'] : array());
+    out(array('ok' => true, 'ran' => !$dry, 'dry' => $dry, 'told' => $told, 'mgr' => $mgr, 'requests' => $reqs) + $off + push_run($today, $dry));
   }
 
   // ----- reviews (scaling plan, Phase 6) -----

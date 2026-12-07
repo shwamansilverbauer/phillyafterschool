@@ -56,3 +56,16 @@ export const upcomingDaysOff = () => daysOff().days.filter(d => d.date >= TODAY)
 export const schoolYearStart = () => parseInt(daysOff().schoolYear.slice(0, 4), 10);
 // The Monday of the fixed day's week and the next, as YYYY-MM-DD.
 export const monday = (offsetWeeks = 0) => { const d = new Date(TODAY + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) + offsetWeeks * 7); return d.toISOString().slice(0, 10); };
+// An account holding a hidden test listing's claim, for a test that needs the listing's manager. A listing takes five
+// claimants and earlier tests leave theirs, so once it is full this signs in (a fresh session) as one of the accounts
+// already holding it that still gets the managers' emails. `made` says whether this call made the claim, so the test
+// gives up only a claim of its own.
+export async function holder(ctx, listing, email, first = 'Pat', last = 'Lee') {
+  const c = ctx.api().as(email, first, last);
+  const r = await c.post('claim_add', { listing });
+  if (r.body && r.body.ok && r.body.status === 'ok') return Object.assign(c, { made: true });
+  if (!r.body || r.body.error !== 'limit') throw new Failure(`claim_add ${listing} failed (${r.status}): ${r.text.slice(0, 200)}`);
+  const row = ctx.site.sql(`SELECT u.email FROM claims c JOIN users u ON u.id = c.user_id WHERE c.listing = '${listing.replace(/'/g, '')}' AND c.status = 'ok' AND u.mgr_mail = 1 ORDER BY c.id LIMIT 1`)[0];
+  if (!row) throw new Failure(`${listing} is full, and nobody holding it gets the managers' emails`);
+  return Object.assign(ctx.api().as(row.email), { made: false });
+}

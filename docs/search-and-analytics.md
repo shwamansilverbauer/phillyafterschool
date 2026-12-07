@@ -123,9 +123,14 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   visitor flipping through a planner's tour), `pas_plan_cta` (place, next), `pas_account_ask` (place), `pas_favorite`
   (action, listing, place), `pas_alert_signup` (school, program_id, camp_id, place): the address is never sent to
   analytics. `pas_ask` (program_id, listing_kind): a question sent through a listing, never the question or who asked.
+  `pas_request` (request_kind, step, program_type; Phase 14): a family asking a program for pickup from its school.
+  request_kind is `pickup`; step is `asked`, `stopped` or `signin` (the sign-in form opened from the button);
+  program_type is the program's first type. Never the school, the listing or who. Two new GA4 dimensions,
+  `request_kind` and `program_type`, are rows on the Dimensions tab.
 - **Reviews.** `pas_review_nudge` (nudge_action, program_id, nudge_place) and `pas_review_submit` (program_id, school,
   stars). `pas_suggest_submit` (suggest_kind, school).
-- **Managers only.** `pas_claim` (step), `pas_premium` (step, plan), and the sale as GA4 ecommerce: `begin_checkout`
+- **Managers only.** `pas_claim` (step; since Phase 14 also `ask_looking`, `ask_no`, `ask_answer_cleared` and
+  `ask_pickup_now`, the answers under "Families asking"), `pas_premium` (step, plan), and the sale as GA4 ecommerce: `begin_checkout`
   and `purchase` with an `ecommerce` object; a Stripe test-mode checkout is marked `pas_test: true` and the tags skip it.
 - `pas_role` (pas_role, pas_signed_in) is a state push, not a GA4 event: it updates the two variables above the first
   time a device learns which kind of account signed in.
