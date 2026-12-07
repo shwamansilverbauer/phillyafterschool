@@ -3233,10 +3233,12 @@
       "title": "Philly Art Center, Queen Village",
       "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Philly Art Center, Queen Village",
       "kind": "register",
       "date": "2026-12-07",
       "sendOn": "2026-12-06",
-      "when": "Monday, December 7",
+      "when": "Monday, December 7 · Last day",
       "text": "Last day to change a Winter/Spring registration."
     },
     {
@@ -3257,10 +3259,12 @@
       "title": "Philly Art Center, Queen Village",
       "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Philly Art Center, Queen Village",
       "kind": "today",
       "date": "2026-12-07",
       "sendOn": "2026-12-07",
-      "when": "Today, Monday, December 7",
+      "when": "Today, Monday, December 7 · Last day",
       "text": "Last day to change a Winter/Spring registration."
     },
     {
@@ -3411,14 +3415,14 @@
       ],
       "when": "Week of December 7",
       "title": "This week at Coppin",
-      "text": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration.",
+      "text": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration.",
       "lines": [
         {
           "when": "Monday",
-          "what": "Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
+          "what": "Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
         }
       ],
-      "first": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
+      "first": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
       "url": "https://phillyafterschool.org/coppin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Coppin’s week"
     },
@@ -3435,11 +3439,11 @@
       ],
       "when": "Week of December 7",
       "title": "This week at Independence Charter",
-      "text": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration. Wednesday: Early dismissal. Friday: No school: Report card day.",
+      "text": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration. Wednesday: Early dismissal. Friday: No school: Report card day.",
       "lines": [
         {
           "when": "Monday",
-          "what": "Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
+          "what": "Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
         },
         {
           "when": "Wednesday",
@@ -3450,7 +3454,7 @@
           "what": "No school: Report card day"
         }
       ],
-      "first": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration; Friday: no school, Report card day",
+      "first": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration; Friday: no school, Report card day",
       "url": "https://phillyafterschool.org/independence-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Independence Charter’s week"
     },
@@ -3659,14 +3663,14 @@
       ],
       "when": "Week of December 7",
       "title": "This week at McCall",
-      "text": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration.",
+      "text": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration.",
       "lines": [
         {
           "when": "Monday",
-          "what": "Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
+          "what": "Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
         }
       ],
-      "first": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
+      "first": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
       "url": "https://phillyafterschool.org/mccall/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See McCall’s week"
     },
@@ -3683,14 +3687,14 @@
       ],
       "when": "Week of December 7",
       "title": "This week at Meredith",
-      "text": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration.",
+      "text": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration.",
       "lines": [
         {
           "when": "Monday",
-          "what": "Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
+          "what": "Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
         }
       ],
-      "first": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
+      "first": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
       "url": "https://phillyafterschool.org/meredith/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Meredith’s week"
     },
@@ -3707,18 +3711,18 @@
       ],
       "when": "Week of December 7",
       "title": "This week at Nebinger",
-      "text": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration. Wednesday: Pretzel day.",
+      "text": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration. Wednesday: Pretzel day.",
       "lines": [
         {
           "when": "Monday",
-          "what": "Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
+          "what": "Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
         },
         {
           "when": "Wednesday",
           "what": "Pretzel day"
         }
       ],
-      "first": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
+      "first": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
       "url": "https://phillyafterschool.org/nebinger/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Nebinger’s week"
     },
@@ -3767,14 +3771,14 @@
       ],
       "when": "Week of December 7",
       "title": "This week at Southwark",
-      "text": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration.",
+      "text": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration.",
       "lines": [
         {
           "when": "Monday",
-          "what": "Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
+          "what": "Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
         }
       ],
-      "first": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
+      "first": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
       "url": "https://phillyafterschool.org/southwark/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Southwark’s week"
     },
@@ -3791,14 +3795,14 @@
       ],
       "when": "Week of December 7",
       "title": "This week at Vare-Washington",
-      "text": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration.",
+      "text": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration.",
       "lines": [
         {
           "when": "Monday",
-          "what": "Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
+          "what": "Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration"
         }
       ],
-      "first": "Monday: Sign-ups, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
+      "first": "Monday: Last day, Philly Art Center, Queen Village: Last day to change a Winter/Spring registration",
       "url": "https://phillyafterschool.org/vare-washington/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Vare-Washington’s week"
     },
@@ -3812,10 +3816,12 @@
       "title": "Philly PACK",
       "url": "https://phillyafterschool.org/programs/philly-pack/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly PACK",
       "kind": "register",
       "date": "2026-12-12",
       "sendOn": "2026-12-06",
-      "when": "Saturday, December 12",
+      "when": "Saturday, December 12 · Opens",
       "text": "Spring 2027 registration opens."
     },
     {
@@ -3828,10 +3834,12 @@
       "title": "Philly PACK",
       "url": "https://phillyafterschool.org/programs/philly-pack/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly PACK",
       "kind": "today",
       "date": "2026-12-12",
       "sendOn": "2026-12-12",
-      "when": "Today, Saturday, December 12",
+      "when": "Today, Saturday, December 12 · Opens",
       "text": "Spring 2027 registration opens."
     },
     {
@@ -3844,11 +3852,13 @@
       "title": "Philly PACK",
       "url": "https://phillyafterschool.org/programs/philly-pack/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly PACK",
       "kind": "soon",
       "date": "2026-12-12",
       "sendOn": "2026-12-11",
       "expires": "2026-12-11",
-      "when": "Tomorrow, Saturday, December 12",
+      "when": "Tomorrow, Saturday, December 12 · Opens",
       "text": "Spring 2027 registration opens."
     },
     {
@@ -3876,10 +3886,12 @@
       "title": "Camp Tech Revolution at UPenn (Lavner)",
       "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
       "kind": "register",
       "date": "2026-12-15",
       "sendOn": "2026-12-13",
-      "when": "Tuesday, December 15",
+      "when": "Tuesday, December 15 · Price goes up",
       "text": "Last day to save $75 on a second week and $200 on each later week."
     },
     {
@@ -3892,10 +3904,12 @@
       "title": "Camp Tech Revolution at UPenn (Lavner)",
       "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
       "kind": "today",
       "date": "2026-12-15",
       "sendOn": "2026-12-15",
-      "when": "Today, Tuesday, December 15",
+      "when": "Today, Tuesday, December 15 · Price goes up",
       "text": "Last day to save $75 on a second week and $200 on each later week."
     },
     {
@@ -3908,11 +3922,13 @@
       "title": "Camp Tech Revolution at UPenn (Lavner)",
       "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
       "kind": "soon",
       "date": "2026-12-15",
       "sendOn": "2026-12-14",
       "expires": "2026-12-14",
-      "when": "Tomorrow, Tuesday, December 15",
+      "when": "Tomorrow, Tuesday, December 15 · Price goes up",
       "text": "Last day to save $75 on a second week and $200 on each later week."
     },
     {
@@ -3932,10 +3948,12 @@
       "title": "Fleisher Art Memorial",
       "url": "https://phillyafterschool.org/programs/fleisher-art-memorial/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Fleisher Art Memorial",
       "kind": "register",
       "date": "2026-12-18",
       "sendOn": "2026-12-13",
-      "when": "Friday, December 18",
+      "when": "Friday, December 18 · Last day",
       "text": "Last day of winter term registration for new students."
     },
     {
@@ -3955,10 +3973,12 @@
       "title": "Fleisher Art Memorial",
       "url": "https://phillyafterschool.org/programs/fleisher-art-memorial/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Fleisher Art Memorial",
       "kind": "today",
       "date": "2026-12-18",
       "sendOn": "2026-12-18",
-      "when": "Today, Friday, December 18",
+      "when": "Today, Friday, December 18 · Last day",
       "text": "Last day of winter term registration for new students."
     },
     {
@@ -3978,11 +3998,13 @@
       "title": "Fleisher Art Memorial",
       "url": "https://phillyafterschool.org/programs/fleisher-art-memorial/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Fleisher Art Memorial",
       "kind": "soon",
       "date": "2026-12-18",
       "sendOn": "2026-12-17",
       "expires": "2026-12-17",
-      "when": "Tomorrow, Friday, December 18",
+      "when": "Tomorrow, Friday, December 18 · Last day",
       "text": "Last day of winter term registration for new students."
     },
     {
@@ -3998,14 +4020,14 @@
       ],
       "when": "Week of December 14",
       "title": "This week at Coppin",
-      "text": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "text": "Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students.",
       "lines": [
         {
           "when": "Friday",
-          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+          "what": "Last day, Fleisher Art Memorial: Last day of winter term registration for new students"
         }
       ],
-      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "first": "Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students",
       "url": "https://phillyafterschool.org/coppin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Coppin’s week"
     },
@@ -4062,14 +4084,14 @@
       ],
       "when": "Week of December 14",
       "title": "This week at Kirkbride",
-      "text": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "text": "Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students.",
       "lines": [
         {
           "when": "Friday",
-          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+          "what": "Last day, Fleisher Art Memorial: Last day of winter term registration for new students"
         }
       ],
-      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "first": "Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students",
       "url": "https://phillyafterschool.org/kirkbride/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Kirkbride’s week"
     },
@@ -4086,14 +4108,14 @@
       ],
       "when": "Week of December 14",
       "title": "This week at McCall",
-      "text": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "text": "Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students.",
       "lines": [
         {
           "when": "Friday",
-          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+          "what": "Last day, Fleisher Art Memorial: Last day of winter term registration for new students"
         }
       ],
-      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "first": "Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students",
       "url": "https://phillyafterschool.org/mccall/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See McCall’s week"
     },
@@ -4110,14 +4132,14 @@
       ],
       "when": "Week of December 14",
       "title": "This week at Meredith",
-      "text": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "text": "Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students.",
       "lines": [
         {
           "when": "Friday",
-          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+          "what": "Last day, Fleisher Art Memorial: Last day of winter term registration for new students"
         }
       ],
-      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "first": "Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students",
       "url": "https://phillyafterschool.org/meredith/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Meredith’s week"
     },
@@ -4134,7 +4156,7 @@
       ],
       "when": "Week of December 14",
       "title": "This week at Nebinger",
-      "text": "Wednesday: Pretzel day. Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "text": "Wednesday: Pretzel day. Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students.",
       "lines": [
         {
           "when": "Wednesday",
@@ -4142,10 +4164,10 @@
         },
         {
           "when": "Friday",
-          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+          "what": "Last day, Fleisher Art Memorial: Last day of winter term registration for new students"
         }
       ],
-      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "first": "Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students",
       "url": "https://phillyafterschool.org/nebinger/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Nebinger’s week"
     },
@@ -4162,14 +4184,14 @@
       ],
       "when": "Week of December 14",
       "title": "This week at Vare-Washington",
-      "text": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students.",
+      "text": "Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students.",
       "lines": [
         {
           "when": "Friday",
-          "what": "Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students"
+          "what": "Last day, Fleisher Art Memorial: Last day of winter term registration for new students"
         }
       ],
-      "first": "Friday: Sign-ups, Fleisher Art Memorial: Last day of winter term registration for new students",
+      "first": "Friday: Last day, Fleisher Art Memorial: Last day of winter term registration for new students",
       "url": "https://phillyafterschool.org/vare-washington/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Vare-Washington’s week"
     },
@@ -8704,10 +8726,12 @@
       "title": "MacGuffin Theatre & Film Company",
       "url": "https://phillyafterschool.org/programs/macguffin-theatre/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at MacGuffin Theatre & Film Company",
       "kind": "register",
       "date": "2026-12-31",
       "sendOn": "2026-12-27",
-      "when": "Thursday, December 31",
+      "when": "Thursday, December 31 · Price goes up",
       "text": "Last day for $50 off the Youth Musical Theatre Camps."
     },
     {
@@ -8720,10 +8744,12 @@
       "title": "MacGuffin Theatre & Film Company",
       "url": "https://phillyafterschool.org/programs/macguffin-theatre/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at MacGuffin Theatre & Film Company",
       "kind": "today",
       "date": "2026-12-31",
       "sendOn": "2026-12-31",
-      "when": "Today, Thursday, December 31",
+      "when": "Today, Thursday, December 31 · Price goes up",
       "text": "Last day for $50 off the Youth Musical Theatre Camps."
     },
     {
@@ -8736,11 +8762,13 @@
       "title": "MacGuffin Theatre & Film Company",
       "url": "https://phillyafterschool.org/programs/macguffin-theatre/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at MacGuffin Theatre & Film Company",
       "kind": "soon",
       "date": "2026-12-31",
       "sendOn": "2026-12-30",
       "expires": "2026-12-30",
-      "when": "Tomorrow, Thursday, December 31",
+      "when": "Tomorrow, Thursday, December 31 · Price goes up",
       "text": "Last day for $50 off the Youth Musical Theatre Camps."
     },
     {
@@ -8753,10 +8781,12 @@
       "title": "Music Theatre Philly",
       "url": "https://phillyafterschool.org/programs/music-theatre-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Music Theatre Philly",
       "kind": "register",
       "date": "2026-12-31",
       "sendOn": "2026-12-27",
-      "when": "Thursday, December 31",
+      "when": "Thursday, December 31 · Price goes up",
       "text": "Last day for 20% off all camps with code EARLYBIRD27 (register before January 1)."
     },
     {
@@ -8769,10 +8799,12 @@
       "title": "Music Theatre Philly",
       "url": "https://phillyafterschool.org/programs/music-theatre-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Music Theatre Philly",
       "kind": "today",
       "date": "2026-12-31",
       "sendOn": "2026-12-31",
-      "when": "Today, Thursday, December 31",
+      "when": "Today, Thursday, December 31 · Price goes up",
       "text": "Last day for 20% off all camps with code EARLYBIRD27 (register before January 1)."
     },
     {
@@ -8785,11 +8817,13 @@
       "title": "Music Theatre Philly",
       "url": "https://phillyafterschool.org/programs/music-theatre-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Music Theatre Philly",
       "kind": "soon",
       "date": "2026-12-31",
       "sendOn": "2026-12-30",
       "expires": "2026-12-30",
-      "when": "Tomorrow, Thursday, December 31",
+      "when": "Tomorrow, Thursday, December 31 · Price goes up",
       "text": "Last day for 20% off all camps with code EARLYBIRD27 (register before January 1)."
     },
     {
@@ -8802,10 +8836,12 @@
       "title": "FlipOut Productions",
       "url": "https://phillyafterschool.org/programs/flipout-productions/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at FlipOut Productions",
       "kind": "register",
       "date": "2027-01-01",
       "sendOn": "2026-12-27",
-      "when": "Friday, January 1",
+      "when": "Friday, January 1 · Opens",
       "text": "Summer camp registration opens."
     },
     {
@@ -8818,10 +8854,12 @@
       "title": "FlipOut Productions",
       "url": "https://phillyafterschool.org/programs/flipout-productions/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at FlipOut Productions",
       "kind": "today",
       "date": "2027-01-01",
       "sendOn": "2027-01-01",
-      "when": "Today, Friday, January 1",
+      "when": "Today, Friday, January 1 · Opens",
       "text": "Summer camp registration opens."
     },
     {
@@ -8834,11 +8872,13 @@
       "title": "FlipOut Productions",
       "url": "https://phillyafterschool.org/programs/flipout-productions/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at FlipOut Productions",
       "kind": "soon",
       "date": "2027-01-01",
       "sendOn": "2026-12-31",
       "expires": "2026-12-31",
-      "when": "Tomorrow, Friday, January 1",
+      "when": "Tomorrow, Friday, January 1 · Opens",
       "text": "Summer camp registration opens."
     },
     {
@@ -8851,10 +8891,12 @@
       "title": "Camp Schuylkill at the Schuylkill Center",
       "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Camp Schuylkill at the Schuylkill Center",
       "kind": "register",
       "date": "2027-01-04",
       "sendOn": "2027-01-03",
-      "when": "Monday, January 4",
+      "when": "Monday, January 4 · Opens",
       "text": "Registration opens to the public."
     },
     {
@@ -8867,10 +8909,12 @@
       "title": "Camp Schuylkill at the Schuylkill Center",
       "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Camp Schuylkill at the Schuylkill Center",
       "kind": "today",
       "date": "2027-01-04",
       "sendOn": "2027-01-04",
-      "when": "Today, Monday, January 4",
+      "when": "Today, Monday, January 4 · Opens",
       "text": "Registration opens to the public."
     },
     {
@@ -8958,10 +9002,12 @@
       "title": "Philly Art Center",
       "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly Art Center",
       "kind": "register",
       "date": "2027-01-06",
       "sendOn": "2027-01-03",
-      "when": "Wednesday, January 6",
+      "when": "Wednesday, January 6 · Opens",
       "text": "Summer 2027 registration opens at 10 am."
     },
     {
@@ -8974,10 +9020,12 @@
       "title": "Philly Art Center",
       "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly Art Center",
       "kind": "today",
       "date": "2027-01-06",
       "sendOn": "2027-01-06",
-      "when": "Today, Wednesday, January 6",
+      "when": "Today, Wednesday, January 6 · Opens",
       "text": "Summer 2027 registration opens at 10 am."
     },
     {
@@ -8990,11 +9038,13 @@
       "title": "Philly Art Center",
       "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly Art Center",
       "kind": "soon",
       "date": "2027-01-06",
       "sendOn": "2027-01-05",
       "expires": "2027-01-05",
-      "when": "Tomorrow, Wednesday, January 6",
+      "when": "Tomorrow, Wednesday, January 6 · Opens",
       "text": "Summer 2027 registration opens at 10 am."
     },
     {
@@ -9007,10 +9057,12 @@
       "title": "Greater Philadelphia YMCA day camps",
       "url": "https://phillyafterschool.org/summer-camps/ymca-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Greater Philadelphia YMCA day camps",
       "kind": "register",
       "date": "2027-01-06",
       "sendOn": "2027-01-03",
-      "when": "Wednesday, January 6",
+      "when": "Wednesday, January 6 · Opens",
       "text": "Summer 2027 day camp sign-ups open for family memberships."
     },
     {
@@ -9023,10 +9075,12 @@
       "title": "Greater Philadelphia YMCA day camps",
       "url": "https://phillyafterschool.org/summer-camps/ymca-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Greater Philadelphia YMCA day camps",
       "kind": "today",
       "date": "2027-01-06",
       "sendOn": "2027-01-06",
-      "when": "Today, Wednesday, January 6",
+      "when": "Today, Wednesday, January 6 · Opens",
       "text": "Summer 2027 day camp sign-ups open for family memberships."
     },
     {
@@ -9039,11 +9093,13 @@
       "title": "Greater Philadelphia YMCA day camps",
       "url": "https://phillyafterschool.org/summer-camps/ymca-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Greater Philadelphia YMCA day camps",
       "kind": "soon",
       "date": "2027-01-06",
       "sendOn": "2027-01-05",
       "expires": "2027-01-05",
-      "when": "Tomorrow, Wednesday, January 6",
+      "when": "Tomorrow, Wednesday, January 6 · Opens",
       "text": "Summer 2027 day camp sign-ups open for family memberships."
     },
     {
@@ -9071,10 +9127,12 @@
       "title": "Greater Philadelphia YMCA day camps",
       "url": "https://phillyafterschool.org/summer-camps/ymca-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Greater Philadelphia YMCA day camps",
       "kind": "register",
       "date": "2027-01-13",
       "sendOn": "2027-01-10",
-      "when": "Wednesday, January 13",
+      "when": "Wednesday, January 13 · Opens",
       "text": "Summer 2027 day camp sign-ups open for members."
     },
     {
@@ -9087,10 +9145,12 @@
       "title": "Greater Philadelphia YMCA day camps",
       "url": "https://phillyafterschool.org/summer-camps/ymca-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Greater Philadelphia YMCA day camps",
       "kind": "today",
       "date": "2027-01-13",
       "sendOn": "2027-01-13",
-      "when": "Today, Wednesday, January 13",
+      "when": "Today, Wednesday, January 13 · Opens",
       "text": "Summer 2027 day camp sign-ups open for members."
     },
     {
@@ -9103,11 +9163,13 @@
       "title": "Greater Philadelphia YMCA day camps",
       "url": "https://phillyafterschool.org/summer-camps/ymca-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Greater Philadelphia YMCA day camps",
       "kind": "soon",
       "date": "2027-01-13",
       "sendOn": "2027-01-12",
       "expires": "2027-01-12",
-      "when": "Tomorrow, Wednesday, January 13",
+      "when": "Tomorrow, Wednesday, January 13 · Opens",
       "text": "Summer 2027 day camp sign-ups open for members."
     },
     {
@@ -9310,10 +9372,12 @@
       "title": "Camp TPS at The Philadelphia School",
       "url": "https://phillyafterschool.org/programs/the-philadelphia-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Camp TPS at The Philadelphia School",
       "kind": "register",
       "date": "2027-01-17",
       "sendOn": "2027-01-10",
-      "when": "Sunday, January 17",
+      "when": "Sunday, January 17 · Last day",
       "text": "Camp TPS: last day to register for Spring Break Camp (March 22–26)."
     },
     {
@@ -9326,10 +9390,12 @@
       "title": "Camp TPS at The Philadelphia School",
       "url": "https://phillyafterschool.org/programs/the-philadelphia-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Camp TPS at The Philadelphia School",
       "kind": "today",
       "date": "2027-01-17",
       "sendOn": "2027-01-17",
-      "when": "Today, Sunday, January 17",
+      "when": "Today, Sunday, January 17 · Last day",
       "text": "Camp TPS: last day to register for Spring Break Camp (March 22–26)."
     },
     {
@@ -9342,11 +9408,13 @@
       "title": "Camp TPS at The Philadelphia School",
       "url": "https://phillyafterschool.org/programs/the-philadelphia-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Camp TPS at The Philadelphia School",
       "kind": "soon",
       "date": "2027-01-17",
       "sendOn": "2027-01-16",
       "expires": "2027-01-16",
-      "when": "Tomorrow, Sunday, January 17",
+      "when": "Tomorrow, Sunday, January 17 · Last day",
       "text": "Camp TPS: last day to register for Spring Break Camp (March 22–26)."
     },
     {
@@ -9847,10 +9915,12 @@
       "title": "Greater Philadelphia YMCA day camps",
       "url": "https://phillyafterschool.org/summer-camps/ymca-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Greater Philadelphia YMCA day camps",
       "kind": "register",
       "date": "2027-01-20",
       "sendOn": "2027-01-17",
-      "when": "Wednesday, January 20",
+      "when": "Wednesday, January 20 · Opens",
       "text": "Summer 2027 day camp sign-ups open for non-members."
     },
     {
@@ -9863,10 +9933,12 @@
       "title": "Greater Philadelphia YMCA day camps",
       "url": "https://phillyafterschool.org/summer-camps/ymca-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Greater Philadelphia YMCA day camps",
       "kind": "today",
       "date": "2027-01-20",
       "sendOn": "2027-01-20",
-      "when": "Today, Wednesday, January 20",
+      "when": "Today, Wednesday, January 20 · Opens",
       "text": "Summer 2027 day camp sign-ups open for non-members."
     },
     {
@@ -9879,11 +9951,13 @@
       "title": "Greater Philadelphia YMCA day camps",
       "url": "https://phillyafterschool.org/summer-camps/ymca-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Greater Philadelphia YMCA day camps",
       "kind": "soon",
       "date": "2027-01-20",
       "sendOn": "2027-01-19",
       "expires": "2027-01-19",
-      "when": "Tomorrow, Wednesday, January 20",
+      "when": "Tomorrow, Wednesday, January 20 · Opens",
       "text": "Summer 2027 day camp sign-ups open for non-members."
     },
     {
@@ -10016,10 +10090,12 @@
       "title": "Awbury Adventures at Awbury Arboretum",
       "url": "https://phillyafterschool.org/programs/awbury-arboretum/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Awbury Adventures at Awbury Arboretum",
       "kind": "register",
       "date": "2027-01-25",
       "sendOn": "2027-01-24",
-      "when": "Monday, January 25",
+      "when": "Monday, January 25 · Opens",
       "text": "Member registration for summer 2027 opens at 9 am."
     },
     {
@@ -10032,10 +10108,12 @@
       "title": "Awbury Adventures at Awbury Arboretum",
       "url": "https://phillyafterschool.org/programs/awbury-arboretum/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Awbury Adventures at Awbury Arboretum",
       "kind": "today",
       "date": "2027-01-25",
       "sendOn": "2027-01-25",
-      "when": "Today, Monday, January 25",
+      "when": "Today, Monday, January 25 · Opens",
       "text": "Member registration for summer 2027 opens at 9 am."
     },
     {
@@ -10048,10 +10126,12 @@
       "title": "Nature Explorers at Morris Arboretum & Gardens",
       "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Nature Explorers at Morris Arboretum & Gardens",
       "kind": "register",
       "date": "2027-01-26",
       "sendOn": "2027-01-24",
-      "when": "Tuesday, January 26",
+      "when": "Tuesday, January 26 · Opens",
       "text": "Registration opens for Premier members at 12 pm."
     },
     {
@@ -10064,10 +10144,12 @@
       "title": "Nature Explorers at Morris Arboretum & Gardens",
       "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Nature Explorers at Morris Arboretum & Gardens",
       "kind": "today",
       "date": "2027-01-26",
       "sendOn": "2027-01-26",
-      "when": "Today, Tuesday, January 26",
+      "when": "Today, Tuesday, January 26 · Opens",
       "text": "Registration opens for Premier members at 12 pm."
     },
     {
@@ -10080,11 +10162,13 @@
       "title": "Nature Explorers at Morris Arboretum & Gardens",
       "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Nature Explorers at Morris Arboretum & Gardens",
       "kind": "soon",
       "date": "2027-01-26",
       "sendOn": "2027-01-25",
       "expires": "2027-01-25",
-      "when": "Tomorrow, Tuesday, January 26",
+      "when": "Tomorrow, Tuesday, January 26 · Opens",
       "text": "Registration opens for Premier members at 12 pm."
     },
     {
@@ -10097,10 +10181,12 @@
       "title": "Nature Explorers at Morris Arboretum & Gardens",
       "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Nature Explorers at Morris Arboretum & Gardens",
       "kind": "register",
       "date": "2027-01-27",
       "sendOn": "2027-01-24",
-      "when": "Wednesday, January 27",
+      "when": "Wednesday, January 27 · Opens",
       "text": "Registration opens for members with a youth add-on at 12 pm."
     },
     {
@@ -10113,10 +10199,12 @@
       "title": "Nature Explorers at Morris Arboretum & Gardens",
       "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Nature Explorers at Morris Arboretum & Gardens",
       "kind": "today",
       "date": "2027-01-27",
       "sendOn": "2027-01-27",
-      "when": "Today, Wednesday, January 27",
+      "when": "Today, Wednesday, January 27 · Opens",
       "text": "Registration opens for members with a youth add-on at 12 pm."
     },
     {
@@ -10129,11 +10217,13 @@
       "title": "Nature Explorers at Morris Arboretum & Gardens",
       "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Nature Explorers at Morris Arboretum & Gardens",
       "kind": "soon",
       "date": "2027-01-27",
       "sendOn": "2027-01-26",
       "expires": "2027-01-26",
-      "when": "Tomorrow, Wednesday, January 27",
+      "when": "Tomorrow, Wednesday, January 27 · Opens",
       "text": "Registration opens for members with a youth add-on at 12 pm."
     },
     {
@@ -10146,10 +10236,12 @@
       "title": "Nature Explorers at Morris Arboretum & Gardens",
       "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Nature Explorers at Morris Arboretum & Gardens",
       "kind": "register",
       "date": "2027-01-28",
       "sendOn": "2027-01-24",
-      "when": "Thursday, January 28",
+      "when": "Thursday, January 28 · Opens",
       "text": "General registration opens at 12 pm."
     },
     {
@@ -10162,10 +10254,12 @@
       "title": "Nature Explorers at Morris Arboretum & Gardens",
       "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Nature Explorers at Morris Arboretum & Gardens",
       "kind": "today",
       "date": "2027-01-28",
       "sendOn": "2027-01-28",
-      "when": "Today, Thursday, January 28",
+      "when": "Today, Thursday, January 28 · Opens",
       "text": "General registration opens at 12 pm."
     },
     {
@@ -10178,11 +10272,13 @@
       "title": "Nature Explorers at Morris Arboretum & Gardens",
       "url": "https://phillyafterschool.org/summer-camps/morris-arboretum-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Nature Explorers at Morris Arboretum & Gardens",
       "kind": "soon",
       "date": "2027-01-28",
       "sendOn": "2027-01-27",
       "expires": "2027-01-27",
-      "when": "Tomorrow, Thursday, January 28",
+      "when": "Tomorrow, Thursday, January 28 · Opens",
       "text": "General registration opens at 12 pm."
     },
     {
@@ -10385,10 +10481,12 @@
       "title": "Moore Young Artists Workshop",
       "url": "https://phillyafterschool.org/programs/moore-young-artists-workshop/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Moore Young Artists Workshop",
       "kind": "register",
       "date": "2027-01-29",
       "sendOn": "2027-01-24",
-      "when": "Friday, January 29",
+      "when": "Friday, January 29 · Last day",
       "text": "Spring 2027 courses: registration deadline."
     },
     {
@@ -10401,10 +10499,12 @@
       "title": "Moore Young Artists Workshop",
       "url": "https://phillyafterschool.org/programs/moore-young-artists-workshop/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Moore Young Artists Workshop",
       "kind": "today",
       "date": "2027-01-29",
       "sendOn": "2027-01-29",
-      "when": "Today, Friday, January 29",
+      "when": "Today, Friday, January 29 · Last day",
       "text": "Spring 2027 courses: registration deadline."
     },
     {
@@ -10417,11 +10517,13 @@
       "title": "Moore Young Artists Workshop",
       "url": "https://phillyafterschool.org/programs/moore-young-artists-workshop/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Moore Young Artists Workshop",
       "kind": "soon",
       "date": "2027-01-29",
       "sendOn": "2027-01-28",
       "expires": "2027-01-28",
-      "when": "Tomorrow, Friday, January 29",
+      "when": "Tomorrow, Friday, January 29 · Last day",
       "text": "Spring 2027 courses: registration deadline."
     },
     {
@@ -10434,10 +10536,12 @@
       "title": "Camp Schuylkill at the Schuylkill Center",
       "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Camp Schuylkill at the Schuylkill Center",
       "kind": "register",
       "date": "2027-01-31",
       "sendOn": "2027-01-24",
-      "when": "Sunday, January 31",
+      "when": "Sunday, January 31 · Price goes up",
       "text": "Last day for the 5% early-bird discount."
     },
     {
@@ -10450,10 +10554,12 @@
       "title": "Camp Schuylkill at the Schuylkill Center",
       "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Camp Schuylkill at the Schuylkill Center",
       "kind": "today",
       "date": "2027-01-31",
       "sendOn": "2027-01-31",
-      "when": "Today, Sunday, January 31",
+      "when": "Today, Sunday, January 31 · Price goes up",
       "text": "Last day for the 5% early-bird discount."
     },
     {
@@ -10466,11 +10572,13 @@
       "title": "Camp Schuylkill at the Schuylkill Center",
       "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Camp Schuylkill at the Schuylkill Center",
       "kind": "soon",
       "date": "2027-01-31",
       "sendOn": "2027-01-30",
       "expires": "2027-01-30",
-      "when": "Tomorrow, Sunday, January 31",
+      "when": "Tomorrow, Sunday, January 31 · Price goes up",
       "text": "Last day for the 5% early-bird discount."
     },
     {
@@ -10483,10 +10591,12 @@
       "title": "Awbury Adventures at Awbury Arboretum",
       "url": "https://phillyafterschool.org/programs/awbury-arboretum/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Awbury Adventures at Awbury Arboretum",
       "kind": "register",
       "date": "2027-02-01",
       "sendOn": "2027-01-31",
-      "when": "Monday, February 1",
+      "when": "Monday, February 1 · Opens",
       "text": "Registration for summer 2027 opens at 9 am."
     },
     {
@@ -10499,10 +10609,12 @@
       "title": "Awbury Adventures at Awbury Arboretum",
       "url": "https://phillyafterschool.org/programs/awbury-arboretum/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Awbury Adventures at Awbury Arboretum",
       "kind": "today",
       "date": "2027-02-01",
       "sendOn": "2027-02-01",
-      "when": "Today, Monday, February 1",
+      "when": "Today, Monday, February 1 · Opens",
       "text": "Registration for summer 2027 opens at 9 am."
     },
     {
@@ -10515,10 +10627,12 @@
       "title": "ESF Camps",
       "url": "https://phillyafterschool.org/summer-camps/esf-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at ESF Camps",
       "kind": "register",
       "date": "2027-02-01",
       "sendOn": "2027-01-31",
-      "when": "Monday, February 1",
+      "when": "Monday, February 1 · Price goes up",
       "text": "Last day of early-bird tuition ($645 a week; $695 after)."
     },
     {
@@ -10531,10 +10645,12 @@
       "title": "ESF Camps",
       "url": "https://phillyafterschool.org/summer-camps/esf-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at ESF Camps",
       "kind": "today",
       "date": "2027-02-01",
       "sendOn": "2027-02-01",
-      "when": "Today, Monday, February 1",
+      "when": "Today, Monday, February 1 · Price goes up",
       "text": "Last day of early-bird tuition ($645 a week; $695 after)."
     },
     {
@@ -11385,10 +11501,12 @@
       "title": "The Philadelphia Dance Academy",
       "url": "https://phillyafterschool.org/programs/philadelphia-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at The Philadelphia Dance Academy",
       "kind": "register",
       "date": "2027-02-15",
       "sendOn": "2027-02-14",
-      "when": "Monday, February 15",
+      "when": "Monday, February 15 · Last day",
       "text": "Last day to enroll in most classes for 2026–27 (tuition prorated)."
     },
     {
@@ -11403,10 +11521,12 @@
       "title": "The Philadelphia Dance Academy",
       "url": "https://phillyafterschool.org/programs/philadelphia-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at The Philadelphia Dance Academy",
       "kind": "today",
       "date": "2027-02-15",
       "sendOn": "2027-02-15",
-      "when": "Today, Monday, February 15",
+      "when": "Today, Monday, February 15 · Last day",
       "text": "Last day to enroll in most classes for 2026–27 (tuition prorated)."
     },
     {
@@ -11541,10 +11661,12 @@
       "title": "The Philadelphia Dance Academy",
       "url": "https://phillyafterschool.org/programs/philadelphia-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at The Philadelphia Dance Academy",
       "kind": "register",
       "date": "2027-03-01",
       "sendOn": "2027-02-28",
-      "when": "Monday, March 1",
+      "when": "Monday, March 1 · Last day",
       "text": "Last day to enroll in Creative Movement and Dance Together for 2026–27."
     },
     {
@@ -11559,10 +11681,12 @@
       "title": "The Philadelphia Dance Academy",
       "url": "https://phillyafterschool.org/programs/philadelphia-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at The Philadelphia Dance Academy",
       "kind": "today",
       "date": "2027-03-01",
       "sendOn": "2027-03-01",
-      "when": "Today, Monday, March 1",
+      "when": "Today, Monday, March 1 · Last day",
       "text": "Last day to enroll in Creative Movement and Dance Together for 2026–27."
     },
     {
@@ -11575,10 +11699,12 @@
       "title": "School of Philadelphia Ballet",
       "url": "https://phillyafterschool.org/programs/school-of-philadelphia-ballet/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at School of Philadelphia Ballet",
       "kind": "register",
       "date": "2027-03-01",
       "sendOn": "2027-02-28",
-      "when": "Monday, March 1",
+      "when": "Monday, March 1 · Last day",
       "text": "Children’s Program: enrollment for 2026–27 closes."
     },
     {
@@ -11591,10 +11717,12 @@
       "title": "School of Philadelphia Ballet",
       "url": "https://phillyafterschool.org/programs/school-of-philadelphia-ballet/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at School of Philadelphia Ballet",
       "kind": "today",
       "date": "2027-03-01",
       "sendOn": "2027-03-01",
-      "when": "Today, Monday, March 1",
+      "when": "Today, Monday, March 1 · Last day",
       "text": "Children’s Program: enrollment for 2026–27 closes."
     },
     {
@@ -12116,10 +12244,12 @@
       "title": "Blue Chip Flag football, South Philadelphia",
       "url": "https://phillyafterschool.org/programs/blue-chip-flag-south-philadelphia/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Blue Chip Flag football, South Philadelphia",
       "kind": "register",
       "date": "2027-03-15",
       "sendOn": "2027-03-14",
-      "when": "Monday, March 15",
+      "when": "Monday, March 15 · Last day",
       "text": "Spring 2027 registration closes."
     },
     {
@@ -12132,10 +12262,12 @@
       "title": "Blue Chip Flag football, South Philadelphia",
       "url": "https://phillyafterschool.org/programs/blue-chip-flag-south-philadelphia/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at Blue Chip Flag football, South Philadelphia",
       "kind": "today",
       "date": "2027-03-15",
       "sendOn": "2027-03-15",
-      "when": "Today, Monday, March 15",
+      "when": "Today, Monday, March 15 · Last day",
       "text": "Spring 2027 registration closes."
     },
     {
@@ -13444,10 +13576,12 @@
       "title": "The Philadelphia Dance Academy",
       "url": "https://phillyafterschool.org/programs/philadelphia-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "open",
+      "say": "sign-ups open at The Philadelphia Dance Academy",
       "kind": "register",
       "date": "2027-05-15",
       "sendOn": "2027-05-09",
-      "when": "Saturday, May 15",
+      "when": "Saturday, May 15 · Opens",
       "text": "Enrollment for the 2027–28 school year opens (expected, from the school’s stated May 15 rule)."
     },
     {
@@ -13462,10 +13596,12 @@
       "title": "The Philadelphia Dance Academy",
       "url": "https://phillyafterschool.org/programs/philadelphia-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "open",
+      "say": "sign-ups open at The Philadelphia Dance Academy",
       "kind": "today",
       "date": "2027-05-15",
       "sendOn": "2027-05-15",
-      "when": "Today, Saturday, May 15",
+      "when": "Today, Saturday, May 15 · Opens",
       "text": "Enrollment for the 2027–28 school year opens (expected, from the school’s stated May 15 rule)."
     },
     {
@@ -13480,11 +13616,13 @@
       "title": "The Philadelphia Dance Academy",
       "url": "https://phillyafterschool.org/programs/philadelphia-dance-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing",
+      "dateKind": "open",
+      "say": "sign-ups open at The Philadelphia Dance Academy",
       "kind": "soon",
       "date": "2027-05-15",
       "sendOn": "2027-05-14",
       "expires": "2027-05-14",
-      "when": "Tomorrow, Saturday, May 15",
+      "when": "Tomorrow, Saturday, May 15 · Opens",
       "text": "Enrollment for the 2027–28 school year opens (expected, from the school’s stated May 15 rule)."
     },
     {
