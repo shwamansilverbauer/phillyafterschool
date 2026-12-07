@@ -10,6 +10,9 @@
 //   node scripts/next-schools.mjs 25               the next 25
 //   node scripts/next-schools.mjs --json           the same, as JSON
 //   node scripts/next-schools.mjs --asks <file>    with the schools families asked for second
+//   node scripts/next-schools.mjs --wanted         only the schools someone is waiting for: the ones Josh put first,
+//                                                  the ones families asked for (with --asks), and the ones a stored
+//                                                  pickup list names. The twice-a-week school run takes only these.
 //
 // The --asks file is queue/open.json from the private ops repository (its "schoolsAsked"), or just that list: entries
 // of { "id": a school's id in data/all-schools.json, "school": its name, "n": families asking, "last": a date }. An
@@ -28,7 +31,7 @@ const queue = fs.existsSync(path.join(ROOT, 'data/school-queue.json')) ? read('d
 const argv = process.argv.slice(2);
 const asksAt = argv.indexOf('--asks'), asksFile = asksAt >= 0 ? argv[asksAt + 1] : '';
 if (asksAt >= 0 && !asksFile) { console.error('--asks needs a file: queue/open.json from the ops repository, or its "schoolsAsked" list.'); process.exit(2); }
-const want = Math.max(1, parseInt(argv.find((a, i) => /^\d+$/.test(a) && (asksAt < 0 || i !== asksAt + 1)) || '10', 10)), asJson = argv.includes('--json');
+const want = Math.max(1, parseInt(argv.find((a, i) => /^\d+$/.test(a) && (asksAt < 0 || i !== asksAt + 1)) || '10', 10)), asJson = argv.includes('--json'), wanted = argv.includes('--wanted');
 const asks = (() => {
   if (!asksFile) return [];
   let d;
@@ -81,12 +84,12 @@ rest.sort((a, b) => (b.named.length > 0) - (a.named.length > 0) || b.named.lengt
 const out = [
   ...queued.map(({ q, x }) => ({ id: x.id, name: x.name, kind: x.kind, grades: x.grades, address: `${x.address}, ${x.zip}`, why: 'queued: ' + (q.why || 'Josh put it first') })),
   ...asked.map(({ x, n, last }) => ({ id: x.id, name: x.name, kind: x.kind, grades: x.grades, address: `${x.address}, ${x.zip}`, why: `asked for by ${n} ${n === 1 ? 'family' : 'families'}${last ? `, last on ${last}` : ''}` })),
-  ...rest.map(({ x, named, near, d }) => ({ id: x.id, name: x.name, kind: x.kind, grades: x.grades, address: `${x.address}, ${x.zip}`,
+  ...rest.filter(r => !wanted || r.named.length).map(({ x, named, near, d }) => ({ id: x.id, name: x.name, kind: x.kind, grades: x.grades, address: `${x.address}, ${x.zip}`,
     why: named.length ? `named in ${named.length} stored pickup list${named.length === 1 ? '' : 's'}: ${named.map(l => `${l.program} ("${l.text.slice(0, 90)}${l.text.length > 90 ? '…' : ''}")`).join('; ')}` : near ? `${d.toFixed(2)} mi from ${near.name}, which has a page` : 'no map point' })),
 ].slice(0, want);
 
 if (asJson) console.log(JSON.stringify({ covered: covered.length, uncovered: open.length, next: out }, null, 1));
 else {
-  console.log(`${covered.length} schools have pages; ${open.length} schools with some of K to 5th grade don't. Next ${out.length}:\n`);
+  console.log(`${covered.length} schools have pages; ${open.length} schools with some of K to 5th grade don't. ${wanted && !out.length ? 'Nothing wanted: no school Josh put first, none a family asked for, none a stored pickup list names.' : `Next ${out.length}${wanted ? ' wanted' : ''}:`}\n`);
   out.forEach((s, i) => console.log(`${i + 1}. ${s.name} (${s.kind}, ${s.grades}), ${s.address}\n   ${s.why}\n   city id: ${s.id}`));
 }

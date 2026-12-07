@@ -575,6 +575,39 @@
         ],
         "checked": "2026-12-01"
       },
+      "gompers": {
+        "relation": "onsite",
+        "note": "GOTR’s own Fall 2026 site list includes Samuel Gompers Elementary School. Ask the school which days the team meets.",
+        "sources": [
+          {
+            "label": "GOTR team locations (Fall 2026)",
+            "url": "https://www.gotrphiladelphia.org/locations"
+          }
+        ],
+        "checked": "2026-12-04"
+      },
+      "tacony": {
+        "relation": "onsite",
+        "note": "GOTR’s own Fall 2026 site list includes Tacony Academy Charter School at 1330 Rhawn St. Ask the school which days the team meets.",
+        "sources": [
+          {
+            "label": "GOTR team locations (Fall 2026)",
+            "url": "https://www.gotrphiladelphia.org/locations"
+          }
+        ],
+        "checked": "2026-12-04"
+      },
+      "mayfair": {
+        "relation": "onsite",
+        "note": "GOTR’s own Fall 2026 site list includes Mayfair School. Ask the school which days the team meets.",
+        "sources": [
+          {
+            "label": "GOTR team locations (Fall 2026)",
+            "url": "https://www.gotrphiladelphia.org/locations"
+          }
+        ],
+        "checked": "2026-12-04"
+      },
       "solis-cohen": {
         "relation": "onsite",
         "note": "Solis-Cohen’s own site has a section headed “Girls on the Run 2025/2026”. Ask the school which season it runs this year.",
@@ -792,6 +825,17 @@
           }
         ],
         "checked": "2026-11-07"
+      },
+      "belmont-charter": {
+        "relation": "onsite",
+        "note": "Beat the Streets’ own page lists Belmont Charter School Middle School among its winter middle-school teams (November to March) and maps a team site at 4030 Brown St. The days and times on this listing are Bache-Martin’s; ask Belmont Charter for its team’s.",
+        "sources": [
+          {
+            "label": "Beat the Streets wrestling",
+            "url": "https://btsphilly.org/wrestling"
+          }
+        ],
+        "checked": "2026-12-04"
       }
     },
     "neighborhoods": [
@@ -14996,6 +15040,12 @@
         "distance": "about a quarter mile southeast",
         "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
         "checked": "2026-11-17"
+      },
+      "belmont-charter": {
+        "relation": "nearby",
+        "distance": "about a third of a mile southwest, on Haverford Ave",
+        "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
+        "checked": "2026-12-04"
       }
     }
   },
@@ -15182,6 +15232,73 @@
           }
         ],
         "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "id": "catholic-charities-mayfair",
+    "name": "Catholic Charities OST at Mayfair",
+    "what": "A free after-school program inside Mayfair School for its own students, with homework help, daily reading challenges, games, crafts, trips and a yearly talent show",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "homework",
+      "reading",
+      "STEM",
+      "robotics",
+      "chess",
+      "crafts",
+      "talent show",
+      "Catholic Charities",
+      "Catholic Social Services",
+      "OST",
+      "Mayfair",
+      "Northeast Philadelphia"
+    ],
+    "address": "3001 Princeton Ave",
+    "grades": "K-5",
+    "gradeNote": "Kindergarten to 5th grade, according to the City’s listing",
+    "hours": "3:00–6:00 pm, Monday to Friday, September 8, 2026 to June 8, 2027, according to the City’s listing.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "6:00 pm",
+    "cost": "Free",
+    "price": "free",
+    "phone": "215-696-0593",
+    "email": "",
+    "website": "https://ccphila.org/",
+    "register": {
+      "how": "phone",
+      "note": "The City’s listing says registration is required and the program is only open to Mayfair students; its registration dates there ran from August 10 to September 4, 2026, so ask whether places are left. The phone number is the program’s own in the City’s listing; Catholic Charities’ number there is 267-896-2920."
+    },
+    "note": "Everything here comes from the City’s After School and Summer Program Locator. It describes hands-on projects, trips and visitors, games and crafts, homework support, daily reading challenges and a yearly talent show, with meals and no transportation. Its listing gives the address as 2901 Princeton Ave and says the program runs out of Mayfair School. Mayfair’s own site doesn’t mention the program.",
+    "sources": [
+      {
+        "label": "City program locator: Catholic Charities at Mayfair",
+        "url": "https://www.phila.gov/ost/program-locator/?address=3001+Princeton+Ave&resource=ost_34"
+      }
+    ],
+    "lastVerified": "2026-12-04",
+    "schools": {
+      "mayfair": {
+        "relation": "onsite",
+        "note": "The City’s program locator lists Catholic Charities’ after-school program at Mayfair School, for Mayfair students only.",
+        "sources": [
+          {
+            "label": "City program locator: Catholic Charities at Mayfair",
+            "url": "https://www.phila.gov/ost/program-locator/?address=3001+Princeton+Ave&resource=ost_34"
+          }
+        ],
+        "checked": "2026-12-04"
       }
     }
   },
@@ -20885,6 +21002,12 @@
         "distance": "a block west, on N 36th St",
         "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
         "checked": "2026-11-21"
+      },
+      "belmont-charter": {
+        "relation": "nearby",
+        "distance": "about half a mile east",
+        "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
+        "checked": "2026-12-04"
       }
     }
   },
@@ -21903,6 +22026,138 @@
         "checked": "2026-11-22"
       }
     }
+  },
+  {
+    "id": "belmont-charter-ost",
+    "name": "Belmont Charter after school (OST)",
+    "what": "The Belmont Charter Network’s own after-school program for Belmont Charter’s elementary and middle grades, in grade-level pods, with sports from 5th grade, music lessons, art, homework help and clubs",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "OST",
+      "out of school time",
+      "homework help",
+      "tutoring",
+      "music lessons",
+      "art",
+      "musical",
+      "chess",
+      "drumming",
+      "video production",
+      "cheer",
+      "football",
+      "basketball",
+      "track",
+      "wrestling",
+      "Belmont Charter",
+      "West Philadelphia"
+    ],
+    "address": "4030 Brown St",
+    "grades": "1-8",
+    "gradeNote": "Belmont Charter Elementary and Middle School students (grades 1 to 8)",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "phone": "215-823-8208",
+    "email": "",
+    "website": "https://www.belmontcharternetwork.org/ost-programming/",
+    "register": {
+      "how": "school",
+      "note": "Ask Belmont Charter’s office (215-823-8208); the network’s page says to contact the school’s OST site director."
+    },
+    "note": "The network’s page says Belmont Elementary and Middle students work in grade-level pods, with a mix of school-day teachers and part-time staff. It lists sports from 5th grade, one-to-one music lessons, art, homework help, tutoring, an annual musical, and chess, drumming and video production clubs. Belmont Charter’s own page says it offers before and aftercare during the school year and into the summer. Neither gives days, hours or a price, so ask the school.",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost"
+    ],
+    "sources": [
+      {
+        "label": "Belmont Charter Network: OST programming",
+        "url": "https://www.belmontcharternetwork.org/ost-programming/"
+      },
+      {
+        "label": "Belmont Charter Network: out-of-school time",
+        "url": "https://www.belmontcharternetwork.org/after-school-daycare/"
+      },
+      {
+        "label": "Belmont Charter Elementary School",
+        "url": "https://www.belmontcharternetwork.org/bcs/"
+      },
+      {
+        "label": "Belmont Charter Network: athletics",
+        "url": "https://www.belmontcharternetwork.org/athletics/"
+      }
+    ],
+    "lastVerified": "2026-12-04",
+    "schools": {
+      "belmont-charter": {
+        "relation": "onsite",
+        "note": "The Belmont Charter Network’s own OST page describes the program for Belmont Elementary and Middle School students.",
+        "sources": [
+          {
+            "label": "Belmont Charter Network: OST programming",
+            "url": "https://www.belmontcharternetwork.org/ost-programming/"
+          }
+        ],
+        "checked": "2026-12-04"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Sports",
+        "grades": "5-8",
+        "what": "Cheer, football, basketball, track and wrestling",
+        "tags": [
+          "movement"
+        ],
+        "note": "The network’s page says sports start in 5th grade."
+      },
+      {
+        "name": "One-to-one music lessons",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Art",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Homework help and tutoring",
+        "tags": [
+          "academics"
+        ]
+      },
+      {
+        "name": "Annual musical",
+        "tags": [
+          "theater"
+        ]
+      },
+      {
+        "name": "Chess club",
+        "tags": [
+          "games"
+        ]
+      },
+      {
+        "name": "Drumming club",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Video production club",
+        "tags": [
+          "art"
+        ]
+      }
+    ]
   },
   {
     "id": "catharine-clubs",
@@ -23512,6 +23767,360 @@
         "tags": [
           "clubs"
         ]
+      }
+    ]
+  },
+  {
+    "id": "mastermindz-mastery-smedley",
+    "name": "Mastermindz Aftercare at Mastery Smedley",
+    "what": "Aftercare inside Mastery’s Smedley Elementary, from dismissal to 6:00 pm",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after care",
+      "childcare",
+      "Mastermindz",
+      "ELRC",
+      "subsidy",
+      "Mastery Smedley",
+      "Smedley Elementary",
+      "Smedley",
+      "Frankford"
+    ],
+    "address": "1790 Bridge St",
+    "grades": "K-6",
+    "gradeNote": "For Mastery Smedley students",
+    "hours": "From dismissal (3:05 pm) to 6:00 pm, Monday to Friday",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "6:00 pm",
+    "cost": "A monthly fee; the school’s page doesn’t give the amount. It qualifies for the ELRC subsidy.",
+    "price": "paid",
+    "phone": "215-537-2523",
+    "email": "",
+    "website": "https://masterycharter.org/elementary-schools/smedley",
+    "register": {
+      "how": "phone",
+      "note": "The school’s page says the program requires enrollment and to contact the main office (215-537-2523)."
+    },
+    "note": "Everything here comes from Mastery Smedley’s own page; we couldn’t find a website for Mastermindz. The phone number is the school’s main office. Ask about the monthly fee and what happens on Mastery’s early-dismissal days.",
+    "sources": [
+      {
+        "label": "Mastery Smedley Elementary",
+        "url": "https://masterycharter.org/elementary-schools/smedley"
+      }
+    ],
+    "lastVerified": "2026-12-04",
+    "schools": {
+      "mastery-smedley": {
+        "relation": "onsite",
+        "note": "Mastery Smedley’s own page says its aftercare is run by Mastermindz, from dismissal to 6:00 pm, Monday to Friday.",
+        "sources": [
+          {
+            "label": "Mastery Smedley Elementary",
+            "url": "https://masterycharter.org/elementary-schools/smedley"
+          }
+        ],
+        "checked": "2026-12-04"
+      }
+    },
+    "neighborhoods": [
+      "Frankford"
+    ]
+  },
+  {
+    "id": "mastery-smedley-clubs",
+    "name": "School clubs and teams",
+    "what": "Clubs, teams and activities Mastery Smedley lists on its own page: art, ballet and dance, basketball, a cheer team, chess, choir, drum line, Scouts, theater, Snider Youth Hockey and more",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "clubs",
+      "art",
+      "ballet",
+      "ballroom",
+      "hip hop",
+      "dance",
+      "basketball",
+      "cheer",
+      "chess",
+      "choir",
+      "drum line",
+      "Boy Scouts",
+      "Girl Scouts",
+      "hockey",
+      "Snider",
+      "theater",
+      "yearbook",
+      "tutoring",
+      "Mastery Smedley"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Varies by club; ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "phone": "215-537-2523",
+    "email": "",
+    "website": "https://masterycharter.org/elementary-schools/smedley",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-537-2523)."
+    },
+    "note": "Mastery Smedley’s own page lists these extracurricular and athletic programs with no days, times or grades, so ask the school which are running and for whom.",
+    "sources": [
+      {
+        "label": "Mastery Smedley Elementary",
+        "url": "https://masterycharter.org/elementary-schools/smedley"
+      }
+    ],
+    "lastVerified": "2026-12-04",
+    "schools": {
+      "mastery-smedley": {
+        "relation": "onsite",
+        "checked": "2026-12-04"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Academic Enrichment",
+        "tags": [
+          "academics"
+        ]
+      },
+      {
+        "name": "Art Club",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Ballet",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Ballroom Dancing",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Boys Basketball",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Boy Scouts",
+        "tags": [
+          "clubs",
+          "nature"
+        ],
+        "note": "Named on the school’s page; it doesn’t say which troop or pack, so ask the school."
+      },
+      {
+        "name": "Cheer Team",
+        "tags": [
+          "movement"
+        ],
+        "note": "The school’s page calls it nationally recognized."
+      },
+      {
+        "name": "Chess Club",
+        "tags": [
+          "games"
+        ]
+      },
+      {
+        "name": "Choir",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Creative Writing Club",
+        "tags": [
+          "academics"
+        ]
+      },
+      {
+        "name": "Dance",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Drum Line",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "name": "Fit Club",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Girl Scouts",
+        "tags": [
+          "clubs",
+          "nature"
+        ],
+        "note": "Named on the school’s page; it doesn’t say which troop, so ask the school."
+      },
+      {
+        "name": "Hip Hop Dance",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "History Club",
+        "tags": [
+          "academics"
+        ]
+      },
+      {
+        "name": "Snider Youth Hockey",
+        "tags": [
+          "movement"
+        ],
+        "note": "Named on the school’s page, which doesn’t say how it runs at Smedley. Ask the school."
+      },
+      {
+        "name": "Student Council",
+        "tags": [
+          "clubs"
+        ],
+        "roster": false
+      },
+      {
+        "name": "Theater Club",
+        "tags": [
+          "theater"
+        ]
+      },
+      {
+        "name": "Tutoring",
+        "tags": [
+          "academics"
+        ]
+      },
+      {
+        "name": "Yearbook",
+        "tags": [
+          "art"
+        ]
+      },
+      {
+        "name": "Young Ladies of Mastery",
+        "tags": [
+          "clubs"
+        ]
+      },
+      {
+        "name": "Young Men of Mastery",
+        "tags": [
+          "clubs"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tacony-clubs",
+    "name": "School clubs and teams",
+    "what": "Clubs and teams Tacony Academy names on its own site: elementary sports in the Metropolitan Philadelphia Athletic Association, the Mane Council leadership club after school, and the school choir",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "clubs",
+      "sports",
+      "athletics",
+      "MPAA",
+      "leadership",
+      "student council",
+      "Mane Council",
+      "choir",
+      "singing",
+      "Tacony Academy"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Varies by club; ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "phone": "215-742-5100",
+    "email": "",
+    "website": "https://www.ap-schools.org/Tacony-Academy-Charter/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-742-5100)."
+    },
+    "note": "Tacony Academy’s athletics page says its elementary students play sports in the Metropolitan Philadelphia Athletic Association, without naming the sports or the season. Two school flyers name the Mane Council (Tuesdays and Thursdays, 3:45 to 5:15 pm) and the choir (Friday mornings during the school day, 4th to 8th grade). Ask the school which are running.",
+    "sources": [
+      {
+        "label": "Tacony Academy: athletics",
+        "url": "https://www.ap-schools.org/Tacony-Academy-Charter/athletics/"
+      },
+      {
+        "label": "Tacony Academy: Mane Council flyer",
+        "url": "https://www.ap-schools.org/Tacony-Academy-Charter/wp-content/uploads/2026/09/Mane-Council.pdf"
+      },
+      {
+        "label": "Tacony Academy: choir flyer",
+        "url": "https://www.ap-schools.org/Tacony-Academy-Charter/wp-content/uploads/2026/09/choir-flyer.pdf"
+      }
+    ],
+    "lastVerified": "2026-12-04",
+    "schools": {
+      "tacony": {
+        "relation": "onsite",
+        "checked": "2026-12-04"
+      }
+    },
+    "clubs": [
+      {
+        "name": "School sports (MPAA)",
+        "tags": [
+          "movement"
+        ],
+        "note": "The athletics page says elementary students compete in the Metropolitan Philadelphia Athletic Association; it doesn’t name the sports."
+      },
+      {
+        "name": "Mane Council",
+        "what": "Student leadership and school pride",
+        "days": [
+          "tue",
+          "thu"
+        ],
+        "time": "3:45–5:15 pm",
+        "tags": [
+          "clubs"
+        ]
+      },
+      {
+        "name": "Choir",
+        "grades": "4-8",
+        "days": [
+          "fri"
+        ],
+        "tags": [
+          "music"
+        ],
+        "roster": false,
+        "note": "Meets on Friday mornings during the school day and sings at the winter and spring concerts."
       }
     ]
   },
@@ -28140,6 +28749,72 @@
     }
   },
   {
+    "id": "methodist-services-gompers",
+    "name": "Methodist Services after school at Gompers",
+    "what": "Free after-school program inside Gompers from Methodist Services: homework help, arts, sports and STEM",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "homework help",
+      "Methodist Services",
+      "MSHN",
+      "OST",
+      "Gompers",
+      "Wynnefield",
+      "West Philadelphia"
+    ],
+    "address": "5701 Wynnefield Ave",
+    "grades": "K-8",
+    "gradeNote": "The City’s locator lists kindergarten to 8th grade",
+    "hours": "3:00–6:00 pm, Monday to Friday, September 1, 2026 to June 9, 2027, according to the City’s locator.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "6:00 pm",
+    "cost": "Free, according to the City’s program locator.",
+    "price": "free",
+    "phone": "215-609-8012",
+    "email": "",
+    "website": "https://mshn.org/service/education/",
+    "register": {
+      "how": "phone",
+      "note": "The City’s locator says registration is required, from August 10, 2026 to June 9, 2027, and gives 215-609-8012 for the program; Methodist Services’ own number there is 215-877-1925."
+    },
+    "note": "Everything here comes from the City’s After School and Summer Program Locator. It lists arts (including cooking, dance, drama and music), sports and physical activity, youth leadership, science and math, with meals and no transportation. Gompers’ own site doesn’t name the program, and Methodist Services’ own site doesn’t list its school sites.",
+    "sources": [
+      {
+        "label": "City program locator: Methodist Services at Gompers",
+        "url": "https://www.phila.gov/ost/program-locator/?address=5701+Wynnefield+Ave&resource=ost_164"
+      },
+      {
+        "label": "Methodist Services: Out of School Time",
+        "url": "https://mshn.org/service/education/"
+      }
+    ],
+    "lastVerified": "2026-12-04",
+    "schools": {
+      "gompers": {
+        "relation": "onsite",
+        "note": "The City’s program locator lists Methodist Services’ after-school program at Gompers.",
+        "sources": [
+          {
+            "label": "City program locator: Methodist Services at Gompers",
+            "url": "https://www.phila.gov/ost/program-locator/?address=5701+Wynnefield+Ave&resource=ost_164"
+          }
+        ],
+        "checked": "2026-12-04"
+      }
+    }
+  },
+  {
     "id": "al-bustan-farrell",
     "name": "Al-Bustan Arab Arts at Farrell",
     "what": "Free after-school Arab percussion and visual art classes at Farrell for 5th to 8th graders, from Al-Bustan Seeds of Culture",
@@ -28531,6 +29206,12 @@
         "distance": "about half a mile west, on Wakeling St",
         "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
         "checked": "2026-11-27"
+      },
+      "mastery-smedley": {
+        "relation": "nearby",
+        "distance": "about a quarter mile south, on Wakeling St",
+        "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
+        "checked": "2026-12-04"
       }
     }
   },
@@ -29568,5 +30249,138 @@
         ]
       }
     ]
+  },
+  {
+    "id": "iac-cooke",
+    "name": "Indochinese American Council (IAC) Afterschool at Cooke",
+    "what": "An after-school program inside Cooke with homework and literacy help, a snack, physical activity, science and media clubs, Scrabble and field trips",
+    "types": [
+      "aftercare",
+      "clubs"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "homework",
+      "literacy",
+      "clubs",
+      "science",
+      "media",
+      "Scrabble",
+      "soccer",
+      "field trips",
+      "IAC",
+      "Indochinese American Council",
+      "Cooke",
+      "Logan"
+    ],
+    "address": "1300 W Loudon St",
+    "grades": "K-8",
+    "gradeNote": "Cooke students",
+    "hours": "3:30–6:00 pm, Monday to Friday, September 8, 2026 to June 8, 2027, according to the City’s listing.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "6:00 pm",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "cost"
+    ],
+    "phone": "215-457-0272",
+    "email": "",
+    "website": "https://www.iacphila.org",
+    "register": {
+      "how": "phone",
+      "note": "The City’s listing gives registration dates of August 10 to September 30, 2026, and says the program is only for Cooke students. Call IAC to ask whether it still has room."
+    },
+    "note": "The details come from the City’s program locator, which lists no cost. Ask IAC what it costs, if anything, and how it handles early dismissals. The City’s listing also gives an activity phone number for the site, 267-303-3406.",
+    "sources": [
+      {
+        "label": "City program locator: IAC Afterschool Program at Cooke",
+        "url": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147"
+      }
+    ],
+    "lastVerified": "2026-12-06",
+    "schools": {
+      "cooke": {
+        "relation": "onsite",
+        "note": "The City’s program locator lists IAC’s 2026–27 after-school program at Cooke, 1300 W Loudon St.",
+        "sources": [
+          {
+            "label": "City program locator: IAC Afterschool Program at Cooke",
+            "url": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147"
+          }
+        ],
+        "checked": "2026-12-06"
+      }
+    }
+  },
+  {
+    "id": "pyn-cooke",
+    "name": "PYN AIM Afterschool at Cooke",
+    "what": "An after-school program for Cooke’s middle schoolers run by the Philadelphia Youth Network, with homework help, mentoring, career exploration and STEAM activities",
+    "types": [
+      "aftercare",
+      "academics"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "middle school",
+      "homework",
+      "mentoring",
+      "career",
+      "STEAM",
+      "PYN",
+      "Philadelphia Youth Network",
+      "AIM",
+      "Cooke",
+      "Logan"
+    ],
+    "address": "1300 W Loudon St",
+    "grades": null,
+    "gradeNote": "Middle school students enrolled at Cooke",
+    "hours": "Not posted yet; ask the program",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "267-502-3800",
+    "email": "afterschool@pyninc.org",
+    "website": "https://www.pyninc.org/aimafterschool",
+    "register": {
+      "how": "online",
+      "url": "https://ct.caseworthy.net/portal/default.aspx?CustomerID=PYN",
+      "label": "Enroll",
+      "note": "PYN says enrollment is open all year, online only, and that youth must be enrolled at one of its participating schools."
+    },
+    "note": "PYN’s own page lists Jay Cooke Elementary School among its 2026–27 AIM Afterschool locations and says the program is for middle school students enrolled at those schools. It doesn’t give days, hours or a price, so ask PYN.",
+    "sources": [
+      {
+        "label": "PYN AIM Afterschool",
+        "url": "https://www.pyninc.org/aimafterschool"
+      }
+    ],
+    "lastVerified": "2026-12-06",
+    "schools": {
+      "cooke": {
+        "relation": "onsite",
+        "note": "PYN’s own page lists Jay Cooke Elementary School among its 2026–27 AIM Afterschool locations.",
+        "sources": [
+          {
+            "label": "PYN AIM Afterschool",
+            "url": "https://www.pyninc.org/aimafterschool"
+          }
+        ],
+        "checked": "2026-12-06"
+      }
+    }
   }
 ]

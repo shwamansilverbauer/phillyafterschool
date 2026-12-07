@@ -26,7 +26,16 @@ It is a word for counting: no name, address or listing goes to analytics with it
 
 ## Being found by search engines
 
-Four things, all built by `build.mjs` unless it says otherwise.
+Five things, all built by `build.mjs` unless it says otherwise.
+
+- **Titles that say what parents type.** The home page's title is the site's name and `tagline` in `site.config.json`
+  ("Philadelphia after-school programs and camps"). A program that holds a summer camp says "summer camp" in its title
+  (`programTitle()`: "ZAZZ: after school and summer camp", or for a program with no after-school part, "summer camp and
+  weekend classes" and the like), and adds next summer's year (`summerYear`) once its camp's `season` reaches it ("…
+  summer camp 2027"). A camp's own page does the same, and the camps list's title always names next summer, with its
+  description saying how many camps have posted it so far. Before this, 20 of the 30 camps that live on a program's page
+  had titles that never said "camp". The free and low-cost camps page (`/summer-camps/free-and-low-cost/`, see "Summer
+  camps") is there for searches like "free day camp philadelphia".
 
 - **A page for each day off still ahead** (`dayOffPage()`), at `/days-off/<name>-<date>/`, such as
   `/days-off/election-day-2026-11-03/`. Its heading names the day once and the lede gives the date, with the

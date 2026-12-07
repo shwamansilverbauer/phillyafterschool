@@ -377,9 +377,10 @@ export async function judge({ before, after, changed, evidenceText, branch, test
     // Files with rules of their own, where no quote is needed or none can exist.
     if (type === 'r') { it.held.push(...await reviewReasons(b, a, ev, after['data/programs.json'] || before['data/programs.json'] || [], schoolsAfter)); return; }
     if (type === 'n') { it.held.push('What’s new is written in the site’s own words, with no provider page to check it against, so Josh reads it first.'); return; }
-    if (type === 'geo') { if (b || !Array.isArray(a) || !(a[0] > 39.8 && a[0] < 40.2 && a[1] > -75.35 && a[1] < -74.9)) it.held.push(b ? 'It moves or removes a place on the map that was already there.' : 'The new place on the map is not in Philadelphia.'); return; }
+    if (type === 'geo') { if (b || !Array.isArray(a) || !(reachMiles(a) <= CAMPS.reachMiles + 1)) it.held.push(b ? 'It moves or removes a place on the map that was already there.' : `The new place on the map is more than ${CAMPS.reachMiles + 1} miles from City Hall.`); return; }
     if (type === 'reading') { if (!a) it.held.push('It takes a page out of data/reading.json, so the page would be trusted to a plain fetch again.'); else if (!['browser', 'person'].includes(a.how)) it.held.push(`"how" for ${a.match} must be browser or person.`); else if (b && STRICT[a.how] < STRICT[b.how]) it.held.push(`It loosens how ${a.match} is read (${b.how} to ${a.how}).`); return; }
-    if (key.endsWith(':*')) { const bad = it.changes.filter(c => !(key === 'camps:*' && /^(todo|dropped)/.test(c.path))); if (bad.length) it.held.push(`It changes ${bad.map(c => c.path || 'the file').join(', ')} at the top of the file, which a run doesn't do.`); return; }
+    if (key.endsWith(':*')) { const runs = k => /^(todo|dropped|makers|sweeps)/.test(k);   // the camp run's own lists; nothing else at the top of a file
+      const bad = it.changes.filter(c => !(key === 'camps:*' && (runs(c.path) || (c.path === '' && isObj(c.new) && Object.keys(c.new).every(runs))))); if (bad.length) it.held.push(`It changes ${bad.map(c => c.path || 'the file').join(', ')} at the top of the file, which a run doesn't do.`); return; }
     if (!a) { it.held.push(type === 'd' ? 'It removes a school’s dates.' : `It removes ${it.label}. A run never removes a ${({ p: 'program', s: 'school', c: 'camp' })[type]}; a closed one waits for Josh.`); return; }
     if (b && a.id !== undefined && b.id !== a.id) it.held.push('It changes an id.');
 
@@ -429,6 +430,7 @@ export async function judge({ before, after, changed, evidenceText, branch, test
     // Each record: an allowed source, a page that can be read, the quote on it.
     for (const g of groups) {
       g.found = [];
+      if (type === 'c' && /^vouch(\.|$)/.test(g.path)) { it.checked++; continue; }   // who stands behind a camp: checked on its own, below
       if (it.toldOk && g.records.every(x => x.edit)) { it.checked++; continue; }   // the program's own word, confirmed by the site
       if (placeholder(g)) { it.checked++; continue; }   // "Not posted yet": nothing on a page to quote
       await Promise.all(g.records.map(async x => {
@@ -447,7 +449,7 @@ export async function judge({ before, after, changed, evidenceText, branch, test
       it.checked++;
       const qt = g.found.flatMap(f => tokens(f.quote));
       // An update note's own date is a label for the day it was written, not a fact from the page.
-      const label = v => /^updates\[[^\]]*\]$/.test(g.path) && isObj(v) ? { ...v, date: undefined } : /^updates\[[^\]]*\]\.date$/.test(g.path) ? undefined : v;
+      const label = v => type === 'c' && g.path === '' && isObj(v) && v.vouch ? { ...v, vouch: undefined } : /^updates\[[^\]]*\]$/.test(g.path) && isObj(v) ? { ...v, date: undefined } : /^updates\[[^\]]*\]\.date$/.test(g.path) ? undefined : v;
       const need = newTokens(label(g.old), label(g.new));
       const lacking = need.filter(t => !tokenIn(t, qt));
       if (lacking.length) it.held.push(`The quote for ${g.path || 'the new record'} doesn't have ${lacking.map(showTok).join(', ')} in it.`);
@@ -455,8 +457,8 @@ export async function judge({ before, after, changed, evidenceText, branch, test
       const words = (typeof g.new === 'string' && !isUrl(g.new) && !isEmail(g.new)) || isObj(g.new) || (Array.isArray(g.new) && g.new.some(v => typeof v === 'string' && !isUrl(v)));
       if (words && !g.found.some(f => f.quote)) it.held.push(`There is no quote for ${g.path || 'the new record'}.`);
       // New links: on the program's own site, already in the listing, linked from the page read, or where the old link now leads.
-      const oldUrls = allUrls(g.old);
-      for (const u of allUrls(g.new)) {
+      const oldUrls = allUrls(label(g.old));
+      for (const u of allUrls(label(g.new))) {
         if (oldUrls.has(u) || known.has(u)) continue;
         if (g.found.some(f => normUrl(f.x.source) === u || normUrl(f.pg.final || '') === u || (f.pg.links || []).some(l => normUrl(l) === u))) continue;
         if (onSite(u, a.website) || (/sources\[/.test(g.path + '[') && sourceOk(u))) {   // a page on the program's own site, or an allowed source: it must open
@@ -528,7 +530,12 @@ async function holdRules(it, { type, b, a, groups, after, before, schoolsAfter, 
     }
   }
   // A listing new to the site.
-  if (it.kind === 'new' && (type === 'p' || type === 'c')) await newListing(it, { a, groups, before, isSchoolSite, isCity });
+  // Who stands behind a camp: checked whenever a run writes one in, new camp or old.
+  if (type === 'c' && isObj(a.vouch) && (!b || JSON.stringify(b.vouch) !== JSON.stringify(a.vouch))) {
+    it.vouch = await vouchFor(a, { groups, before, isSchoolSite, isCity });
+    if (!it.vouch.ok) it.held.push(`Its "vouch" doesn’t check out: ${it.vouch.why}.`);
+  }
+  if (it.kind === 'new' && (type === 'p' || type === 'c')) await newListing(it, { a, type, groups, before, isSchoolSite, isCity });
   // Pickup and on-site links: a source must name the school; a school leaving a pickup list waits.
   if (type === 'p') {
     const links = new Map();
@@ -607,8 +614,53 @@ async function holdRules(it, { type, b, a, groups, after, before, schoolsAfter, 
   for (const c of flat) { const h = typeof c.new === 'string' ? hidden(c.new) : ''; if (h) { it.held.push(`The new text for ${c.path} seems to talk to an AI or asks to skip a rule (“${h}”).`); break; } }
 }
 
+// Who outside a camp stands behind it ("vouch", Josh's rule of December 2026). Each kind is checked here, never taken
+// on the run's word: a page on the City's (or the Free Library's), a school's or a known provider's site that names
+// the camp; its American Camp Association page showing it accredited (anyone may list a camp there for free); the
+// nonprofit's own record (ProPublica's copy of the IRS filings) under a name the camp's site uses; or a camp roundup
+// by one of the newsrooms in "camps.guides", never one of their paid pages.
+const CAMPS = CFG.camps || { reachMiles: 15, center: [39.9526, -75.1636], payApps: '(?!)', guides: [] };
+const reachMiles = pt => { const rad = x => x * Math.PI / 180, [a, b] = [CAMPS.center, pt], h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2; return 2 * 3958.8 * Math.asin(Math.sqrt(h)); };
+async function jsonOf(url) {
+  try { const r = await get(url, { headers: { accept: 'application/json', 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(20000) }); if (!r.ok) return null; return await r.json(); } catch { return null; }
+}
+async function vouchFor(a, { groups, before, isSchoolSite, isCity }) {
+  const v = a.vouch;
+  if (!isObj(v)) return { ok: false, why: 'it names no one' };
+  const others = [...(before['data/programs.json'] || []), ...((before['data/camps.json'] || {}).camps || [])].filter(o => o.id !== a.id);
+  const known = new Set(others.map(o => regDomain(hostOf(o.website))).filter(Boolean));
+  if (['city', 'school', 'provider', 'aca', 'guide'].includes(v.kind)) {
+    if (!isUrl(v.url)) return { ok: false, why: 'it gives no page that names the camp' };
+    const h = hostOf(v.url);
+    const guide = (CAMPS.guides || []).find(g => inHosts(h, [g.host]));
+    const fits = v.kind === 'city' ? isCity(v.url) || inHosts(h, CAMPS.cityHosts || []) : v.kind === 'school' ? isSchoolSite(v.url) : v.kind === 'aca' ? inHosts(h, CAMPS.acaHosts || []) : v.kind === 'guide' ? !!guide : known.has(regDomain(h)) && regDomain(h) !== regDomain(hostOf(a.website));
+    if (!fits) return { ok: false, why: `${h} isn’t ${({ city: 'the City’s site', school: 'a school’s site', provider: 'the site of a program already listed', aca: 'the American Camp Association’s site', guide: `one of the newsrooms whose camp roundups count (${(CAMPS.guides || []).map(g => g.name).join(', ')})` })[v.kind]}` };
+    if (guide && (guide.skip || []).some(p => new URL(v.url).pathname.startsWith(p))) return { ok: false, why: `that page is in ${guide.name}’s paid section` };
+    const pg = await readPage(v.url, 'fetch');
+    if (!pg.ok) return { ok: false, why: whyText(pg.why, h) };
+    if (v.kind === 'guide' && CAMPS.paid && new RegExp(CAMPS.paid, 'i').test(pg.joined)) return { ok: false, why: `that ${guide.name} page says it is paid for` };
+    if (v.kind === 'aca' && (!/\baccredited\b/i.test(pg.joined) || /\b(not|non)[- ]accredited\b/i.test(pg.joined))) return { ok: false, why: 'its American Camp Association page doesn’t show it accredited (any camp may list itself there)' };
+    const links = (pg.links || []).some(l => isUrl(l) && regDomain(hostOf(l)) === regDomain(hostOf(a.website)));
+    if (!pg.normed.includes(norm(a.name)) && !links) return { ok: false, why: `${h} doesn’t name ${a.name} or link to its site` };
+    return { ok: true };
+  }
+  if (v.kind === 'nonprofit') {
+    const ein = String(v.ein || '');
+    if (!/^\d{9}$/.test(ein)) return { ok: false, why: 'it gives no 9-digit EIN' };
+    const j = await jsonOf(CAMPS.propublica + ein + '.json'), o = j && j.organization;
+    if (!o || !o.name) return { ok: false, why: `there is no nonprofit record for EIN ${ein}` };
+    if (!['PA', 'NJ'].includes(String(o.state || '').toUpperCase())) return { ok: false, why: `the nonprofit with EIN ${ein} is in ${o.state || 'another state'}` };
+    const core = norm(String(o.name).replace(/\b(inc|incorporated|corp|corporation|co|ltd|llc|the)\b\.?/gi, ' '));
+    const home = await readPage(a.website, 'fetch');
+    const own = [home.ok ? home.normed : '', ...groups.flatMap(g => (g.found || []).map(f => f.pg.normed))].join(' ');
+    if (!core.trim() || !own.includes(core)) return { ok: false, why: `its own site doesn’t name the nonprofit (${o.name})` };
+    return { ok: true };
+  }
+  return { ok: false, why: `"${v.kind}" isn’t a kind the gate knows` };
+}
+
 // A listing new to the site: something must vouch for it, and it must be a children's program.
-async function newListing(it, { a, groups, before, isSchoolSite, isCity }) {
+async function newListing(it, { a, type, groups, before, isSchoolSite, isCity }) {
   const site = a.website;
   if (!isUrl(site)) { it.held.push('A new listing needs a website: without one it can’t be cross-checked.'); return; }
   const h = hostOf(site);
@@ -619,11 +671,25 @@ async function newListing(it, { a, groups, before, isSchoolSite, isCity }) {
   const home = await readPage(site, 'fetch');
   if (home.ok && !new RegExp(CFG.childWords, 'i').test(home.joined)) it.held.push('Its website doesn’t read as a children’s program.');
   if (home.ok && home.lines.length < 15 && /\b(register|sign up|checkout|payment|cart|enroll)\b/i.test(home.joined)) it.held.push('Its website is a bare sign-up or payment page.');
+  // A camp: the signs of one to look at before parents see it, whatever stands behind it.
+  if (type === 'c') {
+    const own = [home.ok ? home.joined : '', ...groups.flatMap(g => (g.found || []).map(f => f.pg.joined))].join('\n');
+    const pay = new RegExp(CAMPS.payApps, 'i').exec(own);
+    if (pay) it.held.push(`Its own site asks families to pay by ${pay[0]}, so Josh looks first.`);
+    const mails = [...own.matchAll(/[\w.+-]+@([\w-]+(?:\.[\w-]+)+)/g)].map(m => m[1].toLowerCase());
+    const anyStreet = /\b\d{1,5}\s+(?:[NSEW]\.?\s+)?(?:[A-Z0-9][\w.'’-]*\s+){1,4}(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Pike|Ln|Lane|Way|Pl|Place|Dr|Drive|Ct|Court|Pkwy|Parkway|Sq|Square|Ter|Terrace|Hwy|Highway)\b/.test(own);
+    if (mails.length && mails.every(d => CFG.freeMail.includes(d)) && !anyStreet) it.held.push('Its only email address is a free one (like Gmail) and its site shows no street address.');
+  }
   if (!isNewSite) return;
   const existingHosts = new Set(others.map(o => regDomain(hostOf(o.website))).filter(Boolean));
   const nm = norm(a.name || '');
   const vouched = nm.trim() && groups.some(g => (g.found || []).some(f => (isSchoolSite(f.x.source) || isCity(f.x.source) || existingHosts.has(regDomain(hostOf(f.x.source)))) && norm(f.quote).includes(nm)));
   if (vouched) return;
+  // A camp needs someone outside it to stand behind it; a domain's age, an address and a phone are not enough.
+  if (type === 'c') {
+    if (!isObj(a.vouch)) it.held.push('Nothing outside the camp stands behind it. A new camp needs one ("vouch"): the City, a school or a program already on the site naming it, accreditation by the American Camp Association, a nonprofit record, or a local newsroom’s own camp roundup.');
+    return;   // a vouch that didn't check out is held above, with its reason
+  }
   if (isShared(h)) { it.held.push(`Its website is new to the site, sits on a shared host (${h}) whose age says nothing, and no school, City or known provider page names it.`); return; }
   const years = await domainYears(regDomain(h));
   const text = [home.ok ? home.joined : '', ...groups.flatMap(g => (g.found || []).map(f => f.pg.joined))].join('\n');

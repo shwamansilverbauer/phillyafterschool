@@ -1,7 +1,7 @@
 {
   "about": "Settings for the autopilot gate (scripts/gate.mjs, docs/listings.md \"The autopilot gate\"). These are starting values: loosen a rule that keeps holding changes Josh approves, tighten one when a merged change has to be undone. Sender and spam thresholds are not here: the repository is public, so they live in a private file on the host (Phase 2).",
 
-  "branches": ["queue-", "new-schools-", "weekly-", "monthly-check-", "manager-edit-"],
+  "branches": ["queue-", "new-schools-", "camps-", "weekly-", "monthly-check-", "manager-edit-"],
   "authors": ["shwamansilverbauer"],
   "allow": ["data/programs.json", "data/schools.json", "data/camps.json", "data/geo.json", "data/reading.json", "data/news.json", "data/school-dates.json", "data/reviews.json"],
   "evidenceDir": "evidence/",
@@ -12,6 +12,7 @@
     "queue-": { "listings": 15 },
     "weekly-": { "listings": 15 },
     "new-schools-": { "schools": 6 },
+    "camps-": { "listings": 15 },
     "monthly-check-": { "values": 40 },
     "manager-edit-": { "listings": 1 }
   },
@@ -21,6 +22,7 @@
   "closingMoveMinutes": 60,
   "dates": { "monthsAhead": 12, "noYearDays": 120 },
   "newListing": { "domainYears": 2, "rdap": "https://rdap.org/domain/" },
+  "camps": { "about": "Camps reach 15 miles from City Hall, in Pennsylvania or New Jersey (farther only with a bus that stops in Philadelphia). A new camp needs someone outside it to stand behind it (\"vouch\"): checked against these. \"guides\" are newsrooms whose own camp roundups count, never their paid pages (\"skip\" paths, and any page saying it is sponsored: \"paid\").", "center": [39.9526, -75.1636], "reachMiles": 15, "cityHosts": ["freelibrary.org"], "acaHosts": ["acacamps.org"], "propublica": "https://projects.propublica.org/nonprofits/api/v2/organizations/", "payApps": "\\b(venmo|zelle|cash ?app)\\b", "guides": [{ "host": "inquirer.com", "name": "The Philadelphia Inquirer", "skip": ["/sponsored/", "/brand-studio/"] }, { "host": "billypenn.com", "name": "Billy Penn", "skip": [] }, { "host": "whyy.org", "name": "WHYY", "skip": [] }, { "host": "phillymag.com", "name": "Philadelphia Magazine", "skip": ["/sponsor-content/"] }], "paid": "\\b(sponsor(ed)? content|sponsored (by|post|story)|paid (post|partnership|content)|partner content|brand studio|advertorial)\\b" },
   "notPosted": { "about": "What a listing says where the provider hasn't posted hours or a price (notPosted, docs/listings.md). These exact lines need no quote: nothing on a page can be quoted for them.", "lines": ["Not posted yet; ask the program", "Not posted yet", "Not published; ask the school office", "Not published"] },
   "schools": { "minPrograms": 2 },
 
