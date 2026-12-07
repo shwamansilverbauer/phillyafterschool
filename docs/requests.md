@@ -14,7 +14,8 @@ adds the school, or answers, the family is told once. Asks at a listing nobody h
   listing's managers one email; `others` (3), how many other households must have asked before an asker sees "You and 3
   other families have asked"; `spaceDays` (14), kept for Part 3. A kind the build doesn't know yet (`"spot"`, say) is left
   off with a `Note:`. `"firstFollow": true` turns on the new account's dates screen (below). The tests run with both on
-  (`tests/lib/harness.mjs`); `34-build-requests.mjs` builds the live settings, with both off.
+  (`tests/lib/harness.mjs`); `34-build-requests.mjs` builds a copy with both taken out. Both have been on in the live
+  settings since December 6, 2026.
 - **What it costs.** No new service. The emails to families go through Postmark, a few a day at most at today's size.
   Nothing new goes through Klaviyo.
 

@@ -1,7 +1,7 @@
 // Asks (Phase 14, Part 1) in the built pages: the "Ask for pickup" slot under a program's schools and on a school
-// page's card for a program listed as nearby, and nowhere at all with asks switched off (as the live settings have it
-// until Josh turns them on). The tests' own site is built with them on (tests/lib/harness.mjs); the off side is built
-// here from a copy of the repository with the live settings.
+// page's card for a program listed as nearby, and nowhere at all with asks switched off. The tests' own site is built
+// with them on (tests/lib/harness.mjs); the off side is built here from a copy of the repository with both settings
+// taken out of its site.config.json.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -40,12 +40,13 @@ test('asks on: the slot sits under a program’s schools and on a school page’
   includes(ctx.site.read('privacy/index.html'), 'If you ask a program to pick up from your school');
 });
 
-test('asks off (the live settings): no slot, no switch on the account pages, and the owner’s page says they’re off', async () => {
+test('asks off: no slot, no switch on the account pages, and the owner’s page says they’re off', async () => {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pas-requests-'));
   try {
     for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
     const cfg = JSON.parse(fs.readFileSync(path.join(work, 'site.config.json'), 'utf8'));
-    ok(!(cfg.groups.requests || []).includes('pickup') && cfg.groups.firstFollow !== true, 'the live settings leave both off until Josh turns them on');
+    delete cfg.groups.requests; delete cfg.groups.firstFollow; delete cfg.groups.requestRules;   // both switches off
+    fs.writeFileSync(path.join(work, 'site.config.json'), JSON.stringify(cfg, null, 2));
     const r = spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
     eq(r.status, 0, (r.stdout || '') + (r.stderr || ''));
     const read = p => fs.readFileSync(path.join(work, 'dist', p), 'utf8');
