@@ -65,8 +65,14 @@ test('the sign-up calendar on: every date ahead in date order with its kind and 
       includes(page, `<span class="dkind dk-${k}"><span data-copy="`); includes(page, `>${label}</span></span>`);
       includes(page, `id="dkind-${k}" data-f="dkind" data-v="${k}"`);
     }
-    includes(page, 'id="dkind-ALL"'); includes(page, 'data-filters data-noschool data-noun="date" data-nouns="dates"');
-    includes(page, 'id="by-kind"'); includes(page, 'id="age-ALL"'); excludes(page, 'id="grade-ALL"'); excludes(page, 'id="type-ALL"');
+    includes(page, 'id="dkind-ALL"'); includes(page, 'data-remember="kind type hood" data-noun="date" data-nouns="dates"');
+    includes(page, 'id="by-kind"'); includes(page, 'id="age-ALL"'); includes(page, 'id="type-ALL"'); excludes(page, 'id="grade-ALL"');
+    // What fits each school: its part of the city, for the camps and classes (a saved school narrows the list to it).
+    const unq = v => v.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+    const fit = JSON.parse(unq(/data-fit="([^"]*)"/.exec(page)[1]));
+    ok(fit[b.school.id] && fit[b.school.id].a.length && fit[b.school.id].n, 'the school has its part of the city: ' + JSON.stringify(fit[b.school.id]));
+    ok(Object.keys(JSON.parse(unq(/data-fit-ll="([^"]*)"/.exec(page)[1]))).length > 10, 'and where the schools are, for the distances');
+    includes(page, 'data-fit-line hidden'); includes(page, 'data-mi hidden');
     ok(page.indexOf('November 2026') < page.indexOf('December 2026'), 'a month at a time');
     includes(page, `cal/${b.p.id}-2026-11-17.ics`); includes(page, 'calendar.google.com/calendar/render');
     includes(page, `data-follow="p:${b.p.id}"`); includes(page, `data-follow="c:${b.c.id}"`);

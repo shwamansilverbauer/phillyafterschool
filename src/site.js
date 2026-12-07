@@ -5582,7 +5582,12 @@ document.addEventListener('click', function (e) {
     var groups = all(document, '[data-group]');
     // Someone who saved their school sees the citywide lists narrowed to it, with one tap to widen them again.
     var mineF = fSchool || fbar.hasAttribute('data-noschool') ? null : mySchool();   // weekend classes go by neighborhood, never by school
-    var servesSchool = function (id) { return items.some(function (it) { return (' ' + (it.getAttribute('data-schools') || '') + ' ').indexOf(' ' + id + ' ') > -1; }); };
+    // The sign-up calendar mixes after-school programs with camps and classes, which belong to no school. There the saved
+    // school narrows the list to what fits it (data-fit: each school's parts of the city): after-school programs that
+    // work for the school, and camps, classes and day camps in its part of the city.
+    var FIT = null; try { FIT = JSON.parse(fbar.getAttribute('data-fit') || 'null'); } catch (e) { FIT = null; }
+    var WORKS = FIT ? 'Fits ' : 'Works for ';
+    var servesSchool = function (id) { return FIT ? !!FIT[id] : items.some(function (it) { return (' ' + (it.getAttribute('data-schools') || '') + ' ').indexOf(' ' + id + ' ') > -1; }); };
     if (mineF && !servesSchool(mineF.id)) mineF = null;
     var schoolRowEl = null, fbtns = null, wireBtn = null;
     var schoolRow = function (m) {   // the School row in the filters: "Works for Nebinger" or "Any school"
@@ -5590,7 +5595,7 @@ document.addEventListener('click', function (e) {
       var srow = el('div', 'frow'), srail = el('div', 'rail');
       srow.appendChild(el('span', 'flabel', 'School'));
       srail.setAttribute('role', 'group'); srail.setAttribute('aria-label', 'School');
-      [[m.id, 'Works for ' + m.name, m.name], ['ALL', 'Any school', 'Any school']].forEach(function (o) {
+      [[m.id, WORKS + m.name, m.name], ['ALL', FIT ? 'Everything' : 'Any school', FIT ? 'Everything' : 'Any school']].forEach(function (o) {
         var sb = el('button', 'tbtn', o[1]);
         sb.type = 'button'; sb.id = 'school-' + o[0]; sb.setAttribute('data-f', 'school'); sb.setAttribute('data-v', o[0]); sb.setAttribute('data-label', o[2]); sb.setAttribute('aria-pressed', 'false');
         srail.appendChild(sb);
@@ -5801,6 +5806,16 @@ document.addEventListener('click', function (e) {
     var q0 = query();
     FILTERS.forEach(function (f) { if (q0[f] && findBtn(f, q0[f])) state[f] = q0[f]; });
     if (mineF && !q0.school) state.school = mineF.id;   // "school=all" in the address keeps the wide view
+    // A list marked data-remember keeps the filters it names on this device (the sign-up calendar: kind, type, area).
+    var KEEP = (fbar.getAttribute('data-remember') || '').split(' ').filter(function (f) { return FILTERS.indexOf(f) > -1; });
+    var keepKey = function (f) { return 'pas-keep:' + location.pathname + ':' + f; };
+    var keepIt = function (f, v) { if (KEEP.indexOf(f) > -1) store(keepKey(f), v); };
+    KEEP.forEach(function (f) { if (!q0[f]) { var kv = store(keepKey(f)); if (kv && findBtn(f, kv)) state[f] = kv; } });
+    var fitsSchool = function (it, id) {   // the sign-up calendar: what fits a school
+      var f = FIT[id];
+      if (!f) return true;
+      return (it.getAttribute('data-kinds') || 'after') === 'after' ? inList(it, 'data-schools', id) : f.a.some(function (a) { return inList(it, 'data-hoods', a); });
+    };
     if (!q0.grade) { var savedGrade = store('pas-grade'); if (savedGrade && findBtn('grade', savedGrade)) state.grade = savedGrade; }
     if (!q0.age) { var savedAge = store('pas-age'); if (savedAge && findBtn('age', savedAge)) state.age = savedAge; }
     var gradeName = function (g) { return g === 'PK' ? 'Pre-K' : g === 'K' ? 'kindergarten' : 'grade ' + g; };
@@ -5821,7 +5836,7 @@ document.addEventListener('click', function (e) {
           && (state.hood === 'ALL' || inList(it, 'data-hoods', state.hood))
           && (state.cost === 'ALL' || inList(it, 'data-cost', state.cost))
           && (state.day === 'ALL' || ((it.getAttribute('data-days') || '*') === '*' && !/^s/.test(state.day)) || inList(it, 'data-days', state.day))   // days not published: a weekday program
-          && (state.school === 'ALL' || inList(it, 'data-schools', state.school));
+          && (state.school === 'ALL' || (FIT ? fitsSchool(it, state.school) : inList(it, 'data-schools', state.school)));
         if (terms.length) {
           var hay = it.getAttribute('data-search') || '', hit = terms.every(function (w) { return w.test(hay); });
           if (hit && !ok) hiddenHits++;   // it matches the search, and a filter is hiding it
@@ -5849,7 +5864,7 @@ document.addEventListener('click', function (e) {
       var bits = [];
       ['kind', 'dkind', 'school', 'type', 'rel', 'hood', 'cost', 'day'].forEach(function (f) {
         var b = state[f] !== 'ALL' ? findBtn(f, state[f]) : null;
-        if (b) bits.push(f === 'hood' ? 'in ' + b.getAttribute('data-label') : f === 'cost' || f === 'kind' || f === 'dkind' ? b.getAttribute('data-label').toLowerCase() : f === 'day' ? 'on ' + DAY_FULL[state.day] + 's' : f === 'school' ? 'works for ' + b.getAttribute('data-label') : b.getAttribute('data-label'));
+        if (b) bits.push(f === 'hood' ? 'in ' + b.getAttribute('data-label') : f === 'cost' || f === 'kind' || f === 'dkind' ? b.getAttribute('data-label').toLowerCase() : f === 'day' ? 'on ' + DAY_FULL[state.day] + 's' : f === 'school' ? WORKS.toLowerCase() + b.getAttribute('data-label') : b.getAttribute('data-label'));
       });
       if (terms.length) bits.push('matching “' + search.value.trim() + '”');
       var what = (state.grade === 'ALL' ? '' : ' for ' + gradeLabel(state.grade)) + (state.age === 'ALL' ? '' : (state.grade === 'ALL' ? ' for ' : ' and ') + ageName(state.age)) + (bits.length ? ' (' + bits.join(', ') + ')' : '');
@@ -5867,7 +5882,7 @@ document.addEventListener('click', function (e) {
           var fb = findBtn(f, state[f]), named = fb ? fb.getAttribute('data-label') || '' : '';
           var label = f === 'grade' ? (state.grade === 'MINE' ? (myGrades.length === 1 ? 'My kid’s grade' : 'My kids’ grades') : state.grade === 'PK' ? 'Pre-K' : state.grade === 'K' ? 'Kindergarten' : 'Grade ' + state.grade)
             : f === 'age' ? (state.age === 'MINE' ? (myAges.length === 1 ? 'My kid’s age' : 'My kids’ ages') : state.age === '14' ? 'Ages 14+' : 'Age ' + state.age)
-            : f === 'day' ? DAY_FULL[state.day] + 's' : f === 'school' ? 'Works for ' + named : named || state[f];
+            : f === 'day' ? DAY_FULL[state.day] + 's' : f === 'school' ? WORKS + named : named || state[f];
           var chip = el('button', 'fchip', label);
           chip.type = 'button'; chip.setAttribute('data-chip', f); chip.setAttribute('aria-label', 'Remove the filter: ' + label);
           chip.addEventListener('click', function () {
@@ -5875,6 +5890,7 @@ document.addEventListener('click', function (e) {
             if (f === 'grade') store('pas-grade', 'ALL');
             if (f === 'age') store('pas-age', 'ALL');
             if (f === 'hood') keepHood('ALL');
+            keepIt(f, 'ALL');
             apply();
             if (tog && tog.focus) tog.focus();
             track({ event: 'pas_filter', filter_type: NAMES[f], filter_value: 'ALL', school: fSchool });
@@ -5913,8 +5929,42 @@ document.addEventListener('click', function (e) {
         if (mineF && state.school === 'ALL') parts.push('school=all');
         try { history.replaceState(null, '', location.pathname + (parts.length ? '?' + parts.join('&') : '') + location.hash); } catch (e) { /* file preview */ }
       }
+      if (fitLine) paintFit();
       return total;
     };
+    // The sign-up calendar says, above the list, what the saved school narrowed it to, with one tap to see everything
+    // (and back). Each row also says how far it is from the school, in a straight line; the date order stays.
+    var fitLine = FIT && mineF ? document.querySelector('[data-fit-line]') : null;
+    var paintFit = function () {
+      var f = FIT[mineF.id], narrowed = state.school !== 'ALL';
+      fitLine.textContent = ''; fitLine.hidden = false;
+      var words = el('span', null);
+      if (narrowed) { words.appendChild(document.createTextNode('Showing what fits ')); words.appendChild(el('b', null, mineF.name)); words.appendChild(document.createTextNode(': its after-school programs, and camps and classes in ' + f.n + '. ')); }
+      else words.appendChild(document.createTextNode('Showing every date, all over the city. '));
+      fitLine.appendChild(words);
+      var go = el('button', 'clear', narrowed ? 'Show everything' : 'Just what fits ' + mineF.name);
+      go.type = 'button';
+      go.addEventListener('click', function () {
+        state.school = narrowed ? 'ALL' : mineF.id;
+        apply();
+        track({ event: 'pas_filter', filter_type: 'school', filter_value: state.school, school: fSchool });
+      });
+      fitLine.appendChild(go);
+    };
+    if (fitLine) (function () {
+      var ll = null; try { ll = (JSON.parse(fbar.getAttribute('data-fit-ll') || '{}') || {})[mineF.id] || null; } catch (e) { ll = null; }
+      if (!ll) return;
+      var rad = function (x) { return x * Math.PI / 180; };
+      var miles = function (a, b) { var h = Math.pow(Math.sin(rad(b[0] - a[0]) / 2), 2) + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.pow(Math.sin(rad(b[1] - a[1]) / 2), 2); return 2 * 3958.8 * Math.asin(Math.sqrt(h)); };
+      items.forEach(function (it) {
+        var spot = it.querySelector('[data-mi]');
+        var pts = String(it.getAttribute('data-ll') || '').split(';').map(function (x) { var p = x.split(','); var a = parseFloat(p[0]), b = parseFloat(p[1]); return isFinite(a) && isFinite(b) ? [a, b] : null; }).filter(Boolean);
+        if (!spot || !pts.length) return;
+        var m = Math.min.apply(null, pts.map(function (x) { return miles(ll, x); }));
+        spot.textContent = (m < 0.1 ? 'Next to ' : (Math.round(m * 10) / 10).toFixed(1) + ' mi from ') + mineF.name;
+        spot.hidden = false;
+      });
+    })();
     var NAMES = { kind: 'kind', dkind: 'date_kind', type: 'program_type', rel: 'relation', hood: 'neighborhood', grade: 'grade', age: 'age', cost: 'cost', day: 'day', school: 'school' };
     wireBtn = function (b) {
       if (b.tagName !== 'BUTTON') return;
@@ -5924,6 +5974,7 @@ document.addEventListener('click', function (e) {
         if (f === 'grade') store('pas-grade', v);
         if (f === 'age') store('pas-age', v);
         if (f === 'hood') keepHood(v);   // a list that starts from your neighborhood remembers it
+        keepIt(f, v);
         apply();
         track({ event: 'pas_filter', filter_type: NAMES[f], filter_value: v, school: fSchool });
       });
@@ -5934,6 +5985,7 @@ document.addEventListener('click', function (e) {
       terms = []; if (search) search.value = '';
       store('pas-grade', 'ALL'); store('pas-age', 'ALL');
       if (state.hood === 'ALL') keepHood('ALL');
+      KEEP.forEach(function (f) { keepIt(f, 'ALL'); });
       apply();
     });
     if (search) {

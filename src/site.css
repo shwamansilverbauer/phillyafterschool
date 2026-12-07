@@ -3290,3 +3290,9 @@ dialog.getapp .pas-dialog-in{text-align:left}
   .follow.follow-mini{align-items:flex-start;max-width:none}
   .follow-mini .follow-status{text-align:left}
 }
+.fit-line{margin:10px 0 0;padding:10px 14px;background:var(--sky-bg);color:var(--sky-ink);border-radius:12px;font-size:.95rem;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.fit-line[hidden]{display:none}
+.fit-line .clear{font-weight:700}
+.drow-mi{font-size:.85rem;color:var(--muted)}
+.drow-mi::before{content:"· ";color:var(--line)}
+.drow-mi[hidden]{display:none}

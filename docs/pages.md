@@ -125,9 +125,18 @@ nothing paid or popular moves a row.
 
 - **Filters** (`filterBar()`): the kind of program (after school, weekend classes, day camps, summer camps: the part
   a program's dates belong to, `leadPart()`), the kind of date (`dkind`, a row of the page's own passed as `rows`),
-  age (a list with no grade row goes by age for every row, after school included) and part of the city (the camps'
-  areas, `CAMP_AREAS`; a program's neighborhoods are put in those areas). It is marked `data-noschool`, so a saved
-  school doesn't narrow it. Filters show in the address (`?dkind=early`).
+  type (music, art, sports…), age (a list with no grade row goes by age for every row, after school included) and
+  part of the city (the camps' areas, `CAMP_AREAS`; a program's neighborhoods are put in those areas). Filters show
+  in the address (`?dkind=early`). The kind of program, the type and the area are kept on the device for the next
+  visit (`data-remember`; `pas-keep:<path>:<filter>` in the browser), as the age already is on every list.
+- **It starts from the parent's school.** With a school saved (on the device or in the profile), the list opens
+  narrowed to what fits it (`data-fit`: each school's part of the city, from its `neighborhood`): the after-school
+  programs that work for that school, and the camps, weekend classes and day camps in its part of the city. A line
+  above the list says so ("Showing what fits Nebinger: its after-school programs, and camps and classes in South
+  Philly") with "Show everything", and back; in the filters it is the School row ("Fits Nebinger" / "Everything").
+  Each row with a place says how far it is from the school in a straight line ("0.4 mi from Nebinger",
+  `data-fit-ll`); the order stays the calendar's. All of it is worked out in the browser: nothing about the school
+  is sent anywhere.
 - **"Get these by email"** at the foot: the follow box with the school picker (`datesBox()`), saying that a camp is
   followed from its row.
 - **Linked** from the menu (Programs > Sign-up Dates) and the footer's Programs column, the summer camps list, every

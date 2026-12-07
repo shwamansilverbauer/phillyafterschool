@@ -7343,7 +7343,7 @@ function datesPage() {
     return `<div class="drow dk-${k}" id="d-${esc(r.key.replace(':', '-'))}-${r.d.date}" ${itemAttrs({ ...r.shaped, _kind: r.kind }, [r.d.label, DATE_KIND_FILTER[k], ...(r.shaped.neighborhoods || [])])} data-dkind="${k}">
     <p class="drow-when"><span>${weekdayShort(r.d.date)}</span><b>${shortDate(r.d.date)}</b></p>
     <div class="drow-main">
-      <p class="drow-top">${kindTag(r.d)}<a class="drow-name" href="${r.href(D)}">${esc(r.name)}</a> <span class="drow-kind">${esc(KIND_NAME[r.kind])}</span></p>
+      <p class="drow-top">${kindTag(r.d)}<a class="drow-name" href="${r.href(D)}">${esc(r.name)}</a> <span class="drow-kind">${esc(KIND_NAME[r.kind])}</span><span class="drow-mi" data-mi hidden></span></p>
       <p class="drow-label">${esc(r.d.label.trim().replace(/\.$/, ''))}.</p>
       <p class="drow-acts">${PREVIEW ? '' : `<a href="${link('cal/' + calId + '-' + r.d.date + '.ics', D)}" data-track="calendar">${T(`Add to calendar`)}</a>`}<a href="${esc(gcalUrl(r.cal, r.d))}" target="_blank" rel="noopener" data-track="calendar">${T(`Google Calendar`)}</a></p>
     </div>
@@ -7361,6 +7361,9 @@ function datesPage() {
   const counts = Object.fromEntries(DATE_KINDS.map(k => [k, rows.filter(r => dateKind(r.d) === k).length]));
   const dbtn = (v, label, n) => `<button type="button" class="tbtn dk-btn${v === 'ALL' ? '' : ' dk-' + v}" id="dkind-${v}" data-f="dkind" data-v="${v}" data-label="${esc(label)}" aria-pressed="${v === 'ALL'}">${esc(label)}${n === null ? '' : ` (${n})`}</button>`;
   const kindsHere = DATE_KINDS.filter(k => counts[k]);
+  // What fits each school, for a parent who has saved one (site.js): its after-school programs, and the camps and
+  // classes in its part of the city ("a": the areas as the filter names them, "n": in words).
+  const fit = Object.fromEntries(schools.filter(s => schoolHoods(s).length).map(s => { const areas = campAreas({ neighborhoods: schoolHoods(s) }); return [s.id, { a: areas.map(hoodSlug), n: listNames(areas) }]; }));
   const dkindRow = kindsHere.length > 1 ? `<div class="frow" id="by-dkind"><span class="flabel">Date</span><div class="rail" role="group" aria-label="Kind of date">${dbtn('ALL', 'Any date', null)}${kindsHere.map(k => dbtn(k, DATE_KIND_FILTER[k], counts[k])).join('')}</div></div>` : '';
   const hero = `    <h1>${T(`Sign-up dates`)}</h1>
     <p class="lede">${T(`When sign-ups open, when an early price ends, when aid applications are due and the last day to enroll, for every camp and program that has posted a date. Each one comes from the program’s own site.`)}</p>`;
@@ -7368,7 +7371,8 @@ function datesPage() {
   <p class="flag camp-guide">${T(`Camps usually open sign-ups between December and March, and the popular ones fill fast. Dates move, so check with the program before you plan around one.`)}</p>
   <p class="dkind-key">${DATE_KINDS.filter(k => counts[k]).map(k => `<span class="dkind dk-${k}">${T(DATE_KIND_LABEL[k])}</span> ${T({ open: `sign-ups open`, early: `the last day for a lower price`, aid: `aid or scholarship applications due`, last: `the last day to enroll` }[k])}`).join('<span class="dot" aria-hidden="true"> · </span>')}</p>
 </section>
-${rows.length ? `${filterBar({ list: rows.map(r => ({ ...r.shaped, _kind: r.kind })), depth: D, show: { type: false, grade: false, age: true, hood: true, cost: false, day: false }, rows: dkindRow, searchLabel: `Looking for a particular camp or program?`, placeholder: 'A name, or try dance, swim, Northwest…' }).replace('data-filters', 'data-filters data-noschool data-noun="date" data-nouns="dates"')}
+${rows.length ? `${filterBar({ list: rows.map(r => ({ ...r.shaped, _kind: r.kind })), depth: D, show: { type: true, grade: false, age: true, hood: true, cost: false, day: false }, rows: dkindRow, searchLabel: `Looking for a particular camp or program?`, placeholder: 'A name, or try dance, swim, Northwest…' }).replace('data-filters', `data-filters data-fit="${esc(JSON.stringify(fit))}" data-fit-ll="${esc(JSON.stringify(SCHOOL_LL))}" data-remember="kind type hood" data-noun="date" data-nouns="dates"`)}
+<p class="fit-line" data-fit-line hidden></p>
 ${noMatch(D)}
 ${sections}` : `<section class="section"><p class="ask">${T(`No program or camp on the site has posted a date ahead yet. They show up here as soon as one does.`)}</p></section>`}
 <section class="section">
