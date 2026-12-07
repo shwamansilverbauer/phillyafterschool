@@ -2,5 +2,5 @@
   "about": "Feature switches, turned on and off from /edit/switches/ (each change there is one commit to this file, and the site publishes again). The build reads them over \"groups\" in site.config.json. See docs/setup.md, \"Switches\".",
   "requests": ["pickup"],
   "firstFollow": true,
-  "signupDates": false
+  "signupDates": true
 }
