@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3084,91 +3084,6 @@
     "reason": "you asked to be told when this school was added"
   },
   "alerts": [
-    {
-      "id": "added-belmont-charter",
-      "kind": "added",
-      "date": "2026-12-04",
-      "sendOn": "2026-12-04",
-      "expires": "2026-12-06",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "belmont-charter-school"
-      ],
-      "when": "New",
-      "title": "Belmont Charter now has a page",
-      "text": "You asked to be told. 4 programs are listed for Belmont Charter so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/belmont-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-gompers",
-      "kind": "added",
-      "date": "2026-12-04",
-      "sendOn": "2026-12-04",
-      "expires": "2026-12-06",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "samuel-gompers-school"
-      ],
-      "when": "New",
-      "title": "Gompers now has a page",
-      "text": "You asked to be told. 2 programs are listed for Gompers so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/gompers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-mastery-smedley",
-      "kind": "added",
-      "date": "2026-12-04",
-      "sendOn": "2026-12-04",
-      "expires": "2026-12-06",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "mastery-charter-school-at-smedley"
-      ],
-      "when": "New",
-      "title": "Mastery Smedley now has a page",
-      "text": "You asked to be told. 3 programs are listed for Mastery Smedley so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/mastery-smedley/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-mayfair",
-      "kind": "added",
-      "date": "2026-12-04",
-      "sendOn": "2026-12-04",
-      "expires": "2026-12-06",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "mayfair-school"
-      ],
-      "when": "New",
-      "title": "Mayfair now has a page",
-      "text": "You asked to be told. 2 programs are listed for Mayfair so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/mayfair/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-tacony",
-      "kind": "added",
-      "date": "2026-12-04",
-      "sendOn": "2026-12-04",
-      "expires": "2026-12-06",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "tacony-academy-charter-school"
-      ],
-      "when": "New",
-      "title": "Tacony Academy now has a page",
-      "text": "You asked to be told. 2 programs are listed for Tacony Academy so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/tacony/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
     {
       "id": "added-jh-brown",
       "kind": "added",
