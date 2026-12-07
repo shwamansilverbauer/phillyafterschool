@@ -37,6 +37,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [Rebuilt every night](docs/setup.md#rebuilt-every-night)
   - [Changing the site's address](docs/setup.md#changing-the-sites-address)
   - [Site admins](docs/setup.md#site-admins)
+  - [Switches](docs/setup.md#switches)
 - [`docs/tests.md`](docs/tests.md)
   - [Tests](docs/tests.md#tests)
   - [Building for another day (tests only)](docs/tests.md#building-for-another-day-tests-only)

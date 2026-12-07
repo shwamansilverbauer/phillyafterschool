@@ -1,7 +1,7 @@
 // Asks (Phase 14, Part 1) in the built pages: the "Ask for pickup" slot under a program's schools and on a school
 // page's card for a program listed as nearby, and nowhere at all with asks switched off. The tests' own site is built
-// with them on (tests/lib/harness.mjs); the off side is built here from a copy of the repository with both settings
-// taken out of its site.config.json.
+// with them on (tests/lib/harness.mjs); the off side is built here from a copy of the repository with both switches
+// turned off in its data/switches.json.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -52,8 +52,10 @@ test('asks off: no slot, no switch on the account pages, and the owner’s page 
   try {
     for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
     const cfg = JSON.parse(fs.readFileSync(path.join(work, 'site.config.json'), 'utf8'));
-    delete cfg.groups.requests; delete cfg.groups.firstFollow; delete cfg.groups.requestRules;   // both switches off
+    delete cfg.groups.requests; delete cfg.groups.firstFollow; delete cfg.groups.requestRules;
     fs.writeFileSync(path.join(work, 'site.config.json'), JSON.stringify(cfg, null, 2));
+    const switches = v => fs.writeFileSync(path.join(work, 'data/switches.json'), JSON.stringify(v, null, 2));   // where the switches live (/edit/switches/)
+    switches({ requests: [], firstFollow: false });   // both switches off
     const r = spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
     eq(r.status, 0, (r.stdout || '') + (r.stderr || ''));
     const read = p => fs.readFileSync(path.join(work, 'dist', p), 'utf8');
@@ -66,7 +68,7 @@ test('asks off: no slot, no switch on the account pages, and the owner’s page 
     // The server is told no kinds are on, so every route answers "off".
     includes(read('groups/api.php'), '"requests":[]');
     // A kind the build doesn't know yet is left off, with a note.
-    cfg.groups.requests = ['pickup', 'spot']; cfg.groups.requestRules = { tell: 4 };
+    switches({ requests: ['pickup', 'spot'] }); cfg.groups.requestRules = { tell: 4 };
     fs.writeFileSync(path.join(work, 'site.config.json'), JSON.stringify(cfg, null, 2));
     const r2 = spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
     eq(r2.status, 0, (r2.stdout || '') + (r2.stderr || ''));

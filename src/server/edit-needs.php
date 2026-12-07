@@ -309,5 +309,5 @@ function pr_reason($p, $mode) {
   </div><?php } ?><?php } ?>
   </section>
 
-  <p><a class="btn" href="../autopilot/">What the autopilot merged</a> <a class="btn" href="../claims/">Claims and proposed changes</a> <a class="btn" href="../queue/">The queue</a> <a class="btn" href="../">Back to editing</a></p>
+  <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../autopilot/">What the autopilot merged</a> <a class="btn" href="../claims/">Claims and proposed changes</a> <a class="btn" href="../queue/">The queue</a> <a class="btn" href="../">Back to editing</a></p>
 </div>

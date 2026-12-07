@@ -51,6 +51,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | `evidence/<branch>.json` | A run's evidence: for each changed value, the provider's page and a quote from it. Provider quotes only |
 | `data/reviews.json`, `data/news.json`, `data/school-dates.json`, `data/days-off.json` | Reviews (each with the site's own id since Phase 6), What's new, dates for a school, the District's days off |
 | `site.config.json` | Site settings. Keys and secrets never go here |
+| `data/switches.json` | The feature switches Josh turns at `/edit/switches/` (one commit each). They override `"groups"` in `site.config.json` |
 | `build.mjs` | The whole build: validation, every page, the data files the pages read |
 | `src/site.js`, `src/groups.js`, `src/kids-corner.js`, `src/edit.js` | The pages' scripts: lists and planners, accounts, Kids' Playground, the edit pages |
 | `src/server/groups-api.php` | The accounts API (built into `groups/api.php`): sign-in, plans, sharing, follows, claims, premium, push, backups |
@@ -101,6 +102,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | The sign-up calendar (`/sign-up-dates/`) and a date's kind (open, early, aid, last) | [`docs/pages.md`](docs/pages.md): "The sign-up calendar"; the field in [`docs/listings.md`](docs/listings.md): "Edit a listing" |
 | How mail is sent (Postmark), backups, monitoring | [`docs/operations.md`](docs/operations.md) |
 | Settings, building, site admins, the domain | [`docs/setup.md`](docs/setup.md) |
+| The switches page (`/edit/switches/`, `data/switches.json`), the admin home, the Admin menu, adding a new feature's switch | [`docs/setup.md`](docs/setup.md): "Switches" and "Site admins" |
 | Tests | [`docs/tests.md`](docs/tests.md) and [`tests/README.md`](tests/README.md) |
 | Search engines, analytics | [`docs/search-and-analytics.md`](docs/search-and-analytics.md) |
 | A function in the build or the API | [`docs/code-map.md`](docs/code-map.md) |
@@ -152,6 +154,9 @@ every session and every scheduled run.
 - Every feature ships with tests in `tests/cases/`. `node build.mjs` and `node tests/run.mjs` pass before the pull
   request opens. Tests never reach a real inbox or service.
 - Every new email the site sends is editable on `/edit/emails/`, like the existing ones.
+- A feature built to be switched on and off gets its switch in `data/switches.json` (off) and a row in `SWITCHES` at
+  the top of `build.mjs`, so Josh turns it from `/edit/switches/`, even where a plan says to put it in
+  `site.config.json` (see "Switches" in `docs/setup.md`).
 - The docs change in the same pull request as the code. Never commit `docs/code-map.md`: the publishing job rewrites
   it on `main` after every merge, and a copy in a pull request would conflict with it.
 
