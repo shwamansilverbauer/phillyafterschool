@@ -7340,7 +7340,7 @@ function datesPage() {
   const weekdayShort = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
   const row = (r, i) => {
     const k = dateKind(r.d), calId = r.cal.id;
-    return `<div class="drow dk-${k}" id="d-${esc(r.key.replace(':', '-'))}-${r.d.date}" ${itemAttrs({ ...r.shaped, _kind: r.kind }, [r.d.label, DATE_KIND_FILTER[k], ...(r.shaped.neighborhoods || [])])} data-dkind="${k}">
+    return `<div class="drow dk-${k}" id="d-${esc(r.key.replace(':', '-'))}-${r.d.date}" ${itemAttrs({ ...r.shaped, _kind: r.kind }, [r.d.label, DATE_KIND_FILTER[k], ...(r.shaped.neighborhoods || [])])} data-dkind="${k}" data-key="${esc(r.key)}">
     <p class="drow-when"><span>${weekdayShort(r.d.date)}</span><b>${shortDate(r.d.date)}</b></p>
     <div class="drow-main">
       <p class="drow-top">${kindTag(r.d)}<a class="drow-name" href="${r.href(D)}">${esc(r.name)}</a> <span class="drow-kind">${esc(KIND_NAME[r.kind])}</span><span class="drow-mi" data-mi hidden></span></p>
@@ -7371,7 +7371,7 @@ function datesPage() {
   <p class="flag camp-guide">${T(`Camps usually open sign-ups between December and March, and the popular ones fill fast. Dates move, so check with the program before you plan around one.`)}</p>
   <p class="dkind-key">${DATE_KINDS.filter(k => counts[k]).map(k => `<span class="dkind dk-${k}">${T(DATE_KIND_LABEL[k])}</span> ${T({ open: `sign-ups open`, early: `the last day for a lower price`, aid: `aid or scholarship applications due`, last: `the last day to enroll` }[k])}`).join('<span class="dot" aria-hidden="true"> · </span>')}</p>
 </section>
-${rows.length ? `${filterBar({ list: rows.map(r => ({ ...r.shaped, _kind: r.kind })), depth: D, show: { type: true, grade: false, age: true, hood: true, cost: false, day: false }, rows: dkindRow, searchLabel: `Looking for a particular camp or program?`, placeholder: 'A name, or try dance, swim, Northwest…' }).replace('data-filters', `data-filters data-fit="${esc(JSON.stringify(fit))}" data-fit-ll="${esc(JSON.stringify(SCHOOL_LL))}" data-remember="kind type hood" data-noun="date" data-nouns="dates"`)}
+${rows.length ? `${filterBar({ list: rows.map(r => ({ ...r.shaped, _kind: r.kind })), depth: D, show: { type: true, grade: false, age: true, hood: true, cost: false, day: false }, rows: dkindRow, searchLabel: `Looking for a particular camp or program?`, placeholder: 'A name, or try dance, swim, Northwest…' }).replace('data-filters', `data-filters data-fit="${esc(JSON.stringify(fit))}" data-fit-ll="${esc(JSON.stringify(SCHOOL_LL))}" data-remember="kind type hood plan" data-noun="date" data-nouns="dates"`)}
 <p class="fit-line" data-fit-line hidden></p>
 ${noMatch(D)}
 ${sections}` : `<section class="section"><p class="ask">${T(`No program or camp on the site has posted a date ahead yet. They show up here as soon as one does.`)}</p></section>`}

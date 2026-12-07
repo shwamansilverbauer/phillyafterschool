@@ -94,7 +94,8 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
 (see "Parents and program managers, told apart"). The site pushes these events to the data layer:
 
 - **Finding things.** `pas_filter` (filter_type, filter_value, school): filter_type is `kind`, `date_kind` (the
-  sign-up calendar's kind of date: `open`, `early`, `aid` or `last`), `program_type`, `grade`, `age`, `relation`,
+  sign-up calendar's kind of date: `open`, `early`, `aid` or `last`), `plan` (its "On my plans": `any`, `after`,
+  `weekend`, `off` or `summer`, never which listings), `program_type`, `grade`, `age`, `relation`,
   `neighborhood`, `cost`, `day` or `school`. A Follow tapped on the sign-up calendar is `pas_alert_signup` with
   `place: dates`. `pas_filter_open` (school, from). `pas_search`
   (search_term, results, school) fires when someone pauses typing in a school page's search box; searches with zero

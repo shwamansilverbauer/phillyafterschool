@@ -137,6 +137,16 @@ nothing paid or popular moves a row.
   Each row with a place says how far it is from the school in a straight line ("0.4 mi from Nebinger",
   `data-fit-ll`); the order stays the calendar's. All of it is worked out in the browser: nothing about the school
   is sent anywhere.
+- **"On my plans", for a signed-in family.** The page asks the server once for the listings on the household's own
+  plans (`GET plan_keys`: listing keys by plan, the after-school weeks, their weekend days, the days off and the
+  summer, and never a child's name, a day or a note, because this page loads analytics). A "Plans" row joins the
+  filters first: "Everything", "On my plans", and, when the family has more than one kind of plan, "My after-school
+  week", "My weekend classes", "My days off" and "My summer", each with its count. Each row carries its listing
+  (`data-key`) to match against. The line above the list offers "Just what's on my plans (N)", says "Showing the
+  dates for what's on your plans" once chosen, and says so when nothing on the plans has a date ahead. Choosing a
+  plan lets go of the school's part of the city (a camp on the plan may be across town), and the choice is kept on
+  the device like the other remembered filters. The server reads one household's plans for that household, as the
+  profile does; nothing is counted or compared across families.
 - **"Get these by email"** at the foot: the follow box with the school picker (`datesBox()`), saying that a camp is
   followed from its row.
 - **Linked** from the menu (Programs > Sign-up Dates) and the footer's Programs column, the summer camps list, every

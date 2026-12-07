@@ -65,7 +65,8 @@ test('the sign-up calendar on: every date ahead in date order with its kind and 
       includes(page, `<span class="dkind dk-${k}"><span data-copy="`); includes(page, `>${label}</span></span>`);
       includes(page, `id="dkind-${k}" data-f="dkind" data-v="${k}"`);
     }
-    includes(page, 'id="dkind-ALL"'); includes(page, 'data-remember="kind type hood" data-noun="date" data-nouns="dates"');
+    includes(page, 'id="dkind-ALL"'); includes(page, 'data-remember="kind type hood plan" data-noun="date" data-nouns="dates"');
+    includes(page, `data-key="p:${b.p.id}"`); includes(page, `data-key="c:${b.c.id}"`);
     includes(page, 'id="by-kind"'); includes(page, 'id="age-ALL"'); includes(page, 'id="type-ALL"'); excludes(page, 'id="grade-ALL"');
     // What fits each school: its part of the city, for the camps and classes (a saved school narrows the list to it).
     const unq = v => v.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'");

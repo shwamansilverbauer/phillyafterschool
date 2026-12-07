@@ -4661,6 +4661,35 @@ switch ($method . ' ' . $action) {
     $u = need_user();
     out(array('ok' => true) + profile_out($u));
   }
+  // The listings on the household's own plans, by plan, for the sign-up calendar's "On my plans" (Phase 14, Part 2):
+  // the after-school weeks (this one and next), the weekend days on them, the days off and the summer. Only listing
+  // keys go back: no child's name, no day, no note, so the page that asks (which loads analytics) never holds any of
+  // it. It reads one household's plans for that household, as the profile does, and counts nothing.
+  case 'GET plan_keys': {
+    $u = need_user();
+    $home = home_id($u);
+    $got = array('after' => array(), 'weekend' => array(), 'off' => array(), 'summer' => array());
+    $l = listings();
+    $add = function ($plan, $k) use (&$got, $l) { if (isset($l[$k]) && !in_array($k, $got[$plan], true)) $got[$plan][] = $k; };
+    foreach (q('SELECT now_json, next_json FROM weeks WHERE user_id = ?', array($home)) as $w) foreach (array('now_json', 'next_json') as $col) {
+      $b = json_decode(unseal($w[$col]), true);
+      foreach (DAYS as $d) foreach (is_array($b) && isset($b[$d]) && is_array($b[$d]) ? $b[$d] : array() as $entry) {
+        if (!is_string($entry)) continue;
+        $id = explode('.', explode('~', $entry, 2)[0], 2)[0];
+        $add(in_array($d, WEEKEND, true) ? 'weekend' : 'after', 'p:' . $id);
+      }
+    }
+    $o = row('SELECT json FROM daysoffs WHERE user_id = ?', array($home));
+    $od = $o ? json_decode(unseal($o['json']), true) : null;
+    foreach (is_array($od) && isset($od['kids']) && is_array($od['kids']) ? $od['kids'] : array() as $k)
+      foreach (is_array($k) && isset($k['d']) && is_array($k['d']) ? $k['d'] : array() as $id) if (is_string($id) && !in_array($id, OWN_PLANS, true)) $add('off', 'p:' . $id);
+    $s = row('SELECT json FROM summers WHERE user_id = ?', array($home));
+    $sd = $s ? json_decode(unseal($s['json']), true) : null;
+    foreach (is_array($sd) && isset($sd['kids']) && is_array($sd['kids']) ? $sd['kids'] : array() as $k)
+      foreach (is_array($k) && isset($k['w']) && is_array($k['w']) ? $k['w'] : array() as $ids)
+        foreach (is_array($ids) ? $ids : array() as $id) if (is_string($id) && !in_array($id, OWN_PLANS, true)) $add('summer', 'c:' . $id);
+    out(array('ok' => true, 'plans' => $got));
+  }
 
   // ----- the passport -----
   case 'GET passport': {
