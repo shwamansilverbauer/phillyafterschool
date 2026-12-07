@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { streetAddresses, addressKey } from './scripts/addresses.mjs';
+import { streetAddresses, addressKey, townOf } from './scripts/addresses.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PREVIEW = process.env.PREVIEW === '1';
@@ -452,10 +452,44 @@ if (cfg.admins !== undefined && (!Array.isArray(cfg.admins) || ADMINS.some(a => 
 // refuse a real build with no way in, because without one the edit pages would be open to anyone.
 if (cfg.editLogin !== undefined) errors.push('site.config.json: "editLogin" is retired. /edit/ opens for the accounts in "admins" and the editors they add; take "editLogin" out');
 if (!PREVIEW && (!cfg.groups || !cfg.contactEmail || !ADMINS.length)) errors.push('site.config.json: /edit/ needs accounts ("groups" and "contactEmail") and at least one address in "admins", or the edit pages would have no sign-in');
+// Camps reach past the city line (Josh, December 2026): a day camp in Pennsylvania or New Jersey within CAMP_REACH.miles
+// of City Hall, or farther with a bus that stops in Philadelphia ("bus"). Miquon, 9.7 miles out, is the one this was
+// drawn around: 11 to 13 miles from South Philly. A camp outside the city carries its "town" ("Conshohocken, PA").
+const CAMP_REACH = { center: [39.9526, -75.1636], miles: 15 };
+const reachMiles = pt => { const rad = x => x * Math.PI / 180, [a, b] = [CAMP_REACH.center, pt], h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2; return 2 * 3958.8 * Math.asin(Math.sqrt(h)); };
+// Who outside the camp stands behind it ("vouch", checked by the gate when a run adds it), and the line a parent sees.
+const VOUCH = { city: 'Run or listed by the City of Philadelphia', school: 'Named on a school’s own website', provider: 'Run by a program already on the site', aca: 'Accredited by the American Camp Association', nonprofit: 'Run by a registered nonprofit', guide: 'Written up by {guide}' };
+// The newsrooms whose own camp roundups count as someone standing behind a camp ("guide"), never their paid pages:
+// the list lives with the gate's settings (scripts/gate.config.json "camps.guides"), so the gate and the pages agree.
+const CAMP_GUIDES = (() => { try { return (readJson('scripts/gate.config.json').camps || {}).guides || []; } catch { return []; } })();
+const guideOf = u => { const h = (() => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } })(); return CAMP_GUIDES.find(g => h === g.host || h.endsWith('.' + g.host)) || null; };
+// The places that run camps (campsFile.makers), by kind, and the sweeps that find them, one kind in one area at a time.
+const MAKER_KINDS = { school: 'Independent and Quaker schools', nature: 'Nature centers, arboretums, museums and zoos', college: 'Colleges and universities', community: 'Ys, JCCs, Boys & Girls Clubs and township rec departments', arts: 'Music schools, theater companies and art centers', sports: 'Sports clubs', city: 'The City’s rec centers, libraries and the District’s summer programs' };
 {
+  const GEO_NOW = fs.existsSync(path.join(ROOT, 'data/geo.json')) ? readJson('data/geo.json').places || {} : {};
+  const TOWN_RE = /^[A-Z][A-Za-z.'’ -]+, (PA|NJ)$/;
   const seenCamp = new Set();
   for (const c of summerCamps) {
     const at = `camp "${c.id || c.name || '?'}"`;
+    // Inside the city, or just outside it with its town; never both a town and Philadelphia neighborhoods.
+    const streets = streetAddresses(c.address || ''), towns = [...new Set(streets.map(townOf).filter(Boolean))];
+    if (c.town !== undefined) {
+      if (typeof c.town !== 'string' || !TOWN_RE.test(c.town)) errors.push(`${at}: "town" is the town and state of a camp outside the city, like "Conshohocken, PA" or "Cherry Hill, NJ"`);
+      else if (!streets.length || streets.some(a => townOf(a) !== c.town)) errors.push(`${at}: write its address with the town, like "2025 Harts Ln, ${c.town} 19428", so it is placed there and not on a Philadelphia street of the same name`);
+      if ((c.neighborhoods || []).length) errors.push(`${at}: a camp outside the city has no Philadelphia neighborhoods; leave "neighborhoods" out`);
+    } else if (towns.length) errors.push(`${at}: its address is in ${towns[0]}: add "town": "${towns[0]}"`);
+    if (c.bus !== undefined && (typeof c.bus !== 'string' || !c.bus.trim() || c.bus.length > 300)) errors.push(`${at}: "bus" is what the camp says about its bus stops in Philadelphia (300 characters at most)`);
+    if (c.town !== undefined && !c.bus) for (const a of streets) { const pt = GEO_NOW[addressKey(a)]; if (pt && reachMiles(pt) > CAMP_REACH.miles) errors.push(`${at}: it is ${reachMiles(pt).toFixed(1)} miles from City Hall, past the ${CAMP_REACH.miles} the site reaches; a camp farther out is listed only with a bus that stops in Philadelphia ("bus")`); }
+    if (c.vouch !== undefined) {
+      const v = c.vouch;
+      if (!v || typeof v !== 'object' || !VOUCH[v.kind]) errors.push(`${at}: "vouch" needs a kind: ${Object.keys(VOUCH).join(', ')}`);
+      else {
+        if (['city', 'school', 'provider', 'aca', 'guide'].includes(v.kind) && !isUrl(v.url)) errors.push(`${at}: a "${v.kind}" vouch needs the url of the page that names the camp`);
+        if (v.kind === 'nonprofit' && !/^\d{9}$/.test(String(v.ein || ''))) errors.push(`${at}: a "nonprofit" vouch needs the organization's 9-digit EIN ("ein")`);
+        if (v.kind === 'guide' && isUrl(v.url) && !guideOf(v.url)) errors.push(`${at}: a "guide" vouch is a page from one of these newsrooms: ${CAMP_GUIDES.map(g => g.name).join(', ')}`);
+        if (v.url !== undefined && !isUrl(v.url)) errors.push(`${at}: vouch.url must be an https URL`);
+      }
+    }
     if (!/^[a-z0-9-]+$/.test(c.id || '')) errors.push(`${at}: id must be lowercase letters, digits and dashes`);
     if (seenCamp.has(c.id)) errors.push(`${at}: duplicate id`); seenCamp.add(c.id);
     if (['weeks', 'free-and-low-cost'].includes(c.id)) errors.push(`${at}: that id is taken by a page of its own under summer-camps/`);
@@ -479,6 +513,25 @@ if (!PREVIEW && (!cfg.groups || !cfg.contactEmail || !ADMINS.length)) errors.pus
     c._grades = lo === null && hi === null ? null : GRADES.filter(g => { const a = g === 'PK' ? 4 : g === 'K' ? 5 : Number(g) + 5; return (lo === null || a >= Math.floor(lo)) && (hi === null || a <= hi); });
     if (c._grades && !c._grades.length) c._grades = null;
     c.schools = {};
+  }
+  // The places that run camps, worked by the camp run, and the sweeps that find them (not shown on the site).
+  if (campsFile && campsFile.makers !== undefined) {
+    if (!Array.isArray(campsFile.makers)) errors.push('data/camps.json: "makers" is a list of the places that run camps');
+    else campsFile.makers.forEach((m, i) => {
+      const at = `data/camps.json makers[${i}] (${m && m.name || '?'})`;
+      if (!m || typeof m.name !== 'string' || !m.name.trim()) errors.push(`${at}: needs a name`);
+      if (!m || !MAKER_KINDS[m.kind]) errors.push(`${at}: "kind" is one of ${Object.keys(MAKER_KINDS).join(', ')}`);
+      if (!m || !isUrl(m.website)) errors.push(`${at}: website must be an https URL`);
+      if (m && m.town !== undefined && !(m.town === 'Philadelphia' || TOWN_RE.test(m.town))) errors.push(`${at}: "town" is "Philadelphia" or a town like "Conshohocken, PA"`);
+      if (m && m.camp !== undefined && m.camp !== null && !summerCamps.some(c => c.id === m.camp)) errors.push(`${at}: camp "${m.camp}" is not in the list`);
+      if (m && m.checked !== undefined && m.checked !== null && !/^\d{4}-\d{2}-\d{2}$/.test(m.checked)) errors.push(`${at}: checked is YYYY-MM-DD, or null before it is read`);
+    });
+  }
+  if (campsFile && campsFile.sweeps !== undefined) {
+    if (!Array.isArray(campsFile.sweeps)) errors.push('data/camps.json: "sweeps" is a list of { kind, area, done }');
+    else campsFile.sweeps.forEach((w, i) => {
+      if (!w || !MAKER_KINDS[w.kind] || typeof w.area !== 'string' || !w.area.trim() || !(w.done === null || /^\d{4}-\d{2}-\d{2}$/.test(w.done || ''))) errors.push(`data/camps.json sweeps[${i}]: needs a kind (${Object.keys(MAKER_KINDS).join(', ')}), an area, and "done" (YYYY-MM-DD, or null until it is swept)`);
+    });
   }
 }
 if (errors.length) {
@@ -1120,7 +1173,7 @@ const shapeFor = (kind, x) => kind === 'weekend' ? { ...x, _kind: kind, ...(x.we
   : { ...x, _kind: kind };
 function listRow(kind, x, depth, shaped = null) {
   const tags = x.types.map(t => `<span class="tag" style="--tc:${TYPE[t].color}">${esc(TYPE[t].label)}</span>`).join('');
-  const hoods = kind === 'summer' ? (x.neighborhoods || []) : programHoods(x);
+  const hoods = kind === 'summer' ? (x.town ? [x.town] : x.neighborhoods || []) : programHoods(x);
   const area = mini('Area', esc(listNames(hoods)));
   let href, line, side, extra = [];
   if (kind === 'after') {
@@ -5883,7 +5936,11 @@ const CAMP_AREAS = [
   const odd = [...new Set([...summerCamps, ...programs.filter(p => p.weekend)].flatMap(x => x.neighborhoods || []).filter(n => !known.has(n)))];
   if (odd.length) console.log(`Note: ${odd.join(', ')} ${odd.length === 1 ? 'is' : 'are'} not in a part of the city (CAMP_AREAS in build.mjs), so camps and weekend classes there show under "Elsewhere in the city".`);
 }
-const campAreas = c => { const n = c.neighborhoods || []; if (!n.length) return CAMP_AREAS.map(a => a[0]); const out = new Set(n.map(x => (CAMP_AREAS.find(a => a[1].includes(x)) || ['Elsewhere in the city'])[0])); return [...out]; };
+// A camp outside the city sits in an area of its own: the Pennsylvania suburbs or New Jersey.
+const OUTSIDE_AREA = t => /, NJ$/.test(t) ? 'New Jersey' : 'Pennsylvania suburbs';
+const campAreas = c => { if (c.town) return [OUTSIDE_AREA(c.town)]; const n = c.neighborhoods || []; if (!n.length) return CAMP_AREAS.map(a => a[0]); const out = new Set(n.map(x => (CAMP_AREAS.find(a => a[1].includes(x)) || ['Elsewhere in the city'])[0])); return [...out]; };
+// Who stands behind a camp, in the words a parent sees ("vouch"; only the gate's checks put one there).
+const vouchLine = c => c.vouch && VOUCH[c.vouch.kind] ? T(VOUCH[c.vouch.kind], { guide: esc((guideOf(c.vouch.url || '') || {}).name || '') }) : '';   // T() marks it up
 const seasonPill = c => c.season ? `<span class="pill season ${campsFile && c.season > campsFile.season ? 'next' : 'nearby'}">${c.season > campsFile.season ? 'Summer ' + c.season : c.season + ' details'}</span>` : `<span class="pill season none">No dates yet</span>`;
 // ---------- summer schedule: which weeks each camp runs, worked out from the dates it lists ----------
 // A camp's weeks come from the first date range in its "weeks" line ("June 8 to August 28, 2026 … none June 29 to
@@ -6750,7 +6807,7 @@ function summerSchedulePage() {
   const data = {
     year, base, page: `${cfg.siteUrl}/${summerPath}`, campsPage: link(campsPath, D), campUrl: link(`${campsPath}CAMP-ID/`, D),
     weeks: P.weeks.map((w, i) => ({ d: w, label: P.label(w), note: schoolNote(i) })),
-    camps: Object.fromEntries(P.camps.map(({ c, on, exact }) => [c.id, { n: c.name, w: on, y: c.season || 0, x: exact ? 1 : 0, p: typeof c.weekly === 'number' ? c.weekly : null, h: shortHours(c), a: [c.ageMin || 0, c.ageMax || 99], hood: (c.neighborhoods || []).join(', '), ...(c.program ? { u: campLink(c, D) } : {}) }])),   // u: a camp tied to a program is read about on the program's page
+    camps: Object.fromEntries(P.camps.map(({ c, on, exact }) => [c.id, { n: c.name, w: on, y: c.season || 0, x: exact ? 1 : 0, p: typeof c.weekly === 'number' ? c.weekly : null, h: shortHours(c), a: [c.ageMin || 0, c.ageMax || 99], hood: c.town || (c.neighborhoods || []).join(', '), ...(c.program ? { u: campLink(c, D) } : {}) }])),   // u: a camp tied to a program is read about on the program's page
   };
   const hero = `    <h1>${T(`Plan your summer, week by week`)}</h1>
     <p class="lede">${T(`{n} weeks between the last day of school and Labor Day. See which camps run each week, and line up your own summer.`, { n: P.weeks.length })}</p>${heroCta(D, 'summer')}
@@ -6762,7 +6819,7 @@ ${guide ? `<section class="section when-in">
   <p class="flag camp-guide"><b>${T(`Most of these dates are from summer {year}, shown as a guide.`, { year: base })}</b> ${T(`A camp that hasn’t posted {next} yet is shown on the weeks it ran last summer, moved to the same week of the calendar. Camps usually post between December and March, and each one switches to its real dates when it does.`, { next: year })}</p>
 </section>` : ''}
 ${jumpNav()}
-<section class="section sum needs-js-block${GATE ? ' gated' : ''}" id="plan" data-jump-to="Your summer" data-summer data-clarity-mask="true">
+<section class="section sum needs-js-block${GATE ? ' gated' : ''}" id="plan" data-jump-to="Your summer" data-summer data-suggest="${link('suggest/', D)}?kind=camp" data-clarity-mask="true">
   <h2${gateIn}>${T(`Your summer`)}</h2>
   ${planShow('sum', D)}
   <div${gateIn} style="display:contents">
@@ -6923,8 +6980,8 @@ const campWeeksShort = c => { const m = /(January|February|March|April|May|June|
 // program's page as its Summer section.
 function summerBlock(c, D, inProgram = false) {
   const year = summerYear;
-  const where = [c.address, (c.neighborhoods || []).join(', ')].filter(Boolean);
-  const rows = [['Ages', fold(esc(c.ages || ''))], ['Weeks', fold(esc(c.weeks || ''))], ['Hours', fold(esc(c.hours || ''))], ['Before and after', fold(esc(c.extended || ''))], ['Cost', fold(esc(c.cost || ''))], ['Help with cost', fold(esc(c.aid || ''))], ['Where', esc(where.length === 2 ? `${where[0]} (${where[1]})` : where[0] || '')], ['Signing up', fold(esc(c.signup || ''))], ['Phone', c.phone ? `<a href="tel:+1-${esc(c.phone)}">${esc(c.phone)}</a>` : '']]
+  const where = [c.address, c.town ? T(`outside Philadelphia`) : (c.neighborhoods || []).join(', ')].filter(Boolean);
+  const rows = [['Ages', fold(esc(c.ages || ''))], ['Weeks', fold(esc(c.weeks || ''))], ['Hours', fold(esc(c.hours || ''))], ['Before and after', fold(esc(c.extended || ''))], ['Cost', fold(esc(c.cost || ''))], ['Help with cost', fold(esc(c.aid || ''))], ['Where', esc(where.length === 2 ? `${where[0]} (${where[1]})` : where[0] || '')], ['Bus from Philadelphia', fold(esc(c.bus || ''))], ['Signing up', fold(esc(c.signup || ''))], ['Phone', c.phone ? `<a href="tel:+1-${esc(c.phone)}">${esc(c.phone)}</a>` : '']]
     .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`);
   const campDates = (c.dates || []).filter(d => d.date >= TODAY);
   const campCal = campAsListing(c);
@@ -6966,13 +7023,14 @@ function campPage(c) {
     ${runsStrip(['summer'])}`;
   const snapshot = spotlight(T(`Camp spotlight`), [
     spotItem('type', 'Type', c.types.map(t => esc(TYPE[t].label)).join(', ')),
-    spotItem('where', 'Where', [c.address ? esc(c.address) : '', areas.length ? `<span class="hint">${esc(listNames(areas))}</span>` : ''].filter(Boolean).join(' ')),
+    spotItem('where', 'Where', [c.address ? esc(c.address) : '', c.town ? `<span class="hint">${T(`Outside Philadelphia`)}${c.bus ? ' · ' + T(`bus from the city`) : ''}</span>` : areas.length ? `<span class="hint">${esc(listNames(areas))}</span>` : ''].filter(Boolean).join(' ')),
     spotItem('grades', 'Ages', campAges(c) ? esc(campAges(c)) : ''),
     spotItem('spots', 'Price', campPrice(c) ? esc(campPrice(c)) : ''),
     spotItem('checked', 'Dates', c.season ? (c.season >= year ? `Summer <b>${c.season}</b> details` : `<b>${c.season}</b> details, as a guide`) : T(`No dates yet`)),
     spotItem('spots', 'Spots', spaceSlot('c:' + c.id, D), 'spot-live'),
     spotItem('listing', 'Listing', claimedMark('c:' + c.id, D), 'spot-live'),
     spotItem('checked', 'Checked', longDate(c.checked)),
+    spotItem('listing', 'Backed by', vouchLine(c)),
   ]);
   const body = `<div data-camp-page="${esc(c.id)}" style="display:contents">
   ${pageNav(jumpNav())}
@@ -6996,15 +7054,16 @@ ${near.map(([x, m]) => `<a class="prow" href="${campLink(x, D)}"><h3>${esc(x.nam
     <p><a class="btn" href="${link(campsPath, D)}">${T(`All summer camps`)}</a> <a class="btn" href="${link(summerPath, D)}">${T(`Plan your summer, week by week`)}</a></p>
   </section>` : `<section class="section"><p><a class="btn" href="${link(campsPath, D)}">${T(`All summer camps`)}</a> <a class="btn" href="${link(summerPath, D)}">${T(`Plan your summer, week by week`)}</a></p></section>`}
   <p class="src">Checked ${longDate(c.checked)}. Sources: ${sourceLinks(c.sources, c)}</p>
+  <p class="hint">${T(`We list camps from their own websites, and a new camp goes up only when someone outside it stands behind it: the City, a school, the American Camp Association, a nonprofit record, or a local newsroom that wrote about it. We don’t inspect camps, so ask any camp about its staff background checks before you sign up.`)}</p>
 </div>`;
   const url = `${cfg.siteUrl}/${campPath(c)}`;
   const desc = [campAges(c), campWeeksShort(c), campHoursShort(c), campPrice(c)].filter(Boolean).join(', ');
   return layout({
-    title: c.season >= year ? firstFit(`${c.name}: summer camp ${year} in Philadelphia`, `${c.name}: summer camp ${year}`, `${c.name}: summer camp in Philadelphia`) : `${c.name}: summer camp in Philadelphia`,
+    title: (where => c.season >= year ? firstFit(`${c.name}: summer camp ${year} ${where}`, `${c.name}: summer camp ${year}`, `${c.name}: summer camp ${where}`) : `${c.name}: summer camp ${where}`)(c.town ? 'near Philadelphia' : 'in Philadelphia'),
     description: `${c.name}: ${c.what.replace(/\.$/, '')}. ${desc ? desc + '. ' : ''}Weeks, hours, cost and how to sign up.`,
     pathName: campPath(c), depth: D, current: null, hero, body, showStreet: 'summer',
     jsonLd: { '@context': 'https://schema.org', '@graph': [
-      { '@type': c.address && coordsOf(c.address).length ? 'LocalBusiness' : 'Organization', '@id': url + '#camp', name: c.name, description: c.what, url: c.website, ...(coordsOf(c.address).length ? { address: `${streetAddresses(c.address)[0]}, Philadelphia, PA`, geo: { '@type': 'GeoCoordinates', latitude: coordsOf(c.address)[0][0], longitude: coordsOf(c.address)[0][1] } } : {}), ...(c.phone ? { telephone: '+1-' + c.phone } : {}) },
+      { '@type': c.address && coordsOf(c.address).length ? 'LocalBusiness' : 'Organization', '@id': url + '#camp', name: c.name, description: c.what, url: c.website, ...(coordsOf(c.address).length ? { address: c.town ? `${streetAddresses(c.address)[0]}` : `${streetAddresses(c.address)[0]}, Philadelphia, PA`, geo: { '@type': 'GeoCoordinates', latitude: coordsOf(c.address)[0][0], longitude: coordsOf(c.address)[0][1] } } : {}), ...(c.phone ? { telephone: '+1-' + c.phone } : {}) },
       { '@type': 'BreadcrumbList', itemListElement: [[cfg.siteName, cfg.siteUrl + '/'], ['Summer camps', `${cfg.siteUrl}/${campsPath}`], [c.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     ] },
   });
@@ -7049,18 +7108,18 @@ ${sc.sections}
 ${planLine(T(`Line up a camp for every week of the summer, or see which camps run in each week first.`), [[link(summerPath, D), T(`Plan your summer`)]])}
 ${todo.length ? `<section class="section">
   <h2>${T(`Camps we haven’t been able to read yet`)}</h2>
-  <p>${T(`These run day camps in the city too. Their details go up once we’ve read them on the camp’s own site.`)}</p>
+  <p>${T(`These run day camps in or near the city too. Their details go up once we’ve read them on the camp’s own site.`)}</p>
   <ul class="plain cols">${todo.map(t => `<li>${esc(t.name)}</li>`).join('')}</ul>
 </section>` : ''}
 <section class="section">
   <h2 id="suggest-camp">${T(`Suggest a camp`)}</h2>
-  <p>${T(`Know a city day camp that isn’t here? Send its name and its website, and we’ll read it and add it.`)}</p>
+  <p>${T(`Know a day camp in or near the city that isn’t here? Send its name and its website, and we’ll read it and add it.`)}</p>
   <p><a class="btn primary" href="${link('suggest/', D)}?kind=camp">${T(`Suggest a camp`)}</a>${GROUPS ? ` <a class="btn" href="${link('managers/', D)}">${T(`I run a camp`)}</a>` : ''}</p>
   <p class="hint">${T(`Listings come from each camp’s public pages and are not endorsements. Dates, prices and openings change, so confirm with the camp before you plan around it.`)}</p>
 </section>`;
   return layout({
     title: `Philadelphia summer day camps ${summerYear}: ages, weeks, hours and prices`,
-    description: `${list.length} summer day camps inside Philadelphia in one list${posted && posted < list.length ? `, ${posted} with ${summerYear} dates posted so far` : ''}: ages, weeks, hours, cost, before and after care, and when sign-ups open. Filter by type, grade and part of the city.`,
+    description: `${list.length} summer day camps in and around Philadelphia in one list${posted && posted < list.length ? `, ${posted} with ${summerYear} dates posted so far` : ''}: ages, weeks, hours, cost, before and after care, and when sign-ups open. Filter by type, grade and part of the city.`,
     pathName: campsPath, depth: D, current: null, hero, body, showStreet: 'summer',
     shareImage: { page: true, alt: `${cfg.siteName}: summer day camps in Philadelphia` },
     jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${cfg.siteUrl}/${campPath(c)}` })) },

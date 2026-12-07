@@ -2405,6 +2405,23 @@
    "name": "Code Ninjas South Philadelphia camps",
    "url": "https://www.codeninjas.com/pa-south-philadelphia",
    "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading."
+  },
+  {
+   "name": "Snapology of Philadelphia",
+   "why": "Left out on 2026-10-07 for being outside the city (No location inside the city was found on its site). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey."
+  },
+  {
+   "name": "Vets in Training (HousePaws)",
+   "why": "Left out on 2026-10-07 for being outside the city (Not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey."
+  },
+  {
+   "name": "Girl Scouts day camp at Shelly Ridge",
+   "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey."
+  },
+  {
+   "name": "Miquon Day Camp",
+   "url": "https://miquon.org/about-miquon-day-camp/camp/",
+   "why": "Not read yet: added 2026-12-06, a day camp run by the Miquon School just outside Northwest Philadelphia, 9.7 miles from City Hall."
   }
  ],
  "dropped": [
@@ -2419,24 +2436,237 @@
    "seen": "2026-10-07"
   },
   {
-   "name": "Snapology of Philadelphia",
-   "why": "No location inside the city was found on its site.",
-   "seen": "2026-10-07"
-  },
-  {
-   "name": "Vets in Training (HousePaws)",
-   "why": "Not inside the city.",
-   "seen": "2026-10-07"
-  },
-  {
-   "name": "Girl Scouts day camp at Shelly Ridge",
-   "why": "Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city.",
-   "seen": "2026-11-01"
-  },
-  {
    "name": "LocoRobo summer robotics",
    "why": "Its camp address returns 404, and its STEM Camps page sells robotics-camp kits and curriculum to schools and camps, not a day camp families sign up for.",
    "seen": "2026-11-01"
+  }
+ ],
+ "makers": [
+  {
+   "name": "The Miquon School",
+   "kind": "school",
+   "website": "https://miquon.org/",
+   "town": "Conshohocken, PA",
+   "camp": null,
+   "checked": null,
+   "note": "Runs Miquon Day Camp."
+  }
+ ],
+ "sweeps": [
+  {
+   "kind": "city",
+   "area": "Philadelphia",
+   "done": null
+  },
+  {
+   "kind": "school",
+   "area": "Philadelphia",
+   "done": null
+  },
+  {
+   "kind": "nature",
+   "area": "Philadelphia",
+   "done": null
+  },
+  {
+   "kind": "community",
+   "area": "Philadelphia",
+   "done": null
+  },
+  {
+   "kind": "arts",
+   "area": "Philadelphia",
+   "done": null
+  },
+  {
+   "kind": "college",
+   "area": "Philadelphia",
+   "done": null
+  },
+  {
+   "kind": "sports",
+   "area": "Philadelphia",
+   "done": null
+  },
+  {
+   "kind": "school",
+   "area": "Montgomery County, PA",
+   "done": null
+  },
+  {
+   "kind": "nature",
+   "area": "Montgomery County, PA",
+   "done": null
+  },
+  {
+   "kind": "community",
+   "area": "Montgomery County, PA",
+   "done": null
+  },
+  {
+   "kind": "arts",
+   "area": "Montgomery County, PA",
+   "done": null
+  },
+  {
+   "kind": "college",
+   "area": "Montgomery County, PA",
+   "done": null
+  },
+  {
+   "kind": "sports",
+   "area": "Montgomery County, PA",
+   "done": null
+  },
+  {
+   "kind": "school",
+   "area": "Camden County, NJ",
+   "done": null
+  },
+  {
+   "kind": "nature",
+   "area": "Camden County, NJ",
+   "done": null
+  },
+  {
+   "kind": "community",
+   "area": "Camden County, NJ",
+   "done": null
+  },
+  {
+   "kind": "arts",
+   "area": "Camden County, NJ",
+   "done": null
+  },
+  {
+   "kind": "college",
+   "area": "Camden County, NJ",
+   "done": null
+  },
+  {
+   "kind": "sports",
+   "area": "Camden County, NJ",
+   "done": null
+  },
+  {
+   "kind": "school",
+   "area": "Delaware County, PA",
+   "done": null
+  },
+  {
+   "kind": "nature",
+   "area": "Delaware County, PA",
+   "done": null
+  },
+  {
+   "kind": "community",
+   "area": "Delaware County, PA",
+   "done": null
+  },
+  {
+   "kind": "arts",
+   "area": "Delaware County, PA",
+   "done": null
+  },
+  {
+   "kind": "college",
+   "area": "Delaware County, PA",
+   "done": null
+  },
+  {
+   "kind": "sports",
+   "area": "Delaware County, PA",
+   "done": null
+  },
+  {
+   "kind": "school",
+   "area": "Burlington County, NJ",
+   "done": null
+  },
+  {
+   "kind": "nature",
+   "area": "Burlington County, NJ",
+   "done": null
+  },
+  {
+   "kind": "community",
+   "area": "Burlington County, NJ",
+   "done": null
+  },
+  {
+   "kind": "arts",
+   "area": "Burlington County, NJ",
+   "done": null
+  },
+  {
+   "kind": "college",
+   "area": "Burlington County, NJ",
+   "done": null
+  },
+  {
+   "kind": "sports",
+   "area": "Burlington County, NJ",
+   "done": null
+  },
+  {
+   "kind": "school",
+   "area": "Bucks County, PA",
+   "done": null
+  },
+  {
+   "kind": "nature",
+   "area": "Bucks County, PA",
+   "done": null
+  },
+  {
+   "kind": "community",
+   "area": "Bucks County, PA",
+   "done": null
+  },
+  {
+   "kind": "arts",
+   "area": "Bucks County, PA",
+   "done": null
+  },
+  {
+   "kind": "college",
+   "area": "Bucks County, PA",
+   "done": null
+  },
+  {
+   "kind": "sports",
+   "area": "Bucks County, PA",
+   "done": null
+  },
+  {
+   "kind": "school",
+   "area": "Gloucester County, NJ",
+   "done": null
+  },
+  {
+   "kind": "nature",
+   "area": "Gloucester County, NJ",
+   "done": null
+  },
+  {
+   "kind": "community",
+   "area": "Gloucester County, NJ",
+   "done": null
+  },
+  {
+   "kind": "arts",
+   "area": "Gloucester County, NJ",
+   "done": null
+  },
+  {
+   "kind": "college",
+   "area": "Gloucester County, NJ",
+   "done": null
+  },
+  {
+   "kind": "sports",
+   "area": "Gloucester County, NJ",
+   "done": null
   }
  ]
 }

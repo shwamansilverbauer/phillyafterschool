@@ -627,6 +627,8 @@ document.addEventListener('click', function (e) {
     if (asked.newschool) form.querySelector('#f-newschool').value = asked.newschool.slice(0, 120);
     // Arriving from "Suggest an update" on a listing: the listing is already named.
     if (asked.program) form.querySelector('#f-program').value = asked.program.slice(0, 150);
+    // Arriving from "Is it a camp? Suggest it" in the summer planner: the name came on this device, not in the address.
+    if (asked.kind === 'camp') { try { var carried = window.sessionStorage.getItem('pas-suggest-camp'); window.sessionStorage.removeItem('pas-suggest-camp'); if (carried && !form.querySelector('#f-program').value) form.querySelector('#f-program').value = String(carried).slice(0, 150); } catch (e) { /* the form just opens empty */ } }
     if (/^[pc]:[a-z0-9-]{1,80}$/.test(asked.fix || '')) {
       form.querySelector('#f-listing').value = asked.fix;
       var sch = form.querySelector('#f-school');
@@ -4114,6 +4116,7 @@ document.addEventListener('click', function (e) {
     var dropSure = null, dropSureFor = -1;   // the open "remove this child?" ask, if any
     var chart = document.querySelector('.sum-chart'), chartNote = document.getElementById('sum-chart-note');
     var ids = Object.keys(sd.camps).sort(function (a, b) { return sd.camps[a].n.localeCompare(sd.camps[b].n); });
+    var suggestUrl = sumEl.getAttribute('data-suggest') || '';   // the suggestion form, set to a missing camp
     // A week at home, away or with a plan of the parent's own goes on the week like a camp. Each stands in as a camp
     // with no dates, hours or price; what the parent wrote in for the week is on this device (sumWhat, by Monday).
     Object.keys(OWN).forEach(function (t) { sd.camps[t] = { n: OWN[t], w: [], y: 0, x: 1, p: null, h: '', a: [0, 99], hood: '', own: true }; });
@@ -4334,6 +4337,15 @@ document.addEventListener('click', function (e) {
           inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go.click(); } });
           wiRow.appendChild(inp); wiRow.appendChild(go);
           wi.appendChild(wiLab); wi.appendChild(wiRow); wi.appendChild(el('span', 'hint', 'What you write stays on this device.'));
+          // A camp the site doesn't list: a way to tell the site, with the name carried to the form on this device only
+          // (never in the address, which analytics would see). Nothing is sent unless the parent sends the form.
+          if (hasOther && weekWhat(me, i) && suggestUrl) {
+            var sg = el('p', 'hint sum-suggest'), sga = el('a', null, 'Suggest it');
+            sga.href = suggestUrl;
+            sga.addEventListener('click', function () { try { window.sessionStorage.setItem('pas-suggest-camp', weekWhat(me, i)); } catch (e) { /* the form just opens empty */ } ev('suggest_camp', { week: i + 1 }); });
+            sg.appendChild(document.createTextNode('Is “' + weekWhat(me, i) + '” a camp? ')); sg.appendChild(sga); sg.appendChild(document.createTextNode(' so other families can find it.'));
+            wi.appendChild(sg);
+          }
           og.appendChild(wi); ownBox.appendChild(og); ch.appendChild(ownBox);
           var open = ids.filter(function (id) { return mine.indexOf(id) < 0 && fitsAge(sd.camps[id]); });
           var runs = favFirst(me, 'c:', open.filter(function (id) { return sd.camps[id].w.indexOf(i) > -1; }));
@@ -4345,6 +4357,13 @@ document.addEventListener('click', function (e) {
             more.appendChild(sm);
             var g2 = el('div', 'sum-opts'); undated.forEach(function (id) { g2.appendChild(option(id, i)); }); more.appendChild(g2);
             ch.appendChild(more);
+          }
+          if (suggestUrl) {
+            var dsc = el('p', 'hint sum-suggest'), dsa = el('a', null, 'Suggest it');
+            dsa.href = suggestUrl;
+            dsa.addEventListener('click', function () { ev('suggest_camp', { week: i + 1 }); });
+            dsc.appendChild(document.createTextNode('Don’t see your camp? ')); dsc.appendChild(dsa); dsc.appendChild(document.createTextNode(', or write it in above for your own plan.'));
+            ch.appendChild(dsc);
           }
           li.appendChild(ch);
         }

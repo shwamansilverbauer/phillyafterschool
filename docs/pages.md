@@ -313,7 +313,10 @@ summer-camp or days-off choice), an update to a listing (`?kind=correction`), an
 or camp must come with its own website, in the browser and again in `send.php`: a listing is only ever published
 from what its own site says, so one without a site can't be checked. Every program page and every summer camp
 card has a "Suggest an update" button that opens the form on that listing (`?kind=correction&fix=p:<id>` or
-`c:<id>`), and the email carries a `Listing:` line. The summer camps page has a "Suggest a camp" section.
+`c:<id>`), and the email carries a `Listing:` line. The summer camps page has a "Suggest a camp" section, and the
+summer planner has "Don't see your camp? Suggest it" under each week's camps and, under a week with a camp written in,
+"Is it a camp? Suggest it": that one carries the written-in name to the form in `sessionStorage`
+(`pas-suggest-camp`), never in the address, since analytics sees addresses. `?program=` fills the name too.
 
 ## The contact page
 
