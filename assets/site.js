@@ -1025,10 +1025,11 @@ document.addEventListener('click', function (e) {
 
   // ----- asking a program for pickup from your school (Phase 14, Part 1; docs/requests.md) -----
   // A program that doesn't pick up from the family's school gets a button: "Ask for pickup from Nebinger", for the
-  // school saved on this device (on a school's own page, that school). One tap asks, with any weekdays ticked under it.
-  // The ask belongs to the account: the server keeps it (a program, a school and weekdays, nothing typed), the program
-  // sees how many families asked and never who, and the family is emailed when the program answers. Signed out, the tap
-  // opens the sign-in form in place, and the ask is made as the sign-in finishes ("r:pickup:<listing>:<school>:<days>").
+  // school saved on this device (on a school's own page, that school; on the All programs page, under each program
+  // listed as near the saved school). One tap asks: a program that picks up from a school picks up every day, so there
+  // are no days to choose. The ask belongs to the account: the server keeps it (a program and a school, nothing typed),
+  // the program sees how many families asked and never who, and the family is emailed when the program answers. Signed
+  // out, the tap opens the sign-in form in place, and the ask is made as the sign-in finishes ("r:pickup:<listing>:<school>").
   // Analytics hears the kind of ask, the step and the kind of program: never the school or the listing.
   (function () {
     var slots = all(document, '[data-ask]');
@@ -1059,8 +1060,9 @@ document.addEventListener('click', function (e) {
     slots.forEach(function (slot) {
       var key = slot.getAttribute('data-ask'), serves = (slot.getAttribute('data-ask-serves') || '').split(',').filter(Boolean);
       var fixed = slot.getAttribute('data-ask-school') || '', fixedName = slot.getAttribute('data-ask-school-name') || '';
+      var near = (slot.getAttribute('data-ask-near') || '').split(',').filter(Boolean);   // a row on the All programs page: the schools it is near
       var pname = slot.getAttribute('data-ask-name') || 'This program', type = slot.getAttribute('data-ask-type') || '';
-      var chosen = [], picking = false, said = '', saidBad = false, signing = false;
+      var picking = false, said = '', saidBad = false, signing = false;
       var school = function () { return fixed ? { id: fixed, name: fixedName } : mySchool(); };
       var tell = function (step) { track({ event: 'pas_request', request_kind: 'pickup', step: step, program_type: type }); };
       var say = function (msg, bad) { said = msg || ''; saidBad = !!bad; };
@@ -1069,13 +1071,13 @@ document.addEventListener('click', function (e) {
       var ask = function (s) {
         if (!MK.state.loaded && store('pas-in') === '1' && !waited) { waited = true; MK.once().then(function () { ask(s); }); return; }   // signed in, and the page hasn't heard back yet
         if (!MK.state.user) { open(s); return; }
-        MK.api('request_add', { kind: 'pickup', listing: key, school: s.id, days: chosen }).then(function (d) {
+        MK.api('request_add', { kind: 'pickup', listing: key, school: s.id }).then(function (d) {
           if (!d.ok) {
             if (d.http === 401) { MK.state.user = null; try { window.localStorage.removeItem('pas-in'); } catch (e) { /* storage blocked */ } open(s); return; }
             say(d.message, true); if (d.error === 'already') MK.load().then(paintAll); else paint();
             return;
           }
-          MK.state.requests = d.requests || []; say(''); chosen = []; tell('asked'); paintAll();
+          MK.state.requests = d.requests || []; say(''); tell('asked'); paintAll();
         });
       };
       var stop = function (r) {
@@ -1091,12 +1093,12 @@ document.addEventListener('click', function (e) {
         accounts(function (A) {
           if (!A) { signinBox.hidden = true; signing = false; say('The sign-in couldn’t load. Check your connection and try again.', true); paint(); return; }
           signinBox.textContent = '';
-          A.signIn(signinBox, 'r:pickup:' + key + ':' + s.id + (chosen.length ? ':' + chosen.join('.') : ''), function (d) {
+          A.signIn(signinBox, 'r:pickup:' + key + ':' + s.id, function (d) {
             signinBox.hidden = true; signinBox.textContent = ''; signing = false;
             MK.load().then(function () {
               var r = d && d.request;
               if (r && r.error && r.error !== 'already') say('You’re signed in, but the ask didn’t go through. Try the button again.', true);
-              else { say(''); chosen = []; tell('asked'); }
+              else { say(''); tell('asked'); }
               if (d && d.user && !d.user.ready) say((said ? said + ' ' : '') + 'One more step: add your name on your account page, so the site knows who you are.', false);
               paintAll();
             });
@@ -1109,6 +1111,7 @@ document.addEventListener('click', function (e) {
         slot.textContent = '';
         // On a school's page the card is for that school: not for a family whose saved school is another one.
         if ((fixed && dev && dev.id !== fixed) || (!fixed && s && serves.indexOf(s.id) > -1)) { slot.hidden = true; return; }
+        if (near.length && (!dev || near.indexOf(dev.id) < 0)) { slot.hidden = true; return; }   // a list row: only under a program near the family's school
         slot.hidden = false;
         var r = s ? mine(key, s.id) : null;
         if (r && r.state === 'open') {
@@ -1148,14 +1151,6 @@ document.addEventListener('click', function (e) {
             });
             slot.appendChild(pf);
           }
-          var row = el('div', 'ask-days'); row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Which days? Optional');
-          row.appendChild(el('span', 'hint', 'Which days? Optional.'));
-          DAYS.forEach(function (d) {
-            var db = el('button', 'day', d[1]); db.type = 'button'; db.setAttribute('aria-pressed', String(chosen.indexOf(d[0]) > -1)); db.setAttribute('aria-label', d[2]);
-            db.addEventListener('click', function () { var i = chosen.indexOf(d[0]); if (i > -1) chosen.splice(i, 1); else chosen.push(d[0]); db.setAttribute('aria-pressed', String(i < 0)); });
-            row.appendChild(db);
-          });
-          slot.appendChild(row);
           slot.appendChild(el('p', 'hint', pname + ' sees how many families asked, never who. We email you when it answers.'));
         }
         if (said) slot.appendChild(el('p', 'ask-status' + (saidBad ? ' bad' : ''), said));
@@ -1165,6 +1160,7 @@ document.addEventListener('click', function (e) {
       painters.push(paint);
       paint();
     });
+    document.addEventListener('pas-school', paintAll);   // a school saved or changed somewhere on the page (the list's "Showing what works for")
     if (store('pas-in') === '1') MK.once().then(function () { paintAll(); if (location.hash === '#ask-pickup') { var a = document.getElementById('ask-pickup'); if (a && a.scrollIntoView) a.scrollIntoView(); } });
   })();
 
@@ -1490,6 +1486,7 @@ document.addEventListener('click', function (e) {
   function keepSchool(id, name, done) {
     if (!id) { try { window.localStorage.removeItem('pas-my-school'); } catch (e) { /* nothing saved */ } }
     else { store('pas-my-school', JSON.stringify({ id: id, name: name })); track({ event: 'pas_school_save', school: id }); }
+    try { document.dispatchEvent(new CustomEvent('pas-school')); } catch (e) { /* an old browser: the page catches up on its next load */ }
     var tag = document.querySelector('script[data-api]'), api = tag ? tag.getAttribute('data-api') : '';
     if (api && window.fetch && store('pas-in') === '1' && store('pas-prof-school') === '1') {
       window.fetch(api + '?action=school_save', { method: 'POST', credentials: 'same-origin', headers: { 'X-PAS': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ school: id || '' }) })
