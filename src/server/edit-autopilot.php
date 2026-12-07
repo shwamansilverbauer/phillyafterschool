@@ -74,5 +74,5 @@ $why = $db !== null ? ap_meta($db, 'ap_why') : '';
       </form><?php } else { ?><p class="actions"><a class="btn" href="./?confirm=<?php echo (int) $m['pr']; ?>#pr-<?php echo (int) $m['pr']; ?>">Undo…</a></p><?php } ?>
     <?php } ?>
   </div><?php } ?>
-  <p><a class="btn" href="../needs/">Needs you</a> <a class="btn" href="../">Back to editing</a></p>
+  <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../needs/">Needs you</a> <a class="btn" href="../">Back to editing</a></p>
 </div>

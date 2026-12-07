@@ -104,10 +104,16 @@ database does not move: both addresses are served from the same folder.
 ## Site admins
 
 `admins` in `site.config.json` is a list of email addresses. An account on the site with one of those addresses is a
-site admin: while it is signed in (by the emailed code or by Google, like any account), `/edit/`, `/edit/stats/` and
-`/edit/claims/` open, and the menu at the top of every page gains an **Admin** group with
-the three links (Site numbers, Claims and changes, Edit the site's wording). The account and profile pages say
-nothing about admin: those are the person's own. An admin's account and an editor's account (see "Editing the site's
+site admin: while it is signed in (by the emailed code or by Google, like any account), `/edit/` and the owner's
+pages open, and the menu at the top of every page gains an **Admin** group with every one of them: Admin home
+(`/edit/home/`), Needs you, Site numbers, Switches, Claims and changes, Families asking, The queue, What the autopilot
+merged, Edit the site's wording and The site's emails. The account and profile pages say nothing about admin: those
+are the person's own.
+
+**The admin home** (`/edit/home/`, `src/server/edit-home.php`) is every owner page on one page: what waits on Needs
+you, by kind (the same count that page shows, from the autopilot's shared code), each switch on or off, and a card for
+each page with a line about it and its count where there is one (accounts, open asks at listings nobody has claimed).
+Counts only. Each owner page links back to it. An admin's account and an editor's account (see "Editing the site's
 wording") are the only ways into these pages: there is no shared password.
 
 - The pages do the checking, not the browser: `edit_admin()` in `editAuthPhp()` (`build.mjs`) looks the session
@@ -123,3 +129,31 @@ wording") are the only ways into these pages: there is no shared password.
   verification on for those mailboxes. A code allows five wrong tries, and tries are capped per visitor.
 - Admin accounts are ordinary accounts in every other way, so they are counted in the site numbers like any other.
 - The preview has no sign-in and no admin way in.
+
+## Switches
+
+The features Josh turns on and off without a pull request: `/edit/switches/` (`src/server/edit-switches.php`), linked
+from the Admin menu and the admin home.
+
+- **Where they live.** `data/switches.json`, one setting a line under its `about` line. The build lays each one over
+  `"groups"` in `site.config.json`, so the code reads them where it always has; a setting that isn't in the file falls
+  back to `site.config.json`, and one set in both gets a `Note:` (the file wins). The build stops on a setting it
+  doesn't know or one of the wrong shape (true or false; `"requests"` a list of words).
+- **On the page,** each switch has its name, its part of the plan, what turning it on does, what turning it off does,
+  its cost, and On or Off as the published site has it. "Turn on" or "Turn off" first shows a step saying what will
+  happen; "Yes" makes one commit to `data/switches.json` on main through the key `/edit/` publishes with ("Switches:
+  The sign-up calendar on, from /edit/switches/"). That starts the publish like any merge: the build and the tests run,
+  and the site changes in about ten minutes. Until then the page says "Turning on" (main and the published site
+  differ); if it still says so after half an hour, the publish stopped (GitHub's Actions page says why) and the site
+  stayed as it was. "Recent changes" lists the file's last commits. The undo is turning it back.
+- **Who.** Only a site admin's account can turn a switch; an editor sees the page without buttons, and the server
+  refuses one anyway. Twenty changes an hour at most. Without the GitHub key file on the server the page shows what
+  the site does and offers no buttons.
+- **Which.** The Phase 14 switches: "Asks for pickup" (`"requests"` holding `pickup`), "The new account's dates screen"
+  (`"firstFollow"`) and "The sign-up calendar" (`"signupDates"`). Prices, payment links, premium, the mail settings
+  and the admins list stay in `site.config.json`, changed by a pull request, so a signed-in browser can't change who
+  is an admin or what anyone pays. A run's pull request that touches `data/switches.json` is held (it isn't on the
+  gate's allowlist).
+- **A new switch** (a later part's): its setting in `data/switches.json` (off), and a row in `SWITCHES` at the top of
+  `build.mjs` with its words. The page and the admin home list it from there. A setting that is a list (`"requests"`
+  takes `spot`, `space` and `tax` in later parts) gets one row per entry, each with `item`.

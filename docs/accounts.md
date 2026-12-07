@@ -234,7 +234,7 @@ wide box on a school page, the home page, the days-off page and `/alerts/` (thos
 - **A new account** is then asked, in the box, for a first and last name and (both optional) a school and a
   neighborhood (`POST basics`). The account page's "Finish your account" step asks the same. The neighborhood list
   is every neighborhood the site names (`accountHoods()`), plus "Somewhere else".
-- **A new account leaves following something** (Phase 14, with `"firstFollow": true` under `"groups"`). When "Finish
+- **A new account leaves following something** (Phase 14, with `"firstFollow": true`, a switch on `/edit/switches/`). When "Finish
   your account" keeps a school, one more screen follows it, on its own: "Want Nebinger's dates by email? Sign-up dates
   and days off, about two emails a month." with "Yes, email me" (a follow of `s:<school>`) and "Not now", and under
   them an unticked box for the Sunday email (`w:<school>`). Nothing is ticked, and it is asked once (`firstFollow()` in

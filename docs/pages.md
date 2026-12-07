@@ -156,7 +156,7 @@ nothing paid or popular moves a row.
 - **The kind beside a date** shows wherever a date does: a program's card and page (`datesHtml()`), a camp's summer
   section (`summerBlock()`), a school's "This week" ("Price goes up, Camp X: …") and My kids' calendar ("Last day"
   in place of "Sign-ups" in its list, month view and calendar file).
-- **The switch** is `"signupDates": true` under `"groups"` in `site.config.json`. Off, there is no page, no link to
+- **The switch** is "The sign-up calendar" on `/edit/switches/` (`"signupDates"` in `data/switches.json`). Off, there is no page, no link to
   it, no label beside a date, and the emails read as they did before kinds; the kinds in the data are still
   checked by the build and the gate.
 

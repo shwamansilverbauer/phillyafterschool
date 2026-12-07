@@ -12,6 +12,41 @@ const PREVIEW = process.env.PREVIEW === '1';
 const OUT = path.join(ROOT, PREVIEW ? 'preview' : 'dist');
 const readJson = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const cfg = readJson('site.config.json');
+// ---------- switches: the features Josh turns on and off from /edit/switches/ ----------
+// data/switches.json holds them, and the page changes it by one commit to main (the site then publishes again). Each
+// key is laid over "groups" in site.config.json, so the code that reads cfg.groups reads the switch; a key that isn't
+// in the file falls back to site.config.json. SWITCHES is what the page shows: one row per switch, in plain words. A
+// new feature's switch gets a key in data/switches.json and a row here (docs/setup.md, "Switches").
+//   key: the setting under "groups"; item: for a setting that is a list ("requests"), the one entry the row turns on
+const SWITCHES = [
+  { id: 'pickup', key: 'requests', item: 'pickup', name: 'Asks for pickup', part: 'Phase 14, Part 1',
+    on: 'Families can ask a program to pick up from their school in one tap. A program’s managers see how many families asked, never who, and the family is told when the program adds the school. You see asks at unclaimed listings on Families asking.',
+    off: 'No “Ask for pickup” button anywhere, no “Families asking” for managers, and nothing about asks is emailed. Asks already made are kept, and come back if you turn it on again.',
+    cost: 'Nothing new: a few emails a day through Postmark at most.' },
+  { id: 'firstFollow', key: 'firstFollow', name: 'The new account’s dates screen', part: 'Phase 14, Part 1',
+    on: 'After “Finish your account”, one screen asks a new account whether it wants its school’s dates by email, with nothing ticked, and offers the Sunday email.',
+    off: 'New accounts skip that screen. Nothing else changes.',
+    cost: 'Nothing.' },
+  { id: 'signupDates', key: 'signupDates', name: 'The sign-up calendar', part: 'Phase 14, Part 2',
+    on: 'The /sign-up-dates/ page with every date ahead (starting from a parent’s school, with “On my plans”), the kind beside each date on listings, and the date emails worded by kind (“Tomorrow: last day for the early price at …”).',
+    off: 'No page and no link to it, no label beside a date, and the emails read as they did before. The kinds stay in the data.',
+    cost: 'Nothing.' },
+];
+const SWITCH_FILE = fs.existsSync(path.join(ROOT, 'data/switches.json')) ? readJson('data/switches.json') : {};
+{
+  const keys = [...new Set(SWITCHES.map(s => s.key))], bad = [];
+  for (const [k, v] of Object.entries(SWITCH_FILE)) {
+    if (k === 'about') continue;
+    if (!keys.includes(k)) { bad.push(`"${k}" isn't a switch this build knows (it knows ${keys.map(x => `"${x}"`).join(', ')})`); continue; }
+    const list = SWITCHES.some(s => s.key === k && s.item);
+    if (list ? !(Array.isArray(v) && v.every(x => typeof x === 'string')) : typeof v !== 'boolean') { bad.push(`"${k}" must be ${list ? 'a list of words' : 'true or false'}`); continue; }
+    if (cfg.groups && k in cfg.groups) console.log(`Note: "${k}" is set in both data/switches.json and site.config.json. The switches file wins: take it out of site.config.json.`);
+    if (cfg.groups) cfg.groups[k] = v;
+  }
+  if (bad.length) { console.error(`\ndata/switches.json: ${bad.join('; ')}\n`); process.exit(1); }
+}
+// Each switch as the build sees it now (what the published site does), for the switches page.
+const switchOn = s => { const v = cfg.groups ? cfg.groups[s.key] : undefined; return s.item ? Array.isArray(v) && v.includes(s.item) : v === true; };
 const schools = readJson('data/schools.json');
 const programs = readJson('data/programs.json');
 const reviews = fs.existsSync(path.join(ROOT, 'data/reviews.json')) ? readJson('data/reviews.json') : [];
@@ -4637,7 +4672,7 @@ ${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links wa
   <?php if ($declined) { ?><h2>Declined or taken away (<?php echo count($declined); ?>)</h2>
   <ul><?php foreach ($declined as $c) { ?><li>${e('$name($c["listing"])')}: ${e('$c["first"] . " " . $c["last"]')} &lt;${e('$c["email"]')}&gt; ${form('$c["id"]', act('claim_ok', 'Let it stand after all'))}</li><?php } ?></ul><?php } ?>
 <?php } ?>
-  <p><a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
+  <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
 </div>`;
   const page = layout({ title: 'Claims and proposed changes', description: 'Claims on listings and the changes program managers have proposed.', pathName: 'edit/claims/', depth: 2, current: null, hero, body, noindex: true, quiet: true });
   const names = JSON.stringify(Object.fromEntries(Object.entries(claimListings()).map(([k, v]) => [k, v.n]))).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -5688,7 +5723,7 @@ function editStatsPhp() {
   <?php } ?>
   <p class="hint">“Ever” counts everything since accounts began, including accounts and groups that were later deleted. Sign-ins by method and profile saves have been counted since October 6, 2026. Days are Philadelphia days, and “last 7 days” includes today.</p>
 <?php } ?>
-  <p>${PICKUP_ASKS ? '<a class="btn" href="../requests/">Families asking</a> ' : ''}<a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
+  <p><a class="btn" href="../home/">Admin home</a> ${PICKUP_ASKS ? '<a class="btn" href="../requests/">Families asking</a> ' : ''}<a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
 </div>`;
   const page = layout({ title: 'Site numbers', description: 'Counts of accounts, shared weeks and groups.', pathName: 'edit/stats/', depth: 2, current: null, hero, body, noindex: true, quiet: true });
   const names = JSON.stringify(Object.fromEntries(schools.map(s => [s.id, s.shortName]))).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -5814,7 +5849,7 @@ function editRequestsPhp() {
   <?php } ?>
   <p class="hint" data-copy-said aria-live="polite"></p>
 <?php } ?>
-  <p><a class="btn" href="../stats/">Site numbers</a> <a class="btn" href="../">Back to editing</a></p>
+  <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../stats/">Site numbers</a> <a class="btn" href="../">Back to editing</a></p>
 </div>
 <script>
 document.addEventListener('click', function (e) {
@@ -6034,7 +6069,7 @@ $CITY = json_decode('${city}', true);`;
   <?php if ($closed) { ?><details><summary>Settled recently (<?php echo count($closed); ?>)</summary>
   <?php foreach ($closed as $x) { ?>${item('$x', 'closed')}<?php } ?>
   </details><?php } ?>
-  <p><a class="btn" href="../">Back to editing</a> <a class="btn" href="../claims/">Claims and proposed changes</a></p>
+  <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../">Back to editing</a> <a class="btn" href="../claims/">Claims and proposed changes</a></p>
 </div>`;
   const page = layout({ title: 'The research runs’ queue', description: 'What is waiting for the research runs.', pathName: 'edit/queue/', depth: 2, current: null, hero, body, noindex: true, quiet: true });
   return logic + '\n' + page;
@@ -6047,9 +6082,10 @@ $CITY = json_decode('${city}', true);`;
 const GATE_CFG = readJson('scripts/gate.config.json');
 const AP_CONF = { branches: GATE_CFG.branches, authors: GATE_CFG.authors, allow: GATE_CFG.allow, evidenceDir: GATE_CFG.evidenceDir };
 const autopilotPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/autopilot.php'), 'utf8');
-function editAutopilotPage(file, { title, description, pathName }) {
+// extra: more of the page's own config (the switches pages: the switches as this build sees them).
+function editAutopilotPage(file, { title, description, pathName, extra = '', need = ['/*AUTOPILOT*/'] }) {
   const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
-  for (const m of ['/*CONFIG*/', '/*AUTH*/', '/*GH*/', '/*AUTOPILOT*/', '\n/*HERO*/\n', '\n/*BODY*/\n']) if (!src.includes(m)) throw new Error(file + ' has lost its ' + m.trim() + ' marker');
+  for (const m of ['/*CONFIG*/', '/*AUTH*/', '/*GH*/', ...need, '\n/*HERO*/\n', '\n/*BODY*/\n']) if (!src.includes(m)) throw new Error(file + ' has lost its ' + m.trim() + ' marker');
   const [logic, rest] = src.split('\n/*HERO*/\n');
   const [hero, body] = rest.split('\n/*BODY*/\n');
   const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -6061,12 +6097,24 @@ $SITE_URL = ${JSON.stringify(cfg.siteUrl)};
 $REPO = ${JSON.stringify(/^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '')};
 $AP = json_decode('${php(AP_CONF)}', true);
 $LABELS = json_decode('${php(labels)}', true);
-$SCHOOLS = json_decode('${php(Object.fromEntries(schools.map(s => [s.id, s.shortName])))}', true);`;
+$SCHOOLS = json_decode('${php(Object.fromEntries(schools.map(s => [s.id, s.shortName])))}', true);${extra ? '\n' + extra : ''}`;
   const page = layout({ title, description, pathName, depth: 2, current: null, hero, body: body.split('<!--CLAIM-WHY-->').join(claimWhyOptions()), noindex: true, quiet: true });
   return logic.replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
 }
 const editNeedsPhp = () => editAutopilotPage('src/server/edit-needs.php', { title: 'Needs you', description: 'Everything waiting for the owner’s say.', pathName: 'edit/needs/' });
 const editAutopilotPhp = () => editAutopilotPage('src/server/edit-autopilot.php', { title: 'What the autopilot merged', description: 'Every merge the autopilot made, with Undo.', pathName: 'edit/autopilot/' });
+// The switches (data/switches.json) as this build turned them, for the switches page and the admin home. "live" is
+// what the published site does; the switches page compares it with main to say a change is on its way.
+const switchesConfig = () => {
+  const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const about = typeof SWITCH_FILE.about === 'string' && SWITCH_FILE.about ? SWITCH_FILE.about : 'Feature switches, turned on and off from /edit/switches/. See docs/setup.md, "Switches".';
+  return `$SWITCHES = json_decode('${php(SWITCHES.map(s => ({ ...s, live: switchOn(s) })))}', true);
+$ASKS_ON = ${PICKUP_ASKS ? 'true' : 'false'};
+const SW_FILE = 'data/switches.json';
+const SW_ABOUT = '${about.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}';`;
+};
+const editSwitchesPhp = () => editAutopilotPage('src/server/edit-switches.php', { title: 'Switches', description: 'Turn the site’s features on and off.', pathName: 'edit/switches/', extra: switchesConfig(), need: [] });
+const editHomePhp = () => editAutopilotPage('src/server/edit-home.php', { title: 'Admin home', description: 'Every page the owner keeps the site with, and what’s waiting.', pathName: 'edit/home/', extra: switchesConfig() });
 
 // ---------- summer camps: one page, built from data/camps.json ----------
 // Each camp carries the summer its details describe ("season"). Until a camp posts next summer, last summer's weeks,
@@ -7569,6 +7617,8 @@ if (GATED && GROUPS) write('edit/claims/index.php', editClaimsPhp());
 if (GATED) write('edit/queue/index.php', editQueuePhp());
 if (GATED && GROUPS) write('edit/needs/index.php', editNeedsPhp());
 if (GATED && GROUPS) write('edit/autopilot/index.php', editAutopilotPhp());
+if (GATED && GROUPS) write('edit/switches/index.php', editSwitchesPhp());
+if (GATED && GROUPS) write('edit/home/index.php', editHomePhp());
 const notFound = notFoundPage();   // always rendered, so its copy is known to the editor
 write('assets/site.css', fs.readFileSync(path.join(ROOT, 'src/site.css')));
 // The typefaces, served from this site (the @font-face rules are at the top of site.css), with their licenses.

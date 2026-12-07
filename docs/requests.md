@@ -7,14 +7,16 @@ school in one tap. The program's managers see how many families asked, school by
 adds the school, or answers, the family is told once. Asks at a listing nobody has claimed wait for Josh on
 `/edit/requests/`, so they can go into the outreach sheet.
 
-- **Turning it on.** `"requests": ["pickup"]` under `"groups"` in `site.config.json`. Leave it out (the default) and
+- **Turning it on.** "Asks for pickup" on `/edit/switches/` (see "Switches" in `docs/setup.md`), which keeps
+  `"requests": ["pickup"]` in `data/switches.json`. Off (`pickup` not in the list, or no `"requests"` anywhere), and
   nothing about asks is built: no button, no row on the profile, no "Families asking" for managers, and every route below
   answers `off`. `"requestRules"` holds the numbers, each a whole number of 1 or more (the build stops on anything
   else): `open` (12), the most asks one household can have waiting; `tell` (3), the count at one school that sends a
   listing's managers one email; `others` (3), how many other households must have asked before an asker sees "You and 3
   other families have asked"; `spaceDays` (14), kept for Part 3. A kind the build doesn't know yet (`"spot"`, say) is left
-  off with a `Note:`. `"firstFollow": true` turns on the new account's dates screen (below). The tests run with both on
-  (`tests/lib/harness.mjs`); `34-build-requests.mjs` builds a copy with both taken out. Both have been on in the live
+  off with a `Note:`. `"firstFollow": true` turns on the new account's dates screen (below), "The new account's dates
+  screen" on `/edit/switches/`. `"requestRules"` stays under `"groups"` in `site.config.json`. The tests run with both on
+  (`tests/lib/harness.mjs`); `34-build-requests.mjs` builds a copy with both off. Both have been on in the live
   settings since December 6, 2026.
 - **What it costs.** No new service. The emails to families go through Postmark, a few a day at most at today's size.
   Nothing new goes through Klaviyo.

@@ -1564,7 +1564,8 @@ document.addEventListener('click', function (e) {
     var m = document.createElement('details'), sm = document.createElement('summary'), ul = document.createElement('ul');
     m.className = 'menu admin-menu' + (/\/edit\//.test(location.pathname) ? ' here' : ''); m.id = 'admin-menu';
     sm.textContent = 'Admin'; m.appendChild(sm);
-    [['Site numbers', 'edit/stats/'], ['Claims and changes', 'edit/claims/'], ['Edit the site’s wording', 'edit/']].forEach(function (x) {
+    // every page the owner keeps the site with, in the order the admin home lists them
+    [['Admin home', 'edit/home/'], ['Needs you', 'edit/needs/'], ['Site numbers', 'edit/stats/'], ['Switches', 'edit/switches/'], ['Claims and changes', 'edit/claims/'], ['Families asking', 'edit/requests/'], ['The queue', 'edit/queue/'], ['What the autopilot merged', 'edit/autopilot/'], ['Edit the site’s wording', 'edit/'], ['The site’s emails', 'edit/emails/']].forEach(function (x) {
       var li = document.createElement('li'), a = document.createElement('a');
       a.textContent = x[0]; a.href = root + x[1];
       if (location.pathname.replace(/index\.html$/, '').slice(-x[1].length - 1) === '/' + x[1]) a.setAttribute('aria-current', 'page');

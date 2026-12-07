@@ -199,6 +199,8 @@ export async function startStandin() {
           if ((m = /^issues\/(\d+)\/comments$/.exec(rest)) && req.method === 'GET') return json(200, repo.comments[m[1]] || []);
           if (rest === 'issues' && req.method === 'GET') return json(200, repo.issues);
           if (rest === 'actions/workflows/publish.yml/runs' && req.method === 'GET') return json(200, { total_count: repo.runs.length, workflow_runs: repo.runs });
+          // The history of a file on main, newest first, as GET /commits?path= gives it (the switches page lists it).
+          if (rest === 'commits' && req.method === 'GET') { const p = u.searchParams.get('path'); return json(200, repo.commits.filter(c => (!p || c.path === p) && (c.branch || 'main') === 'main').slice().reverse().slice(0, +(u.searchParams.get('per_page') || 30)).map(c => ({ sha: gid(), html_url: 'https://github.test/commit', commit: { message: c.message, committer: { date: c.at || stamp() } } }))); }
           if ((m = /^contents\/(.+)$/.exec(rest))) {
             const p = decodeURIComponent(m[1]);
             if (req.method === 'GET') {
@@ -241,11 +243,13 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   // mailbox, answers and copies included. Each switch's off side is tested on its own (test_people, test_outreach).
   cfg.mail = { ...(cfg.mail || {}), people: 'site', outreach: 'on' };
   cfg.ownerNotes = { ...(cfg.ownerNotes || {}), answerCopies: 'on' };
-  // Asks for pickup and the new account's dates screen (Phase 14, Part 1), and the sign-up calendar (Part 2), are built
-  // switched off; the tests run them on. The builds with them off are tested on their own (34-build-requests.mjs,
-  // 37-build-signup-dates.mjs).
-  cfg.groups = { ...(cfg.groups || {}), requests: ['pickup'], firstFollow: true, signupDates: true };
   fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + '\n');
+  // The switches (data/switches.json, turned from /edit/switches/): the tests run every one on, whatever the live site
+  // has: asks for pickup and the new account's dates screen (Phase 14, Part 1) and the sign-up calendar (Part 2). The
+  // builds with them off are tested on their own (34-build-requests.mjs, 37-build-signup-dates.mjs).
+  const swFile = path.join(copy, 'data/switches.json');
+  const sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true }, null, 2) + '\n');
   log(`building for ${TODAY} …`);
   const out = execFileSync('node', ['build.mjs'], { cwd: copy, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
   fs.renameSync(path.join(copy, 'dist'), pub);

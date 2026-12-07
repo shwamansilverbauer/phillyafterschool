@@ -34,8 +34,10 @@ function buildWith(on, change = () => {}) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pas-dates-'));
   for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
   const cfg = JSON.parse(fs.readFileSync(path.join(work, 'site.config.json'), 'utf8'));
-  if (on) cfg.groups.signupDates = true; else delete cfg.groups.signupDates;
+  delete cfg.groups.signupDates;
   fs.writeFileSync(path.join(work, 'site.config.json'), JSON.stringify(cfg, null, 2));
+  const swFile = path.join(work, 'data/switches.json'), sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, signupDates: on }, null, 2));   // the switch, as /edit/switches/ turns it
   const f = fixtures();
   const p = f.programs.find(x => x.id === f.p.id); p.register.dates = FIXTURE.map(d => ({ ...d }));
   const c = f.campsFile.camps.find(x => x.id === f.c.id); c.dates = [{ ...CAMP_DATE }];

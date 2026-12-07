@@ -211,7 +211,7 @@ The pieces:
   same day, one email never carries two entries for the same date, and a "tomorrow" reminder that missed its
   morning is not sent late. Someone who starts following in between gets the date in their welcome email and
   then the reminders.
-- **Worded by kind** (Phase 14, Part 2, with `"signupDates": true`). A date's `kind` (`open`, `early`, `aid`,
+- **Worded by kind** (Phase 14, Part 2, with the sign-up calendar switched on at `/edit/switches/`). A date's `kind` (`open`, `early`, `aid`,
   `last`; see `register.dates` in `docs/listings.md`) changes the words, never the timing. Each of its entries in
   the feed carries `dateKind` and `say`, the words for it: "sign-ups open at {name}", "last day for the early price
   at {name}", "aid applications due at {name}", "last day to enroll at {name}". The email's subject leads with them
