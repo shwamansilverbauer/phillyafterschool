@@ -358,5 +358,11 @@
     "how": "person",
     "why": "PAL’s site answers HTTP 403 to the gate’s reader (a plain fetch on 2026-12-06 got the page), and its robots.txt asks for a minute between requests, so its locations page is read by a person.",
     "seen": "2026-12-06"
+  },
+  {
+    "match": "schoolofrock.com/locations/philadelphia/music-camps",
+    "how": "browser",
+    "why": "The camp list is drawn by JavaScript: a plain fetch on 2026-12-07 got the page with no 2027 camps, while a browser showed eight with dates and ages.",
+    "seen": "2026-12-07"
   }
 ]

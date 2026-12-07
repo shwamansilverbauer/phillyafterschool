@@ -1,0 +1,448 @@
+{
+  "run": "camps-2026-12-07",
+  "items": [
+    {
+      "item": "camp:school-of-rock-philadelphia",
+      "kind": "update",
+      "listing": "c:school-of-rock-philadelphia",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "June 2027 July 2027 August 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "One-week themed camps through the summer",
+          "new": "June 14 to August 20, 2027: eight one-week themed camps, starting June 14, June 21, June 28, July 12, July 26, August 2, August 9 and August 16",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUN 14 - JUN 18, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "One-week themed camps through the summer",
+          "new": "June 14 to August 20, 2027: eight one-week themed camps, starting June 14, June 21, June 28, July 12, July 26, August 2, August 9 and August 16",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUN 21 - JUN 25, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "One-week themed camps through the summer",
+          "new": "June 14 to August 20, 2027: eight one-week themed camps, starting June 14, June 21, June 28, July 12, July 26, August 2, August 9 and August 16",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUN 28 - JUL 2, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "One-week themed camps through the summer",
+          "new": "June 14 to August 20, 2027: eight one-week themed camps, starting June 14, June 21, June 28, July 12, July 26, August 2, August 9 and August 16",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUL 12 - JUL 16, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "One-week themed camps through the summer",
+          "new": "June 14 to August 20, 2027: eight one-week themed camps, starting June 14, June 21, June 28, July 12, July 26, August 2, August 9 and August 16",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUL 26 - JUL 30, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "One-week themed camps through the summer",
+          "new": "June 14 to August 20, 2027: eight one-week themed camps, starting June 14, June 21, June 28, July 12, July 26, August 2, August 9 and August 16",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "AUG 2 - AUG 6, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "One-week themed camps through the summer",
+          "new": "June 14 to August 20, 2027: eight one-week themed camps, starting June 14, June 21, June 28, July 12, July 26, August 2, August 9 and August 16",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "AUG 9 - AUG 13, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "One-week themed camps through the summer",
+          "new": "June 14 to August 20, 2027: eight one-week themed camps, starting June 14, June 21, June 28, July 12, July 26, August 2, August 9 and August 16",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "AUG 16 - AUG 20, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": "$559 for a one-week camp",
+          "new": "$569 for a one-week camp",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps/green-day-vs-weezer-camp-june-14-2027",
+          "quote": "GREEN DAY VS. WEEZER CAMP JUN 14 - JUN 18, 2027 | 9:00AM - 3:00PM $569",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": 559,
+          "new": 569,
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps/green-day-vs-weezer-camp-june-14-2027",
+          "quote": "GREEN DAY VS. WEEZER CAMP JUN 14 - JUN 18, 2027 | 9:00AM - 3:00PM $569",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": "No camps were listed on the page when we checked on November 1, 2026. We read one 2026 camp’s page for the price and hours; other weeks may differ.",
+          "new": "Ages differ by camp: some are for ages 7–18, Rock 101 for 7–12, others for 10–18 or 8–18. We read two 2027 camps’ pages for the price; other weeks may differ.",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps/rock-101-camp-july-26-2027",
+          "quote": "ROCK 101 CAMP JUL 26 - JUL 30, 2027 | 9:00AM - 3:00PM $569 ENROLL CAMP DETAILS Ages: 7-12",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": "No camps were listed on the page when we checked on November 1, 2026. We read one 2026 camp’s page for the price and hours; other weeks may differ.",
+          "new": "Ages differ by camp: some are for ages 7–18, Rock 101 for 7–12, others for 10–18 or 8–18. We read two 2027 camps’ pages for the price; other weeks may differ.",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUL 12 - JUL 16, 2027 | 9:00AM - 3:00PM Ages: 10-18",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "No camps were listed on the page when we checked on November 1, 2026. We read one 2026 camp’s page for the price and hours; other weeks may differ.",
+          "new": "Ages differ by camp: some are for ages 7–18, Rock 101 for 7–12, others for 10–18 or 8–18. We read two 2027 camps’ pages for the price; other weeks may differ.",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "AUG 16 - AUG 20, 2027 | 9:00AM - 3:00PM Ages: 8-18",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "No camps were listed on the page when we checked on November 1, 2026. We read one 2026 camp’s page for the price and hours; other weeks may differ.",
+          "new": "Ages differ by camp: some are for ages 7–18, Rock 101 for 7–12, others for 10–18 or 8–18. We read two 2027 camps’ pages for the price; other weeks may differ.",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUN 14 - JUN 18, 2027 | 9:00AM - 3:00PM Ages: 7-18",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "No camps were listed on the page when we checked on November 1, 2026. We read one 2026 camp’s page for the price and hours; other weeks may differ.",
+          "new": "Ages differ by camp: some are for ages 7–18, Rock 101 for 7–12, others for 10–18 or 8–18. We read two 2027 camps’ pages for the price; other weeks may differ.",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "June 2027 July 2027 August 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-16"
+            ],
+            [
+              "2027-07-26",
+              "2027-08-20"
+            ]
+          ],
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUN 14 - JUN 18, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-16"
+            ],
+            [
+              "2027-07-26",
+              "2027-08-20"
+            ]
+          ],
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUN 21 - JUN 25, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-16"
+            ],
+            [
+              "2027-07-26",
+              "2027-08-20"
+            ]
+          ],
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUN 28 - JUL 2, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-16"
+            ],
+            [
+              "2027-07-26",
+              "2027-08-20"
+            ]
+          ],
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUL 12 - JUL 16, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-16"
+            ],
+            [
+              "2027-07-26",
+              "2027-08-20"
+            ]
+          ],
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "JUL 26 - JUL 30, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-16"
+            ],
+            [
+              "2027-07-26",
+              "2027-08-20"
+            ]
+          ],
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "AUG 2 - AUG 6, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-16"
+            ],
+            [
+              "2027-07-26",
+              "2027-08-20"
+            ]
+          ],
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "AUG 9 - AUG 13, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-16"
+            ],
+            [
+              "2027-07-26",
+              "2027-08-20"
+            ]
+          ],
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "AUG 16 - AUG 20, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-07].date",
+          "old": null,
+          "new": "2026-12-07",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps/green-day-vs-weezer-camp-june-14-2027",
+          "quote": "GREEN DAY VS. WEEZER CAMP JUN 14 - JUN 18, 2027 | 9:00AM - 3:00PM $569",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-07].text",
+          "old": null,
+          "new": "Summer 2027 prices are posted: $569 a week.",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps/green-day-vs-weezer-camp-june-14-2027",
+          "quote": "GREEN DAY VS. WEEZER CAMP JUN 14 - JUN 18, 2027 | 9:00AM - 3:00PM $569",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-07].text",
+          "old": null,
+          "new": "Summer 2027 prices are posted: $569 a week.",
+          "source": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+          "quote": "June 2027 July 2027 August 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:flipout-camp",
+      "kind": "update",
+      "listing": "c:flipout-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "signup",
+          "old": "Sign-ups open January 1, 2027. $25 off for registering before March 1, and 10% off for siblings.",
+          "new": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings.",
+          "source": "https://www.flipoutproductions.com/summer-camp",
+          "quote": "Registration opens January 1st, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "Sign-ups open January 1, 2027. $25 off for registering before March 1, and 10% off for siblings.",
+          "new": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings.",
+          "source": "https://www.flipoutproductions.com/summer-camp",
+          "quote": "Save $25 when you register before March 1st! Registering for siblings? Take advantage of our 10% off sibling discount.",
+          "read": "2026-12-07",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:makom-community-camp",
+      "kind": "update",
+      "listing": "c:makom-community-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "weeks",
+          "old": "June 14 to 18, 2027",
+          "new": "June 14 to 18, 2027, and an August week, the week before the School District’s first day of school (its dates aren’t posted)",
+          "source": "https://makomcommunity.org/schools-out-camp/",
+          "quote": "Summer Break Camp: Monday, June 14 – Friday, June 18 ($550), August Camp will be the week prior to the School District of Philadelphia’s first day of school ($550)",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": "The summer week’s price isn’t posted yet. School’s Out Camp days are $90 ($100 booked in the last week), and the spring break week is $500.",
+          "new": "School’s Out Camp days are $90 ($100 booked in the last week), the spring break week is $500, and each summer week is $550 (the June week and the August week).",
+          "source": "https://makomcommunity.org/schools-out-camp/",
+          "quote": "Summer Break Camp: Monday, June 14 – Friday, June 18 ($550), August Camp will be the week prior to the School District of Philadelphia’s first day of school ($550)",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 550,
+          "source": "https://makomcommunity.org/schools-out-camp/",
+          "quote": "Summer Break Camp: Monday, June 14 – Friday, June 18 ($550), August Camp will be the week prior to the School District of Philadelphia’s first day of school ($550)",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-07].date",
+          "old": null,
+          "new": "2026-12-07",
+          "source": "https://makomcommunity.org/schools-out-camp/",
+          "quote": "Summer Break Camp: Monday, June 14 – Friday, June 18 ($550), August Camp will be the week prior to the School District of Philadelphia’s first day of school ($550)",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-07].text",
+          "old": null,
+          "new": "Summer 2027 prices are posted: $550 a week.",
+          "source": "https://makomcommunity.org/schools-out-camp/",
+          "quote": "Summer Break Camp: Monday, June 14 – Friday, June 18 ($550), August Camp will be the week prior to the School District of Philadelphia’s first day of school ($550)",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-07].text",
+          "old": null,
+          "new": "Summer 2027 prices are posted: $550 a week.",
+          "source": "https://makomcommunity.org/schools-out-camp/",
+          "quote": "2026 -2027 SCHOOL’S OUT PROGRAMS",
+          "read": "2026-12-07",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
