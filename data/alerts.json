@@ -476,6 +476,14 @@
     {
       "id": "cooke",
       "name": "Cooke"
+    },
+    {
+      "id": "tilden",
+      "name": "Tilden"
+    },
+    {
+      "id": "ad-prima-overbrook",
+      "name": "Ad Prima Overbrook"
     }
   ],
   "programs": [
@@ -2858,6 +2866,27 @@
       "parts": [
         "after"
       ]
+    },
+    {
+      "id": "pal-tilden",
+      "name": "PAL Center at Tilden",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "tilden-clubs",
+      "name": "School clubs and teams at Tilden",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "ad-prima-overbrook-clubs",
+      "name": "School clubs and teams at Ad Prima Overbrook",
+      "parts": [
+        "after"
+      ]
     }
   ],
   "camps": [
@@ -3136,6 +3165,23 @@
       "button": "See the page"
     },
     {
+      "id": "added-ad-prima-overbrook",
+      "kind": "added",
+      "date": "2026-12-06",
+      "sendOn": "2026-12-06",
+      "expires": "2026-12-08",
+      "schools": [],
+      "programs": [],
+      "waiting": [
+        "ad-prima-charter-school"
+      ],
+      "when": "New",
+      "title": "Ad Prima Overbrook now has a page",
+      "text": "You asked to be told. 2 programs are listed for Ad Prima Overbrook so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/ad-prima-overbrook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
+    },
+    {
       "id": "added-cooke",
       "kind": "added",
       "date": "2026-12-06",
@@ -3150,6 +3196,23 @@
       "title": "Cooke now has a page",
       "text": "You asked to be told. 2 programs are listed for Cooke so far: the ones at the school, the ones that pick up from it and the ones close by.",
       "url": "https://phillyafterschool.org/cooke/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
+    },
+    {
+      "id": "added-tilden",
+      "kind": "added",
+      "date": "2026-12-06",
+      "sendOn": "2026-12-06",
+      "expires": "2026-12-08",
+      "schools": [],
+      "programs": [],
+      "waiting": [
+        "william-t-tilden-school"
+      ],
+      "when": "New",
+      "title": "Tilden now has a page",
+      "text": "You asked to be told. 2 programs are listed for Tilden so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/tilden/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the page"
     },
     {
@@ -4498,7 +4561,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Wednesday, December 23 to Friday, January 1",
       "title": "No school: Winter recess",
@@ -4520,6 +4584,21 @@
       "text": "From Ad Prima’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
       "url": "https://phillyafterschool.org/ad-prima/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Ad Prima’s week"
+    },
+    {
+      "id": "off-ad-prima-overbrook-2026-12-23",
+      "kind": "dayoff",
+      "date": "2026-12-23",
+      "sendOn": "2026-12-13",
+      "schools": [
+        "ad-prima-overbrook"
+      ],
+      "programs": [],
+      "when": "Wednesday, December 23 to Friday, January 1",
+      "title": "No school at Ad Prima Overbrook: Winter recess and New Year’s Day",
+      "text": "From Ad Prima Overbrook’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
+      "url": "https://phillyafterschool.org/ad-prima-overbrook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ad Prima Overbrook’s week"
     },
     {
       "id": "off-esperanza-elementary-2026-12-23",
@@ -4762,6 +4841,38 @@
       "first": "Wednesday: no school, Winter recess and New Year’s Day; Thursday: no school, Winter recess and New Year’s Day",
       "url": "https://phillyafterschool.org/ad-prima/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Ad Prima’s week"
+    },
+    {
+      "id": "week-ad-prima-overbrook-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "ad-prima-overbrook"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Ad Prima Overbrook",
+      "text": "Wednesday: No school: Winter recess and New Year’s Day. Thursday: No school: Winter recess and New Year’s Day. Friday: No school: Winter recess and New Year’s Day.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess and New Year’s Day"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess and New Year’s Day"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess and New Year’s Day"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess and New Year’s Day; Thursday: no school, Winter recess and New Year’s Day",
+      "url": "https://phillyafterschool.org/ad-prima-overbrook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ad Prima Overbrook’s week"
     },
     {
       "id": "week-adaire-2026-12-21",
@@ -8392,6 +8503,38 @@
       "button": "See Tacony Academy’s week"
     },
     {
+      "id": "week-tilden-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "tilden"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Tilden",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/tilden/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Tilden’s week"
+    },
+    {
       "id": "week-vare-washington-2026-12-21",
       "kind": "week",
       "date": "2026-12-25",
@@ -9133,7 +9276,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Friday, January 15",
       "title": "No school: Staff professional development",
@@ -9354,7 +9498,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Monday, January 18",
       "title": "No school: Dr. Martin Luther King Jr. Day",
@@ -9376,6 +9521,21 @@
       "text": "From Ad Prima’s own calendar. 7 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/ad-prima/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Ad Prima’s week"
+    },
+    {
+      "id": "off-ad-prima-overbrook-2027-01-18",
+      "kind": "dayoff",
+      "date": "2027-01-18",
+      "sendOn": "2027-01-03",
+      "schools": [
+        "ad-prima-overbrook"
+      ],
+      "programs": [],
+      "when": "Monday, January 18",
+      "title": "No school at Ad Prima Overbrook: Dr. Martin Luther King Jr. Day",
+      "text": "From Ad Prima Overbrook’s own calendar. 7 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/ad-prima-overbrook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ad Prima Overbrook’s week"
     },
     {
       "id": "off-belmont-academy-2027-01-18",
@@ -10191,7 +10351,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Friday, January 29",
       "title": "No school: Report card conferences",
@@ -10587,7 +10748,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Friday, February 12",
       "title": "No school: Staff professional development",
@@ -10872,7 +11034,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Monday, February 15",
       "title": "No school: Presidents’ Day",
@@ -10894,6 +11057,21 @@
       "text": "From Ad Prima’s own calendar. 11 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village, PlayArts day camps, The Schuylkill Center for Environmental Education and Walnut Street Theatre School.",
       "url": "https://phillyafterschool.org/ad-prima/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Ad Prima’s week"
+    },
+    {
+      "id": "off-ad-prima-overbrook-2027-02-15",
+      "kind": "dayoff",
+      "date": "2027-02-15",
+      "sendOn": "2027-01-31",
+      "schools": [
+        "ad-prima-overbrook"
+      ],
+      "programs": [],
+      "when": "Monday, February 15",
+      "title": "No school at Ad Prima Overbrook: Presidents’ Day",
+      "text": "From Ad Prima Overbrook’s own calendar. 11 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village, PlayArts day camps, The Schuylkill Center for Environmental Education and Walnut Street Theatre School.",
+      "url": "https://phillyafterschool.org/ad-prima-overbrook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ad Prima Overbrook’s week"
     },
     {
       "id": "off-belmont-academy-2027-02-15",
@@ -11649,7 +11827,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Wednesday, March 10",
       "title": "No school: Eid al-Fitr",
@@ -11671,6 +11850,21 @@
       "text": "From Ad Prima’s own calendar. 10 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/ad-prima/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Ad Prima’s week"
+    },
+    {
+      "id": "off-ad-prima-overbrook-2027-03-10",
+      "kind": "dayoff",
+      "date": "2027-03-10",
+      "sendOn": "2027-02-28",
+      "schools": [
+        "ad-prima-overbrook"
+      ],
+      "programs": [],
+      "when": "Wednesday, March 10",
+      "title": "No school at Ad Prima Overbrook: Eid al-Fitr",
+      "text": "From Ad Prima Overbrook’s own calendar. 10 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/ad-prima-overbrook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ad Prima Overbrook’s week"
     },
     {
       "id": "off-belmont-academy-2027-03-10",
@@ -12236,7 +12430,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Monday, March 22 to Friday, March 26",
       "title": "No school: Spring recess and Good Friday",
@@ -12258,6 +12453,21 @@
       "text": "From Ad Prima’s own calendar. 11 listed programs have posted a camp: Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Movement Callowhill, Philadelphia Youth Basketball, Philly Art Center, Queen Village, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/ad-prima/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Ad Prima’s week"
+    },
+    {
+      "id": "off-ad-prima-overbrook-2027-03-22",
+      "kind": "dayoff",
+      "date": "2027-03-22",
+      "sendOn": "2027-03-07",
+      "schools": [
+        "ad-prima-overbrook"
+      ],
+      "programs": [],
+      "when": "Monday, March 22 to Friday, March 26",
+      "title": "No school at Ad Prima Overbrook: Spring recess and Good Friday",
+      "text": "From Ad Prima Overbrook’s own calendar. 11 listed programs have posted a camp: Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Movement Callowhill, Philadelphia Youth Basketball, Philly Art Center, Queen Village, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/ad-prima-overbrook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ad Prima Overbrook’s week"
     },
     {
       "id": "off-belmont-academy-2027-03-22",
@@ -12708,7 +12918,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Monday, March 29",
       "title": "No school: Staff professional development",
@@ -13152,7 +13363,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Friday, April 16",
       "title": "No school: Report card conferences",
@@ -13475,7 +13687,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Monday, May 17",
       "title": "No school: Eid al-Adha",
@@ -13863,7 +14076,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Tuesday, May 18",
       "title": "No school: Election Day",
@@ -14083,7 +14297,8 @@
         "green-woods",
         "new-foundations",
         "hostos",
-        "tacony"
+        "tacony",
+        "ad-prima-overbrook"
       ],
       "when": "Monday, May 31",
       "title": "No school: Memorial Day",
@@ -14105,6 +14320,21 @@
       "text": "From Ad Prima’s own calendar. One listed program has posted a camp: Elite Sports Factory.",
       "url": "https://phillyafterschool.org/ad-prima/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Ad Prima’s week"
+    },
+    {
+      "id": "off-ad-prima-overbrook-2027-05-31",
+      "kind": "dayoff",
+      "date": "2027-05-31",
+      "sendOn": "2027-05-16",
+      "schools": [
+        "ad-prima-overbrook"
+      ],
+      "programs": [],
+      "when": "Monday, May 31",
+      "title": "No school at Ad Prima Overbrook: Memorial Day",
+      "text": "From Ad Prima Overbrook’s own calendar. One listed program has posted a camp: Elite Sports Factory.",
+      "url": "https://phillyafterschool.org/ad-prima-overbrook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ad Prima Overbrook’s week"
     },
     {
       "id": "off-belmont-academy-2027-05-31",

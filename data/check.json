@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 487,
+    "pages": 491,
     "pagesNeedingABrowser": 101,
-    "pagesNeedingAPerson": 26,
-    "links": 480,
+    "pagesNeedingAPerson": 27,
+    "links": 484,
     "pickupLinks": 137,
     "pickupOnAStoredList": 115,
     "pickupFromAThirdPartyList": 0,
@@ -3667,14 +3667,38 @@
       "checked": "2026-12-05"
     },
     {
+      "program": "ad-prima-overbrook-clubs",
+      "school": "ad-prima-overbrook",
+      "relation": "onsite",
+      "checked": "2026-12-06"
+    },
+    {
+      "program": "girls-on-the-run",
+      "school": "ad-prima-overbrook",
+      "relation": "onsite",
+      "checked": "2026-12-06"
+    },
+    {
       "program": "iac-cooke",
       "school": "cooke",
       "relation": "onsite",
       "checked": "2026-12-06"
     },
     {
+      "program": "pal-tilden",
+      "school": "tilden",
+      "relation": "onsite",
+      "checked": "2026-12-06"
+    },
+    {
       "program": "pyn-cooke",
       "school": "cooke",
+      "relation": "onsite",
+      "checked": "2026-12-06"
+    },
+    {
+      "program": "tilden-clubs",
+      "school": "tilden",
       "relation": "onsite",
       "checked": "2026-12-06"
     }
@@ -4204,6 +4228,15 @@
       "lists": []
     },
     {
+      "url": "https://4.files.edl.io/8f32/11/02/26/164717-ab696f9f-9da2-4fbc-956e-338c920df689.pdf",
+      "how": "fetch",
+      "programs": [
+        "girls-on-the-run",
+        "ad-prima-overbrook-clubs"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://afterschoolallstars.org/",
       "how": "fetch",
       "programs": [
@@ -4646,6 +4679,15 @@
       "lists": []
     },
     {
+      "url": "https://tilden.philasd.org/",
+      "how": "fetch",
+      "programs": [
+        "pal-tilden",
+        "tilden-clubs"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://tmpeirce.philasd.org/",
       "how": "fetch",
       "programs": [
@@ -4669,6 +4711,24 @@
       "programs": [
         "vare-washington-edey",
         "vare-washington-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.adprimacharterschools.org/",
+      "how": "fetch",
+      "programs": [
+        "ad-prima-clubs",
+        "ad-prima-overbrook-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
+      "how": "fetch",
+      "programs": [
+        "ad-prima-clubs",
+        "ad-prima-overbrook-clubs"
       ],
       "lists": []
     },
@@ -6112,6 +6172,15 @@
       "lists": []
     },
     {
+      "url": "https://phillypal.org/locations/",
+      "how": "person",
+      "why": "PAL’s site answers HTTP 403 to the gate’s reader (a plain fetch on 2026-12-06 got the page), and its robots.txt asks for a minute between requests, so its locations page is read by a person.",
+      "programs": [
+        "pal-tilden"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://phillyyouthbasketball.leagueapps.com/classes/5096846-2026-27-sy-pyb-school-closure-holiday-clinics-grades-k-9",
       "how": "browser",
       "why": "A JavaScript app: a plain fetch returns only 'LeagueApps Member Portal', so PYB’s clinic prices were not read.",
@@ -6432,22 +6501,6 @@
       "how": "fetch",
       "programs": [
         "wes-willard"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://www.adprimacharterschools.org/",
-      "how": "fetch",
-      "programs": [
-        "ad-prima-clubs"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://www.adprimacharterschools.org/apps/pages/index.jsp?uREC_ID=1737661&type=d&pREC_ID=2420497",
-      "how": "fetch",
-      "programs": [
-        "ad-prima-clubs"
       ],
       "lists": []
     },
@@ -7170,6 +7223,14 @@
       "how": "fetch",
       "programs": [
         "vare-washington-edey"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phila.gov/2026-11-18-free-after-school-and-evening-options-for-philadelphia-students/",
+      "how": "fetch",
+      "programs": [
+        "pal-tilden"
       ],
       "lists": []
     },
