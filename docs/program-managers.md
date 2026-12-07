@@ -22,7 +22,7 @@ clicks to its website, times it was put on a family's plan, and people who asked
   asked whether the program picks up from their school, school by school ("Pickup from Nebinger: 4 families."), never
   who, with three answers: "We pick up there now" (the listing's own pickup schools field, on the Update tab), "We're
   looking into it" and "Not this year". The families are told what it answers. Counts are free for every claimed
-  listing; a premium listing also sees which weekdays were asked for, and the months. A tile counts "families asked
+  listing; a premium listing also sees them month by month. A tile counts "families asked
   about pickup" in the 30 days.
 - The preview copy counts nothing.
 

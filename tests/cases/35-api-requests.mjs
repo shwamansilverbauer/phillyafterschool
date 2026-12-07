@@ -20,7 +20,8 @@ test('an ask: one tap, once for a household, shared with a co-parent, never for 
   await pat.fails('POST', 'request_add', pickup('c:' + camps().camps[0].id, s1), 'listing');
   await pat.fails('POST', 'request_add', pickup('p:no-such-program', s1), 'listing');
   await pat.fails('POST', 'request_add', { kind: 'spot', listing: L, school: s1 }, 'off', 403);
-  // Weekdays from the list only, kept in weekday order; anything else is dropped.
+  // The page no longer offers days (a program that picks up from a school picks up every day), but the server still
+  // keeps weekdays from the list if they're sent, in weekday order, and drops anything else.
   const r = await pat.okay('POST', 'request_add', pickup(L, s1, ['wed', 'mon', 'sat', 'x']));
   eq(r.request.listing, L); eq(r.request.school, s1); eq(r.request.sn, name(s1)); deepEq(r.request.days, ['mon', 'wed']);
   eq(r.request.state, 'open'); eq(r.request.others, 0, 'nobody else has asked'); eq(r.request.served, false);
@@ -67,7 +68,7 @@ test('the limit on open asks, the count beside other families once there are eno
   eq(ctx.site.sql(`SELECT COUNT(*) AS n FROM requests WHERE home = ${id} OR user_id = ${id}`)[0].n, 0);
 });
 
-test('the program’s managers see a count by school, the days only on a premium listing, and the asks in their numbers; never who', async (ctx) => {
+test('the program’s managers see a count by school, premium or not, and the asks in their numbers; never who', async (ctx) => {
   const t = Date.now().toString(36);
   const [s1, s2] = S.slice(40, 42);
   const prem = await holder(ctx, L, `mgrreq${t}@phillyafterschool.org`);
@@ -79,12 +80,12 @@ test('the program’s managers see a count by school, the days only on a premium
   const mine = (await prem.okay('GET', 'claims')).claims.find(c => c.listing === L);
   const row = mine.requests.find(r => r.school === s1);
   ok(row, 'the school is listed'); eq(row.n, 2); eq(row.sn, name(s1)); eq(row.kind, 'pickup');
-  deepEq(row.days, { mon: 1, wed: 1, any: 1 }, 'a premium listing sees the days asked for');
+  eq(row.days, undefined, 'no days: a program that picks up from a school picks up every day');
   ok(!mine.requests.some(r => r.school === 'nebinger'), 'never a school it already serves');
   excludes(JSON.stringify(mine.requests), a.email); excludes(JSON.stringify(mine.requests), 'Ana');
   ok(mine.stats.now.request >= 2, 'the asks are in the 30-day numbers');
   const fr = (await free.okay('GET', 'claims')).claims.find(c => c.listing === FREE).requests.find(r => r.school === s2);
-  eq(fr.n, 1); eq(fr.days, undefined, 'a listing that isn’t premium sees the count, not the days');
+  eq(fr.n, 1, 'a listing that isn’t premium sees the count too');
   // A page can't count one: "request" is the server's own.
   const before = (await prem.okay('GET', 'claims')).claims.find(c => c.listing === L).stats.now.request;
   await ctx.api().okay('POST', 'hit', { l: L, k: 'request' });

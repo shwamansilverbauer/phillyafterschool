@@ -23,18 +23,23 @@ adds the school, or answers, the family is told once. Asks at a listing nobody h
 
 - **Where.** On a program's page, in a band across the bottom of the spotlight, under the school labels (`askSlot()` in
   `build.mjs`, passed to `spotlight()` as its foot, with `id="ask-pickup"`). On a school's page, on the card of each program
-  listed as nearby that school (`card()`), for that school. Never on a camp-only listing, and never for a school the
-  program already picks up from or runs at: the slot carries those (`data-ask-serves`).
+  listed as nearby that school (`card()`), for that school. On the All programs page (`/programs/`), under the row of
+  each program listed as near the school saved on the device (`askRowSlot()`, after the row's link and never inside it,
+  with `data-ask-near`; the page carries one hidden `data-ask-host` element with what the accounts script needs). It
+  follows the school picked in the page's "Showing what works for" (`keepSchool()` tells the page, `pas-school`), and
+  hides with its row when a filter hides that. Never on a camp-only listing, and never for a school the program already
+  picks up from or runs at: the slot carries those (`data-ask-serves`).
 - **Which school.** The one saved on the device (`pas-my-school`). On a school's page it is that page's school, and the
   card's button hides for a family whose saved school is a different one. With no school saved, the program page's button
   reads "Ask for pickup from my school" and opens a list of the schools with a page (from `data/school-finder.json`);
   the school picked becomes the device's school too (`keepSchool()`).
-- **One tap.** "Ask for pickup from Nebinger", with optional weekday buttons under it ("Which days? Optional."). Then
-  "Asked on Dec 22 for pickup from Nebinger on Mondays.", "You and 3 other families have asked." once `others` is
+- **One tap.** "Ask for pickup from Nebinger", and nothing to choose: a program that picks up from a school picks up
+  every day, so the weekday buttons the first version had were taken out the same evening. Then "Asked on Dec 22 for
+  pickup from Nebinger.", "You and 3 other families have asked." once `others` is
   reached, the program's answer when it has one, and "Stop". An ask the program answered "not this year" can be made
   again ("Ask again for pickup from Nebinger").
 - **Signed out.** The tap opens the sign-in form in place, as Follow does, with `next` set to
-  `r:pickup:<listing>:<school>` (and `:<days>`, dot-separated, when any are ticked). `sign_in()` makes the ask when the
+  `r:pickup:<listing>:<school>`. `sign_in()` makes the ask when the
   sign-in finishes, on whichever device that is; a refusal (already asked, the limit) never stops the sign-in. The
   emailed link lands back on the program's page at `#ask-pickup` (`goNext()` in `groups.js`). A new account is then pointed to
   "Finish your account" for its name.
@@ -48,8 +53,9 @@ for each household (`home`, from `home_id()`, so two co-parents share one ask), 
 
 - `kind` is `pickup` (Part 1); Part 3 adds `spot` and `space`, Part 5 `tax`. `listing` is `p:<id>`: a pickup ask needs a
   program, a school from the site's own list, and a school the listing isn't `pickup` or `onsite` for (the build hands
-  the server each listing's school links as `f.schools`, through `claimListings()`). `days` is the weekdays ticked,
-  `mon,wed`, or `''` for any day.
+  the server each listing's school links as `f.schools`, through `claimListings()`). `days` is `''`: the page no longer
+  sends weekdays. The server still keeps weekdays from the list if a request sends them (`mon,wed`), and the few asks
+  made with days on December 6, 2026 still show them to the family.
 - `state` is `open`, `answered` (the listing now shows the school, or the program said "not this year", and the household
   was told) or `stopped` (the family took it back). `made` and `told` are New York days.
 - A second ask for the same thing while one is open is refused (`already`). A stopped or answered one is asked again by
@@ -62,10 +68,8 @@ for each household (`home`, from `home_id()`, so two co-parents share one ask), 
 ### For the manager
 
 - `claim_out()` adds `requests` to each standing claim on a program: for each kind and school with open asks or an
-  answer, how many households (`n`), the school's name, and the answer. A premium listing also gets `days`, the count for
-  each weekday asked for and `any`. Schools the listing already serves are left out.
-- `/managers/`, the listing's Overview tab, "Families asking": "Pickup from Nebinger: 4 families." (premium: "2 want
-  Mondays, 1 wants Wednesdays and 1 any day"), and three answers. "We pick up there now" switches to the Update tab and
+  answer, how many households (`n`), the school's name, and the answer. Schools the listing already serves are left out.
+- `/managers/`, the listing's Overview tab, "Families asking": "Pickup from Nebinger: 4 families.", and three answers. "We pick up there now" switches to the Update tab and
   picks the school in the listing's own pickup schools field, which publishes through the manager's own edit as it does
   today ("Program managers' own fields" in `docs/program-managers.md`). "We're looking into it" and "Not this year" save
   a fixed answer (`POST request_answer`); tapping the same one again takes it back. Only an account whose claim stands
@@ -133,7 +137,7 @@ its name, so it skips "Finish your account" and this screen with it.
 
 | Route | Who | What |
 |---|---|---|
-| `POST request_add` | signed in | `kind`, `listing`, `school`, `days`: makes the ask; answers with it and the household's asks |
+| `POST request_add` | signed in | `kind`, `listing`, `school` (and `days`, which the page no longer sends): makes the ask; answers with it and the household's asks |
 | `POST request_stop` | signed in | `kind`, `listing`, `school`: stops the household's ask (or clears an answered one) |
 | `POST request_answer` | a listing's manager | `listing`, `kind`, `school`, `answer` (`looking`, `no`, or `''` to take it back) |
 | `GET marks`, `GET profile` | signed in | carry `requests`, the household's open and answered asks |

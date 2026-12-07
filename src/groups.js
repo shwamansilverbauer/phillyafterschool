@@ -1952,7 +1952,6 @@
           var rqBox = el('div', 'claim-req'); rqBox.id = 'asking-' + c.listing.replace(/[^a-z0-9]/g, '-');
           rqBox.appendChild(el('h4', null, 'Families asking'));
           rqBox.appendChild(el('p', 'hint', c.requests.length ? 'Families who asked whether you pick up from their school. You see how many, never who, and each family is told what you answer.' : 'When a family asks whether you pick up from their school, the count shows here, school by school. You never see who asked, and each family is told what you answer.'));
-          var DAYW = { mon: 'Mondays', tue: 'Tuesdays', wed: 'Wednesdays', thu: 'Thursdays', fri: 'Fridays', any: 'any day' };
           var openPickup = function (sid) {   // "We pick up there now": the listing's own pickup schools, with this one picked
             var tb = item.querySelector('[role="tab"][data-tab-go="update"]'); if (tb) tb.click();
             var sel = document.getElementById('lf-pick-' + c.listing);
@@ -1968,10 +1967,6 @@
               head.appendChild(el('b', null, 'Pickup from ' + r.sn + ': '));
               head.appendChild(document.createTextNode(r.n ? (r.n === 1 ? '1 family.' : r.n + ' families.') : 'nobody waiting now.'));
               li.appendChild(head);
-              if (r.days && r.n) {   // a premium listing sees which days were asked for
-                var dw = ['mon', 'tue', 'wed', 'thu', 'fri', 'any'].filter(function (d) { return r.days[d]; }).map(function (d) { return r.days[d] + ' ' + (d === 'any' ? 'any day' : (r.days[d] === 1 ? 'wants ' : 'want ') + DAYW[d]); });
-                if (dw.length) li.appendChild(el('p', 'hint', (dw.length < 2 ? dw.join('') : dw.slice(0, -1).join(', ') + ' and ' + dw[dw.length - 1]) + '.'));
-              }
               if (r.answer) li.appendChild(el('p', 'hint', (r.answer.a === 'looking' ? 'You said you’re looking into it.' : 'You said not this year.') + (r.n ? ' The families who asked are told the next morning' + (r.answer.a === 'looking' ? ', and again if you add the school.' : '.') : '')));
               var acts = el('div', 'actions');
               var now = btn('kid', 'We pick up there now'); now.addEventListener('click', function () { openPickup(r.school); });

@@ -11,7 +11,7 @@ const S = schools().filter(s => s.id !== 'nebinger');
 const flat = s => s.replace(/\s+/g, ' ').trim();
 const saveSchool = (t, s) => t.ctx.addInitScript(([id, name]) => { try { localStorage.setItem('pas-my-school', JSON.stringify({ id, name })); } catch (e) { /* storage blocked */ } }, [s.id, s.shortName]);
 
-test('a program’s page: “Ask for pickup” for the saved school, the days, the page after asking, and Stop', async (ctx) => {
+test('a program’s page: “Ask for pickup” for the saved school, one tap with no days to choose, the page after asking, and Stop', async (ctx) => {
   const s = S[90];
   const b = await ctx.browser();
   const pat = ctx.api().as(someone('webask'), 'Pat', 'Lee');
@@ -21,14 +21,13 @@ test('a program’s page: “Ask for pickup” for the saved school, the days, t
   await page.waitForSelector('#ask-pickup .ask-btn');
   eq(flat(await page.locator('#ask-pickup .ask-btn').innerText()), `Ask for pickup from ${s.shortName}`);
   includes(flat(await page.locator('#ask-pickup').innerText()), 'never who');
-  await page.click('#ask-pickup .ask-days button[aria-label="Wednesdays"]');
-  eq(await page.locator('#ask-pickup .ask-days button[aria-label="Wednesdays"]').getAttribute('aria-pressed'), 'true');
+  eq(await page.locator('#ask-pickup .ask-days, #ask-pickup button.day').count(), 0, 'no days to choose');
   await page.click('#ask-pickup .ask-btn');
   await page.waitForSelector('#ask-pickup .ask-done');
   const said = flat(await page.locator('#ask-pickup').innerText());
-  includes(said, 'Asked on'); includes(said, `pickup from ${s.shortName} on Wednesdays`);
+  includes(said, 'Asked on'); includes(said, `for pickup from ${s.shortName}.`);
   const mine = (await pat.okay('GET', 'profile')).requests;
-  eq(mine.length, 1); eq(mine[0].school, s.id); deepEq(mine[0].days, ['wed']);
+  eq(mine.length, 1); eq(mine[0].school, s.id); deepEq(mine[0].days, []);
   // Analytics hears the kind of ask, the step and the kind of program: never the school or the listing.
   const ev = await page.evaluate(() => (window.dataLayer || []).filter(x => x.event === 'pas_request'));
   ok(ev.some(x => x.step === 'asked' && x.request_kind === 'pickup' && x.program_type === 'art'), JSON.stringify(ev));
@@ -89,11 +88,42 @@ test('a school page: the card of a program listed as nearby asks for that school
   await t.close(); await t2.close();
 });
 
+test('the All programs page: the button under each program listed as near the saved school, and it follows the school picked there', async (ctx) => {
+  // A program near a school (not a school's own clubs), and a second school on the list it isn't near.
+  let pair = null;
+  for (const s of schools()) { const p = programs().find(x => x.schools && x.schools[s.id] && x.schools[s.id].relation === 'nearby' && !(x.types || []).includes('clubs')); if (p) { pair = { p, s }; break; } }
+  ok(pair, 'a program listed as nearby a school');
+  const other = schools().find(x => x.id !== pair.s.id && !pair.p.schools[x.id] && programs().some(p => p.schools && p.schools[x.id] && !(p.types || []).includes('clubs')));
+  const b = await ctx.browser();
+  const t = await b.context(ctx.site);
+  await saveSchool(t, pair.s);
+  const page = await t.open('/programs/');
+  const slot = page.locator(`.ask-row[data-ask="p:${pair.p.id}"]`);
+  await slot.locator('.ask-btn').waitFor();
+  eq(flat(await slot.locator('.ask-btn').innerText()), `Ask for pickup from ${pair.s.shortName}`);
+  ok(await page.evaluate(id => { const row = document.getElementById(id); return !!row && !!row.nextElementSibling && row.nextElementSibling.matches('.ask-row'); }, pair.p.id), 'right after its row, outside the row’s link');
+  eq(await page.locator('.ask-row .ask-btn').count(), await page.locator(`.ask-row[data-ask-near*="${pair.s.id}"] .ask-btn`).count(), 'only under programs near that school');
+  eq(await page.locator('.ask-row button.day').count(), 0, 'no days to choose');
+  // A filter that hides the row hides its ask with it.
+  await page.evaluate(id => { document.getElementById(id).hidden = true; }, pair.p.id);
+  ok(await slot.isHidden(), 'gone with its row');
+  await page.evaluate(id => { document.getElementById(id).hidden = false; }, pair.p.id);
+  // Picking another school in "Showing what works for" moves the asks to that school's nearby programs.
+  if (other) {
+    await page.click('.focus-change');
+    await page.selectOption('.focus-pick', other.id);
+    await page.waitForTimeout(300);
+    ok(await slot.isHidden(), 'not under a program that isn’t near the school picked');
+  }
+  eq(t.errors.length, 0, t.errors.join(' | '));
+  await t.close();
+});
+
 test('the profile lists what the household asked for, with the answer, and Stop; the managers see “Families asking” and answer', async (ctx) => {
   const s = S[92];
   const b = await ctx.browser();
   const fam = ctx.api().as(someone('webaskp'), 'Ana', 'Diaz'), fam2 = ctx.api().as(someone('webaskp2'), 'Ben', 'Ito');
-  await fam.okay('POST', 'request_add', { kind: 'pickup', listing: L, school: s.id, days: ['mon'] });
+  await fam.okay('POST', 'request_add', { kind: 'pickup', listing: L, school: s.id });
   await fam2.okay('POST', 'request_add', { kind: 'pickup', listing: L, school: s.id });
   // The manager's Overview tab: the count by school and three answers.
   const t0 = Date.now().toString(36);
@@ -103,7 +133,6 @@ test('the profile lists what the household asked for, with the answer, and Stop;
   await mp.waitForSelector('.claim-req li');
   const row = mp.locator('.claim-req li', { hasText: `Pickup from ${s.shortName}` });
   includes(flat(await row.innerText()), `Pickup from ${s.shortName}: 2 families.`);
-  includes(flat(await row.innerText()), '1 wants Mondays and 1 any day', 'premium: the days');
   excludes(flat(await mp.locator('.claim-req').innerText()), 'Ana');
   await row.locator('button', { hasText: 'Not this year' }).click();
   await row.locator('button[aria-pressed="true"]', { hasText: 'Not this year' }).waitFor();   // the box draws again with the answer on
@@ -119,7 +148,7 @@ test('the profile lists what the household asked for, with the answer, and Stop;
   const page = await t.open('/profile/');
   await page.waitForSelector('#asked .pc-asks li');
   const line = flat(await page.locator('#asked').innerText());
-  includes(line, 'Test Listing (Premium)'); includes(line, `Pickup from ${s.shortName} on Mondays`); includes(line, 'can’t add that school this year');
+  includes(line, 'Test Listing (Premium)'); includes(line, `Pickup from ${s.shortName}, asked`); includes(line, 'can’t add that school this year');
   await page.click('#asked .pc-asks li button');
   await page.waitForFunction(() => /Nothing yet/.test(document.getElementById('asked').textContent));
   eq((await fam.okay('GET', 'profile')).requests.length, 0);
