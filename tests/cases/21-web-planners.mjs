@@ -74,6 +74,33 @@ test('Plan summer: a camp picked for a week is kept in the profile for that chil
   await t.close();
 });
 
+test('the summer planner: “Don’t see your camp?” and a camp written in for a week can be suggested, its name carried to the form on this device and never in the address', async (ctx) => {
+  const b = await ctx.browser();
+  const pat = ctx.api().as(someone('sumsug'), 'Pat', 'Lee');
+  const t = await b.context(ctx.site, { sid: pat.cookie });
+  const page = await t.open('/summer-schedule/');
+  await page.waitForSelector('#sum-name');
+  await page.fill('#sum-name', 'Ari');
+  await page.dispatchEvent('#sum-name', 'change');
+  await page.locator('#sum-weeks .sum-add').first().click();
+  await page.waitForSelector('#sum-weeks .sum-choose');
+  includes(flat(await page.locator('#sum-weeks .sum-choose').innerText()), 'Don’t see your camp? Suggest it');
+  await page.fill('#sum-weeks .sum-choose .sum-writein input', 'Woods Day Camp');
+  await page.locator('#sum-weeks .sum-choose .sum-writein button').click();
+  await page.locator('#sum-weeks .sum-add').first().click();
+  const line = page.locator('#sum-weeks .sum-writein .sum-suggest');
+  await line.waitFor();
+  includes(flat(await line.innerText()), 'Is “Woods Day Camp” a camp? Suggest it so other families can find it.');
+  const href = await line.locator('a').getAttribute('href');
+  ok(/kind=camp/.test(href) && !/woods/i.test(href), 'the name is not in the address: ' + href);
+  await line.locator('a').click();
+  await page.waitForSelector('#f-program');
+  eq(await page.inputValue('#f-program'), 'Woods Day Camp');
+  ok(!/woods/i.test(page.url()), 'not in the address: ' + page.url());
+  eq(t.errors.length, 0, t.errors.join(' | '));
+  await t.close();
+});
+
 test('Plan the days off: a program picked for a closed day is kept in the profile, and "signed up" is a tick', async (ctx) => {
   const b = await ctx.browser();
   const pat = ctx.api().as(someone('off'), 'Pat', 'Lee');

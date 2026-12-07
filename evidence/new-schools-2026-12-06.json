@@ -1,0 +1,621 @@
+{
+  "run": "new-schools-2026-12-06",
+  "items": [
+    {
+      "item": "school:cooke",
+      "kind": "new-listing",
+      "listing": "p:iac-cooke",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Indochinese American Council (IAC) Afterschool at Cooke",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "IAC Afterschool Program 2026-27 @ Cooke, J. School Elementary",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "An after-school program inside Cooke with homework and literacy help, a snack, physical activity, science and media clubs, Scrabble and field trips",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Our Afterschool program provides: • Homework and Literacy support • Healthy snack and physical fitness activities • Social-Emotional learning • Cultural Arts • Science Club • Media Club",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "aftercare",
+            "clubs"
+          ],
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Our Afterschool program provides: • Homework and Literacy support • Healthy snack and physical fitness activities • Social-Emotional learning • Cultural Arts • Science Club • Media Club",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "aftercare",
+            "after school",
+            "homework",
+            "literacy",
+            "clubs",
+            "science",
+            "media",
+            "Scrabble",
+            "soccer",
+            "field trips",
+            "IAC",
+            "Indochinese American Council",
+            "Cooke",
+            "Logan"
+          ],
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Our Afterschool program provides: • Homework and Literacy support • Healthy snack and physical fitness activities • Social-Emotional learning • Cultural Arts • Science Club • Media Club",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1300 W Loudon St",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "1300 W Loudon St",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-8",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Grades: K, 1, 2, 3, 4, 5, 6, 7, 8",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "Cooke students",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Grades: K, 1, 2, 3, 4, 5, 6, 7, 8",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "3:30–6:00 pm, Monday to Friday, September 8, 2026 to June 8, 2027, according to the City’s listing.",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Registration start: Monday, Aug 10, 2026 Registration end: Wednesday, Sep 30, 2026 Program runs from: Tuesday, Sep 8, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 6:00 PM",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "days",
+          "old": null,
+          "new": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Registration start: Monday, Aug 10, 2026 Registration end: Wednesday, Sep 30, 2026 Program runs from: Tuesday, Sep 8, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 6:00 PM",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "pickupBy",
+          "old": null,
+          "new": "6:00 pm",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Registration start: Monday, Aug 10, 2026 Registration end: Wednesday, Sep 30, 2026 Program runs from: Tuesday, Sep 8, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 6:00 PM",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not posted yet",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "IAC Afterschool Program 2026-27 @ Cooke, J. School Elementary",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "notPosted",
+          "old": null,
+          "new": [
+            "cost"
+          ],
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "IAC Afterschool Program 2026-27 @ Cooke, J. School Elementary",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-457-0272",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Philadelphia, PA19141 Organization Phone: (215) 457-0272 Activity Phone: (267) 303-3406 http://www.iacphila.org",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "IAC Afterschool Program 2026-27 @ Cooke, J. School Elementary",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.iacphila.org",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Philadelphia, PA19141 Organization Phone: (215) 457-0272 Activity Phone: (267) 303-3406 http://www.iacphila.org",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "phone",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Registration start: Monday, Aug 10, 2026 Registration end: Wednesday, Sep 30, 2026 Program runs from: Tuesday, Sep 8, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 6:00 PM",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "The City’s listing gives registration dates of August 10 to September 30, 2026, and says the program is only for Cooke students. Call IAC to ask whether it still has room.",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Registration start: Monday, Aug 10, 2026 Registration end: Wednesday, Sep 30, 2026 Program runs from: Tuesday, Sep 8, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 6:00 PM",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The details come from the City’s program locator, which lists no cost. Ask IAC what it costs, if anything, and how it handles early dismissals. The City’s listing also gives an activity phone number for the site, 267-303-3406.",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Philadelphia, PA19141 Organization Phone: (215) 457-0272 Activity Phone: (267) 303-3406 http://www.iacphila.org",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147].label",
+          "old": null,
+          "new": "City program locator: IAC Afterschool Program at Cooke",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "IAC Afterschool Program 2026-27 @ Cooke, J. School Elementary",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147].url",
+          "old": null,
+          "new": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "IAC Afterschool Program 2026-27 @ Cooke, J. School Elementary",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "schools.cooke.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "IAC Afterschool Program 2026-27 @ Cooke, J. School Elementary",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "schools.cooke.note",
+          "old": null,
+          "new": "The City’s program locator lists IAC’s 2026–27 after-school program at Cooke, 1300 W Loudon St.",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "IAC Afterschool Program 2026-27 @ Cooke, J. School Elementary",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "schools.cooke.note",
+          "old": null,
+          "new": "The City’s program locator lists IAC’s 2026–27 after-school program at Cooke, 1300 W Loudon St.",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "1300 W Loudon St",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "schools.cooke.sources[https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147].label",
+          "old": null,
+          "new": "City program locator: IAC Afterschool Program at Cooke",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "IAC Afterschool Program 2026-27 @ Cooke, J. School Elementary",
+          "read": "2026-12-06",
+          "how": "browser"
+        },
+        {
+          "path": "schools.cooke.sources[https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147].url",
+          "old": null,
+          "new": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "IAC Afterschool Program 2026-27 @ Cooke, J. School Elementary",
+          "read": "2026-12-06",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "school:cooke",
+      "kind": "new-listing",
+      "listing": "p:pyn-cooke",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "PYN AIM Afterschool at Cooke",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "An after-school program for Cooke’s middle schoolers run by the Philadelphia Youth Network, with homework help, mentoring, career exploration and STEAM activities",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "Our hands-on afterschool programs combine academic support, fun and enriching activities, intentional mentorship, and career-connected learning opportunities",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "aftercare",
+            "academics"
+          ],
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "Our hands-on afterschool programs combine academic support, fun and enriching activities, intentional mentorship, and career-connected learning opportunities",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "aftercare",
+            "after school",
+            "middle school",
+            "homework",
+            "mentoring",
+            "career",
+            "STEAM",
+            "PYN",
+            "Philadelphia Youth Network",
+            "AIM",
+            "Cooke",
+            "Logan"
+          ],
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "Our hands-on afterschool programs combine academic support, fun and enriching activities, intentional mentorship, and career-connected learning opportunities",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1300 W Loudon St",
+          "source": "https://cooke.philasd.org/",
+          "quote": "Jay Cooke Elementary School 1300 W. Loudon Street Philadelphia, PA. 19141 call us at 215-400-8330 Grades: K-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "Middle school students enrolled at Cooke",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "Our program is open to middle school students across the school district of Philadelphia. Youth must currently be enrolled at one of PYN's participating school sites.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Not posted yet; ask the program",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not posted yet",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "notPosted",
+          "old": null,
+          "new": [
+            "days",
+            "hours",
+            "cost",
+            "grades"
+          ],
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-502-3800",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "Questions? Get in Touch! afterschool@pyninc.org (267) 502-3800",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "afterschool@pyninc.org",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "Questions? Get in Touch! afterschool@pyninc.org (267) 502-3800",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.pyninc.org/aimafterschool",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "online",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "As of now there are no paper applications for this program - all enrollment forms must be completed online using the the PYN application portal.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "register.url",
+          "old": null,
+          "new": "https://ct.caseworthy.net/portal/default.aspx?CustomerID=PYN",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "As of now there are no paper applications for this program - all enrollment forms must be completed online using the the PYN application portal.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "register.label",
+          "old": null,
+          "new": "Enroll",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "PYN says enrollment is open all year, online only, and that youth must be enrolled at one of its participating schools.",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "Enrollment is open all year round! Click the link below for our application portal.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "PYN’s own page lists Jay Cooke Elementary School among its 2026–27 AIM Afterschool locations and says the program is for middle school students enrolled at those schools. It doesn’t give days, hours or a price, so ask PYN.",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.pyninc.org/aimafterschool].label",
+          "old": null,
+          "new": "PYN AIM Afterschool",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.pyninc.org/aimafterschool].url",
+          "old": null,
+          "new": "https://www.pyninc.org/aimafterschool",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.cooke.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.cooke.note",
+          "old": null,
+          "new": "PYN’s own page lists Jay Cooke Elementary School among its 2026–27 AIM Afterschool locations.",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.cooke.sources[https://www.pyninc.org/aimafterschool].label",
+          "old": null,
+          "new": "PYN AIM Afterschool",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.cooke.sources[https://www.pyninc.org/aimafterschool].url",
+          "old": null,
+          "new": "https://www.pyninc.org/aimafterschool",
+          "source": "https://www.pyninc.org/aimafterschool",
+          "quote": "2026/27 School Year Program Locations C.C.A. Baldi Middle School Roberto Clemente Middle School Russell Conwell Middle School Jay Cooke Elementary School",
+          "read": "2026-12-06",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:cooke",
+      "kind": "new-school",
+      "listing": "s:cooke",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Jay Cooke Elementary School",
+          "source": "https://cooke.philasd.org/",
+          "quote": "Jay Cooke Elementary School 1300 W. Loudon Street Philadelphia, PA. 19141 call us at 215-400-8330 Grades: K-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "shortName",
+          "old": null,
+          "new": "Cooke",
+          "source": "https://cooke.philasd.org/",
+          "quote": "Jay Cooke Elementary School 1300 W. Loudon Street Philadelphia, PA. 19141 call us at 215-400-8330 Grades: K-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "aliases",
+          "old": null,
+          "new": [
+            "Jay Cooke",
+            "Jay Cooke School",
+            "Jay Cooke Elementary",
+            "Cooke, J. School Elementary",
+            "Cooke Elementary"
+          ],
+          "source": "https://cooke.philasd.org/",
+          "quote": "Jay Cooke Elementary School 1300 W. Loudon Street Philadelphia, PA. 19141 call us at 215-400-8330 Grades: K-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1300 W Loudon St, Philadelphia, PA 19141",
+          "source": "https://cooke.philasd.org/",
+          "quote": "Jay Cooke Elementary School 1300 W. Loudon Street Philadelphia, PA. 19141 call us at 215-400-8330 Grades: K-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhood",
+          "old": null,
+          "new": "Logan",
+          "source": "https://cooke.philasd.org/",
+          "quote": "Jay Cooke Elementary School 1300 W. Loudon Street Philadelphia, PA. 19141 call us at 215-400-8330 Grades: K-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-8",
+          "source": "https://cooke.philasd.org/",
+          "quote": "Jay Cooke Elementary School 1300 W. Loudon Street Philadelphia, PA. 19141 call us at 215-400-8330 Grades: K-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "school starts at 9:00 am; the school’s site doesn’t post a dismissal time, so ask the office",
+          "source": "https://cooke.philasd.org/",
+          "quote": "The school yard gates (Mentor Street) and the Kindergarten door (13th & Louden) open at 8:40AM and school starts at 9AM.",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-400-8330",
+          "source": "https://cooke.philasd.org/",
+          "quote": "Jay Cooke Elementary School 1300 W. Loudon Street Philadelphia, PA. 19141 call us at 215-400-8330 Grades: K-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://cooke.philasd.org/",
+          "source": "https://cooke.philasd.org/",
+          "quote": "Jay Cooke Elementary School 1300 W. Loudon Street Philadelphia, PA. 19141 call us at 215-400-8330 Grades: K-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Cooke’s own site doesn’t name an after-school program: its extracurricular activities page says “Information Coming!”. The City’s program locator lists the Indochinese American Council’s after-school program at Cooke for kindergarten to 8th grade, Monday to Friday, 3:30 to 6:00 pm, and the Philadelphia Youth Network lists Jay Cooke Elementary among this school year’s AIM Afterschool sites for middle schoolers. Both have listings here.",
+            "Cooke follows the District’s calendar. Its site doesn’t say what happens on early-dismissal days, so ask the office, and ask IAC and PYN whether their programs start early on those days.",
+            "If you know a program that serves Cooke and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://cooke.philasd.org/",
+          "quote": "Jay Cooke Elementary School 1300 W. Loudon Street Philadelphia, PA. 19141 call us at 215-400-8330 Grades: K-8",
+          "read": "2026-12-06",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Cooke’s own site doesn’t name an after-school program: its extracurricular activities page says “Information Coming!”. The City’s program locator lists the Indochinese American Council’s after-school program at Cooke for kindergarten to 8th grade, Monday to Friday, 3:30 to 6:00 pm, and the Philadelphia Youth Network lists Jay Cooke Elementary among this school year’s AIM Afterschool sites for middle schoolers. Both have listings here.",
+            "Cooke follows the District’s calendar. Its site doesn’t say what happens on early-dismissal days, so ask the office, and ask IAC and PYN whether their programs start early on those days.",
+            "If you know a program that serves Cooke and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.phila.gov/ost/program-locator/?address=1300+W+Loudon+St&resource=ost_147",
+          "quote": "Registration start: Monday, Aug 10, 2026 Registration end: Wednesday, Sep 30, 2026 Program runs from: Tuesday, Sep 8, 2026 - Tuesday, Jun 8, 2027 Days offered: M, Tu, W, Th, F Time offered: 3:30 PM - 6:00 PM",
+          "read": "2026-12-06",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}

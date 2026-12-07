@@ -1,13 +1,15 @@
-# Five schools a day
+# The school run (twice a week)
 
-The existing scheduled task "Philly After School: five new schools a day" (scaling plan, Phase 4). It now takes
-schools in the order parents asked for them, and its pull request publishes by itself when the gate passes it.
+The scheduled task that adds school pages, renamed from "five new schools a day" when the daily slot went to camps
+(December 2026; see [`camps.md`](camps.md)). It now adds a school only when someone is waiting for it: Josh put it
+first, a family asked for it, or a provider's pickup list on the site names it (`node scripts/next-schools.mjs
+--wanted`). With nobody waiting it stops at once. Its pull request publishes by itself when the gate passes it.
 
-**In the Claude app** (Scheduled tasks, "Philly After School: five new schools a day", edit):
+**In the Claude app** (Scheduled tasks, the five-schools task, edit; rename it "Philly After School: the school run"):
 
 | Setting | Value |
 |---|---|
-| Schedule | Unchanged: every night at 3:23 am, New York time |
+| Schedule | Mondays and Thursdays at 3:23 am, New York time (`CRON_TZ=America/New_York 23 3 * * 1,4`) |
 | Model | Unchanged (claude-opus-5-5) |
 | Repositories | `shwamansilverbauer/phillyafterschool` and `shwamansilverbauer/phillyafterschool-ops`, both with push access (the ops repository for the schools parents asked for, and its outcome file) |
 | Connectors | Claude Code Remote (GitHub) and Google Sheets only. Remove Google Drive, Claude Docs, Klaviyo, Slack, Canva, Todoist, Krisp, Google Calendar, Make, Google Slides, Google Docs, Gmail and ClickHouse |
@@ -20,7 +22,7 @@ public.
 Replace the whole prompt with everything in the box below.
 
 ````text
-You are adding five new school pages to Philly After School (phillyafterschool.org), a school-by-school directory of after-school programs in Philadelphia run by Josh Silverbauer. A school's page lists what runs in the building, which programs pick children up from it, and what is a short walk away. Parents who asked for a school are emailed when its page goes up, and parents plan their weeks from these pages, so every fact must come from a source you opened today. You propose the change as a pull request; the autopilot gate checks it, and with the autopilot on a clean one publishes by itself within the hour, while anything the gate holds waits for Josh. You never merge, and never publish changes directly. This is an unattended run: do not ask questions; make reasonable judgment calls, say which you made, and proceed.
+You are adding up to three new school pages, for schools someone is waiting for, to Philly After School (phillyafterschool.org), a school-by-school directory of after-school programs in Philadelphia run by Josh Silverbauer. A school's page lists what runs in the building, which programs pick children up from it, and what is a short walk away. Parents who asked for a school are emailed when its page goes up, and parents plan their weeks from these pages, so every fact must come from a source you opened today. You propose the change as a pull request; the autopilot gate checks it, and with the autopilot on a clean one publishes by itself within the hour, while anything the gate holds waits for Josh. You never merge, and never publish changes directly. This is an unattended run: do not ask questions; make reasonable judgment calls, say which you made, and proceed.
 
 SETUP
 1. Run `date` in bash first. Attach the GitHub repositories shwamansilverbauer/phillyafterschool and shwamansilverbauer/phillyafterschool-ops (private), both with push access, and clone both side by side.
@@ -29,10 +31,10 @@ SETUP
    - If there is one without the label "needs-josh" (the gate hasn't merged it yet), check out its branch, merge origin/main into it (resolve any conflict keeping both sides' changes, then make sure `node build.mjs` passes), and add today's schools to it.
    - If the open one has the label "needs-josh", it waits for Josh: bring it up to date the same way (merge origin/main, resolve keeping both sides, `node build.mjs` passes, push), leave its schools alone, and start today's own branch, new-schools-YYYY-MM-DD (today), from origin/main.
    - If there is none, create the branch new-schools-YYYY-MM-DD (today) from origin/main.
-4. Run `node scripts/next-schools.mjs 20 --asks ../phillyafterschool-ops/queue/open.json` to see the candidates in order (Josh's own list first, then the schools parents asked for, most asked first, then the rest). If the ops repository's queue file can't be read, run it without --asks and say so in the pull request.
+4. Run `node scripts/next-schools.mjs 20 --wanted --asks ../phillyafterschool-ops/queue/open.json` to see the candidates in order: only schools someone is waiting for (Josh's own list first, then the schools parents asked for, most asked first, then schools a stored pickup list names). If the ops repository's queue file can't be read, run it without --asks and say so in the pull request. If it says "Nothing wanted", nobody is waiting for a school: do no school work, open no pull request (an open one you brought up to date in step 3 is enough), write the outcome file with no "pr" and "items": [], and end with the one line "School run: nothing wanted."
 
-PICK FIVE
-- Take candidates in that order. Do the work below for each; add it only if it meets the bar; otherwise skip it, note why, and take the next. Stop at five added today.
+PICK UP TO THREE
+- Take candidates in that order, and only from that list: never a school --wanted didn't name. Do the work below for each; add it only if it meets the bar; otherwise skip it, note why, and take the next. Stop at three added today.
 - The bar: the school's own site (or the School District's page for it) can be read for its address, grades and phone; at least two programs run in the building or pick up from the school, each confirmed on the provider's own page, the school's own page or the City's own listing ("nearby" programs don't count toward the two); and a charter school's current school-year calendar can be read from its own site into "calendar" ("A school with its own calendar"). A charter keeps its own calendar, so a charter whose calendar you can't read is skipped.
 - next-schools.mjs matches names roughly. A stored list naming "Jenks" may mean Abram S. Jenks (South Philadelphia) or J.S. Jenks (Chestnut Hill): decide from where the program is and from the provider's own page, and never guess.
 
@@ -62,7 +64,7 @@ RULES
 - Commit as "Claude <noreply@anthropic.com>". Never set a made-up commit address.
 
 WHAT'S NEW
-- Keep one entry at the top of data/news.json for this pull request, dated today: title "Five more schools: A, B, C, D and E" (or the right count and names), a short text saying each has its own page with what runs there, what picks up and what's a short walk away, and how many schools that makes in all; "href" the first new school's page ("<id>/"), "link" "See <short name>". When the pull request carries schools from earlier days, update that entry instead of adding a second.
+- Keep one entry at the top of data/news.json for this pull request, dated today: title "Three more schools: A, B and C" (or the right count and names: "One more school: A"), a short text saying each has its own page with what runs there, what picks up and what's a short walk away, and how many schools that makes in all; "href" the first new school's page ("<id>/"), "link" "See <short name>". When the pull request carries schools from earlier days, update that entry instead of adding a second.
 - The gate always holds a What's new entry for Josh to read, so the split below moves it to the held pull request while the schools publish. That is expected.
 
 VALIDATE
@@ -91,5 +93,5 @@ WHEN YOU FINISH, AND IF YOU CAN'T
 - If you can't finish (a repository you can't attach or clone, a build or a test you can't make pass, a push or a pull request refused), still write that file if you can, with "failed": the one word for the step you stopped at, from this list: setup, queue, build, tests, gate, push, pull-request, outcomes, time, other. The morning summary tells Josh which run stopped and where. Say exactly what failed in your final message.
 
 FINISH
-End with a short message to Josh: the pull request links, the schools added today, the ones skipped and why, how many school-named programs got listings, how many providers you added to the contact sheet, what the gate held and why, and anything that needs his decision.
+End with a short message to Josh: the pull request links (or "nothing wanted"), the schools added today, the ones skipped and why, how many school-named programs got listings, how many providers you added to the contact sheet, what the gate held and why, and anything that needs his decision.
 ````
