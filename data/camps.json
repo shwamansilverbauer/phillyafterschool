@@ -198,13 +198,12 @@
    ],
    "ages": "Ages 5 and up",
    "ageMin": 5,
-   "season": 2026,
-   "weeks": "June 15 to August 21, 2026, in ten one-week sessions",
+   "season": 2027,
+   "weeks": "June 14 to August 27, 2027, in eleven one-week sessions (July 6 to 9 is a four-day week)",
    "hours": "8:30 am to 3 pm",
    "extended": "Extended stay is offered; the hours and price are not on the page.",
-   "cost": "$425 a week. A half-day week is $225, a three-day week $260 and a single day $99.",
+   "cost": "$425 a week ($350 a week in the December sale). After one week, 15% off each later week; the 15% isn’t offered on sale weeks.",
    "weekly": 425,
-   "aid": "15% off each extra camp week and 25% off a sibling.",
    "address": "2100 Chestnut St, 2nd floor; 812 Chestnut St",
    "neighborhoods": [
     "Rittenhouse",
@@ -220,13 +219,20 @@
      "url": "https://www.movemakersphilly.com/summer-camp.html"
     }
    ],
-   "checked": "2026-10-07",
+   "checked": "2026-12-07",
    "check": {
     "url": "https://www.movemakersphilly.com/summer-camp.html",
     "how": "fetch",
     "look": "Weeks are on the overview page. Hours, price and discounts are in the text of each camp’s own subpage, which links to Mindbody for booking.",
     "notes": "Three camp subpages with the year in their titles, so the addresses may change for 2027."
-   }
+   },
+   "note": "The page says the week of August 23 may be the first week of School District classes.",
+   "updates": [
+    {
+     "date": "2026-12-07",
+     "text": "Summer 2027 prices are posted: $425 a week."
+    }
+   ]
   },
   {
    "id": "queen-and-rook-camp",
@@ -1877,8 +1883,8 @@
    "ageMax": 15,
    "hours": "9 am to 3 pm, or a half day to noon",
    "extended": "Early and late care, $20 an hour.",
-   "cost": "$480 a week for a full day, $310 for half days; Camp Real Rock is $590",
-   "weekly": 480,
+   "cost": "Discovery Camp: $515 a week for a full day, $333 for half days. 20% off when you register by December 31.",
+   "weekly": 515,
    "price": "paid",
    "address": "2412 E York St (Fishtown); 3500 Scotts Ln (East Falls)",
    "neighborhoods": [
@@ -1887,8 +1893,8 @@
    ],
    "phone": "877-822-7673",
    "website": "https://philarockgym.com/youth-camps/",
-   "signup": "The page said registration is coming soon.",
-   "note": "No dates were posted, and the page doesn’t say which summer the prices are for. It also has gyms outside the city.",
+   "signup": "2027 summer camp registration is open. Save 20% when you register by December 31.",
+   "note": "No weeks are posted for 2027 yet, and Camp Real Rock says info is coming soon. The company also has gyms outside the city.",
    "program": "philly-rock-gym-day-camps",
    "sources": [
     {
@@ -1896,13 +1902,27 @@
      "url": "https://philarockgym.com/youth-camps/"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2026-12-07",
    "check": {
     "url": "https://philarockgym.com/youth-camps/",
     "how": "browser",
     "look": "The Summer Camps section has a block per camp with ages, prices and hours. Gym addresses are on each location’s own page.",
     "notes": "Read in a browser on 2026-10-07. The site could not be read by the fetch tool the same day."
-   }
+   },
+   "season": 2027,
+   "dates": [
+    {
+     "date": "2026-12-31",
+     "label": "Last day to save 20% on summer camp",
+     "kind": "early"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-07",
+     "text": "Summer 2027 sign-ups are open."
+    }
+   ]
   },
   {
    "id": "coco-academy-summer-camp",
@@ -2377,6 +2397,55 @@
     "how": "fetch",
     "look": "The Summer Camp page lists ages, hours, the weekly rate and the sibling discount. The register button goes to Jumbula.",
     "notes": "Use the address with the closing slash: without it the site served a bot check on December 3, 2026. The new site, theneighborhubphilly.org/summer, still showed 2025's Discovery Camp weeks."
+   }
+  },
+  {
+   "id": "miquon-day-camp",
+   "name": "Miquon Day Camp",
+   "what": "A day camp in a 10-acre wooded valley just outside Northwest Philadelphia, with arts and crafts, athletics, drama, movement, music, nature and swimming.",
+   "types": [
+    "daycamp",
+    "nature"
+   ],
+   "ages": "Ages 5–11, entering kindergarten through 6th grade",
+   "ageMin": 5,
+   "ageMax": 11,
+   "season": 2027,
+   "weeks": "June 28 to August 13, 2027, in seven weeks (closed July 5)",
+   "hours": "9 am to 3:15 pm. Drop-off from 8 am at no charge; pick-up 3:30 to 3:45 pm.",
+   "extended": "After Camp Care until 6 pm; its price is on its own page.",
+   "cost": "$525 a week, with a discount for four weeks or more. A bus from select Philadelphia and suburban stops costs extra.",
+   "weekly": 525,
+   "price": "paid",
+   "town": "Conshohocken, PA",
+   "address": "2025 Harts Ln, Conshohocken, PA 19428",
+   "phone": "610-828-1231",
+   "website": "https://www.miquon.org/camp/info-registration",
+   "registerUrl": "https://www.miquon.org/camp/info-registration",
+   "signup": "Registration for summer 2027 opens January 4, 2027, through the camp’s CampSite accounts.",
+   "dates": [
+    {
+     "date": "2027-01-04",
+     "label": "Registration opens for summer 2027",
+     "kind": "open"
+    }
+   ],
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "231405603"
+   },
+   "sources": [
+    {
+     "label": "Miquon Day Camp: Info & Registration",
+     "url": "https://www.miquon.org/camp/info-registration"
+    }
+   ],
+   "checked": "2026-12-07",
+   "check": {
+    "url": "https://www.miquon.org/camp/info-registration",
+    "how": "browser",
+    "look": "Weeks, hours and the weekly fee are in collapsed sections (Summer Dates and Hours, 2027 Camp Fees) on the Info & Registration page; read the page text rather than what shows on screen.",
+    "notes": "On 2026-12-07 the camp’s other pages (After Camp Care, Transportation, Contact) showed a Cloudflare bot check to a headless browser; only Info & Registration opened."
    }
   }
  ],
