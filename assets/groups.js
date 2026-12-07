@@ -8,6 +8,8 @@
   var ROOT = host.getAttribute('data-root') || '';          // path back to the top of the site
   var INDEX = host.getAttribute('data-index') || '';        // "index.html" in the preview copy
   var API = host.getAttribute('data-api');                  // empty in the preview copy: nothing to talk to
+  var REQUESTS = (host.getAttribute('data-requests') || '').split(',').filter(Boolean);   // the kinds of ask that are on (Phase 14)
+  var FIRST_FOLLOW = host.getAttribute('data-first-follow') === '1';   // ask a new account whether it wants its school's dates
   var KL_KEY = host.getAttribute('data-kl-key') || '', KL_LIST = host.getAttribute('data-kl-list') || '';   // the email list accounts are added to
   var GOOGLE = host.getAttribute('data-google') || '';      // Google's public client id for "sign in with Google"; empty turns it off
   var LIST_NOTE = KL_LIST ? 'Making an account adds your name and email to our email list, for occasional news about the site. Every email has an unsubscribe link.' : '';
@@ -477,7 +479,7 @@
     // plans, sharing, signing out. A link to a part that lives on the other page (/profile/#following) is sent there.
     var view = account.getAttribute('data-view') === 'profile' ? 'profile' : 'account';
     // The profile's rows that open to change in place ("#school" opens the school's), and the account page's parts.
-    var PARTS = { profile: ['card', 'new', 'add-kid', 'school', 'hood', 'grades', 'ages', 'following'], account: ['overview', 'new', 'you', 'email', 'texts', 'emails', 'push', 'muted', 'kids', 'favorites', 'kid-favs', 'plans', 'sharing', 'listings', 'sign-out'] };
+    var PARTS = { profile: ['card', 'new', 'add-kid', 'school', 'hood', 'grades', 'ages', 'following', 'asked'], account: ['overview', 'new', 'you', 'email', 'texts', 'emails', 'push', 'muted', 'kids', 'favorites', 'kid-favs', 'plans', 'sharing', 'listings', 'sign-out'] };
     var MOVED = { profile: 'you' };   // names a part has had
     // the account page is tabs: which tab each part of it is on
     var TAB_OF = { overview: 'overview', 'new': 'overview', you: 'you', email: 'you', texts: 'you', emails: 'you', push: 'you', muted: 'you', listings: 'you', 'sign-out': 'you', kids: 'kids', favorites: 'favorites', 'kid-favs': 'favorites', plans: 'plans', sharing: 'plans' };
@@ -509,6 +511,8 @@
       if (next === 'managers' || next === 'directors') { location.href = page('managers/'); return true; }
       var fm = /^[fv]:(p|c|s):([a-z0-9-]+)$/.exec(next || '');   // signed in from a Follow or Save button: back to that page
       if (fm) { location.href = markHref(fm[1] + ':' + fm[2]) + '#by-email'; return true; }
+      var rm = /^r:pickup:p:([a-z0-9-]+):[a-z0-9-]+(?::[a-z.]+)?$/.exec(next || '');   // signed in from "Ask for pickup": back to the program, where the ask now shows
+      if (rm) { location.href = markHref('p:' + rm[1]) + '#ask-pickup'; return true; }
       var m = /^groups\?g=([A-Za-z0-9]+)$/.exec(next || '');
       if (m) { location.href = page('groups/') + '?g=' + m[1]; return true; }
       return false;
@@ -550,6 +554,34 @@
       if (login) { account.appendChild(login); login.hidden = false; }
       var have = el('p', 'hint acct-invite', 'Did someone send you an invitation? '); var hj = el('a', null, 'Open it here'); hj.href = page('join/'); have.appendChild(hj); have.appendChild(document.createTextNode('.'));
       account.appendChild(have);
+    };
+    // "Want Nebinger's dates by email?" (Phase 14, Part 1): one screen after "Finish your account" keeps a school, with
+    // nothing ticked. Yes follows the school (its sign-up dates and days off, by email); the box under it adds the Sunday
+    // email. Asked once: the step before it only ever shows to an account with no name yet.
+    var firstFollow = function (sid, sname, done) {
+      var MKf = window.pasMarks;
+      account.textContent = '';
+      var box = el('section', 'panel ff-screen'); box.id = 'first-follow';
+      box.appendChild(el('h2', null, 'Want ' + possessive(sname) + ' dates by email?'));
+      box.appendChild(el('p', null, 'Sign-up dates and days off, about two emails a month. Every email has a link that stops it, and your profile lists what you follow.'));
+      var acts = el('div', 'actions'), yes = btn('btn primary', 'Yes, email me'), no = btn('btn', 'Not now');
+      acts.appendChild(yes); acts.appendChild(no); box.appendChild(acts);
+      var wk = el('label', 'follow-check'), wb = el('input'); wb.type = 'checkbox'; wb.id = 'ff-week'; wb.checked = false;
+      wk.appendChild(wb); wk.appendChild(el('span', null, 'Also the Sunday email: what’s on at ' + sname + ' in the week ahead, once a week.'));
+      box.appendChild(wk);
+      var st = el('p', 'g-status'); st.setAttribute('aria-live', 'polite'); box.appendChild(st);
+      var go = function (want) {
+        yes.disabled = true; no.disabled = true;
+        var keys = []; if (want) keys.push('s:' + sid); if (wb.checked) keys.push('w:' + sid);
+        keys.reduce(function (p, k) { return p.then(function (r) { return r && r.ok === false ? r : MKf.follow(k, true); }); }, Promise.resolve(null)).then(function (r) {
+          if (r && r.ok === false) { st.textContent = r.message || 'That didn’t save. Try again.'; st.className = 'g-status bad'; yes.disabled = false; no.disabled = false; return; }
+          done();
+        });
+      };
+      yes.addEventListener('click', function () { go(true); });
+      no.addEventListener('click', function () { go(false); });
+      account.appendChild(box);
+      yes.focus();
     };
     var drawProfile = function (d) {
       if (registering) { location.replace(wantNext === 'account' ? page('profile/') : page('account/') + '?next=' + wantNext); return; }   // signed in: on to the profile, or to where they were headed
@@ -598,11 +630,14 @@
             fb.disabled = false;
             if (!r.ok) { fs.textContent = r.message; fs.className = 'g-status bad'; return; }
             Object.keys(r.user).forEach(function (k) { me[k] = r.user[k]; });
-            if (me.school) adoptSchool(me.school, (ainfo.schools || []).filter(function (x) { return x.id === me.school; }).map(function (x) { return x.name; })[0] || '');
+            var sName = (ainfo.schools || []).filter(function (x) { return x.id === me.school; }).map(function (x) { return x.name; })[0] || '';
+            if (me.school) adoptSchool(me.school, sName);
             adoptHood(me.hood);
             listOnce(me);
-            if (wantNext !== 'account' && goNext(wantNext)) return;
-            drawProfile(d);
+            var onward = function () { if (wantNext !== 'account' && goNext(wantNext)) return; drawProfile(d); };
+            // a new account that kept a school is asked once, on a screen of its own, whether it wants that school's dates
+            if (FIRST_FOLLOW && me.school && sName && window.pasMarks) { firstFollow(me.school, sName, onward); return; }
+            onward();
           });
         });
         fin.appendChild(ff); account.appendChild(fin);
@@ -1526,6 +1561,36 @@
         } } : null);
         folRow.id = 'following';   // a link to #following finds the row even with nothing to change in it
         if (cardOpen === 'following' && !follows.length) cardOpen = '';
+        // what the household has asked programs for (Phase 14): each ask, the program's answer once it has one, and Stop
+        if (REQUESTS.length) {
+          var asks = p.requests || [];
+          var DAYW = { mon: 'Mondays', tue: 'Tuesdays', wed: 'Wednesdays', thu: 'Thursdays', fri: 'Fridays' };
+          var isoDay = function (iso) { var d = new Date(iso + 'T12:00:00Z'); return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
+          var askRow = row('What you’ve asked for', function (dd) {
+            if (!asks.length) { dd.appendChild(el('span', 'hint', 'Nothing yet. On a program that doesn’t pick up from your school, tap “Ask for pickup”, and we’ll email you when it answers.')); return; }
+            dd.appendChild(el('b', 'pc-n', String(asks.length)));
+            var ul = el('ul', 'pc-list pc-asks');
+            asks.forEach(function (r) {
+              var li = el('li'), a = el('a', null, r.n); a.href = markHref(r.listing) + '#ask-pickup';
+              var b0 = el('b'); b0.appendChild(a); li.appendChild(b0);
+              var line = 'Pickup from ' + r.sn + (r.days.length ? ' on ' + listWords(r.days.map(function (x) { return DAYW[x] || x; })) : '') + ', asked ' + isoDay(r.made) + '. ';
+              if (r.served) line += 'It picks up there now.';
+              else if (r.state === 'answered' || (r.answer && r.answer.a === 'no')) line += 'It says it can’t add that school this year.';
+              else if (r.answer && r.answer.a === 'looking') line += 'It says it’s looking into it.';
+              else line += r.others ? 'You and ' + r.others + ' other families are waiting on an answer.' : 'Waiting on an answer.';
+              li.appendChild(el('span', 'hint', line));
+              var sb = btn('clear', r.state === 'open' ? 'Stop' : 'Remove'); sb.setAttribute('aria-label', (r.state === 'open' ? 'Stop asking ' : 'Remove the ask to ') + r.n + ' about ' + r.sn);
+              sb.addEventListener('click', function () {
+                sb.disabled = true;
+                call('request_stop', { kind: r.kind, listing: r.listing, school: r.school }).then(function (x) { if (!x.ok) { sb.disabled = false; return; } if (lastP) lastP.requests = x.requests || []; paintCard(); });
+              });
+              li.appendChild(sb); ul.appendChild(li);
+            });
+            dd.appendChild(ul);
+            dd.appendChild(el('span', 'hint pc-wide', 'The program sees how many families asked, never who. We email you once when it answers, or adds your school.'));
+          });
+          askRow.id = 'asked';
+        }
         row('Favorites', chips(named.favs, 'None yet. Tap “Save to favorites” on a program’s or camp’s page.'), named.favs.length ? 'Change' : '', page('account/') + '#favorites');
         // schedules made, kept in the account
         var made = [];
@@ -1864,7 +1929,7 @@
           var young = !st.since || st.since > st.from;   // counting began inside the last 30 days
           stBox.appendChild(el('h4', null, young ? 'Your listing so far' : 'Your listing, last 30 days'));
           var tiles = el('div', 'claim-nums');
-          [['view', 'time your listing was opened', 'times your listing was opened'], ['signup', 'click to sign up', 'clicks to sign up'], ['site', 'click to your website', 'clicks to your website'], ['plan', 'time it was put on a family’s plan', 'times it was put on a family’s plan'], ['email', 'person asked for its emails', 'people asked for its emails']].forEach(function (t) {
+          [['view', 'time your listing was opened', 'times your listing was opened'], ['signup', 'click to sign up', 'clicks to sign up'], ['site', 'click to your website', 'clicks to your website'], ['plan', 'time it was put on a family’s plan', 'times it was put on a family’s plan'], ['email', 'person asked for its emails', 'people asked for its emails']].concat(c.requests ? [['request', 'family asked about pickup', 'families asked about pickup']] : []).forEach(function (t) {
             var tile = el('div', 'claim-num');
             tile.appendChild(el('b', null, String(st.now[t[0]] || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',')));
             tile.appendChild(el('span', null, st.now[t[0]] === 1 ? t[1] : t[2]));
@@ -1879,6 +1944,55 @@
           stBox.appendChild(svg);
           stBox.appendChild(el('p', 'hint', 'Opened, day by day, ' + day0(st.from) + ' to today.' + (st.since ? ' Counting began ' + day0(st.since) + '.' : ' Counting has just begun.') + ' These are numbers only: nothing about who visited. Your own visits while you’re signed in aren’t counted.'));
           T.over.appendChild(stBox);
+        }
+        // families asking (Phase 14): how many households asked whether it picks up from their school, by school, and
+        // the answer given. A count, never who. Each school has three answers: adding the school (the listing's own
+        // pickup field, on the Update tab), or one of two fixed words the families are told.
+        if (c.requests) {
+          var rqBox = el('div', 'claim-req'); rqBox.id = 'asking-' + c.listing.replace(/[^a-z0-9]/g, '-');
+          rqBox.appendChild(el('h4', null, 'Families asking'));
+          rqBox.appendChild(el('p', 'hint', c.requests.length ? 'Families who asked whether you pick up from their school. You see how many, never who, and each family is told what you answer.' : 'When a family asks whether you pick up from their school, the count shows here, school by school. You never see who asked, and each family is told what you answer.'));
+          var DAYW = { mon: 'Mondays', tue: 'Tuesdays', wed: 'Wednesdays', thu: 'Thursdays', fri: 'Fridays', any: 'any day' };
+          var openPickup = function (sid) {   // "We pick up there now": the listing's own pickup schools, with this one picked
+            var tb = item.querySelector('[role="tab"][data-tab-go="update"]'); if (tb) tb.click();
+            var sel = document.getElementById('lf-pick-' + c.listing);
+            if (!sel) { var other = document.getElementById('ce-' + c.listing); if (other) { other.focus(); } return; }
+            Array.prototype.forEach.call(sel.options, function (o) { if (o.value === sid) o.selected = true; });
+            sel.focus(); if (sel.scrollIntoView) sel.scrollIntoView({ block: 'center' });
+            pushStep('ask_pickup_now');
+          };
+          if (c.requests.length) {
+            var rul = el('ul');
+            c.requests.forEach(function (r) {
+              var li = el('li'), head = el('p');
+              head.appendChild(el('b', null, 'Pickup from ' + r.sn + ': '));
+              head.appendChild(document.createTextNode(r.n ? (r.n === 1 ? '1 family.' : r.n + ' families.') : 'nobody waiting now.'));
+              li.appendChild(head);
+              if (r.days && r.n) {   // a premium listing sees which days were asked for
+                var dw = ['mon', 'tue', 'wed', 'thu', 'fri', 'any'].filter(function (d) { return r.days[d]; }).map(function (d) { return r.days[d] + ' ' + (d === 'any' ? 'any day' : (r.days[d] === 1 ? 'wants ' : 'want ') + DAYW[d]); });
+                if (dw.length) li.appendChild(el('p', 'hint', (dw.length < 2 ? dw.join('') : dw.slice(0, -1).join(', ') + ' and ' + dw[dw.length - 1]) + '.'));
+              }
+              if (r.answer) li.appendChild(el('p', 'hint', (r.answer.a === 'looking' ? 'You said you’re looking into it.' : 'You said not this year.') + (r.n ? ' The families who asked are told the next morning' + (r.answer.a === 'looking' ? ', and again if you add the school.' : '.') : '')));
+              var acts = el('div', 'actions');
+              var now = btn('kid', 'We pick up there now'); now.addEventListener('click', function () { openPickup(r.school); });
+              acts.appendChild(now);
+              [['looking', 'We’re looking into it'], ['no', 'Not this year']].forEach(function (o) {
+                var b = btn('kid', o[1]); var on = !!(r.answer && r.answer.a === o[0]); b.setAttribute('aria-pressed', String(on));
+                b.addEventListener('click', function () {
+                  b.disabled = true;
+                  call('request_answer', { listing: c.listing, kind: r.kind, school: r.school, answer: on ? '' : o[0] }).then(function (x) {
+                    if (!x.ok) { b.disabled = false; said = x.message || 'That didn’t save. Try again.'; saidBad = true; render(); return; }
+                    pushStep('ask_' + (on ? 'answer_cleared' : o[0])); cClaims = x.claims || cClaims;
+                    said = on ? 'Answer taken back.' : 'Saved. The families who asked about ' + r.sn + ' are told tomorrow morning.'; saidBad = false; render();
+                  });
+                });
+                acts.appendChild(b);
+              });
+              li.appendChild(acts); rul.appendChild(li);
+            });
+            rqBox.appendChild(rul);
+          }
+          T.over.appendChild(rqBox);
         }
         // is there space: one of three words, on the listing straight away, and off again after a month
         var spBox = el('div', 'claim-space');
@@ -2242,11 +2356,12 @@
       nums.appendChild(tiles);
       if (M.months.length) {
         var wrap = el('div', 'stat-scroll'), tb = el('table', 'stat-table pm-months'), thead = el('thead'), hr = el('tr'), body = el('tbody');
-        [['Month'], ['Opened'], ['Sign-up clicks'], ['Website clicks'], ['Put on a plan'], ['Asked for emails'], ['Questions']].forEach(function (h, i) { var th = el('th', null, h[0]); th.scope = 'col'; hr.appendChild(th); });
+        var mCols = ['view', 'signup', 'site', 'plan', 'email', 'ask'].concat(c.requests ? ['request'] : []);   // asks for pickup, while they are on (Phase 14)
+        [['Month'], ['Opened'], ['Sign-up clicks'], ['Website clicks'], ['Put on a plan'], ['Asked for emails'], ['Questions']].concat(c.requests ? [['Asked about pickup']] : []).forEach(function (h, i) { var th = el('th', null, h[0]); th.scope = 'col'; hr.appendChild(th); });
         thead.appendChild(hr); tb.appendChild(thead);
         M.months.slice().reverse().forEach(function (m) {
           var tr = el('tr'), th = el('th', null, new Date(m.m + '-15T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })); th.scope = 'row'; tr.appendChild(th);
-          ['view', 'signup', 'site', 'plan', 'email', 'ask'].forEach(function (k) { tr.appendChild(el('td', null, String(m[k] || 0))); });
+          mCols.forEach(function (k) { tr.appendChild(el('td', null, String(m[k] || 0))); });
           body.appendChild(tr);
         });
         tb.appendChild(body); wrap.appendChild(tb); nums.appendChild(wrap);
