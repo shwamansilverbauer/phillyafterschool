@@ -6,8 +6,9 @@ A manager who has claimed a listing sees its numbers on `/managers/`: how many t
 clicks to its website, times it was put on a family's plan, and people who asked for its emails, for the last 30 days
 (and the 30 before, once counting has run that long), with page views day by day.
 
-- **What is kept.** One row per listing, kind and day in the `hits` table: `view`, `signup`, `site`, `plan`, `email`
-  (`HIT_KINDS`). A number, and nothing about who. Rows older than 400 days are deleted.
+- **What is kept.** One row per listing, kind and day in the `hits` table: `view`, `signup`, `site`, `plan`, `email`,
+  and two the server counts itself, `ask` (a question sent through a premium listing) and `request` (a family asking for
+  pickup, Phase 14) (`HIT_KINDS`). A number, and nothing about who. Rows older than 400 days are deleted.
 - **How it is counted.** `hit()` in `site.js` posts the listing and the kind to `groups/api.php?action=hit`: a view when a
   program's or camp's own page is opened (once per tab, via `sessionStorage`), `signup` and `site` when a register,
   camp or website link is followed from its page or its card, `plan` when it is added to a week, a day off or a summer
@@ -17,6 +18,12 @@ clicks to its website, times it was put on a family's plan, and people who asked
   keyed hash of the address in the `throttle` table for up to two days, as it already does for sign-in attempts.
 - **Who sees it.** `claim_out()` adds `stats` to each claim the signed-in account holds. `/edit/stats/` lists the 40
   most-opened listings for the owner. There is no public view.
+- **Families asking** (Phase 14, while asks are on; `docs/requests.md`). The Overview tab also shows how many families
+  asked whether the program picks up from their school, school by school ("Pickup from Nebinger: 4 families."), never
+  who, with three answers: "We pick up there now" (the listing's own pickup schools field, on the Update tab), "We're
+  looking into it" and "Not this year". The families are told what it answers. Counts are free for every claimed
+  listing; a premium listing also sees which weekdays were asked for, and the months. A tile counts "families asked
+  about pickup" in the 30 days.
 - The preview copy counts nothing.
 
 ## Program managers' own fields
@@ -312,13 +319,15 @@ page, and every listing ends with the claim box (`listingTools()`).
 ## Emails to program managers about their listing
 
 An account that holds a standing claim is emailed about its listing (`mgr_run()` in `src/server/groups-api.php`).
-All three are sent by the morning job (`push_run`), never because of something a visitor did:
+All of them are sent by the morning job (`push_run`), never because of something a visitor did:
 
 - **The month's numbers**, the first morning of each month: how many times the listing was opened in the last 30
   days (and the 30 before, once counting has run that long), clicks to sign up and to the website, times it was put
-  on a plan, people who asked for its emails. Then one thing to do (`mgr_prompt()`), the first that applies: say
-  whether there's space (never said, or the answer ran out), send in a sign-up date (none still to come), ask
-  families for a review (none published), or propose an update. A claim less than `MGR_FRESH_DAYS` old is skipped.
+  on a plan, people who asked for its emails, questions sent, families who asked about pickup. Then one thing to do
+  (`mgr_prompt()`), the first that applies: answer the families asking about pickup ("4 families asked about pickup
+  from Nebinger", while asks are on and any is open), say whether there's space (never said, or the answer ran out),
+  send in a sign-up date (none still to come), ask families for a review (none published), or propose an update. A
+  claim less than `MGR_FRESH_DAYS` old is skipped.
 - **A review was published.** The build hands the server each program's count of published reviews (`r` in the
   listings it passes, beside `u`, "has a sign-up date still to come"). When a count goes up, the listing's managers
   are told, with a link to the reviews.
@@ -331,6 +340,11 @@ All three are sent by the morning job (`push_run`), never because of something a
   morning (`mgr_asked` in `meta` remembers), with the question in a yellow box and "Reply to this email, or open your
   listing's tools and propose a change". Nothing on the listing changes until the answer is in and checked; the
   managers page is where a change is proposed.
+- **Families asking about pickup** (Phase 14, while asks are on). One email the first time a school reaches the `tell`
+  count of open asks for the listing (3 unless `"requestRules"` says otherwise): "3 families asked about pickup from
+  Nebinger", with the three answers and a link to the managers page. Once for each listing and school (`mgr_req` in
+  `meta` remembers), however many more ask; after that the month's numbers carry it. A count, never who. See
+  `docs/requests.md`.
 
 The first time the job runs after this was added it only records where things stand (`mgr_month`, `mgr_week` and
 `mgr_rv` in the `meta` table), so nobody gets a backlog. Each email ends with "Stop the emails about your listing",

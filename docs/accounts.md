@@ -234,6 +234,12 @@ wide box on a school page, the home page, the days-off page and `/alerts/` (thos
 - **A new account** is then asked, in the box, for a first and last name and (both optional) a school and a
   neighborhood (`POST basics`). The account page's "Finish your account" step asks the same. The neighborhood list
   is every neighborhood the site names (`accountHoods()`), plus "Somewhere else".
+- **A new account leaves following something** (Phase 14, with `"firstFollow": true` under `"groups"`). When "Finish
+  your account" keeps a school, one more screen follows it, on its own: "Want Nebinger's dates by email? Sign-up dates
+  and days off, about two emails a month." with "Yes, email me" (a follow of `s:<school>`) and "Not now", and under
+  them an unticked box for the Sunday email (`w:<school>`). Nothing is ticked, and it is asked once (`firstFollow()` in
+  `groups.js`). An account that follows nothing never hears from the site, which is why it's asked. See
+  `docs/requests.md`.
 - **A phone number for texts** is optional, there and under "Texts" on the account page. It is kept only with the
   box ticked (never pre-ticked) beside wording that says what the texts are, that they haven't started, that rates
   may apply and that STOP ends them. The server keeps the number (US numbers, stored as `+1...`), when the yes was
@@ -244,6 +250,8 @@ wide box on a school page, the home page, the days-off page and `/alerts/` (thos
   step added that passes consenting numbers across. `/edit/stats/` counts how many people have agreed.
 - **Where it is kept.** Tables `follows` and `favs` in the accounts database, keyed `p:<program>`, `c:<camp>` or
   `s:<school>` (`s:all` is every school). `GET marks` paints the buttons; `POST follow` and `POST fav` change them.
+  While asks are on, `GET marks` also carries the household's asks (`requests`), so a program's page paints its Follow
+  box and its "Ask for pickup" button from one request (`MK.once()` in `site.js`).
 - **The emails** are still sent from Klaviyo by `scripts/send-alerts.mjs`, which reads each address's `programs`,
   `camps` and `schools` properties there. The browser tells Klaviyo (public key, as the old form did): a follow
   subscribes the address to the dates list with `follows_from_account: true` and appends to the right property; an
@@ -256,7 +264,8 @@ wide box on a school page, the home page, the days-off page and `/alerts/` (thos
   showdowns' ranking, best first, from `favorites` in the `profile` call; `paintKidFavs()`). Listings stopped from
   an email ("Stopped from an email", `#muted`) are with the emails, on the Account tab. Deleting the account
   unfollows everything first.
-- **Counts.** `follow`, `fav` and `hood_saved` in the tally; tiles on `/edit/stats/`. The analytics event for a
+- **Counts.** `follow`, `fav` and `hood_saved` in the tally; tiles on `/edit/stats/`, including the share of accounts
+  that follow something (anything, the Sunday email included). The analytics event for a
   follow is still `pas_alert_signup`; a favorite is `pas_favorite` (action, listing, place).
 
 **Stopping one listing from an email.** Every date email ends with "Stop emails about X" for each listing in it and
@@ -329,7 +338,9 @@ its own page.
 
 - **`/profile/` ("My profile", `profilePage()`) is a snapshot.** One card (`#card`, `paintCard()`): name, email
   address and whether the account is a parent's or a program manager's, then a row each for Kids (how many, and
-  their first names), Grades, School, Neighborhood, Following, Favorites, Schedules (weeks, summer and days-off plans
+  their first names), Grades, School, Neighborhood, Following, "What you've asked for" (while asks are on: each ask
+  for pickup with its school, its days, the program's answer when it has one, and "Stop", or "Remove" once answered;
+  `#asked`; see `docs/requests.md`), Favorites, Schedules (weeks, summer and days-off plans
   kept in the account), Calendars (My kids' calendar, and how many dates of their own are on this device), Emails
   and texts, and, when there are any, Sharing and Listings. Nothing on it can be typed into: each row has a link to
   the part of the account page where it is changed, and the card's button is "Edit my account". "What's new" sits

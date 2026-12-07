@@ -721,7 +721,7 @@ document.addEventListener('click', function (e) {
   var MK = null;
   if (marksHost && window.fetch && window.Promise) MK = (function () {
     var API = marksHost.getAttribute('data-api') || '', KEY = marksHost.getAttribute('data-dates-key') || '', LIST = marksHost.getAttribute('data-dates-list') || '';
-    var state = { user: null, follows: [], favs: [], lists: null, loaded: false };
+    var state = { user: null, follows: [], favs: [], lists: null, requests: [], loaded: false };
     var PROP = { p: 'programs', c: 'camps', s: 'schools', w: 'weeks' };
     function api(action, body) {
       if (!API) return Promise.resolve({ ok: false, message: 'This is the preview, so nothing was saved. It works on the live site.' });
@@ -767,6 +767,7 @@ document.addEventListener('click', function (e) {
       state.favs = (d.favs || []).map(function (x) { return x.k; });
       state.named = { follows: d.follows || [], favs: d.favs || [], muted: d.muted || [] };
       if (d.lists) state.lists = d.lists;
+      if (d.requests) state.requests = d.requests;   // the household's own asks, while asks are on
       state.stop = d.stop || '';
       state.loaded = true;
       if (state.user) sync(d.sync);
@@ -777,9 +778,11 @@ document.addEventListener('click', function (e) {
       }
       return d;
     }
+    var first = null;
     return {
       state: state, api: api, sync: sync,
       load: function () { return api('marks').then(take); },
+      once: function () { return first || (first = api('marks').then(take)); },   // one request for every part of the page that paints from it
       follow: function (k, on, kinds) { var body = { key: k, on: !!on }; if (on && kinds && kinds.length) body.kinds = kinds; return api('follow', body).then(take); },
       kindsOf: function (k) { var f = (state.named && state.named.follows || []).filter(function (x) { return x.k === k; })[0]; return f && f.kinds ? f.kinds : null; },
       fav: function (k, on) { return api('fav', { key: k, on: !!on }).then(take); },
@@ -1017,7 +1020,152 @@ document.addEventListener('click', function (e) {
       if (vb) vb.addEventListener('click', function () { act('fav'); });
       paint();
     });
-    if (signedHint()) MK.load().then(paintAll);
+    if (signedHint()) MK.once().then(paintAll);
+  })();
+
+  // ----- asking a program for pickup from your school (Phase 14, Part 1; docs/requests.md) -----
+  // A program that doesn't pick up from the family's school gets a button: "Ask for pickup from Nebinger", for the
+  // school saved on this device (on a school's own page, that school). One tap asks, with any weekdays ticked under it.
+  // The ask belongs to the account: the server keeps it (a program, a school and weekdays, nothing typed), the program
+  // sees how many families asked and never who, and the family is emailed when the program answers. Signed out, the tap
+  // opens the sign-in form in place, and the ask is made as the sign-in finishes ("r:pickup:<listing>:<school>:<days>").
+  // Analytics hears the kind of ask, the step and the kind of program: never the school or the listing.
+  (function () {
+    var slots = all(document, '[data-ask]');
+    if (!slots.length || !MK) return;
+    var DAYS = [['mon', 'Mon', 'Mondays'], ['tue', 'Tue', 'Tuesdays'], ['wed', 'Wed', 'Wednesdays'], ['thu', 'Thu', 'Thursdays'], ['fri', 'Fri', 'Fridays']];
+    var OTHERS = 'You and {n} other families have asked.';
+    var dayWords = function (ids) { var w = DAYS.filter(function (d) { return ids.indexOf(d[0]) > -1; }).map(function (d) { return d[2]; }); return w.length < 2 ? w.join('') : w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1]; };
+    var shortDay = function (iso) { var d = new Date(iso + 'T12:00:00Z'); return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
+    var host = document.querySelector('[data-ask][data-accounts]') || document.querySelector('[data-accounts]');
+    var accounts = function (then) {   // the sign-in form lives in the accounts script, fetched only when it's needed
+      if (window.pasAccount) { then(window.pasAccount); return; }
+      var src = host ? host.getAttribute('data-accounts') : '';
+      if (!src) { then(null); return; }
+      var t = document.createElement('script'); t.src = src;
+      t.onload = function () { then(window.pasAccount || null); };
+      t.onerror = function () { then(null); };
+      document.body.appendChild(t);
+    };
+    var covered = null;   // the schools with a page, for the picker, fetched once
+    var loadSchools = function (src, then) {
+      if (covered) { then(covered); return; }
+      if (!src || !window.fetch) { then(null); return; }
+      window.fetch(src).then(function (r) { return r.json(); }).then(function (d) { covered = d && d.covered ? d.covered : {}; then(covered); }, function () { then(null); });
+    };
+    var mine = function (key, school) { return (MK.state.requests || []).filter(function (r) { return r.kind === 'pickup' && r.listing === key && r.school === school; })[0] || null; };
+    var painters = [];
+    var paintAll = function () { painters.forEach(function (p) { p(); }); };
+    slots.forEach(function (slot) {
+      var key = slot.getAttribute('data-ask'), serves = (slot.getAttribute('data-ask-serves') || '').split(',').filter(Boolean);
+      var fixed = slot.getAttribute('data-ask-school') || '', fixedName = slot.getAttribute('data-ask-school-name') || '';
+      var pname = slot.getAttribute('data-ask-name') || 'This program', type = slot.getAttribute('data-ask-type') || '';
+      var chosen = [], picking = false, said = '', saidBad = false, signing = false;
+      var school = function () { return fixed ? { id: fixed, name: fixedName } : mySchool(); };
+      var tell = function (step) { track({ event: 'pas_request', request_kind: 'pickup', step: step, program_type: type }); };
+      var say = function (msg, bad) { said = msg || ''; saidBad = !!bad; };
+      var signinBox = el('div', 'ask-signin'); signinBox.hidden = true;
+      var waited = false;
+      var ask = function (s) {
+        if (!MK.state.loaded && store('pas-in') === '1' && !waited) { waited = true; MK.once().then(function () { ask(s); }); return; }   // signed in, and the page hasn't heard back yet
+        if (!MK.state.user) { open(s); return; }
+        MK.api('request_add', { kind: 'pickup', listing: key, school: s.id, days: chosen }).then(function (d) {
+          if (!d.ok) {
+            if (d.http === 401) { MK.state.user = null; try { window.localStorage.removeItem('pas-in'); } catch (e) { /* storage blocked */ } open(s); return; }
+            say(d.message, true); if (d.error === 'already') MK.load().then(paintAll); else paint();
+            return;
+          }
+          MK.state.requests = d.requests || []; say(''); chosen = []; tell('asked'); paintAll();
+        });
+      };
+      var stop = function (r) {
+        MK.api('request_stop', { kind: 'pickup', listing: key, school: r.school }).then(function (d) {
+          if (!d.ok) { say(d.message, true); paint(); return; }
+          MK.state.requests = d.requests || []; say(r.state === 'open' ? 'Stopped. ' + pname + ' won’t count your family for ' + r.sn + ' any more.' : ''); tell('stopped'); paintAll();
+        });
+      };
+      // signed out: the sign-in form opens here, and signing in makes the ask (on whichever device the code is typed)
+      var open = function (s) {
+        signinBox.hidden = false; signinBox.textContent = 'Loading…'; signing = true; say('');
+        tell('signin'); paint();
+        accounts(function (A) {
+          if (!A) { signinBox.hidden = true; signing = false; say('The sign-in couldn’t load. Check your connection and try again.', true); paint(); return; }
+          signinBox.textContent = '';
+          A.signIn(signinBox, 'r:pickup:' + key + ':' + s.id + (chosen.length ? ':' + chosen.join('.') : ''), function (d) {
+            signinBox.hidden = true; signinBox.textContent = ''; signing = false;
+            MK.load().then(function () {
+              var r = d && d.request;
+              if (r && r.error && r.error !== 'already') say('You’re signed in, but the ask didn’t go through. Try the button again.', true);
+              else { say(''); chosen = []; tell('asked'); }
+              if (d && d.user && !d.user.ready) say((said ? said + ' ' : '') + 'One more step: add your name on your account page, so the site knows who you are.', false);
+              paintAll();
+            });
+          }, 'Sign in, and your ask goes to ' + pname + '. If you’re new, this makes your free account. No password: we email you a 6-digit code, and you type it here.');
+          var first = signinBox.querySelector('input'); if (first) first.focus();
+        });
+      };
+      var paint = function () {
+        var s = school(), dev = mySchool();
+        slot.textContent = '';
+        // On a school's page the card is for that school: not for a family whose saved school is another one.
+        if ((fixed && dev && dev.id !== fixed) || (!fixed && s && serves.indexOf(s.id) > -1)) { slot.hidden = true; return; }
+        slot.hidden = false;
+        var r = s ? mine(key, s.id) : null;
+        if (r && r.state === 'open') {
+          var done = el('p', 'ask-done'); done.appendChild(el('b', null, 'Asked on ' + shortDay(r.made)));
+          done.appendChild(document.createTextNode(' for pickup from ' + r.sn + (r.days.length ? ' on ' + dayWords(r.days) : '') + '.' + (r.others ? ' ' + OTHERS.replace('{n}', r.others) : '')));
+          slot.appendChild(done);
+          if (r.answer && r.answer.a === 'looking') slot.appendChild(el('p', 'hint', pname + ' says it’s looking into it. We’ll email you if it adds ' + r.sn + '.'));
+          else slot.appendChild(el('p', 'hint', 'We’ll email you when ' + pname + ' answers, or adds ' + r.sn + '.'));
+          var sb = el('button', 'clear', 'Stop'); sb.type = 'button'; sb.setAttribute('aria-label', 'Stop asking ' + pname + ' about ' + r.sn);
+          sb.addEventListener('click', function () { sb.disabled = true; stop(r); });
+          slot.appendChild(sb);
+        } else {
+          if (r && r.state === 'answered' && r.answer && r.answer.a === 'no') slot.appendChild(el('p', 'hint ask-answer', pname + ' said it can’t add pickup from ' + r.sn + ' this year.'));
+          var b = el('button', 'btn ask-btn', s ? (r ? 'Ask again for pickup from ' + s.name : 'Ask for pickup from ' + s.name) : 'Ask for pickup from my school'); b.type = 'button';
+          b.addEventListener('click', function () {
+            var now = school();
+            if (now) { b.disabled = true; ask(now); return; }
+            picking = !picking; paint();
+          });
+          slot.appendChild(b);
+          if (picking && !s) {   // no school saved: pick it here, and it becomes this device's school too
+            var pf = el('form', 'ask-pick'), lab = el('label', null, 'Your school'), sel = el('select'), go = el('button', 'btn primary', 'Ask'); go.type = 'submit';
+            lab.htmlFor = 'ask-pick-' + key.replace(/[^a-z0-9]/g, '-'); sel.id = lab.htmlFor;
+            sel.appendChild(el('option', null, 'Loading the schools…'));
+            pf.appendChild(lab); pf.appendChild(sel); pf.appendChild(go);
+            loadSchools(slot.getAttribute('data-schools-src'), function (list) {
+              sel.textContent = '';
+              if (!list) { sel.appendChild(el('option', null, 'The schools couldn’t load')); go.disabled = true; return; }
+              Object.keys(list).filter(function (id) { return serves.indexOf(id) < 0; }).sort(function (x, y) { return list[x].localeCompare(list[y]); }).forEach(function (id) { var o = el('option', null, list[id]); o.value = id; sel.appendChild(o); });
+            });
+            pf.addEventListener('submit', function (e) {
+              e.preventDefault();
+              if (!sel.value || !covered || !covered[sel.value]) return;
+              keepSchool(sel.value, covered[sel.value]);
+              picking = false; go.disabled = true;
+              ask({ id: sel.value, name: covered[sel.value] });
+            });
+            slot.appendChild(pf);
+          }
+          var row = el('div', 'ask-days'); row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Which days? Optional');
+          row.appendChild(el('span', 'hint', 'Which days? Optional.'));
+          DAYS.forEach(function (d) {
+            var db = el('button', 'day', d[1]); db.type = 'button'; db.setAttribute('aria-pressed', String(chosen.indexOf(d[0]) > -1)); db.setAttribute('aria-label', d[2]);
+            db.addEventListener('click', function () { var i = chosen.indexOf(d[0]); if (i > -1) chosen.splice(i, 1); else chosen.push(d[0]); db.setAttribute('aria-pressed', String(i < 0)); });
+            row.appendChild(db);
+          });
+          slot.appendChild(row);
+          slot.appendChild(el('p', 'hint', pname + ' sees how many families asked, never who. We email you when it answers.'));
+        }
+        if (said) slot.appendChild(el('p', 'ask-status' + (saidBad ? ' bad' : ''), said));
+        if (said && /account page/.test(said)) { var fin = el('a', null, 'Finish your account'); fin.href = (document.querySelector('a.brand') ? document.querySelector('a.brand').getAttribute('href').replace(/index\.html$/, '') : '') + 'account/'; slot.appendChild(fin); }
+        if (signing) slot.appendChild(signinBox);
+      };
+      painters.push(paint);
+      paint();
+    });
+    if (store('pas-in') === '1') MK.once().then(function () { paintAll(); if (location.hash === '#ask-pickup') { var a = document.getElementById('ask-pickup'); if (a && a.scrollIntoView) a.scrollIntoView(); } });
   })();
 
   // ----- asking for a review -----

@@ -58,8 +58,9 @@ numbers and the other notes to the people who run a listing, a parent's question
 whoever sent a suggestion or a proposed change once a research run has settled it: "Your suggestion is now on the
 site", "It's already listed", "We couldn't verify your suggestion yet" and "We weren't able to add this suggestion
 automatically", see "The private queue" in `docs/listings.md`; and since Phase 6, "Thanks for your review" once a
-review is on the site, and the code to claim a listing, sent to the address its website publishes) are edited the same
-way. None of the answers carries small print at the bottom. Nothing is emailed when a manager's words, offer, pin,
+review is on the site, and the code to claim a listing, sent to the address its website publishes; and since Phase 14,
+"Your ask was answered" to a family that asked a program for pickup, and "Families asking about pickup" to the people
+who run a listing, see `docs/requests.md`) are edited the same way. None of the answers carries small print at the bottom. Nothing is emailed when a manager's words, offer, pin,
 photo or logo goes up or is turned down: their listing tools show "On your listing", or that the last one wasn't
 published and what it should be.
 
@@ -142,7 +143,9 @@ own key.
   what it follows (`push_due()`, the same rules as `dueFor()` in `scripts/send-alerts.mjs`: schools, programs, camps,
   the Sunday week, and nothing about a listing stopped from an email). One notification a morning: the first date
   named, the rest counted. Each date is told to each account once (`push_sent`). There is no catching up on a
-  missed morning and no "welcome" notification.
+  missed morning and no "welcome" notification. The same morning run also tells a family that asked a program for
+  pickup what became of the ask (Phase 14, `requests_run()`): one email and one notification, once, see
+  `docs/requests.md`.
 - **When.** Only between `PUSH_WINDOW` (7:50 to 11:50, Philadelphia). The job that sends the emails asks the site
   to do it (`POST push_run`) at each hourly run. Outside the morning the same workflow still calls `push_run` every
   hour (a single `curl` step, "The site's hourly jobs"), for the work below that isn't tied to the morning: the
@@ -339,7 +342,8 @@ in `site.config.json` turns it on (it is); `"off"` stops it, and the sign-up dig
 - **Published yesterday:** each run pull request merged, by the autopilot or by hand, with what it changed by kind
   (from its evidence file), the answers emailed to senders, managers' photos and words published, and anything undone.
 - **Waiting for you:** how many things the Needs-you page holds, by kind (held mail included), with its link, and the
-  autopilot's mode.
+  autopilot's mode. While asks are on (Phase 14), a line when families' asks for pickup wait at listings nobody has
+  claimed, linking to `/edit/requests/` ("Asks at listings nobody has claimed" in `docs/requests.md`).
 - **Mail:** emails from people that came in yesterday (while mail stays in the inbox: how many, left there for you to
   answer), and when the site handles them how many were held, replies that went from the site's
   address, replies that couldn't be sent this week, and the outreach sender's day (sent against the cap) and week
