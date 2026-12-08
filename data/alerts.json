@@ -3173,6 +3173,40 @@
       "button": "See the page"
     },
     {
+      "id": "campnews-makom-community-camp-2026-12-07",
+      "kind": "update",
+      "date": "2026-12-07",
+      "sendOn": "2026-12-08",
+      "expires": "2026-12-10",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "makom-community-camp"
+      ],
+      "when": "Update",
+      "title": "Makom Community",
+      "text": "Summer 2027 prices are posted: $550 a week.",
+      "url": "https://phillyafterschool.org/programs/makom-community/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp"
+    },
+    {
+      "id": "campnews-school-of-rock-philadelphia-2026-12-07",
+      "kind": "update",
+      "date": "2026-12-07",
+      "sendOn": "2026-12-08",
+      "expires": "2026-12-10",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "school-of-rock-philadelphia"
+      ],
+      "when": "Update",
+      "title": "School of Rock Philadelphia",
+      "text": "Summer 2027 prices are posted: $569 a week.",
+      "url": "https://phillyafterschool.org/summer-camps/school-of-rock-philadelphia/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp"
+    },
+    {
       "id": "off-independence-charter-2026-12-11",
       "kind": "dayoff",
       "date": "2026-12-11",

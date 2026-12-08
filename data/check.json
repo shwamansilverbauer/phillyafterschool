@@ -8745,10 +8745,10 @@
     "season": 2026,
     "summary": {
       "camps": 56,
-      "showingNextSummer": 16,
+      "showingNextSummer": 17,
       "needingABrowser": 25,
       "needingAPerson": 1,
-      "notReadYet": 13
+      "notReadYet": 14
     },
     "list": [
       {
@@ -8784,17 +8784,6 @@
         "signup": "Online. Its camp page has a separate Register button for Bella Vista and for Queen Village, and early drop-off and extended day are add-ons at checkout."
       },
       {
-        "camp": "fleisher-art-memorial-camp",
-        "name": "Fleisher Art Memorial",
-        "season": 2026,
-        "checked": "2026-10-07",
-        "url": "https://fleisher.org/children-and-youth-programs-2/",
-        "how": "fetch",
-        "look": "Session dates are listed week by week and prices appear as member and non-member rates per age group in the page body.",
-        "notes": "The street address is not on the camp page; it is Fleisher’s own building.",
-        "signup": "Sign-ups for 2026 opened January 12."
-      },
-      {
         "camp": "movemakers-camp",
         "name": "MoveMakers Philly",
         "season": 2026,
@@ -8803,46 +8792,6 @@
         "how": "fetch",
         "look": "Weeks are on the overview page. Hours, price and discounts are in the text of each camp’s own subpage, which links to Mindbody for booking.",
         "notes": "Three camp subpages with the year in their titles, so the addresses may change for 2027."
-      },
-      {
-        "camp": "butchers-sew-shop-camp",
-        "name": "Butcher’s Sew Shop Junior",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://butcher-s-sew-shop-junior.jumbula.com/summer-camp",
-        "how": "fetch",
-        "look": "The Jumbula summer-camp page lists each themed week as a row with dates, age group and price, with hours, extended care and discounts in the page text.",
-        "notes": "Details live on the shop’s Jumbula registration site."
-      },
-      {
-        "camp": "dandelion-summer-camp",
-        "name": "The Dandelion Project summer camp",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.thedandelionproject.us/summer-camp",
-        "how": "browser",
-        "look": "Price and sliding scale are in the intro. Each of the three camp types has its own block of dates.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The site answered 429 to a plain fetch earlier the same day. The old address /summercamp is gone."
-      },
-      {
-        "camp": "flipout-camp",
-        "name": "FlipOut Productions",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.flipoutproductions.com/summer-camp",
-        "how": "browser",
-        "look": "The Summer Camp page shows age groups and activities. Weeks and prices are probably inside an embedded registration widget.",
-        "signup": "Sign-ups open January 1, 2027. $25 off for registering before March 1, and 10% off for siblings."
-      },
-      {
-        "camp": "nlarts-summer-camp",
-        "name": "NLArts summer art camp",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.nlarts.org/summer-art-camp",
-        "how": "browser",
-        "look": "Fees by grade group are in the “Information & Fees” section. Session dates are inside the headings under “Sessions & Themes”, which open on a click.",
-        "notes": "Read with a headless browser on 2026-11-01; the session dates under “Sessions & Themes” come through in the page text without clicking. The old address /summer-art-camp-program is now a menu of programs."
       },
       {
         "camp": "rutabaga-naturearts",
@@ -8854,25 +8803,6 @@
         "look": "Ages, dates and schedule are under “Basics”, then “Pricing” and “Discounts”.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The site answered 429 to a plain fetch earlier the same day.",
         "signup": "The page says 2027 summer camp information is coming soon. For 2026 the early-bird discount ran through February 28."
-      },
-      {
-        "camp": "school-of-rock-philadelphia",
-        "name": "School of Rock Philadelphia",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
-        "how": "fetch",
-        "look": "The listing page gives camp names and dates. Each camp’s own page holds hours, ages and price.",
-        "notes": "The listing page can still return last year’s line-up with no prices; open a dated camp page for the price."
-      },
-      {
-        "camp": "seaport-summer-camp",
-        "name": "Seaport Summer Camp at Independence Seaport Museum",
-        "season": 2026,
-        "checked": "2026-11-01",
-        "url": "https://www.phillyseaport.org/camp",
-        "how": "fetch",
-        "look": "Weeks and themes are listed on the camp page with a registration link per week. Prices sit in a pricing section on the same page."
       },
       {
         "camp": "wissahickon-figure-skating",
@@ -9157,6 +9087,66 @@
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
+        "camp": "butchers-sew-shop-camp",
+        "name": "Butcher’s Sew Shop Junior",
+        "season": 2026,
+        "checked": "2026-12-07",
+        "url": "https://butcher-s-sew-shop-junior.jumbula.com/summer-camp",
+        "how": "fetch",
+        "look": "The Jumbula summer-camp page lists each themed week as a row with dates, age group and price, with hours, extended care and discounts in the page text.",
+        "notes": "Details live on the shop’s Jumbula registration site."
+      },
+      {
+        "camp": "dandelion-summer-camp",
+        "name": "The Dandelion Project summer camp",
+        "season": 2026,
+        "checked": "2026-12-07",
+        "url": "https://www.thedandelionproject.us/summer-camp",
+        "how": "browser",
+        "look": "Price and sliding scale are in the intro. Each of the three camp types has its own block of dates.",
+        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The site answered 429 to a plain fetch earlier the same day. The old address /summercamp is gone."
+      },
+      {
+        "camp": "fleisher-art-memorial-camp",
+        "name": "Fleisher Art Memorial",
+        "season": 2026,
+        "checked": "2026-12-07",
+        "url": "https://fleisher.org/children-and-youth-programs-2/",
+        "how": "fetch",
+        "look": "Session dates are listed week by week and prices appear as member and non-member rates per age group in the page body.",
+        "notes": "The street address is not on the camp page; it is Fleisher’s own building.",
+        "signup": "Sign-ups for 2026 opened January 12."
+      },
+      {
+        "camp": "flipout-camp",
+        "name": "FlipOut Productions",
+        "season": 2026,
+        "checked": "2026-12-07",
+        "url": "https://www.flipoutproductions.com/summer-camp",
+        "how": "browser",
+        "look": "The Summer Camp page shows age groups and activities. Weeks and prices are probably inside an embedded registration widget.",
+        "signup": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings."
+      },
+      {
+        "camp": "nlarts-summer-camp",
+        "name": "NLArts summer art camp",
+        "season": 2026,
+        "checked": "2026-12-07",
+        "url": "https://www.nlarts.org/summer-art-camp",
+        "how": "browser",
+        "look": "Fees by grade group are in the “Information & Fees” section. Session dates are inside the headings under “Sessions & Themes”, which open on a click.",
+        "notes": "Read with a headless browser on 2026-11-01; the session dates under “Sessions & Themes” come through in the page text without clicking. The old address /summer-art-camp-program is now a menu of programs."
+      },
+      {
+        "camp": "seaport-summer-camp",
+        "name": "Seaport Summer Camp at Independence Seaport Museum",
+        "season": 2026,
+        "checked": "2026-12-07",
+        "url": "https://www.phillyseaport.org/camp",
+        "how": "fetch",
+        "look": "Weeks and themes are listed on the camp page with a registration link per week. Prices sit in a pricing section on the same page."
+      },
+      {
         "camp": "greene-street-friends-summerfriends",
         "name": "SummerFriends Camp at Greene Street Friends School",
         "season": 2026,
@@ -9168,16 +9158,6 @@
         "signup": "The page says the 2027 calendar and costs are coming soon."
       },
       {
-        "camp": "camp-tps",
-        "name": "Camp TPS at The Philadelphia School",
-        "season": 2027,
-        "checked": "2026-11-01",
-        "url": "https://www.tpschool.org/tps-experience/camptps",
-        "how": "fetch",
-        "look": "Season dates are in the intro of the Camp TPS page. The price range and daily hours are on the linked Rates & Info page, and per-camp weeks are in the linked catalog.",
-        "signup": "Registration for summer 2027 opens in early December 2026."
-      },
-      {
         "camp": "camp-walnut",
         "name": "Camp Walnut at Walnut Street Theatre",
         "season": 2027,
@@ -9187,16 +9167,6 @@
         "look": "Each division is a separate course card in the CourseStorm catalog. Dates, hours and price are on the individual course page.",
         "notes": "The category address has the year in it (camp-walnut-2027). Listing pages load by script and come back empty to a plain fetch; individual course pages give dates, hours and price.",
         "signup": "Registration for Camp Walnut 2027 is open on CourseStorm. Discovery divisions take sign-ups first come, first served; Development and Performance divisions need an audition the week of May 17 to 21, 2027."
-      },
-      {
-        "camp": "moore-young-artists",
-        "name": "Moore College of Art & Design youth courses",
-        "season": 2027,
-        "checked": "2026-11-01",
-        "url": "https://moore.edu/academics/youth-education/",
-        "how": "fetch",
-        "look": "Dates, the daily schedule and the price per course are in the Program Details text.",
-        "notes": "The camp page has the year in its address, so next summer is a new page. Start from the youth-education page to find it."
       },
       {
         "camp": "music-theatre-philly-camp",
@@ -9219,16 +9189,6 @@
         "look": "The season dates and grade range are on the location home page. Weekly tuition by weeks booked, the early-bird window and the holiday weeks are on the Tuition Rates & Savings page in tables that open on a click; Club OT prices are on the extended-day page.",
         "notes": "Read with a headless browser on 2026-11-01; the rate tables come through in the page text. An earlier check found the rates page gone; it is back at /friendsselect/rates/.",
         "signup": "Enrollment for 2027 opens in November 2026, online through Bravo Enrollment, with early-bird savings from November 16 (the program told us). Friends Select camp office 215-298-9145; Chestnut Hill 215-247-7010."
-      },
-      {
-        "camp": "makom-community-camp",
-        "name": "Makom Community",
-        "season": 2027,
-        "checked": "2026-11-11",
-        "url": "https://makomcommunity.org/schools-out-camp/",
-        "how": "fetch",
-        "look": "“Camp Days for the 2026-2027 school year” is a dated list; Summer Break Camp is the last line. The $90 day price and the $100 late price are in the text above it.",
-        "notes": "The site lists two addresses (2401 Washington Ave and 1311 S Juniper St) without saying which holds camp; Makom’s manager told us camp is at 2401 Washington Ave."
       },
       {
         "camp": "arden-summer-camp",
@@ -9326,6 +9286,46 @@
         "signup": "The page says summer enrollment opens December 1; its programs are headed 2027."
       },
       {
+        "camp": "camp-tps",
+        "name": "Camp TPS at The Philadelphia School",
+        "season": 2027,
+        "checked": "2026-12-07",
+        "url": "https://www.tpschool.org/tps-experience/camptps",
+        "how": "fetch",
+        "look": "Season dates are in the intro of the Camp TPS page. The price range and daily hours are on the linked Rates & Info page, and per-camp weeks are in the linked catalog.",
+        "signup": "Registration for summer 2027 opens in early December 2026."
+      },
+      {
+        "camp": "makom-community-camp",
+        "name": "Makom Community",
+        "season": 2027,
+        "checked": "2026-12-07",
+        "url": "https://makomcommunity.org/schools-out-camp/",
+        "how": "fetch",
+        "look": "“Camp Days for the 2026-2027 school year” is a dated list; Summer Break Camp is the last line. The $90 day price and the $100 late price are in the text above it.",
+        "notes": "The site lists two addresses (2401 Washington Ave and 1311 S Juniper St) without saying which holds camp; Makom’s manager told us camp is at 2401 Washington Ave."
+      },
+      {
+        "camp": "moore-young-artists",
+        "name": "Moore College of Art & Design youth courses",
+        "season": 2027,
+        "checked": "2026-12-07",
+        "url": "https://moore.edu/academics/youth-education/",
+        "how": "fetch",
+        "look": "Dates, the daily schedule and the price per course are in the Program Details text.",
+        "notes": "The camp page has the year in its address, so next summer is a new page. Start from the youth-education page to find it."
+      },
+      {
+        "camp": "school-of-rock-philadelphia",
+        "name": "School of Rock Philadelphia",
+        "season": 2027,
+        "checked": "2026-12-07",
+        "url": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+        "how": "fetch",
+        "look": "The listing page gives camp names and dates. Each camp’s own page holds hours, ages and price.",
+        "notes": "The listing page can still return last year’s line-up with no prices; open a dated camp page for the price."
+      },
+      {
         "camp": "waldorf-school-summer-camps",
         "name": "Summer camps at the Waldorf School of Philadelphia",
         "season": 2027,
@@ -9341,37 +9341,37 @@
       {
         "name": "University City Arts League art day camps",
         "url": "http://www.ucartsleague.org/",
-        "why": "Not read yet: the site could not be opened on 2026-10-07 or 2026-11-09 (the browser got an error page), and a search turned up no other site for it."
+        "why": "Not read yet: the site could not be opened on 2026-10-07 or 2026-11-09 (the browser got an error page), and a search turned up no other site for it. The site’s address did not resolve on 2026-12-07 either."
       },
       {
         "name": "PlayArts summer camp",
         "url": "https://www.playartsphilly.com/",
-        "why": "Still no summer camp on 2026-11-01: the site’s Day Camps page lists only 2026–27 school-year day camps at the Maas Building, 1320 N 5th St."
+        "why": "Still no summer camp on 2026-11-01: the site’s Day Camps page lists only 2026–27 school-year day camps at the Maas Building, 1320 N 5th St. Still no summer camp on its home page on 2026-12-07."
       },
       {
         "name": "Philadelphia Girls Choir choral camp",
         "url": "https://www.phillygirlschoir.org/choral-camp/",
-        "why": "The camp address still leads to the Philadelphia Youth Choral Ensembles home page (pycemusic.org), with no camp on it (2026-11-01)."
+        "why": "The camp address still leads to the Philadelphia Youth Choral Ensembles home page (pycemusic.org), with no camp on it (2026-11-01). The camp address returned an error (502) on 2026-12-07."
       },
       {
         "name": "Girls Rock Philly",
         "url": "https://www.girlsrockphilly.org/",
-        "why": "Its Summer Camp link still points to a 2022 camp page on 2026-11-01; the home page gives no camp dates."
+        "why": "Its Summer Camp link still points to a 2022 camp page on 2026-11-01; the home page gives no camp dates. Still no camp dates on its home page on 2026-12-07."
       },
       {
         "name": "Move It Kidz 4 Fitness",
         "url": "https://moveitkidz4fitness.com/k4f-summer-camp",
-        "why": "Its camp page still returned “page not found” on 2026-11-01."
+        "why": "Its camp page still returned “page not found” on 2026-11-01. The camp page still returned 404 on 2026-12-07."
       },
       {
         "name": "Ed Snider Youth Hockey & Education camps",
         "url": "https://sniderhockey.org/hockey/",
-        "why": "Read in a browser on 2026-11-01: the hockey page has a Summer Camps tab, but its dates, ages, cost and rinks are still not in the page text."
+        "why": "Read in a browser on 2026-11-01: the hockey page has a Summer Camps tab, but its dates, ages, cost and rinks are still not in the page text. Still no summer camp dates on the hockey page on 2026-12-07."
       },
       {
         "name": "Wissahickon Skating Club hockey camp",
         "url": "https://www.wissskating.com/camps/",
-        "why": "The camps page returned a 404 on 2026-11-01."
+        "why": "The camps page returned a 404 on 2026-11-01. Still 404 on 2026-12-07."
       },
       {
         "name": "CORA Early Years at Huntingdon Mills",
@@ -9381,7 +9381,7 @@
       {
         "name": "Code Ninjas South Philadelphia camps",
         "url": "https://www.codeninjas.com/pa-south-philadelphia",
-        "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading."
+        "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading. On 2026-12-07 its page listed winter camps but no summer 2027 weeks or price."
       },
       {
         "name": "Snapology of Philadelphia",
@@ -9396,9 +9396,14 @@
         "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey."
       },
       {
+        "name": "Kroctastic Day Camp at the Salvation Army Kroc Center",
+        "url": "https://easternusa.salvationarmy.org/philadelphia-kroc/camp",
+        "why": "Found on 2026-12-07 as a day camp at the Kroc Center in North Philadelphia; its camp page returned 404 to a browser that day, so it could not be read."
+      },
+      {
         "name": "Miquon Day Camp",
-        "url": "https://miquon.org/about-miquon-day-camp/camp/",
-        "why": "Not read yet: added 2026-12-06, a day camp run by the Miquon School just outside Northwest Philadelphia, 9.7 miles from City Hall."
+        "url": "https://www.miquon.org/camp/info-registration",
+        "why": "Read on 2026-12-07 and proposed in its own pull request for Josh: its site shows a Cloudflare check to the gate, and the gate could not confirm its nonprofit vouch."
       }
     ],
     "dropped": [
