@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-waldorf-school-summer-camps-2027-03-31@phillyafters
+ chool.org
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Summer camps at the Waldorf School of Philadelphia: 
+ Last day for the second early-bird price ($475 a week; $495 
+ for Wonder Studios)
+DESCRIPTION:https://phillywaldorf.com/info-registration?utm_
+ source=phillyafterschool.org&utm_medium=referral&utm_campaig
+ n=directory&utm_content=calendar\n\nFrom Philly After School
+ : https://phillyafterschool.org/
+URL:https://phillywaldorf.com/info-registration
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Summer camps at the Waldorf School of Philadelph
+ ia: Last day for the second early-bird price ($475 a week; $
+ 495 for Wonder Studios)
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

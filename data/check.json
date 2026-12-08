@@ -8744,8 +8744,8 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 54,
-      "showingNextSummer": 15,
+      "camps": 56,
+      "showingNextSummer": 16,
       "needingABrowser": 25,
       "needingAPerson": 1,
       "notReadYet": 13
@@ -9157,6 +9157,17 @@
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
+        "camp": "greene-street-friends-summerfriends",
+        "name": "SummerFriends Camp at Greene Street Friends School",
+        "season": 2026,
+        "checked": "2026-12-08",
+        "url": "https://greenestreetfriends.org/summerfriends",
+        "how": "fetch",
+        "look": "Dates, hours and the weekly price are under “Calendar & Costs” near the bottom of the SummerFriends page; the school’s address is in the footer.",
+        "notes": "Read with a plain fetch and in a browser on 2026-12-08.",
+        "signup": "The page says the 2027 calendar and costs are coming soon."
+      },
+      {
         "camp": "camp-tps",
         "name": "Camp TPS at The Philadelphia School",
         "season": 2027,
@@ -9313,6 +9324,17 @@
         "look": "The Summer Dance Programs page lists each program with Old City and Ardmore session tables (dates, hours, tuition) that open on a click under each heading; a headless browser gets their text.",
         "notes": "An older, undated page at /programs/summer-program2/ has prices that look like 2023. Do not use it.",
         "signup": "The page says summer enrollment opens December 1; its programs are headed 2027."
+      },
+      {
+        "camp": "waldorf-school-summer-camps",
+        "name": "Summer camps at the Waldorf School of Philadelphia",
+        "season": 2027,
+        "checked": "2026-12-08",
+        "url": "https://phillywaldorf.com/info-registration",
+        "how": "fetch",
+        "look": "The Info & Registration page lists the season dates, hours and a price table by program, with early-bird columns. The summer camps page has the week-by-week list.",
+        "notes": "The two pages disagreed on the first early-bird deadline on 2026-12-08 (January 21 on the summer camps page, January 31 on Info & Registration).",
+        "signup": "Registration opened November 20, 2026."
       }
     ],
     "todo": [

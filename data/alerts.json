@@ -3105,6 +3105,14 @@
     {
       "id": "neighborhub-summer-in-the-city",
       "name": "The NeighborHub: Summer in the City"
+    },
+    {
+      "id": "waldorf-school-summer-camps",
+      "name": "Summer camps at the Waldorf School of Philadelphia"
+    },
+    {
+      "id": "greene-street-friends-summerfriends",
+      "name": "SummerFriends Camp at Greene Street Friends School"
     }
   ],
   "added": {
@@ -13015,6 +13023,61 @@
       "text": "From Northwood’s own calendar. 7 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/northwood/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Northwood’s week"
+    },
+    {
+      "id": "campreg-waldorf-school-summer-camps-2027-03-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "waldorf-school-summer-camps"
+      ],
+      "title": "Summer camps at the Waldorf School of Philadelphia",
+      "url": "https://phillyafterschool.org/summer-camps/waldorf-school-summer-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Summer camps at the Waldorf School of Philadelphia",
+      "kind": "register",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-28",
+      "when": "Wednesday, March 31 · Price goes up",
+      "text": "Last day for the second early-bird price ($475 a week; $495 for Wonder Studios)."
+    },
+    {
+      "id": "campreg-waldorf-school-summer-camps-2027-03-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "waldorf-school-summer-camps"
+      ],
+      "title": "Summer camps at the Waldorf School of Philadelphia",
+      "url": "https://phillyafterschool.org/summer-camps/waldorf-school-summer-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Summer camps at the Waldorf School of Philadelphia",
+      "kind": "today",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-31",
+      "when": "Today, Wednesday, March 31 · Price goes up",
+      "text": "Last day for the second early-bird price ($475 a week; $495 for Wonder Studios)."
+    },
+    {
+      "id": "campreg-waldorf-school-summer-camps-2027-03-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "waldorf-school-summer-camps"
+      ],
+      "title": "Summer camps at the Waldorf School of Philadelphia",
+      "url": "https://phillyafterschool.org/summer-camps/waldorf-school-summer-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Summer camps at the Waldorf School of Philadelphia",
+      "kind": "soon",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-30",
+      "expires": "2027-03-30",
+      "when": "Tomorrow, Wednesday, March 31 · Price goes up",
+      "text": "Last day for the second early-bird price ($475 a week; $495 for Wonder Studios)."
     },
     {
       "id": "off-byers-2027-04-09",
