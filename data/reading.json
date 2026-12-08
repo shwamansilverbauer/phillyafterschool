@@ -360,6 +360,12 @@
     "seen": "2026-12-06"
   },
   {
+    "match": "schoolofrock.com/locations/philadelphia/music-camps",
+    "how": "browser",
+    "why": "The camp list is drawn by JavaScript: a plain fetch on 2026-12-07 got the page with no 2027 camps, while a browser showed eight with dates and ages.",
+    "seen": "2026-12-07"
+  },
+  {
     "match": "www.tpschool.org/tps-experience/camptps",
     "how": "person",
     "why": "The Philadelphia School’s Camp TPS winter and spring break pages answered HTTP 403 to the link sweep on 2026-12-07, so they are read by a person.",
