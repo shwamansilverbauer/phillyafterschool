@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3114,57 +3114,6 @@
   },
   "alerts": [
     {
-      "id": "added-jh-brown",
-      "kind": "added",
-      "date": "2026-12-05",
-      "sendOn": "2026-12-05",
-      "expires": "2026-12-07",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "joseph-h-brown-school"
-      ],
-      "when": "New",
-      "title": "J.H. Brown now has a page",
-      "text": "You asked to be told. 2 programs are listed for J.H. Brown so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/jh-brown/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-penrose",
-      "kind": "added",
-      "date": "2026-12-05",
-      "sendOn": "2026-12-05",
-      "expires": "2026-12-07",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "penrose-school"
-      ],
-      "when": "New",
-      "title": "Penrose now has a page",
-      "text": "You asked to be told. 2 programs are listed for Penrose so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/penrose/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-solis-cohen",
-      "kind": "added",
-      "date": "2026-12-05",
-      "sendOn": "2026-12-05",
-      "expires": "2026-12-07",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "solomon-solis-cohen-school"
-      ],
-      "when": "New",
-      "title": "Solis-Cohen now has a page",
-      "text": "You asked to be told. 2 programs are listed for Solis-Cohen so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/solis-cohen/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
       "id": "added-ad-prima-overbrook",
       "kind": "added",
       "date": "2026-12-06",
@@ -3214,58 +3163,6 @@
       "text": "You asked to be told. 2 programs are listed for Tilden so far: the ones at the school, the ones that pick up from it and the ones close by.",
       "url": "https://phillyafterschool.org/tilden/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the page"
-    },
-    {
-      "id": "reg-philly-art-center-qv-2026-12-07",
-      "schools": [
-        "nebinger",
-        "meredith",
-        "coppin",
-        "vare-washington",
-        "mccall",
-        "southwark",
-        "independence-charter"
-      ],
-      "programs": [
-        "philly-art-center-qv"
-      ],
-      "part": "after",
-      "title": "Philly Art Center, Queen Village",
-      "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "dateKind": "last",
-      "say": "last day to enroll at Philly Art Center, Queen Village",
-      "kind": "register",
-      "date": "2026-12-07",
-      "sendOn": "2026-12-06",
-      "when": "Monday, December 7 · Last day",
-      "text": "Last day to change a Winter/Spring registration."
-    },
-    {
-      "id": "reg-philly-art-center-qv-2026-12-07-day",
-      "schools": [
-        "nebinger",
-        "meredith",
-        "coppin",
-        "vare-washington",
-        "mccall",
-        "southwark",
-        "independence-charter"
-      ],
-      "programs": [
-        "philly-art-center-qv"
-      ],
-      "part": "after",
-      "title": "Philly Art Center, Queen Village",
-      "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "dateKind": "last",
-      "say": "last day to enroll at Philly Art Center, Queen Village",
-      "kind": "today",
-      "date": "2026-12-07",
-      "sendOn": "2026-12-07",
-      "when": "Today, Monday, December 7 · Last day",
-      "text": "Last day to change a Winter/Spring registration."
     },
     {
       "id": "off-independence-charter-2026-12-11",
