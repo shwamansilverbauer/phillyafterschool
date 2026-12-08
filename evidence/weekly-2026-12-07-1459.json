@@ -1,0 +1,191 @@
+{
+  "run": "weekly-2026-12-07-1459",
+  "items": [
+    {
+      "item": "link:penn-ice-rink",
+      "kind": "link",
+      "listing": "p:penn-ice-rink",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "website",
+          "old": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults",
+          "new": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "register.url",
+          "old": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults",
+          "new": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults].label",
+          "old": "Penn Ice Rink group lessons",
+          "new": null,
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults].url",
+          "old": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults",
+          "new": null,
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration].label",
+          "old": null,
+          "new": "Penn Ice Rink group lessons",
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration].url",
+          "old": null,
+          "new": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.url",
+          "old": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults",
+          "new": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.check.url",
+          "old": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults",
+          "new": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults].label",
+          "old": "Penn Ice Rink group lessons",
+          "new": null,
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults].url",
+          "old": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults",
+          "new": null,
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration].label",
+          "old": null,
+          "new": "Penn Ice Rink group lessons",
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration].url",
+          "old": null,
+          "new": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "source": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
+          "quote": "Penn's Learn to Skate sessions run for five weeks on Sundays at noon for ages 5 through adult.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "link:www.tpschool.org/tps-experience/camptps",
+      "kind": "link",
+      "listing": "reading:www.tpschool.org/tps-experience/camptps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "match",
+          "old": null,
+          "new": "www.tpschool.org/tps-experience/camptps",
+          "source": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "how",
+          "old": null,
+          "new": "person",
+          "source": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "why",
+          "old": null,
+          "new": "The Philadelphia School’s Camp TPS winter and spring break pages answered HTTP 403 to the link sweep on 2026-12-07, so they are read by a person.",
+          "source": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "link:miquon.org",
+      "kind": "link",
+      "listing": "reading:miquon.org",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "match",
+          "old": null,
+          "new": "miquon.org",
+          "source": "https://miquon.org/about-miquon-day-camp/camp/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "how",
+          "old": null,
+          "new": "person",
+          "source": "https://miquon.org/about-miquon-day-camp/camp/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "why",
+          "old": null,
+          "new": "The Miquon School’s day camp page answered HTTP 403 to the link sweep on 2026-12-07, so it is read by a person.",
+          "source": "https://miquon.org/about-miquon-day-camp/camp/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}

@@ -8844,10 +8844,10 @@
     "price": "paid",
     "phone": "215-898-1923",
     "email": "",
-    "website": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults",
+    "website": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
     "register": {
       "how": "online",
-      "url": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults",
+      "url": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
       "label": "See sessions",
       "note": "The rink’s page links to its sign-up for each session."
     },
@@ -8855,7 +8855,7 @@
     "sources": [
       {
         "label": "Penn Ice Rink group lessons",
-        "url": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults"
+        "url": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration"
       }
     ],
     "lastVerified": "2026-11-01",
@@ -8872,9 +8872,9 @@
         "sun": "noon"
       },
       "cost": "$175 a session, plus $18.50 once a season. A parent pass is $35.",
-      "url": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults",
+      "url": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
       "check": {
-        "url": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults",
+        "url": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration",
         "how": "fetch",
         "look": "The body text gives the Sunday noon start, the six lists of session dates and the $175 fee.",
         "notes": "Sessions fill and close; sessions 1 and 2 were full by November."
@@ -8882,7 +8882,7 @@
       "sources": [
         {
           "label": "Penn Ice Rink group lessons",
-          "url": "https://icerink.business-services.upenn.edu/skating-lessons/group-lessons-5-years-old-through-adults"
+          "url": "https://icerink.business-services.upenn.edu/skating-lessons/learn-skate-registration"
         }
       ],
       "checked": "2026-11-01"
