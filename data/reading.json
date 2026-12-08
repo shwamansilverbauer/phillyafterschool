@@ -358,5 +358,17 @@
     "how": "person",
     "why": "PAL’s site answers HTTP 403 to the gate’s reader (a plain fetch on 2026-12-06 got the page), and its robots.txt asks for a minute between requests, so its locations page is read by a person.",
     "seen": "2026-12-06"
+  },
+  {
+    "match": "www.tpschool.org/tps-experience/camptps",
+    "how": "person",
+    "why": "The Philadelphia School’s Camp TPS winter and spring break pages answered HTTP 403 to the link sweep on 2026-12-07, so they are read by a person.",
+    "seen": "2026-12-07"
+  },
+  {
+    "match": "miquon.org",
+    "how": "person",
+    "why": "The Miquon School’s day camp page answered HTTP 403 to the link sweep on 2026-12-07, so it is read by a person.",
+    "seen": "2026-12-07"
   }
 ]
