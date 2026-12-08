@@ -2378,6 +2378,106 @@
     "look": "The Summer Camp page lists ages, hours, the weekly rate and the sibling discount. The register button goes to Jumbula.",
     "notes": "Use the address with the closing slash: without it the site served a bot check on December 3, 2026. The new site, theneighborhubphilly.org/summer, still showed 2025's Discovery Camp weeks."
    }
+  },
+  {
+   "id": "waldorf-school-summer-camps",
+   "name": "Summer camps at the Waldorf School of Philadelphia",
+   "what": "Day camp on the school’s wooded Germantown campus, led by Waldorf teachers: Summergarten for ages 3–5, Camp Wonder for grades 1–3 and Wonder Studios for grades 4–8.",
+   "types": [
+    "daycamp",
+    "nature",
+    "art"
+   ],
+   "ages": "Ages 3–14: Summergarten ages 3–5, Camp Wonder grades 1–3, Wonder Studios grades 4–8 (by the grade entered in fall 2027)",
+   "ageMin": 3,
+   "ageMax": 14,
+   "season": 2027,
+   "weeks": "June 21 to August 20, 2027, nine one-week sessions; the third week runs July 6 to 9",
+   "hours": "8 am to 4 pm, Monday to Friday",
+   "extended": "Early drop-off and late pick-up are included at no extra cost.",
+   "cost": "$499 a week for Summergarten and Camp Wonder, $549 for Wonder Studios. Early-bird prices are $449 ($465 for Wonder Studios) through January 31 and $475 ($495) through March 31, with up to 30% off for three or more weeks during early bird.",
+   "weekly": 499,
+   "price": "paid",
+   "aid": "Limited tuition assistance, first come, first served.",
+   "address": "6000 Wayne Ave",
+   "neighborhoods": [
+    "Germantown"
+   ],
+   "phone": "215-248-1662",
+   "website": "https://phillywaldorf.com/summer-camps",
+   "registerUrl": "https://phillywaldorf.com/info-registration",
+   "signup": "Registration opened November 20, 2026.",
+   "note": "The camp’s main summer page says early-bird pricing runs through January 21, 2027, while its Dates & Prices page says January 31; ask the camp which is right. Snacks and project materials are included.",
+   "dates": [
+    {
+     "date": "2027-03-31",
+     "label": "Last day for the second early-bird price ($475 a week; $495 for Wonder Studios)",
+     "kind": "early"
+    }
+   ],
+   "vouch": {
+    "kind": "school",
+    "url": "https://phillywaldorf.com/summer-camps"
+   },
+   "sources": [
+    {
+     "label": "Summer camps at the Waldorf School of Philadelphia",
+     "url": "https://phillywaldorf.com/summer-camps"
+    },
+    {
+     "label": "Summer 2027 dates and prices",
+     "url": "https://phillywaldorf.com/info-registration"
+    }
+   ],
+   "checked": "2026-12-08",
+   "check": {
+    "url": "https://phillywaldorf.com/info-registration",
+    "how": "fetch",
+    "look": "The Info & Registration page lists the season dates, hours and a price table by program, with early-bird columns. The summer camps page has the week-by-week list.",
+    "notes": "The two pages disagreed on the first early-bird deadline on 2026-12-08 (January 21 on the summer camps page, January 31 on Info & Registration)."
+   }
+  },
+  {
+   "id": "greene-street-friends-summerfriends",
+   "name": "SummerFriends Camp at Greene Street Friends School",
+   "what": "Themed week-long camps for ages 3–6, with plenty of outdoor time and water play, run mostly by the school’s own faculty and staff.",
+   "types": [
+    "daycamp"
+   ],
+   "ages": "Ages 3–6",
+   "ageMin": 3,
+   "ageMax": 6,
+   "season": 2026,
+   "weeks": "June 15 to August 7, 2026, by the week",
+   "hours": "8 am to 3:30 pm, Monday to Friday",
+   "cost": "$450 a week, with a discount for several weeks. Families send lunch and snack.",
+   "weekly": 450,
+   "price": "paid",
+   "address": "20 W Armat St",
+   "neighborhoods": [
+    "Germantown"
+   ],
+   "phone": "215-438-7000",
+   "website": "https://greenestreetfriends.org/summerfriends",
+   "signup": "The page says the 2027 calendar and costs are coming soon.",
+   "note": "These are the summer 2026 dates and price; the camp says 2027’s are coming soon.",
+   "vouch": {
+    "kind": "school",
+    "url": "https://greenestreetfriends.org/summerfriends"
+   },
+   "sources": [
+    {
+     "label": "SummerFriends Camp at Greene Street Friends School",
+     "url": "https://greenestreetfriends.org/summerfriends"
+    }
+   ],
+   "checked": "2026-12-08",
+   "check": {
+    "url": "https://greenestreetfriends.org/summerfriends",
+    "how": "fetch",
+    "look": "Dates, hours and the weekly price are under “Calendar & Costs” near the bottom of the SummerFriends page; the school’s address is in the footer.",
+    "notes": "Read with a plain fetch and in a browser on 2026-12-08."
+   }
   }
  ],
  "todo": [

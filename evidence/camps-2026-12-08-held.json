@@ -1,0 +1,607 @@
+{
+  "run": "camps-2026-12-08-held",
+  "items": [
+    {
+      "item": "camp:waldorf-school-summer-camps",
+      "kind": "new-listing",
+      "listing": "c:waldorf-school-summer-camps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Summer camps at the Waldorf School of Philadelphia",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "Day camp for ages 3 to 14 on our wooded campus in Germantown. Waldorf teachers, small groups, and a rhythm that gives children room to play, make and explore.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Day camp on the school’s wooded Germantown campus, led by Waldorf teachers: Summergarten for ages 3–5, Camp Wonder for grades 1–3 and Wonder Studios for grades 4–8.",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Summergarten Ages 3–5 $499 $449 $475 Camp Wonder Grades 1–3 Wonder Studios Grades 4–8 $549 $465 $495",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Day camp on the school’s wooded Germantown campus, led by Waldorf teachers: Summergarten for ages 3–5, Camp Wonder for grades 1–3 and Wonder Studios for grades 4–8.",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "Day camp for ages 3 to 14 on our wooded campus in Germantown. Waldorf teachers, small groups, and a rhythm that gives children room to play, make and explore.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "nature",
+            "art"
+          ],
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "Day camp for ages 3 to 14 on our wooded campus in Germantown. Waldorf teachers, small groups, and a rhythm that gives children room to play, make and explore.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 3–14: Summergarten ages 3–5, Camp Wonder grades 1–3, Wonder Studios grades 4–8 (by the grade entered in fall 2027)",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Summergarten Ages 3–5 $499 $449 $475 Camp Wonder Grades 1–3 Wonder Studios Grades 4–8 $549 $465 $495",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 3–14: Summergarten ages 3–5, Camp Wonder grades 1–3, Wonder Studios grades 4–8 (by the grade entered in fall 2027)",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "Day camp for ages 3 to 14 on our wooded campus in Germantown. Waldorf teachers, small groups, and a rhythm that gives children room to play, make and explore.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 3–14: Summergarten ages 3–5, Camp Wonder grades 1–3, Wonder Studios grades 4–8 (by the grade entered in fall 2027)",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "The grade your child enters in fall 2027.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 3,
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "Day camp for ages 3 to 14 on our wooded campus in Germantown. Waldorf teachers, small groups, and a rhythm that gives children room to play, make and explore.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 14,
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "Day camp for ages 3 to 14 on our wooded campus in Germantown. Waldorf teachers, small groups, and a rhythm that gives children room to play, make and explore.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "Summer 2027 • June 21 - August 20",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to August 20, 2027, nine one-week sessions; the third week runs July 6 to 9",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "9 weeks: June 21 – August 20, 2027",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to August 20, 2027, nine one-week sessions; the third week runs July 6 to 9",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "WEEK 3 Jul 6–9",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8 am to 4 pm, Monday to Friday",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Hours: 8:00 a.m. – 4:00 p.m., Monday to Friday.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Early drop-off and late pick-up are included at no extra cost.",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "A full day, 8:00–4:00. Early drop-off and late pick-up at no extra cost",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$499 a week for Summergarten and Camp Wonder, $549 for Wonder Studios. Early-bird prices are $449 ($465 for Wonder Studios) through January 31 and $475 ($495) through March 31, with up to 30% off for three or more weeks during early bird.",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Summergarten Ages 3–5 $499 $449 $475 Camp Wonder Grades 1–3 Wonder Studios Grades 4–8 $549 $465 $495",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$499 a week for Summergarten and Camp Wonder, $549 for Wonder Studios. Early-bird prices are $449 ($465 for Wonder Studios) through January 31 and $475 ($495) through March 31, with up to 30% off for three or more weeks during early bird.",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Early-bird prices through January 31.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$499 a week for Summergarten and Camp Wonder, $549 for Wonder Studios. Early-bird prices are $449 ($465 for Wonder Studios) through January 31 and $475 ($495) through March 31, with up to 30% off for three or more weeks during early bird.",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "EARLY BIRD UNTIL MAR 31",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$499 a week for Summergarten and Camp Wonder, $549 for Wonder Studios. Early-bird prices are $449 ($465 for Wonder Studios) through January 31 and $475 ($495) through March 31, with up to 30% off for three or more weeks during early bird.",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Mix and match any 3 weeks or more for one child and save up to 30% during early bird.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 499,
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Summergarten Ages 3–5 $499 $449 $475 Camp Wonder Grades 1–3 Wonder Studios Grades 4–8 $549 $465 $495",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Summergarten Ages 3–5 $499 $449 $475 Camp Wonder Grades 1–3 Wonder Studios Grades 4–8 $549 $465 $495",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "Limited tuition assistance, first come, first served.",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Limited Tuition assistance is available on a first come, first served basis.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "6000 Wayne Ave",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "6000 Wayne Avenue Philadelphia, PA 19144 (215) 248-1662",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Germantown"
+          ],
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "Day camp for ages 3 to 14 on our wooded campus in Germantown. Waldorf teachers, small groups, and a rhythm that gives children room to play, make and explore.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-248-1662",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "6000 Wayne Avenue Philadelphia, PA 19144 (215) 248-1662",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://phillywaldorf.com/summer-camps",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://phillywaldorf.com/info-registration",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration opened November 20, 2026.",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Registration opens November 20, 2026",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp’s main summer page says early-bird pricing runs through January 21, 2027, while its Dates & Prices page says January 31; ask the camp which is right. Snacks and project materials are included.",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "Registration opens November 20,2026. Early-bird pricing through January 21 2027",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp’s main summer page says early-bird pricing runs through January 21, 2027, while its Dates & Prices page says January 31; ask the camp which is right. Snacks and project materials are included.",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Early-bird prices through January 31.",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp’s main summer page says early-bird pricing runs through January 21, 2027, while its Dates & Prices page says January 31; ask the camp which is right. Snacks and project materials are included.",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Healthy snacks and all project materials",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-03-31].date",
+          "old": null,
+          "new": "2027-03-31",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "EARLY BIRD UNTIL MAR 31",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-03-31].label",
+          "old": null,
+          "new": "Last day for the second early-bird price ($475 a week; $495 for Wonder Studios)",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "EARLY BIRD UNTIL MAR 31",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-03-31].label",
+          "old": null,
+          "new": "Last day for the second early-bird price ($475 a week; $495 for Wonder Studios)",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "Summergarten Ages 3–5 $499 $449 $475 Camp Wonder Grades 1–3 Wonder Studios Grades 4–8 $549 $465 $495",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-03-31].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://phillywaldorf.com/info-registration",
+          "quote": "EARLY BIRD UNTIL MAR 31",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "school",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.url",
+          "old": null,
+          "new": "https://phillywaldorf.com/summer-camps",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://phillywaldorf.com/summer-camps].label",
+          "old": null,
+          "new": "Summer camps at the Waldorf School of Philadelphia",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://phillywaldorf.com/summer-camps].url",
+          "old": null,
+          "new": "https://phillywaldorf.com/summer-camps",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://phillywaldorf.com/info-registration].label",
+          "old": null,
+          "new": "Summer 2027 dates and prices",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://phillywaldorf.com/info-registration].url",
+          "old": null,
+          "new": "https://phillywaldorf.com/info-registration",
+          "source": "https://phillywaldorf.com/summer-camps",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:greene-street-friends-summerfriends",
+      "kind": "new-listing",
+      "listing": "c:greene-street-friends-summerfriends",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "SummerFriends Camp at Greene Street Friends School",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "SummerFriends Camp for Ages 3-6",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Themed week-long camps for ages 3–6, with plenty of outdoor time and water play, run mostly by the school’s own faculty and staff.",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "this is a perfect first camp experience for our young campers: supportive, joyful, and just the right pace for ages 3–6!",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp"
+          ],
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "SummerFriends Camp for Ages 3-6",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 3–6",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "SummerFriends Camp for Ages 3-6",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 3,
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "SummerFriends Camp for Ages 3-6",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 6,
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "SummerFriends Camp for Ages 3-6",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "CALENDAR & COSTS: SUMMER 2026",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to August 7, 2026, by the week",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "Weekly Camps: June 15 - August 7, 2026",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8 am to 3:30 pm, Monday to Friday",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "Camp Schedule: 8:00 AM - 3:30 PM, Monday through Friday",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$450 a week, with a discount for several weeks. Families send lunch and snack.",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "Cost: $450/week • Discount available for multi-week registration!",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$450 a week, with a discount for several weeks. Families send lunch and snack.",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "Families provide lunch and snack for their campers",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 450,
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "Cost: $450/week • Discount available for multi-week registration!",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "Cost: $450/week • Discount available for multi-week registration!",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "20 W Armat St",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "20 W. Armat Street Philadelphia, PA 19144 215-438-7000 main office",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Germantown"
+          ],
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "20 W. Armat Street Philadelphia, PA 19144 215-438-7000 main office",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-438-7000",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "20 W. Armat Street Philadelphia, PA 19144 215-438-7000 main office",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://greenestreetfriends.org/summerfriends",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page says the 2027 calendar and costs are coming soon.",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "Stay tuned for updates to our calendar and costs for 2027, coming soon!",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "These are the summer 2026 dates and price; the camp says 2027’s are coming soon.",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "CALENDAR & COSTS: SUMMER 2026",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "These are the summer 2026 dates and price; the camp says 2027’s are coming soon.",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "Stay tuned for updates to our calendar and costs for 2027, coming soon!",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "school",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.url",
+          "old": null,
+          "new": "https://greenestreetfriends.org/summerfriends",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://greenestreetfriends.org/summerfriends].label",
+          "old": null,
+          "new": "SummerFriends Camp at Greene Street Friends School",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://greenestreetfriends.org/summerfriends].url",
+          "old": null,
+          "new": "https://greenestreetfriends.org/summerfriends",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
