@@ -1,0 +1,164 @@
+{
+  "run": "weekly-2026-12-07-1459-held",
+  "items": [
+    {
+      "item": "news:2026-12-06",
+      "kind": "news",
+      "listing": "n:2026-12-06|Every sign-up date on one page",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "date",
+          "old": null,
+          "new": "2026-12-06",
+          "source": "https://phillyafterschool.org/sign-up-dates/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "title",
+          "old": null,
+          "new": "Every sign-up date on one page",
+          "source": "https://phillyafterschool.org/sign-up-dates/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "text",
+          "old": null,
+          "new": "The new sign-up calendar puts every registration date ahead on one page: after-school programs, weekend classes, day camps and summer camps. Each date says what it is (sign-ups open, a lower price ends, aid is due, or the last day to enroll), and the same words now show beside dates on program and camp pages and in the date emails. With a school saved, it starts with what fits that school, and signed-in families can narrow it to what’s on their own plans.",
+          "source": "https://phillyafterschool.org/sign-up-dates/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "href",
+          "old": null,
+          "new": "sign-up-dates/",
+          "source": "https://phillyafterschool.org/sign-up-dates/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "link",
+          "old": null,
+          "new": "See the sign-up calendar",
+          "source": "https://phillyafterschool.org/sign-up-dates/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "news:2026-12-06",
+      "kind": "news",
+      "listing": "n:2026-12-06|Ask a program to pick up from your school",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "date",
+          "old": null,
+          "new": "2026-12-06",
+          "source": "https://phillyafterschool.org/programs/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "title",
+          "old": null,
+          "new": "Ask a program to pick up from your school",
+          "source": "https://phillyafterschool.org/programs/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "text",
+          "old": null,
+          "new": "When a program near your school doesn’t pick up from it, you can now ask it to in one tap, from the program’s page, its card on your school’s page or the A to Z list. The program sees how many families asked from each school, never who, and you hear back once it answers. Your asks are listed on your profile, where you can stop one at any time. New accounts are also asked once whether they want their school’s dates by email.",
+          "source": "https://phillyafterschool.org/programs/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "href",
+          "old": null,
+          "new": "programs/",
+          "source": "https://phillyafterschool.org/programs/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "link",
+          "old": null,
+          "new": "See after-school programs",
+          "source": "https://phillyafterschool.org/programs/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "news:2026-12-06",
+      "kind": "news",
+      "listing": "n:2026-12-06|Suggest a camp from your summer plan",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "date",
+          "old": null,
+          "new": "2026-12-06",
+          "source": "https://phillyafterschool.org/summer-schedule/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "title",
+          "old": null,
+          "new": "Suggest a camp from your summer plan",
+          "source": "https://phillyafterschool.org/summer-schedule/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "text",
+          "old": null,
+          "new": "The summer planner now has a “Suggest it” link under each week’s camps. If you wrote in a camp the site doesn’t list, the link carries its name to the suggestion form, so other families can find it once it’s added.",
+          "source": "https://phillyafterschool.org/summer-schedule/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "href",
+          "old": null,
+          "new": "summer-schedule/",
+          "source": "https://phillyafterschool.org/summer-schedule/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "link",
+          "old": null,
+          "new": "Plan your summer",
+          "source": "https://phillyafterschool.org/summer-schedule/",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
