@@ -1,0 +1,388 @@
+{
+  "run": "camps-2026-12-09",
+  "items": [
+    {
+      "item": "camp:mister-johns-music-camp",
+      "kind": "update",
+      "listing": "c:mister-johns-music-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Registration opens January 11th for MJM Summer Camp 2027!",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": "June 8 to August 28, 2026: 11 weeks, none June 29 to July 3",
+          "new": "June 7 to August 27, 2027: 11 weeks; week 3 ends June 25 and week 4 starts July 5",
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Week 1 : 6/7-6/11 – THEME TBD Week 2: 6/14-6/18 – THEME TBD Week 3: 6/21-6/25 – THEME TBD Week 4: 7/5-7/9 – THEME TBD",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": "June 8 to August 28, 2026: 11 weeks, none June 29 to July 3",
+          "new": "June 7 to August 27, 2027: 11 weeks; week 3 ends June 25 and week 4 starts July 5",
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Week 11: 8/23-8/27 – THEME TBD",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Sign-ups for 2026 opened January 12.",
+          "new": "Registration for summer 2027 opens January 11, 2027.",
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Registration opens January 11th for MJM Summer Camp 2027!",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-07",
+              "2027-06-25"
+            ],
+            [
+              "2027-07-05",
+              "2027-08-27"
+            ]
+          ],
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Week 1 : 6/7-6/11 – THEME TBD Week 2: 6/14-6/18 – THEME TBD Week 3: 6/21-6/25 – THEME TBD Week 4: 7/5-7/9 – THEME TBD",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-07",
+              "2027-06-25"
+            ],
+            [
+              "2027-07-05",
+              "2027-08-27"
+            ]
+          ],
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Week 11: 8/23-8/27 – THEME TBD",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-01-11].date",
+          "old": null,
+          "new": "2027-01-11",
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Registration opens January 11th for MJM Summer Camp 2027!",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-01-11].label",
+          "old": null,
+          "new": "Registration for summer 2027 opens",
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Registration opens January 11th for MJM Summer Camp 2027!",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-01-11].kind",
+          "old": null,
+          "new": "open",
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Registration opens January 11th for MJM Summer Camp 2027!",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-09].date",
+          "old": null,
+          "new": "2026-12-09",
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Registration opens January 11th for MJM Summer Camp 2027!",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-09].text",
+          "old": null,
+          "new": "Summer 2027 is posted: 11 weeks from June 7, $425 a week.",
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "presents 11 uniquely-crafted weeks",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-09].text",
+          "old": null,
+          "new": "Summer 2027 is posted: 11 weeks from June 7, $425 a week.",
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "COST – $425/camper per week",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-09].text",
+          "old": null,
+          "new": "Summer 2027 is posted: 11 weeks from June 7, $425 a week.",
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Week 1 : 6/7-6/11 – THEME TBD Week 2: 6/14-6/18 – THEME TBD Week 3: 6/21-6/25 – THEME TBD Week 4: 7/5-7/9 – THEME TBD",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-09].text",
+          "old": null,
+          "new": "Summer 2027 is posted: 11 weeks from June 7, $425 a week.",
+          "source": "https://misterjohnsmusic.com/summer-camp/",
+          "quote": "Registration opens January 11th for MJM Summer Camp 2027!",
+          "read": "2026-12-09",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:macguffin-camps",
+      "kind": "update",
+      "listing": "c:macguffin-camps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "cost",
+          "old": "$450 for a one-week camp; $1,000 for the four-week teen Musical Theatre Camp",
+          "new": "$450 for a one-week camp; $1,000 for the four-week teen Musical Theatre Camp. $50 off the one-week Youth Musical Theatre Camps when registered by December 31, 2026.",
+          "source": "https://macguffintf.com/camps/youth/",
+          "quote": "Register by December 31, 2026 and receive $50 off your tuition!",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": "$75 off the teen Musical Theatre Camp for signing up by November 30, 2026, and $50 off the one-week camps by November 30 (teen camps) or December 31, 2026 (youth camps). A limited number of need-based scholarships.",
+          "new": "A limited number of need-based scholarships.",
+          "source": "https://macguffintf.com/camps/youth/",
+          "quote": "A limited number of scholarships are available for MacGuffin camps on a financial need basis.",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "Sign-ups for the 2027 teen camps opened November 1, 2026. Sign-ups for the one-week Youth Musical Theatre Camps (ages 7–10/11) open December 1, 2026.",
+          "new": "Sign-ups for the 2027 teen camps opened November 1, 2026, and for the one-week Youth Musical Theatre Camps (ages 7–10/11) on December 1, 2026.",
+          "source": "https://macguffintf.com/camps/youth/",
+          "quote": "Registration begins December 1, 2026",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-01].date",
+          "old": "2026-12-01",
+          "new": null,
+          "source": "https://macguffintf.com/camps/youth/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-01].label",
+          "old": "Registration opens for the one-week Youth Musical Theatre Camps (ages 7–10/11)",
+          "new": null,
+          "source": "https://macguffintf.com/camps/youth/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-01].kind",
+          "old": "open",
+          "new": null,
+          "source": "https://macguffintf.com/camps/youth/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-11-01].date",
+          "old": "2026-11-01",
+          "new": null,
+          "source": "https://macguffintf.com/camps/youth/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-11-01].text",
+          "old": "Summer 2027 is posted: one-week camps June 14 to August 20 at $450 (none the week of August 9) and a four-week teen Musical Theatre Camp June 21 to July 15 at $1,000. Teen sign-ups opened November 1; youth camps (ages 7–10/11) open December 1.",
+          "new": null,
+          "source": "https://macguffintf.com/camps/youth/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:philadelphia-dance-academy",
+      "kind": "update",
+      "listing": "c:philadelphia-dance-academy",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "dates[2026-12-01].date",
+          "old": "2026-12-01",
+          "new": null,
+          "source": "https://philadelphiadanceacademy.com/summer-program/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2026-12-01].label",
+          "old": "Summer 2027 enrollment opens",
+          "new": null,
+          "source": "https://philadelphiadanceacademy.com/summer-program/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2026-12-01].kind",
+          "old": "open",
+          "new": null,
+          "source": "https://philadelphiadanceacademy.com/summer-program/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-11-01].date",
+          "old": "2026-11-01",
+          "new": null,
+          "source": "https://philadelphiadanceacademy.com/summer-program/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-11-01].text",
+          "old": "Summer 2027 is posted: a half-day Nutcracker camp June 14 to 18 ($325) and full-day dance intensives the weeks of June 21, August 2, August 9 and August 16 ($500 a week), in Old City. Enrollment opens December 1.",
+          "new": null,
+          "source": "https://philadelphiadanceacademy.com/summer-program/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:hawk-hill-day-camp",
+      "kind": "update",
+      "listing": "c:hawk-hill-day-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "cost",
+          "old": "$375 a week when booked by December 1; $435 after",
+          "new": "$395 a week when registered by January 31; $435 after",
+          "source": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+          "quote": "Weekly Rates Register By 1/31 Register After 1/31 $395 $435",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": 375,
+          "new": 395,
+          "source": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+          "quote": "Weekly Rates Register By 1/31 Register After 1/31 $395 $435",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "Registration was open when we checked on November 1, 2026; the $375 rate runs until December 1.",
+          "new": "Registration is open; the $395 weekly rate is for registering by January 31, 2027, and $435 after.",
+          "source": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+          "quote": "Weekly Rates Register By 1/31 Register After 1/31 $395 $435",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-01].date",
+          "old": "2026-12-01",
+          "new": null,
+          "source": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-01].label",
+          "old": "Last day for the $375 weekly rate; $435 a week after",
+          "new": null,
+          "source": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-01].kind",
+          "old": "early",
+          "new": null,
+          "source": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+          "quote": "",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-31].date",
+          "old": null,
+          "new": "2027-01-31",
+          "source": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+          "quote": "Weekly Rates Register By 1/31 Register After 1/31 $395 $435",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-31].label",
+          "old": null,
+          "new": "Last day for the $395 weekly rate; $435 a week after",
+          "source": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+          "quote": "Weekly Rates Register By 1/31 Register After 1/31 $395 $435",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-31].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+          "quote": "Weekly Rates Register By 1/31 Register After 1/31 $395 $435",
+          "read": "2026-12-09",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "The page prints the camp dates without a year; we take June 21 to August 13 as 2027 because the lower rate runs to December 1. The campus sits on the city line; the camp’s address is in Philadelphia.",
+          "new": "The page prints the camp dates without a year; we take June 21 to August 13 as 2027 because the page is for registering now, with the lower rate until January 31. The campus sits on the city line; the camp’s address is in Philadelphia.",
+          "source": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+          "quote": "Weekly Rates Register By 1/31 Register After 1/31 $395 $435",
+          "read": "2026-12-09",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
