@@ -1,0 +1,482 @@
+{
+  "run": "camps-2026-12-07-held",
+  "items": [
+    {
+      "item": "camp:movemakers-camp",
+      "kind": "update",
+      "listing": "c:movemakers-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://www.movemakersphilly.com/summercamp-384925-117465-199216.html",
+          "quote": "Summer Camp 2027 Dates",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": "June 15 to August 21, 2026, in ten one-week sessions",
+          "new": "June 14 to August 27, 2027, in eleven one-week sessions (July 6 to 9 is a four-day week)",
+          "source": "https://www.movemakersphilly.com/summercamp-384925-117465-199216.html",
+          "quote": "Summer Camp 2027 Dates June 14–18 June 21–25 June 28–July 2 July 6–9 July 12–16 July 19–23 July 26–30 August 2–6 August 9–13 August 16–20 August 23–27",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": "$425 a week. A half-day week is $225, a three-day week $260 and a single day $99.",
+          "new": "$425 a week ($350 a week in the December sale). After one week, 15% off each later week; the 15% isn’t offered on sale weeks.",
+          "source": "https://www.movemakersphilly.com/summercamp-384925-117465-199216.html",
+          "quote": "DECEMBER SALE - $350 per week ($425 Full Price)",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": "$425 a week. A half-day week is $225, a three-day week $260 and a single day $99.",
+          "new": "$425 a week ($350 a week in the December sale). After one week, 15% off each later week; the 15% isn’t offered on sale weeks.",
+          "source": "https://www.movemakersphilly.com/summercamp-384925-117465-199216.html",
+          "quote": "After registering for 1 camp week, you receive 15% off all subsequent camps.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": "15% off each extra camp week and 25% off a sibling.",
+          "new": null,
+          "source": "https://www.movemakersphilly.com/summercamp-384925-117465-199216.html",
+          "quote": "After registering for 1 camp week, you receive 15% off all subsequent camps.",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page says the week of August 23 may be the first week of School District classes.",
+          "source": "https://www.movemakersphilly.com/summercamp-384925-117465-199216.html",
+          "quote": "August 23–27 Note: this week may be the first week of PSD classes",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-07].date",
+          "old": null,
+          "new": "2026-12-07",
+          "source": "https://www.movemakersphilly.com/summercamp-384925-117465-199216.html",
+          "quote": "Summer Camp 2027",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-07].text",
+          "old": null,
+          "new": "Summer 2027 prices are posted: $425 a week.",
+          "source": "https://www.movemakersphilly.com/summercamp-384925-117465-199216.html",
+          "quote": "DECEMBER SALE - $350 per week ($425 Full Price)",
+          "read": "2026-12-07",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-07].text",
+          "old": null,
+          "new": "Summer 2027 prices are posted: $425 a week.",
+          "source": "https://www.movemakersphilly.com/summercamp-384925-117465-199216.html",
+          "quote": "Summer Camp 2027",
+          "read": "2026-12-07",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:philly-rock-gym-camps",
+      "kind": "update",
+      "listing": "c:philly-rock-gym-camps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "cost",
+          "old": "$480 a week for a full day, $310 for half days; Camp Real Rock is $590",
+          "new": "Discovery Camp: $515 a week for a full day, $333 for half days. 20% off when you register by December 31.",
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "HALF DAY: $333/WEEK $266.40/WEEK • FULL DAY: $515/WEEK $412/WEEK",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": "$480 a week for a full day, $310 for half days; Camp Real Rock is $590",
+          "new": "Discovery Camp: $515 a week for a full day, $333 for half days. 20% off when you register by December 31.",
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "2027 SUMMER CAMP REGISTRATION IS NOW OPEN! SAVE 20% WHEN YOU REGISTER BY DEC 31!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": 480,
+          "new": 515,
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "HALF DAY: $333/WEEK $266.40/WEEK • FULL DAY: $515/WEEK $412/WEEK",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "The page said registration is coming soon.",
+          "new": "2027 summer camp registration is open. Save 20% when you register by December 31.",
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "2027 SUMMER CAMP REGISTRATION IS NOW OPEN! SAVE 20% WHEN YOU REGISTER BY DEC 31!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "No dates were posted, and the page doesn’t say which summer the prices are for. It also has gyms outside the city.",
+          "new": "No weeks are posted for 2027 yet, and Camp Real Rock says info is coming soon. The company also has gyms outside the city.",
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "CAMP REAL ROCK Ages 8-15 INFO COMING SOON",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "No dates were posted, and the page doesn’t say which summer the prices are for. It also has gyms outside the city.",
+          "new": "No weeks are posted for 2027 yet, and Camp Real Rock says info is coming soon. The company also has gyms outside the city.",
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "2027 SUMMER CAMP REGISTRATION IS NOW OPEN! SAVE 20% WHEN YOU REGISTER BY DEC 31!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "2027 SUMMER CAMP REGISTRATION IS NOW OPEN! SAVE 20% WHEN YOU REGISTER BY DEC 31!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-31].date",
+          "old": null,
+          "new": "2026-12-31",
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "2027 SUMMER CAMP REGISTRATION IS NOW OPEN! SAVE 20% WHEN YOU REGISTER BY DEC 31!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-31].label",
+          "old": null,
+          "new": "Last day to save 20% on summer camp",
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "2027 SUMMER CAMP REGISTRATION IS NOW OPEN! SAVE 20% WHEN YOU REGISTER BY DEC 31!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-31].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "2027 SUMMER CAMP REGISTRATION IS NOW OPEN! SAVE 20% WHEN YOU REGISTER BY DEC 31!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-07].date",
+          "old": null,
+          "new": "2026-12-07",
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "2027 SUMMER CAMP REGISTRATION IS NOW OPEN! SAVE 20% WHEN YOU REGISTER BY DEC 31!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-07].text",
+          "old": null,
+          "new": "Summer 2027 sign-ups are open.",
+          "source": "https://philarockgym.com/youth-camps/",
+          "quote": "2027 SUMMER CAMP REGISTRATION IS NOW OPEN! SAVE 20% WHEN YOU REGISTER BY DEC 31!",
+          "read": "2026-12-07",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:miquon-day-camp",
+      "kind": "new-listing",
+      "listing": "c:miquon-day-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Miquon Day Camp",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Miquon Day Camp is accredited by the American Camp Association",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp in a 10-acre wooded valley just outside Northwest Philadelphia, with arts and crafts, athletics, drama, movement, music, nature and swimming.",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Located in a 10-acre wooded valley just outside Northwest Philadelphia, Miquon offers a rustic setting where children can enjoy the timeless summer camp experience.",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "nature"
+          ],
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Located in a 10-acre wooded valley just outside Northwest Philadelphia, Miquon offers a rustic setting where children can enjoy the timeless summer camp experience.",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 5–11, entering kindergarten through 6th grade",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Registration for Miquon Day Camp is open to children ages 5–11, entering Kindergarten through 6th grade.",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 5,
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Registration for Miquon Day Camp is open to children ages 5–11, entering Kindergarten through 6th grade.",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 11,
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Registration for Miquon Day Camp is open to children ages 5–11, entering Kindergarten through 6th grade.",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "We are looking forward to our 2027 camp season!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 28 to August 13, 2027, in seven weeks (closed July 5)",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Camp Dates for 2027: Week 1: June 28, 2027 – July 2, 2027 Week 2: July 6, 2027 – July 9, 2027 (Closed July 5th)",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 28 to August 13, 2027, in seven weeks (closed July 5)",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Week 7: August 9, 2027 – August 13, 2027",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3:15 pm. Drop-off from 8 am at no charge; pick-up 3:30 to 3:45 pm.",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Camp Hours: 9:00 am – 3:15 pm, Monday-Friday (during the camp season) Early Arrival: You may bring your child(ren) to campus as early as 8:00 am with no additional charge. Informal supervision is provided. Pick-up: Between 3:30 and 3:45 pm.",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "After Camp Care until 6 pm; its price is on its own page.",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "After Camp Care is available from the end of the camp day until 6:00 p.m.",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$525 a week, with a discount for four weeks or more. A bus from select Philadelphia and suburban stops costs extra.",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "2027 Camp Fees (per child) Weekly Tuition: $525 Discounts: Applied for registrations of four weeks or more",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$525 a week, with a discount for four weeks or more. A bus from select Philadelphia and suburban stops costs extra.",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Bus transportation is available from select Philadelphia and suburban stops for an additional weekly fee.",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 525,
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "2027 Camp Fees (per child) Weekly Tuition: $525 Discounts: Applied for registrations of four weeks or more",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "2027 Camp Fees (per child) Weekly Tuition: $525 Discounts: Applied for registrations of four weeks or more",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Conshohocken, PA",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "2025 Harts LaneConshohockenPA19428-2414(610) 828-1231",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "2025 Harts Ln, Conshohocken, PA 19428",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "2025 Harts LaneConshohockenPA19428-2414(610) 828-1231",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-828-1231",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "2025 Harts LaneConshohockenPA19428-2414(610) 828-1231",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.miquon.org/camp/info-registration",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://www.miquon.org/camp/info-registration",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration for summer 2027 opens January 4, 2027, through the camp’s CampSite accounts.",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Registration will open for Summer 2027 on January 4, 2027!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration for summer 2027 opens January 4, 2027, through the camp’s CampSite accounts.",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "To register for camp, log into your CampSite account and follow the registration steps",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].date",
+          "old": null,
+          "new": "2027-01-04",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Registration will open for Summer 2027 on January 4, 2027!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].label",
+          "old": null,
+          "new": "Registration opens for summer 2027",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Registration will open for Summer 2027 on January 4, 2027!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].kind",
+          "old": null,
+          "new": "open",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "Registration will open for Summer 2027 on January 4, 2027!",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231405603",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.miquon.org/camp/info-registration].label",
+          "old": null,
+          "new": "Miquon Day Camp: Info & Registration",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.miquon.org/camp/info-registration].url",
+          "old": null,
+          "new": "https://www.miquon.org/camp/info-registration",
+          "source": "https://www.miquon.org/camp/info-registration",
+          "quote": "",
+          "read": "2026-12-07",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
