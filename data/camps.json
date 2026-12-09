@@ -447,7 +447,7 @@
      "url": "https://pafa-museum.coursestorm.com/category/summer-camp-2027"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.pafa.org/education/center-for-art-education/youth-and-family/summer-art-camps",
     "how": "fetch",
@@ -455,13 +455,7 @@
     "notes": "pafa.org/camp is a stale page still showing summer 2024. Use the family-programs address."
    },
    "registerUrl": "https://pafa-museum.coursestorm.com/category/summer-camp-2027",
-   "signup": "Registration for 2027 was open on PAFA’s CourseStorm site when we checked on November 1, 2026; the page gives no opening date.",
-   "updates": [
-    {
-     "date": "2026-11-01",
-     "text": "Summer 2027 is posted: eight weeks from June 21 to August 13, $575 a week (2026 was $400). Registration is open on PAFA’s CourseStorm site."
-    }
-   ]
+   "signup": "Registration for 2027 was open on PAFA’s CourseStorm site when we checked on November 1, 2026; the page gives no opening date."
   },
   {
    "id": "moore-young-artists",
@@ -602,7 +596,7 @@
      "url": "https://ardentheatre.org/wp-content/uploads/2026/02/FY27_Summer-Camp-Kids-Digital-Brochure-compressed.pdf"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://ardentheatre.org/arden-drama-school",
     "how": "browser",
@@ -643,7 +637,7 @@
      "url": "https://walnutstreettheatre.coursestorm.com/category/camp-walnut-2027"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://walnutstreettheatre.coursestorm.com/",
     "how": "browser",
@@ -853,7 +847,7 @@
      "url": "https://www.wissskating.com/index.php/new-figure-skating-schedules-general-info-2026/get-the-edge-summer-figure-skating-camp-save-the-date/"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.wissskating.com/index.php/new-figure-skating-schedules-general-info-2026/get-the-edge-summer-figure-skating-camp-save-the-date/",
     "how": "fetch",
@@ -1006,7 +1000,7 @@
      "url": "https://www.phieldhouse.com/youth/summer-camp/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.phieldhouse.com/youth/summer-camp/",
     "how": "fetch",
@@ -1251,11 +1245,15 @@
      "url": "https://worktoride.net/summer-camp/"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://worktoride.net/summer-camp/",
     "how": "fetch",
     "look": "Dates sit under a “Summer Camp Dates” heading and prices are in each camp type’s line. Sign-up is by PDF forms."
+   },
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "232717148"
    }
   },
   {
@@ -1417,7 +1415,7 @@
      "url": "https://www.philaymca.org/camps/summer-day-camp/roxborough-ymca-summer-camp/"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.philaymca.org/camps/summer-day-camp/",
     "how": "browser",
@@ -1512,7 +1510,7 @@
      "url": "https://allenslane.org/summer-camp/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://allenslane.org/summer-camp/",
     "how": "browser",
@@ -1859,7 +1857,7 @@
      "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
     "how": "browser",
@@ -2281,7 +2279,7 @@
      "url": "https://nerdstreet.com/venues/localhost-in-philly"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://nerdstreet.com/series/camp-nerd-street-video-game-and-esports-summer-camp",
     "how": "browser",
@@ -2359,12 +2357,16 @@
      "url": "https://www.naturalcreativity.org/summercamp"
     }
    ],
-   "checked": "2026-11-22",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.naturalcreativity.org/summercamp",
     "how": "fetch",
     "look": "The weeks, ages and hours are in the page’s description at the top, with the line saying when the next summer’s details go live. The address is in the footer.",
     "notes": "The camp sent its 2027 weeks and weekly price through the site’s form in November 2026, before its page posted them. Add them once the page does (February 2027), or sooner if Josh confirms them with the camp."
+   },
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "473342512"
    }
   },
   {
@@ -2398,12 +2400,16 @@
      "url": "https://oldpinecommunitycenter.org/summer/"
     }
    ],
-   "checked": "2026-12-03",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://oldpinecommunitycenter.org/summer/",
     "how": "fetch",
     "look": "The Summer Camp page lists ages, hours, the weekly rate and the sibling discount. The register button goes to Jumbula.",
     "notes": "Use the address with the closing slash: without it the site served a bot check on December 3, 2026. The new site, theneighborhubphilly.org/summer, still showed 2025's Discovery Camp weeks."
+   },
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "232164110"
    }
   },
   {
@@ -2551,7 +2557,7 @@
   {
    "name": "Code Ninjas South Philadelphia camps",
    "url": "https://www.codeninjas.com/pa-south-philadelphia",
-   "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading. On 2026-12-07 its page listed winter camps but no summer 2027 weeks or price."
+   "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading. On 2026-12-08 its camps page listed only winter break camps."
   },
   {
    "name": "Snapology of Philadelphia",
@@ -2563,7 +2569,8 @@
   },
   {
    "name": "Girl Scouts day camp at Shelly Ridge",
-   "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey."
+   "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. Read on 2026-12-08: the page says camp 2027 registration opens December 16, 2026, and lists day camp weeks (June 28 to August 20) and hours with no year beside them, while other parts of the page are from an older summer; the 2027 camp guide is a flipbook with no readable text, so it needs a person.",
+   "url": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html"
   },
   {
    "name": "Kroctastic Day Camp at the Salvation Army Kroc Center",
@@ -2574,6 +2581,31 @@
    "name": "Miquon Day Camp",
    "url": "https://www.miquon.org/camp/info-registration",
    "why": "Read on 2026-12-07 and proposed in its own pull request for Josh: its site shows a Cloudflare check to the gate, and the gate could not confirm its nonprofit vouch."
+  },
+  {
+   "name": "Summerside Camps at SCH Academy",
+   "url": "https://www.sch.org/summerside-camps",
+   "why": "Found on 2026-12-08: a browser read once showed summer 2027 posted (June 7 to August 13, 2027, Pre-K to 8th grade, Chestnut Hill), but the site then answered with a Cloudflare bot check and a plain fetch got HTTP 403, so it needs a person."
+  },
+  {
+   "name": "Penn Charter summer camps",
+   "url": "https://www.penncharter.com/",
+   "why": "Found on 2026-12-08: its old camp pages are gone after a 2026 redesign, and the site answered with a Cloudflare bot check to a browser and HTTP 403 to a plain fetch, so it needs a person."
+  },
+  {
+   "name": "Germantown Friends School EPIC Day Camp",
+   "url": "https://www.germantownfriends.org/",
+   "why": "Found on 2026-12-08: the school’s site answered HTTP 403 to a plain fetch, so it needs a person."
+  },
+  {
+   "name": "ESF Dream Camp",
+   "url": "https://www.esfdreamcamp.org/dream-camp-foundation/programs/foundation-summer-camp/",
+   "why": "Read on 2026-12-08: a free five-week summer camp for grades 1–12 from under-resourced communities, run by the ESF Dream Camp Foundation (EIN 23-3045020), but its site gives no Philadelphia location, dates or way to apply."
+  },
+  {
+   "name": "Summers@Smith at Smith Memorial Playground",
+   "url": "https://www.smithplayground.org/impact",
+   "why": "Read on 2026-12-08: a free six-week full-day camp for 30 children with breakfast and lunch, but the page gives no ages or dates and says to email camp@smithplayground.org."
   }
  ],
  "dropped": [
@@ -2620,6 +2652,60 @@
    "camp": null,
    "checked": null,
    "note": "A Parks & Recreation environmental center at 300 W Northwestern Ave that has been the base of an outdoor theme camp for older children."
+  },
+  {
+   "name": "Springside Chestnut Hill Academy",
+   "kind": "school",
+   "website": "https://www.sch.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Runs Summerside Camps (in todo); its site answered with a bot check on 2026-12-08."
+  },
+  {
+   "name": "William Penn Charter School",
+   "kind": "school",
+   "website": "https://www.penncharter.com/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Has run summer camps on its East Falls campus (in todo); its site answered with a bot check on 2026-12-08."
+  },
+  {
+   "name": "Germantown Friends School",
+   "kind": "school",
+   "website": "https://www.germantownfriends.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Runs EPIC Day Camp (in todo); its site answered HTTP 403 on 2026-12-08."
+  },
+  {
+   "name": "Greene Street Friends School",
+   "kind": "school",
+   "website": "https://greenestreetfriends.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Runs SummerFriends Camp for ages 3–6, proposed on 2026-12-08 in a separate pull request for Josh."
+  },
+  {
+   "name": "The Waldorf School of Philadelphia",
+   "kind": "school",
+   "website": "https://phillywaldorf.com/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Runs a day camp for ages 3–14, proposed on 2026-12-08 in a separate pull request for Josh."
+  },
+  {
+   "name": "Frankford Friends School",
+   "kind": "school",
+   "website": "https://www.frankfordfriends.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Its Otter Camp runs only on school days off, for its own students; no summer day camp was found on its site."
   }
  ],
  "sweeps": [
@@ -2631,7 +2717,7 @@
   {
    "kind": "school",
    "area": "Philadelphia",
-   "done": null
+   "done": "2026-12-08"
   },
   {
    "kind": "nature",
