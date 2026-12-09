@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-philly-rock-gym-camps-2026-12-31@phillyafterschool.
+ org
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Philadelphia Rock Gym summer camps: Last day to save
+  20% on summer camp
+DESCRIPTION:https://philarockgym.com/youth-camps/?utm_source
+ =phillyafterschool.org&utm_medium=referral&utm_campaign=dire
+ ctory&utm_content=calendar\n\nFrom Philly After School: http
+ s://phillyafterschool.org/
+URL:https://philarockgym.com/youth-camps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Philadelphia Rock Gym summer camps: Last day to 
+ save 20% on summer camp
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

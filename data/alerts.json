@@ -3107,6 +3107,10 @@
       "name": "The NeighborHub: Summer in the City"
     },
     {
+      "id": "miquon-day-camp",
+      "name": "Miquon Day Camp"
+    },
+    {
       "id": "waldorf-school-summer-camps",
       "name": "Summer camps at the Waldorf School of Philadelphia"
     },
@@ -3136,6 +3140,40 @@
       "title": "Makom Community",
       "text": "Summer 2027 prices are posted: $550 a week.",
       "url": "https://phillyafterschool.org/programs/makom-community/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp"
+    },
+    {
+      "id": "campnews-movemakers-camp-2026-12-07",
+      "kind": "update",
+      "date": "2026-12-07",
+      "sendOn": "2026-12-08",
+      "expires": "2026-12-10",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "movemakers-camp"
+      ],
+      "when": "Update",
+      "title": "MoveMakers Philly",
+      "text": "Summer 2027 prices are posted: $425 a week.",
+      "url": "https://phillyafterschool.org/programs/movemakers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp"
+    },
+    {
+      "id": "campnews-philly-rock-gym-camps-2026-12-07",
+      "kind": "update",
+      "date": "2026-12-07",
+      "sendOn": "2026-12-08",
+      "expires": "2026-12-10",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-rock-gym-camps"
+      ],
+      "when": "Update",
+      "title": "Philadelphia Rock Gym summer camps",
+      "text": "Summer 2027 sign-ups are open.",
+      "url": "https://phillyafterschool.org/programs/philly-rock-gym-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp"
     },
     {
@@ -8715,6 +8753,61 @@
       "text": "Last day for 20% off all camps with code EARLYBIRD27 (register before January 1)."
     },
     {
+      "id": "campreg-philly-rock-gym-camps-2026-12-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-rock-gym-camps"
+      ],
+      "title": "Philadelphia Rock Gym summer camps",
+      "url": "https://phillyafterschool.org/programs/philly-rock-gym-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Philadelphia Rock Gym summer camps",
+      "kind": "register",
+      "date": "2026-12-31",
+      "sendOn": "2026-12-27",
+      "when": "Thursday, December 31 · Price goes up",
+      "text": "Last day to save 20% on summer camp."
+    },
+    {
+      "id": "campreg-philly-rock-gym-camps-2026-12-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-rock-gym-camps"
+      ],
+      "title": "Philadelphia Rock Gym summer camps",
+      "url": "https://phillyafterschool.org/programs/philly-rock-gym-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Philadelphia Rock Gym summer camps",
+      "kind": "today",
+      "date": "2026-12-31",
+      "sendOn": "2026-12-31",
+      "when": "Today, Thursday, December 31 · Price goes up",
+      "text": "Last day to save 20% on summer camp."
+    },
+    {
+      "id": "campreg-philly-rock-gym-camps-2026-12-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-rock-gym-camps"
+      ],
+      "title": "Philadelphia Rock Gym summer camps",
+      "url": "https://phillyafterschool.org/programs/philly-rock-gym-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Philadelphia Rock Gym summer camps",
+      "kind": "soon",
+      "date": "2026-12-31",
+      "sendOn": "2026-12-30",
+      "expires": "2026-12-30",
+      "when": "Tomorrow, Thursday, December 31 · Price goes up",
+      "text": "Last day to save 20% on summer camp."
+    },
+    {
       "id": "campreg-flipout-camp-2027-01-01",
       "schools": [],
       "programs": [],
@@ -8804,6 +8897,42 @@
       "sendOn": "2027-01-04",
       "when": "Today, Monday, January 4 · Opens",
       "text": "Registration opens to the public."
+    },
+    {
+      "id": "campreg-miquon-day-camp-2027-01-04",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "miquon-day-camp"
+      ],
+      "title": "Miquon Day Camp",
+      "url": "https://phillyafterschool.org/summer-camps/miquon-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Miquon Day Camp",
+      "kind": "register",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-03",
+      "when": "Monday, January 4 · Opens",
+      "text": "Registration opens for summer 2027."
+    },
+    {
+      "id": "campreg-miquon-day-camp-2027-01-04-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "miquon-day-camp"
+      ],
+      "title": "Miquon Day Camp",
+      "url": "https://phillyafterschool.org/summer-camps/miquon-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Miquon Day Camp",
+      "kind": "today",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-04",
+      "when": "Today, Monday, January 4 · Opens",
+      "text": "Registration opens for summer 2027."
     },
     {
       "id": "off-byers-2027-01-04",

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-miquon-day-camp-2027-01-04@phillyafterschool.org
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Miquon Day Camp: Registration opens for summer 2027
+DESCRIPTION:https://www.miquon.org/camp/info-registration?ut
+ m_source=phillyafterschool.org&utm_medium=referral&utm_campa
+ ign=directory&utm_content=calendar\n\nFrom Philly After Scho
+ ol: https://phillyafterschool.org/
+URL:https://www.miquon.org/camp/info-registration
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Miquon Day Camp: Registration opens for summer 2
+ 027
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
