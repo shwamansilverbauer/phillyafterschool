@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3121,57 +3121,6 @@
     "reason": "you asked to be told when this school was added"
   },
   "alerts": [
-    {
-      "id": "added-ad-prima-overbrook",
-      "kind": "added",
-      "date": "2026-12-06",
-      "sendOn": "2026-12-06",
-      "expires": "2026-12-08",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "ad-prima-charter-school"
-      ],
-      "when": "New",
-      "title": "Ad Prima Overbrook now has a page",
-      "text": "You asked to be told. 2 programs are listed for Ad Prima Overbrook so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/ad-prima-overbrook/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-cooke",
-      "kind": "added",
-      "date": "2026-12-06",
-      "sendOn": "2026-12-06",
-      "expires": "2026-12-08",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "jay-cooke-school"
-      ],
-      "when": "New",
-      "title": "Cooke now has a page",
-      "text": "You asked to be told. 2 programs are listed for Cooke so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/cooke/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-tilden",
-      "kind": "added",
-      "date": "2026-12-06",
-      "sendOn": "2026-12-06",
-      "expires": "2026-12-08",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "william-t-tilden-school"
-      ],
-      "when": "New",
-      "title": "Tilden now has a page",
-      "text": "You asked to be told. 2 programs are listed for Tilden so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/tilden/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
     {
       "id": "campnews-makom-community-camp-2026-12-07",
       "kind": "update",
