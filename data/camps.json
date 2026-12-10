@@ -35,7 +35,7 @@
      "url": "https://phillyartcenter.com/camps/summer-camps/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "check": {
     "url": "https://phillyartcenter.com/camps/summer-camps/",
     "how": "fetch",
@@ -106,8 +106,18 @@
    "ages": "Ages 5–11, with one week just for 4-year-olds. Piano and guitar camps are for ages 6–11.",
    "ageMin": 4,
    "ageMax": 11,
-   "season": 2026,
-   "weeks": "June 8 to August 28, 2026: 11 weeks, none June 29 to July 3",
+   "season": 2027,
+   "weeks": "June 7 to August 27, 2027: 11 weeks; week 3 ends June 25 and week 4 starts July 5",
+   "runs": [
+    [
+     "2027-06-07",
+     "2027-06-25"
+    ],
+    [
+     "2027-07-05",
+     "2027-08-27"
+    ]
+   ],
    "hours": "9 am to 3 pm",
    "extended": "Early drop-off at 8 am, $50 a week. Late pick-up at 5 pm, $100 a week.",
    "cost": "$425 a week",
@@ -118,7 +128,20 @@
    ],
    "website": "https://misterjohnsmusic.com/summer-camp/",
    "price": "paid",
-   "signup": "Sign-ups for 2026 opened January 12.",
+   "signup": "Registration for summer 2027 opens January 11, 2027.",
+   "dates": [
+    {
+     "date": "2027-01-11",
+     "label": "Registration for summer 2027 opens",
+     "kind": "open"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-09",
+     "text": "Summer 2027 is posted: 11 weeks from June 7, $425 a week."
+    }
+   ],
    "program": "mister-johns-music",
    "sources": [
     {
@@ -126,7 +149,7 @@
      "url": "https://misterjohnsmusic.com/summer-camp/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "check": {
     "url": "https://misterjohnsmusic.com/summer-camp/",
     "how": "fetch",
@@ -298,7 +321,7 @@
      "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "check": {
     "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
     "how": "fetch",
@@ -411,7 +434,7 @@
      "url": "https://www.theclaystudio.org/camp-policies"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "check": {
     "url": "https://www.theclaystudio.org/camp-policies",
     "how": "browser",
@@ -674,8 +697,8 @@
    "season": 2027,
    "weeks": "June 14 to August 20, 2027, in one-week camps plus a four-week teen musical theatre camp, none the week of August 9",
    "hours": "9:30 am to 4:30 pm. The four-week teen Musical Theatre Camp runs Monday to Thursday.",
-   "cost": "$450 for a one-week camp; $1,000 for the four-week teen Musical Theatre Camp",
-   "aid": "$75 off the teen Musical Theatre Camp for signing up by November 30, 2026, and $50 off the one-week camps by November 30 (teen camps) or December 31, 2026 (youth camps). A limited number of need-based scholarships.",
+   "cost": "$450 for a one-week camp; $1,000 for the four-week teen Musical Theatre Camp. $50 off the one-week Youth Musical Theatre Camps when registered by December 31, 2026.",
+   "aid": "A limited number of need-based scholarships.",
    "address": "2030 Sansom St, 2nd floor",
    "neighborhoods": [
     "Rittenhouse"
@@ -683,7 +706,7 @@
    "phone": "215-922-1141",
    "website": "https://macguffintf.com/camps/",
    "registerUrl": "https://www.hisawyer.com/macguffin-theatre/schedules?schedule_id=camps",
-   "signup": "Sign-ups for the 2027 teen camps opened November 1, 2026. Sign-ups for the one-week Youth Musical Theatre Camps (ages 7–10/11) open December 1, 2026.",
+   "signup": "Sign-ups for the 2027 teen camps opened November 1, 2026, and for the one-week Youth Musical Theatre Camps (ages 7–10/11) on December 1, 2026.",
    "program": "macguffin-theatre",
    "sources": [
     {
@@ -691,7 +714,7 @@
      "url": "https://macguffintf.com/camps/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "check": {
     "url": "https://macguffintf.com/camps/",
     "how": "fetch",
@@ -700,23 +723,12 @@
    "weekly": 450,
    "dates": [
     {
-     "date": "2026-12-01",
-     "label": "Registration opens for the one-week Youth Musical Theatre Camps (ages 7–10/11)",
-     "kind": "open"
-    },
-    {
      "date": "2026-12-31",
      "label": "Last day for $50 off the Youth Musical Theatre Camps",
      "kind": "early"
     }
    ],
-   "note": "The Flourtown camps on the same page are outside the city and not listed here.",
-   "updates": [
-    {
-     "date": "2026-11-01",
-     "text": "Summer 2027 is posted: one-week camps June 14 to August 20 at $450 (none the week of August 9) and a four-week teen Musical Theatre Camp June 21 to July 15 at $1,000. Teen sign-ups opened November 1; youth camps (ages 7–10/11) open December 1."
-    }
-   ]
+   "note": "The Flourtown camps on the same page are outside the city and not listed here."
   },
   {
    "id": "flipout-camp",
@@ -920,20 +932,7 @@
    "hours": "9 am to noon for the half-day camp; 9 am to 3 pm for the full-day intensive",
    "cost": "$325 for the half-day Nutcracker camp week; $500 a week for the full-day intensive",
    "weekly": 500,
-   "price": "paid",
-   "dates": [
-    {
-     "date": "2026-12-01",
-     "label": "Summer 2027 enrollment opens",
-     "kind": "open"
-    }
-   ],
-   "updates": [
-    {
-     "date": "2026-11-01",
-     "text": "Summer 2027 is posted: a half-day Nutcracker camp June 14 to 18 ($325) and full-day dance intensives the weeks of June 21, August 2, August 9 and August 16 ($500 a week), in Old City. Enrollment opens December 1."
-    }
-   ]
+   "price": "paid"
   },
   {
    "id": "legacy-tennis-camp",
@@ -967,7 +966,7 @@
      "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "check": {
     "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
     "how": "fetch",
@@ -1046,7 +1045,7 @@
      "url": "https://awbury.org/summer-camp/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "check": {
     "url": "https://awbury.org/summer-camp/",
     "how": "fetch",
@@ -2082,7 +2081,7 @@
      "url": "https://www.esfcamps.com/friendsselect/rates/extended-day/"
     }
    ],
-   "checked": "2026-11-05",
+   "checked": "2026-12-09",
    "check": {
     "url": "https://www.esfcamps.com/friendsselect/rates/",
     "how": "browser",
@@ -2151,8 +2150,8 @@
    "weeks": "June 21 to August 13, 2027",
    "hours": "9:15 am to 3:15 pm, with drop-off from 8 am and pick-up to 3:45 pm",
    "extended": "Early drop-off 7 to 8 am, $5 a day. Extended day to 4:30 pm $8 a day, or to 6 pm $16 a day.",
-   "cost": "$375 a week when booked by December 1; $435 after",
-   "weekly": 375,
+   "cost": "$395 a week when registered by January 31; $435 after",
+   "weekly": 395,
    "price": "paid",
    "address": "Saint Joseph’s University, 5600 City Ave",
    "neighborhoods": [
@@ -2161,15 +2160,15 @@
    "phone": "215-674-0494",
    "website": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
    "registerUrl": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/registration/",
-   "signup": "Registration was open when we checked on November 1, 2026; the $375 rate runs until December 1.",
+   "signup": "Registration is open; the $395 weekly rate is for registering by January 31, 2027, and $435 after.",
    "dates": [
     {
-     "date": "2026-12-01",
-     "label": "Last day for the $375 weekly rate; $435 a week after",
+     "date": "2027-01-31",
+     "label": "Last day for the $395 weekly rate; $435 a week after",
      "kind": "early"
     }
    ],
-   "note": "The page prints the camp dates without a year; we take June 21 to August 13 as 2027 because the lower rate runs to December 1. The campus sits on the city line; the camp’s address is in Philadelphia.",
+   "note": "The page prints the camp dates without a year; we take June 21 to August 13 as 2027 because the page is for registering now, with the lower rate until January 31. The campus sits on the city line; the camp’s address is in Philadelphia.",
    "sources": [
     {
      "label": "Hawk Hill Day Camp",
@@ -2180,7 +2179,7 @@
      "url": "https://www.futurestars.com/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "check": {
     "url": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
     "how": "browser",
@@ -2224,7 +2223,7 @@
      "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "check": {
     "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
     "how": "browser",
@@ -2673,7 +2672,7 @@
   {
    "name": "CORA Early Years at Huntingdon Mills",
    "url": "https://www.coraservices.org/services/early-childhood/early-years-huntingdon-mills/",
-   "why": "The page answered HTTP 403 with a “confirm you are human” check to a headless browser on 2026-11-01, so it cannot be read automatically and needs Josh."
+   "why": "The page answered HTTP 403 with a “confirm you are human” check to a headless browser on 2026-11-01, so it cannot be read automatically and needs Josh. Still a “confirm you are human” check (HTTP 403) to a headless browser on 2026-12-09."
   },
   {
    "name": "Code Ninjas South Philadelphia camps",
@@ -2727,6 +2726,11 @@
    "name": "Summers@Smith at Smith Memorial Playground",
    "url": "https://www.smithplayground.org/impact",
    "why": "Read on 2026-12-08: a free six-week full-day camp for 30 children with breakfast and lunch, but the page gives no ages or dates and says to email camp@smithplayground.org."
+  },
+  {
+   "name": "Al-Bustan Seeds of Culture summer day camp at Bartram’s Garden",
+   "url": "https://www.albustanseeds.org/",
+   "why": "Found on 2026-12-09 as an Arab arts and culture day camp held at Bartram’s Garden in Southwest Philadelphia, but the organization’s own site has no camp page, dates or prices, so it could not be read."
   }
  ],
  "dropped": [
@@ -2762,8 +2766,8 @@
    "website": "https://www.phila.gov/departments/philadelphia-parks-recreation/",
    "town": "Philadelphia",
    "camp": null,
-   "checked": null,
-   "note": "A Parks & Recreation environmental center at 8600A Verree Rd that has run short nature camps in summer."
+   "checked": "2026-12-09",
+   "note": "A Parks & Recreation environmental center at 8600A Verree Rd that has run short nature camps in summer; on 2026-12-09 nothing for summer 2027 was posted on the City’s own pages, only past sessions on a ticketing site."
   },
   {
    "name": "Wissahickon Environmental Center",
@@ -2771,8 +2775,8 @@
    "website": "https://www.phila.gov/departments/philadelphia-parks-recreation/",
    "town": "Philadelphia",
    "camp": null,
-   "checked": null,
-   "note": "A Parks & Recreation environmental center at 300 W Northwestern Ave that has been the base of an outdoor theme camp for older children."
+   "checked": "2026-12-09",
+   "note": "A Parks & Recreation environmental center at 300 W Northwestern Ave that has been the base of an outdoor theme camp for older children; on 2026-12-09 the City’s own pages showed no current camp there."
   },
   {
    "name": "Springside Chestnut Hill Academy",
@@ -2827,6 +2831,51 @@
    "camp": null,
    "checked": "2026-12-08",
    "note": "Its Otter Camp runs only on school days off, for its own students; no summer day camp was found on its site."
+  },
+  {
+   "name": "Philadelphia Zoo",
+   "kind": "nature",
+   "website": "https://www.philadelphiazoo.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-09",
+   "note": "Has run summer day camps; its camp page answered 404 on 2026-12-09 and no current camp page was found."
+  },
+  {
+   "name": "The Franklin Institute",
+   "kind": "nature",
+   "website": "https://www.fi.edu/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-09",
+   "note": "Has run Discovery Camp; its summer camp page answered 404 on 2026-12-09 and no current camp page was found."
+  },
+  {
+   "name": "Bartram’s Garden",
+   "kind": "nature",
+   "website": "https://www.bartramsgarden.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-09",
+   "note": "Its youth education page lists family programs, field trips and internships for high school students but no summer day camp (2026-12-09)."
+  },
+  {
+   "name": "Please Touch Museum",
+   "kind": "nature",
+   "website": "https://www.pleasetouchmuseum.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "A children’s museum in Fairmount Park; whether it runs a summer day camp was not read yet."
+  },
+  {
+   "name": "Penn Museum",
+   "kind": "nature",
+   "website": "https://www.penn.museum/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Ran a summer camp until it was cancelled for 2026; its site answered HTTP 406 to a plain fetch on 2026-12-09."
   }
  ],
  "sweeps": [
@@ -2843,7 +2892,7 @@
   {
    "kind": "nature",
    "area": "Philadelphia",
-   "done": null
+   "done": "2026-12-09"
   },
   {
    "kind": "community",
