@@ -1,0 +1,402 @@
+{
+  "run": "camps-2026-12-10-held",
+  "items": [
+    {
+      "item": "camp:zazz-summer-camp",
+      "kind": "update",
+      "listing": "c:zazz-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "what",
+          "old": "Dance and drama sessions each day, with outdoor lunch, games, art projects and a Friday show. Ages 11–14 get performer intensives and a two-week musical.",
+          "new": "Dance and drama sessions each day, with outdoor lunch, games, art projects and a Friday show. Ages 11–14 get performer bootcamp weeks.",
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "Immerse yourself in our “Performer Bootcamp” and finish out the week with a revue of songs and scenes from popular plays and musicals.",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "June 14 – 18 DISNEY",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 15 to August 21, 2026, by the week",
+          "new": "June 14 to August 20, 2027, by the week",
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "Camp themes listed below! All themes subject to change. June 14 – 18 DISNEY",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 15 to August 21, 2026, by the week",
+          "new": "June 14 to August 20, 2027, by the week",
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "August 16 – 20 SUMMERWEEN",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": "Early care 8 to 9 am, $10 a day. Late programming 3 to 6 pm, $25 a day.",
+          "new": "Early care 8 to 9 am, $10 a day. Late programming 3 to 6 pm, $25 a day or $80 for Monday to Thursday; it runs when at least three children sign up.",
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "Late afternoon programming available from 3-6 pm for $25/day or $80 for M-Th. (Fridays also available if enough interest; most families tend to prefer taking their kids home after the showcase). Email us to add extended care. A minimum of 3 kids is needed to offer extended care.",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": "$350 a week; $700 for the two-week musical; plus a one-time $50 registration fee",
+          "new": "$375 a week, plus a one-time $50 registration fee",
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "$375 per week-long Camps and Workshops Plus a one-time $50 registration fee per participant",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": 350,
+          "new": 375,
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "$375 per week-long Camps and Workshops",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": "10% off for siblings. Payment plans and need-based help if cost is a barrier.",
+          "new": "10% off for siblings. If cost is a barrier, ZAZZ offers payment plans or need-based tuition assistance.",
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "If cost is a barrier, please contact us to work something out. We can create alternative payment plans or provide need-based tuition assistance.",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "check.notes",
+          "old": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. A plain fetch came back without details earlier the same day.",
+          "new": "Read in a browser on 2026-12-10. The page gives the weeks with no year; the REGISTER links (Mindbody) carry the dates, such as date=2027-06-14.",
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page lists the weeks without a year; its register links are dated 2027. Ages 11–14 have Performer Bootcamp weeks starting June 14, June 21, July 19 and August 16.",
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "REGISTER HERE: PERFORMER BOOTCAMPS FOR AGES 11-14",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page lists the weeks without a year; its register links are dated 2027. Ages 11–14 have Performer Bootcamp weeks starting June 14, June 21, July 19 and August 16.",
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "June 14 – 18 REGISTER June 21 – 25 REGISTER July 19 – 23 REGISTER August 16 – 20 REGISTER RATES",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-10].date",
+          "old": null,
+          "new": "2026-12-10",
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-10].text",
+          "old": null,
+          "new": "Summer 2027 is posted: 10 weeks from June 14, $375 a week.",
+          "source": "https://zazzphilly.com/summer-camp/",
+          "quote": "$375 per week-long Camps and Workshops",
+          "read": "2026-12-10",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:college-settlement-day-camp",
+      "kind": "new-listing",
+      "listing": "c:college-settlement-day-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Day Camp at the Summer Camps at College Settlement",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "Summer Camps at College Settlement Day Camp",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp on a 235-acre property in Horsham with swimming, biking lessons, creek walks, fishing, boating, a climbing tower, farm and garden projects, crafts and music. Breakfast, lunch and a snack are served each day.",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "While at Camp, your child will have the opportunity to participate in a variety of activities on our 235 acre property!",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "nature"
+          ],
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "We offer a mix of Environmental and traditional camp activities",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 7–12",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "Day Camp is open to children ages 7-12.",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 7,
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "Day Camp is open to children ages 7-12.",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 12,
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "Day Camp is open to children ages 7-12.",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "2026 Day Camp Session Dates",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 22 to August 14, 2026, in four two-week sessions; a camper can attend two sessions",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "2026 Day Camp Session Dates Day Camp operates Monday – Friday only. Session 1: Monday, June 22 - Friday, July 3",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 22 to August 14, 2026, in four two-week sessions; a camper can attend two sessions",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "Session 4: Monday, August 3 - Friday, August 14 Campers can be enrolled for 2 Day Camp sessions, for a total of 4 weeks.",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Bus pick-up 7:45 to 8:15 am; car drop-off 7:45 to 8:45 am; car pick-up 4:15 to 5:30 pm",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "7:45 - 8:15 Bus Pick Up 7:45 - 8:45 Car Drop-Off",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Bus pick-up 7:45 to 8:15 am; car drop-off 7:45 to 8:45 am; car pick-up 4:15 to 5:30 pm",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "4:15 – 5:30 Car Pick-Up for Campers",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "The camp fundraises all year to give significant discounts to many camper families, and has a Camp Scholarship Application.",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "We fundraise all year so we can continue to meet our mission! This helps us provide significant discounts to many camper families.",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "The camp fundraises all year to give significant discounts to many camper families, and has a Camp Scholarship Application.",
+          "source": "https://collegesettlement.org/pricing-and-discounts",
+          "quote": "Click Here to access the Camp Scholarship Application",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Horsham, PA",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "600 Witmer Road, Horsham, Pennsylvania 19044",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "600 Witmer Rd, Horsham, PA 19044",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "600 Witmer Road, Horsham, Pennsylvania 19044",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "bus",
+          "old": null,
+          "new": "Daily buses to five Philadelphia stops: McClure Elementary (600 W Hunting Park Ave), Pennypacker School (1858 E Washington Ln), Solis-Cohen Elementary (7001 Horrocks St), Finletter School (6100 N Front St) and the Community Center at Visitation (2646 Kensington Ave).",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "Day Camp bus transportation is only provided to the bus stops listed below. Alexander K. McClure Elementary School 600 W Hunting Park Avenue, 19141 Samuel Pennypacker School 1858 E Washington Lane, 19138",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "bus",
+          "old": null,
+          "new": "Daily buses to five Philadelphia stops: McClure Elementary (600 W Hunting Park Ave), Pennypacker School (1858 E Washington Ln), Solis-Cohen Elementary (7001 Horrocks St), Finletter School (6100 N Front St) and the Community Center at Visitation (2646 Kensington Ave).",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "Solomon Solis-Cohen Elementary School 7001 Horrocks Street, 19149 Thomas K. Finletter School 6100 N Front Street, 19120 Community Center at Visitation 2646 Kensington Avenue, 19125",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-542-7974",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "office: 215-542-7974",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://collegesettlement.org/",
+          "source": "https://collegesettlement.org/",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://summercampsatcollegesettlement.campbrainregistration.com/",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Summer 2026 registration is closed; the page doesn’t say yet when next summer’s opens.",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "Summer 2026 Registration is Closed",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Prices are in a PDF on the camp’s Pricing & Discounts page. The bus goes only to the stops listed, and the stops a camper can use depend on the session.",
+          "source": "https://collegesettlement.org/pricing-and-discounts",
+          "quote": "Pricing Information for Summer 2026",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Prices are in a PDF on the camp’s Pricing & Discounts page. The bus goes only to the stops listed, and the stops a camper can use depend on the session.",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "Daily transportation will be provided to select locations in Philadelphia, and varies based on your chosen session.",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231381440",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://collegesettlement.org/day-camp].label",
+          "old": null,
+          "new": "Summer Camps at College Settlement: Day Camp",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://collegesettlement.org/day-camp].url",
+          "old": null,
+          "new": "https://collegesettlement.org/day-camp",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://collegesettlement.org/pricing-and-discounts].label",
+          "old": null,
+          "new": "Pricing & Discounts",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://collegesettlement.org/pricing-and-discounts].url",
+          "old": null,
+          "new": "https://collegesettlement.org/pricing-and-discounts",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
