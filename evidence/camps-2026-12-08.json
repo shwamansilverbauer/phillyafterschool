@@ -1,0 +1,109 @@
+{
+  "run": "camps-2026-12-08",
+  "items": [
+    {
+      "item": "camp:pafa-camp",
+      "kind": "update",
+      "listing": "c:pafa-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "updates[2026-11-01].date",
+          "old": "2026-11-01",
+          "new": null,
+          "source": "https://www.pafa.org/education/center-for-art-education/youth-and-family/summer-art-camps",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-11-01].text",
+          "old": "Summer 2027 is posted: eight weeks from June 21 to August 13, $575 a week (2026 was $400). Registration is open on PAFA’s CourseStorm site.",
+          "new": null,
+          "source": "https://www.pafa.org/education/center-for-art-education/youth-and-family/summer-art-camps",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:work-to-ride-camp",
+      "kind": "update",
+      "listing": "c:work-to-ride-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://worktoride.net/summer-camp/",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "232717148",
+          "source": "https://worktoride.net/summer-camp/",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:natural-creativity-camp",
+      "kind": "update",
+      "listing": "c:natural-creativity-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.naturalcreativity.org/summercamp",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "473342512",
+          "source": "https://www.naturalcreativity.org/summercamp",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:neighborhub-summer-in-the-city",
+      "kind": "update",
+      "listing": "c:neighborhub-summer-in-the-city",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "232164110",
+          "source": "https://oldpinecommunitycenter.org/summer/",
+          "quote": "",
+          "read": "2026-12-08",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}

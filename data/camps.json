@@ -221,13 +221,12 @@
    ],
    "ages": "Ages 5 and up",
    "ageMin": 5,
-   "season": 2026,
-   "weeks": "June 15 to August 21, 2026, in ten one-week sessions",
+   "season": 2027,
+   "weeks": "June 14 to August 27, 2027, in eleven one-week sessions (July 6 to 9 is a four-day week)",
    "hours": "8:30 am to 3 pm",
    "extended": "Extended stay is offered; the hours and price are not on the page.",
-   "cost": "$425 a week. A half-day week is $225, a three-day week $260 and a single day $99.",
+   "cost": "$425 a week ($350 a week in the December sale). After one week, 15% off each later week; the 15% isn’t offered on sale weeks.",
    "weekly": 425,
-   "aid": "15% off each extra camp week and 25% off a sibling.",
    "address": "2100 Chestnut St, 2nd floor; 812 Chestnut St",
    "neighborhoods": [
     "Rittenhouse",
@@ -243,13 +242,20 @@
      "url": "https://www.movemakersphilly.com/summer-camp.html"
     }
    ],
-   "checked": "2026-10-07",
+   "checked": "2026-12-07",
    "check": {
     "url": "https://www.movemakersphilly.com/summer-camp.html",
     "how": "fetch",
     "look": "Weeks are on the overview page. Hours, price and discounts are in the text of each camp’s own subpage, which links to Mindbody for booking.",
     "notes": "Three camp subpages with the year in their titles, so the addresses may change for 2027."
-   }
+   },
+   "note": "The page says the week of August 23 may be the first week of School District classes.",
+   "updates": [
+    {
+     "date": "2026-12-07",
+     "text": "Summer 2027 prices are posted: $425 a week."
+    }
+   ]
   },
   {
    "id": "queen-and-rook-camp",
@@ -470,7 +476,7 @@
      "url": "https://pafa-museum.coursestorm.com/category/summer-camp-2027"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.pafa.org/education/center-for-art-education/youth-and-family/summer-art-camps",
     "how": "fetch",
@@ -478,13 +484,7 @@
     "notes": "pafa.org/camp is a stale page still showing summer 2024. Use the family-programs address."
    },
    "registerUrl": "https://pafa-museum.coursestorm.com/category/summer-camp-2027",
-   "signup": "Registration for 2027 was open on PAFA’s CourseStorm site when we checked on November 1, 2026; the page gives no opening date.",
-   "updates": [
-    {
-     "date": "2026-11-01",
-     "text": "Summer 2027 is posted: eight weeks from June 21 to August 13, $575 a week (2026 was $400). Registration is open on PAFA’s CourseStorm site."
-    }
-   ]
+   "signup": "Registration for 2027 was open on PAFA’s CourseStorm site when we checked on November 1, 2026; the page gives no opening date."
   },
   {
    "id": "moore-young-artists",
@@ -625,7 +625,7 @@
      "url": "https://ardentheatre.org/wp-content/uploads/2026/02/FY27_Summer-Camp-Kids-Digital-Brochure-compressed.pdf"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://ardentheatre.org/arden-drama-school",
     "how": "browser",
@@ -666,7 +666,7 @@
      "url": "https://walnutstreettheatre.coursestorm.com/category/camp-walnut-2027"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://walnutstreettheatre.coursestorm.com/",
     "how": "browser",
@@ -865,7 +865,7 @@
      "url": "https://www.wissskating.com/index.php/new-figure-skating-schedules-general-info-2026/get-the-edge-summer-figure-skating-camp-save-the-date/"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.wissskating.com/index.php/new-figure-skating-schedules-general-info-2026/get-the-edge-summer-figure-skating-camp-save-the-date/",
     "how": "fetch",
@@ -1005,7 +1005,7 @@
      "url": "https://www.phieldhouse.com/youth/summer-camp/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.phieldhouse.com/youth/summer-camp/",
     "how": "fetch",
@@ -1250,11 +1250,15 @@
      "url": "https://worktoride.net/summer-camp/"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://worktoride.net/summer-camp/",
     "how": "fetch",
     "look": "Dates sit under a “Summer Camp Dates” heading and prices are in each camp type’s line. Sign-up is by PDF forms."
+   },
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "232717148"
    }
   },
   {
@@ -1416,7 +1420,7 @@
      "url": "https://www.philaymca.org/camps/summer-day-camp/roxborough-ymca-summer-camp/"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.philaymca.org/camps/summer-day-camp/",
     "how": "browser",
@@ -1511,7 +1515,7 @@
      "url": "https://allenslane.org/summer-camp/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://allenslane.org/summer-camp/",
     "how": "browser",
@@ -1858,7 +1862,7 @@
      "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
     "how": "browser",
@@ -1896,8 +1900,8 @@
    "ageMax": 15,
    "hours": "9 am to 3 pm, or a half day to noon",
    "extended": "Early and late care, $20 an hour.",
-   "cost": "$480 a week for a full day, $310 for half days; Camp Real Rock is $590",
-   "weekly": 480,
+   "cost": "Discovery Camp: $515 a week for a full day, $333 for half days. 20% off when you register by December 31.",
+   "weekly": 515,
    "price": "paid",
    "address": "2412 E York St (Fishtown); 3500 Scotts Ln (East Falls)",
    "neighborhoods": [
@@ -1906,8 +1910,8 @@
    ],
    "phone": "877-822-7673",
    "website": "https://philarockgym.com/youth-camps/",
-   "signup": "The page said registration is coming soon.",
-   "note": "No dates were posted, and the page doesn’t say which summer the prices are for. It also has gyms outside the city.",
+   "signup": "2027 summer camp registration is open. Save 20% when you register by December 31.",
+   "note": "No weeks are posted for 2027 yet, and Camp Real Rock says info is coming soon. The company also has gyms outside the city.",
    "program": "philly-rock-gym-day-camps",
    "sources": [
     {
@@ -1915,13 +1919,27 @@
      "url": "https://philarockgym.com/youth-camps/"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2026-12-07",
    "check": {
     "url": "https://philarockgym.com/youth-camps/",
     "how": "browser",
     "look": "The Summer Camps section has a block per camp with ages, prices and hours. Gym addresses are on each location’s own page.",
     "notes": "Read in a browser on 2026-10-07. The site could not be read by the fetch tool the same day."
-   }
+   },
+   "season": 2027,
+   "dates": [
+    {
+     "date": "2026-12-31",
+     "label": "Last day to save 20% on summer camp",
+     "kind": "early"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-07",
+     "text": "Summer 2027 sign-ups are open."
+    }
+   ]
   },
   {
    "id": "coco-academy-summer-camp",
@@ -2280,7 +2298,7 @@
      "url": "https://nerdstreet.com/venues/localhost-in-philly"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://nerdstreet.com/series/camp-nerd-street-video-game-and-esports-summer-camp",
     "how": "browser",
@@ -2358,12 +2376,16 @@
      "url": "https://www.naturalcreativity.org/summercamp"
     }
    ],
-   "checked": "2026-11-22",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://www.naturalcreativity.org/summercamp",
     "how": "fetch",
     "look": "The weeks, ages and hours are in the page’s description at the top, with the line saying when the next summer’s details go live. The address is in the footer.",
     "notes": "The camp sent its 2027 weeks and weekly price through the site’s form in November 2026, before its page posted them. Add them once the page does (February 2027), or sooner if Josh confirms them with the camp."
+   },
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "473342512"
    }
   },
   {
@@ -2397,12 +2419,65 @@
      "url": "https://oldpinecommunitycenter.org/summer/"
     }
    ],
-   "checked": "2026-12-03",
+   "checked": "2026-12-08",
    "check": {
     "url": "https://oldpinecommunitycenter.org/summer/",
     "how": "fetch",
     "look": "The Summer Camp page lists ages, hours, the weekly rate and the sibling discount. The register button goes to Jumbula.",
     "notes": "Use the address with the closing slash: without it the site served a bot check on December 3, 2026. The new site, theneighborhubphilly.org/summer, still showed 2025's Discovery Camp weeks."
+   },
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "232164110"
+   }
+  },
+  {
+   "id": "miquon-day-camp",
+   "name": "Miquon Day Camp",
+   "what": "A day camp in a 10-acre wooded valley just outside Northwest Philadelphia, with arts and crafts, athletics, drama, movement, music, nature and swimming.",
+   "types": [
+    "daycamp",
+    "nature"
+   ],
+   "ages": "Ages 5–11, entering kindergarten through 6th grade",
+   "ageMin": 5,
+   "ageMax": 11,
+   "season": 2027,
+   "weeks": "June 28 to August 13, 2027, in seven weeks (closed July 5)",
+   "hours": "9 am to 3:15 pm. Drop-off from 8 am at no charge; pick-up 3:30 to 3:45 pm.",
+   "extended": "After Camp Care until 6 pm; its price is on its own page.",
+   "cost": "$525 a week, with a discount for four weeks or more. A bus from select Philadelphia and suburban stops costs extra.",
+   "weekly": 525,
+   "price": "paid",
+   "town": "Conshohocken, PA",
+   "address": "2025 Harts Ln, Conshohocken, PA 19428",
+   "phone": "610-828-1231",
+   "website": "https://www.miquon.org/camp/info-registration",
+   "registerUrl": "https://www.miquon.org/camp/info-registration",
+   "signup": "Registration for summer 2027 opens January 4, 2027, through the camp’s CampSite accounts.",
+   "dates": [
+    {
+     "date": "2027-01-04",
+     "label": "Registration opens for summer 2027",
+     "kind": "open"
+    }
+   ],
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "231405603"
+   },
+   "sources": [
+    {
+     "label": "Miquon Day Camp: Info & Registration",
+     "url": "https://www.miquon.org/camp/info-registration"
+    }
+   ],
+   "checked": "2026-12-07",
+   "check": {
+    "url": "https://www.miquon.org/camp/info-registration",
+    "how": "browser",
+    "look": "Weeks, hours and the weekly fee are in collapsed sections (Summer Dates and Hours, 2027 Camp Fees) on the Info & Registration page; read the page text rather than what shows on screen.",
+    "notes": "On 2026-12-07 the camp’s other pages (After Camp Care, Transportation, Contact) showed a Cloudflare bot check to a headless browser; only Info & Registration opened."
    }
   },
   {
@@ -2550,7 +2625,7 @@
   {
    "name": "Code Ninjas South Philadelphia camps",
    "url": "https://www.codeninjas.com/pa-south-philadelphia",
-   "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading. On 2026-12-07 its page listed winter camps but no summer 2027 weeks or price."
+   "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading. On 2026-12-08 its camps page listed only winter break camps."
   },
   {
    "name": "Snapology of Philadelphia",
@@ -2562,7 +2637,8 @@
   },
   {
    "name": "Girl Scouts day camp at Shelly Ridge",
-   "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey."
+   "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. Read on 2026-12-08: the page says camp 2027 registration opens December 16, 2026, and lists day camp weeks (June 28 to August 20) and hours with no year beside them, while other parts of the page are from an older summer; the 2027 camp guide is a flipbook with no readable text, so it needs a person.",
+   "url": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html"
   },
   {
    "name": "Kroctastic Day Camp at the Salvation Army Kroc Center",
@@ -2573,6 +2649,31 @@
    "name": "Miquon Day Camp",
    "url": "https://www.miquon.org/camp/info-registration",
    "why": "Read on 2026-12-07 and proposed in its own pull request for Josh: its site shows a Cloudflare check to the gate, and the gate could not confirm its nonprofit vouch."
+  },
+  {
+   "name": "Summerside Camps at SCH Academy",
+   "url": "https://www.sch.org/summerside-camps",
+   "why": "Found on 2026-12-08: a browser read once showed summer 2027 posted (June 7 to August 13, 2027, Pre-K to 8th grade, Chestnut Hill), but the site then answered with a Cloudflare bot check and a plain fetch got HTTP 403, so it needs a person."
+  },
+  {
+   "name": "Penn Charter summer camps",
+   "url": "https://www.penncharter.com/",
+   "why": "Found on 2026-12-08: its old camp pages are gone after a 2026 redesign, and the site answered with a Cloudflare bot check to a browser and HTTP 403 to a plain fetch, so it needs a person."
+  },
+  {
+   "name": "Germantown Friends School EPIC Day Camp",
+   "url": "https://www.germantownfriends.org/",
+   "why": "Found on 2026-12-08: the school’s site answered HTTP 403 to a plain fetch, so it needs a person."
+  },
+  {
+   "name": "ESF Dream Camp",
+   "url": "https://www.esfdreamcamp.org/dream-camp-foundation/programs/foundation-summer-camp/",
+   "why": "Read on 2026-12-08: a free five-week summer camp for grades 1–12 from under-resourced communities, run by the ESF Dream Camp Foundation (EIN 23-3045020), but its site gives no Philadelphia location, dates or way to apply."
+  },
+  {
+   "name": "Summers@Smith at Smith Memorial Playground",
+   "url": "https://www.smithplayground.org/impact",
+   "why": "Read on 2026-12-08: a free six-week full-day camp for 30 children with breakfast and lunch, but the page gives no ages or dates and says to email camp@smithplayground.org."
   },
   {
    "name": "Al-Bustan Seeds of Culture summer day camp at Bartram’s Garden",
@@ -2624,6 +2725,60 @@
    "camp": null,
    "checked": "2026-12-09",
    "note": "A Parks & Recreation environmental center at 300 W Northwestern Ave that has been the base of an outdoor theme camp for older children; on 2026-12-09 the City’s own pages showed no current camp there."
+  },
+  {
+   "name": "Springside Chestnut Hill Academy",
+   "kind": "school",
+   "website": "https://www.sch.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Runs Summerside Camps (in todo); its site answered with a bot check on 2026-12-08."
+  },
+  {
+   "name": "William Penn Charter School",
+   "kind": "school",
+   "website": "https://www.penncharter.com/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Has run summer camps on its East Falls campus (in todo); its site answered with a bot check on 2026-12-08."
+  },
+  {
+   "name": "Germantown Friends School",
+   "kind": "school",
+   "website": "https://www.germantownfriends.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Runs EPIC Day Camp (in todo); its site answered HTTP 403 on 2026-12-08."
+  },
+  {
+   "name": "Greene Street Friends School",
+   "kind": "school",
+   "website": "https://greenestreetfriends.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Runs SummerFriends Camp for ages 3–6, proposed on 2026-12-08 in a separate pull request for Josh."
+  },
+  {
+   "name": "The Waldorf School of Philadelphia",
+   "kind": "school",
+   "website": "https://phillywaldorf.com/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Runs a day camp for ages 3–14, proposed on 2026-12-08 in a separate pull request for Josh."
+  },
+  {
+   "name": "Frankford Friends School",
+   "kind": "school",
+   "website": "https://www.frankfordfriends.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-08",
+   "note": "Its Otter Camp runs only on school days off, for its own students; no summer day camp was found on its site."
   },
   {
    "name": "Philadelphia Zoo",
@@ -2680,7 +2835,7 @@
   {
    "kind": "school",
    "area": "Philadelphia",
-   "done": null
+   "done": "2026-12-08"
   },
   {
    "kind": "nature",
