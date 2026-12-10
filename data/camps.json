@@ -1335,7 +1335,7 @@
    "check": {
     "url": "https://tallerpr.org/education/summer-camp/",
     "how": "fetch",
-    "look": "On 2026-12-10 the Summer Camp page said “Enrollment is Closed” and no longer showed dates, hours, ages or the weekly rate; look there for the 2027 details when they post.",
+    "look": "The Summer Camp page now says “Enrollment is Closed” and no longer shows dates, hours, ages or the weekly rate; look there for next summer’s details. Sign-up is a linked interest form when open.",
     "notes": "The site sits behind Cloudflare: a plain curl got HTTP 403 on 2026-11-01 while a headless browser read the page; the Camp Info section is in the page text."
    }
   },
@@ -1607,7 +1607,7 @@
   {
    "id": "zazz-summer-camp",
    "name": "ZAZZ Dance & Drama",
-   "what": "Dance and drama sessions each day, with outdoor lunch, games, art projects and a Friday show. Ages 11–14 get performer bootcamp weeks.",
+   "what": "Dance and drama sessions each day, with outdoor lunch, games, art projects and a Friday show. Ages 11–14 get performer intensives and a two-week musical.",
    "types": [
     "theater",
     "movement"
@@ -1615,13 +1615,13 @@
    "ages": "Ages 5–14",
    "ageMin": 5,
    "ageMax": 14,
-   "season": 2027,
-   "weeks": "June 14 to August 20, 2027, by the week",
+   "season": 2026,
+   "weeks": "June 15 to August 21, 2026, by the week",
    "hours": "9 am to 3:30 pm",
-   "extended": "Early care 8 to 9 am, $10 a day. Late programming 3 to 6 pm, $25 a day or $80 for Monday to Thursday; it runs when at least three children sign up.",
-   "cost": "$375 a week, plus a one-time $50 registration fee",
-   "weekly": 375,
-   "aid": "10% off for siblings. If cost is a barrier, ZAZZ offers payment plans or need-based tuition assistance.",
+   "extended": "Early care 8 to 9 am, $10 a day. Late programming 3 to 6 pm, $25 a day.",
+   "cost": "$350 a week; $700 for the two-week musical; plus a one-time $50 registration fee",
+   "weekly": 350,
+   "aid": "10% off for siblings. Payment plans and need-based help if cost is a barrier.",
    "address": "1923 Chestnut St, 2nd floor",
    "neighborhoods": [
     "Rittenhouse"
@@ -1635,20 +1635,13 @@
      "url": "https://zazzphilly.com/summer-camp/"
     }
    ],
-   "checked": "2026-12-10",
+   "checked": "2026-11-01",
    "check": {
     "url": "https://zazzphilly.com/summer-camp/",
     "how": "browser",
     "look": "Weeks and themes are listed by age group, with a “Rates” block and an “Extended care” block between them.",
-    "notes": "Read in a browser on 2026-12-10. The page gives the weeks with no year; the REGISTER links (Mindbody) carry the dates, such as date=2027-06-14."
-   },
-   "note": "The camp page lists the weeks without a year; its register links are dated 2027. Ages 11–14 have Performer Bootcamp weeks starting June 14, June 21, July 19 and August 16.",
-   "updates": [
-    {
-     "date": "2026-12-10",
-     "text": "Summer 2027 is posted: 10 weeks from June 14, $375 a week."
-    }
-   ]
+    "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. A plain fetch came back without details earlier the same day."
+   }
   },
   {
    "id": "sawubona-summer-camp",
@@ -1795,7 +1788,7 @@
     "url": "https://www.rutabagatoylibrary.com/summer-camp",
     "how": "browser",
     "look": "Ages, dates and schedule are under “Basics”, then “Pricing” and “Discounts”.",
-    "notes": "On 2026-12-10 /summer-camp answered 404 (“RUTABAGA MOVED!”, now at 3301 Scott’s Lane); the home page still links to it. Look for a new summer camp page. A plain fetch got 429 on 2026-10-07."
+    "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The site answered 429 to a plain fetch earlier the same day."
    },
    "phone": "267-297-5293"
   },
@@ -2587,51 +2580,6 @@
     "look": "Dates, hours and the weekly price are under “Calendar & Costs” near the bottom of the SummerFriends page; the school’s address is in the footer.",
     "notes": "Read with a plain fetch and in a browser on 2026-12-08."
    }
-  },
-  {
-   "id": "college-settlement-day-camp",
-   "name": "Day Camp at the Summer Camps at College Settlement",
-   "what": "A day camp on a 235-acre property in Horsham with swimming, biking lessons, creek walks, fishing, boating, a climbing tower, farm and garden projects, crafts and music. Breakfast, lunch and a snack are served each day.",
-   "types": [
-    "daycamp",
-    "nature"
-   ],
-   "ages": "Ages 7–12",
-   "ageMin": 7,
-   "ageMax": 12,
-   "season": 2026,
-   "weeks": "June 22 to August 14, 2026, in four two-week sessions; a camper can attend two sessions",
-   "hours": "Bus pick-up 7:45 to 8:15 am; car drop-off 7:45 to 8:45 am; car pick-up 4:15 to 5:30 pm",
-   "aid": "The camp fundraises all year to give significant discounts to many camper families, and has a Camp Scholarship Application.",
-   "town": "Horsham, PA",
-   "address": "600 Witmer Rd, Horsham, PA 19044",
-   "bus": "Daily buses to five Philadelphia stops: McClure Elementary (600 W Hunting Park Ave), Pennypacker School (1858 E Washington Ln), Solis-Cohen Elementary (7001 Horrocks St), Finletter School (6100 N Front St) and the Community Center at Visitation (2646 Kensington Ave).",
-   "phone": "215-542-7974",
-   "website": "https://collegesettlement.org/day-camp",
-   "registerUrl": "https://summercampsatcollegesettlement.campbrainregistration.com/",
-   "signup": "Summer 2026 registration is closed; the page doesn’t say yet when 2027 opens.",
-   "note": "Prices are in a PDF on the camp’s Pricing & Discounts page. The bus goes only to the stops listed, and the stops a camper can use depend on the session.",
-   "vouch": {
-    "kind": "nonprofit",
-    "ein": "231381440"
-   },
-   "sources": [
-    {
-     "label": "Summer Camps at College Settlement: Day Camp",
-     "url": "https://collegesettlement.org/day-camp"
-    },
-    {
-     "label": "Pricing & Discounts",
-     "url": "https://collegesettlement.org/pricing-and-discounts"
-    }
-   ],
-   "checked": "2026-12-10",
-   "check": {
-    "url": "https://collegesettlement.org/day-camp",
-    "how": "browser",
-    "look": "Session dates, ages, the daily schedule and the Philadelphia bus stops are in the Day Camp page text. Prices are a PDF on /pricing-and-discounts.",
-    "notes": "Read in a headless browser on 2026-12-10; plain curl failed with TLS errors through the proxy that day. A donation pop-up covers the page buttons, so read the text or the links in the HTML."
-   }
   }
  ],
  "todo": [
@@ -2843,9 +2791,9 @@
    "kind": "community",
    "website": "https://collegesettlement.org/",
    "town": "Horsham, PA",
-   "camp": "college-settlement-day-camp",
+   "camp": null,
    "checked": "2026-12-10",
-   "note": "Runs a day camp in Horsham with daily buses from five Philadelphia stops, added on 2026-12-10."
+   "note": "Runs a day camp in Horsham with daily buses from five Philadelphia stops, proposed on 2026-12-10 in a separate pull request for Josh."
   },
   {
    "name": "KleinLife",
