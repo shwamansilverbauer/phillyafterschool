@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-mister-johns-music-camp-2027-01-11@phillyafterschoo
+ l.org
+DTSTAMP:20261210T120000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Mister John’s Music: Registration for summer 2027 op
+ ens
+DESCRIPTION:https://misterjohnsmusic.com/summer-camp/?utm_so
+ urce=phillyafterschool.org&utm_medium=referral&utm_campaign=
+ directory&utm_content=calendar\n\nFrom Philly After School: 
+ https://phillyafterschool.org/
+URL:https://misterjohnsmusic.com/summer-camp/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mister John’s Music: Registration for summer 202
+ 7 opens
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

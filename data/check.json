@@ -2,7 +2,7 @@
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
     "pages": 491,
-    "pagesNeedingABrowser": 101,
+    "pagesNeedingABrowser": 102,
     "pagesNeedingAPerson": 30,
     "links": 484,
     "pickupLinks": 137,
@@ -5668,7 +5668,8 @@
     },
     {
       "url": "https://macguffintf.com/classes/fall-2026/",
-      "how": "fetch",
+      "how": "browser",
+      "why": "A plain fetch got a “please wait while your request is being verified” bot check on 2026-12-09; a headless browser showed the camp pages.",
       "programs": [
         "macguffin-theatre"
       ],
@@ -8745,10 +8746,10 @@
     "season": 2026,
     "summary": {
       "camps": 58,
-      "showingNextSummer": 21,
+      "showingNextSummer": 22,
       "needingABrowser": 27,
       "needingAPerson": 1,
-      "notReadYet": 19
+      "notReadYet": 20
     },
     "list": [
       {
@@ -8784,17 +8785,6 @@
         "signup": "The page says 2027 summer camp information is coming soon. For 2026 the early-bird discount ran through February 28."
       },
       {
-        "camp": "awbury-adventures",
-        "name": "Awbury Adventures at Awbury Arboretum",
-        "season": 2026,
-        "checked": "2026-12-01",
-        "url": "https://awbury.org/summer-camp/",
-        "how": "fetch",
-        "look": "A session list grouped by age band gives each session’s dates and price. Hours, after-camp and financial aid are in the text around it.",
-        "notes": "The page is mid-changeover: the header says 2027 while the session list and prices are still 2026.",
-        "signup": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am. The page gives the 2027 season as June 14 to August 20, 2027, but its session list and prices are still 2026’s."
-      },
-      {
         "camp": "circus-arts-camp",
         "name": "Philadelphia School of Circus Arts",
         "season": 2026,
@@ -8802,70 +8792,6 @@
         "url": "https://phillycircus.com/camp/",
         "how": "browser",
         "look": "Price, hours, age groups and care fees are in the camp page text. The week dates sit behind the enrollment link."
-      },
-      {
-        "camp": "clay-studio-camp",
-        "name": "The Clay Studio",
-        "season": 2026,
-        "checked": "2026-12-01",
-        "url": "https://www.theclaystudio.org/camp-policies",
-        "how": "browser",
-        "look": "Dates, hours and add-on fees are in the camp policies page. Camp weeks and tuition sit in the booking listing at public.theclaystudio.org/public/3/camps, which needs a browser.",
-        "signup": "The 2026 early-bird discount ran January 2 to February 15."
-      },
-      {
-        "camp": "kids-on-12th-summer-camp",
-        "name": "Kids on 12th summer camp",
-        "season": 2026,
-        "checked": "2026-12-01",
-        "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
-        "how": "browser",
-        "look": "The camp dates, daily hours and the three weekly prices are in an image on the rates page, not in its text; early drop-off and after care are listed beside it. Ages and activities are on the summer camp page (ko12.org/kids-summer-camp-philadelphia), with hours in its “Summer Camp Regular Hours” box.",
-        "notes": "The site moved from ko12kids.com to ko12.org; ko12.org/rates-summer-camp redirects to the rates page.",
-        "signup": "The camp’s pages still describe summer 2026; the 2027 weeks and prices aren’t posted yet. In 2026 the lowest weekly price was for weeks bought by March 31, and the camp says last summer sold out."
-      },
-      {
-        "camp": "legacy-tennis-camp",
-        "name": "Legacy Youth Tennis community camp",
-        "season": 2026,
-        "checked": "2026-12-01",
-        "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
-        "how": "fetch",
-        "look": "Dates, hours, ages and the flat seven-week price are in the body text of the full-day camp page.",
-        "notes": "The price is one fee for the whole summer, not weekly. The page prints dates without a year.",
-        "signup": "The page says registration is open now. Its dates, June 22 to August 7, are printed without a year and are last summer’s; it no longer gives a January opening date."
-      },
-      {
-        "camp": "mister-johns-music-camp",
-        "name": "Mister John’s Music",
-        "season": 2026,
-        "checked": "2026-12-01",
-        "url": "https://misterjohnsmusic.com/summer-camp/",
-        "how": "fetch",
-        "look": "Weeks and themes are a dated list in the page body, with the weekly price and the early and late fees in the text beside it.",
-        "notes": "The Register buttons come back with empty links through a plain fetch.",
-        "signup": "Sign-ups for 2026 opened January 12."
-      },
-      {
-        "camp": "parks-and-rec-camps",
-        "name": "Philadelphia Parks & Recreation day camps",
-        "season": 2026,
-        "checked": "2026-12-01",
-        "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
-        "how": "fetch",
-        "look": "The service page gives ages, fee waivers and the steps for finding a rec center. Dates were only in a news post, and fees and hours are set per center.",
-        "notes": "The dated post was first published in 2024 and its dates may be stale; do not copy them."
-      },
-      {
-        "camp": "philly-art-center",
-        "name": "Philly Art Center",
-        "season": 2026,
-        "checked": "2026-12-01",
-        "url": "https://phillyartcenter.com/camps/summer-camps/",
-        "how": "fetch",
-        "look": "The “By-the-week” date line is near the top and prices are in the “Weekly Rates” list on the same page. Sign-up buttons go to Captyn.",
-        "notes": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only.",
-        "signup": "Summer 2027 registration opens January 6, 2027 at 10 am; more information is due December 28."
       },
       {
         "camp": "philly-pack-summer-camp",
@@ -9127,6 +9053,70 @@
         "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. The 2027 handbook and prices were not posted yet."
       },
       {
+        "camp": "awbury-adventures",
+        "name": "Awbury Adventures at Awbury Arboretum",
+        "season": 2026,
+        "checked": "2026-12-09",
+        "url": "https://awbury.org/summer-camp/",
+        "how": "fetch",
+        "look": "A session list grouped by age band gives each session’s dates and price. Hours, after-camp and financial aid are in the text around it.",
+        "notes": "The page is mid-changeover: the header says 2027 while the session list and prices are still 2026.",
+        "signup": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am. The page gives the 2027 season as June 14 to August 20, 2027, but its session list and prices are still 2026’s."
+      },
+      {
+        "camp": "clay-studio-camp",
+        "name": "The Clay Studio",
+        "season": 2026,
+        "checked": "2026-12-09",
+        "url": "https://www.theclaystudio.org/camp-policies",
+        "how": "browser",
+        "look": "Dates, hours and add-on fees are in the camp policies page. Camp weeks and tuition sit in the booking listing at public.theclaystudio.org/public/3/camps, which needs a browser.",
+        "signup": "The 2026 early-bird discount ran January 2 to February 15."
+      },
+      {
+        "camp": "kids-on-12th-summer-camp",
+        "name": "Kids on 12th summer camp",
+        "season": 2026,
+        "checked": "2026-12-09",
+        "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
+        "how": "browser",
+        "look": "The camp dates, daily hours and the three weekly prices are in an image on the rates page, not in its text; early drop-off and after care are listed beside it. Ages and activities are on the summer camp page (ko12.org/kids-summer-camp-philadelphia), with hours in its “Summer Camp Regular Hours” box.",
+        "notes": "The site moved from ko12kids.com to ko12.org; ko12.org/rates-summer-camp redirects to the rates page.",
+        "signup": "The camp’s pages still describe summer 2026; the 2027 weeks and prices aren’t posted yet. In 2026 the lowest weekly price was for weeks bought by March 31, and the camp says last summer sold out."
+      },
+      {
+        "camp": "legacy-tennis-camp",
+        "name": "Legacy Youth Tennis community camp",
+        "season": 2026,
+        "checked": "2026-12-09",
+        "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
+        "how": "fetch",
+        "look": "Dates, hours, ages and the flat seven-week price are in the body text of the full-day camp page.",
+        "notes": "The price is one fee for the whole summer, not weekly. The page prints dates without a year.",
+        "signup": "The page says registration is open now. Its dates, June 22 to August 7, are printed without a year and are last summer’s; it no longer gives a January opening date."
+      },
+      {
+        "camp": "parks-and-rec-camps",
+        "name": "Philadelphia Parks & Recreation day camps",
+        "season": 2026,
+        "checked": "2026-12-09",
+        "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
+        "how": "fetch",
+        "look": "The service page gives ages, fee waivers and the steps for finding a rec center. Dates were only in a news post, and fees and hours are set per center.",
+        "notes": "The dated post was first published in 2024 and its dates may be stale; do not copy them."
+      },
+      {
+        "camp": "philly-art-center",
+        "name": "Philly Art Center",
+        "season": 2026,
+        "checked": "2026-12-09",
+        "url": "https://phillyartcenter.com/camps/summer-camps/",
+        "how": "fetch",
+        "look": "The “By-the-week” date line is near the top and prices are in the “Weekly Rates” list on the same page. Sign-up buttons go to Captyn.",
+        "notes": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only.",
+        "signup": "Summer 2027 registration opens January 6, 2027 at 10 am; more information is due December 28."
+      },
+      {
         "camp": "college-settlement-day-camp",
         "name": "Day Camp at the Summer Camps at College Settlement",
         "season": 2026,
@@ -9149,17 +9139,6 @@
         "signup": "Sign-ups for 2027 are open. 20% off all camps with code EARLYBIRD27 for registering before January 1, 2027."
       },
       {
-        "camp": "esf-camps",
-        "name": "ESF Camps",
-        "season": 2027,
-        "checked": "2026-11-05",
-        "url": "https://www.esfcamps.com/friendsselect/rates/",
-        "how": "browser",
-        "look": "The season dates and grade range are on the location home page. Weekly tuition by weeks booked, the early-bird window and the holiday weeks are on the Tuition Rates & Savings page in tables that open on a click; Club OT prices are on the extended-day page.",
-        "notes": "Read with a headless browser on 2026-11-01; the rate tables come through in the page text. An earlier check found the rates page gone; it is back at /friendsselect/rates/.",
-        "signup": "Enrollment for 2027 opens in November 2026, online through Bravo Enrollment, with early-bird savings from November 16 (the program told us). Friends Select camp office 215-298-9145; Chestnut Hill 215-247-7010."
-      },
-      {
         "camp": "camp-schuylkill",
         "name": "Camp Schuylkill at the Schuylkill Center",
         "season": 2027,
@@ -9168,27 +9147,6 @@
         "how": "fetch",
         "look": "The season dates sit at the top of the Camp Schuylkill page and the prices are listed per age group lower down.",
         "signup": "Registration opened to members on November 23, 2026 and opens to the public on January 4, 2027. 5% off for registering through January 31."
-      },
-      {
-        "camp": "hawk-hill-day-camp",
-        "name": "Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
-        "season": 2027,
-        "checked": "2026-12-01",
-        "url": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
-        "how": "browser",
-        "look": "The season dates, the weekly rates by registration deadline and the typical day with extended-time prices are in the body of the location page. Ages are on the programs overview.",
-        "notes": "Read with a headless browser on 2026-11-01; a plain fetch was not tried. The camp has its own site, hawkhilldaycamp.com, linked from the location list on futurestars.com; the dates there carry no year.",
-        "signup": "Registration was open when we checked on November 1, 2026; the $375 rate runs until December 1."
-      },
-      {
-        "camp": "macguffin-camps",
-        "name": "MacGuffin Theatre & Film Company",
-        "season": 2027,
-        "checked": "2026-12-01",
-        "url": "https://macguffintf.com/camps/",
-        "how": "fetch",
-        "look": "The camps page lists each camp with ages and dates and links to per-camp pages with hours. Tuition appears only in the Sawyer booking widget.",
-        "signup": "Sign-ups for the 2027 teen camps opened November 1, 2026. Sign-ups for the one-week Youth Musical Theatre Camps (ages 7–10/11) open December 1, 2026."
       },
       {
         "camp": "morris-arboretum-camp",
@@ -9349,6 +9307,49 @@
         "signup": "Registration opened November 20, 2026."
       },
       {
+        "camp": "esf-camps",
+        "name": "ESF Camps",
+        "season": 2027,
+        "checked": "2026-12-09",
+        "url": "https://www.esfcamps.com/friendsselect/rates/",
+        "how": "browser",
+        "look": "The season dates and grade range are on the location home page. Weekly tuition by weeks booked, the early-bird window and the holiday weeks are on the Tuition Rates & Savings page in tables that open on a click; Club OT prices are on the extended-day page.",
+        "notes": "Read with a headless browser on 2026-11-01; the rate tables come through in the page text. An earlier check found the rates page gone; it is back at /friendsselect/rates/.",
+        "signup": "Enrollment for 2027 opens in November 2026, online through Bravo Enrollment, with early-bird savings from November 16 (the program told us). Friends Select camp office 215-298-9145; Chestnut Hill 215-247-7010."
+      },
+      {
+        "camp": "hawk-hill-day-camp",
+        "name": "Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
+        "season": 2027,
+        "checked": "2026-12-09",
+        "url": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
+        "how": "browser",
+        "look": "The season dates, the weekly rates by registration deadline and the typical day with extended-time prices are in the body of the location page. Ages are on the programs overview.",
+        "notes": "Read with a headless browser on 2026-11-01; a plain fetch was not tried. The camp has its own site, hawkhilldaycamp.com, linked from the location list on futurestars.com; the dates there carry no year.",
+        "signup": "Registration is open; the $395 weekly rate is for registering by January 31, 2027, and $435 after."
+      },
+      {
+        "camp": "macguffin-camps",
+        "name": "MacGuffin Theatre & Film Company",
+        "season": 2027,
+        "checked": "2026-12-09",
+        "url": "https://macguffintf.com/camps/",
+        "how": "fetch",
+        "look": "The camps page lists each camp with ages and dates and links to per-camp pages with hours. Tuition appears only in the Sawyer booking widget.",
+        "signup": "Sign-ups for the 2027 teen camps opened November 1, 2026, and for the one-week Youth Musical Theatre Camps (ages 7–10/11) on December 1, 2026."
+      },
+      {
+        "camp": "mister-johns-music-camp",
+        "name": "Mister John’s Music",
+        "season": 2027,
+        "checked": "2026-12-09",
+        "url": "https://misterjohnsmusic.com/summer-camp/",
+        "how": "fetch",
+        "look": "Weeks and themes are a dated list in the page body, with the weekly price and the early and late fees in the text beside it.",
+        "notes": "The Register buttons come back with empty links through a plain fetch.",
+        "signup": "Registration for summer 2027 opens January 11, 2027."
+      },
+      {
         "camp": "zazz-summer-camp",
         "name": "ZAZZ Dance & Drama",
         "season": 2027,
@@ -9398,7 +9399,7 @@
       {
         "name": "CORA Early Years at Huntingdon Mills",
         "url": "https://www.coraservices.org/services/early-childhood/early-years-huntingdon-mills/",
-        "why": "The page answered HTTP 403 with a “confirm you are human” check to a headless browser on 2026-11-01, so it cannot be read automatically and needs Josh."
+        "why": "The page answered HTTP 403 with a “confirm you are human” check to a headless browser on 2026-11-01, so it cannot be read automatically and needs Josh. Still a “confirm you are human” check (HTTP 403) to a headless browser on 2026-12-09."
       },
       {
         "name": "Code Ninjas South Philadelphia camps",
@@ -9452,6 +9453,11 @@
         "name": "Summers@Smith at Smith Memorial Playground",
         "url": "https://www.smithplayground.org/impact",
         "why": "Read on 2026-12-08: a free six-week full-day camp for 30 children with breakfast and lunch, but the page gives no ages or dates and says to email camp@smithplayground.org."
+      },
+      {
+        "name": "Al-Bustan Seeds of Culture summer day camp at Bartram’s Garden",
+        "url": "https://www.albustanseeds.org/",
+        "why": "Found on 2026-12-09 as an Arab arts and culture day camp held at Bartram’s Garden in Southwest Philadelphia, but the organization’s own site has no camp page, dates or prices, so it could not be read."
       }
     ],
     "dropped": [

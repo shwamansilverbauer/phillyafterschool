@@ -3198,6 +3198,23 @@
       "button": "See the camp"
     },
     {
+      "id": "campnews-mister-johns-music-camp-2026-12-09",
+      "kind": "update",
+      "date": "2026-12-09",
+      "sendOn": "2026-12-10",
+      "expires": "2026-12-12",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "mister-johns-music-camp"
+      ],
+      "when": "Update",
+      "title": "Mister John’s Music",
+      "text": "Summer 2027 is posted: 11 weeks from June 7, $425 a week.",
+      "url": "https://phillyafterschool.org/programs/mister-johns-music/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp"
+    },
+    {
       "id": "campnews-zazz-summer-camp-2026-12-10",
       "kind": "update",
       "date": "2026-12-10",
@@ -8752,6 +8769,42 @@
       "button": "See Esperanza Elementary’s week"
     },
     {
+      "id": "campreg-mister-johns-music-camp-2027-01-11",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "mister-johns-music-camp"
+      ],
+      "title": "Mister John’s Music",
+      "url": "https://phillyafterschool.org/programs/mister-johns-music/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Mister John’s Music",
+      "kind": "register",
+      "date": "2027-01-11",
+      "sendOn": "2027-01-10",
+      "when": "Monday, January 11 · Opens",
+      "text": "Registration for summer 2027 opens."
+    },
+    {
+      "id": "campreg-mister-johns-music-camp-2027-01-11-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "mister-johns-music-camp"
+      ],
+      "title": "Mister John’s Music",
+      "url": "https://phillyafterschool.org/programs/mister-johns-music/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Mister John’s Music",
+      "kind": "today",
+      "date": "2027-01-11",
+      "sendOn": "2027-01-11",
+      "when": "Today, Monday, January 11 · Opens",
+      "text": "Registration for summer 2027 opens."
+    },
+    {
       "id": "campreg-ymca-day-camps-2027-01-13",
       "schools": [],
       "programs": [],
@@ -10214,6 +10267,61 @@
       "expires": "2027-01-30",
       "when": "Tomorrow, Sunday, January 31 · Price goes up",
       "text": "Last day for the 5% early-bird discount."
+    },
+    {
+      "id": "campreg-hawk-hill-day-camp-2027-01-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "hawk-hill-day-camp"
+      ],
+      "title": "Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
+      "url": "https://phillyafterschool.org/summer-camps/hawk-hill-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
+      "kind": "register",
+      "date": "2027-01-31",
+      "sendOn": "2027-01-24",
+      "when": "Sunday, January 31 · Price goes up",
+      "text": "Last day for the $395 weekly rate; $435 a week after."
+    },
+    {
+      "id": "campreg-hawk-hill-day-camp-2027-01-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "hawk-hill-day-camp"
+      ],
+      "title": "Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
+      "url": "https://phillyafterschool.org/summer-camps/hawk-hill-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
+      "kind": "today",
+      "date": "2027-01-31",
+      "sendOn": "2027-01-31",
+      "when": "Today, Sunday, January 31 · Price goes up",
+      "text": "Last day for the $395 weekly rate; $435 a week after."
+    },
+    {
+      "id": "campreg-hawk-hill-day-camp-2027-01-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "hawk-hill-day-camp"
+      ],
+      "title": "Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
+      "url": "https://phillyafterschool.org/summer-camps/hawk-hill-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)",
+      "kind": "soon",
+      "date": "2027-01-31",
+      "sendOn": "2027-01-30",
+      "expires": "2027-01-30",
+      "when": "Tomorrow, Sunday, January 31 · Price goes up",
+      "text": "Last day for the $395 weekly rate; $435 a week after."
     },
     {
       "id": "campreg-awbury-adventures-2027-02-01",
