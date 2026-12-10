@@ -620,8 +620,16 @@ Everything waiting for the owner is on one page built for a phone, `/edit/needs/
 (`src/server/edit-needs.php`, with the shared code in `src/server/autopilot.php`). It replaces reading the inbox for
 these. Approve, Decline, Undo and the switch write to GitHub with the key file `/edit/` publishes with
 (`phillyafterschool-github.key`), whose token needs **Contents** and **Pull requests**, read and write, on this
-repository; only a site admin's account sees those buttons (an editor sees the page and can decide claims, photos and
-words as on `/edit/claims/`). Without the key file the page says so and shows what the accounts database holds.
+repository. Without the key file the page says so and shows what the accounts database holds.
+
+**Who sees what** (step A1; see "Site admins" in `docs/setup.md`). The page opens with `decide`, `publish` or `mail`,
+and shows each person only the blocks their permissions cover (`needs_for()` in `src/server/autopilot.php`); its
+count, and the admin home's, are of those blocks only. Claims, photos, words, premium sign-ups and held queue items:
+`decide`. Run pull requests, reviews, the shadow report and the spot-check: `decide` or `publish`. Approve, Decline,
+Undo and publishing a review: `publish`; declining a review: `decide`. Mail for you: `mail` (anyone else sees how many
+emails wait). The switch: `switches`. Each button checks its permission on the server, whatever the page showed. Until
+step A5 only an owner has `publish`, `mail` or `switches`; the Editor preset has `decide`, which is what an editor
+could do before.
 
 - **Run pull requests.** Open ones the gate held (the label `needs-josh`), and, while the switch is `shadow` or `off`,
   every open one, so they can be merged from a phone. Each shows the gate's reason in a sentence and its comment.
@@ -639,10 +647,10 @@ words as on `/edit/claims/`). Without the key file the page says so and shows wh
   Their buttons post to `/edit/claims/` and `/edit/queue/`, which send their emails as before and come back to this
   page (`back=needs`).
 - **Reviews** the site's checks, a run or a closed pull request held (Phase 6): the review, its stars, program and
-  school, the account that wrote it, and the reason. **Publish** (a site admin's account, with the key file) adds its
+  school, the account that wrote it, and the reason. **Publish** (`publish`, with the key file) adds its
   entry to `data/reviews.json` on main as one commit, so the site rebuilds, and its reviewer is thanked on the next
   hourly run; **Decline** keeps it off the site and emails nobody.
-- **Mail for you,** shown to a site admin's account only: each email the hold list or a run kept, opened, with who
+- **Mail for you,** shown only to someone with `mail`: each email the hold list or a run kept, opened, with who
   sent it, why it's here, what the host worked out (its domain, whether its signature checks out, which listing's
   website it shares, the account's role, whether it answers outreach), and a draft to edit. **Send** queues the reply,
   which the mailbox script sends from the site's address in the email's own thread within ten minutes. **Done, no
@@ -665,7 +673,8 @@ after, the quote and the page) and **Undo…**, which asks once more. Undo has G
 republishes in a few minutes. A revert that clashes with a later change is refused by GitHub and nothing changes: use
 the Revert button on GitHub, which shows the clash. An entry says when an email about the change may already have
 gone out, because an email can't be recalled: senders told "it's on the site" (from `queue_items`), and, for dates,
-notes and new schools, a morning send at 8 since the merge.
+notes and new schools, a morning send at 8 since the merge. The log opens with `decide` or `publish`; Undo needs
+`publish`.
 
 **Where it's kept.** The pages look at GitHub at most every five minutes ("Look again" asks now): the runs' pull
 requests changed since the last look, the gate's comment on each, who merged it, and each merged one's evidence file,

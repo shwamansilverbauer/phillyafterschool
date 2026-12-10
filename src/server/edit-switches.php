@@ -1,17 +1,17 @@
 <?php
 // The switches page (/edit/switches/): each feature switch, on or off, in plain words, with what turning it on and off
 // does and what it costs. Turning one is one commit to data/switches.json on main, through the key /edit/ publishes
-// with; the site then builds, tests and publishes as after any merge, so the change is live in about ten minutes. Only
-// a site admin's account can turn a switch (an editor sees the page). Each change is in the repository's history and
-// listed here, and turning a switch back is the undo.
+// with; the site then builds, tests and publishes as after any merge, so the change is live in about ten minutes.
+// Anyone on the team sees the page; turning a switch needs Switches (step A1: until step A5, only an owner has it).
+// Each change is in the repository's history and listed here, and turning a switch back is the undo.
 // Generated into edit/switches/index.php by build.mjs, which fills in the marked lines (the config with the switches as
 // the published site has them, the sign-in check, the GitHub helpers) and lays out the page from the parts after
 // /*HERO*/ and /*BODY*/; edit this file, not the copy in dist/.
 /*CONFIG*/
 /*AUTH*/
 /*GH*/
-if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
-$admin = edit_admin() !== '';
+edit_open(array());
+$admin = edit_can('switches');   // turning one
 $ready = gh_ready();
 $csrf = hash_hmac('sha256', 'switches-form', edit_key());
 function se($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $sw = sw_find(isset($_POST['id']) ? (string) $_POST['id'] : '');
   $to = isset($_POST['to']) ? (string) $_POST['to'] : '';
   if (!hash_equals($csrf, isset($_POST['t']) ? (string) $_POST['t'] : '')) $msg = 'That form had run out. Try again.';
-  elseif (!$admin) $msg = 'Only a site admin’s account can turn a switch. You can see them all here.';
+  elseif (!$admin) $msg = 'Your account can see the switches but not turn them. That needs Switches, which only an owner has for now.';
   elseif (!$sw || !in_array($to, array('on', 'off'), true)) $msg = 'That isn’t a switch on this page.';
   elseif (!$ready) $msg = 'GitHub can’t be reached from here: the key file is missing on the server.';
   elseif (!gh_allowed('switches-write', 20)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
@@ -125,7 +125,7 @@ foreach ($SWITCHES as $s) {
     <?php if ($admin && $ready && !$r['moving']) { ?><p><a class="btn<?php echo $r['next'] ? '' : ' primary'; ?>" href="./?ask=<?php echo rawurlencode($r['id']); ?>#ask"><?php echo $r['next'] ? 'Turn off' : 'Turn on'; ?></a></p><?php } ?>
   </section>
 <?php } ?>
-<?php if (!$admin) { ?><p class="hint">Only a site admin’s account can turn a switch. You can see them all here.</p><?php } ?>
+<?php if (!$admin) { ?><p class="hint">Your account can see the switches but not turn them. That needs Switches, which only an owner has for now.</p><?php } ?>
 <?php if ($history) { ?>
   <section class="panel">
     <h2>Recent changes</h2>

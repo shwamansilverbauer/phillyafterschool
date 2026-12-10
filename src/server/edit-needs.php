@@ -10,20 +10,25 @@
 // GitHub helpers, the autopilot code, the mailbox's code) and lays out the page from the parts after /*HERO*/ and
 // /*BODY*/; edit this file, not the copy in dist/.
 //
-// Approve, Decline and the switch write to GitHub with the key file /edit/ publishes with, and only a site admin's
-// account can press them (an editor sees the page). Only an admin's account sees the mail and its buttons: Send puts the
-// reply in mail_out, and the mailbox script sends it from the site's address within ten minutes. The buttons for
-// claims, photos, words, premium and queue items post to those pages' own handlers, which send their emails as before
-// and come back here.
+// Who sees what (step A1): the page opens with Decide, Publish or Mail, and shows each person only the blocks their
+// permissions cover (needs_for in src/server/autopilot.php). Approve, Decline, Undo and publishing a review need Publish;
+// the switch needs Switches; the mail and its buttons need Mail (anyone else sees a count). Until step A5 only an owner
+// has those three. They write to GitHub with the key file /edit/ publishes with; Send puts the reply in mail_out, and
+// the mailbox script sends it from the site's address within ten minutes. The buttons for claims, photos, words,
+// premium and queue items need Decide and post to those pages' own handlers, which check it again, send their emails as
+// before and come back here.
 /*CONFIG*/
 /*AUTH*/
 /*GH*/
 /*AUTOPILOT*/
 /*MAIL*/
 /*CONTENT*/
-if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+edit_open(array('decide', 'publish', 'mail'));
 $db = edit_db();
-$admin = edit_admin() !== '';
+$canDecide = edit_can('decide');
+$canPublish = edit_can('publish');
+$canMail = edit_can('mail');
+$canSwitch = edit_can('switches');
 $ctx = array('db' => $db, 'gh' => 'gh', 'repo' => $REPO, 'branches' => $AP['branches'], 'authors' => $AP['authors'], 'allow' => $AP['allow'], 'evidenceDir' => $AP['evidenceDir'], 'site' => $SITE_URL);
 $ready = $db !== null && gh_ready();
 $NY = new DateTimeZone('America/New_York');
@@ -70,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $jump = '#mail';
     $row = null;
     if ($db !== null && $mid > 0) { try { $st = $db->prepare("SELECT id, state FROM mail_in WHERE id = ?"); $st->execute(array($mid)); $row = $st->fetch(PDO::FETCH_ASSOC); } catch (Exception $e) { $row = null; } }
-    if (!$admin) $msg = 'Only a site admin’s account can answer mail.';
+    if (!$canMail) $msg = 'Your account can’t answer mail. That needs Mail, which only an owner has for now.';
     elseif (!$row) $msg = 'That email isn’t here any more.';
     elseif ($row['state'] !== 'held') $msg = 'That email was already settled.';
     else {
@@ -97,6 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($db !== null && preg_match(REVIEW_ID, $rid)) { try { $st = $db->prepare('SELECT r.*, u.email FROM reviews r LEFT JOIN users u ON u.id = r.user_id WHERE r.id = ?'); $st->execute(array($rid)); $r = $st->fetch(PDO::FETCH_ASSOC) ?: null; } catch (Exception $e) { $r = null; } }
     if (!$r) $msg = 'That review isn’t here any more.';
     elseif ($r['status'] !== 'held') $msg = 'That review was already decided.';
+    elseif ($do === 'review_no' && !$canDecide) $msg = 'Your account can’t decline a review. That needs Decide.';
     elseif ($do === 'review_no') {
       try {
         $db->prepare("UPDATE reviews SET status = 'declined', decided = ? WHERE id = ?")->execute(array(time(), $rid));
@@ -104,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $msg = 'Declined. It won’t go on the site, and the reviewer isn’t emailed.';
       } catch (Exception $e) { $msg = 'That couldn’t be saved.'; }
     }
-    elseif (!$admin) $msg = 'Only a site admin’s account can publish a review: it goes on the site with a commit.';
+    elseif (!$canPublish) $msg = 'Your account can’t publish a review: it goes on the site with a commit, and that needs Publish, which only an owner has for now.';
     elseif (!$ready) $msg = 'GitHub can’t be reached from here: the key file is missing on the server.';
     elseif (!gh_allowed('needs-write', 30)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
     else {
@@ -127,7 +133,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
       }
     }
-  } elseif ($ok && in_array($do, array('approve', 'decline', 'switch'), true) && !$admin) $msg = 'Only a site admin’s account can do that. You can see everything here, and decide on claims, photos and words.';
+  } elseif ($ok && in_array($do, array('approve', 'decline'), true) && !$canPublish) $msg = 'Your account can’t approve or decline a run’s pull request. That needs Publish, which only an owner has for now.';
+  elseif ($ok && $do === 'switch' && !$canSwitch) $msg = 'Your account can’t change the autopilot. That needs Switches, which only an owner has for now.';
+  elseif ($ok && $do === 'looked' && !$canDecide && !$canPublish) $msg = 'Your account can’t do that.';
   elseif ($ok && !$ready && in_array($do, array('approve', 'decline', 'switch', 'sync'), true)) $msg = 'GitHub can’t be reached from here: the key file is missing on the server.';
   elseif ($ok && in_array($do, array('approve', 'decline', 'switch'), true) && !gh_allowed('needs-write', 30)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
   elseif ($ok && $do === 'approve' && $pr > 0) { list($done, $msg) = ap_approve($ctx, $pr, isset($_POST['head']) && is_string($_POST['head']) ? $_POST['head'] : ''); if (!$done) $jump = '#pr-' . $pr; }
@@ -155,6 +163,9 @@ $modeInfo = $ready ? ap_mode($ctx) : array('mode' => '');
 $mode = $modeInfo['mode'];
 $prs = $db !== null ? ap_waiting($db, $mode) : array();
 $held = needs_held($db, $mode);
+$mailWaiting = count($held['mail']);   // a count for anyone without Mail
+list($held, $prs) = needs_for($held, $prs, $canDecide, $canPublish, $canMail);
+$seesRuns = $canDecide || $canPublish;   // run pull requests, reviews, the shadow report, the spot-check
 $total = needs_count($held, $prs);
 $report = $db !== null ? ap_report($db, $today) : array('rows' => array(), 'first' => '', 'days' => 0, 'judged' => 0, 'wrong' => array(), 'passed' => false);
 $spot = $db !== null ? ap_spot($db, (new DateTime('now', $NY))->format('o-\WW')) : array();
@@ -186,14 +197,14 @@ function pr_reason($p, $mode) {
   <section id="switch" class="panel needs-switch">
     <h2>The autopilot is <?php echo $mode === '' ? 'unknown' : ne($mode); ?></h2>
     <p><?php if ($mode === 'on') { ?>A run’s pull request with nothing held merges itself and the site publishes. Only held ones come here.<?php } elseif ($mode === 'shadow') { ?>The gate comments on each run’s pull request and merges nothing. Every open one waits here for your merge.<?php } elseif ($mode === 'off') { ?>The gate does nothing. Every open run pull request waits here for your merge.<?php } else { ?>The switch (<code>data/autopilot.json</code> on main) couldn’t be read from GitHub.<?php } ?></p>
-    <?php if ($admin && $mode !== '') { ?><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($csrf); ?>"><input type="hidden" name="do" value="switch">
+    <?php if ($canSwitch && $mode !== '') { ?><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($csrf); ?>"><input type="hidden" name="do" value="switch">
       <?php foreach (array('on' => 'Switch on', 'shadow' => 'Shadow mode', 'off' => 'Switch off') as $to => $label) { if ($to === $mode) continue; ?><button class="btn<?php echo $to === 'on' ? ' primary' : ''; ?>" type="submit" name="to" value="<?php echo ne($to); ?>"><?php echo ne($label); ?></button><?php } ?>
       <?php if ($mode !== 'on' && !$report['passed']) { ?><label class="needs-anyway"><input type="checkbox" name="anyway" value="1"> Switch on even though the shadow test hasn’t been passed</label><?php } ?>
     </form>
     <p class="hint">One commit to <code>data/autopilot.json</code> on main. The gate reads it the next time it runs, and a run’s pull request can never change it.</p><?php } ?>
   </section>
 
-  <h2>Pull requests from the runs (<?php echo count($prs); ?>)</h2>
+  <?php if ($seesRuns) { ?><h2>Pull requests from the runs (<?php echo count($prs); ?>)</h2>
   <?php if (!$prs) { ?><p class="hint"><?php echo $mode === 'on' ? 'None held. The rest merged themselves; see what the autopilot merged.' : 'No run pull request is open.'; ?></p><?php } ?>
   <?php foreach ($prs as $p) { ?><div class="panel needs-item" id="pr-<?php echo (int) $p['pr']; ?>">
     <h3><?php echo ne($p['title']); ?></h3>
@@ -201,11 +212,11 @@ function pr_reason($p, $mode) {
     <p><?php echo ne(pr_reason($p, $mode)); ?></p>
     <?php if ($p['gate_body'] !== '') { ?><details class="needs-gate"><summary>The gate’s comment</summary><div><?php echo ap_md($p['gate_body']); ?></div></details><?php } ?>
     <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($csrf); ?>"><input type="hidden" name="pr" value="<?php echo (int) $p['pr']; ?>"><input type="hidden" name="head" value="<?php echo ne($p['head']); ?>">
-      <?php if ($admin && $ready) { ?><button class="btn primary" type="submit" name="do" value="approve">Approve</button><button class="btn" type="submit" name="do" value="decline">Decline</button><?php } ?>
+      <?php if ($canPublish && $ready) { ?><button class="btn primary" type="submit" name="do" value="approve">Approve</button><button class="btn" type="submit" name="do" value="decline">Decline</button><?php } ?>
       <a class="btn" href="https://github.com/<?php echo ne($REPO); ?>/pull/<?php echo (int) $p['pr']; ?>" rel="noopener" target="_blank">Open on GitHub</a>
     </form>
   </div><?php } ?>
-  <?php if ($prs && $admin && $ready) { ?><p class="hint">Approve merges the commit shown here, as one commit, and the site publishes it in a few minutes. Decline closes it without merging; it can be reopened on GitHub. A pull request that changes anything but listing data is merged on GitHub, not here.</p><?php } ?>
+  <?php if ($prs && $canPublish && $ready) { ?><p class="hint">Approve merges the commit shown here, as one commit, and the site publishes it in a few minutes. Decline closes it without merging; it can be reopened on GitHub. A pull request that changes anything but listing data is merged on GitHub, not here.</p><?php } ?><?php } ?>
 
   <?php if ($held['claims']) { ?><h2>Claims waiting for your yes (<?php echo count($held['claims']); ?>)</h2>
   <?php foreach ($held['claims'] as $c) { ?><div class="panel needs-item">
@@ -224,10 +235,10 @@ function pr_reason($p, $mode) {
     <p><b><?php echo ne(review_hold_text((string) $r['hold'])); ?></b></p>
     <blockquote><?php echo ne($r['comment']); ?></blockquote>
     <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($csrf); ?>"><input type="hidden" name="review" value="<?php echo ne($r['id']); ?>">
-      <?php if ($admin && $ready) { ?><button class="btn primary" type="submit" name="do" value="review_ok">Publish it</button><?php } ?><button class="btn" type="submit" name="do" value="review_no">Decline</button>
+      <?php if ($canPublish && $ready) { ?><button class="btn primary" type="submit" name="do" value="review_ok">Publish it</button><?php } ?><?php if ($canDecide) { ?><button class="btn" type="submit" name="do" value="review_no">Decline</button><?php } ?>
     </form>
   </div><?php } ?>
-  <?php if (!$admin || !$ready) { ?><p class="hint"><?php echo !$admin ? 'Publishing a review is for a site admin’s account: it commits to the repository.' : 'Publish needs the key file on the server: GitHub can’t be reached from here.'; ?></p><?php } ?>
+  <?php if (!$canPublish || !$ready) { ?><p class="hint"><?php echo !$canPublish ? 'Publishing a review commits to the repository, and needs Publish, which only an owner has for now.' : 'Publish needs the key file on the server: GitHub can’t be reached from here.'; ?></p><?php } ?>
   </section><?php } ?>
 
   <?php if ($held['photos']) { ?><h2>Photos waiting (<?php echo count($held['photos']); ?>)</h2>
@@ -265,8 +276,8 @@ function pr_reason($p, $mode) {
     <form method="post" action="../queue/" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($queueCsrf); ?>"><input type="hidden" name="back" value="needs"><button class="btn" type="submit" name="do" value="drop:<?php echo ne($x['id']); ?>">Not for the run</button><a class="btn" href="../queue/">See it in the queue</a><?php if ((int) $x['pr'] > 0) { ?><a class="btn" href="https://github.com/<?php echo ne($REPO); ?>/pull/<?php echo (int) $x['pr']; ?>" rel="noopener" target="_blank">#<?php echo (int) $x['pr']; ?></a><?php } ?></form>
   </div><?php } ?><?php } ?>
 
-  <?php if ($held['mail']) { ?><section id="mail"><h2>Mail for you (<?php echo count($held['mail']); ?>)</h2>
-  <?php if (!$admin) { ?><p class="hint"><?php echo count($held['mail']) === 1 ? 'One email from a person waits' : count($held['mail']) . ' emails from people wait'; ?> for a site admin’s account. Mail is shown only to admins.</p><?php } else { ?>
+  <?php if ($mailWaiting) { ?><section id="mail"><h2>Mail for you (<?php echo $mailWaiting; ?>)</h2>
+  <?php if (!$canMail) { ?><p class="hint"><?php echo $mailWaiting === 1 ? 'One email from a person waits' : $mailWaiting . ' emails from people wait'; ?> for someone who can answer mail. Mail is shown only to them.</p><?php } else { ?>
   <p class="hint">Emails people wrote to the site that the hold list kept for you. Nothing has been sent to them. Send queues your reply: the mailbox script sends it from the site’s address, in the email’s own thread, within ten minutes.</p>
   <?php foreach ($held['mail'] as $x) { $m = mail_message($mailKey, $x['sealed']); $draft = mail_open($mailKey, $x['draft']); $names = array(); foreach ($x['listings'] === '' ? array() : explode(',', (string) $x['listings']) as $k) $names[] = nlabel($k); ?><div class="panel needs-item" id="mail-<?php echo (int) $x['id']; ?>">
     <h3><?php echo ne(isset($m['subject']) && $m['subject'] !== '' ? $m['subject'] : '(no subject)'); ?></h3>
@@ -282,7 +293,7 @@ function pr_reason($p, $mode) {
   </div><?php } ?><?php } ?>
   </section><?php } ?>
 
-  <?php if ($mode === 'shadow') { ?><section id="shadow">
+  <?php if ($mode === 'shadow' && $seesRuns) { ?><section id="shadow">
   <h2>The shadow report</h2>
   <p><?php echo count($report['rows']); ?> run pull request<?php echo count($report['rows']) === 1 ? '' : 's'; ?> the gate has commented on<?php if ($report['first'] !== '') { ?> since <?php echo ne($report['first']); ?><?php } ?>.</p>
   <p><b>The test for switching on:</b> five shadow days (<?php echo (int) $report['days']; ?> so far), at least 30 changes judged (<?php echo (int) $report['judged']; ?> on decided pull requests), and none the gate would have merged that you closed (<?php echo count($report['wrong']); ?><?php if ($report['wrong']) { ?>: #<?php echo ne(implode(', #', $report['wrong'])); ?><?php } ?>).</p>
@@ -293,7 +304,7 @@ function pr_reason($p, $mode) {
   <p class="hint">Held pull requests you merged anyway are the ones to read when tuning the rules: each hold should have been worth your look.</p>
   </section><?php } ?>
 
-  <section id="spot">
+  <?php if ($seesRuns) { ?><section id="spot">
   <h2>Spot-check: ten of this week’s autopilot changes</h2>
   <?php if (!$spot) { ?><p class="hint">The autopilot hasn’t merged anything in the last seven days<?php echo $mode === 'on' ? '.' : ': it isn’t on.'; ?></p><?php } else { ?>
   <p class="hint">Picked at random from what the autopilot merged in the last seven days, the same ten all week. Undo takes back the whole pull request a change came in.</p>
@@ -304,10 +315,10 @@ function pr_reason($p, $mode) {
     <?php if ($c['source'] !== '') { ?><p class="hint">From <a href="<?php echo ne($c['source']); ?>" rel="noopener nofollow" target="_blank"><?php echo ne($c['source']); ?></a></p><?php } ?>
     <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($csrf); ?>"><input type="hidden" name="pr" value="<?php echo (int) $c['pr']; ?>"><input type="hidden" name="n" value="<?php echo (int) $c['n']; ?>">
       <?php if ((int) $c['looked'] > 0) { ?><span class="hint">✓ You said it looks right.</span><?php } else { ?><button class="btn primary" type="submit" name="do" value="looked">Looks right</button><?php } ?>
-      <?php if ($admin && $ready) { ?><a class="btn" href="../autopilot/?confirm=<?php echo (int) $c['pr']; ?>#pr-<?php echo (int) $c['pr']; ?>">Undo…</a><?php } ?>
+      <?php if ($canPublish && $ready) { ?><a class="btn" href="../autopilot/?confirm=<?php echo (int) $c['pr']; ?>#pr-<?php echo (int) $c['pr']; ?>">Undo…</a><?php } ?>
     </form>
   </div><?php } ?><?php } ?>
-  </section>
+  </section><?php } ?>
 
   <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../autopilot/">What the autopilot merged</a> <a class="btn" href="../claims/">Claims and proposed changes</a> <a class="btn" href="../queue/">The queue</a> <a class="btn" href="../">Back to editing</a></p>
 </div>

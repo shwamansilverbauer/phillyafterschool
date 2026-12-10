@@ -68,13 +68,13 @@ test('switches: an editor sees them and can’t turn one; a stranger is sent to 
   withKey(site); onMain(github);
   const ed = pages(site, 'pas_s=' + site.seed(editorEmail, 'Robin').sid);
   const p = await ed.get('switches/');
-  eq(p.status, 200); includes(p.html, 'The sign-up calendar'); excludes(p.html, '>Turn off<'); includes(p.html, 'Only a site admin’s account can turn a switch');
+  eq(p.status, 200); includes(p.html, 'The sign-up calendar'); excludes(p.html, '>Turn off<'); includes(p.html, 'Your account can see the switches but not turn them');
   excludes(p.html, 'name="t"', 'no form for an editor');
   // Even with the form's token (an admin's page has it), the server refuses an editor.
   const tok = ed.token((await pages(site, admin).get('switches/?ask=signupDates')).html);
   const before = github.repo.commits.length;
   const r = await ed.post('switches/', { t: tok, id: 'signupDates', to: 'off' });
-  includes(r.said, 'Only a site admin’s account can turn a switch'); eq(github.repo.commits.length, before, 'an editor writes nothing');
+  includes(r.said, 'Your account can see the switches but not turn them'); eq(github.repo.commits.length, before, 'an editor writes nothing');
   // No key on the server: the page shows what the site does and offers no buttons.
   noKey(site);
   const a = await pages(site).get('switches/');
@@ -88,16 +88,16 @@ test('the admin home: every owner page linked, what waits on Needs you, the swit
   const p = await get('home/');
   eq(p.status, 200);
   includes(p.html, '<h1>Admin home</h1>'); includes(p.html, 'noindex');
-  for (const rel of ['../needs/', '../stats/', '../switches/', '../claims/', '../requests/', '../queue/', '../autopilot/', '../emails/']) includes(p.html, `href="${rel}"`);
+  for (const rel of ['../needs/', '../stats/', '../switches/', '../claims/', '../requests/', '../queue/', '../autopilot/', '../emails/', '../people/']) includes(p.html, `href="${rel}"`);
   matches(p.html, /(\d+ things? needs? you|Nothing needs you right now)/);
   matches(p.html, /\d+ accounts?\./);
   includes(p.html, '3 of 3 on.');
   excludes(p.html, '@example', 'nobody is named');
   // Every owner page opens for an admin, and links back home.
-  for (const rel of ['switches/', 'home/', 'needs/', 'autopilot/', 'stats/', 'requests/', 'claims/']) eq((await get(rel)).status, 200, rel);
+  for (const rel of ['switches/', 'home/', 'needs/', 'autopilot/', 'stats/', 'requests/', 'claims/', 'people/']) eq((await get(rel)).status, 200, rel);
   includes((await get('stats/')).html, 'href="../home/"'); includes((await get('needs/')).html, 'href="../home/"');
   // The Admin menu, built in the browser for an admin, lists every page.
   const js = site.read('assets/site.js');
-  for (const rel of ['edit/home/', 'edit/needs/', 'edit/switches/', 'edit/stats/', 'edit/claims/', 'edit/requests/', 'edit/queue/', 'edit/autopilot/', 'edit/emails/']) includes(js, `'${rel}'`);
+  for (const rel of ['edit/home/', 'edit/needs/', 'edit/switches/', 'edit/stats/', 'edit/claims/', 'edit/requests/', 'edit/queue/', 'edit/autopilot/', 'edit/emails/', 'edit/people/']) includes(js, `'${rel}'`);
   noKey(site);
 });

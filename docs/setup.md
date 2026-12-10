@@ -33,7 +33,7 @@ Fill in `site.config.json`:
   "@phillyafterschool on Instagram" with a small camera glyph, opening in a new tab, and into the home page's
   Organization schema as `sameAs`.
 - `gtmId`: optional, e.g. `GTM-XXXXXXX`.
-- `admins`: a list of email addresses whose accounts open `/edit/` and its pages (see "Site admins"). The build needs at
+- `admins`: the owners, a list of email addresses whose accounts open `/edit/` and every page under it (see "Site admins"; everyone else on the team is added on `/edit/people/`). The build needs at
   least one, with accounts on (`groups` and `contactEmail`): without them `/edit/` would have no sign-in.
 - `editLogin` is retired (Nov 2026). It was a shared username and password for `/edit/`; the build now refuses it.
 - `privacyUpdated`: the date shown at the bottom of `/privacy/`. Change it when that page changes in a way that matters.
@@ -103,32 +103,85 @@ database does not move: both addresses are served from the same folder.
 
 ## Site admins
 
-`admins` in `site.config.json` is a list of email addresses. An account on the site with one of those addresses is a
-site admin: while it is signed in (by the emailed code or by Google, like any account), `/edit/` and the owner's
-pages open, and the menu at the top of every page gains an **Admin** group with every one of them: Admin home
-(`/edit/home/`), Needs you, Site numbers, Switches, Claims and changes, Families asking, The queue, What the autopilot
-merged, Edit the site's wording and The site's emails. The account and profile pages say nothing about admin: those
-are the person's own.
+Two kinds of people open `/edit/` and its pages, each by signing in to their own account on the site (the emailed code
+or Google, like any account). There is no shared password.
 
-**The admin home** (`/edit/home/`, `src/server/edit-home.php`) is every owner page on one page: what waits on Needs
-you, by kind (the same count that page shows, from the autopilot's shared code), each switch on or off, and a card for
-each page with a line about it and its count where there is one (accounts, open asks at listings nobody has claimed).
-Counts only. Each owner page links back to it. An admin's account and an editor's account (see "Editing the site's
-wording") are the only ways into these pages: there is no shared password.
+- **Owners** are the addresses on `admins` in `site.config.json`. They can do everything. Only a pull request changes
+  the list, so a signed-in browser can never make an owner. An owner's address is always one at a domain the business
+  owns, never a personal one, because `site.config.json` is in a public repository.
+- **Everyone else on the team** is a row in the `editors` table in the accounts database (`email`, `name`, `added`,
+  `added_by`, `can`, `preset`), added by an owner on **People** (`/edit/people/`, `src/server/edit-people.php`; step A1
+  of the master plan). No team member's name or address is ever in the repository. 25 people at most.
 
-- The pages do the checking, not the browser: `edit_admin()` in `editAuthPhp()` (`build.mjs`) looks the session
-  cookie up in the accounts database and compares the account's address with the list. The menu only shows the
-  door: `groups/api.php` tells that account, and nobody else, `admin: true`; `groups.js` notes it in the browser
-  (`pas-admin`, cleared on signing out) and `site.js` builds the Admin group from that note (`adminNav()`). The
-  group is built in the browser and never written into a page, so no other visitor's page carries those
-  addresses. A stale note shows the group and opens nothing.
+**What each person can do** is a list of permission words (`TEAM_PERMS` near `editAuthPhp()` in `build.mjs`):
+
+| Permission | What it lets a person do |
+|---|---|
+| `wording` | Edit and publish the site's wording and the emails' wording; leave and close notes on sentences |
+| `emails` | Open The site's emails |
+| `numbers` | Open Site numbers |
+| `listings` | See every listing's state on Claims and changes and Families asking: claimed or not, since when, premium or not, what waits. No manager's name or address, and no buttons |
+| `decide` | Decide claims, photos, words, offers and queue items; decline a held review; give a listing to an account by hand; make one premium. Sees managers' names and addresses. Includes `listings` |
+| `publish`, `mail`, `switches`, `accounts` | Approving run pull requests, Undo and publishing a review; Mail for you; turning a switch and the autopilot's mode; looking up an account. **Not offered yet**: they come with a second step at sign-in (step A5). Until then only owners have them, and a row that lists one is ignored (`TEAM_OFFERED`) |
+
+An owner picks a **preset** when adding someone, then can tick or untick anything:
+
+| Preset | Permissions | For |
+|---|---|---|
+| Marketing | `wording`, `numbers`, `listings` | Social media and marketing |
+| Creative | `wording`, `emails` | Creative direction, editing and copy |
+| Editor | `wording`, `emails`, `numbers`, `decide` | What an editor could do before permissions. Every row from before step A1 comes across as Editor (no preset and nothing listed reads as Editor, and People writes it in), so nobody lost anything |
+
+**Which permission opens what.** `TEAM_PAGES` in `build.mjs` is the one table; the pages, the admin home, the API and
+the menu all read it.
+
+| Page | Opens with | Its buttons need |
+|---|---|---|
+| Admin home, `/edit/home/` | Anyone on the team | It shows only the cards the person can open, and Needs you's count only of what is theirs |
+| Edit the site's wording, `/edit/` | `wording` | The same (`edit/send.php` refuses everything else). Deleting a note: owners |
+| The site's emails, `/edit/emails/` | `emails` | Changing a sentence: `wording` |
+| Site numbers, `/edit/stats/` | `numbers` | |
+| Families asking, `/edit/requests/` | `listings` | |
+| Claims and changes, `/edit/claims/` | `listings`, to read | Every button, the "Who" column, photos and the grant form: `decide` |
+| The queue, `/edit/queue/` | `decide` | |
+| Needs you, `/edit/needs/` | `decide`, `publish` or `mail` | Claims, photos, words, premium and queue items, and declining a review: `decide`. Approve, Decline, Undo and publishing a review: `publish`. Mail: `mail` (anyone else sees a count). The autopilot's mode: `switches` |
+| What the autopilot merged, `/edit/autopilot/` | `decide` or `publish` | Undo: `publish` |
+| Switches, `/edit/switches/` | Anyone on the team, to read | Turning one: `switches` |
+| People, `/edit/people/` | Owners | |
+
+- **The server decides.** `edit_can()` in `editAuthPhp()` (`build.mjs`) answers yes for an owner, otherwise what the
+  person's row lists (`decide` counts as `listings` too). Every page starts with `edit_open()`, which sends a stranger to
+  the sign-in and someone on the team without the permission to the admin home; every button asks `edit_can()` again,
+  whatever the page showed. The row is read on every request, so a person taken off the team loses every page on their
+  next click.
+- **The menu only draws the doors.** `groups/api.php` (`team_pages()`) tells a signed-in account on the team, and
+  nobody else, `team`: the addresses of the pages it can open (an owner gets every one, and `admin: true` as before).
+  `groups.js` keeps the list in the browser (`pas-team`, cleared on signing out) and `site.js` builds the Admin group
+  from it (`adminNav()`), with only those pages. The group is built in the browser and never written into a page, so no
+  other visitor's page carries those addresses. A stale note shows a door that doesn't open.
+- **People.** An owner adds a person by the address they sign in to the site with (they need no account yet), a name
+  and a preset, then can tick or untick any permission, switch presets, or take them off. Owners are listed first, with
+  no buttons and the line that they are changed in `site.config.json`. Each person shows their preset, the pages they
+  open, who added them and when, and when they were last on the site. Adding someone emails them (that they were added,
+  by whom, and which pages they can open), and every add, change and removal emails each owner, by the site's own mailer.
+  Both emails are editable on `/edit/emails/` ("You're on the team", "Someone added to the team, changed or removed").
+  Twenty changes an hour (`phillyafterschool-people-write.json` next to the public folder counts them). An owner's
+  address can't be added or changed there.
+- **The admin home** (`/edit/home/`, `src/server/edit-home.php`) is every page the person can open on one page: what
+  waits on Needs you that is theirs to do, by kind, each switch on or off, and a card for each of their pages with a line
+  about it and its count where there is one. Counts only. Each page links back to it.
 - `/edit/claims/` also links to the hidden test listings.
-- To add or remove an admin, change the list and publish. Removing an address closes the pages for it at once.
+- The old Editors box on `/edit/` is now a link to People. `editor_add` and `editor_drop` in `edit/send.php` still work
+  for owners and give the Editor preset, so nothing that called them breaks.
+- To add or remove an owner, change `admins` and publish. Removing an address closes the pages for it at once.
   Signing out of the account closes them on that device; "Sign out on every device" closes them everywhere.
 - An admin account is only as safe as its inbox, since a sign-in code sent there is all it takes. Keep 2-step
-  verification on for those mailboxes. A code allows five wrong tries, and tries are capped per visitor.
-- Admin accounts are ordinary accounts in every other way, so they are counted in the site numbers like any other.
-- The preview has no sign-in and no admin way in.
+  verification on for those mailboxes. A code allows five wrong tries, and tries are capped per visitor. That is why the
+  four strong permissions wait for step A5's second step.
+- Team accounts are ordinary accounts in every other way, so they are counted in the site numbers like any other. The
+  account and profile pages say nothing about the team: those are the person's own.
+- No switch turns this on or off: these pages are for the team, and a part that misbehaves is reverted.
+- The preview has no sign-in and no way into these pages.
 
 ## Switches
 
@@ -146,8 +199,8 @@ from the Admin menu and the admin home.
   and the site changes in about ten minutes. Until then the page says "Turning on" (main and the published site
   differ); if it still says so after half an hour, the publish stopped (GitHub's Actions page says why) and the site
   stayed as it was. "Recent changes" lists the file's last commits. The undo is turning it back.
-- **Who.** Only a site admin's account can turn a switch; an editor sees the page without buttons, and the server
-  refuses one anyway. Twenty changes an hour at most. Without the GitHub key file on the server the page shows what
+- **Who.** Anyone on the team sees the page. Turning a switch needs `switches` (see "Site admins"), which only an
+  owner has until step A5; anyone else sees the page without buttons, and the server refuses them anyway. Twenty changes an hour at most. Without the GitHub key file on the server the page shows what
   the site does and offers no buttons.
 - **Which.** The Phase 14 switches: "Asks for pickup" (`"requests"` holding `pickup`), "The new account's dates screen"
   (`"firstFollow"`) and "The sign-up calendar" (`"signupDates"`). Prices, payment links, premium, the mail settings

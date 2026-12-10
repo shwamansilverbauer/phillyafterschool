@@ -4606,71 +4606,74 @@ function editClaimsPhp() {
 <?php if (!$have) { ?>
   <div class="panel"><p>Nobody has claimed a listing yet.</p></div>
 <?php } else { ?>
-  <h2>Waiting for your yes (<?php echo count($pending); ?>)</h2>
+<?php if (!$decide) { ?>
+  <p class="hint" id="claims-read-only">Your account sees which listings are claimed and what is waiting, with no buttons. Who sent each one, and deciding it, are for someone who can decide.</p>
+<?php } ?>
+  <h2>Waiting for <?php echo $decide ? 'your' : 'a'; ?> yes (<?php echo count($pending); ?>)</h2>
   <?php if (!$pending) { ?><p class="hint">Nothing waiting. A claim only lands here when the listing’s website is one many people share (the city, the school district, a university, a booking site).</p><?php } ?>
   <?php foreach ($pending as $c) { ?><div class="panel">
     <h3>${e('$name($c["listing"])')}</h3>
-    <p>${e('$c["first"] . " " . $c["last"]')} &lt;${e('$c["email"]')}&gt; asked on ${e('$day($c["created"])')}. Their address is at <b>${e('$c["domain"]')}</b>, the same as the listing’s website, but that address is shared.</p>
+    <?php if ($decide) { ?><p>${e('$c["first"] . " " . $c["last"]')} &lt;${e('$c["email"]')}&gt; asked on ${e('$day($c["created"])')}. Their address is at <b>${e('$c["domain"]')}</b>, the same as the listing’s website, but that address is shared.</p>
     ${form('$c["id"]', act('claim_ok', 'Approve the claim', 'btn primary'))}
-    ${declineForm('$c["id"]', 'claim_no', 'Decline')}
+    ${declineForm('$c["id"]', 'claim_no', 'Decline')}<?php } else { ?><p class="hint">A claim, sent ${e('$day($c["created"])')}. Waiting for a yes.</p><?php } ?>
   </div><?php } ?>
 
   <h2>Changes program managers have proposed (<?php echo count($edits); ?> new)</h2>
-  <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } else { ?><p class="hint">Nothing here has changed the site. To apply one, paste it to Claude (or edit the listing data), then mark it published so the manager is told.</p><?php } ?>
+  <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } elseif ($decide) { ?><p class="hint">Nothing here has changed the site. To apply one, paste it to Claude (or edit the listing data), then mark it published so the manager is told.</p><?php } ?>
   <?php foreach ($edits as $x) { ?><div class="panel">
     <h3>${e('$name($x["listing"])')} <span class="hint">${e('$x["listing"]')}</span></h3>
-    <p class="hint">From ${e('$x["first"] . " " . $x["last"]')} &lt;${e('$x["email"]')}&gt;, ${e('$day($x["created"])')}</p>
+    <?php if ($decide) { ?><p class="hint">From ${e('$x["first"] . " " . $x["last"]')} &lt;${e('$x["email"]')}&gt;, ${e('$day($x["created"])')}</p>
     <pre class="edit-ask">${e('$x["body"]')}<?php if ($x["link"] !== '') { ?>
 
 Link: ${e('$x["link"]')}<?php } ?></pre>
-    ${form('$x["id"]', act('edit_done', 'Mark published', 'btn primary') + act('edit_no', 'Decline'))}
+    ${form('$x["id"]', act('edit_done', 'Mark published', 'btn primary') + act('edit_no', 'Decline'))}<?php } else { ?><p class="hint">A change to the listing, sent ${e('$day($x["created"])')}. Waiting for a decision.</p><?php } ?>
   </div><?php } ?>
 
-  <h2>Photos waiting for you (<?php echo count($photosNew); ?>)</h2>
+  <h2>Photos waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($photosNew); ?>)</h2>
   <?php if (!$photosNew) { ?><p class="hint">None waiting. A photo shows on a listing only once it’s published: here, or by the autopilot when it’s on and a run has passed it.</p><?php } ?>
   <?php foreach ($photosNew as $x) { ?><div class="panel">
     <h3>${e('$name($x["listing"])')}<?php if (isset($x["kind"]) && $x["kind"] === 'logo') { ?> <span class="hint">Logo</span><?php } ?></h3>
-    <p class="hint">From ${e('$x["first"] . " " . $x["last"]')} &lt;${e('$x["email"]')}&gt;, ${e('$day($x["created"])')}. They ticked that they have the right to use it and permission from the families of any children shown.</p>
+    <?php if ($decide) { ?><p class="hint">From ${e('$x["first"] . " " . $x["last"]')} &lt;${e('$x["email"]')}&gt;, ${e('$day($x["created"])')}. They ticked that they have the right to use it and permission from the families of any children shown.</p>
     <p><img class="review-photo" src="./?photo=<?php echo (int) $x["id"]; ?>" alt=""></p>
     <p>Described as: <b>${e('$x["alt"]')}</b></p>
-    ${form('$x["id"]', act('photo_ok', 'Publish the photo', 'btn primary') + act('photo_no', 'Decline'))}
+    ${form('$x["id"]', act('photo_ok', 'Publish the photo', 'btn primary') + act('photo_no', 'Decline'))}<?php } else { ?><p class="hint"><?php echo isset($x["kind"]) && $x["kind"] === 'logo' ? 'A logo' : 'A photo'; ?>, sent ${e('$day($x["created"])')}. Waiting for a decision.</p><?php } ?>
   </div><?php } ?>
   <?php if ($photosLive) { ?><h2>Photos on the site (<?php echo count($photosLive); ?>)</h2>
-  <div class="review-grid"><?php foreach ($photosLive as $x) { ?><div class="panel"><p><img class="review-photo" src="./?photo=<?php echo (int) $x["id"]; ?>" alt=""></p><p><b>${e('$name($x["listing"])')}</b><br><span class="hint">${e('$x["alt"]')}</span></p>${form('$x["id"]', act('photo_no', 'Take it down'))}</div><?php } ?></div><?php } ?>
+  <?php if ($decide) { ?><div class="review-grid"><?php foreach ($photosLive as $x) { ?><div class="panel"><p><img class="review-photo" src="./?photo=<?php echo (int) $x["id"]; ?>" alt=""></p><p><b>${e('$name($x["listing"])')}</b><br><span class="hint">${e('$x["alt"]')}</span></p>${form('$x["id"]', act('photo_no', 'Take it down'))}</div><?php } ?></div><?php } else { ?><ul><?php foreach ($photosLive as $x) { ?><li>${e('$name($x["listing"])')}: <?php echo isset($x["kind"]) && $x["kind"] === 'logo' ? 'a logo' : 'a photo'; ?></li><?php } ?></ul><?php } ?><?php } ?>
 
-${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links waiting for you (<?php echo count($extrasNew); ?>)</h2>
+${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($extrasNew); ?>)</h2>
   <?php if (!$extrasNew) { ?><p class="hint">None waiting. What a manager writes for a premium listing, its Kids’ Playground pin, its social links and its Instagram posts show only once they’re published: here, or by the autopilot when it’s on (a run passes the words, offers and pins; links and posts go on at once).</p><?php } ?>
   <?php foreach ($extrasNew as $x) { ?><div class="panel">
     <h3>${e('$name($x["listing"])')} <span class="hint"><?php echo $kindName($x["kind"], true); ?></span></h3>
-    <p class="hint">From ${e('$x["first"] . " " . $x["last"]')} &lt;${e('$x["email"]')}&gt;, ${e('$day($x["created"])')}<?php if ($x["kind"] === 'offer') { ?>. To show until ${e('$x["until"]')}<?php } ?></p>
+    <?php if ($decide) { ?><p class="hint">From ${e('$x["first"] . " " . $x["last"]')} &lt;${e('$x["email"]')}&gt;, ${e('$day($x["created"])')}<?php if ($x["kind"] === 'offer') { ?>. To show until ${e('$x["until"]')}<?php } ?></p>
     <pre class="edit-ask">${e('$pinText($x)')}</pre>
     <?php if ($x["kind"] === 'social' || $x["kind"] === 'posts') { ?><p class="hint">Open each to check it’s the program’s own<?php echo $x["kind"] === 'posts' ? ', public, and fine to show on the site' : ''; ?>: <?php foreach ($extraLinks($x) as $u) { ?><a href="${e('$u')}" rel="noopener noreferrer" target="_blank">${e('$u')}</a> <?php } ?></p><?php } ?>
-    ${form('$x["id"]', act('extra_ok', 'Publish it', 'btn primary') + act('extra_no', 'Decline'))}
+    ${form('$x["id"]', act('extra_ok', 'Publish it', 'btn primary') + act('extra_no', 'Decline'))}<?php } else { ?><p class="hint">Sent ${e('$day($x["created"])')}. Waiting for a decision.</p><?php } ?>
   </div><?php } ?>
   <?php if ($extrasLive) { ?><h2>Words, offer lines, pins and social links on the site (<?php echo count($extrasLive); ?>)</h2>
   <?php foreach ($extrasLive as $x) { ?><div class="panel">
     <h3>${e('$name($x["listing"])')} <span class="hint"><?php echo $x["kind"] === 'offer' ? 'Offer or event line, until ' . htmlspecialchars($x["until"], ENT_QUOTES, 'UTF-8') : $kindName($x["kind"], false); ?></span></h3>
-    <pre class="edit-ask">${e('$pinText($x)')}</pre>
-    ${form('$x["id"]', act('extra_no', 'Take it down'))}
+    <?php if ($decide) { ?><pre class="edit-ask">${e('$pinText($x)')}</pre>
+    ${form('$x["id"]', act('extra_no', 'Take it down'))}<?php } ?>
   </div><?php } ?><?php } ?>
 
 ` : ''}  <h2>Claimed listings (<?php echo count($claims); ?>)</h2>${testListings.length ? `
   <p class="hint" id="test-listings">Your test listings, hidden from the rest of the site: ${testListings.map(p => `<a href="../../programs/${esc(p.id)}/">${esc(p.name)}</a> (claimed with an address at ${esc(p.claimDomain)}${p.premium === true ? ', always premium' : ''})`).join(' and ')}.</p>` : ''}
   <?php if (!$claims) { ?><p class="hint">None yet.</p><?php } else { ?>${GROUPS.premium !== 'off' ? `
   <p class="hint">${GROUPS.premium === 'preview' ? 'Premium is being tried out: when you make a listing premium, its manager gets the premium tools, and what they add shows on the listing only to them (after you approve it). Nobody else sees it until premium is switched on for the site.' : 'Premium is on: a premium listing’s photos, own words, offer line, social links, Instagram posts and question button show to everyone, after you approve what the manager sends.'}</p>` : ''}
-  <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Listing</th><th scope="col">Who</th><th scope="col">Since</th>${GROUPS.premium !== 'off' ? '<th scope="col">Premium</th>' : ''}<th scope="col"></th></tr></thead><tbody>
-  <?php foreach ($claims as $c) { ?><tr><th scope="row">${e('$name($c["listing"])')}</th><td>${e('$c["first"] . " " . $c["last"]')}<br><span class="hint">${e('$c["email"]')}<?php if (isset($c["domain"]) && $c["domain"] === 'by hand') { ?> · given by hand<?php } ?></span></td><td>${e('$day($c["created"])')}</td>${GROUPS.premium !== 'off' ? `<td><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><br><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><br><span class="hint">since ${e('$day($premium[$c["listing"]])')}</span>${form('$c["id"]', act('premium_off', 'Turn off'))}<?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><br><span class="hint">${e('$day($asks[(int) $c["id"]]["created"])')}</span><?php } ?>${form('$c["id"]', act('premium_on', 'Make it premium'))}<?php } ?></td>` : ''}<td>${declineForm('$c["id"]', 'claim_remove', 'Take the claim away')}</td></tr><?php } ?>
+  <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Listing</th><?php if ($decide) { ?><th scope="col">Who</th><?php } ?><th scope="col">Since</th>${GROUPS.premium !== 'off' ? '<th scope="col">Premium</th>' : ''}<?php if ($decide) { ?><th scope="col"></th><?php } ?></tr></thead><tbody>
+  <?php foreach ($claims as $c) { ?><tr><th scope="row">${e('$name($c["listing"])')}</th><?php if ($decide) { ?><td>${e('$c["first"] . " " . $c["last"]')}<br><span class="hint">${e('$c["email"]')}<?php if (isset($c["domain"]) && $c["domain"] === 'by hand') { ?> · given by hand<?php } ?></span></td><?php } ?><td>${e('$day($c["created"])')}<?php if (!$decide && isset($c["domain"]) && $c["domain"] === 'by hand') { ?><br><span class="hint">given by hand</span><?php } ?></td>${GROUPS.premium !== 'off' ? `<td><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><br><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><br><span class="hint">since ${e('$day($premium[$c["listing"]])')}</span><?php if ($decide) { ?>${form('$c["id"]', act('premium_off', 'Turn off'))}<?php } ?><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><br><span class="hint">${e('$day($asks[(int) $c["id"]]["created"])')}</span><?php } elseif (!$decide) { ?>Not premium<?php } ?><?php if ($decide) { ?>${form('$c["id"]', act('premium_on', 'Make it premium'))}<?php } ?><?php } ?></td>` : ''}<?php if ($decide) { ?><td>${declineForm('$c["id"]', 'claim_remove', 'Take the claim away')}</td><?php } ?></tr><?php } ?>
   </tbody></table></div>
   <?php } ?>
-  <h2 id="grant">Give a listing to an account by hand</h2>
+  <?php if ($decide) { ?><h2 id="grant">Give a listing to an account by hand</h2>
   <p class="hint">For someone you know runs a program whose email address isn’t at the program’s website (a Gmail address, say). They need a free account on the site first, with their name on it. The listing then shows as claimed, and they’re emailed.</p>
   <form method="post" action="./" class="g-form grant-form"><input type="hidden" name="csrf" value="${e('$csrf')}">
     <label for="grant-email">Their account’s email address</label><input id="grant-email" type="email" name="email" required autocomplete="off" maxlength="150">
     <label for="grant-listing">The listing</label><select id="grant-listing" name="listing" required><option value="">Choose a listing</option><?php foreach ($NAMES_AZ as $k => $n) { ?><option value="${e('$k')}">${e('$n')}</option><?php } ?></select>
     <div class="actions">${act('claim_grant', 'Give them the listing', 'btn primary')}</div>
-  </form>
+  </form><?php } ?>
   <?php if ($declined) { ?><h2>Declined or taken away (<?php echo count($declined); ?>)</h2>
-  <ul><?php foreach ($declined as $c) { ?><li>${e('$name($c["listing"])')}: ${e('$c["first"] . " " . $c["last"]')} &lt;${e('$c["email"]')}&gt; ${form('$c["id"]', act('claim_ok', 'Let it stand after all'))}</li><?php } ?></ul><?php } ?>
+  <ul><?php foreach ($declined as $c) { ?><li>${e('$name($c["listing"])')}<?php if ($decide) { ?>: ${e('$c["first"] . " " . $c["last"]')} &lt;${e('$c["email"]')}&gt; ${form('$c["id"]', act('claim_ok', 'Let it stand after all'))}<?php } ?></li><?php } ?></ul><?php } ?>
 <?php } ?>
   <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
 </div>`;
@@ -4680,7 +4683,10 @@ ${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links wa
 // The owner's review page for listing claims. Generated by build.mjs; edit it there.
 ${mailerPhp()}
 ${editAuthPhp()}
-if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+// Opens with Listings, to read: which listings are claimed, since when, premium or not, and what waits, with no buttons
+// and nobody named. Deciding, and who sent each thing, need Decide (step A1).
+edit_open(array('listings'));
+$decide = edit_can('decide');
 $SITE = ${JSON.stringify(cfg.siteName)};
 $SITE_URL = ${JSON.stringify(cfg.siteUrl)};
 $FROM = ${JSON.stringify(cfg.contactEmail)};
@@ -4711,8 +4717,10 @@ if ($have) {
     $db->query('SELECT 1 FROM claims LIMIT 1');
   } catch (Exception $e) { $have = false; }   // no database yet, or one from before claims existed
 }
-// A photo, shown to the owner only: this page is behind the sign-in, and a waiting photo has no public address.
+// A photo, shown to the owner only: this page is behind the sign-in, and a waiting photo has no public address. It is
+// for someone who decides on photos (Decide); with Listings alone the page names a photo and doesn't show it.
 if ($have && isset($_GET['photo'])) {
+  if (!$decide) { http_response_code(403); exit; }
   $f = $photoFile($_GET['photo']);
   if (!ctype_digit((string) $_GET['photo']) || !is_file($f)) { http_response_code(404); exit; }
   header('Content-Type: image/jpeg'); header('X-Content-Type-Options: nosniff'); header('Content-Length: ' . filesize($f));
@@ -4733,6 +4741,8 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
   $do = isset($_POST['do']) && is_string($_POST['do']) ? $_POST['do'] : '';
   $id = isset($_POST['id']) ? (int) $_POST['id'] : 0;
   $msg = 'That didn’t go through. Try again.';
+  // Every button here decides something: Decide, checked here whatever the page showed.
+  if ($ok && !$decide) { $ok = false; $msg = 'Your account can see this page but not decide on it. Someone who can decide does that.'; }
   // Give a listing to an account by hand: for someone the owner knows runs it, whose address isn't at its website.
   if ($ok && $do === 'claim_grant') {
     $email = strtolower(trim(isset($_POST['email']) && is_string($_POST['email']) ? substr($_POST['email'], 0, 150) : ''));
@@ -4911,7 +4921,7 @@ function groupPage() {
 // The server side: one file, copied from src/server with the few settings it needs.
 function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
-  const conf = JSON.stringify({ siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES });
+  const conf = JSON.stringify({ siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF });
   const src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
   if (!src.includes(`'/*CONFIG*/'`)) throw new Error('src/server/groups-api.php has lost its /*CONFIG*/ marker');
   if (!src.includes('/*MAILER*/')) throw new Error('src/server/groups-api.php has lost its /*MAILER*/ marker');
@@ -4953,9 +4963,13 @@ const emailHidden = name => (PEOPLE_MAIL === 'inbox' && /^Mailbox/.test(name)) |
 // (an emptied sentence becomes ''), and registers it like a page sentence, so it can be edited at /edit/emails/.
 // A /*EMAIL Name*/ comment before each email names it; the sentences that follow belong to it, in order.
 const EMAILS = [];   // [{ name, sentences: [original, …] }] in source order
-function phpCopy(src) {
-  EMAILS.length = 0;
+// The same for an edit page that sends emails itself (People, src/server/edit-people.php, step A1): its own /*EMAIL …*/
+// marks and __T("…") sentences, listed on /edit/emails/ after the server's.
+const PAGE_EMAILS = [];
+function phpCopy(src, { list = EMAILS, file = 'src/server/groups-api.php' } = {}) {
   const marks = [...src.matchAll(/\/\*EMAIL ([^*]+?)\*\//g)].map(m => ({ at: m.index, name: m[1].trim() }));
+  if (list === EMAILS) EMAILS.length = 0;
+  else for (const m of marks) { const i = list.findIndex(x => x.name === m.name); if (i >= 0) list.splice(i, 1); }   // built again: listed once
   const emailAt = pos => { let e = null; for (const m of marks) if (m.at < pos) e = m; return e; };
   const byName = new Map();
   const quote = t => `'` + String(t).replace(/\\/g, '\\\\').replace(/'/g, `\\'`) + `'`;
@@ -4966,11 +4980,11 @@ function phpCopy(src) {
     const id = copyId(original);
     copyRegistry.set(id, original);
     const mark = emailAt(at);
-    if (mark && !emailHidden(mark.name)) { if (!byName.has(mark.name)) { byName.set(mark.name, []); EMAILS.push({ name: mark.name, sentences: byName.get(mark.name) }); } byName.get(mark.name).push(original); }
+    if (mark && !emailHidden(mark.name)) { if (!byName.has(mark.name)) { byName.set(mark.name, []); list.push({ name: mark.name, sentences: byName.get(mark.name) }); } byName.get(mark.name).push(original); }
     return quote(isRemoved(id) ? '' : (typeof copyEdits[id]?.now === 'string' ? copyEdits[id].now : original));
   });
   const left = (out.match(/__T\(/g) || []).length;
-  if (left) throw new Error('src/server/groups-api.php: ' + left + ' __T( call(s) could not be read (a sentence must be one double-quoted string with no raw double quotes inside)');
+  if (left) throw new Error(file + ': ' + left + ' __T( call(s) could not be read (a sentence must be one double-quoted string with no raw double quotes inside)');
   return out;
 }
 
@@ -5553,12 +5567,55 @@ const mailerPhp = () => (POSTMARK ? MAILER_ON : MAILER_OFF);
 // (one an admin let in). There is no shared password. The build refuses a real build without accounts and admins, so
 // every published copy is gated. The preview has no sign-in: it cannot send anything.
 const GATED = !PREVIEW && !!GROUPS && ADMINS.length > 0;
+// People and permissions (step A1 of the master plan; docs/setup.md, "Site admins"). Owners are the addresses in
+// "admins" and can do everything; they change only by a pull request, so a signed-in browser never makes one. Everyone
+// else on the team is a row in the editors table with a list of these words, picked on /edit/people/ from a preset and
+// ticks. Only the words in OFFERED can be given or count for anything: publish, mail, switches and accounts wait for
+// step A5 (a second step at sign-in), and until then only an owner has them.
+const TEAM_PERMS = [
+  { id: 'wording', name: 'Wording', about: 'Edit and publish the site’s wording and the emails’ wording, and leave and close notes on sentences.' },
+  { id: 'emails', name: 'Emails', about: 'Open The site’s emails.' },
+  { id: 'numbers', name: 'Numbers', about: 'Open Site numbers.' },
+  { id: 'listings', name: 'Listings', about: 'See every listing’s state: claimed or not, since when, premium or not, and what families asked for. No manager’s name or address, and no buttons.' },
+  { id: 'decide', name: 'Decide', about: 'Decide claims, photos, words, offers and queue items, decline a held review, give a listing to an account by hand and make one premium. Sees managers’ names and addresses. Includes Listings.' },
+  { id: 'publish', name: 'Publish', about: 'Approve or decline a run’s pull request, Undo, and publish a review.' },
+  { id: 'mail', name: 'Mail', about: 'See and answer Mail for you.' },
+  { id: 'switches', name: 'Switches', about: 'Turn a switch, and change the autopilot’s mode.' },
+  { id: 'accounts', name: 'Accounts', about: 'Look up one account by its address and help it.' },
+];
+const TEAM_OFFERED = ['wording', 'emails', 'numbers', 'listings', 'decide'];
+// The presets, in the order People offers them. "editor" is what an editor could do before step A1, so a row from
+// before permissions keeps it and nobody loses anything. The Admin preset comes with step A5.
+const TEAM_PRESETS = {
+  marketing: { name: 'Marketing', for: 'Social media and marketing', can: ['wording', 'numbers', 'listings'] },
+  creative: { name: 'Creative', for: 'Creative direction, editing and copy', can: ['wording', 'emails'] },
+  editor: { name: 'Editor', for: 'What an editor could do before people had permissions', can: ['wording', 'emails', 'numbers', 'decide'] },
+};
+const TEAM_LIMIT = 25;
+// Every page under /edit/, in the order the Admin menu and the admin home list them, with the permissions that open it
+// (any one of them). An empty list: anyone on the team. null: owners only. The server checks these on every request;
+// the menu only draws the doors (src/site.js has the same list of names).
+const TEAM_PAGES = [
+  ['edit/home/', 'Admin home', []],
+  ['edit/needs/', 'Needs you', ['decide', 'publish', 'mail']],
+  ['edit/stats/', 'Site numbers', ['numbers']],
+  ['edit/switches/', 'Switches', []],
+  ['edit/claims/', 'Claims and changes', ['listings']],
+  ['edit/requests/', 'Families asking', ['listings']],
+  ['edit/queue/', 'The queue', ['decide']],
+  ['edit/autopilot/', 'What the autopilot merged', ['decide', 'publish']],
+  ['edit/', 'Edit the site’s wording', ['wording']],
+  ['edit/emails/', 'The site’s emails', ['emails']],
+  ['edit/people/', 'People', null],
+];
+const TEAM_CONF = { offered: TEAM_OFFERED, presets: Object.fromEntries(Object.entries(TEAM_PRESETS).map(([k, v]) => [k, { name: v.name, can: v.can }])), pages: TEAM_PAGES, limit: TEAM_LIMIT };
 // Shared by the edit page, the numbers page and the handler. edit_key() signs the forms on the owner's pages (claims,
 // queue). The key is made on the server the first time it is needed and kept outside the public folder. (It must
 // never be worked out from this repository alone: the repository is public, and a key anyone can compute is a form
 // anyone can forge.)
 function editAuthPhp() {
   return `$EDIT_ADMINS = json_decode('${JSON.stringify(GROUPS ? ADMINS : [])}', true);
+$EDIT_TEAM = json_decode('${JSON.stringify(TEAM_CONF).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}', true);
 header('Cache-Control: no-store, private');
 header('X-Robots-Tag: noindex');
 function edit_key() {
@@ -5591,7 +5648,13 @@ function edit_db($create = false) {
   if ($create && !$made) {
     $made = true;
     try {
-      $db->exec("CREATE TABLE IF NOT EXISTS editors (email TEXT PRIMARY KEY, name TEXT NOT NULL, added INTEGER NOT NULL, added_by TEXT NOT NULL DEFAULT '')");
+      $db->exec("CREATE TABLE IF NOT EXISTS editors (email TEXT PRIMARY KEY, name TEXT NOT NULL, added INTEGER NOT NULL, added_by TEXT NOT NULL DEFAULT '', can TEXT NOT NULL DEFAULT '', preset TEXT NOT NULL DEFAULT '')");
+      // Step A1: what each person can do. A row from before then gets the Editor preset, which is what it could do.
+      $cols = array(); foreach ($db->query('PRAGMA table_info(editors)') as $c) $cols[] = $c['name'];
+      if (!in_array('can', $cols, true)) $db->exec("ALTER TABLE editors ADD COLUMN can TEXT NOT NULL DEFAULT ''");
+      if (!in_array('preset', $cols, true)) $db->exec("ALTER TABLE editors ADD COLUMN preset TEXT NOT NULL DEFAULT ''");
+      $st = $db->prepare("UPDATE editors SET preset = 'editor', can = ? WHERE preset = '' AND can = ''");
+      $st->execute(array(implode(',', $GLOBALS['EDIT_TEAM']['presets']['editor']['can'])));
       $db->exec("CREATE TABLE IF NOT EXISTS copy_notes (id INTEGER PRIMARY KEY AUTOINCREMENT, copy_id TEXT NOT NULL, page TEXT NOT NULL DEFAULT '', sentence TEXT NOT NULL DEFAULT '', note TEXT NOT NULL, by_name TEXT NOT NULL DEFAULT '', by_email TEXT NOT NULL DEFAULT '', for_email TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, done_by TEXT NOT NULL DEFAULT '', done_how TEXT NOT NULL DEFAULT '')");
     } catch (Exception $e) { /* read-only database: notes stay off */ }
   }
@@ -5628,8 +5691,17 @@ function edit_admin() {
   $a = edit_account();
   return $a !== null && in_array($a['email'], $EDIT_ADMINS, true) ? $a['email'] : '';
 }
-// An account an admin has let in as an editor (the editors table, kept from the edit page): its name and address,
-// or null. Editors open the same pages admins do; only an admin can change who edits.
+// What a row of the editors table lets that person do (step A1): the permission words it lists, keeping only the ones
+// that can be given yet. A row from before permissions (no preset, nothing listed) has the Editor preset.
+function edit_row_can($row) {
+  global $EDIT_TEAM;
+  $preset = isset($row['preset']) ? (string) $row['preset'] : '';
+  $can = isset($row['can']) ? (string) $row['can'] : '';
+  if ($preset === '' && $can === '') return $EDIT_TEAM['presets']['editor']['can'];
+  return array_values(array_intersect($EDIT_TEAM['offered'], array_filter(explode(',', $can))));
+}
+// An account an owner has put on the team (the editors table, kept from /edit/people/): its name, address, preset and
+// what it can do, or null. Read once a request, so a person who is removed loses every page on their next one.
 function edit_editor() {
   static $who = false;
   if ($who !== false) return $who;
@@ -5639,16 +5711,48 @@ function edit_editor() {
   $db = edit_db();
   if ($db === null) return $who;
   try {
-    $st = $db->prepare('SELECT name, email FROM editors WHERE email = ?');
+    $st = $db->prepare('SELECT * FROM editors WHERE email = ?');
     $st->execute(array($a['email']));
     $row = $st->fetch(PDO::FETCH_ASSOC);
-    if ($row) $who = array('name' => (string) $row['name'], 'email' => (string) $row['email']);
+    if ($row) $who = array('name' => (string) $row['name'], 'email' => (string) $row['email'], 'preset' => isset($row['preset']) && $row['preset'] !== '' ? (string) $row['preset'] : 'editor', 'can' => edit_row_can($row));
   } catch (Exception $e) { $who = null; }   // no editors table yet
   return $who;
 }
-// Signed in to the site as an admin or an editor. Nothing else opens these pages.
+// Signed in to the site as an owner or someone on the team. Nothing else opens these pages.
 function edit_signed_in() {
   return edit_admin() !== '' || edit_editor() !== null;
+}
+// An owner: an address on "admins" in site.config.json. Owners can do everything, and only a pull request makes one.
+function edit_owner() { return edit_admin() !== ''; }
+// Whether the signed-in person may do this (one of the permission words in build.mjs's TEAM_PERMS): yes for an owner,
+// otherwise what their row lists. Decide counts as Listings too. Every page and every button asks this on the server,
+// whatever the menu showed.
+function edit_can($what) {
+  if (edit_owner()) return true;
+  $ed = edit_editor();
+  if ($ed === null) return false;
+  if (in_array($what, $ed['can'], true)) return true;
+  return $what === 'listings' && in_array('decide', $ed['can'], true);
+}
+// Any one of these (an empty list: anyone on the team; null: owners only).
+function edit_can_any($what) {
+  if ($what === null) return edit_owner();
+  if (!$what) return edit_signed_in();
+  foreach ($what as $w) if (edit_can($w)) return true;
+  return false;
+}
+// The pages under /edit/ this person can open, as array(address under the site, name), in the menu's order.
+function edit_pages() {
+  global $EDIT_TEAM;
+  $out = array();
+  foreach ($EDIT_TEAM['pages'] as $p) if (edit_can_any($p[2])) $out[] = array($p[0], $p[1]);
+  return $out;
+}
+// The top of every page: a stranger goes to the sign-in, and someone on the team without the permission goes to the
+// admin home (whose address, from this page, is $home).
+function edit_open($what, $home = '../home/') {
+  if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+  if (!edit_can_any($what)) { header('Location: ' . $home, true, 303); exit; }
 }
 `;
 }
@@ -5683,6 +5787,7 @@ if (!edit_signed_in()) {
 ${editSignInPage()}<?php
   exit;
 }
+if (!edit_can('wording')) { header('Location: home/', true, 303); exit; }   // on the team, without the wording: the admin home
 ?>
 ${editPage()}`;
 }
@@ -5730,7 +5835,7 @@ function editStatsPhp() {
   return `<?php
 // The owner's numbers page. Generated by build.mjs; edit it there.
 ${editAuthPhp()}
-if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+edit_open(array('numbers'));
 $SCHOOLS = json_decode('${names}', true);
 $LISTINGS = json_decode('${JSON.stringify(Object.fromEntries(Object.entries(claimListings()).map(([k, v]) => [k, v.n]))).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}', true);
 $topListings = array(); $hitsSince = '';
@@ -5867,7 +5972,7 @@ document.addEventListener('click', function (e) {
   return `<?php
 // The owner's page of families' asks. Generated by build.mjs; edit it there.
 ${editAuthPhp()}
-if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+edit_open(array('listings'));
 $SCHOOLS = json_decode('${php(names)}', true);
 $LISTINGS = json_decode('${php(lst)}', true);
 $on = ${PICKUP_ASKS ? 'true' : 'false'};
@@ -5902,12 +6007,14 @@ ${page}`;
 // filled in for real when an email is sent.
 const EMAIL_SAMPLE = { made: 'Dec 22', m: '2', families: '3 families', site: cfg.siteName, subject: 'About what you sent to ' + cfg.siteName + ': Maple Street Arts Club', outcome: 'Not added (not-a-program)', code: '123 456', minutes: '20', name: 'Sam Rivera', from: 'Sam Rivera (sam@example.com)', first: 'Sam', email: 'you@example.com', contact: cfg.contactEmail || 'contact@example.com', times: '120 times', before: '96', address: 'you@example.com', newAddress: 'new@example.com', group: 'Tuesday crew', listing: 'Maple Street Arts Club', program: 'Maple Street Arts Club', count: '3', n: '3', question: 'Is the Thursday clinic still 3:30 to 5:30?', days: '7', numbers: 'Opened 120 times, 14 clicks to your sign-up page, on 9 plans.', todo: 'Mark whether there’s space.', more: '1', school: 'Nebinger', programs: '3 programs are', what: 'Maple Street Arts Club', pr: '41', title: 'Weekly queue, 30 Nov', undo: '44', list: '2 run pull requests, 1 claim', mode: 'shadow', parents: '4', managers: '1', week: '19', run: 'Five schools a day', when: 'Mon Nov 30, 6:12 am', day: 'Monday, November 30', why: 'github 502', prs: '9', files: '12', tokens: '1,840,000', emails: '212',
   // the mailbox's replies and the outreach sender's emails (scaling plan, Phase 5)
+  // People (step A1): an owner adding someone to the team
+  by: 'Dana', preset: 'Marketing', pages: 'Admin home, Site numbers, Switches, Claims and changes, Families asking, Edit the site’s wording', home: (cfg.siteUrl || '') + '/edit/home/', people: (cfg.siteUrl || '') + '/edit/people/',
   org: 'Maple Street Arts Club', link: (cfg.siteUrl || '') + '/programs/maple-street-arts-club/', domain: 'maplestreetarts.org', signature: cfg.siteName, postal: 'PO Box 100, Philadelphia, PA 19103', managers: (cfg.siteUrl || '') + '/managers/', held: '1', sent: '28', cap: '30', replied: '3', optout: '1', bounced: '0' };
 function editEmailsPage() {
   const hero = `    <h1>The site’s emails</h1>
     <p class="lede">Every email the site sends itself, with made-up names and numbers in place of the real ones. Turn on editing at <a href="../">the edit page</a>, then click a sentence here and type; words in curly braces are filled in when an email goes out.</p>`;
   const body = `<div class="prose" data-emails-page>
-  ${[...EMAILS, ...SITE_EMAILS].length ? [...EMAILS, ...SITE_EMAILS].map(e => `<section class="panel email-sample"><h2>${esc(e.name)}</h2>
+  ${[...EMAILS, ...PAGE_EMAILS, ...SITE_EMAILS].length ? [...EMAILS, ...PAGE_EMAILS, ...SITE_EMAILS].map(e => `<section class="panel email-sample"><h2>${esc(e.name)}</h2>
 ${e.sentences.map(t => `    <p>${T(t, EMAIL_SAMPLE)}</p>`).join('\n')}
   </section>`).join('\n  ') : '<p>No emails are wired up for editing yet.</p>'}
   <p class="hint">Klaviyo’s other emails (the dates digest, the welcome series) are edited in Klaviyo, not here.</p>
@@ -5918,7 +6025,7 @@ function editEmailsPhp() {
   return `<?php
 // The emails page, behind the edit sign-in. Generated by build.mjs; edit it there.
 ${editAuthPhp()}
-if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+edit_open(array('emails'));
 ?>
 ${editEmailsPage()}`;
 }
@@ -5935,7 +6042,8 @@ function editPage() {
     <p id="edit-state-text">Turn it on and a bar appears at the bottom of every page.</p>
     <div class="actions"><button type="button" class="btn primary big needs-js" id="edit-start">Start editing</button><button type="button" class="btn needs-js" id="edit-stop" hidden>Stop editing</button></div>
     <noscript><p>Editing needs JavaScript turned on.</p></noscript>
-  </div>${GATED ? `\n  <?php if (edit_admin() !== '') { ?><p class="hint" id="edit-admin">You’re here through your account, <?php echo htmlspecialchars(edit_admin(), ENT_QUOTES, 'UTF-8'); ?>, which is a site admin. <a href="../account/#sign-out">Sign out of your account</a> to close these pages. Anyone who can read that address’s inbox can sign in as you, so keep 2-step verification on for it.</p><?php } elseif (edit_editor() !== null) { ?><p class="hint" id="edit-editor">You’re here through your account, <?php echo htmlspecialchars(edit_editor()['email'], ENT_QUOTES, 'UTF-8'); ?>, which is on the editors list as <?php echo htmlspecialchars(edit_editor()['name'], ENT_QUOTES, 'UTF-8'); ?>. <a href="../account/#sign-out">Sign out of your account</a> to close these pages.</p><?php } else { ?><p class="hint">You’re signed in on this device for 30 days. <a href="?out=1">Sign out</a></p><?php } ?>` : ''}${GATED && GROUPS ? '\n  <p><a class="btn primary" href="needs/">Needs you: everything waiting for your say</a> <a class="btn" href="autopilot/">What the autopilot merged</a></p>\n  <p><a class="btn" href="stats/">Site numbers: accounts, shared weeks and groups</a> <a class="btn" href="claims/">Claims and proposed changes</a>' + (PICKUP_ASKS ? ' <a class="btn" href="requests/">Families asking: pickup asks by listing</a>' : '') + '</p>' : ''}
+  </div>${GATED ? `\n  <?php if (edit_admin() !== '') { ?><p class="hint" id="edit-admin">You’re here through your account, <?php echo htmlspecialchars(edit_admin(), ENT_QUOTES, 'UTF-8'); ?>, which is a site admin. <a href="../account/#sign-out">Sign out of your account</a> to close these pages. Anyone who can read that address’s inbox can sign in as you, so keep 2-step verification on for it.</p><?php } elseif (edit_editor() !== null) { ?><p class="hint" id="edit-editor">You’re here through your account, <?php echo htmlspecialchars(edit_editor()['email'], ENT_QUOTES, 'UTF-8'); ?>, which is on the team as <?php echo htmlspecialchars(edit_editor()['name'], ENT_QUOTES, 'UTF-8'); ?>. <a href="../account/#sign-out">Sign out of your account</a> to close these pages.</p><?php } else { ?><p class="hint">You’re signed in on this device for 30 days. <a href="?out=1">Sign out</a></p><?php } ?>` : ''}${GATED && GROUPS ? `
+  <p class="actions"><?php foreach (edit_pages() as $p) { if ($p[0] === 'edit/' || ($p[0] === 'edit/requests/' && !${PICKUP_ASKS ? 'true' : 'false'})) continue; ?><a class="btn<?php echo $p[0] === 'edit/needs/' ? ' primary' : ''; ?>" href="../<?php echo htmlspecialchars($p[0], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($p[1], ENT_QUOTES, 'UTF-8'); ?></a> <?php } ?></p>` : ''}
   <h2>How it works</h2>
   <ol>
     <li>Click any text with a dotted outline and type. Text you’ve changed turns yellow. To take a sentence off the page, click it and choose “Remove this sentence” in the bar.</li>
@@ -5951,11 +6059,9 @@ function editPage() {
     <ol id="notes-list" class="notes-list"></ol>
     <div id="notes-send" class="actions"></div>
     <details id="notes-done" hidden><summary>Done in the last 30 days</summary><ol class="notes-list"></ol></details>${GATED ? `
-    <?php if (edit_admin() !== '') { ?><div id="editors">
-      <h3>Editors</h3>
-      <p>People who can open these pages by signing in to the site with their own account, and who notes can be left for.</p>
-      <ul id="editors-list"></ul>
-      <form id="editors-add" class="q-note"><label>Email<input type="email" name="email" required maxlength="120" autocomplete="off"></label><label>Name<input type="text" name="name" required maxlength="40" autocomplete="off"></label><div><button type="submit" class="btn">Add editor</button> <span id="editors-msg"></span></div></form>
+    <?php if (edit_owner()) { ?><div id="people-link">
+      <h3>Who can edit</h3>
+      <p>Everyone on the team, and what each person can do, is on <a href="people/">People</a>. Notes can be left for anyone there who can edit the wording.</p>
     </div><?php } ?>` : ''}
   </section>
   <section id="pub"${GATED ? '' : ' hidden'}>
@@ -6082,9 +6188,11 @@ $CITY = json_decode('${city}', true);`;
 const GATE_CFG = readJson('scripts/gate.config.json');
 const AP_CONF = { branches: GATE_CFG.branches, authors: GATE_CFG.authors, allow: GATE_CFG.allow, evidenceDir: GATE_CFG.evidenceDir };
 const autopilotPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/autopilot.php'), 'utf8');
-// extra: more of the page's own config (the switches pages: the switches as this build sees them).
-function editAutopilotPage(file, { title, description, pathName, extra = '', need = ['/*AUTOPILOT*/'] }) {
-  const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+// extra: more of the page's own config (the switches pages: the switches as this build sees them). emails: the page
+// sends emails of its own, written as __T("…") under /*EMAIL …*/ marks like the API's, editable on /edit/emails/.
+function editAutopilotPage(file, { title, description, pathName, extra = '', need = ['/*AUTOPILOT*/'], emails = false }) {
+  let src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  if (emails) src = phpCopy(src, { list: PAGE_EMAILS, file });
   for (const m of ['/*CONFIG*/', '/*AUTH*/', '/*GH*/', ...need, '\n/*HERO*/\n', '\n/*BODY*/\n']) if (!src.includes(m)) throw new Error(file + ' has lost its ' + m.trim() + ' marker');
   const [logic, rest] = src.split('\n/*HERO*/\n');
   const [hero, body] = rest.split('\n/*BODY*/\n');
@@ -6099,7 +6207,7 @@ $AP = json_decode('${php(AP_CONF)}', true);
 $LABELS = json_decode('${php(labels)}', true);
 $SCHOOLS = json_decode('${php(Object.fromEntries(schools.map(s => [s.id, s.shortName])))}', true);${extra ? '\n' + extra : ''}`;
   const page = layout({ title, description, pathName, depth: 2, current: null, hero, body: body.split('<!--CLAIM-WHY-->').join(claimWhyOptions()), noindex: true, quiet: true });
-  return logic.replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
+  return logic.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
 }
 const editNeedsPhp = () => editAutopilotPage('src/server/edit-needs.php', { title: 'Needs you', description: 'Everything waiting for the owner’s say.', pathName: 'edit/needs/' });
 const editAutopilotPhp = () => editAutopilotPage('src/server/edit-autopilot.php', { title: 'What the autopilot merged', description: 'Every merge the autopilot made, with Undo.', pathName: 'edit/autopilot/' });
@@ -6115,6 +6223,14 @@ const SW_ABOUT = '${about.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}';`;
 };
 const editSwitchesPhp = () => editAutopilotPage('src/server/edit-switches.php', { title: 'Switches', description: 'Turn the site’s features on and off.', pathName: 'edit/switches/', extra: switchesConfig(), need: [] });
 const editHomePhp = () => editAutopilotPage('src/server/edit-home.php', { title: 'Admin home', description: 'Every page the owner keeps the site with, and what’s waiting.', pathName: 'edit/home/', extra: switchesConfig() });
+// People (step A1): everyone on the team and what each can do, for owners. The permissions in plain words, and the
+// presets, from TEAM_PERMS and TEAM_PRESETS at the top of the edit pages' section.
+const editPeoplePhp = () => {
+  const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const extra = `$PERMS = json_decode('${php(TEAM_PERMS)}', true);
+$PRESETS = json_decode('${php(TEAM_PRESETS)}', true);`;
+  return editAutopilotPage('src/server/edit-people.php', { title: 'People', description: 'Who is on the team, and what each person can do.', pathName: 'edit/people/', extra, need: ['/*MAILER*/'], emails: true });
+};
 
 // ---------- summer camps: one page, built from data/camps.json ----------
 // Each camp carries the summer its details describe ("season"). Until a camp posts next summer, last summer's weeks,
@@ -7619,6 +7735,7 @@ if (GATED && GROUPS) write('edit/needs/index.php', editNeedsPhp());
 if (GATED && GROUPS) write('edit/autopilot/index.php', editAutopilotPhp());
 if (GATED && GROUPS) write('edit/switches/index.php', editSwitchesPhp());
 if (GATED && GROUPS) write('edit/home/index.php', editHomePhp());
+if (GATED && GROUPS) write('edit/people/index.php', editPeoplePhp());
 const notFound = notFoundPage();   // always rendered, so its copy is known to the editor
 write('assets/site.css', fs.readFileSync(path.join(ROOT, 'src/site.css')));
 // The typefaces, served from this site (the @font-face rules are at the top of site.css), with their licenses.
