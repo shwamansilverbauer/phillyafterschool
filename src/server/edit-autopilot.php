@@ -5,14 +5,15 @@
 // key merges it, and the site republishes. Where an email about the change may already have gone out, the entry says
 // so, because an email can't be recalled. Generated into edit/autopilot/index.php by build.mjs, which fills in the
 // marked lines (the config, the sign-in check, the GitHub helpers, the autopilot code) and lays out the page from the
-// parts after /*HERO*/ and /*BODY*/; edit this file, not the copy in dist/. Only a site admin's account can undo.
+// parts after /*HERO*/ and /*BODY*/; edit this file, not the copy in dist/. It opens with Decide or Publish, and Undo
+// needs Publish (step A1: until step A5, only an owner has Publish).
 /*CONFIG*/
 /*AUTH*/
 /*GH*/
 /*AUTOPILOT*/
-if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+edit_open(array('decide', 'publish'));
 $db = edit_db();
-$admin = edit_admin() !== '';
+$admin = edit_can('publish');   // Undo
 $ctx = array('db' => $db, 'gh' => 'gh', 'repo' => $REPO, 'branches' => $AP['branches'], 'authors' => $AP['authors'], 'allow' => $AP['allow'], 'evidenceDir' => $AP['evidenceDir'], 'site' => $SITE_URL);
 $ready = $db !== null && gh_ready();
 $csrf = hash_hmac('sha256', 'autopilot-form', edit_key());
@@ -27,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $do = isset($_POST['do']) && is_string($_POST['do']) ? $_POST['do'] : '';
   $pr = isset($_POST['pr']) ? (int) $_POST['pr'] : 0;
   $msg = 'That didn’t go through. Try again.'; $jump = '';
-  if ($ok && $do === 'undo' && !$admin) $msg = 'Only a site admin’s account can undo.';
+  if ($ok && $do === 'undo' && !$admin) $msg = 'Your account can’t undo a merge. Undo needs Publish, which only an owner has for now.';
   elseif ($ok && !$ready) $msg = 'GitHub can’t be reached from here: the key file is missing on the server.';
   elseif ($ok && $do === 'undo' && $pr > 0) {
     if (!gh_allowed('needs-write', 30)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';

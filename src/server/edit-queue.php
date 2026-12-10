@@ -19,7 +19,7 @@
 /*QUEUE*/
 /*MAIL*/
 /*CONTENT*/
-if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+edit_open(array('decide'));   // the queue is for someone who decides queue items (step A1)
 $ROOT = dirname((string) $_SERVER['DOCUMENT_ROOT']);
 $STATE_FILE = $ROOT . '/phillyafterschool-queue.json';
 

@@ -1314,7 +1314,8 @@ function me_out(array $u): array {
     'school' => isset($u['school']) ? (string) $u['school'] : '', 'hood' => isset($u['hood']) ? (string) $u['hood'] : '', 'phone' => isset($u['phone']) && !empty($u['phone_ok']) ? phone_show((string) $u['phone']) : '', 'grades' => grade_list(isset($u['grades']) ? (string) $u['grades'] : ''), 'ages' => grade_list(isset($u['ages']) ? (string) $u['ages'] : ''), 'weeks' => isset($u['id']) ? (int) val('SELECT COUNT(*) FROM weeks WHERE user_id = ?', array(home_id($u))) : 0,
     'claims' => $claims, 'role' => role_of($u, $claims), 'premium' => $allPremium, 'push' => isset($u['id']) ? push_state((int) $u['id']) : array('devices' => 0, 'only' => false),
     'coparent' => isset($u['id']) ? coparent_out($u) : null, 'family' => isset($u['id']) ? has_family($u) : false)
-    + (is_admin($u) ? array('admin' => true) : array());   // only an admin's own account is ever told so
+    + (is_admin($u) ? array('admin' => true) : array())   // only an admin's own account is ever told so
+    + (($team = team_pages($u)) ? array('team' => $team) : array());   // and the pages under /edit/ it can open (step A1)
 }
 // Whether the account plans for children: kids named on it, or a week, summer or days-off plan kept in it. A program
 // manager who does is a parent too, so the menu keeps the Parent Portal and Kids' Playground for them.
@@ -1330,6 +1331,32 @@ function is_admin(array $u): bool {
   global $CFG;
   $list = isset($CFG['admins']) && is_array($CFG['admins']) ? $CFG['admins'] : array();
   return $list && isset($u['email']) && in_array(strtolower((string) $u['email']), $list, true);
+}
+// The pages under /edit/ this account can open (step A1): every one for an owner, the ones its permissions open for
+// someone on the team (a row in the editors table, kept from /edit/people/), and none for anyone else. Only that
+// account is ever told, and only so the menu can draw its doors: every page checks the account itself on each request.
+// The table of pages and permissions is build.mjs's (TEAM_PAGES, TEAM_OFFERED); the edit pages read a row the same way.
+function team_pages(array $u): array {
+  global $CFG;
+  $T = isset($CFG['team']) && is_array($CFG['team']) ? $CFG['team'] : array();
+  $pages = isset($T['pages']) && is_array($T['pages']) ? $T['pages'] : array();
+  if (!$pages || !isset($u['email'])) return array();
+  $owner = is_admin($u);
+  $can = array();
+  if (!$owner) {
+    try { $row = q('SELECT * FROM editors WHERE email = ?', array(strtolower((string) $u['email'])))->fetch(); } catch (Exception $e) { $row = false; }   // no table until someone is added
+    if (!$row) return array();
+    $listed = isset($row['can']) ? (string) $row['can'] : '';
+    $can = (isset($row['preset']) ? (string) $row['preset'] : '') === '' && $listed === '' ? $T['presets']['editor']['can'] : array_values(array_intersect($T['offered'], array_filter(explode(',', $listed))));
+    if (in_array('decide', $can, true)) $can[] = 'listings';
+  }
+  $out = array();
+  foreach ($pages as $p) {
+    if ($owner) { $out[] = (string) $p[0]; continue; }
+    if ($p[2] === null) continue;
+    if (!$p[2] || array_intersect($p[2], $can)) $out[] = (string) $p[0];
+  }
+  return $out;
 }
 // Parent or program manager? A manager is an account that holds a claim (approved or waiting), or one that was made on
 // the managers' page. Everyone else is a parent. It is a label for counting and for the email list, never shown publicly.

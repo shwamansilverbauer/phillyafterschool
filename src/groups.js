@@ -43,14 +43,20 @@
     if (key === 'pas-in') {   // the strip at the top of the page: "Log in / Register" or "Your account"
       var h = document.documentElement;
       h.className = h.className.replace(/(^|\s)signed(?!\S)/g, '') + (value === '1' ? ' signed' : '');
-      if (value !== '1') noteAdmin(false);   // signed out: the Admin group goes too
+      if (value !== '1') noteTeam(null);   // signed out: the Admin group goes too
     }
   }
-  // A site admin gets one more group in the menu (drawn by site.js). This only remembers, in this browser, that the
-  // signed-in account is one: the owner pages check the account themselves every time.
-  function noteAdmin(is) {
-    try { if (is) window.localStorage.setItem('pas-admin', '1'); else window.localStorage.removeItem('pas-admin'); } catch (e) { /* storage blocked */ }
-    if (window.pasAdminNav) window.pasAdminNav(!!is);
+  // Someone on the team (an owner, or anyone an owner added on People) gets one more group in the menu, drawn by
+  // site.js with only the pages their account can open (step A1). This only remembers, in this browser, the list the
+  // server told this account about itself ("pas-team"): every admin page checks the account itself every time. The
+  // older note ("pas-admin") goes, and the list goes on signing out.
+  function noteTeam(pages) {
+    var list = Array.isArray(pages) ? pages.filter(function (p) { return typeof p === 'string' && /^edit\/([a-z-]+\/)?$/.test(p); }) : [];
+    try {
+      window.localStorage.removeItem('pas-admin');
+      if (list.length) window.localStorage.setItem('pas-team', list.join(',')); else window.localStorage.removeItem('pas-team');
+    } catch (e) { /* storage blocked */ }
+    if (window.pasAdminNav) window.pasAdminNav(list.length ? list : null);
   }
   function page(path) { return ROOT + path + INDEX; }
   // ----- tabs -----
@@ -146,7 +152,7 @@
         d.http = r.status;
         if (r.status === 401) set('pas-in', null);
         if (d.user && d.user.role) noteRole(d.user);
-        if (d.user && typeof d.user === 'object') noteAdmin(d.user.admin === true);
+        if (d.user && typeof d.user === 'object') noteTeam(d.user.team);
         return d;
       }, function () { return { ok: false, http: r.status, message: 'Something went wrong on our side. Please try again.' }; });
     }, function () { return { ok: false, http: 0, message: 'Couldn’t reach the site. Check your connection and try again.' }; });

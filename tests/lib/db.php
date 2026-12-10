@@ -6,6 +6,8 @@
 //   php tests/lib/db.php <groups.sqlite> age <sid> <idle days> <age days> -> a sign-in last used, and begun, that long ago
 //   php tests/lib/db.php <groups.sqlite> photo                         -> {"id":..}: a listing photo's record (its file is the test's to write)
 //   php tests/lib/db.php <groups.sqlite> unmeta <key>                  -> forgets one of the server's own values in meta
+//   php tests/lib/db.php <groups.sqlite> editor <email> <name>         -> a row of the editors table as it was before step A1 (no preset, no permissions)
+//   php tests/lib/db.php <groups.sqlite> editors-drop <prefix>         -> takes the team rows whose address starts with that off again
 $file = $argv[1] ?? '';
 $mode = $argv[2] ?? '';
 if ($file === '' || !is_file($file)) { fwrite(STDERR, "no database at $file\n"); exit(2); }
@@ -44,11 +46,26 @@ if ($mode === 'unmeta') {   // forget one of the server's own values (a test tha
   echo json_encode(array('changed' => $st->rowCount()));
   exit;
 }
+if ($mode === 'editor') {   // someone an admin let in before people had permissions: the table as it was then, and a row in it
+  $db->exec("CREATE TABLE IF NOT EXISTS editors (email TEXT PRIMARY KEY, name TEXT NOT NULL, added INTEGER NOT NULL, added_by TEXT NOT NULL DEFAULT '')");
+  $cols = array(); foreach ($db->query('PRAGMA table_info(editors)') as $c) $cols[] = $c['name'];
+  $db->prepare('INSERT OR REPLACE INTO editors (email, name, added, added_by) VALUES (?, ?, ?, ?)')->execute(array(strtolower($argv[3] ?? ''), $argv[4] ?? 'Editor', time() - 86400, ''));
+  if (in_array('preset', $cols, true)) $db->prepare("UPDATE editors SET preset = '', can = '' WHERE email = ?")->execute(array(strtolower($argv[3] ?? '')));
+  echo json_encode(array('ok' => true));
+  exit;
+}
+if ($mode === 'editors-drop') {   // a test's own made-up team rows, gone again so the next test starts below the limit
+  $prefix = $argv[3] ?? '';
+  if (strlen($prefix) < 4) { fwrite(STDERR, "prefix too short\n"); exit(2); }
+  $st = $db->prepare("DELETE FROM editors WHERE substr(email, 1, ?) = ?"); $st->execute(array(strlen($prefix), $prefix));
+  echo json_encode(array('changed' => $st->rowCount()));
+  exit;
+}
 if ($mode === 'select') {
   $sql = $argv[3] ?? '';
   if (!preg_match('/^\s*select\b/i', $sql)) { fwrite(STDERR, "select only\n"); exit(2); }
   echo json_encode($db->query($sql)->fetchAll());
   exit;
 }
-fwrite(STDERR, "mode: seed, age, photo, unmeta or select\n");
+fwrite(STDERR, "mode: seed, age, photo, unmeta, editor, editors-drop or select\n");
 exit(2);

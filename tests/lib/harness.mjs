@@ -295,6 +295,10 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
     ageSession(sid, idleDays, ageDays) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'age', sid, String(idleDays), String(ageDays)], { encoding: 'utf8' })); },
     // Forget one of the server's own values in its meta table (the morning summary's "done today", say).
     unmeta(k) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'unmeta', k], { encoding: 'utf8' })); },
+    // A row of the editors table as it was before people had permissions (step A1): no preset, nothing listed.
+    oldEditor(email, name = 'Robin') { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'editor', email, name], { encoding: 'utf8' })); },
+    // Takes a test's own team rows (addresses starting with the prefix) off again.
+    dropEditors(prefix) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'editors-drop', prefix], { encoding: 'utf8' })); },
     // One SELECT against the test database, as rows.
     sql(q) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'select', q], { encoding: 'utf8' })); },
     async stop() { php.kill('SIGTERM'); await new Promise(r => php.on('exit', r)); fs.closeSync(logFd); },

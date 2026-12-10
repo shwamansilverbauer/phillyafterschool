@@ -11,7 +11,8 @@
 //   POST {action: "note", id, page, sentence, note, for, name}   leaves a note on a sentence, for an editor or anyone
 //   POST {action: "note_done", nid, name}         marks a note done; {action: "note_drop", nid} deletes one (admins)
 //   POST {action: "notes_send", for}              emails an editor every note for them not sent yet
-//   POST {action: "editor_add", email, name}      lets an account in as an editor (admins); {action: "editor_drop", email}
+//   POST {action: "editor_add", email, name}      puts an account on the team with the Editor preset (owners; People at
+//                                                 /edit/people/ is the way to do it now); {action: "editor_drop", email}
 //   POST {action: "restore", sha}                 puts a published version back, as a new commit
 //
 // Publishing needs a token in a file next to the public folder, phillyafterschool-github.key: a fine-grained GitHub
@@ -32,8 +33,10 @@ function tidy($v, $max) {
   $v = trim(preg_replace('/\s+/u', ' ', $v));
   return function_exists('mb_substr') ? mb_substr($v, 0, $max, 'UTF-8') : substr($v, 0, $max);
 }
-// Fails closed: a copy of this handler built without the sign-in code accepts nothing.
+// Fails closed: a copy of this handler built without the sign-in code accepts nothing. Everything here is the wording,
+// so it needs Wording (step A1); changing who is on the team is for an owner, below.
 function signed_in_here() { return function_exists('edit_signed_in') ? edit_signed_in() : false; }
+function wording_here() { return function_exists('edit_can') ? edit_can('wording') : false; }
 
 /*GH*/
 // The copy file as the repository holds it now: its entries and the sha a write must quote.
@@ -81,6 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
   out(false, 'Use the editor on the site.', 405);
 }
 if (!signed_in_here()) out(false, 'You are signed out.', 401);
+if (!wording_here()) out(false, 'Your account can’t edit the wording. An owner can change that on People.', 403);
 
 // ----- notes on sentences: left for an editor (or anyone), listed in the editor and on the edit page, emailed on
 // request, and closed by a Done button or by publishing a change to that sentence. Needs the accounts database. -----
@@ -91,6 +95,8 @@ function me_here() {
   $ed = function_exists('edit_editor') ? edit_editor() : null;
   return array('email' => $a ? $a['email'] : '', 'name' => $ed ? $ed['name'] : ($a ? $a['name'] : ''), 'admin' => $admin !== '');
 }
+// Whether a row of the editors table can edit the wording: notes are left for, and emailed to, only those people.
+function row_wording($r) { return function_exists('edit_row_can') ? in_array('wording', edit_row_can($r), true) : true; }
 function notes_db() {
   if (!function_exists('edit_db')) return null;
   return edit_db(true);
@@ -98,7 +104,8 @@ function notes_db() {
 function editors_list($db, $withEmail) {
   $out = array();
   try {
-    foreach ($db->query('SELECT name, email FROM editors ORDER BY name') as $r) {
+    foreach ($db->query('SELECT * FROM editors ORDER BY name') as $r) {
+      if (!row_wording($r)) continue;   // "Leave a note for" lists only people who can edit the wording
       $e = array('name' => $r['name'], 'key' => substr(hash('sha256', $r['email']), 0, 12));   // the key stands for the address in the editor
       if ($withEmail) $e['email'] = $r['email'];   // admins see the address
       $out[] = $e;
@@ -127,7 +134,7 @@ if ($action === 'notes' || $action === 'note' || $action === 'note_done' || $act
     out(true, '', 200, array('notes' => $rows, 'editors' => editors_list($db, $me['admin']), 'me' => $me));
   }
   if ($action === 'editor_add' || $action === 'editor_drop') {
-    if (!$me['admin']) out(false, 'Only a site admin can change who edits.', 403);
+    if (!$me['admin']) out(false, 'Only an owner can change who is on the team.', 403);
     $email = strtolower(tidy(isset($in['email']) ? $in['email'] : '', 120));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, 'That doesn’t look like an email address.', 400);
     if ($action === 'editor_drop') {
@@ -136,9 +143,11 @@ if ($action === 'notes' || $action === 'note' || $action === 'note_done' || $act
     }
     $name = tidy(isset($in['name']) ? $in['name'] : '', 40);
     if ($name === '') out(false, 'Give the editor a name.', 400);
-    if (count($editors) >= 10) out(false, 'That is enough editors.', 400);
-    $st = $db->prepare('INSERT INTO editors (email, name, added, added_by) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET name = excluded.name');
-    $st->execute(array($email, $name, time(), $me['email']));
+    global $EDIT_TEAM;
+    if ((int) $db->query('SELECT COUNT(*) FROM editors')->fetchColumn() >= (int) $EDIT_TEAM['limit']) out(false, 'That is as many people as the team can have.', 400);
+    // The Editor preset, as before step A1. Someone already on the team keeps what they can do.
+    $st = $db->prepare('INSERT INTO editors (email, name, added, added_by, can, preset) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET name = excluded.name');
+    $st->execute(array($email, $name, time(), $me['email'], implode(',', $EDIT_TEAM['presets']['editor']['can']), 'editor'));
     note("editor added by " . ($me['email'] !== '' ? 'an admin' : 'the password'));
     out(true, $name . ' can edit by signing in to the site with that address.', 200, array('editors' => editors_list($db, true)));
   }

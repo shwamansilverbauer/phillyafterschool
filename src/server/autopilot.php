@@ -407,6 +407,15 @@ function needs_held(?PDO $db, string $mode = ''): array {
   return $out;
 }
 function needs_count(array $held, array $prs): int { $n = count($prs); foreach ($held as $list) $n += count($list); return $n; }
+// What one person on the team is shown of that (step A1): only the blocks their permissions cover. Claims, photos,
+// words, premium sign-ups and held queue items are for Decide; reviews, run pull requests, the shadow report and the
+// spot-check for Decide or Publish; mail for Mail. Gives array($held, $prs) with the rest left empty.
+function needs_for(array $held, array $prs, bool $decide, bool $publish, bool $mail): array {
+  if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'queue') as $k) $held[$k] = array();
+  if (!$decide && !$publish) { $held['reviews'] = array(); $prs = array(); }
+  if (!$mail) $held['mail'] = array();
+  return array($held, $prs);
+}
 
 // The gate's comment, from its Markdown to a little safe HTML: headings, lists, bold, code, italics and the small line.
 function ap_md(string $md): string {

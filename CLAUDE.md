@@ -56,6 +56,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | `src/site.js`, `src/groups.js`, `src/kids-corner.js`, `src/edit.js` | The pages' scripts: lists and planners, accounts, Kids' Playground, the edit pages |
 | `src/server/groups-api.php` | The accounts API (built into `groups/api.php`): sign-in, plans, sharing, follows, claims, premium, push, backups |
 | `src/server/edit-queue.php`, `edit-send.php`, `gh.php` | `/edit/` publishing and the queue's page, through the GitHub key on the host |
+| `src/server/edit-home.php`, `edit-switches.php`, `edit-people.php` | The admin home, the switches page, and People (`/edit/people/`: who is on the team and what each can do, for owners) |
 | `src/server/queue.php` | The private queue's shared code (pasted into the API and the queue page): gathers the items, writes `queue/open.json` to the ops repository |
 | `src/server/autopilot.php`, `edit-needs.php`, `edit-autopilot.php` | The Needs-you page (`/edit/needs/`), the autopilot log with Undo (`/edit/autopilot/`), the switch, and what the morning summary reads (pasted into the API) |
 | `src/server/mail.php` | The mailbox's shared code (pasted into the API, the Needs-you page and the queue page): the mail tables, sealing, the hold list for mail, the signature check |
@@ -103,6 +104,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | How mail is sent (Postmark), backups, monitoring | [`docs/operations.md`](docs/operations.md) |
 | Settings, building, site admins, the domain | [`docs/setup.md`](docs/setup.md) |
 | The switches page (`/edit/switches/`, `data/switches.json`), the admin home, the Admin menu, adding a new feature's switch | [`docs/setup.md`](docs/setup.md): "Switches" and "Site admins" |
+| Owners, people on the team and their permissions (`/edit/people/`, `edit_can()`, which permission opens which page) | [`docs/setup.md`](docs/setup.md): "Site admins" |
 | Tests | [`docs/tests.md`](docs/tests.md) and [`tests/README.md`](tests/README.md) |
 | Search engines, analytics | [`docs/search-and-analytics.md`](docs/search-and-analytics.md) |
 | A function in the build or the API | [`docs/code-map.md`](docs/code-map.md) |
@@ -154,6 +156,9 @@ every session and every scheduled run.
 - Every feature ships with tests in `tests/cases/`. `node build.mjs` and `node tests/run.mjs` pass before the pull
   request opens. Tests never reach a real inbox or service.
 - Every new email the site sends is editable on `/edit/emails/`, like the existing ones.
+- Every admin page, block and button names the permission it needs and checks it on the server with `edit_can()` (a
+  new page also gets its row in `TEAM_PAGES` in `build.mjs` and in the Admin menu's list in `src/site.js`). Owners are
+  the addresses on `admins`; everyone else is added on `/edit/people/` (see "Site admins" in `docs/setup.md`).
 - A feature built to be switched on and off gets its switch in `data/switches.json` (off) and a row in `SWITCHES` at
   the top of `build.mjs`, so Josh turns it from `/edit/switches/`, even where a plan says to put it in
   `site.config.json` (see "Switches" in `docs/setup.md`).
