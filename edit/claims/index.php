@@ -69,6 +69,7 @@ function pas_postmark($fromName, $from, $to, $subject, $text, $html = '', $reply
 }
 
 $EDIT_ADMINS = json_decode('["contact@phillyafterschool.org","contact@schoolsoutwhatnow.com"]', true);
+$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims and changes",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/people/","People",null]],"limit":25}', true);
 header('Cache-Control: no-store, private');
 header('X-Robots-Tag: noindex');
 function edit_key() {
@@ -101,7 +102,13 @@ function edit_db($create = false) {
   if ($create && !$made) {
     $made = true;
     try {
-      $db->exec("CREATE TABLE IF NOT EXISTS editors (email TEXT PRIMARY KEY, name TEXT NOT NULL, added INTEGER NOT NULL, added_by TEXT NOT NULL DEFAULT '')");
+      $db->exec("CREATE TABLE IF NOT EXISTS editors (email TEXT PRIMARY KEY, name TEXT NOT NULL, added INTEGER NOT NULL, added_by TEXT NOT NULL DEFAULT '', can TEXT NOT NULL DEFAULT '', preset TEXT NOT NULL DEFAULT '')");
+      // Step A1: what each person can do. A row from before then gets the Editor preset, which is what it could do.
+      $cols = array(); foreach ($db->query('PRAGMA table_info(editors)') as $c) $cols[] = $c['name'];
+      if (!in_array('can', $cols, true)) $db->exec("ALTER TABLE editors ADD COLUMN can TEXT NOT NULL DEFAULT ''");
+      if (!in_array('preset', $cols, true)) $db->exec("ALTER TABLE editors ADD COLUMN preset TEXT NOT NULL DEFAULT ''");
+      $st = $db->prepare("UPDATE editors SET preset = 'editor', can = ? WHERE preset = '' AND can = ''");
+      $st->execute(array(implode(',', $GLOBALS['EDIT_TEAM']['presets']['editor']['can'])));
       $db->exec("CREATE TABLE IF NOT EXISTS copy_notes (id INTEGER PRIMARY KEY AUTOINCREMENT, copy_id TEXT NOT NULL, page TEXT NOT NULL DEFAULT '', sentence TEXT NOT NULL DEFAULT '', note TEXT NOT NULL, by_name TEXT NOT NULL DEFAULT '', by_email TEXT NOT NULL DEFAULT '', for_email TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, done_by TEXT NOT NULL DEFAULT '', done_how TEXT NOT NULL DEFAULT '')");
     } catch (Exception $e) { /* read-only database: notes stay off */ }
   }
@@ -138,8 +145,17 @@ function edit_admin() {
   $a = edit_account();
   return $a !== null && in_array($a['email'], $EDIT_ADMINS, true) ? $a['email'] : '';
 }
-// An account an admin has let in as an editor (the editors table, kept from the edit page): its name and address,
-// or null. Editors open the same pages admins do; only an admin can change who edits.
+// What a row of the editors table lets that person do (step A1): the permission words it lists, keeping only the ones
+// that can be given yet. A row from before permissions (no preset, nothing listed) has the Editor preset.
+function edit_row_can($row) {
+  global $EDIT_TEAM;
+  $preset = isset($row['preset']) ? (string) $row['preset'] : '';
+  $can = isset($row['can']) ? (string) $row['can'] : '';
+  if ($preset === '' && $can === '') return $EDIT_TEAM['presets']['editor']['can'];
+  return array_values(array_intersect($EDIT_TEAM['offered'], array_filter(explode(',', $can))));
+}
+// An account an owner has put on the team (the editors table, kept from /edit/people/): its name, address, preset and
+// what it can do, or null. Read once a request, so a person who is removed loses every page on their next one.
 function edit_editor() {
   static $who = false;
   if ($who !== false) return $who;
@@ -149,19 +165,54 @@ function edit_editor() {
   $db = edit_db();
   if ($db === null) return $who;
   try {
-    $st = $db->prepare('SELECT name, email FROM editors WHERE email = ?');
+    $st = $db->prepare('SELECT * FROM editors WHERE email = ?');
     $st->execute(array($a['email']));
     $row = $st->fetch(PDO::FETCH_ASSOC);
-    if ($row) $who = array('name' => (string) $row['name'], 'email' => (string) $row['email']);
+    if ($row) $who = array('name' => (string) $row['name'], 'email' => (string) $row['email'], 'preset' => isset($row['preset']) && $row['preset'] !== '' ? (string) $row['preset'] : 'editor', 'can' => edit_row_can($row));
   } catch (Exception $e) { $who = null; }   // no editors table yet
   return $who;
 }
-// Signed in to the site as an admin or an editor. Nothing else opens these pages.
+// Signed in to the site as an owner or someone on the team. Nothing else opens these pages.
 function edit_signed_in() {
   return edit_admin() !== '' || edit_editor() !== null;
 }
+// An owner: an address on "admins" in site.config.json. Owners can do everything, and only a pull request makes one.
+function edit_owner() { return edit_admin() !== ''; }
+// Whether the signed-in person may do this (one of the permission words in build.mjs's TEAM_PERMS): yes for an owner,
+// otherwise what their row lists. Decide counts as Listings too. Every page and every button asks this on the server,
+// whatever the menu showed.
+function edit_can($what) {
+  if (edit_owner()) return true;
+  $ed = edit_editor();
+  if ($ed === null) return false;
+  if (in_array($what, $ed['can'], true)) return true;
+  return $what === 'listings' && in_array('decide', $ed['can'], true);
+}
+// Any one of these (an empty list: anyone on the team; null: owners only).
+function edit_can_any($what) {
+  if ($what === null) return edit_owner();
+  if (!$what) return edit_signed_in();
+  foreach ($what as $w) if (edit_can($w)) return true;
+  return false;
+}
+// The pages under /edit/ this person can open, as array(address under the site, name), in the menu's order.
+function edit_pages() {
+  global $EDIT_TEAM;
+  $out = array();
+  foreach ($EDIT_TEAM['pages'] as $p) if (edit_can_any($p[2])) $out[] = array($p[0], $p[1]);
+  return $out;
+}
+// The top of every page: a stranger goes to the sign-in, and someone on the team without the permission goes to the
+// admin home (whose address, from this page, is $home).
+function edit_open($what, $home = '../home/') {
+  if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+  if (!edit_can_any($what)) { header('Location: ' . $home, true, 303); exit; }
+}
 
-if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+// Opens with Listings, to read: which listings are claimed, since when, premium or not, and what waits, with no buttons
+// and nobody named. Deciding, and who sent each thing, need Decide (step A1).
+edit_open(array('listings'));
+$decide = edit_can('decide');
 $SITE = "Philly After School";
 $SITE_URL = "https://phillyafterschool.org";
 $FROM = "contact@phillyafterschool.org";
@@ -196,8 +247,10 @@ if ($have) {
     $db->query('SELECT 1 FROM claims LIMIT 1');
   } catch (Exception $e) { $have = false; }   // no database yet, or one from before claims existed
 }
-// A photo, shown to the owner only: this page is behind the sign-in, and a waiting photo has no public address.
+// A photo, shown to the owner only: this page is behind the sign-in, and a waiting photo has no public address. It is
+// for someone who decides on photos (Decide); with Listings alone the page names a photo and doesn't show it.
 if ($have && isset($_GET['photo'])) {
+  if (!$decide) { http_response_code(403); exit; }
   $f = $photoFile($_GET['photo']);
   if (!ctype_digit((string) $_GET['photo']) || !is_file($f)) { http_response_code(404); exit; }
   header('Content-Type: image/jpeg'); header('X-Content-Type-Options: nosniff'); header('Content-Length: ' . filesize($f));
@@ -218,6 +271,8 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
   $do = isset($_POST['do']) && is_string($_POST['do']) ? $_POST['do'] : '';
   $id = isset($_POST['id']) ? (int) $_POST['id'] : 0;
   $msg = 'That didn’t go through. Try again.';
+  // Every button here decides something: Decide, checked here whatever the page showed.
+  if ($ok && !$decide) { $ok = false; $msg = 'Your account can see this page but not decide on it. Someone who can decide does that.'; }
   // Give a listing to an account by hand: for someone the owner knows runs it, whose address isn't at its website.
   if ($ok && $do === 'claim_grant') {
     $email = strtolower(trim(isset($_POST['email']) && is_string($_POST['email']) ? substr($_POST['email'], 0, 150) : ''));
@@ -382,7 +437,7 @@ if ($have) {
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=ea1666f1">
+<link rel="stylesheet" href="../../assets/site.css?v=e9d7066e">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
@@ -410,71 +465,74 @@ if ($have) {
 <?php if (!$have) { ?>
   <div class="panel"><p>Nobody has claimed a listing yet.</p></div>
 <?php } else { ?>
-  <h2>Waiting for your yes (<?php echo count($pending); ?>)</h2>
+<?php if (!$decide) { ?>
+  <p class="hint" id="claims-read-only">Your account sees which listings are claimed and what is waiting, with no buttons. Who sent each one, and deciding it, are for someone who can decide.</p>
+<?php } ?>
+  <h2>Waiting for <?php echo $decide ? 'your' : 'a'; ?> yes (<?php echo count($pending); ?>)</h2>
   <?php if (!$pending) { ?><p class="hint">Nothing waiting. A claim only lands here when the listing’s website is one many people share (the city, the school district, a university, a booking site).</p><?php } ?>
   <?php foreach ($pending as $c) { ?><div class="panel">
     <h3><?php echo htmlspecialchars($name($c["listing"]), ENT_QUOTES, 'UTF-8'); ?></h3>
-    <p><?php echo htmlspecialchars($c["first"] . " " . $c["last"], ENT_QUOTES, 'UTF-8'); ?> &lt;<?php echo htmlspecialchars($c["email"], ENT_QUOTES, 'UTF-8'); ?>&gt; asked on <?php echo htmlspecialchars($day($c["created"]), ENT_QUOTES, 'UTF-8'); ?>. Their address is at <b><?php echo htmlspecialchars($c["domain"], ENT_QUOTES, 'UTF-8'); ?></b>, the same as the listing’s website, but that address is shared.</p>
+    <?php if ($decide) { ?><p><?php echo htmlspecialchars($c["first"] . " " . $c["last"], ENT_QUOTES, 'UTF-8'); ?> &lt;<?php echo htmlspecialchars($c["email"], ENT_QUOTES, 'UTF-8'); ?>&gt; asked on <?php echo htmlspecialchars($day($c["created"]), ENT_QUOTES, 'UTF-8'); ?>. Their address is at <b><?php echo htmlspecialchars($c["domain"], ENT_QUOTES, 'UTF-8'); ?></b>, the same as the listing’s website, but that address is shared.</p>
     <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><button class="btn primary" type="submit" name="do" value="claim_ok">Approve the claim</button></form>
-    <form method="post" action="./" class="actions decline-why"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><select name="why" required aria-label="Why"><option value="">Why? It goes in the email</option><option value="addr">Their address isn’t at the program’s website</option><option value="said-no">The program said no</option><option value="no-reach">We couldn’t reach the program</option><option value="managed">The program already manages it</option><option value="other">Other: type it</option></select><input type="text" name="why_text" maxlength="300" placeholder="Your own words, if Other" aria-label="Your own words"><button class="btn" type="submit" name="do" value="claim_no">Decline</button></form>
+    <form method="post" action="./" class="actions decline-why"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><select name="why" required aria-label="Why"><option value="">Why? It goes in the email</option><option value="addr">Their address isn’t at the program’s website</option><option value="said-no">The program said no</option><option value="no-reach">We couldn’t reach the program</option><option value="managed">The program already manages it</option><option value="other">Other: type it</option></select><input type="text" name="why_text" maxlength="300" placeholder="Your own words, if Other" aria-label="Your own words"><button class="btn" type="submit" name="do" value="claim_no">Decline</button></form><?php } else { ?><p class="hint">A claim, sent <?php echo htmlspecialchars($day($c["created"]), ENT_QUOTES, 'UTF-8'); ?>. Waiting for a yes.</p><?php } ?>
   </div><?php } ?>
 
   <h2>Changes program managers have proposed (<?php echo count($edits); ?> new)</h2>
-  <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } else { ?><p class="hint">Nothing here has changed the site. To apply one, paste it to Claude (or edit the listing data), then mark it published so the manager is told.</p><?php } ?>
+  <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } elseif ($decide) { ?><p class="hint">Nothing here has changed the site. To apply one, paste it to Claude (or edit the listing data), then mark it published so the manager is told.</p><?php } ?>
   <?php foreach ($edits as $x) { ?><div class="panel">
     <h3><?php echo htmlspecialchars($name($x["listing"]), ENT_QUOTES, 'UTF-8'); ?> <span class="hint"><?php echo htmlspecialchars($x["listing"], ENT_QUOTES, 'UTF-8'); ?></span></h3>
-    <p class="hint">From <?php echo htmlspecialchars($x["first"] . " " . $x["last"], ENT_QUOTES, 'UTF-8'); ?> &lt;<?php echo htmlspecialchars($x["email"], ENT_QUOTES, 'UTF-8'); ?>&gt;, <?php echo htmlspecialchars($day($x["created"]), ENT_QUOTES, 'UTF-8'); ?></p>
+    <?php if ($decide) { ?><p class="hint">From <?php echo htmlspecialchars($x["first"] . " " . $x["last"], ENT_QUOTES, 'UTF-8'); ?> &lt;<?php echo htmlspecialchars($x["email"], ENT_QUOTES, 'UTF-8'); ?>&gt;, <?php echo htmlspecialchars($day($x["created"]), ENT_QUOTES, 'UTF-8'); ?></p>
     <pre class="edit-ask"><?php echo htmlspecialchars($x["body"], ENT_QUOTES, 'UTF-8'); ?><?php if ($x["link"] !== '') { ?>
 
 Link: <?php echo htmlspecialchars($x["link"], ENT_QUOTES, 'UTF-8'); ?><?php } ?></pre>
-    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $x["id"]; ?>"><button class="btn primary" type="submit" name="do" value="edit_done">Mark published</button><button class="btn" type="submit" name="do" value="edit_no">Decline</button></form>
+    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $x["id"]; ?>"><button class="btn primary" type="submit" name="do" value="edit_done">Mark published</button><button class="btn" type="submit" name="do" value="edit_no">Decline</button></form><?php } else { ?><p class="hint">A change to the listing, sent <?php echo htmlspecialchars($day($x["created"]), ENT_QUOTES, 'UTF-8'); ?>. Waiting for a decision.</p><?php } ?>
   </div><?php } ?>
 
-  <h2>Photos waiting for you (<?php echo count($photosNew); ?>)</h2>
+  <h2>Photos waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($photosNew); ?>)</h2>
   <?php if (!$photosNew) { ?><p class="hint">None waiting. A photo shows on a listing only once it’s published: here, or by the autopilot when it’s on and a run has passed it.</p><?php } ?>
   <?php foreach ($photosNew as $x) { ?><div class="panel">
     <h3><?php echo htmlspecialchars($name($x["listing"]), ENT_QUOTES, 'UTF-8'); ?><?php if (isset($x["kind"]) && $x["kind"] === 'logo') { ?> <span class="hint">Logo</span><?php } ?></h3>
-    <p class="hint">From <?php echo htmlspecialchars($x["first"] . " " . $x["last"], ENT_QUOTES, 'UTF-8'); ?> &lt;<?php echo htmlspecialchars($x["email"], ENT_QUOTES, 'UTF-8'); ?>&gt;, <?php echo htmlspecialchars($day($x["created"]), ENT_QUOTES, 'UTF-8'); ?>. They ticked that they have the right to use it and permission from the families of any children shown.</p>
+    <?php if ($decide) { ?><p class="hint">From <?php echo htmlspecialchars($x["first"] . " " . $x["last"], ENT_QUOTES, 'UTF-8'); ?> &lt;<?php echo htmlspecialchars($x["email"], ENT_QUOTES, 'UTF-8'); ?>&gt;, <?php echo htmlspecialchars($day($x["created"]), ENT_QUOTES, 'UTF-8'); ?>. They ticked that they have the right to use it and permission from the families of any children shown.</p>
     <p><img class="review-photo" src="./?photo=<?php echo (int) $x["id"]; ?>" alt=""></p>
     <p>Described as: <b><?php echo htmlspecialchars($x["alt"], ENT_QUOTES, 'UTF-8'); ?></b></p>
-    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $x["id"]; ?>"><button class="btn primary" type="submit" name="do" value="photo_ok">Publish the photo</button><button class="btn" type="submit" name="do" value="photo_no">Decline</button></form>
+    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $x["id"]; ?>"><button class="btn primary" type="submit" name="do" value="photo_ok">Publish the photo</button><button class="btn" type="submit" name="do" value="photo_no">Decline</button></form><?php } else { ?><p class="hint"><?php echo isset($x["kind"]) && $x["kind"] === 'logo' ? 'A logo' : 'A photo'; ?>, sent <?php echo htmlspecialchars($day($x["created"]), ENT_QUOTES, 'UTF-8'); ?>. Waiting for a decision.</p><?php } ?>
   </div><?php } ?>
   <?php if ($photosLive) { ?><h2>Photos on the site (<?php echo count($photosLive); ?>)</h2>
-  <div class="review-grid"><?php foreach ($photosLive as $x) { ?><div class="panel"><p><img class="review-photo" src="./?photo=<?php echo (int) $x["id"]; ?>" alt=""></p><p><b><?php echo htmlspecialchars($name($x["listing"]), ENT_QUOTES, 'UTF-8'); ?></b><br><span class="hint"><?php echo htmlspecialchars($x["alt"], ENT_QUOTES, 'UTF-8'); ?></span></p><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $x["id"]; ?>"><button class="btn" type="submit" name="do" value="photo_no">Take it down</button></form></div><?php } ?></div><?php } ?>
+  <?php if ($decide) { ?><div class="review-grid"><?php foreach ($photosLive as $x) { ?><div class="panel"><p><img class="review-photo" src="./?photo=<?php echo (int) $x["id"]; ?>" alt=""></p><p><b><?php echo htmlspecialchars($name($x["listing"]), ENT_QUOTES, 'UTF-8'); ?></b><br><span class="hint"><?php echo htmlspecialchars($x["alt"], ENT_QUOTES, 'UTF-8'); ?></span></p><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $x["id"]; ?>"><button class="btn" type="submit" name="do" value="photo_no">Take it down</button></form></div><?php } ?></div><?php } else { ?><ul><?php foreach ($photosLive as $x) { ?><li><?php echo htmlspecialchars($name($x["listing"]), ENT_QUOTES, 'UTF-8'); ?>: <?php echo isset($x["kind"]) && $x["kind"] === 'logo' ? 'a logo' : 'a photo'; ?></li><?php } ?></ul><?php } ?><?php } ?>
 
-  <h2>Words, offer lines, pins and social links waiting for you (<?php echo count($extrasNew); ?>)</h2>
+  <h2>Words, offer lines, pins and social links waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($extrasNew); ?>)</h2>
   <?php if (!$extrasNew) { ?><p class="hint">None waiting. What a manager writes for a premium listing, its Kids’ Playground pin, its social links and its Instagram posts show only once they’re published: here, or by the autopilot when it’s on (a run passes the words, offers and pins; links and posts go on at once).</p><?php } ?>
   <?php foreach ($extrasNew as $x) { ?><div class="panel">
     <h3><?php echo htmlspecialchars($name($x["listing"]), ENT_QUOTES, 'UTF-8'); ?> <span class="hint"><?php echo $kindName($x["kind"], true); ?></span></h3>
-    <p class="hint">From <?php echo htmlspecialchars($x["first"] . " " . $x["last"], ENT_QUOTES, 'UTF-8'); ?> &lt;<?php echo htmlspecialchars($x["email"], ENT_QUOTES, 'UTF-8'); ?>&gt;, <?php echo htmlspecialchars($day($x["created"]), ENT_QUOTES, 'UTF-8'); ?><?php if ($x["kind"] === 'offer') { ?>. To show until <?php echo htmlspecialchars($x["until"], ENT_QUOTES, 'UTF-8'); ?><?php } ?></p>
+    <?php if ($decide) { ?><p class="hint">From <?php echo htmlspecialchars($x["first"] . " " . $x["last"], ENT_QUOTES, 'UTF-8'); ?> &lt;<?php echo htmlspecialchars($x["email"], ENT_QUOTES, 'UTF-8'); ?>&gt;, <?php echo htmlspecialchars($day($x["created"]), ENT_QUOTES, 'UTF-8'); ?><?php if ($x["kind"] === 'offer') { ?>. To show until <?php echo htmlspecialchars($x["until"], ENT_QUOTES, 'UTF-8'); ?><?php } ?></p>
     <pre class="edit-ask"><?php echo htmlspecialchars($pinText($x), ENT_QUOTES, 'UTF-8'); ?></pre>
     <?php if ($x["kind"] === 'social' || $x["kind"] === 'posts') { ?><p class="hint">Open each to check it’s the program’s own<?php echo $x["kind"] === 'posts' ? ', public, and fine to show on the site' : ''; ?>: <?php foreach ($extraLinks($x) as $u) { ?><a href="<?php echo htmlspecialchars($u, ENT_QUOTES, 'UTF-8'); ?>" rel="noopener noreferrer" target="_blank"><?php echo htmlspecialchars($u, ENT_QUOTES, 'UTF-8'); ?></a> <?php } ?></p><?php } ?>
-    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $x["id"]; ?>"><button class="btn primary" type="submit" name="do" value="extra_ok">Publish it</button><button class="btn" type="submit" name="do" value="extra_no">Decline</button></form>
+    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $x["id"]; ?>"><button class="btn primary" type="submit" name="do" value="extra_ok">Publish it</button><button class="btn" type="submit" name="do" value="extra_no">Decline</button></form><?php } else { ?><p class="hint">Sent <?php echo htmlspecialchars($day($x["created"]), ENT_QUOTES, 'UTF-8'); ?>. Waiting for a decision.</p><?php } ?>
   </div><?php } ?>
   <?php if ($extrasLive) { ?><h2>Words, offer lines, pins and social links on the site (<?php echo count($extrasLive); ?>)</h2>
   <?php foreach ($extrasLive as $x) { ?><div class="panel">
     <h3><?php echo htmlspecialchars($name($x["listing"]), ENT_QUOTES, 'UTF-8'); ?> <span class="hint"><?php echo $x["kind"] === 'offer' ? 'Offer or event line, until ' . htmlspecialchars($x["until"], ENT_QUOTES, 'UTF-8') : $kindName($x["kind"], false); ?></span></h3>
-    <pre class="edit-ask"><?php echo htmlspecialchars($pinText($x), ENT_QUOTES, 'UTF-8'); ?></pre>
-    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $x["id"]; ?>"><button class="btn" type="submit" name="do" value="extra_no">Take it down</button></form>
+    <?php if ($decide) { ?><pre class="edit-ask"><?php echo htmlspecialchars($pinText($x), ENT_QUOTES, 'UTF-8'); ?></pre>
+    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $x["id"]; ?>"><button class="btn" type="submit" name="do" value="extra_no">Take it down</button></form><?php } ?>
   </div><?php } ?><?php } ?>
 
   <h2>Claimed listings (<?php echo count($claims); ?>)</h2>
   <p class="hint" id="test-listings">Your test listings, hidden from the rest of the site: <a href="../../programs/test-listing-premium/">Test Listing (Premium)</a> (claimed with an address at phillyafterschool.org, always premium) and <a href="../../programs/test-listing-free/">Test Listing (Free)</a> (claimed with an address at joshsilverbauer.com).</p>
   <?php if (!$claims) { ?><p class="hint">None yet.</p><?php } else { ?>
   <p class="hint">Premium is on: a premium listing’s photos, own words, offer line, social links, Instagram posts and question button show to everyone, after you approve what the manager sends.</p>
-  <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Listing</th><th scope="col">Who</th><th scope="col">Since</th><th scope="col">Premium</th><th scope="col"></th></tr></thead><tbody>
-  <?php foreach ($claims as $c) { ?><tr><th scope="row"><?php echo htmlspecialchars($name($c["listing"]), ENT_QUOTES, 'UTF-8'); ?></th><td><?php echo htmlspecialchars($c["first"] . " " . $c["last"], ENT_QUOTES, 'UTF-8'); ?><br><span class="hint"><?php echo htmlspecialchars($c["email"], ENT_QUOTES, 'UTF-8'); ?><?php if (isset($c["domain"]) && $c["domain"] === 'by hand') { ?> · given by hand<?php } ?></span></td><td><?php echo htmlspecialchars($day($c["created"]), ENT_QUOTES, 'UTF-8'); ?></td><td><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><br><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><br><span class="hint">since <?php echo htmlspecialchars($day($premium[$c["listing"]]), ENT_QUOTES, 'UTF-8'); ?></span><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><button class="btn" type="submit" name="do" value="premium_off">Turn off</button></form><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><br><span class="hint"><?php echo htmlspecialchars($day($asks[(int) $c["id"]]["created"]), ENT_QUOTES, 'UTF-8'); ?></span><?php } ?><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><button class="btn" type="submit" name="do" value="premium_on">Make it premium</button></form><?php } ?></td><td><form method="post" action="./" class="actions decline-why"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><select name="why" required aria-label="Why"><option value="">Why? It goes in the email</option><option value="addr">Their address isn’t at the program’s website</option><option value="said-no">The program said no</option><option value="no-reach">We couldn’t reach the program</option><option value="managed">The program already manages it</option><option value="other">Other: type it</option></select><input type="text" name="why_text" maxlength="300" placeholder="Your own words, if Other" aria-label="Your own words"><button class="btn" type="submit" name="do" value="claim_remove">Take the claim away</button></form></td></tr><?php } ?>
+  <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Listing</th><?php if ($decide) { ?><th scope="col">Who</th><?php } ?><th scope="col">Since</th><th scope="col">Premium</th><?php if ($decide) { ?><th scope="col"></th><?php } ?></tr></thead><tbody>
+  <?php foreach ($claims as $c) { ?><tr><th scope="row"><?php echo htmlspecialchars($name($c["listing"]), ENT_QUOTES, 'UTF-8'); ?></th><?php if ($decide) { ?><td><?php echo htmlspecialchars($c["first"] . " " . $c["last"], ENT_QUOTES, 'UTF-8'); ?><br><span class="hint"><?php echo htmlspecialchars($c["email"], ENT_QUOTES, 'UTF-8'); ?><?php if (isset($c["domain"]) && $c["domain"] === 'by hand') { ?> · given by hand<?php } ?></span></td><?php } ?><td><?php echo htmlspecialchars($day($c["created"]), ENT_QUOTES, 'UTF-8'); ?><?php if (!$decide && isset($c["domain"]) && $c["domain"] === 'by hand') { ?><br><span class="hint">given by hand</span><?php } ?></td><td><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><br><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><br><span class="hint">since <?php echo htmlspecialchars($day($premium[$c["listing"]]), ENT_QUOTES, 'UTF-8'); ?></span><?php if ($decide) { ?><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><button class="btn" type="submit" name="do" value="premium_off">Turn off</button></form><?php } ?><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><br><span class="hint"><?php echo htmlspecialchars($day($asks[(int) $c["id"]]["created"]), ENT_QUOTES, 'UTF-8'); ?></span><?php } elseif (!$decide) { ?>Not premium<?php } ?><?php if ($decide) { ?><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><button class="btn" type="submit" name="do" value="premium_on">Make it premium</button></form><?php } ?><?php } ?></td><?php if ($decide) { ?><td><form method="post" action="./" class="actions decline-why"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><select name="why" required aria-label="Why"><option value="">Why? It goes in the email</option><option value="addr">Their address isn’t at the program’s website</option><option value="said-no">The program said no</option><option value="no-reach">We couldn’t reach the program</option><option value="managed">The program already manages it</option><option value="other">Other: type it</option></select><input type="text" name="why_text" maxlength="300" placeholder="Your own words, if Other" aria-label="Your own words"><button class="btn" type="submit" name="do" value="claim_remove">Take the claim away</button></form></td><?php } ?></tr><?php } ?>
   </tbody></table></div>
   <?php } ?>
-  <h2 id="grant">Give a listing to an account by hand</h2>
+  <?php if ($decide) { ?><h2 id="grant">Give a listing to an account by hand</h2>
   <p class="hint">For someone you know runs a program whose email address isn’t at the program’s website (a Gmail address, say). They need a free account on the site first, with their name on it. The listing then shows as claimed, and they’re emailed.</p>
   <form method="post" action="./" class="g-form grant-form"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>">
     <label for="grant-email">Their account’s email address</label><input id="grant-email" type="email" name="email" required autocomplete="off" maxlength="150">
     <label for="grant-listing">The listing</label><select id="grant-listing" name="listing" required><option value="">Choose a listing</option><?php foreach ($NAMES_AZ as $k => $n) { ?><option value="<?php echo htmlspecialchars($k, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($n, ENT_QUOTES, 'UTF-8'); ?></option><?php } ?></select>
     <div class="actions"><button class="btn primary" type="submit" name="do" value="claim_grant">Give them the listing</button></div>
-  </form>
+  </form><?php } ?>
   <?php if ($declined) { ?><h2>Declined or taken away (<?php echo count($declined); ?>)</h2>
-  <ul><?php foreach ($declined as $c) { ?><li><?php echo htmlspecialchars($name($c["listing"]), ENT_QUOTES, 'UTF-8'); ?>: <?php echo htmlspecialchars($c["first"] . " " . $c["last"], ENT_QUOTES, 'UTF-8'); ?> &lt;<?php echo htmlspecialchars($c["email"], ENT_QUOTES, 'UTF-8'); ?>&gt; <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><button class="btn" type="submit" name="do" value="claim_ok">Let it stand after all</button></form></li><?php } ?></ul><?php } ?>
+  <ul><?php foreach ($declined as $c) { ?><li><?php echo htmlspecialchars($name($c["listing"]), ENT_QUOTES, 'UTF-8'); ?><?php if ($decide) { ?>: <?php echo htmlspecialchars($c["first"] . " " . $c["last"], ENT_QUOTES, 'UTF-8'); ?> &lt;<?php echo htmlspecialchars($c["email"], ENT_QUOTES, 'UTF-8'); ?>&gt; <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><button class="btn" type="submit" name="do" value="claim_ok">Let it stand after all</button></form><?php } ?></li><?php } ?></ul><?php } ?>
 <?php } ?>
   <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
 </div>
@@ -569,7 +627,7 @@ Link: <?php echo htmlspecialchars($x["link"], ENT_QUOTES, 'UTF-8'); ?><?php } ?>
   <p class="hint"><span data-copy="632056cf5c">It’s this same site, kept like an app: free, nothing from an app store, and it opens right to your plans.</span></p>
   <button type="button" class="btn primary" data-dialog-close><span data-copy="5b8027fa0e">Got it</span></button>
 </div></dialog>
-<script src="../../assets/site.js?v=52f47fa5" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=88d5de02" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 
 </body>
 </html>

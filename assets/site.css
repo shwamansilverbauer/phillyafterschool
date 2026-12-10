@@ -3316,3 +3316,16 @@ dialog.getapp .pas-dialog-in{text-align:left}
 .ah-page h2{margin:0;font-size:1.15rem}
 .ah-page p{margin:0}
 .ah-count{font-weight:700}
+/* ----- People (/edit/people/): who is on the team and what each can do ----- */
+.people-owners{margin:0;padding-left:1.1em}
+.people-row h3{margin:0 0 4px}
+.people-ticks fieldset{border:0;margin:8px 0 0;padding:0}
+.people-ticks legend{font-weight:700;padding:0;margin-bottom:6px}
+.people-change summary{cursor:pointer;font-weight:700;color:var(--link)}
+.people-tick{display:inline-block;margin:0 14px 8px 0;line-height:1.4;white-space:nowrap}
+.people-tick input{margin-right:6px}
+.people-ticks legend .hint{font-weight:400}
+.people-preset select{margin-left:6px}
+.people-remove{margin-top:4px}
+.people-perms dt{font-weight:700;margin-top:8px}
+.people-perms dd{margin:2px 0 0}

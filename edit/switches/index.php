@@ -1,9 +1,9 @@
 <?php
 // The switches page (/edit/switches/): each feature switch, on or off, in plain words, with what turning it on and off
 // does and what it costs. Turning one is one commit to data/switches.json on main, through the key /edit/ publishes
-// with; the site then builds, tests and publishes as after any merge, so the change is live in about ten minutes. Only
-// a site admin's account can turn a switch (an editor sees the page). Each change is in the repository's history and
-// listed here, and turning a switch back is the undo.
+// with; the site then builds, tests and publishes as after any merge, so the change is live in about ten minutes.
+// Anyone on the team sees the page; turning a switch needs Switches (step A1: until step A5, only an owner has it).
+// Each change is in the repository's history and listed here, and turning a switch back is the undo.
 // Generated into edit/switches/index.php by build.mjs, which fills in the marked lines (the config with the switches as
 // the published site has them, the sign-in check, the GitHub helpers) and lays out the page from the parts after
 // /*HERO*/ and /*BODY*/; edit this file, not the copy in dist/.
@@ -19,6 +19,7 @@ $ASKS_ON = true;
 const SW_FILE = 'data/switches.json';
 const SW_ABOUT = 'Feature switches, turned on and off from /edit/switches/ (each change there is one commit to this file, and the site publishes again). The build reads them over "groups" in site.config.json. See docs/setup.md, "Switches".';
 $EDIT_ADMINS = json_decode('["contact@phillyafterschool.org","contact@schoolsoutwhatnow.com"]', true);
+$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims and changes",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/people/","People",null]],"limit":25}', true);
 header('Cache-Control: no-store, private');
 header('X-Robots-Tag: noindex');
 function edit_key() {
@@ -51,7 +52,13 @@ function edit_db($create = false) {
   if ($create && !$made) {
     $made = true;
     try {
-      $db->exec("CREATE TABLE IF NOT EXISTS editors (email TEXT PRIMARY KEY, name TEXT NOT NULL, added INTEGER NOT NULL, added_by TEXT NOT NULL DEFAULT '')");
+      $db->exec("CREATE TABLE IF NOT EXISTS editors (email TEXT PRIMARY KEY, name TEXT NOT NULL, added INTEGER NOT NULL, added_by TEXT NOT NULL DEFAULT '', can TEXT NOT NULL DEFAULT '', preset TEXT NOT NULL DEFAULT '')");
+      // Step A1: what each person can do. A row from before then gets the Editor preset, which is what it could do.
+      $cols = array(); foreach ($db->query('PRAGMA table_info(editors)') as $c) $cols[] = $c['name'];
+      if (!in_array('can', $cols, true)) $db->exec("ALTER TABLE editors ADD COLUMN can TEXT NOT NULL DEFAULT ''");
+      if (!in_array('preset', $cols, true)) $db->exec("ALTER TABLE editors ADD COLUMN preset TEXT NOT NULL DEFAULT ''");
+      $st = $db->prepare("UPDATE editors SET preset = 'editor', can = ? WHERE preset = '' AND can = ''");
+      $st->execute(array(implode(',', $GLOBALS['EDIT_TEAM']['presets']['editor']['can'])));
       $db->exec("CREATE TABLE IF NOT EXISTS copy_notes (id INTEGER PRIMARY KEY AUTOINCREMENT, copy_id TEXT NOT NULL, page TEXT NOT NULL DEFAULT '', sentence TEXT NOT NULL DEFAULT '', note TEXT NOT NULL, by_name TEXT NOT NULL DEFAULT '', by_email TEXT NOT NULL DEFAULT '', for_email TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, done_by TEXT NOT NULL DEFAULT '', done_how TEXT NOT NULL DEFAULT '')");
     } catch (Exception $e) { /* read-only database: notes stay off */ }
   }
@@ -88,8 +95,17 @@ function edit_admin() {
   $a = edit_account();
   return $a !== null && in_array($a['email'], $EDIT_ADMINS, true) ? $a['email'] : '';
 }
-// An account an admin has let in as an editor (the editors table, kept from the edit page): its name and address,
-// or null. Editors open the same pages admins do; only an admin can change who edits.
+// What a row of the editors table lets that person do (step A1): the permission words it lists, keeping only the ones
+// that can be given yet. A row from before permissions (no preset, nothing listed) has the Editor preset.
+function edit_row_can($row) {
+  global $EDIT_TEAM;
+  $preset = isset($row['preset']) ? (string) $row['preset'] : '';
+  $can = isset($row['can']) ? (string) $row['can'] : '';
+  if ($preset === '' && $can === '') return $EDIT_TEAM['presets']['editor']['can'];
+  return array_values(array_intersect($EDIT_TEAM['offered'], array_filter(explode(',', $can))));
+}
+// An account an owner has put on the team (the editors table, kept from /edit/people/): its name, address, preset and
+// what it can do, or null. Read once a request, so a person who is removed loses every page on their next one.
 function edit_editor() {
   static $who = false;
   if ($who !== false) return $who;
@@ -99,16 +115,48 @@ function edit_editor() {
   $db = edit_db();
   if ($db === null) return $who;
   try {
-    $st = $db->prepare('SELECT name, email FROM editors WHERE email = ?');
+    $st = $db->prepare('SELECT * FROM editors WHERE email = ?');
     $st->execute(array($a['email']));
     $row = $st->fetch(PDO::FETCH_ASSOC);
-    if ($row) $who = array('name' => (string) $row['name'], 'email' => (string) $row['email']);
+    if ($row) $who = array('name' => (string) $row['name'], 'email' => (string) $row['email'], 'preset' => isset($row['preset']) && $row['preset'] !== '' ? (string) $row['preset'] : 'editor', 'can' => edit_row_can($row));
   } catch (Exception $e) { $who = null; }   // no editors table yet
   return $who;
 }
-// Signed in to the site as an admin or an editor. Nothing else opens these pages.
+// Signed in to the site as an owner or someone on the team. Nothing else opens these pages.
 function edit_signed_in() {
   return edit_admin() !== '' || edit_editor() !== null;
+}
+// An owner: an address on "admins" in site.config.json. Owners can do everything, and only a pull request makes one.
+function edit_owner() { return edit_admin() !== ''; }
+// Whether the signed-in person may do this (one of the permission words in build.mjs's TEAM_PERMS): yes for an owner,
+// otherwise what their row lists. Decide counts as Listings too. Every page and every button asks this on the server,
+// whatever the menu showed.
+function edit_can($what) {
+  if (edit_owner()) return true;
+  $ed = edit_editor();
+  if ($ed === null) return false;
+  if (in_array($what, $ed['can'], true)) return true;
+  return $what === 'listings' && in_array('decide', $ed['can'], true);
+}
+// Any one of these (an empty list: anyone on the team; null: owners only).
+function edit_can_any($what) {
+  if ($what === null) return edit_owner();
+  if (!$what) return edit_signed_in();
+  foreach ($what as $w) if (edit_can($w)) return true;
+  return false;
+}
+// The pages under /edit/ this person can open, as array(address under the site, name), in the menu's order.
+function edit_pages() {
+  global $EDIT_TEAM;
+  $out = array();
+  foreach ($EDIT_TEAM['pages'] as $p) if (edit_can_any($p[2])) $out[] = array($p[0], $p[1]);
+  return $out;
+}
+// The top of every page: a stranger goes to the sign-in, and someone on the team without the permission goes to the
+// admin home (whose address, from this page, is $home).
+function edit_open($what, $home = '../home/') {
+  if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
+  if (!edit_can_any($what)) { header('Location: ' . $home, true, 303); exit; }
 }
 
 // ----- GitHub, through the key file next to the public folder -----
@@ -184,8 +232,8 @@ function gh_allowed($what, $max) {
   return true;
 }
 
-if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
-$admin = edit_admin() !== '';
+edit_open(array());
+$admin = edit_can('switches');   // turning one
 $ready = gh_ready();
 $csrf = hash_hmac('sha256', 'switches-form', edit_key());
 function se($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
@@ -216,7 +264,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $sw = sw_find(isset($_POST['id']) ? (string) $_POST['id'] : '');
   $to = isset($_POST['to']) ? (string) $_POST['to'] : '';
   if (!hash_equals($csrf, isset($_POST['t']) ? (string) $_POST['t'] : '')) $msg = 'That form had run out. Try again.';
-  elseif (!$admin) $msg = 'Only a site admin’s account can turn a switch. You can see them all here.';
+  elseif (!$admin) $msg = 'Your account can see the switches but not turn them. That needs Switches, which only an owner has for now.';
   elseif (!$sw || !in_array($to, array('on', 'off'), true)) $msg = 'That isn’t a switch on this page.';
   elseif (!$ready) $msg = 'GitHub can’t be reached from here: the key file is missing on the server.';
   elseif (!gh_allowed('switches-write', 20)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
@@ -291,7 +339,7 @@ foreach ($SWITCHES as $s) {
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=ea1666f1">
+<link rel="stylesheet" href="../../assets/site.css?v=e9d7066e">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
@@ -345,7 +393,7 @@ foreach ($SWITCHES as $s) {
     <?php if ($admin && $ready && !$r['moving']) { ?><p><a class="btn<?php echo $r['next'] ? '' : ' primary'; ?>" href="./?ask=<?php echo rawurlencode($r['id']); ?>#ask"><?php echo $r['next'] ? 'Turn off' : 'Turn on'; ?></a></p><?php } ?>
   </section>
 <?php } ?>
-<?php if (!$admin) { ?><p class="hint">Only a site admin’s account can turn a switch. You can see them all here.</p><?php } ?>
+<?php if (!$admin) { ?><p class="hint">Your account can see the switches but not turn them. That needs Switches, which only an owner has for now.</p><?php } ?>
 <?php if ($history) { ?>
   <section class="panel">
     <h2>Recent changes</h2>
@@ -449,7 +497,7 @@ foreach ($SWITCHES as $s) {
   <p class="hint"><span data-copy="632056cf5c">It’s this same site, kept like an app: free, nothing from an app store, and it opens right to your plans.</span></p>
   <button type="button" class="btn primary" data-dialog-close><span data-copy="5b8027fa0e">Got it</span></button>
 </div></dialog>
-<script src="../../assets/site.js?v=52f47fa5" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=88d5de02" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 
 </body>
 </html>
