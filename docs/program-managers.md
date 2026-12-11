@@ -361,3 +361,10 @@ the account's email address and a listing. The account has to exist already and 
 stored like any other, with `domain` set to `by hand` (the list of claimed listings says so), the person is
 emailed, and from then on everything a manager can do works for it, including being made premium. Nothing on the
 public site can do this: the form is behind the edit sign-in and its own token.
+
+**Who opens `/edit/claims/`** (step A1; "Site admins" in `docs/setup.md`). It opens with `listings`, to read: which
+listings are claimed, since when, and whether by hand, premium or not, and what waits (a claim, a change, a photo or
+logo, words or an offer), each with its day and state. That view has no buttons, no "Who" column, no manager's name or
+address, no photos (`?photo=` answers 403) and no grant form. Every button, who sent each thing, the photos and the
+grant form need `decide`, and the page checks it again on every post, so a form copied from someone else's page is
+refused.

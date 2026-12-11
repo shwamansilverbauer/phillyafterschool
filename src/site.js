@@ -1550,11 +1550,19 @@ document.addEventListener('click', function (e) {
     }
   })();
 
-  // ----- the Admin menu: one more group in the menu, only in a browser where a site admin is signed in -----
+  // ----- the Admin menu: one more group in the menu, only in a browser where someone on the team is signed in -----
   // It is built here and not written into the page, so nobody else's page carries the owner pages' addresses. The
-  // account pages note that an admin signed in (pas-admin, see groups.js); this only draws the door. The pages
-  // behind it check the account themselves, so a stale note opens nothing.
-  var adminNav = function (on) {
+  // account pages note which admin pages the signed-in account can open (pas-team, see groups.js; step A1), and only
+  // those are listed: an owner gets every one, someone on the team only theirs. This only draws the doors. The pages
+  // behind them check the account themselves, so a stale note opens nothing.
+  var teamPages = function () {
+    if (store('pas-in') !== '1') return null;
+    var t = store('pas-team');
+    if (t) return t.split(',');
+    return store('pas-admin') === '1' ? ['*'] : null;   // a note from before step A1: every door, until the account is next read
+  };
+  var adminNav = function (pages) {
+    var on = !!(pages && pages.length);
     var nav = document.querySelector('#site-nav'), old = document.getElementById('admin-menu'), html = document.documentElement;
     html.className = html.className.replace(/(^|\s)has-admin(?!\S)/g, '') + (on && nav ? ' has-admin' : '');   // the bar closes up a little to make room
     if (old && !on) { old.parentNode.removeChild(old); return null; }
@@ -1562,10 +1570,11 @@ document.addEventListener('click', function (e) {
     var brand = document.querySelector('a.brand'), root = brand ? brand.getAttribute('href').replace(/index\.html$/, '') : './';
     if (root === './') root = '';
     var m = document.createElement('details'), sm = document.createElement('summary'), ul = document.createElement('ul');
-    m.className = 'menu admin-menu' + (/\/edit\//.test(location.pathname) ? ' here' : ''); m.id = 'admin-menu';
+    m.className = 'menu admin-menu' + (/\/edit\//.test(location.pathname) ? ' here' : ''); m.id = 'admin-menu'; m.setAttribute('data-pages', pages.join(','));
     sm.textContent = 'Admin'; m.appendChild(sm);
     // every page the owner keeps the site with, in the order the admin home lists them
-    [['Admin home', 'edit/home/'], ['Needs you', 'edit/needs/'], ['Site numbers', 'edit/stats/'], ['Switches', 'edit/switches/'], ['Claims and changes', 'edit/claims/'], ['Families asking', 'edit/requests/'], ['The queue', 'edit/queue/'], ['What the autopilot merged', 'edit/autopilot/'], ['Edit the site’s wording', 'edit/'], ['The site’s emails', 'edit/emails/']].forEach(function (x) {
+    [['Admin home', 'edit/home/'], ['Needs you', 'edit/needs/'], ['Site numbers', 'edit/stats/'], ['Switches', 'edit/switches/'], ['Claims and changes', 'edit/claims/'], ['Families asking', 'edit/requests/'], ['The queue', 'edit/queue/'], ['What the autopilot merged', 'edit/autopilot/'], ['Edit the site’s wording', 'edit/'], ['The site’s emails', 'edit/emails/'], ['People', 'edit/people/']].forEach(function (x) {
+      if (pages.indexOf('*') < 0 && pages.indexOf(x[1]) < 0) return;   // a page this account can't open
       var li = document.createElement('li'), a = document.createElement('a');
       a.textContent = x[0]; a.href = root + x[1];
       if (location.pathname.replace(/index\.html$/, '').slice(-x[1].length - 1) === '/' + x[1]) a.setAttribute('aria-current', 'page');
@@ -1576,7 +1585,7 @@ document.addEventListener('click', function (e) {
     if (before) nav.insertBefore(m, before); else nav.appendChild(m);
     return m;
   };
-  adminNav(store('pas-admin') === '1' && store('pas-in') === '1');
+  adminNav(teamPages());
   // A program manager's menu button is about their listing: premium while a listing they hold isn't, their listings
   // once every one is. A manager who is also a parent (kids named, or plans kept: "pas-parent") keeps Parent Portal and
   // Kids' Playground, and the listings get a link of their own beside My Profile. The device learns the role, the premium
@@ -1650,8 +1659,12 @@ document.addEventListener('click', function (e) {
   };
   menus.forEach(wireMenu);
   // an admin who signs in or out on this page gets or loses the Admin group without a reload
-  window.pasAdminNav = function (on) {
-    var had = document.getElementById('admin-menu'), m = adminNav(!!on);
+  window.pasAdminNav = function (pages) {
+    var had = document.getElementById('admin-menu'), on = !!(pages && pages.length);
+    if (had && on && had.getAttribute('data-pages') !== pages.join(',')) {   // the account's pages changed: draw it again
+      had.parentNode.removeChild(had); menus = menus.filter(function (x) { return x !== had; }); had = null;
+    }
+    var m = adminNav(on ? pages : null);
     if (on && m && !had) { menus.push(m); wireMenu(m); }
     if (!on && had) menus = menus.filter(function (x) { return x !== had; });
     fitNav();

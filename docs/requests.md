@@ -109,7 +109,8 @@ listing" in `docs/program-managers.md`):
 
 ### Asks at listings nobody has claimed
 
-`/edit/requests/` (`editRequestsPhp()` in `build.mjs`), beside `/edit/stats/` and behind the same sign-in: every listing
+`/edit/requests/` (`editRequestsPhp()` in `build.mjs`), beside `/edit/stats/` and behind the same sign-in (it opens with
+the `listings` permission, or `decide`, which includes it; see "Site admins" in `docs/setup.md`): every listing
 with open asks, claimed or not, newest first, by school, with the program's public contact address from the data and,
 for an unclaimed one, a "Copy for the outreach sheet" button that copies one line ("3 families at Nebinger have asked
 whether you pick up there"). Nobody who asked is named. It sends nothing. The morning summary's "Waiting for you" gains a

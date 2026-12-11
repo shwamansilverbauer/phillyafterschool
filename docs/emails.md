@@ -5,8 +5,8 @@
 Headlines, intros, section text, form labels and footer text can be edited on the site itself, and published from
 there.
 
-1. Sign in to your account on the site with a site admin's or an editor's address, open `/edit/`, and choose "Start
-   editing". The page isn't linked from anywhere and is hidden from search engines. An account's sign-in lasts until
+1. Sign in to your account on the site with an owner's address or that of someone on the team with `wording` (see
+   "Site admins"), open `/edit/`, and choose "Start editing". The page isn't linked from anywhere and is hidden from search engines. An account's sign-in lasts until
    the device goes 14 days without a visit (90 days at most), and edits can only be published or sent while signed in.
 2. Click any outlined text on any page and type. To take a sentence off the page, click it and choose "Remove this
    sentence" in the bar; it shows struck through until it is published. Edits are kept in that browser only.
@@ -31,10 +31,13 @@ there.
    link per note (`<page>#note=<id>`): opening such a link while signed in to the site as that editor turns editing
    on and lands on the sentence. Notes live in the accounts database (`copy_notes`), never in the repository, and
    are only readable behind the edit sign-in; at most 10 note emails an hour.
-7. Editors. A site admin (an account on `admins`) can let someone in by the address they sign in to the site with,
-   on `/edit/` under "Editors" (the `editors` table; at most 10). That account then opens every page behind the edit
-   sign-in, is named as "for" in notes, and gets the note emails. Removing them closes the pages
-   to that account again. Admins alone add or remove editors and delete notes; an editor marks notes done.
+7. Who can edit. An owner (an account on `admins`) puts people on the team on People (`/edit/people/`, the `editors`
+   table; at most 25; see "Site admins"), with a preset and ticks. Editing and publishing the wording, and the notes,
+   need `wording`: `edit/send.php` refuses an account without it (403), and `/edit/` sends it to the admin home. Only
+   people with `wording` are named as "for" in notes and get the note emails. Taking someone off the team closes the
+   pages to that account on its next request. Owners alone change who is on the team (the `/edit/` box that did this is
+   now a link to People; `editor_add` and `editor_drop` still work for owners, with the Editor preset) and delete notes;
+   anyone with `wording` marks notes done.
 
 Publishing needs one thing on the host: a file named `phillyafterschool-github.key` next to the public folder (the
 same place as `phillyafterschool-postmark.key`) holding a fine-grained GitHub token for this one repository with
@@ -90,6 +93,12 @@ from the claims page)": the claim approved; the claim declined or taken away, wi
 already manages it, or the owner's own words, all of it required before a decline goes through); the listing given
 by hand; a proposed change published or not made; and a listing made premium. Their sentences go through
 `emailCopy()` (`claimWords()` in `build.mjs`); the Needs-you page's Decline offers the same reasons.
+
+People (`/edit/people/`, step A1) sends two plain emails by the site's own mailer, written in
+`src/server/edit-people.php` the way the API's are (`/*EMAIL …*/` marks and `__T("…")`, read by `phpCopy()` into
+`PAGE_EMAILS` and listed after the server's): "You're on the team", to someone an owner adds (that they were added, by
+whom, and which pages they can open, with a link to the admin home), and "Someone added to the team, changed or
+removed", to each owner after every add, change and removal.
 
 One email the site words but doesn't send itself is there too: "Your school is here", the one to people who asked
 for a school once it has a page. Its heading, intro and reason line, and the item's title, text and button, go
