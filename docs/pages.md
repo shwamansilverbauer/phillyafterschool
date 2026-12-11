@@ -302,8 +302,10 @@ list. A new neighborhood name anywhere in the data creates its page; spell names
 
 The header has two groups that open (Programs, whose first item is `/all-programs/`, the page that sorts every
 listing by kind, and Schedule Builder, whose first is `/schedules/`, the page that introduces all the planners),
-then, for someone signed out, Account Features (see below), then Suggestion Box and About as plain links, and the
-account button (the "Help the site keep going" button before accounts).
+then, for someone signed out, Account Features (see below), then Sponsored (while the Sponsored page's switch is on;
+see "The Sponsored page" in `docs/program-managers.md`), Suggestion Box and About as plain links, and the account
+button (the "Help the site keep going" button before accounts). Sponsored is left out of the quiet pages' menu and
+footer (the account, the profile, Kids' Playground, the edit pages).
 The groups are defined in `layout()` in `build.mjs` as a list of labels, a top link and items. Each is a
 `<details>` element, so it opens without scripts. On a wide screen with a mouse (`hover: hover`, from 1100px) the
 script opens a group on hover or keyboard focus and makes its label the link to the top page (`data-top`), so the
@@ -314,12 +316,13 @@ neighborhood, type and day-of-week pages live in the footer. The header is the f
 with the strip above it in royal blue, #0F4D90) with white type, the yellow for what is current or pressed, and the logo
 (`src/static/logo.png`, the PHILLY / AFTER SCHOOL bulb, served as `/logo.png`) on the left; from 1100px wide the menu sits on the right on the same line; below that a Menu button
 opens a white panel where each group is a big row that opens on a tap (only the group the current page is in starts
-open), then Suggestion Box, About and the button, so a phone sees five lines rather than every link at once.
+open), then Sponsored (while it is on), Suggestion Box, About and the button, so a phone sees five or six lines
+rather than every link at once.
 
 The footer (`.foot`) is the sitemap, kept short: the wordmark (`src/static/logo-text.png`, the logo without the
 bulb; the pictures the planners make carry the same wordmark on a navy tab at their top left, `drawMark()` in
 `site.js`), one line and the "Help the site keep going" button, then
-four columns: Programs (the four kinds, Sign-up Dates when it is on, then By School, By Neighborhood, By Type, By Day of Week), Schedule Builder
+four columns: Programs (the four kinds, Sponsored and Sign-up Dates when they are on, then By School, By Neighborhood, By Type, By Day of Week), Schedule Builder
 (the three planners, My Calendar, Reminders by Email, My Profile), Account Features (Calendar & Sharing, Parent
 Portal, Kids' Playground, and "Create a free account" for someone signed out) and About (The Story, Suggestion Box,
 Write a Review, For Program Managers, Contact, Privacy, Terms of Use), then the fine print with the two credit lines

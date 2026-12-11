@@ -235,7 +235,7 @@ test('the Sponsored page: paid premium comes with a labeled tile, camps from Jan
     includes(site.read('index.html'), 'href="sponsored/"');
     excludes(site.read('sitemap.xml'), '/sponsored/');
     includes(site.read('premium/index.html'), 'And a tile on the Sponsored page.');
-    excludes(site.read('summer-camps/index.html').split('<footer')[0], 'Sponsored', 'nothing paid on the camps list');
+    const campsMain = site.read('summer-camps/index.html'); excludes(campsMain.slice(campsMain.indexOf('<main'), campsMain.indexOf('</main>')), 'Sponsored', 'nothing paid on the camps list (the menu and the footer link to the page)');
     // A camp whose premium is paid through Stripe has a tile in camp season, and its email says so.
     const c1 = camp(site, 0), k1 = 'c:' + c1.id, m1 = someone('sp-camp');
     await paidPremium(site, k1, m1);
@@ -323,8 +323,9 @@ test('the Sponsored page with its switch off: no page, no footer link, nothing o
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pas-sponsored-'));
   try {
     for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
-    const sw = JSON.parse(fs.readFileSync(path.join(work, 'data/switches.json'), 'utf8'));
-    eq(sw.sponsored, false, 'the switch is off in the repository');
+    // Off in this copy, whatever the repository says (the owner turns it on at /edit/switches/).
+    const swFile = path.join(work, 'data/switches.json');
+    fs.writeFileSync(swFile, JSON.stringify({ ...JSON.parse(fs.readFileSync(swFile, 'utf8')), sponsored: false }, null, 2));
     const r = spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
     eq(r.status, 0, (r.stdout || '') + (r.stderr || ''));
     ok(!fs.existsSync(path.join(work, 'dist/sponsored/index.html')), 'no page');

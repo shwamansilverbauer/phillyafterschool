@@ -28,8 +28,8 @@ const SWITCHES = [
     off: 'New accounts skip that screen. Nothing else changes.',
     cost: 'Nothing.' },
   { id: 'sponsored', key: 'sponsored', name: 'The Sponsored page', part: 'Step P7',
-    on: 'The /sponsored/ page: a labeled tile for each listing whose premium is paid through Stripe, in a new order on every visit. Camps from January 1 to April 30, after-school programs the rest of the year. Each premium listing’s tools get a Sponsored tile tab: its line, its tile, and how often it was seen and opened. Nothing paid shows anywhere else.',
-    off: 'No page, no footer link and no tab. Premium is the same either way.',
+    on: 'The /sponsored/ page, linked from the menu bar and the footer: a labeled tile for each listing whose premium is paid through Stripe, in a new order on every visit. Camps from January 1 to April 30, after-school programs the rest of the year. Each premium listing’s tools get a Sponsored tile tab: its line, its tile, and how often it was seen and opened. Nothing paid shows anywhere else.',
+    off: 'No page, no menu or footer link, and no tab. Premium is the same either way.',
     cost: 'Nothing.' },
   { id: 'signupDates', key: 'signupDates', name: 'The sign-up calendar', part: 'Phase 14, Part 2',
     on: 'The /sign-up-dates/ page with every date ahead (starting from a parent’s school, with “On my plans”), the kind beside each date on listings, and the date emails worded by kind (“Tomorrow: last day for the early price at …”).',
@@ -769,7 +769,8 @@ function layout({ title, description, pathName, depth, current, hero, body, scri
   if (description.length > 158) description = description.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '') + '…';
   // The menu: Programs and Schedule Builder, each a <details> group (so it works without scripts) whose first item is
   // the whole list; on a wide screen the script opens a group on hover and sends the label itself to that list, and the
-  // first item is hidden there. Then Suggestion Box and About as plain links, and the account button.
+  // first item is hidden there. Then Sponsored (while its switch is on), Suggestion Box and About as plain links, and the
+  // account button.
   // the Kids' Playground button's little bulb, drawn like the bulbs on Kids' Playground
   const navHref = to => { const p = to.split(/[#?]/)[0]; return link(p, depth) + to.slice(p.length); };   // a link may carry ?kind= or #part
   const menus = [
@@ -784,7 +785,11 @@ function layout({ title, description, pathName, depth, current, hero, body, scri
     const here = items.some(([to]) => !to.includes('#') && pathName.startsWith(to));
     return `<details class="menu${cls ? ' ' + cls : ''}${here ? ' here' : ''}" data-top="${navHref(top)}"><summary>${label}</summary><ul>${items.map(([to, text]) => `<li${to === top ? ' class="menu-all"' : ''}><a href="${navHref(to)}"${to === pathName ? ' aria-current="page"' : ''}>${text}</a></li>`).join('')}</ul></details>`;
   };
-  const nav = menus.map(group).join('') + (featMenu ? group(featMenu) : '') + `${GROUPS && !PREVIEW ? '<a class="nav-app" href="#getapp" data-getapp>Get the app</a>' : ''}<a class="nav-more" href="${link('suggest/', depth)}"${pathName.startsWith('suggest/') || pathName.startsWith('ideas/') || pathName.startsWith('schools/request/') ? ' aria-current="page"' : ''}>Suggestion Box</a><a class="nav-more" href="${link('about/', depth)}"${pathName === 'about/' ? ' aria-current="page"' : ''}>About</a>${GROUPS
+  // The Sponsored page (step P7), while its switch is on: a plain link in the bar, first after the menus, so the listings
+  // that pay for a tile are a tap away from any page, not only from the footer. Not on the quiet pages (the account,
+  // the profile, Kids' Playground, the edit pages): nothing paid is pointed to from a child's screen or a private one.
+  const sponsoredLink = SPONSORED && !quiet ? `<a class="nav-sp" href="${link(sponsoredPath, depth)}"${pathName === sponsoredPath ? ' aria-current="page"' : ''}>Sponsored</a>` : '';
+  const nav = menus.map(group).join('') + (featMenu ? group(featMenu) : '') + sponsoredLink + `${GROUPS && !PREVIEW ? '<a class="nav-app" href="#getapp" data-getapp>Get the app</a>' : ''}<a class="nav-more" href="${link('suggest/', depth)}"${pathName.startsWith('suggest/') || pathName.startsWith('ideas/') || pathName.startsWith('schools/request/') ? ' aria-current="page"' : ''}>Suggestion Box</a><a class="nav-more" href="${link('about/', depth)}"${pathName === 'about/' ? ' aria-current="page"' : ''}>About</a>${GROUPS
     ? `<a class="when-in nav-acct" href="${link('profile/', depth)}"${pathName === 'profile/' ? ' aria-current="page"' : ''}>My Profile</a><a class="nav-cta when-out" href="${link('register/', depth)}${next ? '?next=' + next : ''}">Create a free account</a><a class="nav-cta when-in" href="${link('account/', depth)}"${pathName === 'account/' ? ' aria-current="page"' : ''}${NEWS.length ? ` data-news="${NEWS[0].date}"` : ''}${PM_LISTED ? ' data-pm="1"' : ''}>Parent Portal<span class="news-dot" hidden><span class="vh"> (something new)</span></span></a>${KIDS ? `<a class="when-in nav-kc" href="${link(kidsPath, depth)}"${pathName === kidsPath ? ' aria-current="page"' : ''}>${KC_BULB}<span class="vh">Kids’ </span>Playground</a>` : ''}`
     : `<a class="nav-cta" href="${link('support/', depth)}"${current === 'support/' ? ' aria-current="page"' : ''}>Help the site keep going</a>`}`;
   const head = `${first}${fragment || quiet ? '' : roleHead + gtmHead + '\n' + klaviyoHead}<title>${esc(fullTitle)}</title>
@@ -853,7 +858,7 @@ ${body}
         ${programs.some(p => p.weekend) ? `<li><a href="${link('weekends/', depth)}">${T(`Weekend Activities`)}</a></li>` : ''}
         ${daysOff ? `<li><a href="${link(dayCampsPath, depth)}">${T(`Day Camps`)}</a></li>` : ''}
         ${summerCamps.length ? `<li><a href="${link('summer-camps/', depth)}">${T(`Summer Camps`)}</a></li>` : ''}
-        ${SPONSORED ? `<li><a href="${link(sponsoredPath, depth)}">${T(`Sponsored`)}</a></li>` : ''}
+        ${SPONSORED && !quiet ? `<li><a href="${link(sponsoredPath, depth)}">${T(`Sponsored`)}</a></li>` : ''}
         ${SIGNUP_DATES ? `<li><a href="${link(datesPath, depth)}">${T(`Sign-up Dates`)}</a></li>` : ''}
         <li><a href="${link('schools/', depth)}">${T(`By School`)}</a></li>
         <li><a href="${link('neighborhoods/', depth)}">${T(`By Neighborhood`)}</a></li>
@@ -7534,7 +7539,7 @@ ${todo.length ? `<section class="section">
 // the year. The page is built empty: site.js asks the accounts service (GET sponsored) for the season and its tiles,
 // each drawn from the listing's own facts plus the line its manager wrote once it is approved, shows the season's
 // heading, and puts the tiles in a new order every visit. Every tile says "Sponsored" and opens the listing on this
-// site. Kept out of search engines and the sitemap; linked from the footer while it is on.
+// site. Kept out of search engines and the sitemap; linked from the header bar and the footer while it is on.
 const sponsoredPath = 'sponsored/';
 function sponsoredPage() {
   const D = 1;
