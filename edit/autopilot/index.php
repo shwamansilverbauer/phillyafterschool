@@ -612,7 +612,7 @@ function ap_emailed(PDO $db, array $row): array {
 // $mode: the autopilot's switch. While it is "on", a manager's item no run has held is with the runs (it publishes when
 // one passes it), so only held ones are here; a claim whose code was sent and is still good waits for the claimant.
 function needs_held(?PDO $db, string $mode = ''): array {
-  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'queue' => array(), 'mail' => array());
+  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'payments' => array(), 'queue' => array(), 'mail' => array());
   if ($db === null) return $out;
   $rows = function ($sql) use ($db) { try { return $db->query($sql)->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { return array(); } };
   try {
@@ -629,6 +629,9 @@ function needs_held(?PDO $db, string $mode = ''): array {
   $out['extras'] = $rows("SELECT e.*, u.email, u.first, u.last FROM extras e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status = 'new' AND c.status = 'ok' ORDER BY e.id DESC");
   if ($mode === 'on') foreach (array('photos', 'extras') as $k) $out[$k] = array_values(array_filter($out[$k], function ($x) use ($k) { return (isset($x['hold']) && (string) $x['hold'] !== '') || ($k === 'extras' && in_array((string) $x['kind'], array('social', 'posts'), true)); }));   // social links and posts aren't rated by a run: one still waiting was sent while the autopilot was off
   $out['premium'] = $rows("SELECT a.claim_id, a.plan, a.created, c.listing, u.email, u.first, u.last FROM premium_asks a JOIN claims c ON c.id = a.claim_id JOIN users u ON u.id = c.user_id WHERE c.status = 'ok' AND NOT EXISTS (SELECT 1 FROM premium p WHERE p.listing = c.listing) ORDER BY a.created DESC");
+  // A payment through Stripe the site couldn't act on by itself (step P7): it names no listing, nobody holds the listing's
+  // claim, or every sponsored place was taken. Stripe's ids and the amount only.
+  $out['payments'] = $rows("SELECT * FROM stripe_events WHERE state = 'held' ORDER BY created DESC LIMIT 60");
   // An email a run held is shown with the mail (below), with its message and a draft, not here.
   // A review a run held is shown with the reviews (above), with its words, not here.
   $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v') ORDER BY decided DESC");
@@ -638,10 +641,10 @@ function needs_held(?PDO $db, string $mode = ''): array {
 }
 function needs_count(array $held, array $prs): int { $n = count($prs); foreach ($held as $list) $n += count($list); return $n; }
 // What one person on the team is shown of that (step A1): only the blocks their permissions cover. Claims, photos,
-// words, premium sign-ups and held queue items are for Decide; reviews, run pull requests, the shadow report and the
+// words, premium sign-ups, held payments and held queue items are for Decide; reviews, run pull requests, the shadow report and the
 // spot-check for Decide or Publish; mail for Mail. Gives array($held, $prs) with the rest left empty.
 function needs_for(array $held, array $prs, bool $decide, bool $publish, bool $mail): array {
-  if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'queue') as $k) $held[$k] = array();
+  if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'payments', 'queue') as $k) $held[$k] = array();
   if (!$decide && !$publish) { $held['reviews'] = array(); $prs = array(); }
   if (!$mail) $held['mail'] = array();
   return array($held, $prs);
@@ -738,7 +741,7 @@ $why = $db !== null ? ap_meta($db, 'ap_why') : '';
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=e9d7066e">
+<link rel="stylesheet" href="../../assets/site.css?v=f3d085e5">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
@@ -806,6 +809,7 @@ $why = $db !== null ? ap_meta($db, 'ap_why') : '';
         <li><a href="../../weekends/"><span data-copy="132b22fd26">Weekend Activities</span></a></li>
         <li><a href="../../day-camps/"><span data-copy="1800517f7a">Day Camps</span></a></li>
         <li><a href="../../summer-camps/"><span data-copy="3b97ddc88a">Summer Camps</span></a></li>
+        
         <li><a href="../../sign-up-dates/"><span data-copy="46da0406dd">Sign-up Dates</span></a></li>
         <li><a href="../../schools/"><span data-copy="808e60f599">By School</span></a></li>
         <li><a href="../../neighborhoods/"><span data-copy="61da7e6243">By Neighborhood</span></a></li>
@@ -880,7 +884,7 @@ $why = $db !== null ? ap_meta($db, 'ap_why') : '';
   <p class="hint"><span data-copy="632056cf5c">It’s this same site, kept like an app: free, nothing from an app store, and it opens right to your plans.</span></p>
   <button type="button" class="btn primary" data-dialog-close><span data-copy="5b8027fa0e">Got it</span></button>
 </div></dialog>
-<script src="../../assets/site.js?v=88d5de02" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=4709afcb" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 
 </body>
 </html>

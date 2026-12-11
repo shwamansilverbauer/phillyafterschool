@@ -794,7 +794,7 @@ const CONTENT_RULES = array(
   'words' => 'It uses a word on the site’s private list.',
   'other' => 'The run held it for your decision.',
 );
-const CONTENT_KINDS = array('words', 'offer', 'pin');   // what a run rates among the extras; social links and Instagram posts publish on their own checks
+const CONTENT_KINDS = array('words', 'offer', 'pin', 'sponsor');   // what a run rates among the extras ("sponsor": a camp's line on its sponsored tile, rated like an offer line); social links and Instagram posts publish on their own checks
 const CONTENT_A_RUN = 40;                              // items of each sort (reviews, extras, photos) put in the queue at once
 const PHOTO_LOOK_WINDOW = 21600;                       // a photo's link changes every six hours and works for 24 to 30
 
@@ -961,7 +961,7 @@ function queue_content(?PDO $db, string $secret, string $site, array $names, int
   if ($db === null) return $out;
   $name = function ($k) use ($names) { return isset($names[$k]) ? (string) $names[$k] : (string) $k; };
   try {
-    $st = $db->prepare("SELECT e.id, e.listing, e.kind, e.body, e.until, e.created FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND e.rated = 0 AND c.status = 'ok' AND e.kind IN ('words', 'offer', 'pin') ORDER BY e.id LIMIT " . CONTENT_A_RUN);
+    $st = $db->prepare("SELECT e.id, e.listing, e.kind, e.body, e.until, e.created FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND e.rated = 0 AND c.status = 'ok' AND e.kind IN ('words', 'offer', 'pin', 'sponsor') ORDER BY e.id LIMIT " . CONTENT_A_RUN);
     $st->execute();
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $x) {
       $text = (string) $x['body'];
@@ -1159,7 +1159,7 @@ function told_line($r) {
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=e9d7066e">
+<link rel="stylesheet" href="../../assets/site.css?v=f3d085e5">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
@@ -1268,6 +1268,7 @@ function told_line($r) {
         <li><a href="../../weekends/"><span data-copy="132b22fd26">Weekend Activities</span></a></li>
         <li><a href="../../day-camps/"><span data-copy="1800517f7a">Day Camps</span></a></li>
         <li><a href="../../summer-camps/"><span data-copy="3b97ddc88a">Summer Camps</span></a></li>
+        
         <li><a href="../../sign-up-dates/"><span data-copy="46da0406dd">Sign-up Dates</span></a></li>
         <li><a href="../../schools/"><span data-copy="808e60f599">By School</span></a></li>
         <li><a href="../../neighborhoods/"><span data-copy="61da7e6243">By Neighborhood</span></a></li>
@@ -1342,7 +1343,7 @@ function told_line($r) {
   <p class="hint"><span data-copy="632056cf5c">It’s this same site, kept like an app: free, nothing from an app store, and it opens right to your plans.</span></p>
   <button type="button" class="btn primary" data-dialog-close><span data-copy="5b8027fa0e">Got it</span></button>
 </div></dialog>
-<script src="../../assets/site.js?v=88d5de02" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=4709afcb" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 
 </body>
 </html>
