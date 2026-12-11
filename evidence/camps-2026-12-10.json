@@ -1,0 +1,22 @@
+{
+  "run": "camps-2026-12-10",
+  "items": [
+    {
+      "item": "camp:taller-puertorriqueno-camp",
+      "kind": "update",
+      "listing": "c:taller-puertorriqueno-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "check.look",
+          "old": "Dates, hours, age groups and the weekly rate are all in the body text of the Summer Camp page. Sign-up is a linked interest form.",
+          "new": "The Summer Camp page now says “Enrollment is Closed” and no longer shows dates, hours, ages or the weekly rate; look there for next summer’s details. Sign-up is a linked interest form when open.",
+          "source": "https://tallerpr.org/education/summer-camp/",
+          "quote": "Summer Camp Cultural Enrichment Program Enrollment is Closed",
+          "read": "2026-12-10",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
