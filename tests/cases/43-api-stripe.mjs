@@ -323,8 +323,9 @@ test('the Sponsored page with its switch off: no page, no footer link, nothing o
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pas-sponsored-'));
   try {
     for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
-    const sw = JSON.parse(fs.readFileSync(path.join(work, 'data/switches.json'), 'utf8'));
-    eq(sw.sponsored, false, 'the switch is off in the repository');
+    // Off in this copy, whatever the repository says (the owner turns it on at /edit/switches/).
+    const swFile = path.join(work, 'data/switches.json');
+    fs.writeFileSync(swFile, JSON.stringify({ ...JSON.parse(fs.readFileSync(swFile, 'utf8')), sponsored: false }, null, 2));
     const r = spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
     eq(r.status, 0, (r.stdout || '') + (r.stderr || ''));
     ok(!fs.existsSync(path.join(work, 'dist/sponsored/index.html')), 'no page');
