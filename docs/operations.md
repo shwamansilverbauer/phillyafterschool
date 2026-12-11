@@ -144,7 +144,7 @@ How it behaves (`mailerPhp()` in `build.mjs`, used by `groups-api.php` and by ea
 
 ## Payments through Stripe
 
-Step P7. Stripe tells the site when a premium payment or a sponsored camp tile is paid for, cancelled or fails, by
+Step P7. Stripe tells the site when a premium payment is paid for, cancelled or fails, by
 calling `https://phillyafterschool.org/stripe/hook.php`. What each event does is in "Paying, and what Stripe tells the
 site" in `docs/program-managers.md`. The site never calls Stripe and holds no Stripe API key.
 
@@ -160,14 +160,13 @@ To set it up (in Stripe's sandbox first, then again in live mode):
 3. In Stripe, Settings → Billing → Customer portal: turn on cancelling and updating the card, and copy the portal's
    login link (`https://billing.stripe.com/p/login/…`) into `"groups": { "premiumBilling": … }` in
    `site.config.json`.
-4. Put the Payment Links' ids in `"groups": { "stripeLinkIds": { "premium": [the monthly link's id, the yearly
-   link's id], "sponsor": [the sponsored link's id] } }`. Each id starts `plink_` and is on the link's own page in
-   Stripe's dashboard (Payment Links, open the link: the id is in the page's address). Only payments through these
-   links turn anything on; until they're set, every payment waits on the Needs-you page and the build prints a
-   `Note:`. Sandbox and live links have different ids.
-5. For the Sponsored camps page, make one one-time Payment Link at the season's price, put it in
-   `"groups": { "sponsorPay": … }` and its id under `"sponsor"` above, with `"sponsorSlots"` the number of places.
-   Then turn on `sponsored` on `/edit/switches/`.
+4. Put the two premium Payment Links' ids in `"groups": { "stripeLinkIds": { "premium": [the monthly link's id, the
+   yearly link's id] } }`. Each id starts `plink_` and is on the link's own page in Stripe's dashboard (Payment
+   Links, open the link: the id is in the page's address). Only payments through these links turn premium on; until
+   they're set, every payment waits on the Needs-you page and the build prints a `Note:`. Sandbox and live links have
+   different ids.
+5. Turn on `sponsored` on `/edit/switches/` when the Sponsored page should open. Its tiles come with premium paid
+   through Stripe, so there is nothing more to set up in Stripe for it.
 6. Use Stripe's "Send test event" on the endpoint: the answer `{"ok":true,"state":"ignored"}` (Stripe's sample
    checkout comes through no link of the site's) means the secret matches. A 503 means the key file isn't there; a 400 means the
    secret is wrong.

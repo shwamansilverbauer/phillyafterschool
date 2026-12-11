@@ -27,10 +27,10 @@ const SWITCHES = [
     on: 'After “Finish your account”, one screen asks a new account whether it wants its school’s dates by email, with nothing ticked, and offers the Sunday email.',
     off: 'New accounts skip that screen. Nothing else changes.',
     cost: 'Nothing.' },
-  { id: 'sponsored', key: 'sponsored', name: 'The Sponsored camps page', part: 'Step P7',
-    on: 'The /sponsored-camps/ page: a labeled tile for each camp that paid for a place this season (January to April 30), in a new order on every visit. A claimed camp can write its line, see its tile and pay for a place from its listing’s tools, and sees how often its tile was seen and opened. Nothing paid shows anywhere else.',
-    off: 'No page and no way to buy a place. Tiles already paid for are kept, and show again if you turn it on.',
-    cost: 'Nothing new. Stripe takes its fee from each payment.' },
+  { id: 'sponsored', key: 'sponsored', name: 'The Sponsored page', part: 'Step P7',
+    on: 'The /sponsored/ page: a labeled tile for each listing whose premium is paid through Stripe, in a new order on every visit. Camps from January 1 to April 30, after-school programs the rest of the year. Each premium listing’s tools get a Sponsored tile tab: its line, its tile, and how often it was seen and opened. Nothing paid shows anywhere else.',
+    off: 'No page, no footer link and no tab. Premium is the same either way.',
+    cost: 'Nothing.' },
   { id: 'signupDates', key: 'signupDates', name: 'The sign-up calendar', part: 'Phase 14, Part 2',
     on: 'The /sign-up-dates/ page with every date ahead (starting from a parent’s school, with “On my plans”), the kind beside each date on listings, and the date emails worded by kind (“Tomorrow: last day for the early price at …”).',
     off: 'No page and no link to it, no label beside a date, and the emails read as they did before. The kinds stay in the data.',
@@ -853,7 +853,7 @@ ${body}
         ${programs.some(p => p.weekend) ? `<li><a href="${link('weekends/', depth)}">${T(`Weekend Activities`)}</a></li>` : ''}
         ${daysOff ? `<li><a href="${link(dayCampsPath, depth)}">${T(`Day Camps`)}</a></li>` : ''}
         ${summerCamps.length ? `<li><a href="${link('summer-camps/', depth)}">${T(`Summer Camps`)}</a></li>` : ''}
-        ${SPONSORED ? `<li><a href="${link(sponsoredPath, depth)}">${T(`Sponsored Camps`)}</a></li>` : ''}
+        ${SPONSORED ? `<li><a href="${link(sponsoredPath, depth)}">${T(`Sponsored`)}</a></li>` : ''}
         ${SIGNUP_DATES ? `<li><a href="${link(datesPath, depth)}">${T(`Sign-up Dates`)}</a></li>` : ''}
         <li><a href="${link('schools/', depth)}">${T(`By School`)}</a></li>
         <li><a href="${link('neighborhoods/', depth)}">${T(`By Neighborhood`)}</a></li>
@@ -3671,27 +3671,24 @@ const PM_PAY = (() => {
 })();
 // Payments through Stripe (step P7; docs/program-managers.md, "Paying, and what Stripe tells the site"). Under "groups":
 // "premiumBilling" is Stripe's no-code customer portal link (https://billing.stripe.com/p/login/…), shown as "Manage
-// billing" to a manager whose premium is paid through Stripe; "sponsorPay" is the one-time Payment Link for a place on
-// the Sponsored camps page, and "sponsorSlots" how many places a season has (12 unless set). The page itself is the
-// "sponsored" switch. "stripeLinkIds" names which Payment Links count: { "premium": ["plink_…", "plink_…"] (the
-// monthly and yearly links), "sponsor": ["plink_…"] }, each id from the link's own page in Stripe's dashboard. A
-// payment through any other link of the account (the Support page's, say) never turns anything on, even when it
-// carries a listing's key. Links and their ids are public: no Stripe key is ever in this repository.
+// billing" to a manager whose premium is paid through Stripe. "stripeLinkIds" names which Payment Links count:
+// { "premium": ["plink_…", "plink_…"] } (the monthly and yearly links), each id from the link's own page in Stripe's
+// dashboard. A payment through any other link of the account (the Support page's, say) never turns anything on, even
+// when it carries a listing's key. The Sponsored page is the "sponsored" switch; its tiles come with premium paid
+// through Stripe. Links and their ids are public: no Stripe key is ever in this repository.
 const STRIPE_CONF = (() => {
   const g = cfg.groups || {};
-  const billing = g.premiumBilling || '', pay = g.sponsorPay || '', slots = g.sponsorSlots === undefined ? 12 : g.sponsorSlots;
+  const billing = g.premiumBilling || '';
   const ids = g.stripeLinkIds || {}, idList = k => [].concat(ids[k] === undefined ? [] : ids[k]);
   const bad = [];
   if (billing && !/^https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9_]{4,80}$/.test(billing)) bad.push('groups.premiumBilling must be Stripe’s customer portal link, starting https://billing.stripe.com/p/login/');
-  if (pay && !/^https:\/\/(buy|book)\.stripe\.com\/[A-Za-z0-9_\/-]{6,120}$/.test(pay)) bad.push('groups.sponsorPay must be a Stripe Payment Link, starting https://buy.stripe.com/');
-  if (!Number.isInteger(slots) || slots < 0 || slots > 100) bad.push('groups.sponsorSlots must be a whole number from 0 to 100');
-  if (typeof ids !== 'object' || Array.isArray(ids) || Object.keys(ids).some(k => k !== 'premium' && k !== 'sponsor')) bad.push('groups.stripeLinkIds takes "premium" and "sponsor", each a list of Payment Link ids');
-  else for (const k of ['premium', 'sponsor']) if (idList(k).some(x => typeof x !== 'string' || !/^plink_[A-Za-z0-9]{8,80}$/.test(x))) bad.push(`groups.stripeLinkIds.${k} must be Payment Link ids, each starting plink_`);
+  if (typeof ids !== 'object' || Array.isArray(ids) || Object.keys(ids).some(k => k !== 'premium')) bad.push('groups.stripeLinkIds takes "premium", a list of Payment Link ids');
+  else if (idList('premium').some(x => typeof x !== 'string' || !/^plink_[A-Za-z0-9]{8,80}$/.test(x))) bad.push('groups.stripeLinkIds.premium must be Payment Link ids, each starting plink_');
+  for (const k of ['sponsorPay', 'sponsorSlots']) if (g[k] !== undefined) bad.push(`groups.${k} is gone: a tile on the Sponsored page comes with premium now`);
   if (bad.length) { console.error('\nsite.config.json: ' + bad.join('; ') + '\n'); process.exit(1); }
-  const links = { premium: idList('premium'), sponsor: idList('sponsor') };
+  const links = { premium: idList('premium') };
   if (PM_PAY && !links.premium.length) console.log('Note: groups.premiumPay is set but groups.stripeLinkIds.premium is empty, so every premium payment waits on the Needs-you page instead of turning premium on. Add the two Payment Links’ ids (plink_…).');
-  if (pay && !links.sponsor.length) console.log('Note: groups.sponsorPay is set but groups.stripeLinkIds.sponsor is empty, so every sponsored tile payment waits on the Needs-you page. Add the Payment Link’s id (plink_…).');
-  return { billing, pay, slots, links, sponsored: !!GROUPS && !PREVIEW && g.sponsored === true };
+  return { billing, links, sponsored: !!GROUPS && !PREVIEW && g.sponsored === true };
 })();
 const SPONSORED = STRIPE_CONF.sponsored;
 // Every planner (the week, the days off, the summer, the calendar) needs a free account. Signed out, a short ask stands
@@ -4010,10 +4007,18 @@ const asksFor = p => [
   ...(p.asks || []).map(a => ({ id: a.id, q: a.question })),
   ...staleTold(p).map(t => ({ id: 'told-' + t.on, q: `On ${longDate(t.on)} you told us: “${t.says}” Is that still right? If anything has changed, reply to this email or propose a change from your listing’s tools, and the listing will be updated.` })),
 ];
+// What a program's tile on the Sponsored page shows (step P7), from its own listing: its name, grades, where it runs or
+// picks up from, its first neighborhood, and its page on this site.
+const programTile = p => {
+  const at = rel => schools.filter(x => p.schools[x.id]?.relation === rel).map(x => x.shortName);
+  const on = at('onsite'), up = at('pickup');
+  const w = on.length === 1 && !up.length ? `At ${on[0]}` : up.length === 1 && !on.length ? `Picks up from ${up[0]}` : on.length + up.length > 1 ? `${on.length + up.length} schools` : '';
+  return { n: fullName(p), a: p._grades ? `Grades ${gradeText(p)}` : '', w, h: programHoods(p)[0] || '', u: programPath(p) };
+};
 const claimListings = () => Object.fromEntries([
   ...testListings.map(p => ['p:' + p.id, { n: p.name, d: p.claimDomain, m: 'match', h: 1, f: listingFields(p), ...(p.price === 'free' ? { fr: 1 } : {}), ...(p.notPosted ? { np: p.notPosted } : {}) }]),
-  ...programs.map(p => ['p:' + p.id, { n: fullName(p), d: baseDomain(p.website), m: claimMode(baseDomain(p.website), !!p.clubs), ...(p.price === 'free' ? { fr: 1 } : {}), ...(reviewsFor(p.id).length ? { r: reviewsFor(p.id).length } : {}), ...(upcomingDates(p).length ? { u: 1 } : {}), ...(asksFor(p).length ? { a: asksFor(p) } : {}), ...(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(p.email || '') ? { e: p.email } : {}), ...(p.notPosted ? { np: p.notPosted } : {}), f: listingFields(p) }]),   // r:published reviews, u: a sign-up date still to come (for the emails to its managers), e: the address its website publishes (for a claim by code)
-  // fr: free for families (premium at no charge, step P7); t: what the camp's tile on the Sponsored camps page shows
+  ...programs.map(p => ['p:' + p.id, { n: fullName(p), d: baseDomain(p.website), m: claimMode(baseDomain(p.website), !!p.clubs), ...(p.price === 'free' ? { fr: 1 } : {}), ...(reviewsFor(p.id).length ? { r: reviewsFor(p.id).length } : {}), ...(upcomingDates(p).length ? { u: 1 } : {}), ...(asksFor(p).length ? { a: asksFor(p) } : {}), ...(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(p.email || '') ? { e: p.email } : {}), ...(p.notPosted ? { np: p.notPosted } : {}), f: listingFields(p), t: programTile(p) }]),   // r:published reviews, u: a sign-up date still to come (for the emails to its managers), e: the address its website publishes (for a claim by code)
+  // fr: free for families (premium at no charge, step P7); t: what the listing's tile on the Sponsored page shows
   ...summerCamps.map(c => ['c:' + c.id, { n: c.name + ' (summer camp)', d: baseDomain(c.website), m: claimMode(baseDomain(c.website)), ...(c.price === 'free' ? { fr: 1 } : {}),
     t: { n: c.name, a: campAges(c), w: campWeeksShort(c), h: (c.neighborhoods || [])[0] || '', u: campLink(c, 0) } }]),
 ]);
@@ -4549,7 +4554,8 @@ ${pageNav(jumpNav(), `<a class="btn primary pagenav-go" href="#signup">${T(`Sign
     <h2>${T(`What premium adds`)}</h2>
     <div class="pm-gets">
 ${gets.map(([k, h, p], i) => `      <div class="pm-get"><span class="pm-get-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="${ICON[k]}"/></svg></span><i class="demo-n" aria-hidden="true">${i + 1}</i><h3>${h}</h3><p>${p}</p></div>`).join('\n')}
-    </div>
+    </div>${SPONSORED ? `
+    <p class="pm-sponsored"><b>${T(`And a tile on the Sponsored page.`)}</b> ${T(`Paid premium comes with a tile, labeled Sponsored, on one page families visit to find what they don’t know yet: camps from January to April 30, after-school programs the rest of the year. The tiles come in a new order on every visit, and nothing paid changes any other list.`)} <a href="${link(sponsoredPath, D)}">${T(`See the Sponsored page`)}</a></p>` : ''}
   </section>
   <section class="section" id="see" data-jump-to="See it">
     <h2>${T(`See it on a listing`)}</h2>
@@ -4697,10 +4703,10 @@ ${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links wa
   <?php foreach ($claims as $c) { ?><tr><th scope="row">${e('$name($c["listing"])')}</th><?php if ($decide) { ?><td>${e('$c["first"] . " " . $c["last"]')}<br><span class="hint">${e('$c["email"]')}<?php if (isset($c["domain"]) && $c["domain"] === 'by hand') { ?> · given by hand<?php } ?></span></td><?php } ?><td>${e('$day($c["created"])')}<?php if (!$decide && isset($c["domain"]) && $c["domain"] === 'by hand') { ?><br><span class="hint">given by hand</span><?php } ?></td>${GROUPS.premium !== 'off' ? `<td><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><br><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><br><span class="hint">since ${e('$day($premium[$c["listing"]])')}<?php if (isset($paid[$c["listing"]])) { ?> · ${e('$paid[$c["listing"]]')}<?php } ?></span><?php if ($decide) { ?>${form('$c["id"]', act('premium_off', 'Turn off'))}<?php } ?><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><br><span class="hint">${e('$day($asks[(int) $c["id"]]["created"])')}</span><?php } elseif (!$decide) { ?>Not premium<?php } ?><?php if ($decide) { ?>${form('$c["id"]', act('premium_on', 'Make it premium'))}<?php } ?><?php } ?></td>` : ''}<?php if ($decide) { ?><td>${declineForm('$c["id"]', 'claim_remove', 'Take the claim away')}</td><?php } ?></tr><?php } ?>
   </tbody></table></div>
   <?php } ?>
-  <?php if ($tiles) { ?><h2 id="tiles">Sponsored tiles this season (<?php echo count($tiles); ?>)</h2>
-  <p class="hint">The camps on the Sponsored camps page (step P7), with how often each tile was seen and opened. Taking a tile off frees its place and refunds nothing: refund in Stripe if that’s owed. Its manager isn’t emailed.</p>
-  <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Camp</th><th scope="col">On</th><th scope="col">Seen, opened</th><?php if ($decide) { ?><th scope="col"></th><?php } ?></tr></thead><tbody>
-  <?php foreach ($tiles as $x) { ?><tr><th scope="row">${e('$name($x["listing"])')}</th><td>${e('$day($x["paid"]) . " to " . $day($x["until"])')}<?php if ($x['how'] !== '') { ?><br><span class="hint">${e('$x["how"]')}</span><?php } ?></td><td>${e('(int) $x["views"] . ", " . (int) $x["clicks"]')}</td><?php if ($decide) { ?><td><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="tile" value="${e('$x["listing"]')}">${act('tile_off', 'Take the tile off')}</form></td><?php } ?></tr><?php } ?>
+  <?php if ($tiles) { ?><h2 id="tiles">On the Sponsored page now (<?php echo count(array_filter($tiles, function ($x) { return !$x['off']; })); ?>)</h2>
+  <p class="hint"><?php echo $spKind === 'c' ? 'Camps, January to April 30.' : 'After-school programs, May to December.'; ?> Every listing whose premium is paid through Stripe has a tile (step P7), with how often it was seen and opened this season. Taking a tile off keeps the listing premium and emails nobody; Put it back undoes it.</p>
+  <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Listing</th><th scope="col">Premium since</th><th scope="col">Seen, opened</th><?php if ($decide) { ?><th scope="col"></th><?php } ?></tr></thead><tbody>
+  <?php foreach ($tiles as $x) { ?><tr><th scope="row">${e('$name($x["listing"])')}<?php if ($x['off']) { ?><br><span class="hint">taken off</span><?php } ?></th><td>${e('$day($x["since"])')}</td><td>${e('(int) $x["views"] . ", " . (int) $x["clicks"]')}</td><?php if ($decide) { ?><td><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="tile" value="${e('$x["listing"]')}"><?php if ($x['off']) { ?>${act('tile_on', 'Put it back')}<?php } else { ?>${act('tile_off', 'Take the tile off')}<?php } ?></form></td><?php } ?></tr><?php } ?>
   </tbody></table></div><?php } ?>
   <?php if ($decide) { ?><h2 id="grant">Give a listing to an account by hand</h2>
   <p class="hint">For someone you know runs a program whose email address isn’t at the program’s website (a Gmail address, say). They need a free account on the site first, with their name on it. The listing then shows as claimed, and they’re emailed.</p>
@@ -4743,6 +4749,12 @@ $have = is_file($file);
 $pending = array(); $claims = array(); $declined = array(); $edits = array(); $photosNew = array(); $photosLive = array(); $extrasNew = array(); $extrasLive = array(); $premium = array(); $asks = array(); $paid = array(); $tiles = array();
 $PREMIUM = ${JSON.stringify(GROUPS.premium)};
 $ALWAYS = array(${testListings.filter(p => p.premium === true).map(p => JSON.stringify('p:' + p.id)).join(', ')});   // test listings that are premium without a payment
+$HIDDEN = array(${testListings.map(p => JSON.stringify('p:' + p.id)).join(', ')});   // test listings, never on the Sponsored page
+// The Sponsored page's season now (step P7): camps ("c") from January 1 to the end of April 30 in Philadelphia, after-school
+// programs ("p") the rest of the year; its key ("c2027") is what the counts are kept under.
+$spNow = new DateTime('now', new DateTimeZone('America/New_York')); $spKind = $spNow->format('m-d') <= '04-30' ? 'c' : 'p';
+if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') { $spTest = trim((string) @file_get_contents(dirname((string) $_SERVER['DOCUMENT_ROOT']) . '/pas-test-season')); if ($spTest === 'c' || $spTest === 'p') $spKind = $spTest; }   // the local test server only
+$spSeason = $spKind . $spNow->format('Y');
 $photoFile = function ($id) { return dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/photos/' . (int) $id . '.jpg'; };
 if ($have) {
   try {
@@ -4858,13 +4870,13 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       }
     } catch (Exception $e) { /* a database from before photos: nothing to do */ }
   }
-  // A sponsored tile taken off (step P7): a refund, or a tile from a test payment in Stripe's sandbox. Its place is free
-  // again; the payment stays as it is in Stripe.
-  if ($ok && $do === 'tile_off') {
+  // A tile taken off the Sponsored page for this season, or put back (step P7). The listing stays premium; nobody is
+  // emailed.
+  if ($ok && in_array($do, array('tile_off', 'tile_on'), true)) {
     $tile = isset($_POST['tile']) && is_string($_POST['tile']) ? $_POST['tile'] : '';
     try {
-      $st = $db->prepare("UPDATE sponsored SET status = 'off' WHERE listing = ? AND status = 'on' AND until > ?"); $st->execute(array($tile, time()));
-      $msg = $st->rowCount() ? 'The tile is off the Sponsored camps page, and its place is free again. Nothing was refunded: do that in Stripe if it’s owed.' : 'That tile was already off.';
+      if ($do === 'tile_off') { $db->prepare("INSERT INTO sponsored (listing, season, status, paid, until, event) VALUES (?, ?, 'off', ?, 0, '') ON CONFLICT(listing, season) DO UPDATE SET status = 'off', paid = excluded.paid")->execute(array($tile, $spSeason, time())); $msg = 'The tile is off the Sponsored page for this season. The listing is still premium, and nobody was emailed.'; }
+      else { $db->prepare('DELETE FROM sponsored WHERE listing = ? AND season = ?')->execute(array($tile, $spSeason)); $msg = 'The tile is back on the Sponsored page.'; }
     } catch (Exception $e) { $msg = 'That didn’t go through. Try again.'; }
   }
   // Premium: which listings are, and what their managers wrote.
@@ -4922,18 +4934,19 @@ if ($have) {
   try {
     foreach ($db->query("SELECT p.*, u.email, u.first, u.last FROM photos p JOIN claims c ON c.id = p.claim_id JOIN users u ON u.id = c.user_id WHERE p.status != 'declined' AND c.status = 'ok' ORDER BY p.id") as $x) { if (!is_file($photoFile($x['id']))) continue; if ($x['status'] === 'new') $photosNew[] = $x; else $photosLive[] = $x; }
   } catch (Exception $e) { /* a database from before photos */ }
-  // This season's sponsored tiles (step P7), with their counts, and whether the payment was a test one in Stripe's sandbox.
+  // The Sponsored page's tiles now (step P7): listings whose premium is paid through Stripe and on, of the season's kind,
+  // with a claim that stands, and their counts; the ones taken off for the season too, to put back.
   try {
-    $tq = $db->prepare("SELECT s.listing, s.season, s.paid, s.until, s.event, e.live, e.why FROM sponsored s LEFT JOIN stripe_events e ON e.id = s.event WHERE s.status = 'on' AND s.until > ? ORDER BY s.paid");
-    $tq->execute(array(time()));
+    $tq = $db->prepare("SELECT p.listing, p.since, EXISTS (SELECT 1 FROM sponsored s WHERE s.listing = p.listing AND s.season = ? AND s.status = 'off') AS off FROM premium p WHERE p.via = 'stripe' AND (p.ends = 0 OR p.ends > ?) AND (p.unpaid = 0 OR p.unpaid > ?) AND substr(p.listing, 1, 1) = ? AND EXISTS (SELECT 1 FROM claims c WHERE c.listing = p.listing AND c.status = 'ok') ORDER BY p.since");
+    $tq->execute(array($spSeason, time(), time() - 7 * 86400, $spKind));
     $hq = $db->prepare('SELECT k, COALESCE(SUM(n), 0) AS n FROM sponsored_hits WHERE listing = ? AND season = ? GROUP BY k');
     foreach ($tq->fetchAll() as $x) {
-      $hq->execute(array($x['listing'], $x['season'])); $n = array('view' => 0, 'click' => 0); foreach ($hq->fetchAll() as $h) $n[$h['k']] = (int) $h['n'];
-      $x['views'] = $n['view']; $x['clicks'] = $n['click'];
-      $x['how'] = trim(($x['why'] === 'by-hand' ? 'turned on by hand' : '') . ($x['live'] !== null && (int) $x['live'] === 0 ? ($x['why'] === 'by-hand' ? ', ' : '') . 'a test payment in Stripe’s sandbox' : ''));
+      if (in_array($x['listing'], $HIDDEN, true) || !isset($NAMES[$x['listing']])) continue;
+      $hq->execute(array($x['listing'], $spSeason)); $n = array('view' => 0, 'click' => 0); foreach ($hq->fetchAll() as $h) $n[$h['k']] = (int) $h['n'];
+      $x['views'] = $n['view']; $x['clicks'] = $n['click']; $x['off'] = (int) $x['off'] === 1;
       $tiles[] = $x;
     }
-  } catch (Exception $e) { /* a database from before the Sponsored camps page */ }
+  } catch (Exception $e) { /* a database from before the Sponsored page */ }
   if ($PREMIUM !== 'off') try {
     foreach ($db->query('SELECT listing, since FROM premium') as $x) $premium[$x['listing']] = (int) $x['since'];
     // How each is paid for (step P7), for the Premium column: through Stripe, at no charge for a free program, or by hand,
@@ -7515,29 +7528,32 @@ ${todo.length ? `<section class="section">
   });
 }
 
-// The Sponsored camps page (step P7; docs/program-managers.md, "The Sponsored camps page"). One labeled page where a
-// camp that paid for a place this season (January to April 30) has a tile, so families who don't know it can find it,
-// with no list or search reordered. The page is built empty: site.js asks the accounts service (GET sponsored) for the
-// tiles that are on, each drawn from the camp's own listing (name, ages, weeks, neighborhood) plus the line the camp
-// wrote once it is approved, and shows them in a new order every visit. Every tile says "Sponsored" and opens the
-// camp's listing on this site. Kept out of search engines and the sitemap; linked from the footer while it is on.
-const sponsoredPath = 'sponsored-camps/';
+// The Sponsored page (step P7; docs/program-managers.md, "The Sponsored page"). One labeled page where every listing
+// whose premium is paid through Stripe has a tile, so families who don't know it can find it, with no list or search
+// reordered: camps from January 1 to April 30, while families choose summers, and after-school programs the rest of
+// the year. The page is built empty: site.js asks the accounts service (GET sponsored) for the season and its tiles,
+// each drawn from the listing's own facts plus the line its manager wrote once it is approved, shows the season's
+// heading, and puts the tiles in a new order every visit. Every tile says "Sponsored" and opens the listing on this
+// site. Kept out of search engines and the sitemap; linked from the footer while it is on.
+const sponsoredPath = 'sponsored/';
 function sponsoredPage() {
   const D = 1;
-  const hero = `    <h1>${T(`Sponsored camps`)}</h1>
-    <p class="lede">${T(`Summer day camps that paid to be shown to families here, from January to April 30.`)}</p>`;
+  const hero = `    <h1 id="sp-title">${T(`Sponsored listings`)}</h1>
+    <p class="lede" id="sp-lede"></p>`;
   const body = `<section class="section sp-page">
-  <p class="flag sp-flag"><b>${T(`Every camp on this page paid to be here.`)}</b> ${T(`Philly After School doesn’t endorse them. Each tile shows what the camp’s own listing says and opens that listing, and the tiles come in a new order on every visit. Paying never moves a camp up any other list on the site.`)}</p>
-  <div class="sp-tiles" id="sp-tiles" data-sponsored data-api="${link('groups/api.php', D)}" data-root="${link('', D)}" aria-live="polite"><p class="hint">${T(`Loading the sponsored camps…`)}</p></div>
-  <noscript><p>${T(`This page needs JavaScript to show its tiles. Every camp is on the summer camps list.`)}</p></noscript>
-  <p class="hint">${T(`Looking for every camp?`)} <a href="${link(campsPath, D)}">${T(`The full list of summer camps`)}</a> ${T(`is sorted by name, and nothing on it is paid for.`)}</p>
+  <p class="flag sp-flag"><b>${T(`Every listing on this page pays to be here.`)}</b> ${T(`It comes with a premium listing. Philly After School doesn’t endorse them. Each tile shows what the listing says and opens it, and the tiles come in a new order on every visit. Paying never moves a listing up any other list on the site.`)}</p>
+  <template id="sp-season-camps"><b>${T(`Sponsored summer camps`)}</b><span>${T(`Summer day camps with a premium listing, shown to families while they choose summers, January to April 30.`)}</span></template>
+  <template id="sp-season-programs"><b>${T(`Sponsored after-school programs`)}</b><span>${T(`After-school programs with a premium listing, shown to families May to December.`)}</span></template>
+  <div class="sp-tiles" id="sp-tiles" data-sponsored data-api="${link('groups/api.php', D)}" data-root="${link('', D)}" aria-live="polite"><p class="hint">${T(`Loading…`)}</p></div>
+  <noscript><p>${T(`This page needs JavaScript to show its tiles. Every listing is on the site’s own lists.`)}</p></noscript>
+  <p class="hint">${T(`Looking for everything?`)} <a href="${link(campsPath, D)}">${T(`Every summer camp`)}</a> ${T(`and`)} <a href="${link('', D)}">${T(`every school’s after-school programs`)}</a> ${T(`are on the site’s own lists, where nothing is paid for.`)}</p>
 </section>
-<section class="section sp-run" id="run-a-camp">
-  <h2>${T(`Run a camp?`)}</h2>
-  <p>${T(`A place on this page runs until April 30.`)} <span id="sp-left"></span> ${T(`Claim your camp’s listing, then buy a place from its tools: write one line, see your tile, and pay.`)}</p>
-  <p><a class="btn" href="${link('managers/', D)}">${T(`I run a camp`)}</a></p>
+<section class="section sp-run" id="run-a-program">
+  <h2>${T(`Run a camp or a program?`)}</h2>
+  <p>${T(`A tile here comes with a premium listing: camps show from January to April, after-school programs the rest of the year. Claim your listing, then turn on premium from its tools.`)}</p>
+  <p><a class="btn" href="${link('managers/', D)}">${T(`For program managers`)}</a></p>
 </section>`;
-  return layout({ title: `Sponsored summer camps in Philadelphia`, description: `Summer day camps that paid to be shown to Philadelphia families, each labeled Sponsored and shown in a new order on every visit.`, pathName: sponsoredPath, depth: D, current: null, hero, body, noindex: true });
+  return layout({ title: `Sponsored camps and after-school programs in Philadelphia`, description: `Camps and after-school programs with a premium listing, each labeled Sponsored and shown in a new order on every visit.`, pathName: sponsoredPath, depth: D, current: null, hero, body, noindex: true });
 }
 
 // Free and low-cost camps: the free summer camps, the lowest weekly prices, the camps that offer families help with the
