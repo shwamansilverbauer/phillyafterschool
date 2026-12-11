@@ -1,0 +1,52 @@
+{
+  "run": "manager-edit-made-institute-sunday-sewing-6",
+  "items": [
+    {
+      "item": "e6",
+      "kind": "told",
+      "outcome": "published",
+      "listing": "p:made-institute-sunday-sewing",
+      "edit": 6,
+      "fields": [
+        {
+          "path": "hours",
+          "old": "Weekend classes only are listed here.",
+          "new": "10:00 am to 4:00 pm",
+          "source": "https://made-institute.com/weekend-sewing",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "person"
+        },
+        {
+          "path": "pickupBy",
+          "old": null,
+          "new": "4:00 pm",
+          "source": "https://made-institute.com/weekend-sewing",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "person"
+        },
+        {
+          "path": "told",
+          "old": null,
+          "new": [
+            {
+              "on": "2026-12-10",
+              "by": "program manager",
+              "how": "from its listing tools",
+              "fields": [
+                "hours",
+                "pickupBy"
+              ],
+              "says": "Hours: 10:00 am to 4:00 pm."
+            }
+          ],
+          "source": "https://made-institute.com/weekend-sewing",
+          "quote": "",
+          "read": "2026-12-10",
+          "how": "person"
+        }
+      ]
+    }
+  ]
+}
