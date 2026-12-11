@@ -236,6 +236,12 @@ $have = is_file($file);
 $pending = array(); $claims = array(); $declined = array(); $edits = array(); $photosNew = array(); $photosLive = array(); $extrasNew = array(); $extrasLive = array(); $premium = array(); $asks = array(); $paid = array(); $tiles = array();
 $PREMIUM = "on";
 $ALWAYS = array("p:test-listing-premium");   // test listings that are premium without a payment
+$HIDDEN = array("p:test-listing-premium", "p:test-listing-free");   // test listings, never on the Sponsored page
+// The Sponsored page's season now (step P7): camps ("c") from January 1 to the end of April 30 in Philadelphia, after-school
+// programs ("p") the rest of the year; its key ("c2027") is what the counts are kept under.
+$spNow = new DateTime('now', new DateTimeZone('America/New_York')); $spKind = $spNow->format('m-d') <= '04-30' ? 'c' : 'p';
+if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') { $spTest = trim((string) @file_get_contents(dirname((string) $_SERVER['DOCUMENT_ROOT']) . '/pas-test-season')); if ($spTest === 'c' || $spTest === 'p') $spKind = $spTest; }   // the local test server only
+$spSeason = $spKind . $spNow->format('Y');
 $photoFile = function ($id) { return dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/photos/' . (int) $id . '.jpg'; };
 if ($have) {
   try {
@@ -351,13 +357,13 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       }
     } catch (Exception $e) { /* a database from before photos: nothing to do */ }
   }
-  // A sponsored tile taken off (step P7): a refund, or a tile from a test payment in Stripe's sandbox. Its place is free
-  // again; the payment stays as it is in Stripe.
-  if ($ok && $do === 'tile_off') {
+  // A tile taken off the Sponsored page for this season, or put back (step P7). The listing stays premium; nobody is
+  // emailed.
+  if ($ok && in_array($do, array('tile_off', 'tile_on'), true)) {
     $tile = isset($_POST['tile']) && is_string($_POST['tile']) ? $_POST['tile'] : '';
     try {
-      $st = $db->prepare("UPDATE sponsored SET status = 'off' WHERE listing = ? AND status = 'on' AND until > ?"); $st->execute(array($tile, time()));
-      $msg = $st->rowCount() ? 'The tile is off the Sponsored camps page, and its place is free again. Nothing was refunded: do that in Stripe if it’s owed.' : 'That tile was already off.';
+      if ($do === 'tile_off') { $db->prepare("INSERT INTO sponsored (listing, season, status, paid, until, event) VALUES (?, ?, 'off', ?, 0, '') ON CONFLICT(listing, season) DO UPDATE SET status = 'off', paid = excluded.paid")->execute(array($tile, $spSeason, time())); $msg = 'The tile is off the Sponsored page for this season. The listing is still premium, and nobody was emailed.'; }
+      else { $db->prepare('DELETE FROM sponsored WHERE listing = ? AND season = ?')->execute(array($tile, $spSeason)); $msg = 'The tile is back on the Sponsored page.'; }
     } catch (Exception $e) { $msg = 'That didn’t go through. Try again.'; }
   }
   // Premium: which listings are, and what their managers wrote.
@@ -416,18 +422,19 @@ if ($have) {
   try {
     foreach ($db->query("SELECT p.*, u.email, u.first, u.last FROM photos p JOIN claims c ON c.id = p.claim_id JOIN users u ON u.id = c.user_id WHERE p.status != 'declined' AND c.status = 'ok' ORDER BY p.id") as $x) { if (!is_file($photoFile($x['id']))) continue; if ($x['status'] === 'new') $photosNew[] = $x; else $photosLive[] = $x; }
   } catch (Exception $e) { /* a database from before photos */ }
-  // This season's sponsored tiles (step P7), with their counts, and whether the payment was a test one in Stripe's sandbox.
+  // The Sponsored page's tiles now (step P7): listings whose premium is paid through Stripe and on, of the season's kind,
+  // with a claim that stands, and their counts; the ones taken off for the season too, to put back.
   try {
-    $tq = $db->prepare("SELECT s.listing, s.season, s.paid, s.until, s.event, e.live, e.why FROM sponsored s LEFT JOIN stripe_events e ON e.id = s.event WHERE s.status = 'on' AND s.until > ? ORDER BY s.paid");
-    $tq->execute(array(time()));
+    $tq = $db->prepare("SELECT p.listing, p.since, EXISTS (SELECT 1 FROM sponsored s WHERE s.listing = p.listing AND s.season = ? AND s.status = 'off') AS off FROM premium p WHERE p.via = 'stripe' AND (p.ends = 0 OR p.ends > ?) AND (p.unpaid = 0 OR p.unpaid > ?) AND substr(p.listing, 1, 1) = ? AND EXISTS (SELECT 1 FROM claims c WHERE c.listing = p.listing AND c.status = 'ok') ORDER BY p.since");
+    $tq->execute(array($spSeason, time(), time() - 7 * 86400, $spKind));
     $hq = $db->prepare('SELECT k, COALESCE(SUM(n), 0) AS n FROM sponsored_hits WHERE listing = ? AND season = ? GROUP BY k');
     foreach ($tq->fetchAll() as $x) {
-      $hq->execute(array($x['listing'], $x['season'])); $n = array('view' => 0, 'click' => 0); foreach ($hq->fetchAll() as $h) $n[$h['k']] = (int) $h['n'];
-      $x['views'] = $n['view']; $x['clicks'] = $n['click'];
-      $x['how'] = trim(($x['why'] === 'by-hand' ? 'turned on by hand' : '') . ($x['live'] !== null && (int) $x['live'] === 0 ? ($x['why'] === 'by-hand' ? ', ' : '') . 'a test payment in Stripe’s sandbox' : ''));
+      if (in_array($x['listing'], $HIDDEN, true) || !isset($NAMES[$x['listing']])) continue;
+      $hq->execute(array($x['listing'], $spSeason)); $n = array('view' => 0, 'click' => 0); foreach ($hq->fetchAll() as $h) $n[$h['k']] = (int) $h['n'];
+      $x['views'] = $n['view']; $x['clicks'] = $n['click']; $x['off'] = (int) $x['off'] === 1;
       $tiles[] = $x;
     }
-  } catch (Exception $e) { /* a database from before the Sponsored camps page */ }
+  } catch (Exception $e) { /* a database from before the Sponsored page */ }
   if ($PREMIUM !== 'off') try {
     foreach ($db->query('SELECT listing, since FROM premium') as $x) $premium[$x['listing']] = (int) $x['since'];
     // How each is paid for (step P7), for the Premium column: through Stripe, at no charge for a free program, or by hand,
@@ -472,7 +479,7 @@ if ($have) {
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=f3d085e5">
+<link rel="stylesheet" href="../../assets/site.css?v=30fc24ab">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
@@ -559,10 +566,10 @@ Link: <?php echo htmlspecialchars($x["link"], ENT_QUOTES, 'UTF-8'); ?><?php } ?>
   <?php foreach ($claims as $c) { ?><tr><th scope="row"><?php echo htmlspecialchars($name($c["listing"]), ENT_QUOTES, 'UTF-8'); ?></th><?php if ($decide) { ?><td><?php echo htmlspecialchars($c["first"] . " " . $c["last"], ENT_QUOTES, 'UTF-8'); ?><br><span class="hint"><?php echo htmlspecialchars($c["email"], ENT_QUOTES, 'UTF-8'); ?><?php if (isset($c["domain"]) && $c["domain"] === 'by hand') { ?> · given by hand<?php } ?></span></td><?php } ?><td><?php echo htmlspecialchars($day($c["created"]), ENT_QUOTES, 'UTF-8'); ?><?php if (!$decide && isset($c["domain"]) && $c["domain"] === 'by hand') { ?><br><span class="hint">given by hand</span><?php } ?></td><td><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><br><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><br><span class="hint">since <?php echo htmlspecialchars($day($premium[$c["listing"]]), ENT_QUOTES, 'UTF-8'); ?><?php if (isset($paid[$c["listing"]])) { ?> · <?php echo htmlspecialchars($paid[$c["listing"]], ENT_QUOTES, 'UTF-8'); ?><?php } ?></span><?php if ($decide) { ?><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><button class="btn" type="submit" name="do" value="premium_off">Turn off</button></form><?php } ?><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><br><span class="hint"><?php echo htmlspecialchars($day($asks[(int) $c["id"]]["created"]), ENT_QUOTES, 'UTF-8'); ?></span><?php } elseif (!$decide) { ?>Not premium<?php } ?><?php if ($decide) { ?><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><button class="btn" type="submit" name="do" value="premium_on">Make it premium</button></form><?php } ?><?php } ?></td><?php if ($decide) { ?><td><form method="post" action="./" class="actions decline-why"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $c["id"]; ?>"><select name="why" required aria-label="Why"><option value="">Why? It goes in the email</option><option value="addr">Their address isn’t at the program’s website</option><option value="said-no">The program said no</option><option value="no-reach">We couldn’t reach the program</option><option value="managed">The program already manages it</option><option value="other">Other: type it</option></select><input type="text" name="why_text" maxlength="300" placeholder="Your own words, if Other" aria-label="Your own words"><button class="btn" type="submit" name="do" value="claim_remove">Take the claim away</button></form></td><?php } ?></tr><?php } ?>
   </tbody></table></div>
   <?php } ?>
-  <?php if ($tiles) { ?><h2 id="tiles">Sponsored tiles this season (<?php echo count($tiles); ?>)</h2>
-  <p class="hint">The camps on the Sponsored camps page (step P7), with how often each tile was seen and opened. Taking a tile off frees its place and refunds nothing: refund in Stripe if that’s owed. Its manager isn’t emailed.</p>
-  <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Camp</th><th scope="col">On</th><th scope="col">Seen, opened</th><?php if ($decide) { ?><th scope="col"></th><?php } ?></tr></thead><tbody>
-  <?php foreach ($tiles as $x) { ?><tr><th scope="row"><?php echo htmlspecialchars($name($x["listing"]), ENT_QUOTES, 'UTF-8'); ?></th><td><?php echo htmlspecialchars($day($x["paid"]) . " to " . $day($x["until"]), ENT_QUOTES, 'UTF-8'); ?><?php if ($x['how'] !== '') { ?><br><span class="hint"><?php echo htmlspecialchars($x["how"], ENT_QUOTES, 'UTF-8'); ?></span><?php } ?></td><td><?php echo htmlspecialchars((int) $x["views"] . ", " . (int) $x["clicks"], ENT_QUOTES, 'UTF-8'); ?></td><?php if ($decide) { ?><td><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="tile" value="<?php echo htmlspecialchars($x["listing"], ENT_QUOTES, 'UTF-8'); ?>"><button class="btn" type="submit" name="do" value="tile_off">Take the tile off</button></form></td><?php } ?></tr><?php } ?>
+  <?php if ($tiles) { ?><h2 id="tiles">On the Sponsored page now (<?php echo count(array_filter($tiles, function ($x) { return !$x['off']; })); ?>)</h2>
+  <p class="hint"><?php echo $spKind === 'c' ? 'Camps, January to April 30.' : 'After-school programs, May to December.'; ?> Every listing whose premium is paid through Stripe has a tile (step P7), with how often it was seen and opened this season. Taking a tile off keeps the listing premium and emails nobody; Put it back undoes it.</p>
+  <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Listing</th><th scope="col">Premium since</th><th scope="col">Seen, opened</th><?php if ($decide) { ?><th scope="col"></th><?php } ?></tr></thead><tbody>
+  <?php foreach ($tiles as $x) { ?><tr><th scope="row"><?php echo htmlspecialchars($name($x["listing"]), ENT_QUOTES, 'UTF-8'); ?><?php if ($x['off']) { ?><br><span class="hint">taken off</span><?php } ?></th><td><?php echo htmlspecialchars($day($x["since"]), ENT_QUOTES, 'UTF-8'); ?></td><td><?php echo htmlspecialchars((int) $x["views"] . ", " . (int) $x["clicks"], ENT_QUOTES, 'UTF-8'); ?></td><?php if ($decide) { ?><td><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="tile" value="<?php echo htmlspecialchars($x["listing"], ENT_QUOTES, 'UTF-8'); ?>"><?php if ($x['off']) { ?><button class="btn" type="submit" name="do" value="tile_on">Put it back</button><?php } else { ?><button class="btn" type="submit" name="do" value="tile_off">Take the tile off</button><?php } ?></form></td><?php } ?></tr><?php } ?>
   </tbody></table></div><?php } ?>
   <?php if ($decide) { ?><h2 id="grant">Give a listing to an account by hand</h2>
   <p class="hint">For someone you know runs a program whose email address isn’t at the program’s website (a Gmail address, say). They need a free account on the site first, with their name on it. The listing then shows as claimed, and they’re emailed.</p>
@@ -668,7 +675,7 @@ Link: <?php echo htmlspecialchars($x["link"], ENT_QUOTES, 'UTF-8'); ?><?php } ?>
   <p class="hint"><span data-copy="632056cf5c">It’s this same site, kept like an app: free, nothing from an app store, and it opens right to your plans.</span></p>
   <button type="button" class="btn primary" data-dialog-close><span data-copy="5b8027fa0e">Got it</span></button>
 </div></dialog>
-<script src="../../assets/site.js?v=4709afcb" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=6f93327e" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 
 </body>
 </html>

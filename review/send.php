@@ -3,5 +3,5 @@
 // Reviews are sent from the page, which confirms the reviewer's email address with a code and stores the review.
 http_response_code(400);
 header('Content-Type: text/html; charset=utf-8');
-echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Not sent</title><link rel="stylesheet" href="../assets/site.css?v=f3d085e5"></head><body><main class="wrap"><h1>That did not send</h1><p>Reviews are sent from the page with JavaScript on, so we can confirm your email address with a code. Please turn JavaScript on, or try another browser, and send it again.</p><p><a href="./">Back to the form</a></p></main></body></html>';
+echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Not sent</title><link rel="stylesheet" href="../assets/site.css?v=30fc24ab"></head><body><main class="wrap"><h1>That did not send</h1><p>Reviews are sent from the page with JavaScript on, so we can confirm your email address with a code. Please turn JavaScript on, or try another browser, and send it again.</p><p><a href="./">Back to the form</a></p></main></body></html>';
 exit;

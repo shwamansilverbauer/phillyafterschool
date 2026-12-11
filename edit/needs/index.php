@@ -640,7 +640,7 @@ function needs_held(?PDO $db, string $mode = ''): array {
   if ($mode === 'on') foreach (array('photos', 'extras') as $k) $out[$k] = array_values(array_filter($out[$k], function ($x) use ($k) { return (isset($x['hold']) && (string) $x['hold'] !== '') || ($k === 'extras' && in_array((string) $x['kind'], array('social', 'posts'), true)); }));   // social links and posts aren't rated by a run: one still waiting was sent while the autopilot was off
   $out['premium'] = $rows("SELECT a.claim_id, a.plan, a.created, c.listing, u.email, u.first, u.last FROM premium_asks a JOIN claims c ON c.id = a.claim_id JOIN users u ON u.id = c.user_id WHERE c.status = 'ok' AND NOT EXISTS (SELECT 1 FROM premium p WHERE p.listing = c.listing) ORDER BY a.created DESC");
   // A payment through Stripe the site couldn't act on by itself (step P7): it names no listing, nobody holds the listing's
-  // claim, or every sponsored place was taken. Stripe's ids and the amount only.
+  // claim, or it came through a link that isn't a premium one. Stripe's ids and the amount only.
   $out['payments'] = $rows("SELECT * FROM stripe_events WHERE state = 'held' ORDER BY created DESC LIMIT 60");
   // An email a run held is shown with the mail (below), with its message and a draft, not here.
   // A review a run held is shown with the reviews (above), with its words, not here.
@@ -895,7 +895,7 @@ const CONTENT_RULES = array(
   'words' => 'It uses a word on the site’s private list.',
   'other' => 'The run held it for your decision.',
 );
-const CONTENT_KINDS = array('words', 'offer', 'pin', 'sponsor');   // what a run rates among the extras ("sponsor": a camp's line on its sponsored tile, rated like an offer line); social links and Instagram posts publish on their own checks
+const CONTENT_KINDS = array('words', 'offer', 'pin', 'sponsor');   // what a run rates among the extras ("sponsor": the line on a premium listing's tile on the Sponsored page, rated like an offer line); social links and Instagram posts publish on their own checks
 const CONTENT_A_RUN = 40;                              // items of each sort (reviews, extras, photos) put in the queue at once
 const PHOTO_LOOK_WINDOW = 21600;                       // a photo's link changes every six hours and works for 24 to 30
 
@@ -1149,11 +1149,8 @@ $PAYWHY = array(
   'no-claim' => 'Nobody holds this listing’s claim, so the site couldn’t tell whose it is.',
   'no-listing' => 'The payment names a listing that isn’t on the site (taken off, or a link made by hand).',
   'no-ref' => 'The payment names no listing: it was paid without the site’s own link.',
-  'full' => 'Every sponsored place for the season was taken when it came in.',
-  'twice' => 'This camp already has a sponsored tile this season.',
-  'not-camp' => 'A one-time payment for a listing that isn’t a summer camp. Only camps can buy a sponsored tile.',
-  'mode' => 'It came through the premium link as a one-time payment, or the sponsored link as a subscription: that link’s settings in Stripe don’t match what it’s for.',
-  'link' => 'It came through a Payment Link that isn’t the premium or the sponsored one (the Support page’s, say), but it names a listing. Check the amount in Stripe before turning anything on.',
+  'mode' => 'It came through a premium link as a one-time payment: that link’s settings in Stripe don’t match what it’s for.',
+  'link' => 'It came through a Payment Link that isn’t one of the premium ones (the Support page’s, say), but it names a listing. Check the amount in Stripe before turning anything on.',
 );
 $QKIND = array('program' => 'A program that’s missing', 'camp' => 'A camp that’s missing', 'update' => 'An update to a listing', 'proposal' => 'Proposed by the people who run it', 'note' => 'Your note');
 function nschool($id) { global $SCHOOLS; return isset($SCHOOLS[$id]) ? $SCHOOLS[$id] : (string) $id; }
@@ -1239,23 +1236,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } elseif ($ok && in_array($do, array('approve', 'decline'), true) && !$canPublish) $msg = 'Your account can’t approve or decline a run’s pull request. That needs Publish, which only an owner has for now.';
   elseif ($ok && $do === 'switch' && !$canSwitch) $msg = 'Your account can’t change the autopilot. That needs Switches, which only an owner has for now.';
   elseif ($ok && $do === 'looked' && !$canDecide && !$canPublish) $msg = 'Your account can’t do that.';
-  elseif ($ok && in_array($do, array('pay_aside', 'pay_tile'), true) && !$canDecide) $msg = 'Your account can’t decide on a payment. That needs Decide.';
-  // A held payment (step P7): set aside once it is dealt with in Stripe, or, for a camp's sponsored tile, turned on here.
-  elseif ($ok && in_array($do, array('pay_aside', 'pay_tile'), true) && $db !== null) {
+  elseif ($ok && $do === 'pay_aside' && !$canDecide) $msg = 'Your account can’t decide on a payment. That needs Decide.';
+  // A held payment (step P7): set aside once it is dealt with in Stripe.
+  elseif ($ok && $do === 'pay_aside' && $db !== null) {
     $pid = isset($_POST['pay']) && is_string($_POST['pay']) ? $_POST['pay'] : '';
     $jump = '#payments';
     try {
       $st = $db->prepare("SELECT * FROM stripe_events WHERE id = ? AND state = 'held'"); $st->execute(array($pid)); $ev = $st->fetch(PDO::FETCH_ASSOC);
       if (!$ev) $msg = 'That payment was already dealt with.';
-      elseif ($do === 'pay_aside') { $db->prepare("UPDATE stripe_events SET state = 'aside', decided = ? WHERE id = ?")->execute(array(time(), $pid)); $msg = 'Set aside. Nothing changed on the site.'; }
-      elseif ($ev['what'] !== 'sponsor' || !isset($LABELS[$ev['listing']]) || $ev['listing'][0] !== 'c') $msg = 'Only a camp’s sponsored tile can be turned on here. For premium, give the listing to its manager and press Make it premium on Claims and changes: the payment is attached to it.';
-      else {
-        $tz = new DateTimeZone('America/New_York'); $nowD = new DateTime('now', $tz); $y = (int) $nowD->format('Y'); if ($nowD->format('m-d') > '04-30') $y++;
-        $until = (new DateTime($y . '-04-30 23:59:59', $tz))->getTimestamp();
-        $db->prepare("INSERT INTO sponsored (listing, season, status, paid, until, event) VALUES (?, ?, 'on', ?, ?, ?) ON CONFLICT(listing, season) DO UPDATE SET status = 'on', paid = excluded.paid, until = excluded.until, event = excluded.event")->execute(array($ev['listing'], (string) $y, (int) $ev['created'], $until, $pid));
-        $db->prepare("UPDATE stripe_events SET state = 'done', why = 'by-hand', decided = ? WHERE id = ?")->execute(array(time(), $pid));
-        $msg = 'The tile is on the Sponsored camps page until April 30. Its manager wasn’t emailed: tell them if they’re waiting.';
-      }
+      else { $db->prepare("UPDATE stripe_events SET state = 'aside', decided = ? WHERE id = ?")->execute(array(time(), $pid)); $msg = 'Set aside. Nothing changed on the site.'; }
     } catch (Exception $e) { $msg = 'That couldn’t be done: the database isn’t ready for payments yet.'; }
   }
   elseif ($ok && !$ready && in_array($do, array('approve', 'decline', 'switch', 'sync'), true)) $msg = 'GitHub can’t be reached from here: the key file is missing on the server.';
@@ -1330,7 +1319,7 @@ function pr_reason($p, $mode) {
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=f3d085e5">
+<link rel="stylesheet" href="../../assets/site.css?v=30fc24ab">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
@@ -1439,12 +1428,11 @@ function pr_reason($p, $mode) {
   <?php if ($held['payments']) { ?><section id="payments"><h2>Payments that match no listing (<?php echo count($held['payments']); ?>)</h2>
   <p class="hint">Stripe took these payments, but the site couldn’t act on them by itself. Nothing was refunded. Find who paid with “Open in Stripe”.</p>
   <?php foreach ($held['payments'] as $x) { ?><div class="panel needs-item" id="pay-<?php echo ne($x['id']); ?>">
-    <h3><?php echo $x['listing'] !== '' ? ne(nlabel($x['listing'])) : 'No listing named'; ?> <span class="hint"><?php echo $x['what'] === 'sponsor' ? 'a sponsored camp tile' : ($x['what'] === 'premium' ? 'premium' : ne($x['what'])); ?><?php echo (int) $x['live'] === 1 ? '' : ' · test payment'; ?></span></h3>
+    <h3><?php echo $x['listing'] !== '' ? ne(nlabel($x['listing'])) : 'No listing named'; ?> <span class="hint"><?php echo $x['what'] === 'premium' ? 'premium' : ne($x['what']); ?><?php echo (int) $x['live'] === 1 ? '' : ' · test payment'; ?></span></h3>
     <p class="hint"><?php echo (int) $x['amount'] > 0 ? '$' . ne(number_format((int) $x['amount'] / 100, 2)) . ' · ' : ''; ?><?php echo ne(nday($x['created'])); ?></p>
-    <p><?php echo ne(isset($PAYWHY[$x['why']]) ? $PAYWHY[$x['why']] : 'The site held it for your decision.'); ?><?php if ($x['what'] === 'premium' && $x['why'] === 'no-claim') { ?> Once someone holds the listing, press Make it premium on Claims and changes: this payment is attached to it, so a cancellation in Stripe ends it.<?php } elseif ($x['why'] === 'full' || $x['why'] === 'twice') { ?> Refund it in Stripe, or turn the tile on anyway.<?php } ?></p>
+    <p><?php echo ne(isset($PAYWHY[$x['why']]) ? $PAYWHY[$x['why']] : 'The site held it for your decision.'); ?><?php if ($x['what'] === 'premium' && $x['why'] === 'no-claim') { ?> Once someone holds the listing, press Make it premium on Claims and changes: this payment is attached to it, so a cancellation in Stripe ends it.<?php } ?></p>
     <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($csrf); ?>"><input type="hidden" name="pay" value="<?php echo ne($x['id']); ?>">
       <a class="btn" href="https://dashboard.stripe.com/<?php echo (int) $x['live'] === 1 ? '' : 'test/'; ?>events/<?php echo ne($x['id']); ?>" rel="noopener noreferrer" target="_blank">Open in Stripe</a>
-      <?php if ($x['what'] === 'sponsor' && $x['listing'] !== '' && $x['listing'][0] === 'c' && in_array($x['why'], array('no-claim', 'full', 'link'), true)) { ?><button class="btn primary" type="submit" name="do" value="pay_tile">Turn the tile on</button><?php } ?>
       <button class="btn" type="submit" name="do" value="pay_aside">Set aside</button>
     </form>
   </div><?php } ?></section><?php } ?>
@@ -1596,7 +1584,7 @@ function pr_reason($p, $mode) {
   <p class="hint"><span data-copy="632056cf5c">It’s this same site, kept like an app: free, nothing from an app store, and it opens right to your plans.</span></p>
   <button type="button" class="btn primary" data-dialog-close><span data-copy="5b8027fa0e">Got it</span></button>
 </div></dialog>
-<script src="../../assets/site.js?v=4709afcb" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=6f93327e" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 
 </body>
 </html>

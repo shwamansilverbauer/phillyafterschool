@@ -387,9 +387,10 @@ document.addEventListener('click', function (e) {
     track({ event: 'pas_outbound', link_type: a.getAttribute('data-track'), program_id: card ? card.id : prog ? prog.getAttribute('data-program-page') : '', school: sch ? sch.getAttribute('data-school-page') : '' });
   });
 
-  // ----- the Sponsored camps page (step P7): the tiles that are on this season, from the accounts service, drawn from
-  // each camp's own listing plus its approved line, every one labeled "Sponsored", in a new order on every visit. A tile
-  // seen and a tile opened are counted (the camp's key and the kind, nothing about who), each tile seen once a tab. -----
+  // ----- the Sponsored page (step P7): the season's heading (camps January to April, after-school programs the rest of
+  // the year) and its tiles, from the accounts service: every listing whose premium is paid through Stripe, drawn from
+  // its own facts plus its approved line, every one labeled "Sponsored", in a new order on every visit. A tile seen and a
+  // tile opened are counted (the listing's key and the kind, nothing about who), each tile seen once a tab. -----
   (function () {
     var box = document.getElementById('sp-tiles');
     if (!box || !box.hasAttribute('data-sponsored') || !window.fetch) return;
@@ -407,11 +408,15 @@ document.addEventListener('click', function (e) {
     };
     var say = function (text) { box.innerHTML = ''; var p = document.createElement('p'); p.className = 'hint'; p.textContent = text; box.appendChild(p); };
     window.fetch(api + '?action=sponsored', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (!d || !d.ok || !d.on) { say('The sponsored camps aren’t showing right now. Every camp is on the summer camps list.'); return; }
-      var left = document.getElementById('sp-left');
-      if (left && typeof d.left === 'number') left.textContent = d.left === 0 ? 'Every place this season is taken.' : (d.left === 1 ? '1 place is' : d.left + ' places are') + ' left for ' + d.season + '.';
+      if (!d || !d.ok || !d.on) { say('The sponsored listings aren’t showing right now. Everything is on the site’s own lists.'); return; }
+      var camps = d.kind === 'camps', tpl = document.getElementById(camps ? 'sp-season-camps' : 'sp-season-programs');
+      if (tpl && tpl.content) {   // the season's heading and line, from the page's own (editable) words
+        var title = document.getElementById('sp-title'), lede = document.getElementById('sp-lede'), b = tpl.content.querySelector('b'), sp = tpl.content.querySelector('span');
+        if (title && b) title.textContent = b.textContent;
+        if (lede && sp) lede.textContent = sp.textContent;
+      }
       var tiles = shuffle((d.tiles || []).filter(function (t) { return t && typeof t.l === 'string' && typeof t.n === 'string' && typeof t.u === 'string' && /^[a-z0-9#\/-]+$/.test(t.u); }));
-      if (!tiles.length) { say('No camps have a place on this page yet this season.'); return; }
+      if (!tiles.length) { say(camps ? 'No camps are on this page yet this season.' : 'No after-school programs are on this page yet.'); return; }
       box.innerHTML = '';
       var ul = document.createElement('ul'); ul.className = 'sp-grid';
       tiles.forEach(function (t) {
@@ -422,7 +427,7 @@ document.addEventListener('click', function (e) {
         var facts = [t.a, t.w, t.h].filter(function (x) { return typeof x === 'string' && x; });
         if (facts.length) { var f = document.createElement('p'); f.className = 'sp-facts'; f.textContent = facts.join(' · '); a.appendChild(f); }
         if (typeof t.line === 'string' && t.line) { var q = document.createElement('p'); q.className = 'sp-line'; q.textContent = t.line; a.appendChild(q); }
-        var go = document.createElement('span'); go.className = 'sp-go'; go.textContent = 'See the camp’s listing'; a.appendChild(go);
+        var go = document.createElement('span'); go.className = 'sp-go'; go.textContent = camps ? 'See the camp’s listing' : 'See the program’s listing'; a.appendChild(go);
         a.addEventListener('click', function () { post({ k: 'click', l: t.l }); });
         li.appendChild(a); ul.appendChild(li);
       });
@@ -435,7 +440,7 @@ document.addEventListener('click', function (e) {
         try { window.sessionStorage.setItem('pas-sp-seen', JSON.stringify(seen.concat(fresh).slice(-60))); } catch (e) { /* counted anyway */ }
         post({ k: 'view', ls: fresh });
       }
-    }).catch(function () { say('The sponsored camps couldn’t be loaded. Every camp is on the summer camps list.'); });
+    }).catch(function () { say('The sponsored listings couldn’t be loaded. Everything is on the site’s own lists.'); });
   })();
 
   // ----- "Claimed": listings whose own director has claimed them. One small request, and only on pages that list any. -----
