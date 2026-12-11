@@ -8010,7 +8010,7 @@
     ],
     "grades": "1-8",
     "gradeNote": "Ages 6–10; a tween and teen class takes ages 11 and up",
-    "hours": "Weekend classes only are listed here.",
+    "hours": "10:00 am to 4:00 pm",
     "cost": "$600 for an 11-session term",
     "price": "paid",
     "phone": "855-623-3745",
@@ -8060,6 +8060,19 @@
       {
         "date": "2026-11-01",
         "text": "Winter 2027 Sunday Sewing is posted: 11 Sundays, January 3 to March 14, $600 for the term (fall was $200 a month). Kids is now ages 6–10 at 10 am; T(w)een is ages 11 and up at 2 pm."
+      }
+    ],
+    "pickupBy": "4:00 pm",
+    "told": [
+      {
+        "on": "2026-12-10",
+        "by": "program manager",
+        "how": "from its listing tools",
+        "fields": [
+          "hours",
+          "pickupBy"
+        ],
+        "says": "Hours: 10:00 am to 4:00 pm."
       }
     ]
   },

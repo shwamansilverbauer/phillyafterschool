@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3129,74 +3129,6 @@
     "reason": "you asked to be told when this school was added"
   },
   "alerts": [
-    {
-      "id": "campnews-makom-community-camp-2026-12-07",
-      "kind": "update",
-      "date": "2026-12-07",
-      "sendOn": "2026-12-08",
-      "expires": "2026-12-10",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "makom-community-camp"
-      ],
-      "when": "Update",
-      "title": "Makom Community",
-      "text": "Summer 2027 prices are posted: $550 a week.",
-      "url": "https://phillyafterschool.org/programs/makom-community/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp"
-    },
-    {
-      "id": "campnews-movemakers-camp-2026-12-07",
-      "kind": "update",
-      "date": "2026-12-07",
-      "sendOn": "2026-12-08",
-      "expires": "2026-12-10",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "movemakers-camp"
-      ],
-      "when": "Update",
-      "title": "MoveMakers Philly",
-      "text": "Summer 2027 prices are posted: $425 a week.",
-      "url": "https://phillyafterschool.org/programs/movemakers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp"
-    },
-    {
-      "id": "campnews-philly-rock-gym-camps-2026-12-07",
-      "kind": "update",
-      "date": "2026-12-07",
-      "sendOn": "2026-12-08",
-      "expires": "2026-12-10",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "philly-rock-gym-camps"
-      ],
-      "when": "Update",
-      "title": "Philadelphia Rock Gym summer camps",
-      "text": "Summer 2027 sign-ups are open.",
-      "url": "https://phillyafterschool.org/programs/philly-rock-gym-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp"
-    },
-    {
-      "id": "campnews-school-of-rock-philadelphia-2026-12-07",
-      "kind": "update",
-      "date": "2026-12-07",
-      "sendOn": "2026-12-08",
-      "expires": "2026-12-10",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "school-of-rock-philadelphia"
-      ],
-      "when": "Update",
-      "title": "School of Rock Philadelphia",
-      "text": "Summer 2027 prices are posted: $569 a week.",
-      "url": "https://phillyafterschool.org/summer-camps/school-of-rock-philadelphia/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp"
-    },
     {
       "id": "campnews-mister-johns-music-camp-2026-12-09",
       "kind": "update",
