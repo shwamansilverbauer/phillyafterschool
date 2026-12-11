@@ -249,7 +249,7 @@ function db(): PDO {
     // did: done, held for the owner (with why), set aside, ignored or waiting. Stripe's ids,
     // never a name or an address.
     $db->exec("CREATE TABLE IF NOT EXISTS stripe_events (id TEXT PRIMARY KEY, type TEXT NOT NULL, listing TEXT NOT NULL DEFAULT '', what TEXT NOT NULL DEFAULT '', state TEXT NOT NULL, why TEXT NOT NULL DEFAULT '', amount INTEGER NOT NULL DEFAULT 0, live INTEGER NOT NULL DEFAULT 0, customer TEXT NOT NULL DEFAULT '', sub TEXT NOT NULL DEFAULT '', plan TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL, decided INTEGER NOT NULL DEFAULT 0)");
-    // The Sponsored page (step P7): a tile comes with premium paid through Stripe. "sponsored" keeps the tiles the owner
+    // The Sponsored page (step P7): a tile comes with premium (paid through Stripe or made by hand). "sponsored" keeps the tiles the owner
     // took off for a season (status "off"); sponsored_hits how often each tile was seen and opened (a number a day,
     // nothing about who).
     $db->exec("CREATE TABLE IF NOT EXISTS sponsored (listing TEXT NOT NULL, season TEXT NOT NULL, status TEXT NOT NULL, paid INTEGER NOT NULL, until INTEGER NOT NULL, event TEXT NOT NULL DEFAULT '', PRIMARY KEY (listing, season))");
@@ -3195,7 +3195,7 @@ function stripe_tell(string $what, string $key, array $more = array()): void {
       $lines = array($hi, t(__T("Your payment came through, and {listing} is a premium listing now."), $v),
         t(__T("Add photos, your logo, your own words and an offer line from your listing’s tools. A person looks at each one before it shows."), $v),
         premium_billing() !== '' ? t(__T("Stripe emails your receipt. To change your card or cancel, use Manage billing in your listing’s tools: cancelling keeps premium on until the end of what you paid for."), $v) : t(__T("Stripe emails your receipt."), $v));
-      // While the Sponsored page is open, premium paid through Stripe comes with a tile there.
+      // While the Sponsored page is open, premium comes with a tile there.
       if (sponsor_on() && ($key[0] === 'c' || $key[0] === 'p')) array_splice($lines, 2, 0, array($key[0] === 'c'
         ? t(__T("It also comes with a tile on the site’s Sponsored page, labeled Sponsored, from January 1 to April 30, while families choose summer camps."), $v)
         : t(__T("It also comes with a tile on the site’s Sponsored page, labeled Sponsored, from May to December, while families choose after-school programs."), $v)));
@@ -3282,9 +3282,10 @@ function stripe_hook(string $raw, string $header, int $now): array {
 }
 
 // The Sponsored page (step P7), on while its switch is ("sponsored" in data/switches.json). A tile comes with premium
-// paid through Stripe (not premium at no charge for a free program, nor premium made by hand: the page says every
-// listing on it pays to be there). From January 1 to the end of April 30 it shows camps, while families choose
-// summers; the rest of the year, after-school programs. No cap: every such listing is on it, in a new order each visit.
+// paid through Stripe or made premium by hand by the owner (premium.via "stripe" or "hand"; the owner's call, Dec 11),
+// not premium at no charge for a free program ("free"). From January 1 to the end of April 30 it shows camps, while
+// families choose summers; the rest of the year, after-school programs. No cap: every such listing is on it, in a new
+// order each visit.
 function sponsor_on(): bool { global $CFG; return !empty($CFG['stripe']['sponsored']); }
 // A day as words, in Philadelphia ("April 30").
 function day_text(int $t): string { $d = new DateTime('@' . $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format('F j'); }
@@ -3312,9 +3313,10 @@ function sponsor_own_season(string $key, int $now): string {
   $y = (int) substr($season, 1);
   return $key[0] === 'c' ? 'c' . $y : 'p' . ($y - 1);
 }
-// Whether a listing's premium is paid through Stripe and on now (the tile follows it, and stops when premium does).
+// Whether a listing's premium comes with a tile and is on now: paid through Stripe or made premium by hand, not a free
+// program's no-charge premium (the tile follows it, and stops when premium does).
 function sponsor_paid(string $key): bool {
-  return (bool) val("SELECT 1 FROM premium WHERE listing = ? AND via = 'stripe' AND (ends = 0 OR ends > ?) AND (unpaid = 0 OR unpaid > ?)", array($key, now(), now() - UNPAID_DAYS * 86400));
+  return (bool) val("SELECT 1 FROM premium WHERE listing = ? AND via IN ('stripe', 'hand') AND (ends = 0 OR ends > ?) AND (unpaid = 0 OR unpaid > ?)", array($key, now(), now() - UNPAID_DAYS * 86400));
 }
 function sponsor_taken_off(string $key, string $season): bool { return (bool) val("SELECT 1 FROM sponsored WHERE listing = ? AND season = ? AND status = 'off'", array($key, $season)); }
 // The listings with a tile now: in season, paid premium, a claim that stands, a listing still on the site (not a hidden
@@ -3322,7 +3324,7 @@ function sponsor_taken_off(string $key, string $season): bool { return (bool) va
 function sponsor_keys(int $now): array {
   list($kind, $season) = sponsor_season($now);
   $l = listings(); $keys = array();
-  foreach (q("SELECT p.listing FROM premium p WHERE p.via = 'stripe' AND (p.ends = 0 OR p.ends > ?) AND (p.unpaid = 0 OR p.unpaid > ?)
+  foreach (q("SELECT p.listing FROM premium p WHERE p.via IN ('stripe', 'hand') AND (p.ends = 0 OR p.ends > ?) AND (p.unpaid = 0 OR p.unpaid > ?)
               AND EXISTS (SELECT 1 FROM claims c WHERE c.listing = p.listing AND c.status = 'ok')
               AND NOT EXISTS (SELECT 1 FROM sponsored s WHERE s.listing = p.listing AND s.season = ? AND s.status = 'off')",
              array($now, $now - UNPAID_DAYS * 86400, $season))->fetchAll(PDO::FETCH_COLUMN) as $k) {

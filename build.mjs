@@ -28,7 +28,7 @@ const SWITCHES = [
     off: 'New accounts skip that screen. Nothing else changes.',
     cost: 'Nothing.' },
   { id: 'sponsored', key: 'sponsored', name: 'The Sponsored page', part: 'Step P7',
-    on: 'The /sponsored/ page, linked from the menu bar and the footer: a labeled tile for each listing whose premium is paid through Stripe, in a new order on every visit. Camps from January 1 to April 30, after-school programs the rest of the year. Each premium listing’s tools get a Sponsored tile tab: its line, its tile, and how often it was seen and opened. Nothing paid shows anywhere else.',
+    on: 'The /sponsored/ page, linked from the menu bar and the footer: a labeled tile for each premium listing (paid through Stripe or made premium by hand; not a free program’s no-charge premium), in a new order on every visit. Camps from January 1 to April 30, after-school programs the rest of the year. Each premium listing’s tools get a Sponsored tile tab: its line, its tile, and how often it was seen and opened. Nothing paid shows anywhere else.',
     off: 'No page, no menu or footer link, and no tab. Premium is the same either way.',
     cost: 'Nothing.' },
   { id: 'signupDates', key: 'signupDates', name: 'The sign-up calendar', part: 'Phase 14, Part 2',
@@ -4727,7 +4727,7 @@ ${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links wa
   <?php if ($pages > 1) { ?><nav class="pager" aria-label="Claimed listings, by page"><p class="hint">Listings <?php echo (($pageN - 1) * $PER + 1) . ' to ' . min($pageN * $PER, count($claims)) . ' of ' . count($claims); ?>, newest claim first.</p><p class="pager-links"><?php if ($pageN > 1) { ?><a class="btn" href="./?page=<?php echo $pageN - 1; ?>#claimed" rel="prev">Newer</a> <?php } ?><?php for ($pp = 1; $pp <= $pages; $pp++) { ?><?php if ($pp === $pageN) { ?><span class="pager-at" aria-current="page"><?php echo $pp; ?></span> <?php } else { ?><a href="./?page=<?php echo $pp; ?>#claimed"><?php echo $pp; ?></a> <?php } ?><?php } ?><?php if ($pageN < $pages) { ?><a class="btn" href="./?page=<?php echo $pageN + 1; ?>#claimed" rel="next">Older</a><?php } ?></p></nav><?php } ?>
   <?php } ?>
   <?php if ($tiles) { ?><h2 id="tiles">On the Sponsored page now (<?php echo count(array_filter($tiles, function ($x) { return !$x['off']; })); ?>)</h2>
-  <p class="hint"><?php echo $spKind === 'c' ? 'Camps, January to April 30.' : 'After-school programs, May to December.'; ?> Every listing whose premium is paid through Stripe has a tile (step P7), with how often it was seen and opened this season. Taking a tile off keeps the listing premium and emails nobody; Put it back undoes it.</p>
+  <p class="hint"><?php echo $spKind === 'c' ? 'Camps, January to April 30.' : 'After-school programs, May to December.'; ?> Every premium listing, paid through Stripe or made premium by hand, has a tile (step P7; not a free program’s no-charge premium), with how often it was seen and opened this season. Taking a tile off keeps the listing premium and emails nobody; Put it back undoes it.</p>
   <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Listing</th><th scope="col">Premium since</th><th scope="col">Seen, opened</th><?php if ($decide) { ?><th scope="col"></th><?php } ?></tr></thead><tbody>
   <?php foreach ($tiles as $x) { ?><tr><th scope="row">${e('$name($x["listing"])')}<?php if ($x['off']) { ?><br><span class="hint">taken off</span><?php } ?></th><td>${e('$day($x["since"])')}</td><td>${e('(int) $x["views"] . ", " . (int) $x["clicks"]')}</td><?php if ($decide) { ?><td><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="tile" value="${e('$x["listing"]')}"><?php if ($x['off']) { ?>${act('tile_on', 'Put it back')}<?php } else { ?>${act('tile_off', 'Take the tile off')}<?php } ?></form></td><?php } ?></tr><?php } ?>
   </tbody></table></div><?php } ?>
@@ -5021,10 +5021,11 @@ if ($have) {
   try {
     foreach ($db->query("SELECT p.*, u.email, u.first, u.last FROM photos p JOIN claims c ON c.id = p.claim_id JOIN users u ON u.id = c.user_id WHERE p.status != 'declined' AND c.status = 'ok' ORDER BY p.id") as $x) { if (!is_file($photoFile($x['id']))) continue; if ($x['status'] === 'new') $photosNew[] = $x; else $photosLive[] = $x; }
   } catch (Exception $e) { /* a database from before photos */ }
-  // The Sponsored page's tiles now (step P7): listings whose premium is paid through Stripe and on, of the season's kind,
+  // The Sponsored page's tiles now (step P7): listings whose premium is on, paid through Stripe or made by hand (not a free
+  // program's no-charge premium), of the season's kind,
   // with a claim that stands, and their counts; the ones taken off for the season too, to put back.
   try {
-    $tq = $db->prepare("SELECT p.listing, p.since, EXISTS (SELECT 1 FROM sponsored s WHERE s.listing = p.listing AND s.season = ? AND s.status = 'off') AS off FROM premium p WHERE p.via = 'stripe' AND (p.ends = 0 OR p.ends > ?) AND (p.unpaid = 0 OR p.unpaid > ?) AND substr(p.listing, 1, 1) = ? AND EXISTS (SELECT 1 FROM claims c WHERE c.listing = p.listing AND c.status = 'ok') ORDER BY p.since");
+    $tq = $db->prepare("SELECT p.listing, p.since, EXISTS (SELECT 1 FROM sponsored s WHERE s.listing = p.listing AND s.season = ? AND s.status = 'off') AS off FROM premium p WHERE p.via IN ('stripe', 'hand') AND (p.ends = 0 OR p.ends > ?) AND (p.unpaid = 0 OR p.unpaid > ?) AND substr(p.listing, 1, 1) = ? AND EXISTS (SELECT 1 FROM claims c WHERE c.listing = p.listing AND c.status = 'ok') ORDER BY p.since");
     $tq->execute(array($spSeason, time(), time() - 7 * 86400, $spKind));
     $hq = $db->prepare('SELECT k, COALESCE(SUM(n), 0) AS n FROM sponsored_hits WHERE listing = ? AND season = ? GROUP BY k');
     foreach ($tq->fetchAll() as $x) {
@@ -7617,8 +7618,8 @@ ${todo.length ? `<section class="section">
 }
 
 // The Sponsored page (step P7; docs/program-managers.md, "The Sponsored page"). One labeled page where every listing
-// whose premium is paid through Stripe has a tile, so families who don't know it can find it, with no list or search
-// reordered: camps from January 1 to April 30, while families choose summers, and after-school programs the rest of
+// with premium (paid through Stripe or made premium by hand, not a free program's no-charge premium) has a tile, so
+// families who don't know it can find it, with no list or search reordered: camps from January 1 to April 30, while families choose summers, and after-school programs the rest of
 // the year. The page is built empty: site.js asks the accounts service (GET sponsored) for the season and its tiles,
 // each drawn from the listing's own facts plus the line its manager wrote once it is approved, shows the season's
 // heading, and puts the tiles in a new order every visit. Every tile says "Sponsored" and opens the listing on this

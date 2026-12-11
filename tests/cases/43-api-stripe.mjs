@@ -222,7 +222,7 @@ async function paidPremium(site, key, mgr) {
 }
 const esc = t => t.replace(/&/g, '&amp;').replace(/'/g, '&#039;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-test('the Sponsored page: paid premium comes with a labeled tile, camps from January to April and after-school programs the rest of the year; free, by-hand and plain listings get none; the line is checked first, views and clicks are counted, and the owner can take a tile off', async (ctx) => {
+test('the Sponsored page: premium (paid through Stripe or made by hand) comes with a labeled tile, camps from January to April and after-school programs the rest of the year; a free program’s no-charge premium and plain listings get none; the line is checked first, views and clicks are counted, and the owner can take a tile off', async (ctx) => {
   const { site, mail } = ctx;
   fs.writeFileSync(keyFile(site), SECRET + '\n');
   site.sponsoredClear();
@@ -244,10 +244,10 @@ test('the Sponsored page: paid premium comes with a labeled tile, camps from Jan
     eq(d.on, true); eq(d.kind, 'camps');
     let t = d.tiles.find(x => x.l === k1);
     ok(t, 'its tile'); eq(t.n, c1.name); ok(t.u && !/^https?:/.test(t.u), 'opens its listing on this site'); ok(!('line' in t), 'the line waits for its check');
-    eq(d.tiles.length, 1, 'only paid premium');
+    eq(d.tiles.length, 1, 'only premium');
     let cl = await claimOf(ctx, m1, k1);
     eq(cl.sponsor.paid, true); eq(cl.sponsor.showing, true); eq(cl.sponsor.inSeason, true); eq(cl.sponsor.tile.n, c1.name);
-    // A camp that is claimed but not premium, and one made premium by hand: no tile, and no tab for the plain one.
+    // A camp that is claimed but not premium: no tile and no tab. Made premium by hand, it gets one; premium off, it goes.
     const c2 = camp(site, 0), k2 = 'c:' + c2.id, m2 = someone('sp-plain');
     await grant(site, m2, k2);
     eq((await claimOf(ctx, m2, k2)).sponsor, null);
@@ -258,8 +258,11 @@ test('the Sponsored page: paid premium comes with a labeled tile, camps from Jan
     const cid = site.sql(`SELECT c.id FROM claims c JOIN users u ON u.id = c.user_id WHERE u.email = '${m2}' AND c.listing = '${k2}'`)[0].id;
     await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf, do: 'premium_on', id: String(cid) }).toString(), redirect: 'manual' });
     cl = await claimOf(ctx, m2, k2);
-    eq(cl.sponsor.paid, false); eq(cl.sponsor.showing, false);
-    ok(!(await ctx.api().okay('GET', 'sponsored')).tiles.some(x => x.l === k2), 'premium by hand gets no tile');
+    eq(cl.sponsor.paid, true); eq(cl.sponsor.showing, true);
+    ok((await ctx.api().okay('GET', 'sponsored')).tiles.some(x => x.l === k2), 'premium made by hand gets a tile too');
+    await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf, do: 'premium_off', id: String(cid) }).toString(), redirect: 'manual' });
+    ok(!(await ctx.api().okay('GET', 'sponsored')).tiles.some(x => x.l === k2), 'premium off by hand, the tile goes with it');
+    eq((await claimOf(ctx, m2, k2)).sponsor, null, 'and the tab');
     // A program paid through Stripe waits for its season.
     const p1 = paidProgram(site, 0), pk = 'p:' + p1.id, pm = someone('sp-prog');
     await paidPremium(site, pk, pm);
