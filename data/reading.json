@@ -382,5 +382,11 @@
     "how": "browser",
     "why": "A plain fetch got a “please wait while your request is being verified” bot check on 2026-12-09; a headless browser showed the camp pages.",
     "seen": "2026-12-09"
+  },
+  {
+    "match": "playonphilly.org/programs/summer-program",
+    "how": "browser",
+    "why": "A plain fetch got HTTP 403 on 2026-12-11 while a headless browser read the page.",
+    "seen": "2026-12-11"
   }
 ]
