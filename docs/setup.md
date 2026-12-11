@@ -120,7 +120,7 @@ or Google, like any account). There is no shared password.
 | `wording` | Edit and publish the site's wording and the emails' wording; leave and close notes on sentences |
 | `emails` | Open The site's emails |
 | `numbers` | Open Site numbers |
-| `listings` | See every listing's state on Claims and changes and Families asking: claimed or not, since when, premium or not, what waits. No manager's name or address, and no buttons |
+| `listings` | See every listing's state on Claims, Updates to approve and Families asking: claimed or not, since when, premium or not, what waits. No manager's name or address, and no buttons |
 | `decide` | Decide claims, photos, words, offers and queue items; decline a held review; give a listing to an account by hand; make one premium. Sees managers' names and addresses. Includes `listings` |
 | `publish`, `mail`, `switches`, `accounts` | Approving run pull requests, Undo and publishing a review; Mail for you; turning a switch and the autopilot's mode; looking up an account. **Not offered yet**: they come with a second step at sign-in (step A5). Until then only owners have them, and a row that lists one is ignored (`TEAM_OFFERED`) |
 
@@ -142,7 +142,8 @@ the menu all read it.
 | The site's emails, `/edit/emails/` | `emails` | Changing a sentence: `wording` |
 | Site numbers, `/edit/stats/` | `numbers` | |
 | Families asking, `/edit/requests/` | `listings` | |
-| Claims and changes, `/edit/claims/` | `listings`, to read | Every button, the "Who" column, photos and the grant form: `decide` |
+| Claims, `/edit/claims/` | `listings`, to read | Every button, the "Who" column and the grant form: `decide` |
+| Updates to approve, `/edit/updates/` | `listings`, to read | Every button, who sent each thing and the photos: `decide`; Push it live: `publish` |
 | The queue, `/edit/queue/` | `decide` | |
 | Needs you, `/edit/needs/` | `decide`, `publish` or `mail` | Claims, photos, words, premium and queue items, and declining a review: `decide`. Approve, Decline, Undo and publishing a review: `publish`. Mail: `mail` (anyone else sees a count). The autopilot's mode: `switches` |
 | What the autopilot merged, `/edit/autopilot/` | `decide` or `publish` | Undo: `publish` |

@@ -102,7 +102,7 @@ test('a premium listing’s social links and Instagram posts: sent by its manage
   // The owner checks the links and publishes both on the review page.
   const form = o => Object.entries(o).map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v)).join('&');
   const cookie = ctx.site.adminCookie();   // the owner's pages open for a site admin's account
-  const page = await (await fetch(`${ctx.site.base}/edit/claims/`, { headers: { Cookie: cookie } })).text();
+  const page = await (await fetch(`${ctx.site.base}/edit/updates/`, { headers: { Cookie: cookie } })).text();
   includes(page, 'Social links'); includes(page, 'Instagram posts (parents tap to load them)');
   includes(page, 'href="https://www.instagram.com/reel/AAAAA2/"', 'each link opens for a look');
   const csrf = /name="csrf" value="([^"]+)"/.exec(page)[1];
@@ -158,7 +158,7 @@ test('a premium listing’s pin in Kids’ Playground: sent by its manager, chec
   // The owner publishes it on the review page.
   const form = o => Object.entries(o).map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v)).join('&');
   const cookie = ctx.site.adminCookie();   // the owner's pages open for a site admin's account
-  const page = await (await fetch(`${ctx.site.base}/edit/claims/`, { headers: { Cookie: cookie } })).text();
+  const page = await (await fetch(`${ctx.site.base}/edit/updates/`, { headers: { Cookie: cookie } })).text();
   includes(page, 'Kids’ Playground pin (kids see it only after going there)'); includes(page, 'Name: Dance Star'); includes(page, 'Color: green');
   const csrf = /name="csrf" value="([^"]+)"/.exec(page)[1];
   const id = new RegExp('Name: Dance Star[\\s\\S]*?name="id" value="(\\d+)"').exec(page)[1];

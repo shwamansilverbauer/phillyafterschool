@@ -22,8 +22,8 @@ const seedMain = github => github.repo.put('data/programs.json', JSON.stringify(
 const mainProgs = github => JSON.parse(github.repo.read('data/programs.json'));
 
 function claims(site, cookie = site.adminCookie()) {
-  const get = async () => { const r = await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: cookie }, redirect: 'manual' }); return { status: r.status, html: await r.text() }; };
-  const post = async body => { const r = await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: cookie, 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString(), redirect: 'manual' }); return { status: r.status, said: decodeURIComponent((r.headers.get('location') || '').replace(/^.*?said=/, '')) }; };
+  const get = async () => { const r = await fetch(`${site.base}/edit/updates/`, { headers: { Cookie: cookie }, redirect: 'manual' }); return { status: r.status, html: await r.text() }; };
+  const post = async body => { const r = await fetch(`${site.base}/edit/updates/`, { method: 'POST', headers: { Cookie: cookie, 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString(), redirect: 'manual' }); return { status: r.status, said: decodeURIComponent((r.headers.get('location') || '').replace(/^.*?said=/, '')) }; };
   const csrf = h => /name="csrf" value="([0-9a-f]{64})"/.exec(h)[1];
   const unhtml = s => s.replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   // What the form under one update showed, as the browser would send it back, with changes on top.

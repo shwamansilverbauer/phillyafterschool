@@ -30,7 +30,7 @@ test('the Admin menu: Marketing sees only its pages, an owner every one with Peo
   const b = await ctx.browser();
 
   const ts = await b.context(site, { sid: site.seed(sam, 'Sam').sid });
-  eq((await menu(ts)).join(' '), 'edit/home/ edit/stats/ edit/switches/ edit/claims/ edit/requests/ edit/');
+  eq((await menu(ts)).join(' '), 'edit/home/ edit/stats/ edit/switches/ edit/claims/ edit/updates/ edit/requests/ edit/');
   // Creative now: the next time the account is read, the menu follows.
   ok((await people(site, owner, { do: 'preset', email: sam, preset: 'creative' })).includes('Sam is now Creative'));
   eq((await menu(ts)).join(' '), 'edit/home/ edit/switches/ edit/ edit/emails/');
@@ -39,7 +39,7 @@ test('the Admin menu: Marketing sees only its pages, an owner every one with Peo
 
   const to = await b.context(site, { sid: owner.replace(/^pas_s=/, '') });
   const all = await menu(to);
-  eq(all.length, 11); ok(all.includes('edit/people/') && all.includes('edit/needs/'), all.join(' '));
+  eq(all.length, 12); ok(all.includes('edit/people/') && all.includes('edit/needs/'), all.join(' '));
   await to.close();
 
   const tp = await b.context(site, { sid: site.seed(someone('menu-parent'), 'Pat').sid });

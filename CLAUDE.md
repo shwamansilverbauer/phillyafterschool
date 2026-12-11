@@ -56,7 +56,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | `src/site.js`, `src/groups.js`, `src/kids-corner.js`, `src/edit.js` | The pages' scripts: lists and planners, accounts, Kids' Playground, the edit pages |
 | `src/server/groups-api.php` | The accounts API (built into `groups/api.php`): sign-in, plans, sharing, follows, claims, premium, push, backups |
 | `src/server/edit-queue.php`, `edit-send.php`, `gh.php` | `/edit/` publishing and the queue's page, through the GitHub key on the host |
-| `src/server/claims-push.php` | Pushing a program manager's update live from `/edit/claims/`: the form, the checks, one commit to `data/programs.json` on main with a `told` entry (pasted into the claims page after `gh.php`) |
+| `src/server/claims-push.php` | Pushing a program manager's update live from `/edit/updates/` (Updates to approve; `/edit/claims/` and it are one builder, `editClaimsPhp()`): the form, the checks, one commit to `data/programs.json` on main with a `told` entry (pasted into the claims page after `gh.php`) |
 | `src/server/edit-home.php`, `edit-switches.php`, `edit-people.php` | The admin home, the switches page, and People (`/edit/people/`: who is on the team and what each can do, for owners) |
 | `src/server/queue.php` | The private queue's shared code (pasted into the API and the queue page): gathers the items, writes `queue/open.json` to the ops repository |
 | `src/server/autopilot.php`, `edit-needs.php`, `edit-autopilot.php` | The Needs-you page (`/edit/needs/`), the autopilot log with Undo (`/edit/autopilot/`), the switch, and what the morning summary reads (pasted into the API) |
@@ -91,7 +91,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | The suggestion form, the contact page | [`docs/pages.md`](docs/pages.md): "The suggestion form", "The contact page" |
 | Build your week, days off, summer plan, the calendar | [`docs/planners.md`](docs/planners.md) |
 | Accounts, sign-in, co-parents, share groups | [`docs/accounts.md`](docs/accounts.md): "Accounts, profiles and sharing" |
-| Claiming a listing, and pushing a manager's proposed change live from `/edit/claims/` | [`docs/accounts.md`](docs/accounts.md): "Program managers: claiming a listing" and "Pushing a proposed change live" (bullets in the first section) |
+| Claiming a listing (`/edit/claims/`), and pushing a manager's proposed change live from `/edit/updates/` | [`docs/accounts.md`](docs/accounts.md): "Program managers: claiming a listing" and "Pushing a proposed change live" (bullets in the first section) |
 | Follows, favorites, the profile and account pages | [`docs/accounts.md`](docs/accounts.md) |
 | Premium listings, the monthly numbers, space, reviews | [`docs/program-managers.md`](docs/program-managers.md) |
 | Payments through Stripe (the webhook, Manage billing, payments that match no listing), the Sponsored page | [`docs/program-managers.md`](docs/program-managers.md): "Paying, and what Stripe tells the site" and "The Sponsored page"; setting it up in [`docs/operations.md`](docs/operations.md): "Payments through Stripe" |
