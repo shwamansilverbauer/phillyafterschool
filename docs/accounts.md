@@ -139,12 +139,25 @@ These are the only parts of the site that store anything about a child on the se
   A claimed listing shows a "Claimed" mark, fetched from `groups/api.php?action=claimed` (listing keys only, never
   who). A manager can propose changes to a listing they hold; nothing changes on the site. Each claim and each
   proposed change is emailed to the contact address and listed on `/edit/claims/` (behind the edit sign-in), where
-  the owner approves or declines a waiting claim, takes a claim away, and marks a proposed change published or
-  declined; the manager is emailed each time. Declining or taking a claim away needs a reason, picked from a list or
+  the owner approves or declines a waiting claim, takes a claim away, and pushes a proposed change live or declines
+  it; the manager is emailed each time. Declining or taking a claim away needs a reason, picked from a list or
   typed, and the email says it (see "The emails" in `docs/emails.md`). A proposed change also goes to the research runs through the private
   queue (see "The private queue" in `docs/listings.md`); when a run settles it, it is marked there and the manager
-  gets that answer instead. To apply a change, edit the listing data as usual (or paste it to
-  Claude), then mark it published. One account can hold 12 claims and one listing 5 claimants.
+  gets that answer instead. One account can hold 12 claims and one listing 5 claimants.
+- **Pushing a proposed change live** (step M1a, `src/server/claims-push.php`, pasted into the claims page). Under each
+  waiting change to a program, someone with Publish (an owner, until step A5) sees the listing's fields as `main` has
+  them: hours, pick-up time, cost, weekdays, the weekend block (days, times, summary, term, cost) when it has one, the
+  sign-up link, next term and the sign-up dates with their kinds. They change what the update asks for and press
+  **Push it live**: one commit to `data/programs.json` on `main` through the GitHub key, as the switches page commits,
+  so the site builds, tests and publishes it in about ten minutes. The change carries a `told` entry ("how": "proposed
+  from its claim, pushed live from the claims page") naming the fields, so no run puts the website's older words back;
+  the update is marked done with each field before and after (`edits.pushed`), and the manager gets "Your change is
+  published". Each value is checked the way the build checks it (hours and cost not empty, an https sign-up link, a
+  real day and a label on each date, a new date not already past, Saturday or Sunday for weekend classes, a time only
+  for a ticked day), so a push can't leave `main` unable to build; a field `main` has changed since the page was drawn
+  is refused rather than written over. Camps aren't pushed from here yet (they have no `told` entries; step M2).
+  "Already on the site" settles one handled another way and tells the manager it's live. Updates settled in the last
+  90 days stay listed under the waiting ones, with what changed.
   `/managers/` opens on a search of every listing, which works signed out; picking one asks for a sign-in at that
   listing's address. The home page's "Program managers" box links there, `?q=` prefills the search, and a
   listing's "Claim this listing" link lands there with the listing picked (`?l=`). "Continue with Google" works for

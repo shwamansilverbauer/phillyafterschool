@@ -2434,6 +2434,19 @@ a.pm-soc:hover{border-color:var(--ink)}
 .pm-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;width:100%;max-width:640px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 /* a one-line box in a manager's form is one line tall (these forms are columns, where a flex basis becomes a height) */
 .g-form.claim-edit input[type],.g-form.claim-photo input[type=text],.g-form.pm-form input[type=text]{flex:none}
+/* pushing a manager's update live, on /edit/claims/: the listing's fields, compact enough to read on a phone */
+.g-form.push-form{gap:10px;margin:12px 0 4px}
+.g-form.push-form input[type=text]{flex:none;min-height:44px;padding:10px 12px}
+.push-form > label{font-weight:600;margin-bottom:-6px}
+.push-form textarea{font:inherit;font-size:1rem;line-height:1.45;width:100%;min-height:72px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);resize:vertical}
+.push-ticks,.push-dates{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:0;display:flex;flex-wrap:wrap;gap:8px 16px}
+.push-ticks legend,.push-dates legend{font-weight:600;padding:0 4px}
+.push-dates{flex-direction:column}
+.push-dates .hint{margin:0}
+.push-date{display:flex;flex-wrap:wrap;gap:6px}
+.push-date input,.push-date select{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g-form .push-date input[type=text]{flex:1 1 200px;min-height:0;padding:8px 10px}
+details.handled summary{cursor:pointer}
 .pm-part .claim-nums{align-self:stretch;max-width:560px}
 .stat-table.wrap th,.stat-table.wrap td{white-space:normal;text-align:left;vertical-align:top}
 .stat-table.wrap .actions{margin-top:6px}
