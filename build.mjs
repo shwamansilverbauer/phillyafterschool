@@ -4011,7 +4011,7 @@ const asksFor = p => [
   ...staleTold(p).map(t => ({ id: 'told-' + t.on, q: `On ${longDate(t.on)} you told us: “${t.says}” Is that still right? If anything has changed, reply to this email or propose a change from your listing’s tools, and the listing will be updated.` })),
 ];
 const claimListings = () => Object.fromEntries([
-  ...testListings.map(p => ['p:' + p.id, { n: p.name, d: p.claimDomain, m: 'match', h: 1, f: listingFields(p), ...(p.notPosted ? { np: p.notPosted } : {}) }]),
+  ...testListings.map(p => ['p:' + p.id, { n: p.name, d: p.claimDomain, m: 'match', h: 1, f: listingFields(p), ...(p.price === 'free' ? { fr: 1 } : {}), ...(p.notPosted ? { np: p.notPosted } : {}) }]),
   ...programs.map(p => ['p:' + p.id, { n: fullName(p), d: baseDomain(p.website), m: claimMode(baseDomain(p.website), !!p.clubs), ...(p.price === 'free' ? { fr: 1 } : {}), ...(reviewsFor(p.id).length ? { r: reviewsFor(p.id).length } : {}), ...(upcomingDates(p).length ? { u: 1 } : {}), ...(asksFor(p).length ? { a: asksFor(p) } : {}), ...(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(p.email || '') ? { e: p.email } : {}), ...(p.notPosted ? { np: p.notPosted } : {}), f: listingFields(p) }]),   // r:published reviews, u: a sign-up date still to come (for the emails to its managers), e: the address its website publishes (for a claim by code)
   // fr: free for families (premium at no charge, step P7); t: what the camp's tile on the Sponsored camps page shows
   ...summerCamps.map(c => ['c:' + c.id, { n: c.name + ' (summer camp)', d: baseDomain(c.website), m: claimMode(baseDomain(c.website)), ...(c.price === 'free' ? { fr: 1 } : {}),
@@ -4697,6 +4697,11 @@ ${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links wa
   <?php foreach ($claims as $c) { ?><tr><th scope="row">${e('$name($c["listing"])')}</th><?php if ($decide) { ?><td>${e('$c["first"] . " " . $c["last"]')}<br><span class="hint">${e('$c["email"]')}<?php if (isset($c["domain"]) && $c["domain"] === 'by hand') { ?> · given by hand<?php } ?></span></td><?php } ?><td>${e('$day($c["created"])')}<?php if (!$decide && isset($c["domain"]) && $c["domain"] === 'by hand') { ?><br><span class="hint">given by hand</span><?php } ?></td>${GROUPS.premium !== 'off' ? `<td><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><br><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><br><span class="hint">since ${e('$day($premium[$c["listing"]])')}<?php if (isset($paid[$c["listing"]])) { ?> · ${e('$paid[$c["listing"]]')}<?php } ?></span><?php if ($decide) { ?>${form('$c["id"]', act('premium_off', 'Turn off'))}<?php } ?><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><br><span class="hint">${e('$day($asks[(int) $c["id"]]["created"])')}</span><?php } elseif (!$decide) { ?>Not premium<?php } ?><?php if ($decide) { ?>${form('$c["id"]', act('premium_on', 'Make it premium'))}<?php } ?><?php } ?></td>` : ''}<?php if ($decide) { ?><td>${declineForm('$c["id"]', 'claim_remove', 'Take the claim away')}</td><?php } ?></tr><?php } ?>
   </tbody></table></div>
   <?php } ?>
+  <?php if ($tiles) { ?><h2 id="tiles">Sponsored tiles this season (<?php echo count($tiles); ?>)</h2>
+  <p class="hint">The camps on the Sponsored camps page (step P7), with how often each tile was seen and opened. Taking a tile off frees its place and refunds nothing: refund in Stripe if that’s owed. Its manager isn’t emailed.</p>
+  <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Camp</th><th scope="col">On</th><th scope="col">Seen, opened</th><?php if ($decide) { ?><th scope="col"></th><?php } ?></tr></thead><tbody>
+  <?php foreach ($tiles as $x) { ?><tr><th scope="row">${e('$name($x["listing"])')}</th><td>${e('$day($x["paid"]) . " to " . $day($x["until"])')}<?php if ($x['how'] !== '') { ?><br><span class="hint">${e('$x["how"]')}</span><?php } ?></td><td>${e('(int) $x["views"] . ", " . (int) $x["clicks"]')}</td><?php if ($decide) { ?><td><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="tile" value="${e('$x["listing"]')}">${act('tile_off', 'Take the tile off')}</form></td><?php } ?></tr><?php } ?>
+  </tbody></table></div><?php } ?>
   <?php if ($decide) { ?><h2 id="grant">Give a listing to an account by hand</h2>
   <p class="hint">For someone you know runs a program whose email address isn’t at the program’s website (a Gmail address, say). They need a free account on the site first, with their name on it. The listing then shows as claimed, and they’re emailed.</p>
   <form method="post" action="./" class="g-form grant-form"><input type="hidden" name="csrf" value="${e('$csrf')}">
@@ -4735,7 +4740,7 @@ $csrf = hash_hmac('sha256', 'claims-form', edit_key());
 $said = isset($_GET['said']) && is_string($_GET['said']) ? substr($_GET['said'], 0, 200) : '';
 $file = dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
 $have = is_file($file);
-$pending = array(); $claims = array(); $declined = array(); $edits = array(); $photosNew = array(); $photosLive = array(); $extrasNew = array(); $extrasLive = array(); $premium = array(); $asks = array(); $paid = array();
+$pending = array(); $claims = array(); $declined = array(); $edits = array(); $photosNew = array(); $photosLive = array(); $extrasNew = array(); $extrasLive = array(); $premium = array(); $asks = array(); $paid = array(); $tiles = array();
 $PREMIUM = ${JSON.stringify(GROUPS.premium)};
 $ALWAYS = array(${testListings.filter(p => p.premium === true).map(p => JSON.stringify('p:' + p.id)).join(', ')});   // test listings that are premium without a payment
 $photoFile = function ($id) { return dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/photos/' . (int) $id . '.jpg'; };
@@ -4853,6 +4858,15 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       }
     } catch (Exception $e) { /* a database from before photos: nothing to do */ }
   }
+  // A sponsored tile taken off (step P7): a refund, or a tile from a test payment in Stripe's sandbox. Its place is free
+  // again; the payment stays as it is in Stripe.
+  if ($ok && $do === 'tile_off') {
+    $tile = isset($_POST['tile']) && is_string($_POST['tile']) ? $_POST['tile'] : '';
+    try {
+      $st = $db->prepare("UPDATE sponsored SET status = 'off' WHERE listing = ? AND status = 'on' AND until > ?"); $st->execute(array($tile, time()));
+      $msg = $st->rowCount() ? 'The tile is off the Sponsored camps page, and its place is free again. Nothing was refunded: do that in Stripe if it’s owed.' : 'That tile was already off.';
+    } catch (Exception $e) { $msg = 'That didn’t go through. Try again.'; }
+  }
   // Premium: which listings are, and what their managers wrote.
   if ($ok && $PREMIUM !== 'off' && in_array($do, array('premium_on', 'premium_off'), true)) {
     try {
@@ -4908,6 +4922,18 @@ if ($have) {
   try {
     foreach ($db->query("SELECT p.*, u.email, u.first, u.last FROM photos p JOIN claims c ON c.id = p.claim_id JOIN users u ON u.id = c.user_id WHERE p.status != 'declined' AND c.status = 'ok' ORDER BY p.id") as $x) { if (!is_file($photoFile($x['id']))) continue; if ($x['status'] === 'new') $photosNew[] = $x; else $photosLive[] = $x; }
   } catch (Exception $e) { /* a database from before photos */ }
+  // This season's sponsored tiles (step P7), with their counts, and whether the payment was a test one in Stripe's sandbox.
+  try {
+    $tq = $db->prepare("SELECT s.listing, s.season, s.paid, s.until, s.event, e.live, e.why FROM sponsored s LEFT JOIN stripe_events e ON e.id = s.event WHERE s.status = 'on' AND s.until > ? ORDER BY s.paid");
+    $tq->execute(array(time()));
+    $hq = $db->prepare('SELECT k, COALESCE(SUM(n), 0) AS n FROM sponsored_hits WHERE listing = ? AND season = ? GROUP BY k');
+    foreach ($tq->fetchAll() as $x) {
+      $hq->execute(array($x['listing'], $x['season'])); $n = array('view' => 0, 'click' => 0); foreach ($hq->fetchAll() as $h) $n[$h['k']] = (int) $h['n'];
+      $x['views'] = $n['view']; $x['clicks'] = $n['click'];
+      $x['how'] = trim(($x['why'] === 'by-hand' ? 'turned on by hand' : '') . ($x['live'] !== null && (int) $x['live'] === 0 ? ($x['why'] === 'by-hand' ? ', ' : '') . 'a test payment in Stripe’s sandbox' : ''));
+      $tiles[] = $x;
+    }
+  } catch (Exception $e) { /* a database from before the Sponsored camps page */ }
   if ($PREMIUM !== 'off') try {
     foreach ($db->query('SELECT listing, since FROM premium') as $x) $premium[$x['listing']] = (int) $x['since'];
     // How each is paid for (step P7), for the Premium column: through Stripe, at no charge for a free program, or by hand,

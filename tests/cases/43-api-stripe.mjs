@@ -278,6 +278,25 @@ test('the Sponsored camps page: a camp pays for a place, its tile is labeled and
   const a = await fetch(`${site.base}/edit/needs/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: ncsrf, do: 'pay_tile', pay: full.id }).toString(), redirect: 'manual' });
   includes(decodeURIComponent(a.headers.get('location')), 'The tile is on');
   eq((await ctx.api().okay('GET', 'sponsored')).tiles.length, 3);
+  // Claims and changes lists this season's tiles, with the counts and which payments were sandbox tests; taking one
+  // off (a refund, or a test tile) frees its place and refunds nothing.
+  let cp = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: owner } })).text();
+  const tilesPart = cp.slice(cp.indexOf('id="tiles"'), cp.indexOf('id="grant"'));
+  includes(tilesPart, 'Sponsored tiles this season (3)'); includes(tilesPart, c1.name.replace(/&/g, '&amp;').replace(/'/g, '&#039;').replace(/"/g, '&quot;').replace(/</g, '&lt;')); includes(tilesPart, '1, 1');
+  includes(tilesPart, 'turned on by hand, a test payment in Stripe’s sandbox');
+  const tcsrf = /name="csrf" value="([0-9a-f]{64})"/.exec(cp)[1];
+  const off = await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: tcsrf, do: 'tile_off', tile: k3 }).toString(), redirect: 'manual' });
+  includes(decodeURIComponent(off.headers.get('location') || ''), 'Nothing was refunded');
+  d = await ctx.api().okay('GET', 'sponsored');
+  eq(d.tiles.length, 2); ok(!d.tiles.some(t => t.l === k3), 'that tile is off');
+  await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: tcsrf, do: 'tile_off', tile: k2 }).toString(), redirect: 'manual' });
+  eq((await ctx.api().okay('GET', 'sponsored')).left, 1, 'its place is free again');
+  // Someone with Listings alone sees the list but no button.
+  const lm = someone('pay-tiles-mkt');
+  const ptok = (await (await fetch(`${site.base}/edit/people/`, { headers: { Cookie: owner } })).text()).match(/name="csrf" value="([0-9a-f]{64})"/)[1];
+  await fetch(`${site.base}/edit/people/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: ptok, do: 'add', email: lm, name: 'Lou', preset: 'marketing' }).toString(), redirect: 'manual' });
+  cp = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: 'pas_s=' + site.seed(lm, 'Lou').sid } })).text();
+  includes(cp, 'Sponsored tiles this season (1)'); excludes(cp, 'Take the tile off');
 });
 
 test('the Sponsored camps page with its switch off: no page, no footer link, no tiles, and a camp can’t buy a place', async () => {

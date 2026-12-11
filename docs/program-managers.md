@@ -384,6 +384,10 @@ endorsement.
 - **Counts.** A tile seen (once per tab) and a tile opened are counted on the site's own server (`sponsored_hits`:
   the camp, the season, the kind, the day, a number; nothing about who, and not a manager's own visits). The
   manager's tab shows both for the season. A script driving a browser isn't counted.
+- **Taking a tile off.** `/edit/claims/` lists this season's tiles under "Sponsored tiles this season", with their
+  dates, how often each was seen and opened, and whether the payment was a test in Stripe's sandbox or the tile was
+  turned on by hand. "Take the tile off" (Decide; Listings sees the list without it) frees the place, for a refund or a
+  tile left from testing. It refunds nothing (that's done in Stripe) and emails nobody.
 - **Free camps** never have to pay for anything: a place on this page is the one paid thing a camp can choose, and
   their listing is the same either way.
 
