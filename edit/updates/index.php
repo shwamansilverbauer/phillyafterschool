@@ -814,10 +814,11 @@ if ($have) {
   try {
     foreach ($db->query("SELECT p.*, u.email, u.first, u.last FROM photos p JOIN claims c ON c.id = p.claim_id JOIN users u ON u.id = c.user_id WHERE p.status != 'declined' AND c.status = 'ok' ORDER BY p.id") as $x) { if (!is_file($photoFile($x['id']))) continue; if ($x['status'] === 'new') $photosNew[] = $x; else $photosLive[] = $x; }
   } catch (Exception $e) { /* a database from before photos */ }
-  // The Sponsored page's tiles now (step P7): listings whose premium is paid through Stripe and on, of the season's kind,
+  // The Sponsored page's tiles now (step P7): listings whose premium is on, paid through Stripe or made by hand (not a free
+  // program's no-charge premium), of the season's kind,
   // with a claim that stands, and their counts; the ones taken off for the season too, to put back.
   try {
-    $tq = $db->prepare("SELECT p.listing, p.since, EXISTS (SELECT 1 FROM sponsored s WHERE s.listing = p.listing AND s.season = ? AND s.status = 'off') AS off FROM premium p WHERE p.via = 'stripe' AND (p.ends = 0 OR p.ends > ?) AND (p.unpaid = 0 OR p.unpaid > ?) AND substr(p.listing, 1, 1) = ? AND EXISTS (SELECT 1 FROM claims c WHERE c.listing = p.listing AND c.status = 'ok') ORDER BY p.since");
+    $tq = $db->prepare("SELECT p.listing, p.since, EXISTS (SELECT 1 FROM sponsored s WHERE s.listing = p.listing AND s.season = ? AND s.status = 'off') AS off FROM premium p WHERE p.via IN ('stripe', 'hand') AND (p.ends = 0 OR p.ends > ?) AND (p.unpaid = 0 OR p.unpaid > ?) AND substr(p.listing, 1, 1) = ? AND EXISTS (SELECT 1 FROM claims c WHERE c.listing = p.listing AND c.status = 'ok') ORDER BY p.since");
     $tq->execute(array($spSeason, time(), time() - 7 * 86400, $spKind));
     $hq = $db->prepare('SELECT k, COALESCE(SUM(n), 0) AS n FROM sponsored_hits WHERE listing = ? AND season = ? GROUP BY k');
     foreach ($tq->fetchAll() as $x) {
