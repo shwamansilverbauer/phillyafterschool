@@ -8543,14 +8543,6 @@
       "notes": "No dates, clock times or application deadline on the page."
     },
     {
-      "program": "made-institute-sunday-sewing",
-      "term": "Winter 2027: 11 Sundays, January 3 to March 14, with no class February 14.",
-      "checked": "2026-12-01",
-      "url": "https://made-institute.com/weekend-sewing",
-      "how": "fetch",
-      "look": "Each of the two class blocks lists its ages, Sunday time, date range and monthly price."
-    },
-    {
       "program": "magic-gardens-family-jams",
       "term": "Second Sunday of each month. The next listed is December 13, 2026.",
       "checked": "2026-12-01",
@@ -8611,6 +8603,14 @@
       "how": "fetch",
       "look": "The day, building, start dates and fees are in the program description and the sections for each division.",
       "notes": "Class times are not on the page. Temple Music Prep’s Center City class list loads by script and has not been read."
+    },
+    {
+      "program": "made-institute-sunday-sewing",
+      "term": "Winter 2027: 11 Sundays, January 3 to March 14, with no class February 14.",
+      "checked": "2026-12-11",
+      "url": "https://made-institute.com/weekend-sewing",
+      "how": "fetch",
+      "look": "Each of the two class blocks lists its ages, Sunday time, date range and monthly price."
     }
   ],
   "told": [
@@ -8751,6 +8751,22 @@
         "pickupBy"
       ],
       "says": "Hours: 10:00 am to 4:00 pm.",
+      "daysAgo": 1,
+      "stale": false
+    },
+    {
+      "program": "made-institute-sunday-sewing",
+      "name": "MADE Institute: Sunday Sewing",
+      "on": "2026-12-10",
+      "by": "program manager",
+      "how": "proposed from its claim",
+      "fields": [
+        "weekend.term",
+        "weekend.cost",
+        "weekend.times",
+        "cost"
+      ],
+      "says": "Dates: Sign-ups are open! The winter session runs January 3rd to March 14th; the spring session runs March 21st to June 6th (closed on Easter Sunday & Mother's Day) Cost: $600 Days and hours: Sundays 10am to 12pm for kids age 6-10; Sundays 2pm to 4pm for t(w)eens age 11 and up Other: Register on our website!",
       "daysAgo": 1,
       "stale": false
     }
