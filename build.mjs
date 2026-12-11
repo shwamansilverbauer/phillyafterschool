@@ -4662,15 +4662,19 @@ function editClaimsPhp() {
   </div><?php } ?>
 
   <h2>Changes program managers have proposed (<?php echo count($edits); ?> new)</h2>
-  <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } elseif ($decide) { ?><p class="hint">Nothing here has changed the site. To apply one, paste it to Claude (or edit the listing data), then mark it published so the manager is told.</p><?php } ?>
+  <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } elseif ($push) { ?><p class="hint">Under each update is the listing as it is on the site. Change what the update asks for and press <b>Push it live</b>: one commit, on the site in about ten minutes once the build and its tests pass. The change is marked as the program’s own word, so no run puts the website’s older words back, and the manager is told. The queue run also reads each update once a day; one it settles leaves this list by itself.</p><?php } elseif ($decide) { ?><p class="hint">Nothing here has changed the site yet. Pushing one live needs Publish. Once it’s on the site another way, use “Already on the site”.</p><?php } ?>
   <?php foreach ($edits as $x) { ?><div class="panel">
     <h3>${e('$name($x["listing"])')} <span class="hint">${e('$x["listing"]')}</span></h3>
     <?php if ($decide) { ?><p class="hint">From ${e('$x["first"] . " " . $x["last"]')} &lt;${e('$x["email"]')}&gt;, ${e('$day($x["created"])')}</p>
     <pre class="edit-ask">${e('$x["body"]')}<?php if ($x["link"] !== '') { ?>
 
 Link: ${e('$x["link"]')}<?php } ?></pre>
-    ${form('$x["id"]', act('edit_done', 'Mark published', 'btn primary') + act('edit_no', 'Decline'))}<?php } else { ?><p class="hint">A change to the listing, sent ${e('$day($x["created"])')}. Waiting for a decision.</p><?php } ?>
+    <?php $fv = isset($forms[(int) $x['id']]) ? $forms[(int) $x['id']] : null; if (is_array($fv)) { echo cp_form_html($x['id'], $fv, $csrf); } elseif ($fv === 'camp') { ?><p class="hint">Camps can’t be pushed from here yet (they come with step M2). Change it another way, then use “Already on the site”.</p><?php } elseif ($fv === 'unread') { ?><p class="hint">The listing couldn’t be read from GitHub just now, so there’s no form to push it. Reload in a minute.</p><?php } elseif ($fv === 'missing') { ?><p class="hint">This listing isn’t in data/programs.json on main (a hidden test listing, say), so it can’t be pushed from here.</p><?php } elseif ($push) { ?><p class="hint">There’s no form to push it: the GitHub key file isn’t on the server.</p><?php } ?>
+    <p class="hint">Handled it another way? “Already on the site” tells the manager it’s live, so use it only once it is.</p>
+    ${form('$x["id"]', act('edit_done', 'Already on the site') + act('edit_no', 'Decline'))}<?php } else { ?><p class="hint">A change to the listing, sent ${e('$day($x["created"])')}. Waiting for a decision.</p><?php } ?>
   </div><?php } ?>
+  <?php if ($handled) { ?><h2>Updates handled in the last 90 days (<?php echo count($handled); ?>)</h2>
+  <?php foreach ($handled as $x) echo cp_handled_html($x, $name($x['listing']), $day($x['decided']), $decide); ?><?php } ?>
 
   <h2>Photos waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($photosNew); ?>)</h2>
   <?php if (!$photosNew) { ?><p class="hint">None waiting. A photo shows on a listing only once it’s published: here, or by the autopilot when it’s on and a run has passed it.</p><?php } ?>
@@ -4735,6 +4739,12 @@ ${editAuthPhp()}
 // and nobody named. Deciding, and who sent each thing, need Decide (step A1).
 edit_open(array('listings'));
 $decide = edit_can('decide');
+// Pushing a manager's update live is a commit to main: Publish (until step A5, only an owner has it).
+$push = edit_can('publish');
+$REPO = ${JSON.stringify(/^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '')};
+${fs.readFileSync(path.join(ROOT, 'src/server/gh.php'), 'utf8')}
+${fs.readFileSync(path.join(ROOT, 'src/server/claims-push.php'), 'utf8')}
+$ready = gh_ready();
 $SITE = ${JSON.stringify(cfg.siteName)};
 $SITE_URL = ${JSON.stringify(cfg.siteUrl)};
 $FROM = ${JSON.stringify(cfg.contactEmail)};
@@ -4748,9 +4758,10 @@ $pinText = function ($x) { if ($x['kind'] === 'social') { $v = json_decode($x['b
   if ($x['kind'] === 'posts') { $v = json_decode($x['body'], true); return is_array($v) ? implode("\n", $v) : $x['body']; }
   if ($x['kind'] !== 'pin') return $x['body']; $p = json_decode($x['body'], true); if (!is_array($p)) return $x['body']; $cols = array('red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'violet', 'pink', 'gray'); return 'Name: ' . $p['n'] . "\nColor: " . (isset($cols[(int) $p['c']]) ? $cols[(int) $p['c']] : '?') . "\nPicture: " . $p['i']; };
 $csrf = hash_hmac('sha256', 'claims-form', edit_key());
-$said = isset($_GET['said']) && is_string($_GET['said']) ? substr($_GET['said'], 0, 200) : '';
+$said = isset($_GET['said']) && is_string($_GET['said']) ? substr($_GET['said'], 0, 600) : '';
 $file = dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
 $have = is_file($file);
+$handled = array(); $forms = array();
 $pending = array(); $claims = array(); $declined = array(); $edits = array(); $photosNew = array(); $photosLive = array(); $extrasNew = array(); $extrasLive = array(); $premium = array(); $asks = array(); $paid = array(); $tiles = array();
 $PREMIUM = ${JSON.stringify(GROUPS.premium)};
 $ALWAYS = array(${testListings.filter(p => p.premium === true).map(p => JSON.stringify('p:' + p.id)).join(', ')});   // test listings that are premium without a payment
@@ -4843,7 +4854,43 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM);
       if ($do === 'edit_done') tell($x['email'], $fill(${W.done.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.done.line}, $vv) . "\\n" . $SITE_URL . '/managers/')));
       else tell($x['email'], $fill(${W.notMade.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.notMade.line}, $vv), $fill(${W.notMade.again}, $vv))));
-      $msg = $do === 'edit_done' ? 'Marked published, and they’ve been told.' : 'Declined, and they’ve been told.';
+      $msg = $do === 'edit_done' ? 'Marked done, and they’ve been told it’s on the site.' : 'Declined, and they’ve been told.';
+    }
+  }
+  // Push a manager's update live: the fields in the form, written into data/programs.json on main as one commit, with
+  // a told entry. Checked here whatever the page showed: Publish, an update still waiting, a program, the key.
+  if ($ok && $do === 'edit_push') {
+    $st = $db->prepare('SELECT e.id, e.listing, e.status, u.email, u.first FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
+    $was = isset($_POST['was']) && is_string($_POST['was']) ? json_decode($_POST['was'], true) : null;
+    if (!$push) $msg = 'Pushing an update live is a commit to the site, which needs Publish. Only an owner has it for now.';
+    elseif (!$x || $x['status'] !== 'new') $msg = 'That update was already settled.';
+    elseif (substr($x['listing'], 0, 2) !== 'p:') $msg = 'Camps can’t be pushed from here yet. Change it another way, then use “Already on the site”.';
+    elseif (!$ready) $msg = 'GitHub can’t be reached from here: the key file isn’t on the server.';
+    elseif (!is_array($was) || !isset($was['hours'], $was['register.dates']) || !is_array($was['register.dates'])) $msg = 'That form had run out. Reload the page and try again.';
+    elseif (!gh_allowed('claims-write', 20)) $msg = 'That’s a lot of pushes in one hour. Wait a little and try again.';
+    else {
+      list($now, $bad) = cp_from_post(isset($_POST['f']) ? $_POST['f'] : array(), !empty($was['weekend']));
+      $main = $bad === '' ? cp_programs() : null;
+      $p = $main ? cp_find($main[0], substr($x['listing'], 2)) : null;
+      if ($bad !== '') $msg = $bad;
+      elseif ($main === null) $msg = 'The listings couldn’t be read from GitHub. Try again in a minute.';
+      elseif (!$p) $msg = 'This listing isn’t in data/programs.json on main (a hidden test listing, say), so it can’t be pushed from here.';
+      else {
+        list($recs, $bad) = cp_apply($p, $was, $now, cp_today());
+        if ($bad !== '') $msg = $bad;
+        else {
+          $n = $name($x['listing']);
+          list($put, $said, $url) = gh_put('data/programs.json', cp_json($main[0]), $main[1], 'Claims and changes: ' . $n . ', a program manager’s update, pushed live', 'main');
+          if (!$put) $msg = $said;
+          else {
+            try { $db->exec("ALTER TABLE edits ADD COLUMN pushed TEXT NOT NULL DEFAULT ''"); } catch (Exception $e) { /* there already */ }
+            $db->prepare("UPDATE edits SET status = 'done', decided = ?, pushed = ? WHERE id = ?")->execute(array(time(), json_encode(array('commit' => $said, 'fields' => $recs), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $id));
+            $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM);
+            tell($x['email'], $fill(${W.done.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.done.line}, $vv) . "\\n" . $SITE_URL . '/managers/')));
+            $msg = 'Pushed live (commit ' . $said . '): ' . implode(', ', array_map(function ($r) { return CP_LABELS[$r[0]]; }, $recs)) . '. The site is publishing again: the listing changes in about ten minutes, once the build and its tests pass. The manager has been told.';
+          }
+        }
+      }
     }
   }
   if ($ok && in_array($do, array('photo_ok', 'photo_no'), true)) {
@@ -4936,6 +4983,20 @@ if ($have) {
   $all = $db->query('SELECT c.id, c.listing, c.status, c.domain, c.created, u.email, u.first, u.last FROM claims c JOIN users u ON u.id = c.user_id ORDER BY c.id DESC')->fetchAll();
   foreach ($all as $c) { if ($c['status'] === 'pending') $pending[] = $c; elseif ($c['status'] === 'ok') $claims[] = $c; else $declined[] = $c; }
   $edits = $db->query("SELECT e.id, e.listing, e.body, e.link, e.created, u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status = 'new' ORDER BY e.id")->fetchAll();
+  // Updates settled in the last 90 days, newest first, so what a manager asked for stays on this page once it's done.
+  try {
+    $ecols = array(); foreach ($db->query('PRAGMA table_info(edits)')->fetchAll() as $col) $ecols[] = $col['name'];
+    $handled = $db->query("SELECT e.id, e.listing, e.body, e.link, e.status, e.decided, " . (in_array('pushed', $ecols, true) ? 'e.pushed' : "'' AS pushed") . ", u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status IN ('done', 'declined') AND e.decided > " . (time() - 90 * 86400) . (in_array('kind', $ecols, true) ? " AND e.kind = ''" : '') . " ORDER BY e.decided DESC LIMIT 40")->fetchAll();
+  } catch (Exception $e) { $handled = array(); }
+  // The form under each waiting update, for someone who can push it: the program's fields as main has them. Camps have
+  // no "told" entries yet, so they aren't pushed from here (step M2).
+  if ($push && $ready) foreach ($edits as $x) {
+    if (substr($x['listing'], 0, 2) !== 'p:') { $forms[(int) $x['id']] = 'camp'; continue; }
+    $main = cp_programs();
+    if ($main === null) { $forms[(int) $x['id']] = 'unread'; continue; }
+    $p = cp_find($main[0], substr($x['listing'], 2));
+    $forms[(int) $x['id']] = $p ? cp_view($p) : 'missing';
+  }
   try {
     foreach ($db->query("SELECT p.*, u.email, u.first, u.last FROM photos p JOIN claims c ON c.id = p.claim_id JOIN users u ON u.id = c.user_id WHERE p.status != 'declined' AND c.status = 'ok' ORDER BY p.id") as $x) { if (!is_file($photoFile($x['id']))) continue; if ($x['status'] === 'new') $photosNew[] = $x; else $photosLive[] = $x; }
   } catch (Exception $e) { /* a database from before photos */ }

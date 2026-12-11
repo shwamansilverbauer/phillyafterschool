@@ -91,7 +91,7 @@ The claims page (`/edit/claims/`) sends six plain emails of its own, listed afte
 from the claims page)": the claim approved; the claim declined or taken away, with the reason the owner picks
 (their address isn't at the program's website, the program said no, the program couldn't be reached, the program
 already manages it, or the owner's own words, all of it required before a decline goes through); the listing given
-by hand; a proposed change published or not made; and a listing made premium. Their sentences go through
+by hand; a proposed change published (pushed live from the page, or marked "Already on the site") or not made; and a listing made premium. Their sentences go through
 `emailCopy()` (`claimWords()` in `build.mjs`); the Needs-you page's Decline offers the same reasons.
 
 People (`/edit/people/`, step A1) sends two plain emails by the site's own mailer, written in

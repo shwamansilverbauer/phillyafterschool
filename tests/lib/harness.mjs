@@ -84,7 +84,9 @@ export async function startStandin() {
   // (github.repo.commits has each write). POST /graphql makes GitHub's revert of a merged pull request (a new pull
   // request), or answers github.repo.revertFails as an error. github.repo.runs: the publish workflow's runs;
   // github.repo.issues: the open issues. github.repo.merges records each merge.
-  const repo = { files: new Map(), branches: new Set(), commits: [], merges: [], prFiles: {}, comments: {}, runs: [], issues: [], revertFails: '',
+  // As GitHub does, a file over 1 MB (repo.big, which a test can lower) comes back from GET /contents with no content
+  // ("encoding": "none"), and GET /git/blobs/<sha> gives it.
+  const repo = { files: new Map(), branches: new Set(), commits: [], merges: [], prFiles: {}, comments: {}, runs: [], issues: [], revertFails: '', big: 1048576,
     put(p, text, ref = 'main') { const sha = gid(); this.files.set(ref + ':' + p, { text: Buffer.from(text), sha }); return sha; },
     read(p, ref = 'main') { const f = this.files.get(ref + ':' + p); return f ? f.text.toString() : null; } };
   github.repo = repo;
@@ -201,10 +203,15 @@ export async function startStandin() {
           if (rest === 'actions/workflows/publish.yml/runs' && req.method === 'GET') return json(200, { total_count: repo.runs.length, workflow_runs: repo.runs });
           // The history of a file on main, newest first, as GET /commits?path= gives it (the switches page lists it).
           if (rest === 'commits' && req.method === 'GET') { const p = u.searchParams.get('path'); return json(200, repo.commits.filter(c => (!p || c.path === p) && (c.branch || 'main') === 'main').slice().reverse().slice(0, +(u.searchParams.get('per_page') || 30)).map(c => ({ sha: gid(), html_url: 'https://github.test/commit', commit: { message: c.message, committer: { date: c.at || stamp() } } }))); }
+          if ((m = /^git\/blobs\/([0-9a-f]+)$/.exec(rest)) && req.method === 'GET') {
+            const f = [...repo.files.values()].find(x => x.sha === m[1]);
+            return f ? json(200, { sha: m[1], size: f.text.length, encoding: 'base64', content: f.text.toString('base64').replace(/(.{60})/g, '$1\n') }) : json(404, { message: 'Not Found' });
+          }
           if ((m = /^contents\/(.+)$/.exec(rest))) {
             const p = decodeURIComponent(m[1]);
             if (req.method === 'GET') {
               const f = repo.files.get((u.searchParams.get('ref') || 'main') + ':' + p);
+              if (f && f.text.length > repo.big) return json(200, { type: 'file', name: p.split('/').pop(), path: p, sha: f.sha, size: f.text.length, encoding: 'none', content: '' });
               return f ? json(200, { type: 'file', name: p.split('/').pop(), path: p, sha: f.sha, encoding: 'base64', content: f.text.toString('base64').replace(/(.{60})/g, '$1\n') }) : json(404, { message: 'Not Found' });
             }
             if (req.method === 'PUT') {
