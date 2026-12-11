@@ -243,10 +243,10 @@ changes where a listing appears in a list, and it has no say over reviews.
   what the run passed, after its own text checks and, for a photo, only when the manager ticked that everyone shown
   agreed. Nobody is emailed about it: the manager's listing tools say "On your listing", or, for words, an offer, a
   pin or links that weren't published, that the last one wasn't and what it should be.
-  Anything held waits on `/edit/claims/` and the Needs-you page with the reason. Social links and Instagram posts,
+  Anything held waits on `/edit/updates/` and the Needs-you page with the reason. Social links and Instagram posts,
   which are only addresses on those sites (`social_url()`, `post_url()`), go on the listing at once while the
   autopilot is on. With it in shadow or off, everything waits for the owner as before, with the run's word beside
-  it, and once it is switched on what a run passed publishes a few an hour. Publish and Decline on `/edit/claims/`
+  it, and once it is switched on what a run passed publishes a few an hour. Publish and Decline on `/edit/updates/`
   work as before, and email nobody either.
 - **Photos.** Sending a photo needs two ticks: the right to use it, and "Everyone shown, or their parent, has agreed to
   this photo being public" (`consent` in the `photos` table, Phase 6; a logo needs only the first). A photo from
@@ -384,7 +384,7 @@ original idea: the site says its listings are not endorsements, so a paid place 
 - **The line.** One line under the name, 8 to `OFFER_MAX` characters, with no last day (`extras` kind `sponsor`), for
   a premium listing while the page is on. It is checked like an offer line before it shows: the queue run rates it, the
   host runs its own text checks, and with the autopilot on what passes publishes by itself; anything held waits on
-  `/edit/claims/` and the Needs-you page ("Sponsored tile line"). Until then the tile shows without it.
+  `/edit/updates/` and the Needs-you page ("Sponsored tile line"). Until then the tile shows without it.
 - **Counts.** A tile seen (once per tab) and a tile opened are counted on the site's own server (`sponsored_hits`:
   the listing, the season, the kind, the day, a number; nothing about who, and not a manager's own visits). The
   manager's tab shows both for the season, or the last one out of season. A script driving a browser isn't counted.
@@ -462,7 +462,7 @@ stored like any other, with `domain` set to `by hand` (the list of claimed listi
 emailed, and from then on everything a manager can do works for it, including being made premium. Nothing on the
 public site can do this: the form is behind the edit sign-in and its own token.
 
-**Who opens `/edit/claims/`** (step A1; "Site admins" in `docs/setup.md`). It opens with `listings`, to read: which
+**Who opens `/edit/claims/` and `/edit/updates/`** (step A1; "Site admins" in `docs/setup.md`). Each opens with `listings`, to read: which
 listings are claimed, since when, and whether by hand, premium or not, and what waits (a claim, a change, a photo or
 logo, words or an offer), each with its day and state. That view has no buttons, no "Who" column, no manager's name or
 address, no photos (`?photo=` answers 403) and no grant form. Every button, who sent each thing, the photos and the

@@ -138,13 +138,18 @@ These are the only parts of the site that store anything about a child on the se
   prompt, `docs/runs/queue-run.md`).
   A claimed listing shows a "Claimed" mark, fetched from `groups/api.php?action=claimed` (listing keys only, never
   who). A manager can propose changes to a listing they hold; nothing changes on the site. Each claim and each
-  proposed change is emailed to the contact address and listed on `/edit/claims/` (behind the edit sign-in), where
-  the owner approves or declines a waiting claim, takes a claim away, and pushes a proposed change live or declines
-  it; the manager is emailed each time. Declining or taking a claim away needs a reason, picked from a list or
+  proposed change is emailed to the contact address. Behind the edit sign-in, `/edit/claims/` (Claims) is where the
+  owner approves or declines a waiting claim and takes a claim away, with every claimed listing 25 to a page; and
+  `/edit/updates/` (Updates to approve) is where a proposed change is pushed live or declined, with managers' photos,
+  logos, words, lines and pins. The manager is emailed each time. The two pages are one builder in `build.mjs`
+  (`editClaimsPhp('claims')` and `editClaimsPhp('updates')`) and share every handler, so a button posts to the page it
+  is on, and the Needs-you page's buttons still post to `/edit/claims/`. Each links to the other with what waits there;
+  a button pressed on a page of claimed listings comes back to that page. Declining or taking a claim away needs a reason, picked from a list or
   typed, and the email says it (see "The emails" in `docs/emails.md`). A proposed change also goes to the research runs through the private
   queue (see "The private queue" in `docs/listings.md`); when a run settles it, it is marked there and the manager
   gets that answer instead. One account can hold 12 claims and one listing 5 claimants.
-- **Pushing a proposed change live** (step M1a, `src/server/claims-push.php`, pasted into the claims page). Under each
+- **Pushing a proposed change live** (step M1a, `src/server/claims-push.php`, pasted into the claims and updates
+  pages; the form shows on Updates to approve). Under each
   waiting change to a program, someone with Publish (an owner, until step A5) sees the listing's fields as `main` has
   them: hours, pick-up time, cost, weekdays, the weekend block (days, times, summary, term, cost) when it has one, the
   sign-up link, next term and the sign-up dates with their kinds. They change what the update asks for and press
@@ -170,7 +175,7 @@ These are the only parts of the site that store anything about a child on the se
   does the same for a test build. How it works when on: a manager can send one photo per listing, with a line describing it and a tick that they have the
   right to use it. The browser shrinks it to a JPEG (1600 pixels on the long side) before it leaves the device; the
   server checks it is a JPEG, redraws it, and keeps it in `phillyafterschool-data/photos/`, outside the public
-  folder. Nothing shows until the owner publishes it on `/edit/claims/`, where a photo can also be declined or
+  folder. Nothing shows until the owner publishes it on `/edit/updates/`, where a photo can also be declined or
   taken down. A published photo is served by `groups/api.php?action=photo&l=<key>&v=<id>`, and listing pages put
   it into a `data-photo` slot from the same `claimed` request that brings the marks. A manager can replace or
   remove theirs; giving up the claim or deleting the account removes it.

@@ -4635,32 +4635,32 @@ function claimWords() {
     premium: { subject: w('premium', '{name} now has a premium listing'), line: w('premium', '“{name}” on {site} now has the premium tools: up to six photos and a logo, a section in your own words, an offer or event line, a button parents can use to send you a question, fuller numbers, and a flyer to print. You’ll find them under your listing here:') },
   };
 }
-function editClaimsPhp() {
+// Two pages from one builder, sharing every handler (a form posts to the page it is on, and the Needs-you page's
+// buttons post to /edit/claims/): "claims" (/edit/claims/: the claims waiting for a yes, every claimed listing a page
+// at a time, the Sponsored page's tiles, giving a listing by hand, the declined) and "updates" (/edit/updates/: what
+// managers sent that waits for a look: proposed changes with Push it live, photos and logos, words, offer lines, pins
+// and social links, and what of theirs is on the site).
+function editClaimsPhp(part = 'claims') {
   const W = claimWords();
-  const hero = `    <h1>Claims and proposed changes</h1>
-    <p class="lede">Who has claimed which listing, the claims waiting for your yes, and the changes program managers have asked for.</p>`;
+  const UPD = part === 'updates';
+  const hero = UPD ? `    <h1>Updates to approve</h1>
+    <p class="lede">What program managers sent for their listings: changes to the listing, photos and logos, and the words, offer lines and pins on premium listings.</p>` : `    <h1>Claims</h1>
+    <p class="lede">The claims waiting for your yes, every claimed listing with its premium, and the Sponsored page’s tiles. What managers send for their listings is on Updates to approve.</p>`;
   const e = v => `<?php echo htmlspecialchars(${v}, ENT_QUOTES, 'UTF-8'); ?>`;
   const act = (does, label, cls = 'btn') => `<button class="${cls}" type="submit" name="do" value="${does}">${label}</button>`;
-  const form = (idVar, buttons) => `<form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="id" value="<?php echo (int) ${idVar}; ?>">${buttons}</form>`;
+  const form = (idVar, buttons) => `<form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="id" value="<?php echo (int) ${idVar}; ?>"><input type="hidden" name="page" value="<?php echo (int) $pageN; ?>">${buttons}</form>`;
   // Declining or taking a claim away says why: a reason from the list, or the owner's own words.
-  const declineForm = (idVar, does, label) => `<form method="post" action="./" class="actions decline-why"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="id" value="<?php echo (int) ${idVar}; ?>"><select name="why" required aria-label="Why">${claimWhyOptions()}</select><input type="text" name="why_text" maxlength="300" placeholder="Your own words, if Other" aria-label="Your own words">${act(does, label)}</form>`;
+  const declineForm = (idVar, does, label) => `<form method="post" action="./" class="actions decline-why"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="id" value="<?php echo (int) ${idVar}; ?>"><input type="hidden" name="page" value="<?php echo (int) $pageN; ?>"><select name="why" required aria-label="Why">${claimWhyOptions()}</select><input type="text" name="why_text" maxlength="300" placeholder="Your own words, if Other" aria-label="Your own words">${act(does, label)}</form>`;
   const body = `<div class="prose stats">
 <?php if ($said !== '') { ?><p class="flag">${e('$said')}</p><?php } ?>
 <?php if (!$have) { ?>
-  <div class="panel"><p>Nobody has claimed a listing yet.</p></div>
+  <div class="panel"><p>${UPD ? 'Nothing yet: managers send updates once they have claimed a listing.' : 'Nobody has claimed a listing yet.'}</p></div>
 <?php } else { ?>
 <?php if (!$decide) { ?>
-  <p class="hint" id="claims-read-only">Your account sees which listings are claimed and what is waiting, with no buttons. Who sent each one, and deciding it, are for someone who can decide.</p>
+  <p class="hint" id="claims-read-only">Your account sees ${UPD ? 'what managers sent and what is waiting' : 'which listings are claimed and what is waiting'}, with no buttons. Who sent each one, and deciding it, are for someone who can decide.</p>
 <?php } ?>
-  <h2>Waiting for <?php echo $decide ? 'your' : 'a'; ?> yes (<?php echo count($pending); ?>)</h2>
-  <?php if (!$pending) { ?><p class="hint">Nothing waiting. A claim only lands here when the listing’s website is one many people share (the city, the school district, a university, a booking site).</p><?php } ?>
-  <?php foreach ($pending as $c) { ?><div class="panel">
-    <h3>${e('$name($c["listing"])')}</h3>
-    <?php if ($decide) { ?><p>${e('$c["first"] . " " . $c["last"]')} &lt;${e('$c["email"]')}&gt; asked on ${e('$day($c["created"])')}. Their address is at <b>${e('$c["domain"]')}</b>, the same as the listing’s website, but that address is shared.</p>
-    ${form('$c["id"]', act('claim_ok', 'Approve the claim', 'btn primary'))}
-    ${declineForm('$c["id"]', 'claim_no', 'Decline')}<?php } else { ?><p class="hint">A claim, sent ${e('$day($c["created"])')}. Waiting for a yes.</p><?php } ?>
-  </div><?php } ?>
-
+${UPD ? `
+  <p class="claims-other"><a class="btn" href="../claims/">Claims<?php echo $pending ? ' (' . count($pending) . ' waiting for a yes)' : ''; ?></a></p>
   <h2>Changes program managers have proposed (<?php echo count($edits); ?> new)</h2>
   <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } elseif ($push) { ?><p class="hint">Under each update is the listing as it is on the site. Change what the update asks for and press <b>Push it live</b>: one commit, on the site in about ten minutes once the build and its tests pass. The change is marked as the program’s own word, so no run puts the website’s older words back, and the manager is told. The queue run also reads each update once a day; one it settles leaves this list by itself.</p><?php } elseif ($decide) { ?><p class="hint">Nothing here has changed the site yet. Pushing one live needs Publish. Once it’s on the site another way, use “Already on the site”.</p><?php } ?>
   <?php foreach ($edits as $x) { ?><div class="panel">
@@ -4704,13 +4704,27 @@ ${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links wa
     ${form('$x["id"]', act('extra_no', 'Take it down'))}<?php } ?>
   </div><?php } ?><?php } ?>
 
-` : ''}  <h2>Claimed listings (<?php echo count($claims); ?>)</h2>${testListings.length ? `
+` : ''}
+` : `
+  <p class="claims-other"><a class="btn" href="../updates/">Updates to approve<?php $nUpd = count($edits) + count($photosNew) + count($extrasNew); echo $nUpd ? ' (' . $nUpd . ' waiting)' : ''; ?></a></p>
+  <h2>Waiting for <?php echo $decide ? 'your' : 'a'; ?> yes (<?php echo count($pending); ?>)</h2>
+  <?php if (!$pending) { ?><p class="hint">Nothing waiting. A claim only lands here when the listing’s website is one many people share (the city, the school district, a university, a booking site).</p><?php } ?>
+  <?php foreach ($pending as $c) { ?><div class="panel">
+    <h3>${e('$name($c["listing"])')}</h3>
+    <?php if ($decide) { ?><p>${e('$c["first"] . " " . $c["last"]')} &lt;${e('$c["email"]')}&gt; asked on ${e('$day($c["created"])')}. Their address is at <b>${e('$c["domain"]')}</b>, the same as the listing’s website, but that address is shared.</p>
+    ${form('$c["id"]', act('claim_ok', 'Approve the claim', 'btn primary'))}
+    ${declineForm('$c["id"]', 'claim_no', 'Decline')}<?php } else { ?><p class="hint">A claim, sent ${e('$day($c["created"])')}. Waiting for a yes.</p><?php } ?>
+  </div><?php } ?>
+
+  <h2 id="claimed">Claimed listings (<?php echo count($claims); ?>)</h2>${testListings.length ? `
   <p class="hint" id="test-listings">Your test listings, hidden from the rest of the site: ${testListings.map(p => `<a href="../../programs/${esc(p.id)}/">${esc(p.name)}</a> (claimed with an address at ${esc(p.claimDomain)}${p.premium === true ? ', always premium' : ''})`).join(' and ')}.</p>` : ''}
   <?php if (!$claims) { ?><p class="hint">None yet.</p><?php } else { ?>${GROUPS.premium !== 'off' ? `
   <p class="hint">${GROUPS.premium === 'preview' ? 'Premium is being tried out: when you make a listing premium, its manager gets the premium tools, and what they add shows on the listing only to them (after you approve it). Nobody else sees it until premium is switched on for the site.' : 'Premium is on: a premium listing’s photos, own words, offer line, social links, Instagram posts and question button show to everyone, after you approve what the manager sends.'}</p>` : ''}
+  <?php if ($pages > 1) { ?><nav class="pager" aria-label="Claimed listings, by page"><p class="hint">Listings <?php echo (($pageN - 1) * $PER + 1) . ' to ' . min($pageN * $PER, count($claims)) . ' of ' . count($claims); ?>, newest claim first.</p><p class="pager-links"><?php if ($pageN > 1) { ?><a class="btn" href="./?page=<?php echo $pageN - 1; ?>#claimed" rel="prev">Newer</a> <?php } ?><?php for ($pp = 1; $pp <= $pages; $pp++) { ?><?php if ($pp === $pageN) { ?><span class="pager-at" aria-current="page"><?php echo $pp; ?></span> <?php } else { ?><a href="./?page=<?php echo $pp; ?>#claimed"><?php echo $pp; ?></a> <?php } ?><?php } ?><?php if ($pageN < $pages) { ?><a class="btn" href="./?page=<?php echo $pageN + 1; ?>#claimed" rel="next">Older</a><?php } ?></p></nav><?php } ?>
   <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Listing</th><?php if ($decide) { ?><th scope="col">Who</th><?php } ?><th scope="col">Since</th>${GROUPS.premium !== 'off' ? '<th scope="col">Premium</th>' : ''}<?php if ($decide) { ?><th scope="col"></th><?php } ?></tr></thead><tbody>
-  <?php foreach ($claims as $c) { ?><tr><th scope="row">${e('$name($c["listing"])')}</th><?php if ($decide) { ?><td>${e('$c["first"] . " " . $c["last"]')}<br><span class="hint">${e('$c["email"]')}<?php if (isset($c["domain"]) && $c["domain"] === 'by hand') { ?> · given by hand<?php } ?></span></td><?php } ?><td>${e('$day($c["created"])')}<?php if (!$decide && isset($c["domain"]) && $c["domain"] === 'by hand') { ?><br><span class="hint">given by hand</span><?php } ?></td>${GROUPS.premium !== 'off' ? `<td><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><br><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><br><span class="hint">since ${e('$day($premium[$c["listing"]])')}<?php if (isset($paid[$c["listing"]])) { ?> · ${e('$paid[$c["listing"]]')}<?php } ?></span><?php if ($decide) { ?>${form('$c["id"]', act('premium_off', 'Turn off'))}<?php } ?><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><br><span class="hint">${e('$day($asks[(int) $c["id"]]["created"])')}</span><?php } elseif (!$decide) { ?>Not premium<?php } ?><?php if ($decide) { ?>${form('$c["id"]', act('premium_on', 'Make it premium'))}<?php } ?><?php } ?></td>` : ''}<?php if ($decide) { ?><td>${declineForm('$c["id"]', 'claim_remove', 'Take the claim away')}</td><?php } ?></tr><?php } ?>
+  <?php foreach ($claimsShown as $c) { ?><tr><th scope="row">${e('$name($c["listing"])')}</th><?php if ($decide) { ?><td>${e('$c["first"] . " " . $c["last"]')}<br><span class="hint">${e('$c["email"]')}<?php if (isset($c["domain"]) && $c["domain"] === 'by hand') { ?> · given by hand<?php } ?></span></td><?php } ?><td>${e('$day($c["created"])')}<?php if (!$decide && isset($c["domain"]) && $c["domain"] === 'by hand') { ?><br><span class="hint">given by hand</span><?php } ?></td>${GROUPS.premium !== 'off' ? `<td><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><br><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><br><span class="hint">since ${e('$day($premium[$c["listing"]])')}<?php if (isset($paid[$c["listing"]])) { ?> · ${e('$paid[$c["listing"]]')}<?php } ?></span><?php if ($decide) { ?>${form('$c["id"]', act('premium_off', 'Turn off'))}<?php } ?><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><br><span class="hint">${e('$day($asks[(int) $c["id"]]["created"])')}</span><?php } elseif (!$decide) { ?>Not premium<?php } ?><?php if ($decide) { ?>${form('$c["id"]', act('premium_on', 'Make it premium'))}<?php } ?><?php } ?></td>` : ''}<?php if ($decide) { ?><td>${declineForm('$c["id"]', 'claim_remove', 'Take the claim away')}</td><?php } ?></tr><?php } ?>
   </tbody></table></div>
+  <?php if ($pages > 1) { ?><nav class="pager" aria-label="Claimed listings, by page"><p class="hint">Listings <?php echo (($pageN - 1) * $PER + 1) . ' to ' . min($pageN * $PER, count($claims)) . ' of ' . count($claims); ?>, newest claim first.</p><p class="pager-links"><?php if ($pageN > 1) { ?><a class="btn" href="./?page=<?php echo $pageN - 1; ?>#claimed" rel="prev">Newer</a> <?php } ?><?php for ($pp = 1; $pp <= $pages; $pp++) { ?><?php if ($pp === $pageN) { ?><span class="pager-at" aria-current="page"><?php echo $pp; ?></span> <?php } else { ?><a href="./?page=<?php echo $pp; ?>#claimed"><?php echo $pp; ?></a> <?php } ?><?php } ?><?php if ($pageN < $pages) { ?><a class="btn" href="./?page=<?php echo $pageN + 1; ?>#claimed" rel="next">Older</a><?php } ?></p></nav><?php } ?>
   <?php } ?>
   <?php if ($tiles) { ?><h2 id="tiles">On the Sponsored page now (<?php echo count(array_filter($tiles, function ($x) { return !$x['off']; })); ?>)</h2>
   <p class="hint"><?php echo $spKind === 'c' ? 'Camps, January to April 30.' : 'After-school programs, May to December.'; ?> Every listing whose premium is paid through Stripe has a tile (step P7), with how often it was seen and opened this season. Taking a tile off keeps the listing premium and emails nobody; Put it back undoes it.</p>
@@ -4726,13 +4740,14 @@ ${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links wa
   </form><?php } ?>
   <?php if ($declined) { ?><h2>Declined or taken away (<?php echo count($declined); ?>)</h2>
   <ul><?php foreach ($declined as $c) { ?><li>${e('$name($c["listing"])')}<?php if ($decide) { ?>: ${e('$c["first"] . " " . $c["last"]')} &lt;${e('$c["email"]')}&gt; ${form('$c["id"]', act('claim_ok', 'Let it stand after all'))}<?php } ?></li><?php } ?></ul><?php } ?>
-<?php } ?>
+`}<?php } ?>
   <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
 </div>`;
-  const page = layout({ title: 'Claims and proposed changes', description: 'Claims on listings and the changes program managers have proposed.', pathName: 'edit/claims/', depth: 2, current: null, hero, body, noindex: true, quiet: true });
+  const page = layout({ title: UPD ? 'Updates to approve' : 'Claims', description: UPD ? 'What program managers sent for their listings, waiting for a look.' : 'Claims on listings, and every claimed listing.', pathName: UPD ? 'edit/updates/' : 'edit/claims/', depth: 2, current: null, hero, body, noindex: true, quiet: true });
   const names = JSON.stringify(Object.fromEntries(Object.entries(claimListings()).map(([k, v]) => [k, v.n]))).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   return `<?php
-// The owner's review page for listing claims. Generated by build.mjs; edit it there.
+// ${UPD ? 'Updates to approve: what program managers sent for their listings' : 'The owner’s review page for listing claims'}. Generated by build.mjs (editClaimsPhp); edit it there.
+// /edit/claims/ and /edit/updates/ are the same code, each showing its own part.
 ${mailerPhp()}
 ${editAuthPhp()}
 // Opens with Listings, to read: which listings are claimed, since when, premium or not, and what waits, with no buttons
@@ -4759,6 +4774,10 @@ $pinText = function ($x) { if ($x['kind'] === 'social') { $v = json_decode($x['b
   if ($x['kind'] !== 'pin') return $x['body']; $p = json_decode($x['body'], true); if (!is_array($p)) return $x['body']; $cols = array('red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'violet', 'pink', 'gray'); return 'Name: ' . $p['n'] . "\nColor: " . (isset($cols[(int) $p['c']]) ? $cols[(int) $p['c']] : '?') . "\nPicture: " . $p['i']; };
 $csrf = hash_hmac('sha256', 'claims-form', edit_key());
 $said = isset($_GET['said']) && is_string($_GET['said']) ? substr($_GET['said'], 0, 600) : '';
+// The claimed listings, a page at a time: 25 to a page, newest claim first. A button pressed on a page comes back to it.
+$PER = 25;
+$pageN = isset($_REQUEST['page']) && is_string($_REQUEST['page']) && ctype_digit($_REQUEST['page']) ? max(1, (int) $_REQUEST['page']) : 1;
+$pages = 1; $claimsShown = array();
 $file = dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
 $have = is_file($file);
 $handled = array(); $forms = array();
@@ -4880,7 +4899,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($bad !== '') $msg = $bad;
         else {
           $n = $name($x['listing']);
-          list($put, $said, $url) = gh_put('data/programs.json', cp_json($main[0]), $main[1], 'Claims and changes: ' . $n . ', a program manager’s update, pushed live', 'main');
+          list($put, $said, $url) = gh_put('data/programs.json', cp_json($main[0]), $main[1], 'Updates to approve: ' . $n . ', a program manager’s update, pushed live', 'main');
           if (!$put) $msg = $said;
           else {
             try { $db->exec("ALTER TABLE edits ADD COLUMN pushed TEXT NOT NULL DEFAULT ''"); } catch (Exception $e) { /* there already */ }
@@ -4976,12 +4995,14 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (Exception $e) { /* a database from before premium: nothing to do */ }
   }
   // A button pressed on the Needs-you page (edit/needs/) goes back there with the message.
-  header('Location: ' . (isset($_POST['back']) && $_POST['back'] === 'needs' ? '../needs/' : './') . '?said=' . rawurlencode($msg), true, 303);
+  header('Location: ' . (isset($_POST['back']) && $_POST['back'] === 'needs' ? '../needs/?' : './?' . ($pageN > 1 ? 'page=' . $pageN . '&' : '')) . 'said=' . rawurlencode($msg), true, 303);
   exit;
 }
 if ($have) {
   $all = $db->query('SELECT c.id, c.listing, c.status, c.domain, c.created, u.email, u.first, u.last FROM claims c JOIN users u ON u.id = c.user_id ORDER BY c.id DESC')->fetchAll();
   foreach ($all as $c) { if ($c['status'] === 'pending') $pending[] = $c; elseif ($c['status'] === 'ok') $claims[] = $c; else $declined[] = $c; }
+  $pages = max(1, (int) ceil(count($claims) / $PER)); if ($pageN > $pages) $pageN = $pages;
+  $claimsShown = array_slice($claims, ($pageN - 1) * $PER, $PER);
   $edits = $db->query("SELECT e.id, e.listing, e.body, e.link, e.created, u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status = 'new' ORDER BY e.id")->fetchAll();
   // Updates settled in the last 90 days, newest first, so what a manager asked for stays on this page once it's done.
   try {
@@ -5751,7 +5772,8 @@ const TEAM_PAGES = [
   ['edit/needs/', 'Needs you', ['decide', 'publish', 'mail']],
   ['edit/stats/', 'Site numbers', ['numbers']],
   ['edit/switches/', 'Switches', []],
-  ['edit/claims/', 'Claims and changes', ['listings']],
+  ['edit/claims/', 'Claims', ['listings']],
+  ['edit/updates/', 'Updates to approve', ['listings']],
   ['edit/requests/', 'Families asking', ['listings']],
   ['edit/queue/', 'The queue', ['decide']],
   ['edit/autopilot/', 'What the autopilot merged', ['decide', 'publish']],
@@ -6159,7 +6181,7 @@ ${page}`;
 const EMAIL_SAMPLE = { made: 'Dec 22', m: '2', families: '3 families', site: cfg.siteName, subject: 'About what you sent to ' + cfg.siteName + ': Maple Street Arts Club', outcome: 'Not added (not-a-program)', code: '123 456', minutes: '20', name: 'Sam Rivera', from: 'Sam Rivera (sam@example.com)', first: 'Sam', email: 'you@example.com', contact: cfg.contactEmail || 'contact@example.com', times: '120 times', before: '96', address: 'you@example.com', newAddress: 'new@example.com', group: 'Tuesday crew', listing: 'Maple Street Arts Club', program: 'Maple Street Arts Club', count: '3', n: '3', question: 'Is the Thursday clinic still 3:30 to 5:30?', days: '7', numbers: 'Opened 120 times, 14 clicks to your sign-up page, on 9 plans.', todo: 'Mark whether there’s space.', more: '1', school: 'Nebinger', programs: '3 programs are', what: 'Maple Street Arts Club', pr: '41', title: 'Weekly queue, 30 Nov', undo: '44', list: '2 run pull requests, 1 claim', mode: 'shadow', parents: '4', managers: '1', week: '19', run: 'Five schools a day', when: 'Mon Nov 30, 6:12 am', day: 'Monday, November 30', why: 'github 502', prs: '9', files: '12', tokens: '1,840,000', emails: '212',
   // the mailbox's replies and the outreach sender's emails (scaling plan, Phase 5)
   // People (step A1): an owner adding someone to the team
-  by: 'Dana', preset: 'Marketing', pages: 'Admin home, Site numbers, Switches, Claims and changes, Families asking, Edit the site’s wording', home: (cfg.siteUrl || '') + '/edit/home/', people: (cfg.siteUrl || '') + '/edit/people/',
+  by: 'Dana', preset: 'Marketing', pages: 'Admin home, Site numbers, Switches, Claims, Updates to approve, Families asking, Edit the site’s wording', home: (cfg.siteUrl || '') + '/edit/home/', people: (cfg.siteUrl || '') + '/edit/people/',
   org: 'Maple Street Arts Club', link: (cfg.siteUrl || '') + '/programs/maple-street-arts-club/', domain: 'maplestreetarts.org', signature: cfg.siteName, postal: 'PO Box 100, Philadelphia, PA 19103', managers: (cfg.siteUrl || '') + '/managers/', held: '1', sent: '28', cap: '30', replied: '3', optout: '1', bounced: '0' };
 function editEmailsPage() {
   const hero = `    <h1>The site’s emails</h1>
@@ -6326,7 +6348,7 @@ $CITY = json_decode('${city}', true);`;
   <?php if ($closed) { ?><details><summary>Settled recently (<?php echo count($closed); ?>)</summary>
   <?php foreach ($closed as $x) { ?>${item('$x', 'closed')}<?php } ?>
   </details><?php } ?>
-  <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../">Back to editing</a> <a class="btn" href="../claims/">Claims and proposed changes</a></p>
+  <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../">Back to editing</a> <a class="btn" href="../claims/">Claims</a> <a class="btn" href="../updates/">Updates to approve</a></p>
 </div>`;
   const page = layout({ title: 'The research runs’ queue', description: 'What is waiting for the research runs.', pathName: 'edit/queue/', depth: 2, current: null, hero, body, noindex: true, quiet: true });
   return logic + '\n' + page;
@@ -7913,7 +7935,7 @@ write('review-policy/index.html', reviewPolicyPage());
 if (GATED) write('edit/index.php', editIndexPhp()); else write('edit/index.html', editPage());
 if (GATED && GROUPS) write('edit/stats/index.php', editStatsPhp());
 if (GATED && GROUPS) write('edit/requests/index.php', editRequestsPhp());
-if (GATED && GROUPS) write('edit/claims/index.php', editClaimsPhp());
+if (GATED && GROUPS) { write('edit/claims/index.php', editClaimsPhp('claims')); write('edit/updates/index.php', editClaimsPhp('updates')); }
 if (GATED) write('edit/queue/index.php', editQueuePhp());
 if (GATED && GROUPS) write('edit/needs/index.php', editNeedsPhp());
 if (GATED && GROUPS) write('edit/autopilot/index.php', editAutopilotPhp());

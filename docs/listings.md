@@ -362,7 +362,7 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   pull request: about 20 minutes after it is merged (time for the site to publish) the item is published; a pull
   request closed without a merge leaves it held. `held` with no pull request waits for the owner. `failed` puts the
   item back in the queue for the next run. A settled or worked item leaves `queue/open.json`. A manager's proposed
-  change that a run settles is marked published or declined on `/edit/claims/` too.
+  change that a run settles is marked published or declined on `/edit/updates/` too.
 - **The sender hears once.** When an item is settled, its sender gets one email in the site's own words (editable
   at `/edit/emails/`, see "The emails" in `docs/emails.md`): published ("Your suggestion is now on the site", the
   listing's link, and an invitation to save their school or follow the listing), duplicate and no-change ("It's

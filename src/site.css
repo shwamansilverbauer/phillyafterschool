@@ -3356,3 +3356,10 @@ dialog.getapp .pas-dialog-in{text-align:left}
 .sp-preview{max-width:320px;margin:10px 0}
 .sp-preview .sp-tile{pointer-events:none}
 .pm-sponsored{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+/* ----- Claims and Updates to approve: the link to the other page, and the claimed listings a page at a time ----- */
+.claims-other{margin:0 0 18px}
+.pager{margin:10px 0 14px}
+.pager .hint{margin:0 0 6px}
+.pager-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}
+.pager-links a:not(.btn),.pager-at{display:inline-block;min-width:2.2em;padding:6px 8px;text-align:center;border-radius:10px}
+.pager-at{background:var(--ink);color:#fff;font-weight:700}

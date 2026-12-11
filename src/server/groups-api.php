@@ -1934,10 +1934,12 @@ function school_ask_on(int $uid, string $id): array {
   return array(!$had, $count);
 }
 // $kind is the X-PAS-Kind the mailbox script files the email by (see send_mail).
+// $where picks the page its button opens: "claims" (/edit/claims/), "updates" (/edit/updates/: managers' proposed
+// changes, photos, words and lines) or "stats".
 function tell_owner(string $subject, string $text, string $where = 'claims', string $kind = 'claim'): void {
   global $CFG;
   if (empty($CFG['from'])) return;
-  send_mail($CFG['from'], '[' . $CFG['siteName'] . '] ' . $subject, $text, email_html($subject, '<p style="margin:0;white-space:pre-line">' . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . '</p>', $where === 'stats' ? 'See the numbers' : 'Open the review page', $CFG['siteUrl'] . ($where === 'stats' ? '/edit/stats/' : '/edit/claims/'), 'You get this because you run ' . $CFG['siteName'] . '.'), '', $kind);
+  send_mail($CFG['from'], '[' . $CFG['siteName'] . '] ' . $subject, $text, email_html($subject, '<p style="margin:0;white-space:pre-line">' . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . '</p>', $where === 'stats' ? 'See the numbers' : 'Open the review page', $CFG['siteUrl'] . ($where === 'stats' ? '/edit/stats/' : ($where === 'updates' ? '/edit/updates/' : '/edit/claims/')), 'You get this because you run ' . $CFG['siteName'] . '.'), '', $kind);
 }
 
 // ---------- asks: a family asks a listing for something (Phase 14, Part 1) ----------
@@ -4760,10 +4762,10 @@ switch ($method . ' ' . $action) {
     q('INSERT INTO extras (claim_id, listing, kind, body, until, created) VALUES (?, ?, ?, ?, ?, ?)', array($c['id'], $key, $kind, $body, $until, now()));
     bump('extra_sent');
     $l = listings(); $name = isset($l[$key]) ? $l[$key]['n'] : $key;
-    if ($kind === 'social' || $kind === 'posts') tell_owner(($kind === 'social' ? 'Social links to approve: ' : 'Instagram posts to approve: ') . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '”, wants ' . ($kind === 'social' ? 'these accounts linked from its listing' : 'these Instagram posts shown on its listing (parents see them only after tapping to load Instagram)') . ":\n\n" . $pinSaid . "\n\nOpen each one to check it's the program's own. It is not on the site. Publish or decline it on the review page.", 'claims', 'manager-content');
-    elseif ($kind === 'pin') tell_owner('A Kids’ Playground pin to approve: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '”, made a pin for it:' . "\n\n" . $pinSaid . "\n\nKids see it only after going to the program. It is not on the site. Publish or decline it on the review page.", 'claims', 'manager-content');
-    elseif ($kind === 'sponsor') tell_owner('A sponsored tile’s line to approve: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '”, wrote this line for its tile on the Sponsored camps page:' . "\n\n" . $body . "\n\nIt is not on the site. A run rates it like an offer line; publish or decline it on the review page.", 'claims', 'manager-content');
-    else tell_owner(($kind === 'words' ? 'Words to approve: ' : 'An offer line to approve: ') . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '”, wrote this for its listing' . ($kind === 'offer' ? ', to show until ' . $until : '') . ":\n\n" . $body . "\n\nIt is not on the site. Publish or decline it on the review page.", 'claims', 'manager-content');
+    if ($kind === 'social' || $kind === 'posts') tell_owner(($kind === 'social' ? 'Social links to approve: ' : 'Instagram posts to approve: ') . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '”, wants ' . ($kind === 'social' ? 'these accounts linked from its listing' : 'these Instagram posts shown on its listing (parents see them only after tapping to load Instagram)') . ":\n\n" . $pinSaid . "\n\nOpen each one to check it's the program's own. It is not on the site. Publish or decline it on the review page.", 'updates', 'manager-content');
+    elseif ($kind === 'pin') tell_owner('A Kids’ Playground pin to approve: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '”, made a pin for it:' . "\n\n" . $pinSaid . "\n\nKids see it only after going to the program. It is not on the site. Publish or decline it on the review page.", 'updates', 'manager-content');
+    elseif ($kind === 'sponsor') tell_owner('A sponsored tile’s line to approve: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '”, wrote this line for its tile on the Sponsored camps page:' . "\n\n" . $body . "\n\nIt is not on the site. A run rates it like an offer line; publish or decline it on the review page.", 'updates', 'manager-content');
+    else tell_owner(($kind === 'words' ? 'Words to approve: ' : 'An offer line to approve: ') . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '”, wrote this for its listing' . ($kind === 'offer' ? ', to show until ' . $until : '') . ":\n\n" . $body . "\n\nIt is not on the site. Publish or decline it on the review page.", 'updates', 'manager-content');
     out(array('ok' => true, 'claims' => my_claims($u['id'])));
   }
 
@@ -4819,7 +4821,7 @@ switch ($method . ' ' . $action) {
     bump('photo_sent');
     $l = listings();
     $name = isset($l[$key]) ? $l[$key]['n'] : $key;
-    tell_owner(($kind === 'logo' ? 'A logo to approve: ' : 'A photo to approve: ') . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '”, sent a ' . $kind . ' for it.' . "\n\nThey describe it as: " . $alt . "\n\nThey ticked that they have the right to use it and permission from the families of any children shown. It is not on the site. Look at it and publish or decline it on the review page.", 'claims', 'manager-content');
+    tell_owner(($kind === 'logo' ? 'A logo to approve: ' : 'A photo to approve: ') . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '”, sent a ' . $kind . ' for it.' . "\n\nThey describe it as: " . $alt . "\n\nThey ticked that they have the right to use it and permission from the families of any children shown. It is not on the site. Look at it and publish or decline it on the review page.", 'updates', 'manager-content');
     out(array('ok' => true, 'claims' => my_claims($u['id'])));
   }
 
@@ -4973,7 +4975,7 @@ switch ($method . ' ' . $action) {
     bump('edit_proposed');
     $l = listings();
     $name = isset($l[$key]) ? $l[$key]['n'] : $key;
-    tell_owner('Proposed change: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '” (' . $key . '), proposes:' . "\n\n" . $body . ($link !== '' ? "\n\nLink: " . $link : '') . "\n\nNothing on the site has changed. Mark it published or declined on the review page.", 'claims', 'manager-content');
+    tell_owner('Proposed change: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '” (' . $key . '), proposes:' . "\n\n" . $body . ($link !== '' ? "\n\nLink: " . $link : '') . "\n\nNothing on the site has changed. Mark it published or declined on the review page.", 'updates', 'manager-content');
     out(array('ok' => true, 'claims' => my_claims($u['id'])));
   }
 
@@ -5039,11 +5041,11 @@ switch ($method . ' ' . $action) {
       // The manager hears "It's on the site" once the pull request is merged, the way every queue item's sender does.
       q("INSERT OR REPLACE INTO queue_items (id, kind, email, listing, what, seen, state, outcome, run, pr, decided, told) VALUES (?, 'proposal', ?, ?, ?, ?, 'waiting', 'published', 'listing-tools', ?, ?, 0)", array('e' . $eid, $u['email'], $key, $name, now(), $pr, now()));
       bump('fields_live');
-      tell_owner('A manager’s update goes live: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who claimed “' . $name . '” with an address at its website, set from the listing tools:' . "\n\n" . $sayText . "\n\nIt is in pull request #" . $pr . ', which the autopilot gate checks: with the switch on it publishes at the next hourly merge; in shadow mode, merge it by hand.');
+      tell_owner('A manager’s update goes live: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who claimed “' . $name . '” with an address at its website, set from the listing tools:' . "\n\n" . $sayText . "\n\nIt is in pull request #" . $pr . ', which the autopilot gate checks: with the switch on it publishes at the next hourly merge; in shadow mode, merge it by hand.', 'updates');
     } else {
       q("UPDATE edits SET status = 'new' WHERE id = ?", array($eid));   // the private queue takes it, as a proposal
       bump('fields_queued');
-      tell_owner('Proposed change: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '” (' . $key . '), set from the listing tools:' . "\n\n" . $sayText . "\n\nIt goes to the queue run as a proposed change.");
+      tell_owner('Proposed change: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '” (' . $key . '), set from the listing tools:' . "\n\n" . $sayText . "\n\nIt goes to the queue run as a proposed change.", 'updates');
     }
     out(array('ok' => true, 'live' => $pr > 0, 'claims' => my_claims($u['id'])));
   }
