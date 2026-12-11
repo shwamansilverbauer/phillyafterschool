@@ -3,5 +3,5 @@
   "requests": ["pickup"],
   "firstFollow": true,
   "signupDates": true,
-  "sponsored": false
+  "sponsored": true
 }
