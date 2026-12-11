@@ -110,3 +110,42 @@ test('a premium program’s Sponsored tile tab: when it shows, the tile as famil
     await t.close();
   } finally { site.sponsorSeason(null); }
 });
+
+test('the Sponsored link in the header: on every open page, in the phone menu, still on one line on a narrow wide screen (signed out and as an owner), and never on the quiet pages', async (ctx) => {
+  const { site } = ctx;
+  const b = await ctx.browser();
+  const fits = page => page.evaluate(() => { const bar = document.querySelector('.sitebar .bar'); return bar.scrollWidth <= bar.clientWidth + 1; });
+  for (const [who, sid] of [['signed out', ''], ['an owner', site.adminCookie().replace(/^pas_s=/, '')]]) {
+    for (const width of [1100, 1280]) {
+      const t = await b.context(site, { width, sid });
+      if (sid) { const a = await t.open('/account/'); await a.waitForFunction(() => document.documentElement.classList.contains('signed')); }
+      const page = await t.open('/');
+      const link = page.locator('header.sitebar nav > a.nav-sp');
+      eq(await link.count(), 1, who);
+      ok(await link.isVisible(), `${who} at ${width}: Sponsored is in the bar`);
+      eq(await link.getAttribute('href'), 'sponsored/');
+      ok(await fits(page), `${who} at ${width}: the bar still fits on one line`);
+      eq(t.errors.length, 0, t.errors.join(' | '));
+      await t.close();
+    }
+  }
+  // On the page itself it is marked as the one you're on; deeper pages link back up to it.
+  const t = await b.context(site);
+  const sp = await t.open('/sponsored/', 'load');
+  eq(await sp.locator('header.sitebar a.nav-sp[aria-current="page"]').count(), 1);
+  const camp = await t.open('/summer-camps/');
+  eq(await camp.locator('header.sitebar a.nav-sp').getAttribute('href'), '../sponsored/');
+  // Never on the quiet pages: the account, Kids' Playground.
+  for (const path of ['/account/', '/kids-playground/']) {
+    const q = await t.open(path, 'load');
+    eq(await q.locator('a.nav-sp, footer a[href$="sponsored/"]').count(), 0, path);
+  }
+  await t.close();
+  // On a phone it is in the menu, with the rest.
+  const m = await b.context(site, { mobile: true });
+  const home = await m.open('/');
+  await home.locator('.menu-btn').click();
+  ok(await home.locator('#site-nav.open > a.nav-sp').isVisible(), 'in the phone menu');
+  eq(m.errors.length, 0, m.errors.join(' | '));
+  await m.close();
+});

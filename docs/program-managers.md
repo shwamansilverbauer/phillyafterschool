@@ -367,9 +367,10 @@ original idea: the site says its listings are not endorsements, so a paid place 
   choose summers; the rest of the year, after-school programs. `sponsor_season()` in the accounts API says which; the
   page's heading and line come from two `<template>`s on it (both editable on `/edit/`), and `site.js` shows the
   season's. Out of season a listing's tile waits, and its managers' tab says when it shows.
-- **The switch.** `sponsored` on `/edit/switches/` (`data/switches.json`, off). Off: no page, no footer link, no tab
+- **The switch.** `sponsored` on `/edit/switches/` (`data/switches.json`, off). Off: no page, no menu or footer link, no tab
   for managers, nothing about it on `/premium/` or in the premium email, and the API shows no tiles. On: the page is
-  built, the footer gets "Sponsored", `/premium/` says paid premium comes with a tile, and each premium listing's
+  built, the header bar and the footer's Programs column get "Sponsored" (not on the quiet pages: the account, the
+  profile, Kids' Playground, the edit pages), `/premium/` says paid premium comes with a tile, and each premium listing's
   managers get a "Sponsored tile" tab.
 - **The page** (`sponsoredPage()` in `build.mjs`) says at the top that every listing on it pays to be here, that it
   comes with a premium listing, and that nothing paid changes any other list. It carries `noindex` and isn't in the

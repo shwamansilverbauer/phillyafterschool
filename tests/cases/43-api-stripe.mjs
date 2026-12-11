@@ -235,7 +235,7 @@ test('the Sponsored page: paid premium comes with a labeled tile, camps from Jan
     includes(site.read('index.html'), 'href="sponsored/"');
     excludes(site.read('sitemap.xml'), '/sponsored/');
     includes(site.read('premium/index.html'), 'And a tile on the Sponsored page.');
-    excludes(site.read('summer-camps/index.html').split('<footer')[0], 'Sponsored', 'nothing paid on the camps list');
+    const campsMain = site.read('summer-camps/index.html'); excludes(campsMain.slice(campsMain.indexOf('<main'), campsMain.indexOf('</main>')), 'Sponsored', 'nothing paid on the camps list (the menu and the footer link to the page)');
     // A camp whose premium is paid through Stripe has a tile in camp season, and its email says so.
     const c1 = camp(site, 0), k1 = 'c:' + c1.id, m1 = someone('sp-camp');
     await paidPremium(site, k1, m1);
