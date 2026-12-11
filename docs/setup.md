@@ -203,7 +203,8 @@ from the Admin menu and the admin home.
   owner has until step A5; anyone else sees the page without buttons, and the server refuses them anyway. Twenty changes an hour at most. Without the GitHub key file on the server the page shows what
   the site does and offers no buttons.
 - **Which.** The Phase 14 switches: "Asks for pickup" (`"requests"` holding `pickup`), "The new account's dates screen"
-  (`"firstFollow"`) and "The sign-up calendar" (`"signupDates"`). Prices, payment links, premium, the mail settings
+  (`"firstFollow"`) and "The sign-up calendar" (`"signupDates"`); and step P7's "The Sponsored camps page"
+  (`"sponsored"`; see "The Sponsored camps page" in `docs/program-managers.md`). Prices, payment links, premium, the mail settings
   and the admins list stay in `site.config.json`, changed by a pull request, so a signed-in browser can't change who
   is an admin or what anyone pays. A run's pull request that touches `data/switches.json` is held (it isn't on the
   gate's allowlist).

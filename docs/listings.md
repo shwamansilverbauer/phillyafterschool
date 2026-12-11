@@ -315,8 +315,9 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   to add"), most asked first, with the school's `id` where it is known. Email addresses and phone numbers are taken
   out of the free text. A proposal made within a day of a claim by code carries `"claim": "by code, under a day"`.
   A review (`v…`, kind `review`) carries `entry`, the exact entry `data/reviews.json` will hold, with its `listing`
-  and `program`. A manager's words, offer or pin (`x<id>`, kind `words`, `offer` or `pin`) carries `text` (a pin's
-  name), and an offer its `until`; a photo or logo (`f<id>`, kind `photo` or `logo`) carries `alt`, `consent` (the
+  and `program`. A manager's words, offer, pin or sponsored tile line (`x<id>`, kind `words`, `offer`, `pin` or
+  `sponsor`, the one line on a camp's tile on the Sponsored camps page, rated like an offer line) carries `text` (a
+  pin's name), and an offer its `until`; a photo or logo (`f<id>`, kind `photo` or `logo`) carries `alt`, `consent` (the
   manager ticked that everyone shown, or their parent, agreed) and `look`, a link signed with the host's key that opens
   the waiting photo for 24 to 30 hours (`photo_look` in the API; the link changes every six hours, so a waiting photo
   rewrites the queue at most four times a day). These are words and pictures people sent: not scrubbed, since they
@@ -624,8 +625,8 @@ repository. Without the key file the page says so and shows what the accounts da
 
 **Who sees what** (step A1; see "Site admins" in `docs/setup.md`). The page opens with `decide`, `publish` or `mail`,
 and shows each person only the blocks their permissions cover (`needs_for()` in `src/server/autopilot.php`); its
-count, and the admin home's, are of those blocks only. Claims, photos, words, premium sign-ups and held queue items:
-`decide`. Run pull requests, reviews, the shadow report and the spot-check: `decide` or `publish`. Approve, Decline,
+count, and the admin home's, are of those blocks only. Claims, photos, words, premium sign-ups, payments that match
+no listing and held queue items: `decide`. Run pull requests, reviews, the shadow report and the spot-check: `decide` or `publish`. Approve, Decline,
 Undo and publishing a review: `publish`; declining a review: `decide`. Mail for you: `mail` (anyone else sees how many
 emails wait). The switch: `switches`. Each button checks its permission on the server, whatever the page showed. Until
 step A5 only an owner has `publish`, `mail` or `switches`; the Editor preset has `decide`, which is what an editor
@@ -646,6 +647,16 @@ could do before.
   ones are here, since the rest publish when a run passes them. A claim whose code is still good isn't here yet.
   Their buttons post to `/edit/claims/` and `/edit/queue/`, which send their emails as before and come back to this
   page (`back=needs`).
+- **Payments that match no listing** (step P7): a payment Stripe told the site about that it couldn't put on a
+  listing by itself, with the reason (it came through a Payment Link that isn't the site's premium or sponsored one,
+  or through one of those set up as the wrong kind, no listing named, a listing that isn't on the site, nobody holds
+  its claim, a one-time payment for a program, a camp paying twice in a season, or every sponsored place taken), the
+  amount, and
+  "test payment" for a sandbox one. **Open in Stripe** is the event in Stripe's dashboard. **Turn the tile on**, for a
+  camp's payment, puts its tile on the Sponsored camps page for the season anyway. **Set aside** clears it (a refund
+  is made in Stripe). A subscription for a listing nobody held is attached by "Make it premium" on `/edit/claims/`
+  once the listing is given to its manager. Each button needs `decide`. See "Paying, and what Stripe tells the site"
+  in `docs/program-managers.md`.
 - **Reviews** the site's checks, a run or a closed pull request held (Phase 6): the review, its stars, program and
   school, the account that wrote it, and the reason. **Publish** (`publish`, with the key file) adds its
   entry to `data/reviews.json` on main as one commit, so the site rebuilds, and its reviewer is thanked on the next

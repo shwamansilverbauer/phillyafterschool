@@ -91,7 +91,7 @@ test('the admin home: every owner page linked, what waits on Needs you, the swit
   for (const rel of ['../needs/', '../stats/', '../switches/', '../claims/', '../requests/', '../queue/', '../autopilot/', '../emails/', '../people/']) includes(p.html, `href="${rel}"`);
   matches(p.html, /(\d+ things? needs? you|Nothing needs you right now)/);
   matches(p.html, /\d+ accounts?\./);
-  includes(p.html, '3 of 3 on.');
+  matches(p.html, /\b(\d+) of \1 on\./, 'the tests turn every switch on');
   excludes(p.html, '@example', 'nobody is named');
   // Every owner page opens for an admin, and links back home.
   for (const rel of ['switches/', 'home/', 'needs/', 'autopilot/', 'stats/', 'requests/', 'claims/', 'people/']) eq((await get(rel)).status, 200, rel);

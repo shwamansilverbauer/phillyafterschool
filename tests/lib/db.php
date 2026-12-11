@@ -8,6 +8,8 @@
 //   php tests/lib/db.php <groups.sqlite> unmeta <key>                  -> forgets one of the server's own values in meta
 //   php tests/lib/db.php <groups.sqlite> editor <email> <name>         -> a row of the editors table as it was before step A1 (no preset, no permissions)
 //   php tests/lib/db.php <groups.sqlite> editors-drop <prefix>         -> takes the team rows whose address starts with that off again
+//   php tests/lib/db.php <groups.sqlite> premium-unpaid <listing> <days> -> a premium renewal that first failed that many days ago (step P7)
+//   php tests/lib/db.php <groups.sqlite> sponsored-clear               -> every sponsored tile off, all the season's places free (step P7)
 $file = $argv[1] ?? '';
 $mode = $argv[2] ?? '';
 if ($file === '' || !is_file($file)) { fwrite(STDERR, "no database at $file\n"); exit(2); }
@@ -61,11 +63,20 @@ if ($mode === 'editors-drop') {   // a test's own made-up team rows, gone again 
   echo json_encode(array('changed' => $st->rowCount()));
   exit;
 }
+if ($mode === 'premium-unpaid') {   // as if a renewal had failed that long ago, so the seven days can run out in a test
+  $st = $db->prepare('UPDATE premium SET unpaid = ? WHERE listing = ?'); $st->execute(array(time() - (int) round(86400 * (float) ($argv[4] ?? 0)), $argv[3] ?? ''));
+  echo json_encode(array('changed' => $st->rowCount()));
+  exit;
+}
+if ($mode === 'sponsored-clear') {   // every sponsored tile taken off, so a test starts with all the season's places (step P7)
+  echo json_encode(array('changed' => $db->exec('DELETE FROM sponsored')));
+  exit;
+}
 if ($mode === 'select') {
   $sql = $argv[3] ?? '';
   if (!preg_match('/^\s*select\b/i', $sql)) { fwrite(STDERR, "select only\n"); exit(2); }
   echo json_encode($db->query($sql)->fetchAll());
   exit;
 }
-fwrite(STDERR, "mode: seed, age, photo, unmeta, editor, editors-drop or select\n");
+fwrite(STDERR, "mode: seed, age, photo, unmeta, editor, editors-drop, premium-unpaid, sponsored-clear or select\n");
 exit(2);

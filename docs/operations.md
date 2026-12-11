@@ -141,3 +141,37 @@ How it behaves (`mailerPhp()` in `build.mjs`, used by `groups-api.php` and by ea
 - The hourly check reads the health answer and opens its issue if Postmark is switched on but the key is missing,
   or if Postmark refused the last email.
 - To go back to the host's mail, delete the key file or set `postmark` to `false`.
+
+## Payments through Stripe
+
+Step P7. Stripe tells the site when a premium payment or a sponsored camp tile is paid for, cancelled or fails, by
+calling `https://phillyafterschool.org/stripe/hook.php`. What each event does is in "Paying, and what Stripe tells the
+site" in `docs/program-managers.md`. The site never calls Stripe and holds no Stripe API key.
+
+To set it up (in Stripe's sandbox first, then again in live mode):
+
+1. In Stripe, Developers → Webhooks → Add endpoint: `https://phillyafterschool.org/stripe/hook.php`, with these
+   events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.deleted`,
+   `invoice.payment_failed` and `invoice.paid`.
+2. Copy the endpoint's signing secret (it starts `whsec_`). On the host, next to the public folder (the same place as
+   `phillyafterschool-edit.key`), make a file named `phillyafterschool-stripe.key` holding only that secret. **Never
+   put it in this repository, in an issue or in a chat.** The file's name is covered by `.gitignore`. Sandbox and live
+   endpoints have different secrets: the file holds the one for the mode the payment links are in.
+3. In Stripe, Settings → Billing → Customer portal: turn on cancelling and updating the card, and copy the portal's
+   login link (`https://billing.stripe.com/p/login/…`) into `"groups": { "premiumBilling": … }` in
+   `site.config.json`.
+4. Put the Payment Links' ids in `"groups": { "stripeLinkIds": { "premium": [the monthly link's id, the yearly
+   link's id], "sponsor": [the sponsored link's id] } }`. Each id starts `plink_` and is on the link's own page in
+   Stripe's dashboard (Payment Links, open the link: the id is in the page's address). Only payments through these
+   links turn anything on; until they're set, every payment waits on the Needs-you page and the build prints a
+   `Note:`. Sandbox and live links have different ids.
+5. For the Sponsored camps page, make one one-time Payment Link at the season's price, put it in
+   `"groups": { "sponsorPay": … }` and its id under `"sponsor"` above, with `"sponsorSlots"` the number of places.
+   Then turn on `sponsored` on `/edit/switches/`.
+6. Use Stripe's "Send test event" on the endpoint: the answer `{"ok":true,"state":"ignored"}` (Stripe's sample
+   checkout comes through no link of the site's) means the secret matches. A 503 means the key file isn't there; a 400 means the
+   secret is wrong.
+
+Stripe retries an event it couldn't deliver for three days, so a webhook that was down catches up by itself. Each event
+is handled once. It costs nothing beyond Stripe's fees on each payment. To stop it, delete the endpoint in Stripe or
+the key file on the host.
