@@ -359,10 +359,11 @@ Step P7. One labeled page, `/sponsored/`, where families find listings they don'
 or filter being reordered: nothing paid shows anywhere else on the site. It follows the "Sponsored" rule from the
 original idea: the site says its listings are not endorsements, so a paid place is advertising, not an endorsement.
 
-- **It comes with premium.** Every listing whose premium is paid through Stripe (`premium.via` is `stripe`, and it is
-  on: not past a cancellation's end, nor seven days past a failed payment) has a tile, with no separate price, link or
-  cap. Premium at no charge for a free program and premium made by hand get none: the page says every listing on it
-  pays to be there, and only a payment through Stripe shows that. The tile goes when premium does.
+- **It comes with premium.** Every premium listing paid through Stripe or made premium by hand by the owner
+  (`premium.via` is `stripe` or `hand`, and it is on: not past a cancellation's end, nor seven days past a failed
+  payment) has a tile, with no separate price, link or cap. Premium at no charge for a free program (`free`) gets
+  none. The tile goes when premium does, including when the owner turns premium off by hand. (Until Dec 11 only
+  premium paid through Stripe had a tile; the owner asked for premium made by hand to count too.)
 - **Two seasons.** From January 1 to the end of April 30 (Philadelphia time) the page shows camps, while families
   choose summers; the rest of the year, after-school programs. `sponsor_season()` in the accounts API says which; the
   page's heading and line come from two `<template>`s on it (both editable on `/edit/`), and `site.js` shows the

@@ -2220,7 +2220,8 @@
       }
       panel.appendChild(box);
     };
-    // ----- a premium listing's tile on the Sponsored page (step P7): it comes with premium paid through Stripe. Camps show
+    // ----- a premium listing's tile on the Sponsored page (step P7): it comes with premium (paid, or made premium by the owner;
+    // not a free program's no-charge premium). Camps show
     // from January to April, after-school programs the rest of the year. Write one line, see the tile, and see how often
     // it was seen and opened (numbers, never who). The line is checked like an offer line before it shows. -----
     var sponsorTools = function (panel, c) {
@@ -2231,7 +2232,7 @@
       var intro = el('p', 'hint', 'It comes with premium. One labeled page shows ' + (camp ? 'camps' : 'after-school programs') + ' ' + when + '. Every tile says Sponsored, the tiles come in a new order on every visit, and nothing paid shows anywhere else on the site. ');
       var see = el('a', null, 'See the page'); see.href = page('sponsored/'); intro.appendChild(see);
       box.appendChild(intro);
-      if (!S.paid) box.appendChild(el('p', 'claim-status', 'The Sponsored page shows listings whose premium is paid through Stripe, so yours isn’t on it.'));
+      if (!S.paid) box.appendChild(el('p', 'claim-status', 'Premium at no charge for a free program doesn’t come with a tile, so yours isn’t on the Sponsored page.'));
       else if (S.off) box.appendChild(el('p', 'claim-status declined', 'Your tile is off the page this season. Write to us if you’d like to know why.'));
       else if (S.showing) box.appendChild(el('p', 'claim-status ok', 'Your tile is on the page now.'));
       else if (!S.inSeason) box.appendChild(el('p', 'claim-status pending', 'Your tile shows ' + when + '.'));
