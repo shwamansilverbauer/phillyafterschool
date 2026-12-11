@@ -230,7 +230,7 @@ test('the Sponsored page: paid premium comes with a labeled tile, camps from Jan
   try {
     // The page: built with its switch on, labeled, out of search engines, in the footer, and on the premium page.
     const page = site.read('sponsored/index.html');
-    includes(page, 'Every listing on this page pays to be here.'); includes(page, 'data-sponsored'); includes(page, 'noindex');
+    includes(page, 'What’s a sponsored post?'); includes(page, 'A sponsored post comes with a premium account.'); excludes(page, 'sp-flag'); includes(page, 'data-sponsored'); includes(page, 'noindex');
     includes(page, 'Sponsored summer camps'); includes(page, 'Sponsored after-school programs');
     includes(site.read('index.html'), 'href="sponsored/"');
     excludes(site.read('sitemap.xml'), '/sponsored/');
