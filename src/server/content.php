@@ -52,7 +52,7 @@ const CONTENT_RULES = array(
   'words' => 'It uses a word on the site’s private list.',
   'other' => 'The run held it for your decision.',
 );
-const CONTENT_KINDS = array('words', 'offer', 'pin');   // what a run rates among the extras; social links and Instagram posts publish on their own checks
+const CONTENT_KINDS = array('words', 'offer', 'pin', 'sponsor');   // what a run rates among the extras ("sponsor": a camp's line on its sponsored tile, rated like an offer line); social links and Instagram posts publish on their own checks
 const CONTENT_A_RUN = 40;                              // items of each sort (reviews, extras, photos) put in the queue at once
 const PHOTO_LOOK_WINDOW = 21600;                       // a photo's link changes every six hours and works for 24 to 30
 
@@ -219,7 +219,7 @@ function queue_content(?PDO $db, string $secret, string $site, array $names, int
   if ($db === null) return $out;
   $name = function ($k) use ($names) { return isset($names[$k]) ? (string) $names[$k] : (string) $k; };
   try {
-    $st = $db->prepare("SELECT e.id, e.listing, e.kind, e.body, e.until, e.created FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND e.rated = 0 AND c.status = 'ok' AND e.kind IN ('words', 'offer', 'pin') ORDER BY e.id LIMIT " . CONTENT_A_RUN);
+    $st = $db->prepare("SELECT e.id, e.listing, e.kind, e.body, e.until, e.created FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND e.rated = 0 AND c.status = 'ok' AND e.kind IN ('words', 'offer', 'pin', 'sponsor') ORDER BY e.id LIMIT " . CONTENT_A_RUN);
     $st->execute();
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $x) {
       $text = (string) $x['body'];

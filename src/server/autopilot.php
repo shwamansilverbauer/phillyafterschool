@@ -382,7 +382,7 @@ function ap_emailed(PDO $db, array $row): array {
 // $mode: the autopilot's switch. While it is "on", a manager's item no run has held is with the runs (it publishes when
 // one passes it), so only held ones are here; a claim whose code was sent and is still good waits for the claimant.
 function needs_held(?PDO $db, string $mode = ''): array {
-  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'queue' => array(), 'mail' => array());
+  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'payments' => array(), 'queue' => array(), 'mail' => array());
   if ($db === null) return $out;
   $rows = function ($sql) use ($db) { try { return $db->query($sql)->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { return array(); } };
   try {
@@ -399,6 +399,9 @@ function needs_held(?PDO $db, string $mode = ''): array {
   $out['extras'] = $rows("SELECT e.*, u.email, u.first, u.last FROM extras e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status = 'new' AND c.status = 'ok' ORDER BY e.id DESC");
   if ($mode === 'on') foreach (array('photos', 'extras') as $k) $out[$k] = array_values(array_filter($out[$k], function ($x) use ($k) { return (isset($x['hold']) && (string) $x['hold'] !== '') || ($k === 'extras' && in_array((string) $x['kind'], array('social', 'posts'), true)); }));   // social links and posts aren't rated by a run: one still waiting was sent while the autopilot was off
   $out['premium'] = $rows("SELECT a.claim_id, a.plan, a.created, c.listing, u.email, u.first, u.last FROM premium_asks a JOIN claims c ON c.id = a.claim_id JOIN users u ON u.id = c.user_id WHERE c.status = 'ok' AND NOT EXISTS (SELECT 1 FROM premium p WHERE p.listing = c.listing) ORDER BY a.created DESC");
+  // A payment through Stripe the site couldn't act on by itself (step P7): it names no listing, nobody holds the listing's
+  // claim, or every sponsored place was taken. Stripe's ids and the amount only.
+  $out['payments'] = $rows("SELECT * FROM stripe_events WHERE state = 'held' ORDER BY created DESC LIMIT 60");
   // An email a run held is shown with the mail (below), with its message and a draft, not here.
   // A review a run held is shown with the reviews (above), with its words, not here.
   $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v') ORDER BY decided DESC");
@@ -408,10 +411,10 @@ function needs_held(?PDO $db, string $mode = ''): array {
 }
 function needs_count(array $held, array $prs): int { $n = count($prs); foreach ($held as $list) $n += count($list); return $n; }
 // What one person on the team is shown of that (step A1): only the blocks their permissions cover. Claims, photos,
-// words, premium sign-ups and held queue items are for Decide; reviews, run pull requests, the shadow report and the
+// words, premium sign-ups, held payments and held queue items are for Decide; reviews, run pull requests, the shadow report and the
 // spot-check for Decide or Publish; mail for Mail. Gives array($held, $prs) with the rest left empty.
 function needs_for(array $held, array $prs, bool $decide, bool $publish, bool $mail): array {
-  if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'queue') as $k) $held[$k] = array();
+  if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'payments', 'queue') as $k) $held[$k] = array();
   if (!$decide && !$publish) { $held['reviews'] = array(); $prs = array(); }
   if (!$mail) $held['mail'] = array();
   return array($held, $prs);
