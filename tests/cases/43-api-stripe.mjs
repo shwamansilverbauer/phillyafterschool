@@ -1,9 +1,10 @@
-// Payments through Stripe, and the Sponsored camps page (step P7). Stripe's webhook (stripe/hook.php) with events in
+// Payments through Stripe, and the Sponsored page (step P7). Stripe's webhook (stripe/hook.php) with events in
 // Stripe's own shape, signed with a made-up signing secret: a payment turns premium on with no click by the owner, once;
 // unsigned, stale and wrongly signed events change nothing; a cancellation keeps premium to the end of what was paid; a
 // failed renewal emails once and ends premium seven days later unless paid; a payment that names no listing, or one
-// nobody holds, waits on the Needs-you page; a free program turns premium on at no charge; and a camp buys a labeled
-// tile on the Sponsored camps page, with its line checked and its views counted. Nothing reaches Stripe or an inbox.
+// nobody holds, waits on the Needs-you page; a free program turns premium on at no charge; and premium paid through
+// Stripe comes with a labeled tile on the Sponsored page (camps January to April, after-school programs the rest of the
+// year), with its line checked and its views counted. Nothing reaches Stripe or an inbox.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -25,9 +26,9 @@ async function hook(site, ev, { secret = SECRET, t, header } = {}) {
   const r = await fetch(`${site.base}/stripe/hook.php`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(header === null ? {} : { 'Stripe-Signature': header || sign(raw, secret, t) }) }, body: raw });
   return { status: r.status, body: await r.json().catch(() => null) };
 }
-// A checkout through one of the site's Payment Links (the ids in the tests' settings): the premium one for a
-// subscription, the sponsored one for a one-time payment, unless another link is given.
-const LINKS = { subscription: 'plink_testpremiumyear01', payment: 'plink_testsponsorplace01' };
+// A checkout through one of the site's premium Payment Links (the ids in the tests' settings) for a subscription,
+// unless another link is given.
+const LINKS = { subscription: 'plink_testpremiumyear01' };
 const session = (ref, mode, extra = {}) => ({ id: 'cs_test_' + crypto.randomBytes(6).toString('hex'), object: 'checkout.session', mode, payment_status: 'paid', payment_link: LINKS[mode] || null, client_reference_id: ref, customer: 'cus_' + crypto.randomBytes(5).toString('hex'), subscription: mode === 'subscription' ? 'sub_' + crypto.randomBytes(5).toString('hex') : null, amount_total: mode === 'subscription' ? 19000 : 25000, ...extra });
 const ref = key => key.replace(':', '_');
 const premiumRow = (site, key) => site.sql(`SELECT * FROM premium WHERE listing = '${key}'`)[0];
@@ -98,7 +99,7 @@ test('the webhook: a signed payment makes a listing premium with no click, once;
   const odd = event('checkout.session.completed', session(ref(qkey), 'payment', { payment_link: 'plink_testpremiummonth01' }));
   eq((await hook(site, odd)).body.state, 'held'); eq(eventRow(site, odd.id).why, 'mode'); ok(!premiumRow(site, qkey));
   const needsNow = await (await fetch(`${site.base}/edit/needs/`, { headers: { Cookie: site.adminCookie() } })).text();
-  includes(needsNow, 'isn’t the premium or the sponsored one');
+  includes(needsNow, 'isn’t one of the premium ones');
   // The manager's tools: premium, paid through Stripe, with Manage billing; the sign-up no longer waits for the owner.
   const c = await claimOf(ctx, mgr, key);
   ok(c.premium, 'premium tools'); eq(c.premium.billing.via, 'stripe'); eq(c.premium.billing.link, 'https://billing.stripe.com/p/login/test_portal0001');
@@ -214,92 +215,111 @@ test('a free program turns premium on at no charge with one button; a program wi
   ok(!premiumRow(site, pkey));
 });
 
-test('the Sponsored camps page: a camp pays for a place, its tile is labeled and opens its listing, its line is checked first, views and clicks are counted, and a full season holds the next payment', async (ctx) => {
+// A listing made premium by a payment through Stripe, for a manager who holds it.
+async function paidPremium(site, key, mgr) {
+  await grant(site, mgr, key);
+  eq((await hook(site, event('checkout.session.completed', session(ref(key), 'subscription')))).body.state, 'done');
+}
+const esc = t => t.replace(/&/g, '&amp;').replace(/'/g, '&#039;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+test('the Sponsored page: paid premium comes with a labeled tile, camps from January to April and after-school programs the rest of the year; free, by-hand and plain listings get none; the line is checked first, views and clicks are counted, and the owner can take a tile off', async (ctx) => {
   const { site, mail } = ctx;
   fs.writeFileSync(keyFile(site), SECRET + '\n');
-  site.sponsoredClear();   // every place free, whatever ran before
-  // The page: built with its switch on, labeled, kept out of search engines, and in the footer.
-  const page = site.read('sponsored-camps/index.html');
-  includes(page, 'Every camp on this page paid to be here.'); includes(page, 'data-sponsored'); includes(page, 'noindex');
-  includes(site.read('index.html'), 'href="sponsored-camps/"');
-  excludes(site.read('sitemap.xml'), 'sponsored-camps');
-  excludes(site.read('summer-camps/index.html').split('<footer')[0], 'Sponsored', 'nothing paid on the camps list');
-  const c1 = camp(site, 0), k1 = 'c:' + c1.id, m1 = someone('sp-one');
-  await grant(site, m1, k1);
-  // Before paying: the manager's tools show the places left and the Payment Link carrying the camp's key.
-  let cl = await claimOf(ctx, m1, k1);
-  ok(cl.sponsor, 'a sponsored tile for a claimed camp'); eq(cl.sponsor.slots, 2); eq(cl.sponsor.left, 2); eq(cl.sponsor.on, null);
-  eq(cl.sponsor.pay, 'https://buy.stripe.com/test_sponsorplace01'); eq(cl.sponsor.tile.n, c1.name);
-  const js = site.read('assets/groups.js');
-  includes(js, "'client_reference_id=' + encodeURIComponent(key.replace(':', '_'))");
-  // A line, checked like an offer line before it shows.
-  await ctx.api().as(m1).fails('POST', 'extra_save', { listing: k1, kind: 'sponsor', body: 'short' }, 'short');
-  await ctx.api().as(m1).okay('POST', 'extra_save', { listing: k1, kind: 'sponsor', body: 'Outdoor science by the creek, ages 6 to 12.' });
-  // A program can't have one.
-  const p = paidProgram(site, 0), pk = 'p:' + p.id, pm = someone('sp-prog');
-  await grant(site, pm, pk);
-  await ctx.api().as(pm).fails('POST', 'extra_save', { listing: pk, kind: 'sponsor', body: 'A line for a program' }, 'off', 403);
-  // Paid: the tile is on, the manager is emailed, and one place is left.
-  let r = await hook(site, event('checkout.session.completed', session(ref(k1), 'payment')));
-  eq(r.body.state, 'done');
-  includes((await mail.waitFor(m1, /Sponsored camps page/)).TextBody, 'until April 30');
-  let d = await ctx.api().okay('GET', 'sponsored');
-  eq(d.on, true); eq(d.left, 1); eq(d.tiles.length, 1);
-  const t = d.tiles[0];
-  eq(t.l, k1); eq(t.n, c1.name); ok(t.u && !/^https?:/.test(t.u), 'opens its listing on this site'); ok(!('line' in t), 'the line waits for its check');
-  // The owner publishes the line: it shows on the tile.
-  const owner = site.adminCookie();
-  const claims = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: owner } })).text();
-  includes(claims, 'Sponsored tile line');
-  const xid = site.sql(`SELECT id FROM extras WHERE listing = '${k1}' AND kind = 'sponsor' AND status = 'new'`)[0].id;
-  const csrf = /name="csrf" value="([0-9a-f]{64})"/.exec(claims)[1];
-  await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf, do: 'extra_ok', id: String(xid) }).toString(), redirect: 'manual' });
-  d = await ctx.api().okay('GET', 'sponsored');
-  eq(d.tiles[0].line, 'Outdoor science by the creek, ages 6 to 12.');
-  // Seen and opened: counted for the camp, a number, and never the camp's own visits.
-  await ctx.api().okay('POST', 'sponsored_hit', { k: 'view', ls: [k1, 'c:not-a-sponsor'] });
-  await ctx.api().okay('POST', 'sponsored_hit', { k: 'click', l: k1 });
-  await ctx.api().as(m1).okay('POST', 'sponsored_hit', { k: 'click', l: k1 });
-  cl = await claimOf(ctx, m1, k1);
-  eq(cl.sponsor.views, 1); eq(cl.sponsor.clicks, 1); ok(cl.sponsor.on && cl.sponsor.on.until, 'on, with its last day');
-  // The same camp paying twice, a one-time payment for a program, and a full season: held for the owner.
-  eq((await hook(site, event('checkout.session.completed', session(ref(k1), 'payment')))).body.state, 'held');
-  eq((await hook(site, event('checkout.session.completed', session(ref(pk), 'payment')))).body.state, 'held');
-  const c2 = camp(site, 0), k2 = 'c:' + c2.id, c3 = camp(site, 1), k3 = 'c:' + c3.id;
-  await grant(site, someone('sp-two'), k2); await grant(site, someone('sp-three'), k3);
-  eq((await hook(site, event('checkout.session.completed', session(ref(k2), 'payment')))).body.state, 'done');
-  const full = event('checkout.session.completed', session(ref(k3), 'payment'));
-  eq((await hook(site, full)).body.state, 'held'); eq(eventRow(site, full.id).why, 'full');
-  eq((await ctx.api().okay('GET', 'sponsored')).left, 0);
-  // The owner turns the held one on anyway from the Needs-you page.
-  const needs = await (await fetch(`${site.base}/edit/needs/`, { headers: { Cookie: owner } })).text();
-  includes(needs, 'Every sponsored place for the season was taken');
-  const ncsrf = /name="csrf" value="([0-9a-f]{64})"/.exec(needs)[1];
-  const a = await fetch(`${site.base}/edit/needs/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: ncsrf, do: 'pay_tile', pay: full.id }).toString(), redirect: 'manual' });
-  includes(decodeURIComponent(a.headers.get('location')), 'The tile is on');
-  eq((await ctx.api().okay('GET', 'sponsored')).tiles.length, 3);
-  // Claims and changes lists this season's tiles, with the counts and which payments were sandbox tests; taking one
-  // off (a refund, or a test tile) frees its place and refunds nothing.
-  let cp = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: owner } })).text();
-  const tilesPart = cp.slice(cp.indexOf('id="tiles"'), cp.indexOf('id="grant"'));
-  includes(tilesPart, 'Sponsored tiles this season (3)'); includes(tilesPart, c1.name.replace(/&/g, '&amp;').replace(/'/g, '&#039;').replace(/"/g, '&quot;').replace(/</g, '&lt;')); includes(tilesPart, '1, 1');
-  includes(tilesPart, 'turned on by hand, a test payment in Stripe’s sandbox');
-  const tcsrf = /name="csrf" value="([0-9a-f]{64})"/.exec(cp)[1];
-  const off = await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: tcsrf, do: 'tile_off', tile: k3 }).toString(), redirect: 'manual' });
-  includes(decodeURIComponent(off.headers.get('location') || ''), 'Nothing was refunded');
-  d = await ctx.api().okay('GET', 'sponsored');
-  eq(d.tiles.length, 2); ok(!d.tiles.some(t => t.l === k3), 'that tile is off');
-  await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: tcsrf, do: 'tile_off', tile: k2 }).toString(), redirect: 'manual' });
-  eq((await ctx.api().okay('GET', 'sponsored')).left, 1, 'its place is free again');
-  // Someone with Listings alone sees the list but no button.
-  const lm = someone('pay-tiles-mkt');
-  const ptok = (await (await fetch(`${site.base}/edit/people/`, { headers: { Cookie: owner } })).text()).match(/name="csrf" value="([0-9a-f]{64})"/)[1];
-  await fetch(`${site.base}/edit/people/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: ptok, do: 'add', email: lm, name: 'Lou', preset: 'marketing' }).toString(), redirect: 'manual' });
-  cp = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: 'pas_s=' + site.seed(lm, 'Lou').sid } })).text();
-  includes(cp, 'Sponsored tiles this season (1)'); excludes(cp, 'Take the tile off');
+  site.sponsoredClear();
+  site.sponsorSeason('c');
+  try {
+    // The page: built with its switch on, labeled, out of search engines, in the footer, and on the premium page.
+    const page = site.read('sponsored/index.html');
+    includes(page, 'Every listing on this page pays to be here.'); includes(page, 'data-sponsored'); includes(page, 'noindex');
+    includes(page, 'Sponsored summer camps'); includes(page, 'Sponsored after-school programs');
+    includes(site.read('index.html'), 'href="sponsored/"');
+    excludes(site.read('sitemap.xml'), '/sponsored/');
+    includes(site.read('premium/index.html'), 'And a tile on the Sponsored page.');
+    excludes(site.read('summer-camps/index.html').split('<footer')[0], 'Sponsored', 'nothing paid on the camps list');
+    // A camp whose premium is paid through Stripe has a tile in camp season, and its email says so.
+    const c1 = camp(site, 0), k1 = 'c:' + c1.id, m1 = someone('sp-camp');
+    await paidPremium(site, k1, m1);
+    includes((await mail.waitFor(m1, /is a premium listing now/)).TextBody, 'It also comes with a tile on the site’s Sponsored page');
+    let d = await ctx.api().okay('GET', 'sponsored');
+    eq(d.on, true); eq(d.kind, 'camps');
+    let t = d.tiles.find(x => x.l === k1);
+    ok(t, 'its tile'); eq(t.n, c1.name); ok(t.u && !/^https?:/.test(t.u), 'opens its listing on this site'); ok(!('line' in t), 'the line waits for its check');
+    eq(d.tiles.length, 1, 'only paid premium');
+    let cl = await claimOf(ctx, m1, k1);
+    eq(cl.sponsor.paid, true); eq(cl.sponsor.showing, true); eq(cl.sponsor.inSeason, true); eq(cl.sponsor.tile.n, c1.name);
+    // A camp that is claimed but not premium, and one made premium by hand: no tile, and no tab for the plain one.
+    const c2 = camp(site, 0), k2 = 'c:' + c2.id, m2 = someone('sp-plain');
+    await grant(site, m2, k2);
+    eq((await claimOf(ctx, m2, k2)).sponsor, null);
+    await ctx.api().as(m2).fails('POST', 'extra_save', { listing: k2, kind: 'sponsor', body: 'A line for a camp without premium' }, 'off', 403);
+    const owner = site.adminCookie();
+    const claims = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: owner } })).text();
+    const csrf = /name="csrf" value="([0-9a-f]{64})"/.exec(claims)[1];
+    const cid = site.sql(`SELECT c.id FROM claims c JOIN users u ON u.id = c.user_id WHERE u.email = '${m2}' AND c.listing = '${k2}'`)[0].id;
+    await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf, do: 'premium_on', id: String(cid) }).toString(), redirect: 'manual' });
+    cl = await claimOf(ctx, m2, k2);
+    eq(cl.sponsor.paid, false); eq(cl.sponsor.showing, false);
+    ok(!(await ctx.api().okay('GET', 'sponsored')).tiles.some(x => x.l === k2), 'premium by hand gets no tile');
+    // A program paid through Stripe waits for its season.
+    const p1 = paidProgram(site, 0), pk = 'p:' + p1.id, pm = someone('sp-prog');
+    await paidPremium(site, pk, pm);
+    cl = await claimOf(ctx, pm, pk);
+    eq(cl.sponsor.inSeason, false); eq(cl.sponsor.showing, false); ok(!(await ctx.api().okay('GET', 'sponsored')).tiles.some(x => x.l === pk));
+    // The line, checked like an offer line before it shows.
+    await ctx.api().as(m1).fails('POST', 'extra_save', { listing: k1, kind: 'sponsor', body: 'short' }, 'short');
+    await ctx.api().as(m1).okay('POST', 'extra_save', { listing: k1, kind: 'sponsor', body: 'Outdoor science by the creek, ages 6 to 12.' });
+    const xid = site.sql(`SELECT id FROM extras WHERE listing = '${k1}' AND kind = 'sponsor' AND status = 'new'`)[0].id;
+    await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf, do: 'extra_ok', id: String(xid) }).toString(), redirect: 'manual' });
+    d = await ctx.api().okay('GET', 'sponsored');
+    eq(d.tiles.find(x => x.l === k1).line, 'Outdoor science by the creek, ages 6 to 12.');
+    // Seen and opened: counted for the listing, a number, and never its own managers' visits.
+    await ctx.api().okay('POST', 'sponsored_hit', { k: 'view', ls: [k1, k2, pk] });
+    await ctx.api().okay('POST', 'sponsored_hit', { k: 'click', l: k1 });
+    await ctx.api().as(m1).okay('POST', 'sponsored_hit', { k: 'click', l: k1 });
+    cl = await claimOf(ctx, m1, k1);
+    eq(cl.sponsor.views, 1); eq(cl.sponsor.clicks, 1);
+    eq(site.sql(`SELECT COUNT(*) AS n FROM sponsored_hits WHERE listing IN ('${k2}', '${pk}')`)[0].n, 0, 'only tiles on the page are counted');
+    // Claims and changes lists the tiles on the page now; taking one off keeps it premium, and Put it back undoes it.
+    let cp = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: owner } })).text();
+    let part = cp.slice(cp.indexOf('id="tiles"'), cp.indexOf('id="grant"'));
+    includes(part, 'On the Sponsored page now (1)'); includes(part, esc(c1.name)); includes(part, '1, 1'); excludes(part, esc(c2.name));
+    let r = await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf, do: 'tile_off', tile: k1 }).toString(), redirect: 'manual' });
+    includes(decodeURIComponent(r.headers.get('location') || ''), 'still premium');
+    ok(!(await ctx.api().okay('GET', 'sponsored')).tiles.some(x => x.l === k1), 'off the page');
+    cl = await claimOf(ctx, m1, k1); eq(cl.sponsor.off, true); ok(cl.premium, 'still premium');
+    cp = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: owner } })).text();
+    includes(cp, 'On the Sponsored page now (0)'); includes(cp, 'Put it back');
+    await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf, do: 'tile_on', tile: k1 }).toString(), redirect: 'manual' });
+    ok((await ctx.api().okay('GET', 'sponsored')).tiles.some(x => x.l === k1), 'back on');
+    // Someone with Listings alone sees the list but no button.
+    const lm = someone('sp-tiles-mkt');
+    const ptok = (await (await fetch(`${site.base}/edit/people/`, { headers: { Cookie: owner } })).text()).match(/name="csrf" value="([0-9a-f]{64})"/)[1];
+    await fetch(`${site.base}/edit/people/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: ptok, do: 'add', email: lm, name: 'Lou', preset: 'marketing' }).toString(), redirect: 'manual' });
+    cp = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: 'pas_s=' + site.seed(lm, 'Lou').sid } })).text();
+    includes(cp, 'On the Sponsored page now (1)'); excludes(cp, 'Take the tile off');
+    // The tile follows premium: a cancellation keeps it to the end of what was paid for, then it goes.
+    const sub = premiumRow(site, k1).sub, now = Math.floor(Date.now() / 1000);
+    await hook(site, event('customer.subscription.deleted', { id: sub, object: 'subscription', customer: premiumRow(site, k1).customer, current_period_end: now + 86400 }));
+    ok((await ctx.api().okay('GET', 'sponsored')).tiles.some(x => x.l === k1), 'on to the end of what was paid for');
+    await hook(site, event('customer.subscription.deleted', { id: sub, object: 'subscription', customer: premiumRow(site, k1).customer, current_period_end: now - 60 }));
+    ok(!(await ctx.api().okay('GET', 'sponsored')).tiles.some(x => x.l === k1), 'gone with premium');
+    // After-school season: the program shows, the camps don't, and a free program's no-charge premium gets no tile.
+    site.sponsorSeason('p');
+    const f = freeProgram(site), fk = 'p:' + f.id, fm = someone('sp-free');
+    await grant(site, fm, fk);
+    await ctx.api().as(fm).okay('POST', 'premium_free', { listing: fk });
+    d = await ctx.api().okay('GET', 'sponsored');
+    eq(d.kind, 'programs');
+    t = d.tiles.find(x => x.l === pk);
+    ok(t, 'the program’s tile'); eq(t.u, `programs/${p1.id}/`);
+    ok(!d.tiles.some(x => x.l === fk || x.l[0] === 'c'), 'no free program, no camps');
+    eq((await claimOf(ctx, fm, fk)).sponsor.paid, false);
+    cl = await claimOf(ctx, pm, pk); eq(cl.sponsor.showing, true); eq(cl.sponsor.kind, 'p');
+    await ctx.api().as(pm).okay('POST', 'extra_save', { listing: pk, kind: 'sponsor', body: 'Homework help, then chess or soccer until 6.' });
+  } finally { site.sponsorSeason(null); }
 });
 
-test('the Sponsored camps page with its switch off: no page, no footer link, no tiles, and a camp can’t buy a place', async () => {
+test('the Sponsored page with its switch off: no page, no footer link, nothing on the premium page', async () => {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pas-sponsored-'));
   try {
     for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
@@ -307,8 +327,10 @@ test('the Sponsored camps page with its switch off: no page, no footer link, no 
     eq(sw.sponsored, false, 'the switch is off in the repository');
     const r = spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
     eq(r.status, 0, (r.stdout || '') + (r.stderr || ''));
-    ok(!fs.existsSync(path.join(work, 'dist/sponsored-camps/index.html')), 'no page');
-    excludes(fs.readFileSync(path.join(work, 'dist/index.html'), 'utf8'), 'sponsored-camps/');
+    ok(!fs.existsSync(path.join(work, 'dist/sponsored/index.html')), 'no page');
+    excludes(fs.readFileSync(path.join(work, 'dist/index.html'), 'utf8'), 'href="sponsored/"');
+    const pp = path.join(work, 'dist/premium/index.html');
+    if (fs.existsSync(pp)) excludes(fs.readFileSync(pp, 'utf8'), 'And a tile on the Sponsored page.');
     includes(fs.readFileSync(path.join(work, 'dist/groups/api.php'), 'utf8'), '"sponsored":false');
     ok(fs.existsSync(path.join(work, 'dist/stripe/hook.php')), 'the webhook is there whatever the switch says');
   } finally { fs.rmSync(work, { recursive: true, force: true }); }

@@ -307,9 +307,9 @@ body changed after signing is refused with 400 and changes nothing. Each event i
 `stripe_events` table), so Stripe's retries do nothing twice.
 
 **Only the site's own Payment Links count.** A checkout carries the id of the Payment Link it came through
-(`payment_link`). `"groups": { "stripeLinkIds": { "premium": ["plink_…", "plink_…"], "sponsor": ["plink_…"] } }` in
-`site.config.json` names the monthly and yearly premium links and the sponsored tile's link (each id is on the link's
-own page in Stripe's dashboard; they are public, like the links). A payment through any other link of the account,
+(`payment_link`). `"groups": { "stripeLinkIds": { "premium": ["plink_…", "plink_…"] } }` in `site.config.json` names
+the monthly and yearly premium links (each id is on the link's own page in Stripe's dashboard; they are public, like
+the links). A payment through any other link of the account,
 such as the Support page's, never turns anything on: with no listing's key it is ignored, and with one it waits for
 the owner, since someone could otherwise pay a dollar a month through the Support link with a listing's key added. The
 build prints a `Note:` while a link is set and its id isn't, because until then every payment through it waits for
@@ -321,7 +321,8 @@ What each event does:
   later). A subscription makes the listing named by `client_reference_id` premium (`via` `stripe`, with Stripe's
   customer and subscription ids, and the plan the manager signed up for), clears its sign-up, and emails its managers
   ("… is a premium listing now", editable on `/edit/emails/`) with a link to their tools and to Stripe's billing page.
-  A one-time payment for a camp turns its sponsored tile on (see "The Sponsored camps page").
+  While the Sponsored page is on, the email also says the listing comes with a tile there (see "The Sponsored
+  page"). A one-time payment through a premium link is held.
 - **`customer.subscription.deleted`**: premium ends at the end of what was paid for, then hides what was added and
   keeps it, as turning it off by hand does. The hourly job takes the row away once that day has passed.
 - **`invoice.payment_failed`**: the managers are emailed once ("A premium payment didn't go through"), with the day
@@ -329,13 +330,12 @@ What each event does:
 - **`invoice.paid`**: clears a failed payment.
 - Any other event is answered and left alone.
 
-**When the site can't match a payment** (another Payment Link with a listing's key, the premium link set up as a
-one-time payment or the sponsored one as a subscription, no `client_reference_id`, a listing that isn't on the site, a
-listing nobody holds a claim on, a one-time payment for a program, a camp paying twice in a season, or a season with
-every sponsored place taken), it is held: nothing turns on, and it waits on the Needs-you page under "Payments that match no listing"
-for someone with Decide (see "The Needs-you page, the log, Undo and the switch" in `docs/listings.md`). From there:
-"Open in Stripe" (the event in Stripe's dashboard, its test side for a sandbox payment), "Turn the tile on" for a
-camp's payment (not for one that came through the wrong kind of link), or "Set aside". A subscription for a listing nobody had claimed yet is attached when the owner gives
+**When the site can't match a payment** (another Payment Link with a listing's key, a premium link set up as a
+one-time payment, no `client_reference_id`, a listing that isn't on the site, or a listing nobody holds a claim on),
+it is held: nothing turns on, and it waits on the Needs-you page under "Payments that match no listing" for someone
+with Decide (see "The Needs-you page, the log, Undo and the switch" in `docs/listings.md`). From there: "Open in
+Stripe" (the event in Stripe's dashboard, its test side for a sandbox payment) or "Set aside". A subscription for a
+listing nobody had claimed yet is attached when the owner gives
 the listing to its manager and presses "Make it premium" on `/edit/claims/`: the held payment's ids go on the
 listing, so Stripe's later events reach it. A cancellation or a failed payment that matches nothing is noted and
 left alone.
@@ -346,50 +346,51 @@ changes the card, sees receipts or cancels; they sign in with the email address 
 sends. The same box says when a cancelled premium ends and since when a payment has failed.
 
 **The owner's summary** counts, under "Published yesterday", the listings that went premium through Stripe, the free
-programs that turned it on, the sponsored tiles that went on, and the cancellations, failed payments and premiums that
-ended; "Waiting for you" counts the payments that match no listing.
+programs that turned it on, and the cancellations, failed payments and premiums that ended; "Waiting for you" counts the payments that match no listing.
 
 **What it costs.** No new service: Stripe's own fees on each payment, nothing a month.
 
 **To turn it off:** delete the webhook endpoint in Stripe (or the key file on the host). Payments still go through on
 Stripe; the owner then makes listings premium by hand as before.
 
-## The Sponsored camps page
+## The Sponsored page
 
-Step P7. One labeled page, `/sponsored-camps/`, where families find camps they don't know yet, without any list,
-search or filter being reordered: nothing paid shows anywhere else on the site. It follows the "Sponsored" rule from
-the original idea: the site says its listings are not endorsements, so a paid place is advertising, not an
-endorsement.
+Step P7. One labeled page, `/sponsored/`, where families find listings they don't know yet, without any list, search
+or filter being reordered: nothing paid shows anywhere else on the site. It follows the "Sponsored" rule from the
+original idea: the site says its listings are not endorsements, so a paid place is advertising, not an endorsement.
 
+- **It comes with premium.** Every listing whose premium is paid through Stripe (`premium.via` is `stripe`, and it is
+  on: not past a cancellation's end, nor seven days past a failed payment) has a tile, with no separate price, link or
+  cap. Premium at no charge for a free program and premium made by hand get none: the page says every listing on it
+  pays to be there, and only a payment through Stripe shows that. The tile goes when premium does.
+- **Two seasons.** From January 1 to the end of April 30 (Philadelphia time) the page shows camps, while families
+  choose summers; the rest of the year, after-school programs. `sponsor_season()` in the accounts API says which; the
+  page's heading and line come from two `<template>`s on it (both editable on `/edit/`), and `site.js` shows the
+  season's. Out of season a listing's tile waits, and its managers' tab says when it shows.
 - **The switch.** `sponsored` on `/edit/switches/` (`data/switches.json`, off). Off: no page, no footer link, no tab
-  for managers, and the API shows no tiles. On: the page is built, the footer gets "Sponsored Camps", and each claimed
-  camp's managers get a "Sponsored tile" tab.
-- **The page** (`sponsoredPage()` in `build.mjs`) says at the top that every camp on it paid to be there and that
-  nothing paid changes any other list. It carries `noindex` and isn't in the sitemap. `site.js` asks the accounts
-  service for the tiles (`GET sponsored`), shuffles them on every visit so nobody buys a position, and draws each as a
-  tile labeled "Sponsored": the camp's name, ages, weeks and first neighborhood from its own listing, its approved
-  line, and "See the camp's listing", which opens its page on this site. It also says how many places are left.
-- **Places.** `"groups": { "sponsorSlots": 12 }` places a season (0 to 100). A season runs to April 30, the end of
-  the day in Philadelphia; a tile paid for after that runs to the next April 30.
-- **Paying for a place.** The owner makes one one-time Stripe Payment Link at the price he chooses, and sets it as
-  `"groups": { "sponsorPay": "https://buy.stripe.com/…" }`. The site never sets or shows a price; Stripe's page does.
-  The manager's "Pay on Stripe" adds the camp's `client_reference_id`. When the payment comes in, the tile is on and
-  the managers are emailed ("A sponsored camp tile is on", editable on `/edit/emails/`). A camp paying twice, a
-  program paying, or a payment once every place is taken is held on the Needs-you page, where "Turn the tile on"
-  puts it on anyway.
-- **The line.** One line under the name, 8 to `OFFER_MAX` characters, with no last day (`extras` kind `sponsor`). It
-  is checked like an offer line before it shows: the queue run rates it, the host runs its own text checks, and with
-  the autopilot on what passes publishes by itself; anything held waits on `/edit/claims/` and the Needs-you page
-  ("Sponsored tile line"). Until then the tile shows without it.
+  for managers, nothing about it on `/premium/` or in the premium email, and the API shows no tiles. On: the page is
+  built, the footer gets "Sponsored", `/premium/` says paid premium comes with a tile, and each premium listing's
+  managers get a "Sponsored tile" tab.
+- **The page** (`sponsoredPage()` in `build.mjs`) says at the top that every listing on it pays to be here, that it
+  comes with a premium listing, and that nothing paid changes any other list. It carries `noindex` and isn't in the
+  sitemap. `site.js` asks the accounts service for the season and its tiles (`GET sponsored`), shuffles them on every
+  visit so nobody buys a position, and draws each as a tile labeled "Sponsored" from the listing's own facts (a camp:
+  name, ages, weeks, first neighborhood; a program: name, grades, the school it runs at or picks up from, first
+  neighborhood: `t` in the server's listings), its approved line, and "See the camp's listing" or "See the program's
+  listing", which opens its page on this site.
+- **The line.** One line under the name, 8 to `OFFER_MAX` characters, with no last day (`extras` kind `sponsor`), for
+  a premium listing while the page is on. It is checked like an offer line before it shows: the queue run rates it, the
+  host runs its own text checks, and with the autopilot on what passes publishes by itself; anything held waits on
+  `/edit/claims/` and the Needs-you page ("Sponsored tile line"). Until then the tile shows without it.
 - **Counts.** A tile seen (once per tab) and a tile opened are counted on the site's own server (`sponsored_hits`:
-  the camp, the season, the kind, the day, a number; nothing about who, and not a manager's own visits). The
-  manager's tab shows both for the season. A script driving a browser isn't counted.
-- **Taking a tile off.** `/edit/claims/` lists this season's tiles under "Sponsored tiles this season", with their
-  dates, how often each was seen and opened, and whether the payment was a test in Stripe's sandbox or the tile was
-  turned on by hand. "Take the tile off" (Decide; Listings sees the list without it) frees the place, for a refund or a
-  tile left from testing. It refunds nothing (that's done in Stripe) and emails nobody.
-- **Free camps** never have to pay for anything: a place on this page is the one paid thing a camp can choose, and
-  their listing is the same either way.
+  the listing, the season, the kind, the day, a number; nothing about who, and not a manager's own visits). The
+  manager's tab shows both for the season, or the last one out of season. A script driving a browser isn't counted.
+- **Taking a tile off.** `/edit/claims/` lists the listings on the page now under "On the Sponsored page now", with
+  when their premium began and how often each tile was seen and opened. "Take the tile off" (Decide; Listings sees the
+  list without it) takes it off for the season and keeps the listing premium, for a listing that shouldn't be promoted;
+  "Put it back" undoes it. Nobody is emailed (`sponsored` keeps these, with status `off`).
+- **Free listings** never have to pay for anything: the tile is part of paid premium, and their listing is the same
+  either way.
 
 ## What stays free
 
@@ -401,8 +402,7 @@ Decisions that later features have to respect:
   offered on the child's own screens.)
 - A free program's listing stays free, including claiming it and keeping it up to date.
 - The plan is that more parents using the site is what makes it worth a program manager's while. Paid placement
-  is on one page only, the Sponsored camps page, where every tile is labeled; nothing paid changes the order of any
-  list.
+  is on one page only, the Sponsored page, where every tile is labeled; nothing paid changes the order of any list.
 
 ## The way in for program managers
 

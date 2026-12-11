@@ -100,11 +100,12 @@ People (`/edit/people/`, step A1) sends two plain emails by the site's own maile
 whom, and which pages they can open, with a link to the admin home), and "Someone added to the team, changed or
 removed", to each owner after every add, change and removal.
 
-Stripe's webhook (step P7; "Paying, and what Stripe tells the site" in `docs/program-managers.md`) sends three
+Stripe's webhook (step P7; "Paying, and what Stripe tells the site" in `docs/program-managers.md`) sends two
 emails to a listing's managers, written in `groups-api.php` like the rest: "Premium is on" (a payment came in, with
 links to their tools and to Stripe's billing page), "A premium payment didn't go through" (once, with the day premium
-stops unless the card is updated), and "A sponsored camp tile is on" (with the season's last day). A line for a
-sponsored tile waiting for its look tells the owner, as the other things managers add do.
+stops unless the card is updated). While the Sponsored page is on, the first says the listing also comes with a tile
+there (camps from January to April, after-school programs the rest of the year). A line for a tile on the Sponsored
+page waiting for its look tells the owner, as the other things managers add do.
 
 One email the site words but doesn't send itself is there too: "Your school is here", the one to people who asked
 for a school once it has a page. Its heading, intro and reason line, and the item's title, text and button, go
@@ -368,8 +369,8 @@ in `site.config.json` turns it on (it is); `"off"` stops it, and the sign-up dig
 
 - **Published yesterday:** each run pull request merged, by the autopilot or by hand, with what it changed by kind
   (from its evidence file), the answers emailed to senders, managers' photos and words published, and anything undone;
-  and (step P7) listings that went premium through Stripe, free programs that turned premium on, sponsored tiles that
-  went on, and cancellations, failed payments and premiums that ended.
+  and (step P7) listings that went premium through Stripe, free programs that turned premium on, and cancellations,
+  failed payments and premiums that ended.
 - **Waiting for you:** how many things the Needs-you page holds, by kind (held mail and payments that match no listing
   included), with its link, and the autopilot's mode. While asks are on (Phase 14), a line when families' asks for pickup wait at listings nobody has
   claimed, linking to `/edit/requests/` ("Asks at listings nobody has claimed" in `docs/requests.md`).

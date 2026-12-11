@@ -245,11 +245,11 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   cfg.ownerNotes = { ...(cfg.ownerNotes || {}), answerCopies: 'on' };
   // Payments through Stripe (step P7): a made-up customer portal link and sponsored-place Payment Link (test ones,
   // never opened), and two places a season so a full season is quick to reach.
-  cfg.groups = { ...(cfg.groups || {}), premiumBilling: 'https://billing.stripe.com/p/login/test_portal0001', sponsorPay: 'https://buy.stripe.com/test_sponsorplace01', sponsorSlots: 2, stripeLinkIds: { premium: ['plink_testpremiummonth01', 'plink_testpremiumyear01'], sponsor: ['plink_testsponsorplace01'] } };
+  cfg.groups = { ...(cfg.groups || {}), premiumBilling: 'https://billing.stripe.com/p/login/test_portal0001', stripeLinkIds: { premium: ['plink_testpremiummonth01', 'plink_testpremiumyear01'] } };
   fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + '\n');
   // The switches (data/switches.json, turned from /edit/switches/): the tests run every one on, whatever the live site
   // has: asks for pickup and the new account's dates screen (Phase 14, Part 1), the sign-up calendar (Part 2) and the
-  // Sponsored camps page (step P7). The builds with them off are tested on their own (34-build-requests.mjs,
+  // Sponsored page (step P7). The builds with them off are tested on their own (34-build-requests.mjs,
   // 37-build-signup-dates.mjs, 43-api-stripe.mjs).
   const swFile = path.join(copy, 'data/switches.json');
   const sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
@@ -304,6 +304,8 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
     // Moves when a premium listing's renewal first failed this many days back (step P7), as if that much time had passed.
     premiumUnpaid(listing, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'premium-unpaid', listing, String(days)], { encoding: 'utf8' })); },
     sponsoredClear() { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'sponsored-clear'], { encoding: 'utf8' })); },
+    // The Sponsored page's season on the test server: 'c' (camps, January to April) or 'p' (after-school programs); null for the real date.
+    sponsorSeason(k) { const f = path.join(dir, 'pas-test-season'); if (k) fs.writeFileSync(f, k); else fs.rmSync(f, { force: true }); },
     // Takes a test's own team rows (addresses starting with the prefix) off again.
     dropEditors(prefix) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'editors-drop', prefix], { encoding: 'utf8' })); },
     // One SELECT against the test database, as rows.

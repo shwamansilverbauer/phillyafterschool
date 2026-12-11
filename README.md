@@ -92,7 +92,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [Reviews](docs/program-managers.md#reviews)
   - [Premium listings](docs/program-managers.md#premium-listings)
   - [Paying, and what Stripe tells the site](docs/program-managers.md#paying-and-what-stripe-tells-the-site)
-  - [The Sponsored camps page](docs/program-managers.md#the-sponsored-camps-page)
+  - [The Sponsored page](docs/program-managers.md#the-sponsored-page)
   - [What stays free](docs/program-managers.md#what-stays-free)
   - [The way in for program managers](docs/program-managers.md#the-way-in-for-program-managers)
   - [Emails to program managers about their listing](docs/program-managers.md#emails-to-program-managers-about-their-listing)

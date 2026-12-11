@@ -68,12 +68,12 @@ const OFFER_DAYS = 90;      // the furthest ahead an offer's last day can be
 // picture (a kind of program's, or a star, a heart or a lightning bolt). Kids see it only once they've gone there.
 const PIN_NAME_MAX = 28;
 const PIN_ICONS = array('aftercare', 'music', 'theater', 'art', 'movement', 'stem', 'academics', 'games', 'nature', 'daycamp', 'clubs', 'rec-center', 'star', 'heart', 'bolt');
-const EXTRA_KINDS = array('words', 'offer', 'pin', 'social', 'posts', 'sponsor');   // "sponsor": a camp's line on its sponsored tile (step P7), checked like an offer line
+const EXTRA_KINDS = array('words', 'offer', 'pin', 'social', 'posts', 'sponsor');   // "sponsor": the line on a premium listing's tile on the Sponsored page (step P7), checked like an offer line
 const SOCIAL_SITES = array('ig' => 'Instagram', 'fb' => 'Facebook', 'tt' => 'TikTok', 'yt' => 'YouTube');   // a premium listing's own accounts
 const POSTS_MAX = 3;        // Instagram posts a premium listing can show
 const UNPAID_DAYS = 7;       // a premium renewal that fails: premium stays on this many days, then stops unless it's paid (step P7)
 const STRIPE_TOLERANCE = 300;   // how old a signed Stripe event may be, in seconds (Stripe's own default)
-const SPONSOR_CLOSES = '04-30'; // the sponsored camps season ends at the end of this day, month and day (step P7)
+const SPONSOR_CAMPS_UNTIL = '04-30'; // the Sponsored page shows camps from January 1 to the end of this day, after-school programs the rest of the year (step P7)
 const HITS_AN_HOUR = 240;   // counts taken from one internet address in an hour before the rest are dropped
 const BACKUP_DAYS = 14;      // how many daily copies of the database are kept
 const PHOTO_BYTES = 1600000; // the biggest listing photo accepted, after the browser has shrunk it
@@ -243,12 +243,13 @@ function db(): PDO {
     foreach (array("via TEXT NOT NULL DEFAULT 'hand'", "plan TEXT NOT NULL DEFAULT ''", "customer TEXT NOT NULL DEFAULT ''", "sub TEXT NOT NULL DEFAULT ''", 'ends INTEGER NOT NULL DEFAULT 0', 'unpaid INTEGER NOT NULL DEFAULT 0') as $col) {
       if (!in_array(strtok($col, ' '), $mcols, true)) $db->exec('ALTER TABLE premium ADD COLUMN ' . $col);
     }
-    // Each Stripe event once, by its id: its type, the listing it named, what it paid for (premium or a sponsored
-    // tile), and what the site did: done, held for the owner (with why), set aside, ignored or waiting. Stripe's ids,
+    // Each Stripe event once, by its id: its type, the listing it named, what it paid for (premium), and what the site
+    // did: done, held for the owner (with why), set aside, ignored or waiting. Stripe's ids,
     // never a name or an address.
     $db->exec("CREATE TABLE IF NOT EXISTS stripe_events (id TEXT PRIMARY KEY, type TEXT NOT NULL, listing TEXT NOT NULL DEFAULT '', what TEXT NOT NULL DEFAULT '', state TEXT NOT NULL, why TEXT NOT NULL DEFAULT '', amount INTEGER NOT NULL DEFAULT 0, live INTEGER NOT NULL DEFAULT 0, customer TEXT NOT NULL DEFAULT '', sub TEXT NOT NULL DEFAULT '', plan TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL, decided INTEGER NOT NULL DEFAULT 0)");
-    // The sponsored camps page (step P7): one tile per camp a season, bought with a one-time payment, on until the end of
-    // April 30, and how often each tile was seen and opened (a number a day, nothing about who).
+    // The Sponsored page (step P7): a tile comes with premium paid through Stripe. "sponsored" keeps the tiles the owner
+    // took off for a season (status "off"); sponsored_hits how often each tile was seen and opened (a number a day,
+    // nothing about who).
     $db->exec("CREATE TABLE IF NOT EXISTS sponsored (listing TEXT NOT NULL, season TEXT NOT NULL, status TEXT NOT NULL, paid INTEGER NOT NULL, until INTEGER NOT NULL, event TEXT NOT NULL DEFAULT '', PRIMARY KEY (listing, season))");
     $db->exec('CREATE TABLE IF NOT EXISTS sponsored_hits (listing TEXT NOT NULL, season TEXT NOT NULL, k TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (listing, season, k, day))');
     if (!$hadTally) {   // start the daily counts from what is already here
@@ -1725,7 +1726,7 @@ function premium_out(string $key): array {
   $pr = row('SELECT * FROM premium WHERE listing = ?', array($key));
   $via = $pr ? (string) $pr['via'] : 'hand';
   $billing = array('via' => $via, 'link' => $via === 'stripe' ? premium_billing() : '',
-    'ends' => $pr && (int) $pr['ends'] > 0 ? sponsor_until_text((int) $pr['ends']) : '', 'unpaid' => $pr && (int) $pr['unpaid'] > 0 ? sponsor_until_text((int) $pr['unpaid'] + UNPAID_DAYS * 86400) : '');
+    'ends' => $pr && (int) $pr['ends'] > 0 ? day_text((int) $pr['ends']) : '', 'unpaid' => $pr && (int) $pr['unpaid'] > 0 ? day_text((int) $pr['unpaid'] + UNPAID_DAYS * 86400) : '');
   return array('mode' => premium_mode(), 'photos' => $photos, 'max' => PREMIUM_PHOTOS, 'texts' => $texts, 'more' => stats_more($key), 'billing' => $billing);
 }
 function claim_out(array $c): array {
@@ -1753,8 +1754,8 @@ function claim_out(array $c): array {
     'premium' => $c['status'] === 'ok' && isset($l[$c['listing']]) && is_premium($c['listing']) ? premium_out($c['listing']) : null,
     // a program free for families can turn premium on at no charge (step P7)
     'free' => !empty($l[$c['listing']]['fr']),
-    // a claimed camp's sponsored tile, while the Sponsored camps page is open (step P7)
-    'sponsor' => $c['status'] === 'ok' && $c['listing'][0] === 'c' && isset($l[$c['listing']]) && sponsor_on() ? sponsor_out($c['listing']) : null);
+    // a premium listing's tile on the Sponsored page, while the page is on (step P7)
+    'sponsor' => $c['status'] === 'ok' && isset($l[$c['listing']]['t']) && empty($l[$c['listing']]['h']) && sponsor_on() && is_premium($c['listing']) ? sponsor_out($c['listing']) : null);
 }
 // What a listing's manager last said about space, while it is fresh and someone still holds the claim.
 function space_of(string $key): ?array {
@@ -3083,14 +3084,15 @@ function content_publish(bool $photo, array $row): void {
   // No email: the manager sees it on the listing, and in their listing tools as “On your listing”.
 }
 
-// ---------- payments through Stripe, and the sponsored camps page (step P7) ----------
+// ---------- payments through Stripe, and the Sponsored page (step P7) ----------
 // Stripe tells the site when a payment comes in by calling stripe/hook.php (the webhook), which hands the event to
 // stripe_hook() below. Each event is signed with the endpoint's signing secret, kept in phillyafterschool-stripe.key
 // next to the public folder: no Stripe API key is stored anywhere, and the site never calls Stripe. What it does:
 //   checkout.session.completed (and .async_payment_succeeded, for a bank payment that landed later): a subscription
 //     makes the listing named by client_reference_id premium, with Stripe's customer and subscription ids, and emails
-//     its managers; a one-time payment for a camp turns its sponsored tile on until April 30. Either needs a claim that
-//     stands on that listing; anything else is held for the owner on the Needs-you page.
+//     its managers. It needs a claim that stands on that listing, and the payment has to come through one of the site's
+//     premium Payment Links; anything else is held for the owner on the Needs-you page (or ignored, for a payment
+//     through another link that names no listing, such as a contribution on the Support page).
 //   customer.subscription.deleted: premium ends at the end of what was paid for (hidden and kept, as turning it off by
 //     hand does).
 //   invoice.payment_failed: the managers are emailed once, and premium stops UNPAID_DAYS later unless a payment comes
@@ -3117,14 +3119,13 @@ function stripe_verify(string $raw, string $header, string $secret, int $now): b
   foreach ($sigs as $sig) if (hash_equals($want, $sig)) return true;
   return false;
 }
-// Which of the site's Payment Links a checkout came through: "premium", "sponsor", or '' for any other link of the
-// account (or none). The ids are "stripeLinkIds" in site.config.json.
+// Which of the site's Payment Links a checkout came through: "premium", or '' for any other link of the account (or
+// none). The ids are "stripeLinkIds" in site.config.json.
 function stripe_link_kind(string $plink): string {
   global $CFG;
   $ids = isset($CFG['stripe']['links']) && is_array($CFG['stripe']['links']) ? $CFG['stripe']['links'] : array();
   if ($plink === '') return '';
-  foreach (array('premium', 'sponsor') as $k) if (isset($ids[$k]) && is_array($ids[$k]) && in_array($plink, $ids[$k], true)) return $k;
-  return '';
+  return isset($ids['premium']) && is_array($ids['premium']) && in_array($plink, $ids['premium'], true) ? 'premium' : '';
 }
 // The listing a payment names: client_reference_id is its key with ":" turned into "_" ("p_coco-academy").
 function stripe_listing(string $ref): string { return preg_match('/^([pc])_([a-z0-9-]{1,80})$/', $ref, $m) ? $m[1] . ':' . $m[2] : ''; }
@@ -3148,7 +3149,7 @@ function premium_by_stripe(string $sub, string $cus): ?array {
 }
 // Premium that has run out: a cancelled one past the end of what was paid for, a failed renewal past UNPAID_DAYS. The
 // row goes, as when the owner turns premium off: what the program added is kept, and hidden. The listing's sign-up
-// goes with it, so it doesn't wait on the Needs-you page again. Sponsored tiles past their season are marked over.
+// goes with it, so it doesn't wait on the Needs-you page again.
 // Run by push_run, every hour; is_premium() already stops at those times in between.
 function premium_sweep(int $now): int {
   $gone = q('SELECT listing FROM premium WHERE (ends != 0 AND ends <= ?) OR (unpaid != 0 AND unpaid <= ?)', array($now, $now - UNPAID_DAYS * 86400))->fetchAll(PDO::FETCH_COLUMN);
@@ -3157,7 +3158,6 @@ function premium_sweep(int $now): int {
     q('DELETE FROM premium_asks WHERE listing = ?', array($k));
     bump('premium_ended');
   }
-  q("UPDATE sponsored SET status = 'over' WHERE status = 'on' AND until <= ?", array($now));
   return count($gone);
 }
 // The people who hold a listing's claim, for the emails.
@@ -3167,7 +3167,7 @@ function premium_billing(): string {
   $b = isset($CFG['stripe']['billing']) ? (string) $CFG['stripe']['billing'] : '';
   return preg_match('~^https://billing\.stripe\.com/p/login/[A-Za-z0-9_]{4,80}$~', $b) ? $b : '';
 }
-// The emails a payment sends a listing's managers: premium on, a renewal that failed, a sponsored tile on. One each,
+// The emails a payment sends a listing's managers: premium on, and a renewal that failed. One each,
 // by the site's own mailer, editable at /edit/emails/.
 function stripe_tell(string $what, string $key, array $more = array()): void {
   global $CFG;
@@ -3184,19 +3184,17 @@ function stripe_tell(string $what, string $key, array $more = array()): void {
       $lines = array($hi, t(__T("Your payment came through, and {listing} is a premium listing now."), $v),
         t(__T("Add photos, your logo, your own words and an offer line from your listing’s tools. A person looks at each one before it shows."), $v),
         premium_billing() !== '' ? t(__T("Stripe emails your receipt. To change your card or cancel, use Manage billing in your listing’s tools: cancelling keeps premium on until the end of what you paid for."), $v) : t(__T("Stripe emails your receipt."), $v));
+      // While the Sponsored page is open, premium paid through Stripe comes with a tile there.
+      if (sponsor_on() && ($key[0] === 'c' || $key[0] === 'p')) array_splice($lines, 2, 0, array($key[0] === 'c'
+        ? t(__T("It also comes with a tile on the site’s Sponsored page, labeled Sponsored, from January 1 to April 30, while families choose summer camps."), $v)
+        : t(__T("It also comes with a tile on the site’s Sponsored page, labeled Sponsored, from May to December, while families choose after-school programs."), $v)));
       $button = t(__T("Open your listing’s tools"), $v); $url = $tools;
-    } elseif ($what === 'unpaid') {
+    } else {
       /*EMAIL A premium payment didn’t go through (to the people who run the listing)*/
       $subject = t(__T("Your payment for {listing} didn’t go through"), $v);
       $lines = array($hi, t(__T("Stripe couldn’t take the latest payment for {listing}’s premium listing."), $v),
         t(__T("Premium stays on until {until}. Update your card before then and it carries on as before; Stripe tries the payment again by itself."), $v));
       $button = premium_billing() !== '' ? t(__T("Update your card"), $v) : t(__T("Open your listing’s tools"), $v); $url = premium_billing() !== '' ? premium_billing() : $tools;
-    } else {
-      /*EMAIL A sponsored camp tile is on (to the people who run the camp’s listing)*/
-      $subject = t(__T("{listing} is on the Sponsored camps page"), $v);
-      $lines = array($hi, t(__T("Your payment came through. {listing} has a tile on the Sponsored camps page until {until}."), $v),
-        t(__T("It is labeled Sponsored and shown in a new order on every visit, and it opens your listing. Your listing’s tools show how often it was seen and opened."), $v));
-      $button = t(__T("See the Sponsored camps page"), $v); $url = $CFG['siteUrl'] . '/sponsored-camps/';
     }
     $lines = array_values(array_filter($lines, function ($x) { return $x !== ''; }));
     send_mail((string) $p['email'], $subject, implode("\n\n", $lines) . "\n\n" . $button . ': ' . $url . "\n\n" . $foot, email_html($subject, paras($lines), $button, $url, $foot));
@@ -3208,35 +3206,26 @@ function stripe_apply(string $type, array $o, string $evId, int $now): array {
   premium_sweep($now);
   if ($type === 'checkout.session.completed' || $type === 'checkout.session.async_payment_succeeded') {
     $key = stripe_listing($s('client_reference_id')); $mode = $s('mode'); $link = stripe_link_kind($s('payment_link'));
-    $f = array('listing' => $key, 'what' => $link !== '' ? $link : ($mode === 'subscription' ? 'premium' : ($mode === 'payment' ? 'sponsor' : $mode)),
+    $f = array('listing' => $key, 'what' => 'premium',
       'amount' => isset($o['amount_total']) && is_int($o['amount_total']) ? $o['amount_total'] : 0, 'customer' => $s('customer'), 'sub' => $s('subscription'));
-    // Only the premium and sponsored Payment Links count. A payment through any other link of the account (the Support
-    // page's, say) is none of the site's business, unless it carries a listing's key: then someone may have meant it
-    // for a listing, and the owner decides.
+    // Only the premium Payment Links count. A payment through any other link of the account (the Support page's, say)
+    // is none of the site's business, unless it carries a listing's key: then someone may have meant it for a listing,
+    // and the owner decides.
     if ($link === '') return $key === '' ? array('ignored', 'other-link', $f) : array('held', 'link', $f);
     if (!in_array($s('payment_status'), array('paid', 'no_payment_required'), true)) return array('waiting', 'unpaid', $f);   // a bank payment on its way: the next event says when it lands
-    if ($mode !== ($link === 'premium' ? 'subscription' : 'payment')) return array('held', 'mode', $f);
+    if ($mode !== 'subscription') return array('held', 'mode', $f);
     if ($key === '') return array('held', 'no-ref', $f);
     $l = listings();
     if (!isset($l[$key])) return array('held', 'no-listing', $f);
     if (!val("SELECT 1 FROM claims WHERE listing = ? AND status = 'ok'", array($key))) return array('held', 'no-claim', $f);
-    if ($mode === 'subscription') {
-      $ask = row('SELECT plan FROM premium_asks WHERE listing = ? ORDER BY created DESC LIMIT 1', array($key));
-      $f['plan'] = $ask ? (string) $ask['plan'] : '';
-      $was = is_premium($key);
-      q("INSERT INTO premium (listing, since, via, plan, customer, sub, ends, unpaid) VALUES (?, ?, 'stripe', ?, ?, ?, 0, 0)
-         ON CONFLICT(listing) DO UPDATE SET via = 'stripe', plan = CASE WHEN excluded.plan != '' THEN excluded.plan ELSE premium.plan END, customer = excluded.customer, sub = excluded.sub, ends = 0, unpaid = 0",
-        array($key, $now, $f['plan'], $f['customer'], $f['sub']));
-      if (!$was) { stripe_tell('on', $key); bump('stripe_on'); }
-      return array('done', $was ? 'already' : '', $f);
-    }
-    if ($key[0] !== 'c') return array('held', 'not-camp', $f);
-    list($season, $until) = sponsor_season($now);
-    if (val("SELECT 1 FROM sponsored WHERE listing = ? AND season = ? AND status = 'on'", array($key, $season))) return array('held', 'twice', $f);
-    if (sponsor_taken($season) >= sponsor_slots()) return array('held', 'full', $f);
-    sponsor_turn_on($key, $season, $until, $evId, $now);
-    stripe_tell('sponsor', $key, array('until' => sponsor_until_text($until)));
-    return array('done', '', $f);
+    $ask = row('SELECT plan FROM premium_asks WHERE listing = ? ORDER BY created DESC LIMIT 1', array($key));
+    $f['plan'] = $ask ? (string) $ask['plan'] : '';
+    $was = is_premium($key);
+    q("INSERT INTO premium (listing, since, via, plan, customer, sub, ends, unpaid) VALUES (?, ?, 'stripe', ?, ?, ?, 0, 0)
+       ON CONFLICT(listing) DO UPDATE SET via = 'stripe', plan = CASE WHEN excluded.plan != '' THEN excluded.plan ELSE premium.plan END, customer = excluded.customer, sub = excluded.sub, ends = 0, unpaid = 0",
+      array($key, $now, $f['plan'], $f['customer'], $f['sub']));
+    if (!$was) { stripe_tell('on', $key); bump('stripe_on'); }
+    return array('done', $was ? 'already' : '', $f);
   }
   if ($type === 'customer.subscription.deleted') {
     $row = premium_by_stripe($s('id'), $s('customer'));
@@ -3254,7 +3243,7 @@ function stripe_apply(string $type, array $o, string $evId, int $now): array {
     if ($type === 'invoice.paid') { q('UPDATE premium SET unpaid = 0 WHERE listing = ?', array($row['listing'])); return array('done', '', $f); }
     if ((int) $row['unpaid'] !== 0) return array('done', 'already', $f);   // told once: Stripe's own retries fail again
     q('UPDATE premium SET unpaid = ? WHERE listing = ?', array($now, $row['listing']));
-    stripe_tell('unpaid', (string) $row['listing'], array('until' => sponsor_until_text($now + UNPAID_DAYS * 86400)));
+    stripe_tell('unpaid', (string) $row['listing'], array('until' => day_text($now + UNPAID_DAYS * 86400)));
     bump('stripe_unpaid');
     return array('done', '', $f);
   }
@@ -3281,36 +3270,67 @@ function stripe_hook(string $raw, string $header, int $now): array {
   return array(200, array('ok' => true, 'state' => $state));
 }
 
-// The sponsored camps page: on when its switch is ("sponsored" in data/switches.json), with "slots" tiles a season and
-// a one-time Stripe Payment Link per tile ("groups": { "stripe": { "sponsorSlots", "sponsorPay" } }).
+// The Sponsored page (step P7), on while its switch is ("sponsored" in data/switches.json). A tile comes with premium
+// paid through Stripe (not premium at no charge for a free program, nor premium made by hand: the page says every
+// listing on it pays to be there). From January 1 to the end of April 30 it shows camps, while families choose
+// summers; the rest of the year, after-school programs. No cap: every such listing is on it, in a new order each visit.
 function sponsor_on(): bool { global $CFG; return !empty($CFG['stripe']['sponsored']); }
-function sponsor_slots(): int { global $CFG; $n = isset($CFG['stripe']['slots']) ? (int) $CFG['stripe']['slots'] : 12; return max(0, min(100, $n)); }
-function sponsor_pay(): string { global $CFG; $u = isset($CFG['stripe']['pay']) ? (string) $CFG['stripe']['pay'] : ''; return preg_match('~^https://(buy|book)\.stripe\.com/[A-Za-z0-9_/-]{6,120}$~', $u) ? $u : ''; }
-// The season a tile bought at $now is for, and its last moment (the end of April 30 in Philadelphia): a tile bought
-// on May 1 is for the next spring.
+// A day as words, in Philadelphia ("April 30").
+function day_text(int $t): string { $d = new DateTime('@' . $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format('F j'); }
+// The season at $now: which listings show ("c" camps or "p" programs), its key for the counts ("c2027", "p2026"), and
+// its first and last moments.
 function sponsor_season(int $now): array {
   $tz = new DateTimeZone('America/New_York');
-  $d = new DateTime('@' . $now); $d->setTimezone($tz);
-  $y = (int) $d->format('Y'); if ($d->format('m-d') > SPONSOR_CLOSES) $y++;
-  return array((string) $y, (new DateTime($y . '-' . SPONSOR_CLOSES . ' 23:59:59', $tz))->getTimestamp());
+  $d = new DateTime('@' . $now); $d->setTimezone($tz); $y = (int) $d->format('Y');
+  $campEnd = (new DateTime($y . '-' . SPONSOR_CAMPS_UNTIL . ' 23:59:59', $tz))->getTimestamp();
+  $test = sponsor_test_kind();
+  if ($test === 'c' || ($test === '' && $now <= $campEnd)) return array('c', 'c' . $y, (new DateTime($y . '-01-01 00:00:00', $tz))->getTimestamp(), $campEnd);
+  return array('p', 'p' . $y, $campEnd + 1, (new DateTime($y . '-12-31 23:59:59', $tz))->getTimestamp());
 }
-function sponsor_until_text(int $t): string { $d = new DateTime('@' . $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format('F j'); }
-function sponsor_taken(string $season): int { return (int) val("SELECT COUNT(*) FROM sponsored WHERE season = ? AND status = 'on'", array($season)); }
-function sponsor_turn_on(string $key, string $season, int $until, string $event, int $now): void {
-  q("INSERT INTO sponsored (listing, season, status, paid, until, event) VALUES (?, ?, 'on', ?, ?, ?) ON CONFLICT(listing, season) DO UPDATE SET status = 'on', paid = excluded.paid, until = excluded.until, event = excluded.event", array($key, $season, $now, $until, $event));
-  bump('sponsor_on');
+// The local test server only: the season a test picked, in a file next to the public folder ("c" or "p").
+function sponsor_test_kind(): string {
+  if (PHP_SAPI !== 'cli-server' || (string) getenv('PAS_TEST_PUSH') === '') return '';
+  $k = trim((string) @file_get_contents(dirname((string) $_SERVER['DOCUMENT_ROOT']) . '/pas-test-season'));
+  return $k === 'c' || $k === 'p' ? $k : '';
 }
-// What a claimed camp's manager sees of its tile: the season, the places left, how to pay, whether it is on, how often
-// it was seen and opened, the facts the tile shows, and its line (live, waiting, declined).
+// A listing's own season key: the season of its kind now showing, or the last one that did (a camp in December sees
+// last spring's counts).
+function sponsor_own_season(string $key, int $now): string {
+  list($kind, $season) = sponsor_season($now);
+  if ($key[0] === $kind) return $season;
+  $y = (int) substr($season, 1);
+  return $key[0] === 'c' ? 'c' . $y : 'p' . ($y - 1);
+}
+// Whether a listing's premium is paid through Stripe and on now (the tile follows it, and stops when premium does).
+function sponsor_paid(string $key): bool {
+  return (bool) val("SELECT 1 FROM premium WHERE listing = ? AND via = 'stripe' AND (ends = 0 OR ends > ?) AND (unpaid = 0 OR unpaid > ?)", array($key, now(), now() - UNPAID_DAYS * 86400));
+}
+function sponsor_taken_off(string $key, string $season): bool { return (bool) val("SELECT 1 FROM sponsored WHERE listing = ? AND season = ? AND status = 'off'", array($key, $season)); }
+// The listings with a tile now: in season, paid premium, a claim that stands, a listing still on the site (not a hidden
+// test listing), and not taken off by the owner this season.
+function sponsor_keys(int $now): array {
+  list($kind, $season) = sponsor_season($now);
+  $l = listings(); $keys = array();
+  foreach (q("SELECT p.listing FROM premium p WHERE p.via = 'stripe' AND (p.ends = 0 OR p.ends > ?) AND (p.unpaid = 0 OR p.unpaid > ?)
+              AND EXISTS (SELECT 1 FROM claims c WHERE c.listing = p.listing AND c.status = 'ok')
+              AND NOT EXISTS (SELECT 1 FROM sponsored s WHERE s.listing = p.listing AND s.season = ? AND s.status = 'off')",
+             array($now, $now - UNPAID_DAYS * 86400, $season))->fetchAll(PDO::FETCH_COLUMN) as $k) {
+    if ($k[0] !== $kind || !isset($l[$k]['t']) || !is_array($l[$k]['t']) || !empty($l[$k]['h'])) continue;
+    $keys[] = (string) $k;
+  }
+  return $keys;
+}
+// What a premium listing's manager sees of its tile: when it shows, whether it is showing, how often it was seen and
+// opened this season (or the last), the facts the tile shows, and its line (live, waiting, declined).
 function sponsor_out(string $key): array {
-  $l = listings(); list($season, $until) = sponsor_season(now());
-  $on = row("SELECT paid, until FROM sponsored WHERE listing = ? AND season = ? AND status = 'on' AND until > ?", array($key, $season, now()));
+  $l = listings(); $now = now();
+  list($kind) = sponsor_season($now); $season = sponsor_own_season($key, $now);
   $n = function ($k) use ($key, $season) { return (int) val('SELECT COALESCE(SUM(n), 0) FROM sponsored_hits WHERE listing = ? AND season = ? AND k = ?', array($key, $season, $k)); };
   $live = extra_live($key, 'sponsor');
   $new = row("SELECT e.body FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.listing = ? AND e.kind = 'sponsor' AND e.status = 'new' AND c.status = 'ok' ORDER BY e.id DESC LIMIT 1", array($key));
   $last = row("SELECT e.status FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.listing = ? AND e.kind = 'sponsor' AND c.status = 'ok' ORDER BY e.id DESC LIMIT 1", array($key));
-  return array('season' => $season, 'until' => sponsor_until_text($until), 'slots' => sponsor_slots(), 'left' => max(0, sponsor_slots() - sponsor_taken($season)), 'pay' => sponsor_pay(),
-    'on' => $on ? array('since' => (int) $on['paid'], 'until' => sponsor_until_text((int) $on['until'])) : null, 'views' => $n('view'), 'clicks' => $n('click'),
+  return array('kind' => $key[0], 'inSeason' => $key[0] === $kind, 'paid' => sponsor_paid($key), 'off' => sponsor_taken_off($key, $season),
+    'showing' => in_array($key, sponsor_keys($now), true), 'views' => $n('view'), 'clicks' => $n('click'),
     'tile' => isset($l[$key]['t']) ? $l[$key]['t'] : null, 'line' => array('live' => $live ? $live['body'] : '', 'new' => $new ? $new['body'] : '', 'declined' => $last && $last['status'] === 'declined'));
 }
 
@@ -3420,7 +3440,6 @@ function owner_summary(string $today, string $clock, bool $force = false): array
   $tal = function (string $k) use ($num, $ydayIso) { return $num('SELECT COALESCE(SUM(n), 0) FROM tally WHERE k = ? AND day = ?', array($k, $ydayIso)); };
   if ($tal('stripe_on')) $lines[] = array(t(__T("{n} listings turned premium by a payment through Stripe."), $v + array('n' => $tal('stripe_on'))), $site . '/edit/claims/');
   if ($tal('premium_free')) $lines[] = array(t(__T("{n} programs that are free for families turned premium on at no charge."), $v + array('n' => $tal('premium_free'))), $site . '/edit/claims/');
-  if ($tal('sponsor_on')) $lines[] = array(t(__T("{n} camps bought a tile on the Sponsored camps page."), $v + array('n' => $tal('sponsor_on'))), $site . '/sponsored-camps/');
   if ($tal('stripe_cancel') || $tal('stripe_unpaid') || $tal('premium_ended')) $lines[] = array(t(__T("Premium: {cancel} cancelled (each stays on to the end of what it paid for), {unpaid} renewals that didn’t go through, {ended} ended."), $v + array('cancel' => $tal('stripe_cancel'), 'unpaid' => $tal('stripe_unpaid'), 'ended' => $tal('premium_ended'))), '');
   foreach ($rows('SELECT pr, undo_pr FROM ap_prs WHERE undone >= ? AND undone < ?', array($start, $end)) as $u) $lines[] = array(t(__T("#{pr} was undone, by #{undo}."), $v + array('pr' => (int) $u['pr'], 'undo' => (int) $u['undo_pr'])), '');
   if (!$lines) $lines[] = array(t(__T("Nothing was published yesterday."), $v), '');
@@ -4168,35 +4187,35 @@ switch ($method . ' ' . $action) {
     list($code, $body) = stripe_hook((string) $raw, isset($_SERVER['HTTP_STRIPE_SIGNATURE']) ? (string) $_SERVER['HTTP_STRIPE_SIGNATURE'] : '', now());
     out($body, $code);
   }
-  // The sponsored camps page's tiles: the camps whose tile is on this season, each with the facts the page shows and
-  // its line once approved, in a new order every time (nobody buys a position), and how many places are left. Public.
+  // The Sponsored page's tiles: the listings with a tile now (camps from January to April, after-school programs the
+  // rest of the year), each with the facts the page shows and its line once approved, in a new order every time
+  // (nobody buys a position). Public.
   case 'GET sponsored': {
     if (!sponsor_on()) out(array('ok' => true, 'on' => false, 'tiles' => array()));
-    list($season, $until) = sponsor_season(now());
+    list($kind, $season, $from, $until) = sponsor_season(now());
     $l = listings(); $tiles = array();
-    foreach (q("SELECT listing FROM sponsored WHERE season = ? AND status = 'on' AND until > ?", array($season, now())) as $r) {
-      $k = (string) $r['listing'];
-      if (!isset($l[$k]['t']) || !is_array($l[$k]['t'])) continue;
+    foreach (sponsor_keys(now()) as $k) {
       $line = extra_live($k, 'sponsor');
       $tiles[] = array('l' => $k) + $l[$k]['t'] + ($line ? array('line' => (string) $line['body']) : array());
     }
     shuffle($tiles);
     header('Cache-Control: no-store');
-    out(array('ok' => true, 'on' => true, 'season' => $season, 'until' => sponsor_until_text($until), 'tiles' => $tiles, 'slots' => sponsor_slots(), 'left' => max(0, sponsor_slots() - sponsor_taken($season))));
+    out(array('ok' => true, 'on' => true, 'kind' => $kind === 'c' ? 'camps' : 'programs', 'season' => $season, 'until' => day_text($until), 'tiles' => $tiles));
   }
   // A tile seen ("view", with the keys of every tile on the screen) or opened ("click"). A number a day for each tile,
-  // nothing about who; the same leave-outs as a listing's own counts, and a camp's own visits aren't counted.
+  // nothing about who; the same leave-outs as a listing's own counts, and a listing's own managers aren't counted.
   case 'POST sponsored_hit': {
     $k = str($in, 'k', 8);
     if (!sponsor_on() || !in_array($k, array('view', 'click'), true)) out(array('ok' => true));
-    $keys = $k === 'view' && isset($in['ls']) && is_array($in['ls']) ? array_slice(array_values(array_filter($in['ls'], 'is_string')), 0, 30) : array(str($in, 'l', 90));
+    $keys = $k === 'view' && isset($in['ls']) && is_array($in['ls']) ? array_slice(array_values(array_filter($in['ls'], 'is_string')), 0, 60) : array(str($in, 'l', 90));
     $w = 'sphit:' . who();
     if (too_many($w, HITS_AN_HOUR, 3600)) out(array('ok' => true));
     note($w);
-    list($season) = sponsor_season(now());
+    list(, $season) = sponsor_season(now());
+    $showing = sponsor_keys(now());
     $u = current_user();
     foreach (array_unique($keys) as $key) {
-      if (!val("SELECT 1 FROM sponsored WHERE listing = ? AND season = ? AND status = 'on'", array($key, $season))) continue;
+      if (!in_array($key, $showing, true)) continue;
       if ($u && holds($u, $key)) continue;
       q('INSERT INTO sponsored_hits (listing, season, k, day, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(listing, season, k, day) DO UPDATE SET n = n + 1', array($key, $season, $k, today_ny()));
     }
@@ -4336,7 +4355,7 @@ switch ($method . ' ' . $action) {
     // New-account notes for the owner don't wait for the morning: every run sends those due (each account once), so
     // they arrive an hour or so after the account, not all together the next morning the job happens to run in.
     $told = 0;
-    if (!$dry) premium_sweep(now());   // premium past what was paid for, and sponsored tiles past their season (step P7)
+    if (!$dry) premium_sweep(now());   // premium past what was paid for (step P7)
     if ($test && in_array(str($in, 'owner_notes', 10), array('each', 'digest'), true)) $GLOBALS['PAS_OWNER_NOTES'] = str($in, 'owner_notes', 10);
     if (!$dry) {
       $told = too_many('catchup:' . who(), 30, 3600) ? 0 : signup_catchup($test && isset($in['told_age']) ? (int) $in['told_age'] : 3600);
@@ -4658,9 +4677,9 @@ switch ($method . ' ' . $action) {
     if (!$c) fail('claim', 'You can add this once your claim on this listing stands.', 403);
     $kind = str($in, 'kind', 10);
     if (!in_array($kind, EXTRA_KINDS, true)) fail('kind', 'That isn’t something a listing has.');
-    // A sponsored tile's line is for a claimed camp while the sponsored page is on, premium or not; the rest is premium's.
-    if ($kind === 'sponsor' && ($key[0] !== 'c' || !sponsor_on())) fail('off', 'A sponsored tile is for a summer camp, while the Sponsored camps page is open.', 403);
-    if ($kind !== 'sponsor' && !is_premium($key)) fail('off', 'This is part of a premium listing.', 403);
+    // Premium's, like the rest; a tile's line only while the Sponsored page is on.
+    if ($kind === 'sponsor' && !sponsor_on()) fail('off', 'The Sponsored page isn’t open.', 403);
+    if (!is_premium($key)) fail('off', 'This is part of a premium listing.', 403);
     $raw = isset($in['body']) && is_string($in['body']) ? $in['body'] : '';
     $pinSaid = '';
     $raw = preg_replace('/[\x00-\x09\x0B\x0C\x0E-\x1F\x7F]+/u', ' ', str_replace("\r", '', $raw)) ?? '';

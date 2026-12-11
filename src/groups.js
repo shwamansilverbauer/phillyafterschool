@@ -2096,7 +2096,7 @@
           });
           T.update.appendChild(el('h4', null, 'What you’ve sent')); T.update.appendChild(ul);
         }
-        // a camp's tile on the Sponsored camps page, while that page is open (step P7)
+        // a premium listing's tile on the Sponsored page, while that page is on (step P7)
         if (c.sponsor) sponsorTools(T.sponsor, c);
         // a premium listing has its own tools: photos, a logo, its own words, an offer line, fuller numbers, and a flyer
         if (c.premium) { premiumTools(T, c, view.href); return finish(); }
@@ -2220,35 +2220,35 @@
       }
       panel.appendChild(box);
     };
-    // ----- a claimed camp's tile on the Sponsored camps page (step P7): write one line, see the tile, pay for a place.
-    // The line is checked like an offer line before it shows; the tile goes on when Stripe tells the site the payment
-    // came in. The counts are how often the tile was seen and opened this season: numbers, never who. -----
+    // ----- a premium listing's tile on the Sponsored page (step P7): it comes with premium paid through Stripe. Camps show
+    // from January to April, after-school programs the rest of the year. Write one line, see the tile, and see how often
+    // it was seen and opened (numbers, never who). The line is checked like an offer line before it shows. -----
     var sponsorTools = function (panel, c) {
-      var S = c.sponsor, key = c.listing, slug = key.replace(/[^a-z0-9]+/g, '-');
+      var S = c.sponsor, key = c.listing, slug = key.replace(/[^a-z0-9]+/g, '-'), camp = S.kind === 'c';
+      var when = camp ? 'from January 1 to April 30, while families choose summer camps' : 'from May to December, while families choose after-school programs';
       var box = el('div', 'claim-sponsor');
-      box.appendChild(el('h4', null, 'A tile on the Sponsored camps page'));
-      var intro = el('p', 'hint', 'One labeled page where families find camps they don’t know yet, until ' + S.until + '. Every tile says Sponsored, the tiles come in a new order on every visit, and nothing paid shows anywhere else on the site. ');
-      var see = el('a', null, 'See the page'); see.href = page('sponsored-camps/'); intro.appendChild(see);
+      box.appendChild(el('h4', null, 'Your tile on the Sponsored page'));
+      var intro = el('p', 'hint', 'It comes with premium. One labeled page shows ' + (camp ? 'camps' : 'after-school programs') + ' ' + when + '. Every tile says Sponsored, the tiles come in a new order on every visit, and nothing paid shows anywhere else on the site. ');
+      var see = el('a', null, 'See the page'); see.href = page('sponsored/'); intro.appendChild(see);
       box.appendChild(intro);
-      if (S.on) {
-        box.appendChild(el('p', 'claim-status ok', 'Your tile is on until ' + S.on.until + '.'));
-        var nums = el('div', 'claim-nums');
-        [[S.views, 'time your tile was seen', 'times your tile was seen'], [S.clicks, 'time it was opened', 'times it was opened']].forEach(function (t) {
-          var tile = el('div', 'claim-num'); tile.appendChild(el('b', null, String(t[0] || 0))); tile.appendChild(el('span', null, t[0] === 1 ? t[1] : t[2])); nums.appendChild(tile);
-        });
-        box.appendChild(nums);
-        box.appendChild(el('p', 'hint', 'For ' + S.season + ', numbers only: nothing about who. Your own visits while you’re signed in aren’t counted.'));
-      } else {
-        box.appendChild(el('p', null, S.left === 0 ? 'Every place for ' + S.season + ' is taken.' : (S.left === 1 ? '1 place is' : S.left + ' places are') + ' left for ' + S.season + ', out of ' + S.slots + '.'));
-      }
-      // 1. the line
-      var p1 = el('div', 'pm-part'); p1.appendChild(el('h5', null, (S.on ? '' : '1. ') + 'Your line'));
-      p1.appendChild(el('p', 'hint', 'One line under your camp’s name, up to 140 characters. A person looks at it before it shows, as with an offer line: no links or contact details, and no claims to be the best.'));
+      if (!S.paid) box.appendChild(el('p', 'claim-status', 'The Sponsored page shows listings whose premium is paid through Stripe, so yours isn’t on it.'));
+      else if (S.off) box.appendChild(el('p', 'claim-status declined', 'Your tile is off the page this season. Write to us if you’d like to know why.'));
+      else if (S.showing) box.appendChild(el('p', 'claim-status ok', 'Your tile is on the page now.'));
+      else if (!S.inSeason) box.appendChild(el('p', 'claim-status pending', 'Your tile shows ' + when + '.'));
+      var nums = el('div', 'claim-nums');
+      [[S.views, 'time your tile was seen', 'times your tile was seen'], [S.clicks, 'time it was opened', 'times it was opened']].forEach(function (t) {
+        var tile = el('div', 'claim-num'); tile.appendChild(el('b', null, String(t[0] || 0))); tile.appendChild(el('span', null, t[0] === 1 ? t[1] : t[2])); nums.appendChild(tile);
+      });
+      box.appendChild(nums);
+      box.appendChild(el('p', 'hint', (S.inSeason ? 'This season' : 'Its last season') + ', numbers only: nothing about who. Your own visits while you’re signed in aren’t counted.'));
+      // the line
+      var p1 = el('div', 'pm-part'); p1.appendChild(el('h5', null, 'Your line'));
+      p1.appendChild(el('p', 'hint', 'One line under your listing’s name, up to 140 characters. A person looks at it before it shows, as with an offer line: no links or contact details, and no claims to be the best.'));
       var L = S.line || {};
       if (L.live) p1.appendChild(el('p', 'claim-status ok', 'On your tile'));
       if (L['new']) p1.appendChild(el('p', 'claim-status pending', L.live ? 'A newer version is waiting to be approved' : 'Waiting to be approved'));
-      if (L.declined && !L['new']) p1.appendChild(el('p', 'claim-status declined', 'The last one you sent wasn’t published. Keep it to what the camp is and who it’s for, and send another.'));
-      var f = el('form', 'g-form pm-form'), inp = field(f, 'sp-' + slug, 'The line', 'input', { type: 'text', maxLength: 140, placeholder: 'Outdoor science by the creek, ages 6 to 12.' });
+      if (L.declined && !L['new']) p1.appendChild(el('p', 'claim-status declined', 'The last one you sent wasn’t published. Keep it to what you do and who it’s for, and send another.'));
+      var f = el('form', 'g-form pm-form'), inp = field(f, 'sp-' + slug, 'The line', 'input', { type: 'text', maxLength: 140, placeholder: camp ? 'Outdoor science by the creek, ages 6 to 12.' : 'Homework help, then chess or soccer until 6.' });
       inp.value = L['new'] || L.live || '';
       var st = el('p', 'g-status'); st.setAttribute('aria-live', 'polite'); f.appendChild(st);
       var acts = el('div', 'actions'), go = el('button', 'btn primary', L.live || L['new'] ? 'Send the new version' : 'Send it for a look'); go.type = 'submit'; acts.appendChild(go);
@@ -2263,32 +2263,19 @@
         });
       });
       p1.appendChild(f); box.appendChild(p1);
-      // 2. the tile, as families see it
+      // the tile, as families see it
       if (S.tile) {
-        var p2 = el('div', 'pm-part'); p2.appendChild(el('h5', null, (S.on ? '' : '2. ') + 'Your tile'));
+        var p2 = el('div', 'pm-part'); p2.appendChild(el('h5', null, 'Your tile'));
         var wrap = el('div', 'sp-preview'), t = el('div', 'sp-tile');
         t.appendChild(el('span', 'sp-tag', 'Sponsored')); t.appendChild(el('h3', null, S.tile.n));
         var facts = [S.tile.a, S.tile.w, S.tile.h].filter(function (x) { return x; });
         if (facts.length) t.appendChild(el('p', 'sp-facts', facts.join(' · ')));
         var lineP = el('p', 'sp-line', inp.value); lineP.hidden = !inp.value; t.appendChild(lineP);
         inp.addEventListener('input', function () { lineP.textContent = inp.value; lineP.hidden = !inp.value; });
-        t.appendChild(el('span', 'sp-go', 'See the camp’s listing'));
+        t.appendChild(el('span', 'sp-go', camp ? 'See the camp’s listing' : 'See the program’s listing'));
         wrap.appendChild(t); p2.appendChild(wrap);
-        p2.appendChild(el('p', 'hint', 'The name, ages, weeks and neighborhood come from your listing. Your line shows once it’s approved.'));
+        p2.appendChild(el('p', 'hint', (camp ? 'The name, ages, weeks and neighborhood' : 'The name, grades, schools and neighborhood') + ' come from your listing. Your line shows once it’s approved.'));
         box.appendChild(p2);
-      }
-      // 3. pay for a place: Stripe's page, carrying the camp's key so the payment can be matched to it
-      if (!S.on) {
-        var p3 = el('div', 'pm-part'); p3.appendChild(el('h5', null, '3. Pay for a place'));
-        if (S.pay && S.left > 0) {
-          var test = /^https:\/\/buy\.stripe\.com\/test_/.test(S.pay);
-          var pay = el('a', 'btn primary', test ? 'Pay on Stripe (test)' : 'Pay on Stripe');
-          pay.href = S.pay + (S.pay.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(key.replace(':', '_'));
-          pay.addEventListener('click', function () { pushStep('sponsor_pay'); });
-          p3.appendChild(pay);
-          p3.appendChild(el('p', 'hint', 'Once, for the season. Your tile goes on when the payment comes through, and you’re emailed.' + (test ? ' This is a test link: no real payment is taken.' : '')));
-        } else p3.appendChild(el('p', 'hint', S.left > 0 ? 'Paying for a place opens soon.' : 'There’s no place left this season.'));
-        box.appendChild(p3);
       }
       panel.appendChild(box);
     };

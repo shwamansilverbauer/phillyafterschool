@@ -52,7 +52,7 @@ const CONTENT_RULES = array(
   'words' => 'It uses a word on the site’s private list.',
   'other' => 'The run held it for your decision.',
 );
-const CONTENT_KINDS = array('words', 'offer', 'pin', 'sponsor');   // what a run rates among the extras ("sponsor": a camp's line on its sponsored tile, rated like an offer line); social links and Instagram posts publish on their own checks
+const CONTENT_KINDS = array('words', 'offer', 'pin', 'sponsor');   // what a run rates among the extras ("sponsor": the line on a premium listing's tile on the Sponsored page, rated like an offer line); social links and Instagram posts publish on their own checks
 const CONTENT_A_RUN = 40;                              // items of each sort (reviews, extras, photos) put in the queue at once
 const PHOTO_LOOK_WINDOW = 21600;                       // a photo's link changes every six hours and works for 24 to 30
 
