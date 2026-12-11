@@ -899,7 +899,7 @@
      "url": "https://philadelphiadanceacademy.com/summer-program/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-11",
    "check": {
     "url": "https://philadelphiadanceacademy.com/summer-program/",
     "how": "fetch",
@@ -1829,7 +1829,7 @@
      "url": "https://www.skatethefoundry.com/camp/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-11",
    "check": {
     "url": "https://www.skatethefoundry.com/camp/",
     "how": "browser",
@@ -2023,7 +2023,7 @@
      "url": "https://www.phillypack.org/contact-us/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-11",
    "check": {
     "url": "https://www.phillypack.org/summer-camp/",
     "how": "fetch",
@@ -2126,7 +2126,7 @@
      "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-11",
    "check": {
     "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp",
     "how": "browser",
@@ -2261,7 +2261,7 @@
      "url": "https://stempreparatory.org/programs"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-11",
    "check": {
     "url": "https://stempreparatory.org/programs",
     "how": "browser",
@@ -2631,6 +2631,89 @@
     "look": "Session dates, ages, the daily schedule and the Philadelphia bus stops are in the Day Camp page text. Prices are a PDF on /pricing-and-discounts.",
     "notes": "Read in a headless browser on 2026-12-10; plain curl failed with TLS errors through the proxy that day. A donation pop-up covers the page buttons, so read the text or the links in the HTML."
    }
+  },
+  {
+   "id": "ensemble-arts-summer-arts-sessions",
+   "name": "Ensemble Arts Philly Middle School Summer Arts Sessions",
+   "what": "A free introduction to music, dance, theater and digital arts at the Kimmel Center, with hands-on activities and performances led by teaching artists. No experience is needed; children are chosen from an application and a personal statement.",
+   "types": [
+    "theater",
+    "music",
+    "movement"
+   ],
+   "ages": "Rising 5th through rising 8th graders",
+   "weeks": "Two weeks, Monday, June 22 to Friday, July 3, with no weekend days; the page gives no year",
+   "hours": "9 am to 4 pm",
+   "cost": "Free",
+   "price": "free",
+   "address": "300 S Broad St",
+   "neighborhoods": [
+    "Center City"
+   ],
+   "website": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+   "signup": "By application and personal statement. The page says the application for this summer is closed and doesn’t say yet when next summer’s opens.",
+   "note": "The page gives the dates with no year and says the application is closed, so these may be last summer’s dates. The same page lists a session for high school students, which is left out.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "232865855"
+   },
+   "sources": [
+    {
+     "label": "Ensemble Arts Philly summer programs",
+     "url": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps"
+    },
+    {
+     "label": "Getting to the Kimmel Center",
+     "url": "https://www.ensembleartsphilly.org/plan-your-visit/getting-here"
+    }
+   ],
+   "checked": "2026-12-11",
+   "check": {
+    "url": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+    "how": "fetch",
+    "look": "Under “Summer Arts Sessions (Middle School)”, which opens on a click in a browser; a plain fetch has the text in the HTML. “Program Dates” gives the days and hours, and the line under them says whether the application is open.",
+    "notes": "Read on 2026-12-11 with a plain fetch and a headless browser. The dates have no year. The address is on /plan-your-visit/getting-here."
+   }
+  },
+  {
+   "id": "play-on-philly-summer",
+   "name": "Play On Philly Summer Program",
+   "what": "A full-day summer music program at Temple University: studio classes on an instrument, orchestra and ensemble rehearsals, choir and performances, with dance, playwriting and visual arts. Ends with a summer showcase.",
+   "types": [
+    "music"
+   ],
+   "ages": "Kindergarten to 8th grade",
+   "season": 2026,
+   "weeks": "July 6 to 31, 2026, as one session; campers must commit to the whole session",
+   "hours": "8 am to 5 pm",
+   "cost": "$420 tuition for the full summer session, plus a $50 registration fee. Tuition is waived for students in its school-year programs at St. Francis de Sales, Impact Charter School West, Universal Alcorn Charter School and Roman Catholic High School.",
+   "price": "paid",
+   "aid": "Financial aid towards tuition for qualifying families.",
+   "address": "Presser Hall, Temple University’s Boyer College of Music",
+   "neighborhoods": [
+    "North Philadelphia"
+   ],
+   "website": "https://playonphilly.org/programs/summer-program/",
+   "registerUrl": "https://airtable.com/appQJcZVVdCgHlFXa/shr6kqXPahnfhsN4T",
+   "signup": "The page still describes summer 2026 and says to complete the application to join the waitlist.",
+   "note": "No guitar or piano. Students may miss no more than 4 days.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "453754114"
+   },
+   "sources": [
+    {
+     "label": "Play On Philly Summer Program",
+     "url": "https://playonphilly.org/programs/summer-program/"
+    }
+   ],
+   "checked": "2026-12-11",
+   "check": {
+    "url": "https://playonphilly.org/programs/summer-program/",
+    "how": "browser",
+    "look": "Dates, times, location, eligibility, tuition and financial aid are in the page text; “Program Sessions”, “Meals” and the rest open on a click under “Important Information For Summer”.",
+    "notes": "A plain fetch got HTTP 403 on 2026-12-11; a headless browser read it. The “Location” section was empty, so the street address isn’t posted. Details are also in a summer handbook PDF."
+   }
   }
  ],
  "todo": [
@@ -2902,8 +2985,8 @@
    "website": "https://www.pleasetouchmuseum.org/",
    "town": "Philadelphia",
    "camp": null,
-   "checked": null,
-   "note": "A children’s museum in Fairmount Park; whether it runs a summer day camp was not read yet."
+   "checked": "2026-12-11",
+   "note": "A children’s museum in Fairmount Park; its site shows no summer day camp (Adventure Camp is an exhibit), seen 2026-12-11."
   },
   {
    "name": "Penn Museum",
@@ -2911,8 +2994,62 @@
    "website": "https://www.penn.museum/",
    "town": "Philadelphia",
    "camp": null,
-   "checked": null,
-   "note": "Ran a summer camp until it was cancelled for 2026; its site answered HTTP 406 to a plain fetch on 2026-12-09."
+   "checked": "2026-12-11",
+   "note": "Ran a summer camp until it was cancelled for 2026; its site showed no summer camp on 2026-12-11."
+  },
+  {
+   "name": "Ensemble Arts Philly",
+   "kind": "arts",
+   "website": "https://www.ensembleartsphilly.org/",
+   "town": "Philadelphia",
+   "camp": "ensemble-arts-summer-arts-sessions",
+   "checked": "2026-12-11",
+   "note": "Runs free Summer Arts Sessions at the Kimmel Center for rising 5th to 8th graders (added), and a high school session (left out)."
+  },
+  {
+   "name": "Play On Philly",
+   "kind": "arts",
+   "website": "https://playonphilly.org/",
+   "town": "Philadelphia",
+   "camp": "play-on-philly-summer",
+   "checked": "2026-12-11",
+   "note": "Runs a four-week summer music program for kindergarten to 8th grade at Temple University (added)."
+  },
+  {
+   "name": "Philadelphia Theatre Company",
+   "kind": "arts",
+   "website": "https://philadelphiatheatrecompany.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-11",
+   "note": "Has run a one-week summer theatre program for grades 4 to 9; its page on 2026-12-11 still described 2024 and gave no current dates."
+  },
+  {
+   "name": "Settlement Music School",
+   "kind": "arts",
+   "website": "https://settlementmusic.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-11",
+   "note": "Its summer offerings are weekly late-afternoon and evening classes, not a day camp (summer 2026 page, seen 2026-12-11)."
+  },
+  {
+   "name": "Koresh Dance Company",
+   "kind": "arts",
+   "website": "https://www.koreshdance.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-11",
+   "note": "Its summer programs are dance intensives for ages 10 to 18 with no posted day hours, not a day camp; the page says 2027 updates are coming."
+  },
+  {
+   "name": "Curio Theatre Company",
+   "kind": "arts",
+   "website": "https://www.curiotheatre.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-11",
+   "note": "Has run a summer theatre camp in West Philadelphia; its home page showed no summer camp on 2026-12-11."
   }
  ],
  "sweeps": [
@@ -2939,7 +3076,7 @@
   {
    "kind": "arts",
    "area": "Philadelphia",
-   "done": null
+   "done": "2026-12-11"
   },
   {
    "kind": "college",

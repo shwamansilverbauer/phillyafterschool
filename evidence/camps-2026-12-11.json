@@ -1,0 +1,481 @@
+{
+  "run": "camps-2026-12-11",
+  "items": [
+    {
+      "item": "camp:ensemble-arts-summer-arts-sessions",
+      "kind": "new-listing",
+      "listing": "c:ensemble-arts-summer-arts-sessions",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Ensemble Arts Philly Middle School Summer Arts Sessions",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "The Ensemble Arts Philly Middle School Summer Arts Sessions held at the Kimmel Center is a free introductory-level performing arts experience",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A free introduction to music, dance, theater and digital arts at the Kimmel Center, with hands-on activities and performances led by teaching artists. No experience is needed; children are chosen from an application and a personal statement.",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "is a free introductory-level performing arts experience, teaching the basics of music, dance, theater, and digital arts.",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A free introduction to music, dance, theater and digital arts at the Kimmel Center, with hands-on activities and performances led by teaching artists. No experience is needed; children are chosen from an application and a personal statement.",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "No experience is necessary to apply. Application and personal statement are required to be selected to attend.",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "theater",
+            "music",
+            "movement"
+          ],
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "is a free introductory-level performing arts experience, teaching the basics of music, dance, theater, and digital arts.",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Rising 5th through rising 8th graders",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "This program will offer rising 5th through rising 8th graders free instruction, hands-on activities, and performance experiences",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "Two weeks, Monday, June 22 to Friday, July 3, with no weekend days; the page gives no year",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "Program Dates Monday, June 22–Friday, July 3 (No weekend days) 9:00am–4:00pm",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 4 pm",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "Program Dates Monday, June 22–Friday, July 3 (No weekend days) 9:00am–4:00pm",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Free",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "The Ensemble Arts Philly Middle School Summer Arts Sessions held at the Kimmel Center is a free introductory-level performing arts experience",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "free",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "The Ensemble Arts Philly Middle School Summer Arts Sessions held at the Kimmel Center is a free introductory-level performing arts experience",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "300 S Broad St",
+          "source": "https://www.ensembleartsphilly.org/plan-your-visit/getting-here",
+          "quote": "The Kimmel Center for the Performing Arts is located at 300 S. Broad St., Philadelphia, PA 19102.",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Center City"
+          ],
+          "source": "https://www.ensembleartsphilly.org/plan-your-visit/getting-here",
+          "quote": "The Kimmel Center for the Performing Arts is located at 300 S. Broad St., Philadelphia, PA 19102.",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "The Ensemble Arts Philly Middle School Summer Arts Sessions held at the Kimmel Center is a free introductory-level performing arts experience",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "By application and personal statement. The page says the application for this summer is closed and doesn’t say yet when next summer’s opens.",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "No experience is necessary to apply. Application and personal statement are required to be selected to attend.",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "By application and personal statement. The page says the application for this summer is closed and doesn’t say yet when next summer’s opens.",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "The application for this summer is closed.",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page gives the dates with no year and says the application is closed, so these may be last summer’s dates. The same page lists a session for high school students, which is left out.",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "Program Dates Monday, June 22–Friday, July 3 (No weekend days) 9:00am–4:00pm",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page gives the dates with no year and says the application is closed, so these may be last summer’s dates. The same page lists a session for high school students, which is left out.",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "The application for this summer is closed.",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page gives the dates with no year and says the application is closed, so these may be last summer’s dates. The same page lists a session for high school students, which is left out.",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "Summer Art Sessions (High School)",
+          "read": "2026-12-11",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "read": "2026-12-11",
+          "how": "fetch",
+          "quote": ""
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "232865855",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "read": "2026-12-11",
+          "how": "fetch",
+          "quote": ""
+        },
+        {
+          "path": "sources[https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps].label",
+          "old": null,
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "read": "2026-12-11",
+          "how": "fetch",
+          "quote": "",
+          "new": "Ensemble Arts Philly summer programs"
+        },
+        {
+          "path": "sources[https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps].url",
+          "old": null,
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "read": "2026-12-11",
+          "how": "fetch",
+          "quote": "",
+          "new": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps"
+        },
+        {
+          "path": "sources[https://www.ensembleartsphilly.org/plan-your-visit/getting-here].label",
+          "old": null,
+          "source": "https://www.ensembleartsphilly.org/plan-your-visit/getting-here",
+          "read": "2026-12-11",
+          "how": "fetch",
+          "quote": "",
+          "new": "Getting to the Kimmel Center"
+        },
+        {
+          "path": "sources[https://www.ensembleartsphilly.org/plan-your-visit/getting-here].url",
+          "old": null,
+          "source": "https://www.ensembleartsphilly.org/plan-your-visit/getting-here",
+          "read": "2026-12-11",
+          "how": "fetch",
+          "quote": "",
+          "new": "https://www.ensembleartsphilly.org/plan-your-visit/getting-here"
+        }
+      ]
+    },
+    {
+      "item": "camp:play-on-philly-summer",
+      "kind": "new-listing",
+      "listing": "c:play-on-philly-summer",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Play On Philly Summer Program",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "POP 2026 Summer Program Make your summer POP!",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A full-day summer music program at Temple University: studio classes on an instrument, orchestra and ensemble rehearsals, choir and performances, with dance, playwriting and visual arts. Ends with a summer showcase.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Through small studio classes, ensemble/orchestra rehearsals, choir, and performances, each student will improve their musicianship. In addition to music, students will have an opportunity to express themselves creatively through dance with our partnership with BalletX",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A full-day summer music program at Temple University: studio classes on an instrument, orchestra and ensemble rehearsals, choir and performances, with dance, playwriting and visual arts. Ends with a summer showcase.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "At the end of Summer Program, we hold a celebration to showcase what our students have accomplished.",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A full-day summer music program at Temple University: studio classes on an instrument, orchestra and ensemble rehearsals, choir and performances, with dance, playwriting and visual arts. Ends with a summer showcase.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Dates: July 6 – 31, 2026 Times: Full-day programming from 8am – 5pm Location: Temple University’s Boyer College of Music, Presser Hall",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "music"
+          ],
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Through small studio classes, ensemble/orchestra rehearsals, choir, and performances, each student will improve their musicianship. In addition to music, students will have an opportunity to express themselves creatively through dance with our partnership with BalletX",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Kindergarten to 8th grade",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Our program is open to students in the Philadelphia area who are in Kindergarten – 8th grade.",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Dates: July 6 – 31, 2026 Times: Full-day programming from 8am – 5pm Location: Temple University’s Boyer College of Music, Presser Hall",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "July 6 to 31, 2026, as one session; campers must commit to the whole session",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Dates: July 6 – 31, 2026 Times: Full-day programming from 8am – 5pm Location: Temple University’s Boyer College of Music, Presser Hall",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "July 6 to 31, 2026, as one session; campers must commit to the whole session",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Students who cannot commit to the full Summer Program (the length of day, end of summer performances, and attendance policy) are unfortunately not eligible to enroll.",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8 am to 5 pm",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Dates: July 6 – 31, 2026 Times: Full-day programming from 8am – 5pm Location: Temple University’s Boyer College of Music, Presser Hall",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$420 tuition for the full summer session, plus a $50 registration fee. Tuition is waived for students in its school-year programs at St. Francis de Sales, Impact Charter School West, Universal Alcorn Charter School and Roman Catholic High School.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "$420 for Exploratory and Developing Divisions, full Summer session",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$420 tuition for the full summer session, plus a $50 registration fee. Tuition is waived for students in its school-year programs at St. Francis de Sales, Impact Charter School West, Universal Alcorn Charter School and Roman Catholic High School.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "There is a non-refundable registration fee of $50 per student for all families.",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$420 tuition for the full summer session, plus a $50 registration fee. Tuition is waived for students in its school-year programs at St. Francis de Sales, Impact Charter School West, Universal Alcorn Charter School and Roman Catholic High School.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Tuition is waived for students who are actively enrolled in 2025-2026 POP programs at St. Francis de Sales, Impact Charter School West, Universal Alcorn Charter School, and Roman Catholic High School (Chamber).",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "$420 for Exploratory and Developing Divisions, full Summer session",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "Financial aid towards tuition for qualifying families.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "POP offers financial aid towards tuition for qualifying families.",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "Presser Hall, Temple University’s Boyer College of Music",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Dates: July 6 – 31, 2026 Times: Full-day programming from 8am – 5pm Location: Temple University’s Boyer College of Music, Presser Hall",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "North Philadelphia"
+          ],
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Dates: July 6 – 31, 2026 Times: Full-day programming from 8am – 5pm Location: Temple University’s Boyer College of Music, Presser Hall",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://playonphilly.org/programs/summer-program/",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "POP 2026 Summer Program Make your summer POP!",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://airtable.com/appQJcZVVdCgHlFXa/shr6kqXPahnfhsN4T",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Complete the application to add your student to the waitlist! A member of our staff will contact you soon about availability.",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page still describes summer 2026 and says to complete the application to join the waitlist.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "POP 2026 Summer Program Make your summer POP!",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page still describes summer 2026 and says to complete the application to join the waitlist.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Complete the application to add your student to the waitlist! A member of our staff will contact you soon about availability.",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "No guitar or piano. Students may miss no more than 4 days.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "*Note: We do not offer classes for guitar or piano.",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "No guitar or piano. Students may miss no more than 4 days.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Students are allowed no more than 4 absences from Summer Program.",
+          "read": "2026-12-11",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "read": "2026-12-11",
+          "how": "browser",
+          "quote": ""
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "453754114",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "read": "2026-12-11",
+          "how": "browser",
+          "quote": ""
+        },
+        {
+          "path": "sources[https://playonphilly.org/programs/summer-program/].label",
+          "old": null,
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "read": "2026-12-11",
+          "how": "browser",
+          "quote": "",
+          "new": "Play On Philly Summer Program"
+        },
+        {
+          "path": "sources[https://playonphilly.org/programs/summer-program/].url",
+          "old": null,
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "read": "2026-12-11",
+          "how": "browser",
+          "quote": "",
+          "new": "https://playonphilly.org/programs/summer-program/"
+        }
+      ]
+    }
+  ]
+}
