@@ -3121,6 +3121,14 @@
     {
       "id": "college-settlement-day-camp",
       "name": "Day Camp at the Summer Camps at College Settlement"
+    },
+    {
+      "id": "ensemble-arts-summer-arts-sessions",
+      "name": "Ensemble Arts Philly Middle School Summer Arts Sessions"
+    },
+    {
+      "id": "play-on-philly-summer",
+      "name": "Play On Philly Summer Program"
     }
   ],
   "added": {
