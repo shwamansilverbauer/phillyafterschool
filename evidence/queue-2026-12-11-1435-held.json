@@ -1,0 +1,33 @@
+{
+  "run": "queue-2026-12-11-1435-held",
+  "items": [
+    {
+      "item": "e5",
+      "kind": "told",
+      "listing": "p:made-institute-sunday-sewing",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "told[2026-12-10#2]",
+          "old": null,
+          "new": {
+            "on": "2026-12-10",
+            "by": "program manager",
+            "how": "proposed from its claim",
+            "fields": [
+              "weekend.term",
+              "weekend.cost",
+              "weekend.times",
+              "cost"
+            ],
+            "says": "Dates: Sign-ups are open! The winter session runs January 3rd to March 14th; the spring session runs March 21st to June 6th (closed on Easter Sunday & Mother's Day) Cost: $600 Days and hours: Sundays 10am to 12pm for kids age 6-10; Sundays 2pm to 4pm for t(w)eens age 11 and up Other: Register on our website!"
+          },
+          "source": "https://made-institute.com/weekend-sewing",
+          "quote": "",
+          "read": "2026-12-11",
+          "how": "person"
+        }
+      ]
+    }
+  ]
+}
