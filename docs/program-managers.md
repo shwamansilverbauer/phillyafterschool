@@ -372,8 +372,10 @@ original idea: the site says its listings are not endorsements, so a paid place 
   built, the header bar and the footer's Programs column get "Sponsored" (not on the quiet pages: the account, the
   profile, Kids' Playground, the edit pages), `/premium/` says paid premium comes with a tile, and each premium listing's
   managers get a "Sponsored tile" tab.
-- **The page** (`sponsoredPage()` in `build.mjs`) says at the top that every listing on it pays to be here, that it
-  comes with a premium listing, and that nothing paid changes any other list. It carries `noindex` and isn't in the
+- **The page** (`sponsoredPage()` in `build.mjs`) has the season's heading ("Sponsored after-school programs" or
+  "Sponsored summer camps") and every tile labeled "Sponsored". At the bottom, "What’s a sponsored post?" opens a
+  small window (`#sp-what`, editable on `/edit/`): a sponsored post comes with a premium account, the tiles come in a
+  new order each time, and no other list on the site is decided by premium. It carries `noindex` and isn't in the
   sitemap. `site.js` asks the accounts service for the season and its tiles (`GET sponsored`), shuffles them on every
   visit so nobody buys a position, and draws each as a tile labeled "Sponsored" from the listing's own facts (a camp:
   name, ages, weeks, first neighborhood; a program: name, grades, the school it runs at or picks up from, first

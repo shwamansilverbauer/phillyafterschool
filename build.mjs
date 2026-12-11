@@ -7546,12 +7546,17 @@ function sponsoredPage() {
   const hero = `    <h1 id="sp-title">${T(`Sponsored listings`)}</h1>
     <p class="lede" id="sp-lede"></p>`;
   const body = `<section class="section sp-page">
-  <p class="flag sp-flag"><b>${T(`Every listing on this page pays to be here.`)}</b> ${T(`It comes with a premium listing. Philly After School doesn’t endorse them. Each tile shows what the listing says and opens it, and the tiles come in a new order on every visit. Paying never moves a listing up any other list on the site.`)}</p>
   <template id="sp-season-camps"><b>${T(`Sponsored summer camps`)}</b><span>${T(`Summer day camps with a premium listing, shown to families while they choose summers, January to April 30.`)}</span></template>
   <template id="sp-season-programs"><b>${T(`Sponsored after-school programs`)}</b><span>${T(`After-school programs with a premium listing, shown to families May to December.`)}</span></template>
   <div class="sp-tiles" id="sp-tiles" data-sponsored data-api="${link('groups/api.php', D)}" data-root="${link('', D)}" aria-live="polite"><p class="hint">${T(`Loading…`)}</p></div>
   <noscript><p>${T(`This page needs JavaScript to show its tiles. Every listing is on the site’s own lists.`)}</p></noscript>
   <p class="hint">${T(`Looking for everything?`)} <a href="${link(campsPath, D)}">${T(`Every summer camp`)}</a> ${T(`and`)} <a href="${link('', D)}">${T(`every school’s after-school programs`)}</a> ${T(`are on the site’s own lists, where nothing is paid for.`)}</p>
+  <p class="sp-what"><button type="button" class="linkish" data-dialog="sp-what">${T(`What’s a sponsored post?`)}</button></p>
+  <dialog id="sp-what" class="pas-dialog" aria-labelledby="sp-what-h"><div class="pas-dialog-in">
+    <h2 id="sp-what-h">${T(`What’s a sponsored post?`)}</h2>
+    <p>${T(`A sponsored post comes with a premium account. They are randomized for now and show up in different orders each time. No other list on the website is determined by premium features currently.`)}</p>
+    <button type="button" class="btn primary" data-dialog-close>${T(`Got it`)}</button>
+  </div></dialog>
 </section>
 <section class="section sp-run" id="run-a-program">
   <h2>${T(`Run a camp or a program?`)}</h2>

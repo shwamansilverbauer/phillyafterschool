@@ -50,7 +50,14 @@ test('the Sponsored page on a phone in camp season: the season’s heading, labe
     const page = await t.open('/sponsored/', 'load');
     await page.waitForSelector('.sp-tile');
     eq(flat(await page.locator('#sp-title').textContent()), 'Sponsored summer camps');
-    includes(flat(await page.locator('main').innerText()), 'Every listing on this page pays to be here.');
+    // At the bottom, "What's a sponsored post?" opens a small window that says what it is, and closes again.
+    const what = page.locator('#sp-what');
+    ok(!(await what.isVisible()), 'closed at first');
+    await page.locator('button[data-dialog="sp-what"]', { hasText: 'What’s a sponsored post?' }).click();
+    ok(await what.isVisible(), 'opens');
+    includes(flat(await what.innerText()), 'A sponsored post comes with a premium account. They are randomized for now and show up in different orders each time. No other list on the website is determined by premium features currently.');
+    await what.locator('button', { hasText: 'Got it' }).click();
+    ok(!(await what.isVisible()), 'closes');
     const tile = page.locator('.sp-tile', { hasText: c.name });
     eq(await tile.locator('.sp-tag').textContent(), 'Sponsored');
     includes(flat(await tile.innerText()), 'See the camp’s listing');
