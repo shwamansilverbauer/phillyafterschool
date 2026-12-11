@@ -230,6 +230,8 @@ function db(): PDO {
     if (!in_array('fields', $ecols, true)) $db->exec("ALTER TABLE edits ADD COLUMN fields TEXT NOT NULL DEFAULT ''");
     if (!in_array('sum', $ecols, true)) $db->exec("ALTER TABLE edits ADD COLUMN sum TEXT NOT NULL DEFAULT ''");
     if (!in_array('pr', $ecols, true)) $db->exec("ALTER TABLE edits ADD COLUMN pr INTEGER NOT NULL DEFAULT 0");
+    // what the owner pushed live from /edit/claims/: the commit and each field, before and after (JSON)
+    if (!in_array('pushed', $ecols, true)) $db->exec("ALTER TABLE edits ADD COLUMN pushed TEXT NOT NULL DEFAULT ''");
     // Asks (Phase 14, Part 1): a family asks a listing for something, pickup from their school to begin with. A choice
     // from lists, never typed words: see "asks" below. One row for each household, listing, kind and school.
     $db->exec("CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY, home INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, user_id INTEGER REFERENCES users(id) ON DELETE SET NULL, listing TEXT NOT NULL, kind TEXT NOT NULL, school TEXT NOT NULL DEFAULT '', days TEXT NOT NULL DEFAULT '', state TEXT NOT NULL DEFAULT 'open', made TEXT NOT NULL, told TEXT NOT NULL DEFAULT '', UNIQUE (home, listing, kind, school))");
@@ -1935,7 +1937,14 @@ function lf_publish(int $eid, string $key, array $vals, string $says): array {
   if ($c !== 201) return array(0, '');
   list($c, $f) = offsite_gh('GET', $base . '/contents/data/programs.json?ref=' . rawurlencode($branch));
   if ($c !== 200 || !is_array($f) || !isset($f['content'], $f['sha'])) return array(0, '');
-  $all = json_decode((string) base64_decode(str_replace("\n", '', (string) $f['content'])));
+  // Over 1 MB the contents API leaves "content" empty ("encoding": "none"): read the file by its sha instead.
+  $text = (string) $f['content'];
+  if (isset($f['encoding']) && $f['encoding'] === 'none') {
+    list($c, $b) = offsite_gh('GET', $base . '/git/blobs/' . $f['sha']);
+    if ($c !== 200 || !is_array($b) || !isset($b['content'])) return array(0, '');
+    $text = (string) $b['content'];
+  }
+  $all = json_decode((string) base64_decode(str_replace("\n", '', $text)));
   if (!is_array($all)) return array(0, '');
   $prog = null;
   foreach ($all as $p) if (is_object($p) && isset($p->id) && $p->id === $id) { $prog = $p; break; }

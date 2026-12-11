@@ -193,7 +193,14 @@ function gh_file($path, $ref) {
   list($code, $r) = gh('GET', '/repos/' . $REPO . '/contents/' . $path . '?ref=' . rawurlencode($ref));
   if ($code === 404) return array('', '');
   if ($code !== 200 || !is_array($r) || !isset($r['content'])) return null;
-  return array((string) base64_decode(str_replace("\n", '', (string) $r['content'])), isset($r['sha']) ? (string) $r['sha'] : '');
+  $sha = isset($r['sha']) ? (string) $r['sha'] : '';
+  // Over 1 MB (data/programs.json is close) the contents API leaves "content" empty with "encoding": "none"; the file
+  // is then read by its sha from the git data API, which takes files up to 100 MB.
+  if (isset($r['encoding']) && $r['encoding'] === 'none' && $sha !== '') {
+    list($code, $r) = gh('GET', '/repos/' . $REPO . '/git/blobs/' . $sha);
+    if ($code !== 200 || !is_array($r) || !isset($r['content'])) return null;
+  }
+  return array((string) base64_decode(str_replace("\n", '', (string) $r['content'])), $sha);
 }
 // Writes a file on a branch as one commit. Gives array(true, short sha, commit url) or array(false, what went wrong, '').
 function gh_put($path, $text, $sha, $message, $branch) {
@@ -746,7 +753,7 @@ $PAGES = array_values(array_filter($PAGES, function ($p) use ($open) { return is
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=30fc24ab">
+<link rel="stylesheet" href="../../assets/site.css?v=ce2fc0af">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
