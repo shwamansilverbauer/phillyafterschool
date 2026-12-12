@@ -30708,5 +30708,108 @@
         ]
       }
     ]
+  },
+  {
+    "id": "beyond-basic-learning-academy",
+    "name": "Beyond Basic Learning Academy",
+    "what": "Before- and after-school care at a Brewerytown child care center, with homework help, STEM activities and hands-on enrichment",
+    "types": [
+      "aftercare",
+      "stem"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "before care",
+      "before school",
+      "childcare",
+      "homework",
+      "STEM",
+      "Beyond Basic",
+      "Ridge Avenue",
+      "Brewerytown"
+    ],
+    "address": "2443 Ridge Ave",
+    "neighborhoods": [
+      "Brewerytown"
+    ],
+    "grades": null,
+    "gradeNote": "Ages 5–13",
+    "hours": "The center is open 7:00 am to 6:00 pm, Monday to Friday.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "6:00 pm",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "cost",
+      "pickup"
+    ],
+    "phone": "215-309-3133",
+    "email": "info@btblearningacademy.org",
+    "website": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+    "register": {
+      "how": "contact",
+      "url": "https://www.btblearningacademy.org/contact",
+      "note": "Fill in the interest form on its Contact page to tell them about your family and request a tour."
+    },
+    "note": "Its own page lists before- and after-school care in its School-Age Program, alongside its toddler and preschool programs. Its site doesn’t post prices or say whether it picks children up from any school, so ask.",
+    "sources": [
+      {
+        "label": "Beyond Basic Learning Academy: Brewerytown location",
+        "url": "https://www.btblearningacademy.org/beyondbasiclearningacademy"
+      },
+      {
+        "label": "Beyond Basic Schools: programs and ages",
+        "url": "https://www.btblearningacademy.org/"
+      },
+      {
+        "label": "Beyond Basic Schools: enrollment",
+        "url": "https://www.btblearningacademy.org/enrollment"
+      }
+    ],
+    "lastVerified": "2026-12-11",
+    "schools": {
+      "gideon": {
+        "relation": "nearby",
+        "distance": "about a third of a mile southeast, on Ridge Avenue",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-11"
+      },
+      "dick": {
+        "relation": "nearby",
+        "distance": "about a third of a mile south, on Ridge Avenue",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-11"
+      },
+      "kelley": {
+        "relation": "nearby",
+        "distance": "about a third of a mile northeast, on Ridge Avenue",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-11"
+      },
+      "blaine": {
+        "relation": "nearby",
+        "distance": "about half a mile southeast, on Ridge Avenue",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-11"
+      },
+      "wright": {
+        "relation": "nearby",
+        "distance": "about half a mile south, on Ridge Avenue",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-11"
+      },
+      "morris": {
+        "relation": "nearby",
+        "distance": "about half a mile northeast, on Ridge Avenue",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-11"
+      }
+    }
   }
 ]
