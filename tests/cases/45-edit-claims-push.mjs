@@ -60,7 +60,7 @@ test('claims page: under a manager’s update, the listing’s fields to change,
   const c = claims(site);
   let p = await c.get();
   eq(p.status, 200);
-  includes(p.html, `data-push="${id}"`); includes(p.html, 'Push it live'); includes(p.html, 'Already on the site');
+  includes(p.html, `data-push="${id}"`); includes(p.html, 'Push it live'); includes(p.html, 'I changed it myself');
   excludes(p.html, 'paste it to Claude'); excludes(p.html, '>Mark published<');
   // The form starts from main: the weekend block, the sign-up date and the times are all in it.
   const w = c.was(p.html, id);
@@ -93,11 +93,19 @@ test('claims page: under a manager’s update, the listing’s fields to change,
   const e = site.sql(`SELECT status, decided, pushed FROM edits WHERE id = ${id}`)[0];
   eq(e.status, 'done'); ok(+e.decided > 0);
   const pd = JSON.parse(e.pushed); ok(pd.commit); eq(pd.fields[1][0], 'weekend.term');
-  const m = await mail.waitFor(manager.email, /is published/);
-  includes(m.TextBody, 'is on the site now');
+  // The manager hears only once the site has had time to publish it (step M1): from the hourly job, not the button.
+  includes(r.said, 'emailed once it’s live');
+  const q = site.sql(`SELECT state, outcome, run FROM queue_items WHERE id = 'e${id}'`)[0];
+  eq(q.state, 'closed'); eq(q.outcome, 'published'); eq(q.run, 'applied');
+  await api().okay('POST', 'push_run', { queue_force: true });
+  eq(mail.to(manager.email).length, 0, 'not before it is live');
+  site.readbackAge(id, 1);
+  await api().okay('POST', 'push_run', { queue_force: true });
+  const m = await mail.waitFor(manager.email, /Your update is live/);
+  includes(m.TextBody, 'are posted on');
   p = await c.get();
   excludes(p.html, `data-push="${id}"`, 'no longer waiting');
-  includes(p.html, 'Updates handled in the last 90 days'); includes(p.html, `data-edit="${id}"`); includes(p.html, 'Pushed live from here');
+  includes(p.html, 'Handled in the last 90 days'); includes(p.html, `data-edit="${id}"`); includes(p.html, 'Pushed live from here');
   includes(p.html, 'Spring 2027: March 21 to June 6'); includes(p.html, 'the spring session runs March 21');
   // Pushing the same update again, from the page as it was: refused, nothing written.
   const n = github.repo.commits.length;
@@ -131,7 +139,7 @@ test('claims page: an empty price, a sign-up date already passed, nothing change
   } finally { await letGo(site); }
 });
 
-test('claims page: someone who can decide but not publish gets no form and can’t push; with no key there’s no form either; “Already on the site” still settles it', async ({ api, site, github, mail }) => {
+test('claims page: someone who can decide but not publish gets no form and can’t push; with no key there’s no form either; “I changed it myself” still settles it', async ({ api, site, github, mail }) => {
   const t = Date.now().toString(36);
   withKey(site); seedMain(github);
   try {
@@ -152,10 +160,11 @@ test('claims page: someone who can decide but not publish gets no form and can�
   noKey(site);
   const nk = await claims(site, admin).get();
   excludes(nk.html, `data-push="${id}"`); includes(nk.html, 'the GitHub key file isn’t on the server');
-  // "Already on the site" settles it and tells the manager it's live.
+  // "I changed it myself" settles it and tells the manager it's live, once its box is ticked.
   mail.clear();
-  const b = new URLSearchParams({ csrf: ed.csrf(p.html), id: String(id), do: 'edit_done' });
-  includes((await ed.post(b)).said, 'Marked done');
+  includes((await ed.post(new URLSearchParams({ csrf: ed.csrf(p.html), id: String(id), do: 'edit_done' }))).said, 'tick the box first');
+  const b = new URLSearchParams({ csrf: ed.csrf(p.html), id: String(id), do: 'edit_done', sure: '1' });
+  includes((await ed.post(b)).said, 'Marked as on the site');
   eq(site.sql(`SELECT status FROM edits WHERE id = ${id}`)[0].status, 'done');
   await mail.waitFor(manager.email, /is published/);
   includes((await ed.get()).html, 'Done (marked here, or settled by the queue run)');

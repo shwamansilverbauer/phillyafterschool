@@ -2,6 +2,8 @@
 
 The existing scheduled task "Philly After School monthly listing check" (scaling plan, Phase 4). Its checks are
 unchanged; its pull request now goes through the gate, and it reads the docs instead of the whole README.
+Since step M1 summer camps can carry "told" entries too, which it leaves alone as it does a program's: paste the
+prompt again once that pull request is merged.
 
 **In the Claude app** (Scheduled tasks, "Philly After School monthly listing check", edit):
 
@@ -50,7 +52,7 @@ A few hours before this check, a free GitHub job (.github/workflows/precheck.yml
 - LOOK FOR WHAT IS NEW is unchanged: the report covers only pages the site already cites.
 
 WHAT THE PROGRAM ITSELF TOLD US
-- A listing can carry "told": what the program itself said (by email through the site, or as a change proposed from its claim), with the date, how it was said and the fields it covers. check.json lists every entry under "told". Those fields are the program's word: never change them to what the website says, and never remove, shorten or rewrite a "told" entry. Do not add a "told" entry yourself: you read websites, and "told" is for what a person said.
+- A listing can carry "told": what the program itself said (by email through the site, or as a change proposed from its claim and confirmed by its manager), with the date, how it was said and the fields it covers. A summer camp can carry "told" too, since step M1. check.json lists every entry under "told" ("program" or "camp" names the listing). Those fields are the program's or camp's word: never change them to what the website says, and never remove, shorten or rewrite a "told" entry. Do not add a "told" entry yourself: you read websites, and "told" is for what a person said.
 - When the website says something different from a field a "told" entry covers, leave the field alone. Add an "asks" entry on the listing instead: { "id": a short id of letters, digits and dashes (for example "hours-2026-11"), "on": today, "question": one or two plain sentences giving both versions and asking which the listing should say, up to 600 characters }, and list it under "Needs your decision" with both versions and the source link. The morning job emails the question once to the people who hold the listing's claim; a listing nobody has claimed gets no email, so say in the report that it is Josh's to ask.
 - A "told" entry check.json marks "stale" (older than 120 days with nothing newer covering its fields) is asked about automatically for a claimed listing. For an unclaimed listing, list it under "Needs your decision" as something Josh should confirm with the program. Never remove an "asks" entry: Josh removes it when it is settled.
 

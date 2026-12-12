@@ -232,6 +232,13 @@ function db(): PDO {
     if (!in_array('pr', $ecols, true)) $db->exec("ALTER TABLE edits ADD COLUMN pr INTEGER NOT NULL DEFAULT 0");
     // what the owner pushed live from /edit/claims/: the commit and each field, before and after (JSON)
     if (!in_array('pushed', $ecols, true)) $db->exec("ALTER TABLE edits ADD COLUMN pushed TEXT NOT NULL DEFAULT ''");
+    // Step M1: a manager's written update as the queue run read it into the listing's own fields (a "reading": the
+    // records, path, old and new, as JSON), and where it stands: waiting (for the manager's yes), confirmed, fixed (they
+    // said "Not quite"), applied (by the owner), declined, live. "why" is why it waits for the owner, '' when it doesn't;
+    // "aside" what the run read that a reading may not set (a website, say); "bad" what didn't pass the site's checks;
+    // "states" the time each state began; "yes_claim" the claim that confirmed it; "who" the team member who applied or
+    // declined it. Gone with the edit, so with the claim and the account.
+    $db->exec("CREATE TABLE IF NOT EXISTS edit_readings (edit_id INTEGER PRIMARY KEY REFERENCES edits(id) ON DELETE CASCADE, listing TEXT NOT NULL, records TEXT NOT NULL, aside TEXT NOT NULL DEFAULT '[]', bad TEXT NOT NULL DEFAULT '[]', state TEXT NOT NULL DEFAULT 'waiting', why TEXT NOT NULL DEFAULT '', sum TEXT NOT NULL DEFAULT '', run TEXT NOT NULL DEFAULT '', pr INTEGER NOT NULL DEFAULT 0, mailed INTEGER NOT NULL DEFAULT 0, yes_claim INTEGER NOT NULL DEFAULT 0, who TEXT NOT NULL DEFAULT '', states TEXT NOT NULL DEFAULT '{}', created INTEGER NOT NULL)");
     // Asks (Phase 14, Part 1): a family asks a listing for something, pickup from their school to begin with. A choice
     // from lists, never typed words: see "asks" below. One row for each household, listing, kind and school.
     $db->exec("CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY, home INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, user_id INTEGER REFERENCES users(id) ON DELETE SET NULL, listing TEXT NOT NULL, kind TEXT NOT NULL, school TEXT NOT NULL DEFAULT '', days TEXT NOT NULL DEFAULT '', state TEXT NOT NULL DEFAULT 'open', made TEXT NOT NULL, told TEXT NOT NULL DEFAULT '', UNIQUE (home, listing, kind, school))");
@@ -1733,10 +1740,18 @@ function premium_out(string $key): array {
 }
 function claim_out(array $c): array {
   $l = listings();
+  // What this account sent, each with where it stands in the words Updates to approve uses (step M1).
   $edits = array();
-  foreach (q('SELECT id, body, link, status, created FROM edits WHERE claim_id = ? ORDER BY id DESC LIMIT 20', array($c['id'])) as $e) {
-    $edits[] = array('id' => (int) $e['id'], 'body' => $e['body'], 'link' => $e['link'], 'status' => $e['status'], 'created' => (int) $e['created']);
+  $ro = array('days' => readback_days(), 'runs' => readback_runs(), 'now' => now(), 'wait' => QUEUE_PUBLISH_WAIT);
+  foreach (q('SELECT id, body, link, status, created, decided FROM edits WHERE claim_id = ? ORDER BY id DESC LIMIT 20', array($c['id'])) as $e) {
+    $rd = row('SELECT state, why, pr, states FROM edit_readings WHERE edit_id = ?', array((int) $e['id']));
+    $qi = row('SELECT state, outcome, reason FROM queue_items WHERE id = ?', array('e' . $e['id']));
+    $edits[] = array('id' => (int) $e['id'], 'body' => $e['body'], 'link' => $e['link'], 'status' => $e['status'], 'created' => (int) $e['created'], 'state' => rb_state_line($e, $rd, $qi, 'manager', $ro));
   }
+  // The listing's updates read back and waiting for a yes, from any of its managers: at the top of its tools, with
+  // "That's right" and "Not quite". Only while reading back is on.
+  $readings = array();
+  if ($c['status'] === 'ok' && readback_on()) foreach (q("SELECT * FROM edit_readings WHERE listing = ? AND state = 'waiting' AND why = '' ORDER BY edit_id", array($c['listing'])) as $rd) $readings[] = readback_out($rd);
   // The fields a manager can set itself (listing_fields): what the listing says now, what it hasn't posted, whether an
   // edit goes live by itself (a claim made with an address at the program's own website), and the schools to pick.
   $fields = null;
@@ -1748,7 +1763,7 @@ function claim_out(array $c): array {
   $ph = row("SELECT id, status, alt FROM photos WHERE claim_id = ? AND kind = 'photo' AND status != 'declined' ORDER BY id DESC LIMIT 1", array($c['id']));
   $live = photo_live($c['listing']);
   $asked = premium_mode() !== 'off' ? row('SELECT plan, created FROM premium_asks WHERE claim_id = ?', array($c['id'])) : null;
-  return array('fields' => $fields, 'listing' => $c['listing'], 'asked' => $asked ? array('plan' => $asked['plan'], 't' => (int) $asked['created']) : null, 'name' => isset($l[$c['listing']]) ? $l[$c['listing']]['n'] : 'A listing no longer on the site', 'status' => $c['status'], 'via' => isset($c['via']) ? (string) $c['via'] : '', 'gone' => !isset($l[$c['listing']]), 'edits' => $edits,
+  return array('fields' => $fields, 'listing' => $c['listing'], 'asked' => $asked ? array('plan' => $asked['plan'], 't' => (int) $asked['created']) : null, 'name' => isset($l[$c['listing']]) ? $l[$c['listing']]['n'] : 'A listing no longer on the site', 'status' => $c['status'], 'via' => isset($c['via']) ? (string) $c['via'] : '', 'gone' => !isset($l[$c['listing']]), 'edits' => $edits, 'readings' => $readings, 'readBack' => readback_on(),
     'photo' => $ph ? array('status' => $ph['status'], 'alt' => $ph['alt']) : null, 'photoLive' => $live ? (int) $live['id'] : 0, 'space' => space_of($c['listing']),
     'stats' => $c['status'] === 'ok' && isset($l[$c['listing']]) ? stats_of($c['listing']) : null,
     // "Families asking" (Phase 14): the open asks by school, and the answer given; null while asks are off
@@ -1780,7 +1795,10 @@ function photo_file(int $id): string { return data_dir() . '/photos/' . $id . '.
 // "review" under "groups" in site.config.json, or a host without the key: the edit goes to the private queue as a
 // proposal, as a free-text update does, and the run and Josh handle it.
 const LF_DAYS = array('mon', 'tue', 'wed', 'thu', 'fri');
-const LF_NOTE = 'The program itself says it picks up here.';
+// The shared half of step M1 (what a reading may set and how it is written, the sum, the plain words): pasted in here
+// from src/server/readback.php. lf_apply, told_sum and lf_publish below write a manager's values through it, whether
+// they came from the listing tools or from a written update the manager confirmed.
+/*READBACK*/
 function manager_fields_mode(): string { global $CFG; return isset($CFG['managerFields']) && $CFG['managerFields'] === 'review' ? 'review' : 'publish'; }
 // A claim that stands because the claimant's address is at the listing's own website: not by code, not by hand.
 function claim_by_domain(array $c, array $l): bool {
@@ -1800,75 +1818,48 @@ function lf_day_names(array $days): string {
   return count($w) < 2 ? implode('', $w) : implode(', ', array_slice($w, 0, -1)) . ' and ' . $w[count($w) - 1];
 }
 // The values an edit sets, one per line, from what it wrote (path, old, new): the gate words them the same way from the
-// evidence (toldLines in scripts/gate.mjs), so no JSON spelling can differ.
+// evidence (toldLines in scripts/gate.mjs), so no JSON spelling can differ. An edit that sets more than the listing
+// tools' fields (a reading, step M1) adds a line for each other path (rb_sum_lines in readback.php).
 function told_sum(int $id, string $key, array $recs): string {
-  $v = function ($p) use ($recs) { foreach ($recs as $r) if ($r[0] === $p) return $r[2]; return null; };
-  $s = function ($x) { return $x === null ? '' : (is_array($x) ? implode(',', array_map('strval', $x)) : (string) $x); };
-  $pick = array();
-  foreach ($recs as $r) {
-    if ($r[0] !== 'schools' || !is_object($r[2])) continue;
-    foreach (get_object_vars($r[2]) as $sid => $lk) {
-      $was = is_object($r[1]) && isset($r[1]->$sid) && is_object($r[1]->$sid) && isset($r[1]->$sid->relation) ? $r[1]->$sid->relation : '';
-      if (is_object($lk) && isset($lk->relation) && $lk->relation === 'pickup' && $was !== 'pickup') $pick[] = (string) $sid;
-    }
-  }
-  sort($pick, SORT_STRING);
-  return hash('sha256', implode("\n", array((string) $id, $key, $s($v('days')), $s($v('hours')), $s($v('pickupBy')), $s($v('cost')), $s($v('grades')), implode(',', $pick))));
+  return hash('sha256', rb_sum_lines($id, $key, $recs));
 }
-// Writes an edit into one program record (objects, as json_decode gives them, so {} stays {}). Gives the records the
-// evidence carries: array(path, old, new) for each field that changed.
-function lf_apply(object $p, array $vals, string $says, string $today): array {
-  $copy = function ($v) { return $v === null ? null : json_decode(json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); };
-  $keys = array('days', 'hours', 'pickupBy', 'cost', 'grades', 'gradeNote', 'schools', 'told', 'notPosted');
-  $old = array(); foreach ($keys as $k) $old[$k] = property_exists($p, $k) ? $copy($p->$k) : null;
-  $fields = array(); $drop = array();
-  if (isset($vals['days'])) { $p->days = $vals['days']; $fields[] = 'days'; $drop[] = 'days'; }
-  if (isset($vals['hours'])) { $p->hours = $vals['hours']; $fields[] = 'hours'; $drop[] = 'hours'; }
-  if (isset($vals['pickupBy'])) { $p->pickupBy = $vals['pickupBy']; $fields[] = 'pickupBy'; }
-  if (isset($vals['cost'])) { $p->cost = $vals['cost']; $fields[] = 'cost'; $drop[] = 'cost'; }
-  if (isset($vals['grades'])) { $p->grades = $vals['grades']; unset($p->gradeNote); $fields[] = 'grades'; $drop[] = 'grades'; }
-  if (!empty($vals['pick'])) {
-    if (!isset($p->schools) || !is_object($p->schools)) $p->schools = new stdClass();
-    foreach ($vals['pick'] as $sid) {
-      if (isset($p->schools->$sid) && is_object($p->schools->$sid)) { $p->schools->$sid->relation = 'pickup'; $p->schools->$sid->note = LF_NOTE; }
-      else $p->schools->$sid = (object) array('relation' => 'pickup', 'note' => LF_NOTE);
-      $fields[] = 'schools.' . $sid . '.relation';
-    }
-    $drop[] = 'pickup';
-  }
-  $told = property_exists($p, 'told') && is_array($p->told) ? $p->told : array();
-  $told[] = (object) array('on' => $today, 'by' => 'program manager', 'how' => 'from its listing tools', 'fields' => $fields, 'says' => $says);
-  $p->told = $told;
-  if (property_exists($p, 'notPosted') && is_array($p->notPosted)) {
-    $left = array_values(array_diff($p->notPosted, $drop));
-    if ($left) $p->notPosted = $left; else unset($p->notPosted);
-  }
-  $recs = array();
-  foreach ($keys as $k) {
-    $now = property_exists($p, $k) ? $copy($p->$k) : null;
-    if (json_encode($now) !== json_encode($old[$k])) $recs[] = array($k, $old[$k], $now);
-  }
-  return $recs;
+// Writes an edit into one program or camp record (objects, as json_decode gives them, so {} stays {}). $vals: what the
+// listing tools set (days, hours, pickupBy, cost, grades, pick) and, from a reading, "set" (path => value) with "was"
+// (path => the value the reading saw, so a listing changed since gives null and nothing is written). Gives the records
+// the evidence carries: array(path, old, new) for each field that changed.
+function lf_apply(object $p, array $vals, string $says, string $today, string $how = 'from its listing tools'): ?array {
+  $set = array();
+  foreach (array('days', 'hours', 'pickupBy', 'cost', 'grades') as $k) if (isset($vals[$k])) $set[$k] = $vals[$k];
+  if (isset($vals['set']) && is_array($vals['set'])) foreach ($vals['set'] as $k => $v) $set[$k] = $v;
+  return rb_write($p, $set, !empty($vals['pick']) ? $vals['pick'] : array(), $says, $today, $how, isset($vals['was']) && is_array($vals['was']) ? $vals['was'] : null);
 }
 // JSON as the repository keeps it: two spaces, unescaped (the same as JSON.stringify(v, null, 2)).
 function repo_json($v): string {
   $o = json_encode($v, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_LINE_TERMINATORS);
   return preg_replace_callback('/^( +)/m', function ($m) { return str_repeat(' ', intdiv(strlen($m[1]), 2)); }, (string) $o) . "\n";
 }
-// The pull request for one edit. Gives array(pull request number, sum), or array(0, '') when it couldn't be made (the
-// edit then goes to the queue instead).
-function lf_publish(int $eid, string $key, array $vals, string $says): array {
+// The pull request for one edit: data/programs.json for a program, data/camps.json for a camp. Gives array(pull request
+// number, sum), or array(0, '') when it couldn't be made (a listing tools edit then goes to the queue instead), or
+// array(-1, '') when the listing changed since a reading was read (it then waits for the owner).
+function lf_publish(int $eid, string $key, array $vals, string $says, string $how = 'from its listing tools'): array {
   global $CFG;
   $repo = isset($CFG['repo']) ? (string) $CFG['repo'] : '';
   if ($repo === '' || offsite_token() === '' || !function_exists('curl_init')) return array(0, '');
+  $camp = rb_kind($key) === 'c';
+  $file = $camp ? 'data/camps.json' : 'data/programs.json';
   $id = substr($key, 2);
   $branch = 'manager-edit-' . $id . '-' . $eid;
   $base = '/repos/' . $repo;
   list($c, $r) = offsite_gh('GET', $base . '/git/ref/heads/main');
   if ($c !== 200 || !is_array($r) || !isset($r['object']['sha'])) return array(0, '');
-  list($c, $r) = offsite_gh('POST', $base . '/git/refs', array('ref' => 'refs/heads/' . $branch, 'sha' => (string) $r['object']['sha']));
+  $head = (string) $r['object']['sha'];
+  list($c, $r) = offsite_gh('POST', $base . '/git/refs', array('ref' => 'refs/heads/' . $branch, 'sha' => $head));
+  if ($c === 422) {   // a branch of that name is left from an earlier edit with the same id (its claim or account was deleted)
+    $branch .= '-' . base_convert((string) now(), 10, 36);
+    list($c, $r) = offsite_gh('POST', $base . '/git/refs', array('ref' => 'refs/heads/' . $branch, 'sha' => $head));
+  }
   if ($c !== 201) return array(0, '');
-  list($c, $f) = offsite_gh('GET', $base . '/contents/data/programs.json?ref=' . rawurlencode($branch));
+  list($c, $f) = offsite_gh('GET', $base . '/contents/' . $file . '?ref=' . rawurlencode($branch));
   if ($c !== 200 || !is_array($f) || !isset($f['content'], $f['sha'])) return array(0, '');
   // Over 1 MB the contents API leaves "content" empty ("encoding": "none"): read the file by its sha instead.
   $text = (string) $f['content'];
@@ -1877,22 +1868,27 @@ function lf_publish(int $eid, string $key, array $vals, string $says): array {
     if ($c !== 200 || !is_array($b) || !isset($b['content'])) return array(0, '');
     $text = (string) $b['content'];
   }
-  $all = json_decode((string) base64_decode(str_replace("\n", '', $text)));
+  $raw = (string) base64_decode(str_replace("\n", '', $text));
+  $doc = json_decode($raw);
+  $all = $camp ? (is_object($doc) && isset($doc->camps) && is_array($doc->camps) ? $doc->camps : null) : $doc;
   if (!is_array($all)) return array(0, '');
   $prog = null;
   foreach ($all as $p) if (is_object($p) && isset($p->id) && $p->id === $id) { $prog = $p; break; }
   if (!$prog) return array(0, '');
   $today = (new DateTime('now', new DateTimeZone('America/New_York')))->format('Y-m-d');
-  $recs = lf_apply($prog, $vals, $says, $today);
+  $recs = lf_apply($prog, $vals, $says, $today, $how);
+  if ($recs === null) return array(-1, '');
+  if (!$recs) return array(0, '');
   $name = isset($prog->name) ? (string) $prog->name : $id;
-  list($c) = offsite_gh('PUT', $base . '/contents/data/programs.json', array('message' => 'A program manager updated ' . $name . ' from its listing tools', 'content' => base64_encode(repo_json($all)), 'sha' => (string) $f['sha'], 'branch' => $branch));
+  $tools = $how === 'from its listing tools';
+  list($c) = offsite_gh('PUT', $base . '/contents/' . $file, array('message' => 'A program manager updated ' . $name . ($tools ? ' from its listing tools' : ', from its update, confirmed'), 'content' => base64_encode(rb_json($doc, $raw)), 'sha' => (string) $f['sha'], 'branch' => $branch));
   if ($c !== 200 && $c !== 201) return array(0, '');
   $site = isset($prog->website) ? (string) $prog->website : (string) $CFG['siteUrl'];
   $ev = array('run' => $branch, 'items' => array(array('item' => 'e' . $eid, 'kind' => 'told', 'outcome' => 'published', 'listing' => $key, 'edit' => $eid,
     'fields' => array_map(function ($x) use ($site, $today) { return array('path' => $x[0], 'old' => $x[1], 'new' => $x[2], 'source' => $site, 'quote' => '', 'read' => $today, 'how' => 'person'); }, $recs))));
   list($c) = offsite_gh('PUT', $base . '/contents/evidence/' . $branch . '.json', array('message' => 'Evidence: a program manager’s update to ' . $name, 'content' => base64_encode(repo_json($ev)), 'branch' => $branch));
   if ($c !== 200 && $c !== 201) return array(0, '');
-  $body = "A program manager updated **" . $name . "** from its listing tools on " . $CFG['siteName'] . ".\n\n"
+  $body = "A program manager updated **" . $name . "** " . ($tools ? 'from its listing tools' : 'by confirming how the queue run read its written update') . " on " . $CFG['siteName'] . ".\n\n"
     . "What they set, in their words: " . $says . "\n\n"
     . "The claim behind it was made with an email address at the program's own website, so the change carries a \"told\" entry (\"from the program itself\") and needs no quote. The autopilot gate asks the site to confirm the edit before it passes it. With the switch on, it publishes at the next hourly merge; in shadow mode, merge it by hand.\n\n"
     . "Nothing here came from a parent, and no one's name or email address is in it.";
@@ -1904,6 +1900,199 @@ function my_claims(int $uid): array {
   $out = array();
   foreach (q("SELECT id, listing, status, via FROM claims WHERE user_id = ? ORDER BY id", array($uid)) as $c) $out[] = claim_out($c);
   return $out;
+}
+// ---------- a manager's written update, read back to them (step M1) ----------
+// The queue run reads a written update ("Send an update") into the listing's own fields and writes that reading to
+// readings/<run>.json in the ops repository, values only. push_run reads each file once (readback_files), checks every
+// value the way a value from the listing tools is checked, and keeps the reading in edit_readings. With "readBack" on
+// (a switch on /edit/switches/), the manager is emailed to confirm it (readback_mail): "That's right" from a claim at
+// the program's own domain publishes it through lf_publish, like the listing tools; from any other claim it waits for
+// the owner, as do a reading nobody confirmed in "readBackDays", one with a part the run couldn't place, one the
+// site's checks caught, and one that would change a website, phone or email. With it off, every reading waits for the
+// owner, who has Apply on Updates to approve. See "Program managers' own fields" in docs/program-managers.md.
+function readback_on(): bool { global $CFG; if (isset($GLOBALS['PAS_READBACK'])) return (bool) $GLOBALS['PAS_READBACK']; return !empty($CFG['readBack']); }   // the tests can turn it off for one request
+function readback_days(): int { global $CFG; $d = isset($CFG['readBackDays']) ? (int) $CFG['readBackDays'] : 3; return $d >= 1 && $d <= 30 ? $d : 3; }
+function readback_runs(): array { global $CFG; return isset($CFG['queueRunTimes']) && is_array($CFG['queueRunTimes']) ? $CFG['queueRunTimes'] : array('14:35'); }
+const READBACK_LINK_DAYS = 7;   // the email's two links work for this long, and once
+function readback_ctx(string $key): array {
+  global $CFG; $l = listings();
+  return array('today' => today_ny(), 'domain' => isset($l[$key]['d']) ? (string) $l[$key]['d'] : '', 'hosts' => isset($CFG['signupHosts']) && is_array($CFG['signupHosts']) ? array_map('strtolower', $CFG['signupHosts']) : array());
+}
+// Moves a reading to a state (and why it waits for the owner, '' when it doesn't), noting when each state began.
+function readback_state(int $eid, string $state, string $why = '', array $more = array()): void {
+  $r = row('SELECT state, states FROM edit_readings WHERE edit_id = ?', array($eid));
+  if (!$r) return;
+  $s = json_decode((string) $r['states'], true); if (!is_array($s)) $s = array();
+  if ($r['state'] !== $state || !isset($s[$state])) $s[$state] = now();
+  $cols = array('state = ?', 'why = ?', 'states = ?'); $args = array($state, $why, json_encode($s));
+  foreach ($more as $k => $v) { $cols[] = $k . ' = ?'; $args[] = $v; }
+  $args[] = $eid;
+  q('UPDATE edit_readings SET ' . implode(', ', $cols) . ' WHERE edit_id = ?', $args);
+}
+// The told entry's "says": what the manager confirmed, field by field in plain words ("Weekend term: Spring 2027: …"),
+// as the listing tools write theirs. Not the update's free text, which can hold a person's name or a phone number that
+// must never reach the public repository: the manager's own lines stay in the accounts database, on Updates to approve.
+function readback_says(array $records): string {
+  return mb_substr(implode(' ', array_map(function ($r) { return rb_label($r['path']) . ': ' . rtrim(rb_say($r['path'], $r['new']), '.') . '.'; }, $records)), 0, 1200);
+}
+// The run's readings, readings/<run>.json in the ops repository, each file read once (like decisions/). Only each item's
+// id, listing and records (path, old, new) are read; anything else in the file is ignored.
+function readback_files(array $ctx): array {
+  $res = array('files' => 0, 'readings' => 0, 'skipped' => 0);
+  list($code, $list) = offsite_gh('GET', '/repos/' . $ctx['ops'] . '/contents/readings', null);
+  if ($code === 404) return $res;   // no run has written a reading yet
+  if ($code !== 200 || !is_array($list)) return $res + array('why' => 'github ' . $code);
+  $known = array(); foreach (q("SELECT file, sha FROM queue_runs WHERE file LIKE 'readings/%'") as $r) $known[$r['file']] = $r['sha'];
+  $n = 0;
+  foreach ($list as $f) {
+    $name = is_array($f) && isset($f['name']) ? (string) $f['name'] : ''; $sha = is_array($f) && isset($f['sha']) ? (string) $f['sha'] : '';
+    if (!is_array($f) || !isset($f['type']) || $f['type'] !== 'file' || !preg_match('/^[A-Za-z0-9._-]{1,120}\.json$/', $name)) continue;
+    if (isset($known['readings/' . $name]) && $known['readings/' . $name] === $sha) continue;
+    if ($n++ >= QUEUE_FILES_A_RUN) break;   // the rest next hour
+    list($c, $r) = offsite_gh('GET', '/repos/' . $ctx['ops'] . '/contents/readings/' . rawurlencode($name), null);
+    if ($c !== 200 || !is_array($r) || !isset($r['content'])) continue;
+    $doc = json_decode((string) base64_decode(str_replace("\n", '', (string) $r['content'])), true);
+    $run = is_array($doc) && isset($doc['run']) && is_string($doc['run']) && preg_match('/^[A-Za-z0-9._-]{1,80}$/', $doc['run']) ? $doc['run'] : '';
+    $did = 0;
+    foreach (is_array($doc) && isset($doc['items']) && is_array($doc['items']) ? array_slice($doc['items'], 0, 100) : array() as $x) {
+      if (readback_take($x, $run)) { $did++; $res['readings']++; } else $res['skipped']++;
+    }
+    q('INSERT INTO queue_runs (file, sha, read, items) VALUES (?, ?, ?, ?) ON CONFLICT(file) DO UPDATE SET sha = excluded.sha, read = excluded.read, items = excluded.items', array('readings/' . $name, $sha, now(), $did));
+    $res['files']++;
+  }
+  return $res;
+}
+// One reading: kept once, for an update still waiting, on the listing the update was sent for.
+function readback_take($x, string $run): bool {
+  $id = is_array($x) && isset($x['item']) && is_string($x['item']) ? $x['item'] : '';
+  if (!preg_match('/^e[0-9]{1,9}$/', $id)) return false;
+  $eid = (int) substr($id, 1);
+  $e = row('SELECT e.id, e.listing, e.status, e.kind, c.status AS cstatus FROM edits e JOIN claims c ON c.id = e.claim_id WHERE e.id = ?', array($eid));
+  if (!$e || $e['status'] !== 'new' || (isset($x['listing']) && $x['listing'] !== $e['listing'])) return false;
+  if (row('SELECT 1 FROM edit_readings WHERE edit_id = ?', array($eid))) return false;   // read once
+  $key = (string) $e['listing'];
+  list($keep, $aside, $bad) = rb_clean($key, isset($x['records']) ? $x['records'] : array(), readback_ctx($key));
+  // the site's text rules, on every value in words, as on a manager's own words: a value they catch is left out
+  foreach ($keep as $i => $r) {
+    $words = array();
+    if (is_array($r['new'])) array_walk_recursive($r['new'], function ($v, $k) use (&$words) { if (is_string($v) && $k !== 'date' && $k !== 'kind' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) && !in_array($v, array('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'), true)) $words[] = $v; });
+    elseif (is_string($r['new']) && strpos(rb_type($key, $r['path']), 'text:') === 0) $words = array($r['new']);
+    foreach ($words as $w) { $h = content_text_holds($w, mod_cfg(), mod_private(), 'content'); if ($h) { $bad[] = rb_label($r['path']) . ': the site’s text rules caught it (' . implode(', ', $h) . ')'; unset($keep[$i]); break; } }
+  }
+  $keep = array_values($keep);
+  $q = row('SELECT state, reason FROM queue_items WHERE id = ?', array($id));
+  $why = $q && $q['reason'] === 'unplaced' ? 'unplaced' : ($aside ? 'contact' : ($bad ? 'checks' : (!$keep ? 'unplaced' : ($e['cstatus'] !== 'ok' ? 'noclaim' : (readback_on() ? '' : 'off')))));
+  q("INSERT INTO edit_readings (edit_id, listing, records, aside, bad, state, why, sum, run, states, created) VALUES (?, ?, ?, ?, ?, 'waiting', ?, ?, ?, ?, ?)",
+    array($eid, $key, json_encode($keep, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), json_encode($aside, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), json_encode(array_values(array_unique($bad)), JSON_UNESCAPED_UNICODE),
+      $why, $keep ? told_sum($eid, $key, rb_recs($keep)) : '', $run, json_encode(array('waiting' => now())), now()));
+  bump('readback_read');
+  if ($why !== '') readback_tell_owner($eid);
+  elseif (!readback_mail($eid)) { /* tried again at the next run (readback_sweep) */ }
+  return true;
+}
+// One note to the owner when a reading comes to them, with the reason in plain words.
+function readback_tell_owner(int $eid): void {
+  $r = row('SELECT r.listing, r.why, r.records, e.body FROM edit_readings r JOIN edits e ON e.id = r.edit_id WHERE r.edit_id = ?', array($eid));
+  if (!$r) return;
+  $l = listings(); $name = isset($l[$r['listing']]) ? (string) $l[$r['listing']]['n'] : (string) $r['listing'];
+  $rows = rb_rows(json_decode((string) $r['records'], true) ?: array());
+  tell_owner('A manager’s update waits for you: ' . $name, 'Waiting for you: ' . sprintf(isset(RB_WHY[$r['why']]) ? RB_WHY[$r['why']] : 'it needs a look', readback_days()) . '.'
+    . ($rows ? "\n\nHow the queue run read it:\n" . implode("\n", array_map(function ($x) { return $x[0] . ': ' . $x[1] . ' → ' . $x[2]; }, $rows)) : '')
+    . "\n\nApply it, change it first, or decline it on Updates to approve.", 'updates', 'manager-content');
+}
+// The email's two links: a token for one reading, signed with the host's key over its sum (so a link confirms exactly
+// those values), working for READBACK_LINK_DAYS. They open the managers page, which asks once more before anything is
+// done, so a mail scanner opening the link changes nothing.
+function readback_token(int $eid, string $sum, int $exp): string { return $eid . '.' . $exp . '.' . substr(hash_hmac('sha256', 'rb|' . $eid . '|' . $exp . '|' . $sum, secret()), 0, 40); }
+// A token's reading, with the edit, the claim behind it and who sent it: array(row, '') or array(null, why).
+function readback_check(string $t, int $clock = 0): array {
+  if (!preg_match('/^([0-9]{1,9})\.([0-9]{9,11})\.([0-9a-f]{40})$/', $t, $m)) return array(null, 'That link isn’t one the site made.');
+  $r = row('SELECT r.*, e.body, e.claim_id, c.status AS cstatus, c.via, c.domain, c.user_id, u.email, u.first FROM edit_readings r JOIN edits e ON e.id = r.edit_id JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE r.edit_id = ?', array((int) $m[1]));
+  if (!$r || !hash_equals(readback_token((int) $m[1], (string) $r['sum'], (int) $m[2]), $t)) return array(null, 'That link isn’t one the site made.');
+  if ((int) $m[2] < ($clock ?: now())) return array(null, 'That link has run out. Sign in to see your listing’s tools.');
+  return array($r, '');
+}
+function readback_mail(int $eid): bool {
+  global $CFG;
+  $r = row("SELECT r.*, e.body, u.email, u.first FROM edit_readings r JOIN edits e ON e.id = r.edit_id JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE r.edit_id = ? AND r.state = 'waiting' AND r.why = ''", array($eid));
+  if (!$r) return false;
+  $l = listings(); $key = (string) $r['listing'];
+  $records = json_decode((string) $r['records'], true) ?: array();
+  $full = row('SELECT c.status, c.via, c.domain FROM edits e JOIN claims c ON c.id = e.claim_id WHERE e.id = ?', array($eid));
+  $self = $full && isset($l[$key]) && claim_by_domain($full, $l[$key]) && manager_fields_mode() === 'publish';
+  $exp = now() + READBACK_LINK_DAYS * 86400;
+  $tok = readback_token($eid, (string) $r['sum'], $exp);
+  $base = $CFG['siteUrl'] . '/managers/?rb=' . $tok . '&a=';
+  $v = array('name' => isset($l[$key]) ? (string) $l[$key]['n'] : $key, 'first' => (string) $r['first'], 'site' => $CFG['siteName'], 'days' => readback_days(), 'links' => READBACK_LINK_DAYS);
+  /*EMAIL Read back: check how we read your update (to the program manager who sent a written update)*/
+  $subject = t(__T("Check how we read your update to {name}"), $v);
+  $head = t(__T("Check how we read your update"), $v);
+  $lines = array(t(__T("Thanks for your update to {name}. This is how we read it into your listing. Nothing has changed on the site yet."), $v));
+  foreach (rb_rows($records) as $x) $lines[] = t(__T("{field}: it says “{before}” now, and would say “{after}”."), $v + array('field' => $x[0], 'before' => $x[1], 'after' => $x[2]));
+  if (rb_has_dates($records)) $lines[] = t(__T("Families who follow your listing are emailed about each sign-up date: the morning after it goes on, the day before it and the morning of it."), $v);
+  $lines[] = $self ? t(__T("If that’s right, tap “That’s right” and it goes on your listing within the hour, marked as coming from the program."), $v)
+    : t(__T("If that’s right, tap “That’s right” and a person puts it on your listing, usually within a day."), $v);
+  $lines[] = t(__T("If something is off, tap “Not quite”: your listing’s tools open with your update in them, to fix and send again."), $v);
+  $yes = t(__T("That’s right"), $v); $no = t(__T("Not quite"), $v);
+  $foot = t(__T("Each button works once, for {links} days. If you don’t answer, a person checks your update after {days} days."), $v);
+  $lines = array_values(array_filter($lines, function ($s) { return $s !== ''; }));
+  $text = ($head !== '' ? $head . "\n\n" : '') . implode("\n\n", $lines) . "\n\n" . $yes . ': ' . $base . 'yes' . "\n\n" . $no . ': ' . $base . 'no' . ($foot !== '' ? "\n\n" . $foot : '');
+  $html = email_html($head, paras($lines), $yes, $base . 'yes', $foot, '<br><br><a href="' . htmlspecialchars($base . 'no', ENT_QUOTES, 'UTF-8') . '" style="color:#0B2140;font-weight:bold">' . htmlspecialchars($no, ENT_QUOTES, 'UTF-8') . '</a>');
+  if (!send_mail((string) $r['email'], $subject, $text, $html)) return false;
+  q('UPDATE edit_readings SET mailed = ? WHERE edit_id = ?', array(now(), $eid));
+  bump('readback_mail');
+  return true;
+}
+// Every hour: the readings still to email (a send that failed), and the ones nobody confirmed in readBackDays, which go
+// to the owner. With the switch off, a reading not emailed yet waits for the owner.
+function readback_sweep(): array {
+  $res = array('mailed' => 0, 'late' => 0);
+  try {
+    if (!readback_on()) {
+      foreach (q("SELECT edit_id FROM edit_readings WHERE state = 'waiting' AND why = '' AND mailed = 0")->fetchAll() as $r) { readback_state((int) $r['edit_id'], 'waiting', 'off'); readback_tell_owner((int) $r['edit_id']); }
+    } else foreach (q("SELECT edit_id FROM edit_readings WHERE state = 'waiting' AND why = '' AND mailed = 0 ORDER BY edit_id LIMIT 20")->fetchAll() as $r) if (readback_mail((int) $r['edit_id'])) $res['mailed']++;
+    foreach (q("SELECT edit_id FROM edit_readings WHERE state = 'waiting' AND why = '' AND mailed > 0 AND mailed <= ?", array(now() - readback_days() * 86400))->fetchAll() as $r) {
+      readback_state((int) $r['edit_id'], 'waiting', 'late'); readback_tell_owner((int) $r['edit_id']); $res['late']++;
+    }
+  } catch (Exception $e) { $res['why'] = 'database'; }
+  return $res;
+}
+// "That's right": from a claim at the program's own domain, published the way the listing tools publish; from any
+// other claim, to the owner. Gives the sentence the managers page shows.
+function readback_confirm(array $r, array $claim): string {
+  $eid = (int) $r['edit_id']; $key = (string) $r['listing']; $l = listings();
+  q('UPDATE edit_readings SET yes_claim = ? WHERE edit_id = ?', array((int) $claim['id'], $eid));
+  bump('readback_yes');
+  $later = 'Thanks. A person checks it next and puts it on your listing, usually within a day. We’ll email you when it’s live.';
+  if (!isset($l[$key]) || (string) $claim['status'] !== 'ok') { readback_state($eid, 'confirmed', 'noclaim'); readback_tell_owner($eid); return $later; }
+  if (!claim_by_domain($claim, $l[$key]) || manager_fields_mode() !== 'publish') { readback_state($eid, 'confirmed', 'claim'); readback_tell_owner($eid); return $later; }
+  $records = json_decode((string) $r['records'], true) ?: array();
+  $set = array(); $was = array(); foreach ($records as $x) { $set[$x['path']] = $x['new']; $was[$x['path']] = $x['old']; }
+  list($pr) = lf_publish($eid, $key, array('set' => $set, 'was' => $was), readback_says($records), RB_HOW_CONFIRMED);
+  if ($pr < 1) { readback_state($eid, 'confirmed', $pr === -1 ? 'changed' : 'nokey'); readback_tell_owner($eid); return $later; }
+  readback_state($eid, 'confirmed', '', array('pr' => $pr));
+  q("UPDATE edits SET status = 'pr', pr = ? WHERE id = ?", array($pr, $eid));
+  // "Your update is live" once the pull request is merged and published, as for an edit from the listing tools.
+  $u = row('SELECT u.email FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?', array($eid));
+  q("INSERT OR IGNORE INTO queue_items (id, kind, email, listing, what, seen, state, told) VALUES (?, 'proposal', ?, ?, ?, ?, 'waiting', 0)", array('e' . $eid, $u ? (string) $u['email'] : '', $key, (string) $l[$key]['n'], now()));
+  q("UPDATE queue_items SET state = 'waiting', outcome = 'published', reason = '', run = 'read-back', pr = ?, decided = ?, told = 0 WHERE id = ? AND told <= 0", array($pr, now(), 'e' . $eid));
+  bump('readback_live');
+  return 'Thanks. It goes on your listing within the hour, marked as coming from the program. We’ll email you when it’s live.';
+}
+// "Not quite": the reading is closed, and the update settles with no email; the managers page opens the update form
+// with the manager's own lines in it, to fix and send again.
+function readback_fix(array $r): void {
+  $eid = (int) $r['edit_id'];
+  readback_state($eid, 'fixed');
+  q("UPDATE edits SET status = 'fixed', decided = ? WHERE id = ? AND status = 'new'", array(now(), $eid));
+  q("UPDATE queue_items SET state = 'closed', outcome = 'held', told = -7, decided = ? WHERE id = ?", array(now(), 'e' . $eid));
+  bump('readback_no');
+}
+// A reading as the managers page shows it: the listing, each field before and after, and whether it adds dates.
+function readback_out(array $r): array {
+  $l = listings(); $records = json_decode((string) $r['records'], true) ?: array();
+  return array('id' => (int) $r['edit_id'], 'listing' => (string) $r['listing'], 'name' => isset($l[$r['listing']]) ? (string) $l[$r['listing']]['n'] : (string) $r['listing'],
+    'rows' => rb_rows($records), 'dates' => rb_has_dates($records), 'open' => $r['state'] === 'waiting' && $r['why'] === '', 'since' => (int) (json_decode((string) $r['states'], true)['waiting'] ?? 0));
 }
 // ---------- asking for a school that isn't covered yet ----------
 // One ask per account per school, so a count means families, not taps. The school must be one of the city's schools
@@ -2407,7 +2596,9 @@ function signup_digest(string $today, int $hour, bool $force = false): array {
 // the file) is pasted in here from src/server/queue.php.
 /*QUEUE*/
 const QUEUE_OUTCOMES = array('published', 'held', 'declined', 'duplicate', 'needs-info', 'no-change', 'failed', 'answered', 'spam');
-const QUEUE_REASONS = array('need-page', 'need-website', 'need-school', 'not-a-program', 'outside', 'no-own-site', 'closed', 'not-on-site');
+// "unplaced" (step M1): with "held", a manager's update that asks for something the listing has no field for (a
+// question, a complaint, a change of website): the owner reads it, with whatever reading the run could make.
+const QUEUE_REASONS = array('need-page', 'need-website', 'need-school', 'not-a-program', 'outside', 'no-own-site', 'closed', 'not-on-site', 'unplaced');
 // "needs-info" with "not-on-site": the run read the program's own site and these facts were on none of its pages. The
 // run gives the words; the answer names each in the site's own words (queue_missing_words), so the person who runs the
 // program knows what to add to its website.
@@ -2441,10 +2632,12 @@ function queue_run(bool $force = false): array {
   $ctx = queue_ctx();
   $read = queue_outcomes($ctx);   // first, so what a run settled leaves the queue in this same write
   $decided = content_decisions($ctx);   // the runs' word on managers' words, offers, pins and photos (Phase 6)
+  $readings = readback_files($ctx);     // managers' updates read into their listings' fields (step M1)
+  $back = readback_sweep();             // readings to email, and the ones nobody confirmed in time
   $merged = queue_merges();
   $told = queue_tell();
   $w = queue_write($ctx);
-  return $w + array('outcomes' => $read, 'decisions' => $decided, 'merged' => $merged, 'told' => $told);
+  return $w + array('outcomes' => $read, 'decisions' => $decided, 'readings' => $readings, 'readback' => $back, 'merged' => $merged, 'told' => $told);
 }
 // New or changed files in outcomes/, each read once (a file whose contents change is read again; an item already
 // answered is never answered twice).
@@ -2533,6 +2726,8 @@ function queue_settle_proposal(string $id, string $outcome): void {
   if ($id === '' || $id[0] !== 'e') return;
   $to = $outcome === 'declined' ? 'declined' : (in_array($outcome, array('published', 'duplicate', 'no-change'), true) ? 'done' : '');
   if ($to !== '') q("UPDATE edits SET status = ?, decided = ? WHERE id = ? AND status IN ('new', 'pr')", array($to, now(), (int) substr($id, 1)));
+  // A confirmed reading (step M1) whose pull request has published is live.
+  if ($outcome === 'published' && row("SELECT 1 FROM edit_readings WHERE edit_id = ? AND state = 'confirmed'", array((int) substr($id, 1)))) readback_state((int) substr($id, 1), 'live');
 }
 // Worked items whose pull request has been merged (and had time to publish) are published; a pull request closed
 // without a merge leaves its items held for the owner.
@@ -2556,6 +2751,8 @@ function queue_merges(): array {
       }
     } elseif (isset($r['state']) && $r['state'] === 'closed' && empty($r['merged'])) {
       q("UPDATE reviews SET status = 'held', hold = 'pr-closed', decided = ? WHERE status = 'new' AND id IN (SELECT id FROM queue_items WHERE state = 'waiting' AND pr = ?)", array(now(), $pr));
+      // A confirmed reading's pull request closed without a merge: it waits for the owner.
+      foreach (q("SELECT edit_id FROM edit_readings WHERE state = 'confirmed' AND why = '' AND pr = ?", array($pr))->fetchAll() as $rd) { readback_state((int) $rd['edit_id'], 'confirmed', 'gate'); q("UPDATE edits SET status = 'new' WHERE id = ? AND status = 'pr'", array((int) $rd['edit_id'])); }
       $res['held'] += q("UPDATE queue_items SET state = 'held', reason = 'pr-closed', decided = ? WHERE state = 'waiting' AND pr = ?", array(now(), $pr))->rowCount();
     }
   }
@@ -2567,7 +2764,8 @@ function queue_tell(): array {
   $res = array('sent' => 0, 'failed' => 0, 'off' => 0);
   $off = isset($CFG['queueReplies']) && $CFG['queueReplies'] === false;
   // An email from a person is answered in its own thread, from the site's address, by the mailbox script (mail_answer).
-  foreach (q("SELECT * FROM queue_items WHERE state = 'closed' AND told = 0 AND (email != '' OR substr(id, 1, 1) = 'm') AND outcome IN ('published', 'declined', 'duplicate', 'needs-info', 'no-change', 'answered') ORDER BY decided LIMIT " . QUEUE_TELL_A_RUN)->fetchAll() as $x) {
+  // A change the owner committed to main from Updates to approve (run "applied") waits until it has had time to publish.
+  foreach (q("SELECT * FROM queue_items WHERE state = 'closed' AND told = 0 AND (email != '' OR substr(id, 1, 1) = 'm') AND outcome IN ('published', 'declined', 'duplicate', 'needs-info', 'no-change', 'answered') AND NOT (run = 'applied' AND decided > ?) ORDER BY decided LIMIT " . QUEUE_TELL_A_RUN, array(now() - QUEUE_PUBLISH_WAIT))->fetchAll() as $x) {
     $mail = substr((string) $x['id'], 0, 1) === 'm';
     // A reviewer hears only when the review is on the site: a thank-you with the link. Nothing for the other answers.
     if (substr((string) $x['id'], 0, 1) === 'v' && $x['outcome'] !== 'published') { q('UPDATE queue_items SET told = -6 WHERE id = ?', array($x['id'])); continue; }
@@ -2647,7 +2845,8 @@ function queue_reply_parts(array $x): array {
   $again = $x['kind'] === 'proposal' ? $CFG['siteUrl'] . '/managers/' : $CFG['siteUrl'] . '/suggest/' . ($x['kind'] === 'update' && $known ? '?kind=correction&fix=' . rawurlencode($key) : ($x['kind'] === 'camp' ? '?kind=camp' : ''));
   $out = $x['outcome'] === 'no-change' ? 'duplicate' : (string) $x['outcome'];
   $lines = array(); $button = ''; $url = '';
-  if ($out === 'published' && (string) ($x['run'] ?? '') === 'listing-tools') {
+  // An edit from the listing tools, a reading the manager confirmed or the owner applied (step M1): the program's own word.
+  if ($out === 'published' && in_array((string) ($x['run'] ?? ''), array('listing-tools', 'read-back', 'applied'), true)) {
     /*EMAIL Your update is live (to a program manager who set its listing’s days, hours or price itself)*/
     $subject = t(__T("Your update is live on {site}: {what}"), $v);
     $head = t(__T("Your update is live"), $v);
@@ -3462,7 +3661,7 @@ function owner_summary(string $today, string $clock, bool $force = false): array
   $prs = ap_waiting($db, $mode); $held = needs_held($db, $mode);
   $waiting = needs_count($held, $prs);
   $parts = array();
-  foreach (array(array(count($prs), 'run pull request'), array(count($held['claims']), 'claim'), array(count($held['reviews']), 'review'), array(count($held['photos']), 'photo'), array(count($held['extras']), 'manager’s words or offer', 'managers’ words or offers'), array(count($held['premium']), 'premium sign-up'), array(count($held['payments']), 'payment that matches no listing', 'payments that match no listing'), array(count($held['queue']), 'item a run held', 'items a run held'), array(count($held['mail']), 'email from a person', 'emails from people')) as $x) if ($x[0]) $parts[] = sum_plural($x[0], $x[1], isset($x[2]) ? $x[2] : '');
+  foreach (array(array(count($prs), 'run pull request'), array(count($held['claims']), 'claim'), array(count($held['reviews']), 'review'), array(count($held['photos']), 'photo'), array(count($held['extras']), 'manager’s words or offer', 'managers’ words or offers'), array(count($held['premium']), 'premium sign-up'), array(count($held['payments']), 'payment that matches no listing', 'payments that match no listing'), array(count($held['updates']), 'manager’s update to apply', 'managers’ updates to apply'), array(count($held['queue']), 'item a run held', 'items a run held'), array(count($held['mail']), 'email from a person', 'emails from people')) as $x) if ($x[0]) $parts[] = sum_plural($x[0], $x[1], isset($x[2]) ? $x[2] : '');
   $lines = array();
   $lines[] = array($waiting ? t(__T("{n} things wait for your say: {list}."), $v + array('n' => $waiting, 'list' => implode(', ', $parts))) : t(__T("Nothing is waiting for you."), $v), $site . '/edit/needs/');
   if ($mode !== '') $lines[] = array(t(__T("The autopilot is {mode}."), $v + array('mode' => $mode)), '');
@@ -4382,6 +4581,7 @@ switch ($method . ' ' . $action) {
     // at once) come after the digest. The tests ask for them by name, so other tests' calls never send one.
     if ($test && in_array(str($in, 'summary_mode', 10), array('on', 'off'), true)) $GLOBALS['PAS_SUMMARY'] = str($in, 'summary_mode', 10);
     if ($test && in_array(str($in, 'test_fresh', 5), array('hold', 'wait'), true)) $GLOBALS['PAS_REVIEW_FRESH'] = str($in, 'test_fresh', 5);
+    if ($test && in_array(str($in, 'readback', 3), array('on', 'off'), true)) $GLOBALS['PAS_READBACK'] = str($in, 'readback', 3) === 'on';   // step M1, either way
     $nyNow = new DateTime('now', new DateTimeZone('America/New_York'));
     $off = $dry ? array() : array('queue' => queue_run($test && !empty($in['queue_force'])),
       'digest' => signup_digest($digestDay, (int) $nyNow->format('G'), $test && !empty($in['digest_force'])),
@@ -4468,18 +4668,66 @@ switch ($method . ' ' . $action) {
 
   // Is this a manager's own edit from its listing tools, still backed by a claim made with an address at the program's
   // own website, carrying these values? Asked by the autopilot gate (askTold in scripts/gate.mjs) about a manager-edit-
-  // pull request. Answers yes or no and nothing else: no names, no addresses.
+  // pull request. Answers yes or no and nothing else: no names, no addresses. Since step M1 it also answers for a
+  // written update the manager confirmed (a reading): the values must be the ones they confirmed (its sum), and the
+  // claim that confirmed it one at the program's own domain. A program or a camp.
   case 'GET told_check': {
     $id = isset($_GET['id']) && is_string($_GET['id']) && ctype_digit($_GET['id']) ? (int) $_GET['id'] : 0;
     $key = isset($_GET['listing']) && is_string($_GET['listing']) ? $_GET['listing'] : '';
     $sum = isset($_GET['sum']) && is_string($_GET['sum']) ? strtolower($_GET['sum']) : '';
     if (too_many('toldcheck:' . who(), 240, 3600)) fail('slow', 'Too many questions. Try again in an hour.', 429);
     note('toldcheck:' . who());
-    if ($id < 1 || !preg_match('/^p:[a-z0-9-]{1,80}$/', $key) || !preg_match('/^[0-9a-f]{64}$/', $sum)) fail('bad', 'That request was not understood.');
+    if ($id < 1 || !preg_match('/^[pc]:[a-z0-9-]{1,80}$/', $key) || !preg_match('/^[0-9a-f]{64}$/', $sum)) fail('bad', 'That request was not understood.');
     $e = row('SELECT e.listing, e.sum, e.kind, c.status, c.via, c.domain FROM edits e JOIN claims c ON c.id = e.claim_id WHERE e.id = ?', array($id));
-    if (!$e || $e['kind'] !== 'fields' || $e['listing'] !== $key) out(array('ok' => true, 'known' => false, 'match' => false, 'verified' => false));
     $l = listings();
+    $rd = $e && $e['kind'] !== 'fields' ? row("SELECT sum, yes_claim FROM edit_readings WHERE edit_id = ? AND state IN ('confirmed', 'live') AND why = '' AND pr > 0", array($id)) : null;
+    if ($rd && $e['listing'] === $key) {
+      $yc = row('SELECT status, via, domain FROM claims WHERE id = ?', array((int) $rd['yes_claim']));
+      out(array('ok' => true, 'known' => true, 'match' => (string) $rd['sum'] !== '' && hash_equals((string) $rd['sum'], $sum), 'verified' => $yc !== null && isset($l[$key]) && claim_by_domain($yc, $l[$key])));
+    }
+    if (!$e || $e['kind'] !== 'fields' || $e['listing'] !== $key) out(array('ok' => true, 'known' => false, 'match' => false, 'verified' => false));
     out(array('ok' => true, 'known' => true, 'match' => (string) $e['sum'] !== '' && hash_equals((string) $e['sum'], $sum), 'verified' => isset($l[$key]) && claim_by_domain($e, $l[$key])));
+  }
+
+  // ----- a manager's update, read back to them (step M1) -----
+  // The email's two links open the managers page, which shows the reading from its token and asks once more: nothing
+  // is done on opening a link. The answer comes back here, with the token, or signed in from the listing's tools (an
+  // account whose claim on that listing stands), as "yes" (That's right) or "no" (Not quite).
+  case 'GET readback_view': {
+    if (too_many('rbview:' . who(), 120, 3600)) fail('slow', 'Too many tries. Try again in an hour.', 429);
+    note('rbview:' . who());
+    $clock = (string) getenv('PAS_TEST_PUSH') !== '' && isset($_GET['test_now']) && ctype_digit((string) $_GET['test_now']) ? (int) $_GET['test_now'] : 0;   // the tests only: a later day
+    list($r, $why) = readback_check(isset($_GET['t']) && is_string($_GET['t']) ? $_GET['t'] : '', $clock);
+    if (!$r) fail('link', $why, 410);
+    out(array('ok' => true, 'reading' => readback_out($r), 'said' => $r['state'] === 'waiting' && $r['why'] === '' ? '' : 'This update has been answered already. Its state is in your listing’s tools.'));
+  }
+  case 'POST readback_answer': {
+    $a = str($in, 'a', 3);
+    if (!in_array($a, array('yes', 'no'), true)) fail('answer', 'Pick “That’s right” or “Not quite”.');
+    $t = str($in, 't', 80);
+    if ($t !== '') {
+      if (too_many('rbans:' . who(), 60, 3600)) fail('slow', 'Too many tries. Try again in an hour.', 429);
+      note('rbans:' . who());
+      list($r, $why) = readback_check($t, (string) getenv('PAS_TEST_PUSH') !== '' && isset($in['test_now']) && is_int($in['test_now']) ? $in['test_now'] : 0);
+      if (!$r) fail('link', $why, 410);
+      $claim = row('SELECT id, status, via, domain, listing FROM claims WHERE id = ?', array((int) $r['claim_id']));
+    } else {
+      $u = need_user();
+      $eid = isset($in['id']) && is_int($in['id']) ? $in['id'] : (int) str($in, 'id', 10);
+      $r = row('SELECT r.*, e.body, e.claim_id FROM edit_readings r JOIN edits e ON e.id = r.edit_id WHERE r.edit_id = ?', array($eid));
+      $claim = $r ? row("SELECT id, status, via, domain, listing FROM claims WHERE user_id = ? AND listing = ? AND status = 'ok'", array($u['id'], $r['listing'])) : null;
+      if (!$r || !$claim) fail('claim', 'You can answer this once your claim on the listing stands.', 403);
+    }
+    $answered = array('ok' => true, 'done' => true, 'said' => $r['state'] === 'waiting' || $r['state'] === 'confirmed' ? 'A person is checking this update now. We’ll email you when it’s live.' : 'This update has been answered already.');
+    if ($r['state'] !== 'waiting' || $r['why'] !== '') out($answered);
+    // One answer only, even from two taps at once (the email's link and the tools): the first takes it.
+    if (!q("UPDATE edit_readings SET why = 'answering' WHERE edit_id = ? AND state = 'waiting' AND why = ''", array((int) $r['edit_id']))->rowCount()) out(array('ok' => true, 'done' => true, 'said' => 'This update has been answered already.'));
+    if ($a === 'no') {
+      readback_fix($r);
+      out(array('ok' => true, 'fixed' => true, 'listing' => (string) $r['listing'], 'body' => (string) $r['body'], 'said' => 'Thanks. Nothing has changed on your listing. Your update is in the form below: fix what we got wrong and send it again.'));
+    }
+    $said = readback_confirm($r, $claim ?: array('id' => 0, 'status' => ''));
+    out(array('ok' => true, 'confirmed' => true, 'listing' => (string) $r['listing'], 'said' => $said));
   }
 
   // One waiting photo or logo, for a research run to look at (Phase 6): the queue carries a link signed with the host's
@@ -4974,10 +5222,12 @@ switch ($method . ' ' . $action) {
     if (too_many('edit:' . $u['id'], 6, 86400)) fail('slow', 'That’s a lot of changes for one day. Put the rest in one note tomorrow.', 429);
     note('edit:' . $u['id']);
     q('INSERT INTO edits (claim_id, listing, body, link, created) VALUES (?, ?, ?, ?, ?)', array($c['id'], $key, $body, $link, now()));
+    // An edit's id can be one a deleted edit had (its claim or account went): that one's queue item is no longer anyone's.
+    q('DELETE FROM queue_items WHERE id = ?', array('e' . db()->lastInsertId()));
     bump('edit_proposed');
     $l = listings();
     $name = isset($l[$key]) ? $l[$key]['n'] : $key;
-    tell_owner('Proposed change: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '” (' . $key . '), proposes:' . "\n\n" . $body . ($link !== '' ? "\n\nLink: " . $link : '') . "\n\nNothing on the site has changed. Mark it published or declined on the review page.", 'updates', 'manager-content');
+    tell_owner('Proposed change: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '” (' . $key . '), proposes:' . "\n\n" . $body . ($link !== '' ? "\n\nLink: " . $link : '') . "\n\nNothing on the site has changed. The queue run reads it into the listing's fields" . (readback_on() ? ' and the manager is emailed to confirm it. It comes to you only if they don’t confirm it in ' . readback_days() . ' days, or something is flagged.' : '. With reading back switched off, it then waits for you on Updates to approve, with Apply.'), 'updates', 'manager-content');
     out(array('ok' => true, 'claims' => my_claims($u['id'])));
   }
 
@@ -5035,6 +5285,7 @@ switch ($method . ' ' . $action) {
     $sayText = implode(' ', $says);
     q("INSERT INTO edits (claim_id, listing, body, link, status, created, kind, fields) VALUES (?, ?, ?, '', 'sending', ?, 'fields', ?)", array($c['id'], $key, $sayText, now(), json_encode($vals, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)));
     $eid = (int) db()->lastInsertId();
+    q('DELETE FROM queue_items WHERE id = ?', array('e' . $eid));   // a deleted edit's id, used again: its queue item is no longer anyone's
     $pr = 0; $sum = '';
     if (!$review && manager_fields_mode() === 'publish' && claim_by_domain($c, $l[$key])) list($pr, $sum) = lf_publish($eid, $key, $vals, $sayText);
     $name = $l[$key]['n'];

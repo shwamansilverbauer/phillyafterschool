@@ -48,10 +48,68 @@ what changed is sent (`listing_fields` in `src/server/groups-api.php`, at most 6
   except the values they set, and no one's name or address.
 - **From any other claim**, a price the text rules catch (other than a link or contact details, which are refused), or
   with `"managerFields": "review"` under `"groups"` in `site.config.json`: the edit goes to the private queue as a
-  proposal, like a free-text update, and the queue run records it as a `told` entry that waits for Josh. The same
-  happens if the pull request can't be made (no key on the host, GitHub refusing).
+  proposal, like a free-text update, and the queue run reads it into fields (below). The same happens if the pull
+  request can't be made (no key on the host, GitHub refusing).
 - The program's own word wins after that: the monthly check never changes a field a `told` entry covers, and asks the
   managers once after 120 days whether it still holds.
+
+### A written update, read back to the manager (step M1)
+
+"Send an update" is free text: four boxes (dates, cost, days and hours, anything else) and a link, kept in the `edits`
+table. It goes to the private queue as a proposal (`e<id>`). The queue run reads the provider's site first, as for any
+update: a change the site states goes into its own pull request with a quote. For the rest it writes a **reading**:
+each field the update covers, in the field's own shape, with the value the listing has and the value the update gives
+(`readings/<run>.json` in the ops repository; the shapes are under READINGS in [`runs/queue-run.md`](runs/queue-run.md)
+and `RB_FIELDS` in `src/server/readback.php`). It never adds to what the manager said. What no field holds (a question,
+a complaint, a new website) is left out, and the run answers the item "held" with the reason `unplaced`.
+
+- **What a reading may set.** On a program: `days`, `hours`, `pickupBy`, `cost`, `grades`, the `weekend` block's
+  `days`, `times`, `summary`, `term` and `cost`, `register.dates` (each with its `kind`), `register.url`,
+  `register.nextTerm` and `daysOff.dates`. On a camp (`data/camps.json`): `weeks`, `runs`, `skips`, `hours`,
+  `extended`, `cost`, `weekly`, `signup`, `dates`, `registerUrl` and `season`. Never a website, phone, email, address,
+  name or id: a record for one is kept aside and shown to Josh, and never written by Apply.
+- **The site's checks.** `push_run` reads each readings file once into the `edit_readings` table, and checks every
+  value the way the listing tools' values are checked (`rb_clean`): its shape, the text rules (`content_text_holds`; a
+  value they catch is left out), a sign-up link on the listing's own website or a host in `signupHosts`
+  (`scripts/gate.config.json`), and no sign-up date already gone. Nothing a manager wrote reaches the repository but
+  the values: the `told` entry's `says` is the confirmed values in the site's words ("Weekend term: Spring 2027: …"),
+  never the update's free text, which can hold a name or a phone number.
+- **The manager confirms.** With the switch `readBack` on (`/edit/switches/`), the manager who sent it gets one email
+  (`readback_mail`, "Read back: check how we read your update" on `/edit/emails/`): each field before and after, and
+  "That's right" and "Not quite". Both open `/managers/?rb=<token>&a=…`, which shows the reading and asks once more,
+  so a mail scanner opening a link changes nothing. The token is signed with the host's key over the reading's sum,
+  works once and for 7 days. The same reading, with the same two buttons, sits at the top of the listing's tools for
+  any of its managers. A reading that adds sign-up dates says that followers are emailed about them.
+  - **"That's right" from a claim at the program's own domain:** the site writes it through the listing tools' path
+    (`lf_publish`, data/programs.json or data/camps.json, a `manager-edit-` branch, a `told` entry with "how" "from its
+    update, confirmed"). The gate confirms it with `told_check`, which answers yes only for the values the manager
+    confirmed and a claim at the program's own domain, and the hourly merge publishes it. The manager gets "Your update
+    is live" once it is.
+  - **"That's right" from any other claim** (by code, or given by hand): it waits for Josh.
+  - **"Not quite":** the reading is closed (`fixed`), nothing changes, and the update form opens with the manager's own
+    lines in it to fix and send again.
+  - **No answer in `readBackDays`** (3, under `"groups"` in `site.config.json`): it waits for Josh.
+- **What waits for Josh**, on Updates to approve and as a block on Needs you: a reading not confirmed in time, one
+  confirmed from a claim not at the program's own domain, one with a part the run couldn't place, one the site's checks
+  caught, one that would change a website, phone or email, and, with `readBack` off, every reading. Each shows why,
+  the manager's lines and the reading as a table. **Apply** (Publish) writes the reading to the listing on main as one
+  commit, with a `told` entry ("from its update, applied on Updates to approve"), checking first that each field still
+  holds what the run read; **Edit then apply** (Publish) changes a value first, each checked the same way; **Decline**
+  (Decide) emails the manager, with a reason if one is typed; **I changed it myself** (Decide) asks first whether it's
+  on the site, because it emails the manager that it is. After Apply (or Push it live), the manager hears "Your update
+  is live" from the hourly job once the site has had time to publish, never before.
+- **Where each stands**, in the same words on Updates to approve and in the manager's "What you've sent"
+  (`rb_state_line`): waiting for the queue run (next at 2:35 pm, `queueRunTimes`), read and waiting for the manager,
+  confirmed and publishing, live, or waiting for Josh and why.
+- **Camps** carry `told` entries since this step, in the same shape as programs': the build checks them, `check.json`
+  lists them under "told" (with "camp"), and the camp run and the monthly check leave a camp's `told` fields alone.
+- **Switched off** (`readBack` false): no email and no buttons; the run still writes readings, and each waits for Josh
+  with Apply.
+
+**Made Institute's update of Dec 10** would be read as one change: the weekend `term` gains "Spring 2027: March 21 to
+June 6, with no class Easter Sunday (March 28) or Mother's Day (May 9)." Its winter dates, its $600 and its Sunday
+hours already match the listing, so the reading leaves them. The manager taps "That's right", and it publishes at the
+next hourly merge.
 
 ## Is there space
 

@@ -390,6 +390,54 @@ test('a program manager’s own edit: the gate passes it with no quote once the 
   includes(reasons(v), 'couldn’t confirm');
 });
 
+test('a manager’s written update they confirmed (step M1): the gate passes it with no quote on a program and on a camp once the site confirms it, and holds it unconfirmed or stretched past what a reading may set', async () => {
+  const g = await gate();
+  const crypto = await import('node:crypto');
+  const site = 'https://sunnyclub.example/';
+  const recs = (b, a, paths) => paths.map(k => ({ path: k, old: k.split('.').reduce((o, x) => (o == null ? undefined : o[x]), b) ?? null, new: k.split('.').reduce((o, x) => (o == null ? undefined : o[x]), a) ?? null, source: site, quote: '', read: TODAY, how: 'person' }));
+  const told = fields => ({ on: TODAY, by: 'program manager', how: 'from its update, confirmed', fields, says: 'Weekend term: Spring 2027: March 21 to June 6.' });
+  // A program: its weekend term and a sign-up link on its own site.
+  const before = { ...sunny(), weekend: { summary: 'Sunday art', days: ['sun'], term: 'Winter 2027: January 3 to March 14.' }, register: { how: 'online', url: 'https://sunnyclub.example/join' } };
+  const judgeProgram = async (after, paths, { verified = true, edit = 9 } = {}) => {
+    const rs = recs(before, after, paths);
+    siteTold.set(9, { listing: 'p:sunny-club', sum: crypto.createHash('sha256').update(g.toldLines(9, 'p:sunny-club', rs)).digest('hex'), verified }); g._reset();
+    const branch = 'manager-edit-sunny-club-9';
+    return g.judge({ before: world([before]), after: world([after]), changed: ['data/programs.json', `evidence/${branch}.json`], evidenceText: JSON.stringify({ run: branch, items: [{ item: 'e' + edit, kind: 'told', outcome: 'published', listing: 'p:sunny-club', edit, fields: rs }] }), branch, buildCheck: false });
+  };
+  const after = { ...before, weekend: { ...before.weekend, term: 'Winter 2027: January 3 to March 14. Spring 2027: March 21 to June 6.' }, told: [told(['weekend.term'])] };
+  let v = await judgeProgram(after, ['weekend.term', 'told']);
+  eq(v.verdict, 'publish', reasons(v));
+  v = await judgeProgram(after, ['weekend.term', 'told'], { verified: false });
+  includes(reasons(v), 'couldn’t confirm it came from the program’s own claim');
+  // Stretched to the website: not a field a reading sets.
+  const wider = { ...after, website: 'https://elsewhere.example/', told: [told(['weekend.term', 'website'])] };
+  v = await judgeProgram(wider, ['weekend.term', 'website', 'told']);
+  includes(reasons(v), 'couldn’t confirm');
+  // A told entry from the queue run (not the site): Josh reads it.
+  const byRun = { ...after, told: [{ ...told(['weekend.term']), how: 'proposed from its claim' }] };
+  v = await judgeProgram(byRun, ['weekend.term', 'told']);
+  includes(reasons(v), 'couldn’t confirm');
+  // A camp: its price, confirmed; the same answers.
+  const campB = { id: 'sunny-camp', name: 'Sunny Camp', what: 'Day camp', types: ['daycamp'], website: 'https://sunnyclub.example/camp', season: 2027, weeks: 'June 14 to August 20, 2027', hours: '9 am to 3 pm', cost: '$425 a week', weekly: 425, sources: [{ label: 'Camp', url: 'https://sunnyclub.example/camp' }], checked: TODAY, check: { url: 'https://sunnyclub.example/camp', how: 'fetch', look: 'x' } };
+  const campA = { ...campB, cost: '$450 a week', weekly: 450, told: [told(['cost', 'weekly'])] };
+  const judgeCamp = async (a, paths, verified = true) => {
+    const rs = recs(campB, a, paths);
+    siteTold.set(11, { listing: 'c:sunny-camp', sum: crypto.createHash('sha256').update(g.toldLines(11, 'c:sunny-camp', rs)).digest('hex'), verified }); g._reset();
+    const branch = 'manager-edit-sunny-camp-11';
+    const w = c => ({ ...world([sunny()]), 'data/camps.json': { camps: [c] } });
+    return g.judge({ before: w(campB), after: w(a), changed: ['data/camps.json', `evidence/${branch}.json`], evidenceText: JSON.stringify({ run: branch, items: [{ item: 'e11', kind: 'told', outcome: 'published', listing: 'c:sunny-camp', edit: 11, fields: rs }] }), branch, buildCheck: false });
+  };
+  v = await judgeCamp(campA, ['cost', 'weekly', 'told']);
+  eq(v.verdict, 'publish', reasons(v));
+  v = await judgeCamp(campA, ['cost', 'weekly', 'told'], false);
+  includes(reasons(v), 'couldn’t confirm');
+  // A camp's "told" overwritten by a run: held, as on a program.
+  const overwritten = { ...campA, cost: '$500 a week', told: campA.told };
+  const g2 = await gate(); g2._reset();
+  v = await g2.judge({ before: { ...world([sunny()]), 'data/camps.json': { camps: [campA] } }, after: { ...world([sunny()]), 'data/camps.json': { camps: [overwritten] } }, changed: ['data/camps.json', 'evidence/camps-2026-12-12.json'], evidenceText: JSON.stringify({ run: 'camps-2026-12-12', items: [{ item: 'camp:sunny-camp', kind: 'update', listing: 'c:sunny-camp', outcome: 'published', fields: [{ path: 'cost', old: '$450 a week', new: '$500 a week', source: 'https://sunnyclub.example/camp', quote: '$500 a week', read: TODAY, how: 'fetch' }] }] }), branch: 'camps-2026-12-12', buildCheck: false });
+  includes(reasons(v), 'which the program itself told us');
+});
+
 test('a thin listing: “Not posted yet” and notPosted need no quote, and any other words with no quote are still held', async () => {
   const thin = p => ({ ...p, hours: 'Not posted yet; ask the program', cost: 'Not posted yet', notPosted: ['hours', 'cost'] });
   const recs = [field('hours', '3:00 to 6:00 pm', 'Not posted yet; ask the program', ''), field('cost', '$200 a month', 'Not posted yet', ''), field('notPosted', null, ['hours', 'cost'], '')];

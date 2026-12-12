@@ -160,13 +160,23 @@ These are the only parts of the site that store anything about a child on the se
   **Push it live**: one commit to `data/programs.json` on `main` through the GitHub key, as the switches page commits,
   so the site builds, tests and publishes it in about ten minutes. The change carries a `told` entry ("how": "proposed
   from its claim, pushed live from the claims page") naming the fields, so no run puts the website's older words back;
-  the update is marked done with each field before and after (`edits.pushed`), and the manager gets "Your change is
-  published". Each value is checked the way the build checks it (hours and cost not empty, an https sign-up link, a
+  the update is marked done with each field before and after (`edits.pushed`), and the manager gets "Your update is
+  live" from the hourly job once the site has had time to publish it (never before; step M1). Each value is checked the way the build checks it (hours and cost not empty, an https sign-up link, a
   real day and a label on each date, a new date not already past, Saturday or Sunday for weekend classes, a time only
   for a ticked day), so a push can't leave `main` unable to build; a field `main` has changed since the page was drawn
-  is refused rather than written over. Camps aren't pushed from here yet (they have no `told` entries; step M2).
-  "Already on the site" settles one handled another way and tells the manager it's live. Updates settled in the last
-  90 days stay listed under the waiting ones, with what changed.
+  is refused rather than written over. Push it live shows only for an update the queue run hasn't read into fields yet.
+  Updates settled in the last 90 days stay listed under the waiting ones, with what changed.
+- **A written update read back to the manager** (step M1, `src/server/readback.php`, pasted into the API, Updates to
+  approve and Needs you). The queue run reads each update into the listing's own fields (a reading), the manager is
+  emailed to confirm it, and a "That's right" from a claim at the program's own domain publishes through the listing
+  tools' path with nothing from Josh. Each update on Updates to approve says where it stands, in the same words as the
+  manager's "What you've sent": "Waiting for the queue run (next at 2:35 pm)", "Read, waiting for the manager to
+  confirm", "Confirmed, publishing at the next hourly merge (#…)", "Live since …", or "Waiting for you: …" with the
+  reason. One waiting for Josh shows the manager's lines and the reading as a table, with **Apply** and **Edit then
+  apply** (Publish: one commit to `data/programs.json` or `data/camps.json` on `main`), **Decline** with a reason and
+  **I changed it myself** (Decide; it asks first, because it emails the manager that it's live). "Mark published" is
+  gone. Someone with Listings and not Decide sees each update's state, with no reading, names or buttons. The whole
+  path is "A written update, read back to the manager" in `docs/program-managers.md`.
   `/managers/` opens on a search of every listing, which works signed out; picking one asks for a sign-in at that
   listing's address. The home page's "Program managers" box links there, `?q=` prefills the search, and a
   listing's "Claim this listing" link lands there with the listing picked (`?l=`). "Continue with Google" works for

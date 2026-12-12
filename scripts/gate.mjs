@@ -426,7 +426,7 @@ export async function judge({ before, after, changed, evidenceText, branch, test
     if (missing.length > 8) it.held.push(`And ${missing.length - 8} more changes with no evidence.`);
     // A program manager's own edit from its listing tools (a claim made with an address at the program's own website):
     // the site confirms it, and then it needs no quote (see "What the gate checks", manager edits).
-    if (type === 'p' && b && list.some(x => x.kind === 'told')) it.toldOk = await toldConfirmed(list, key, b, a);
+    if ((type === 'p' || type === 'c') && b && list.some(x => x.kind === 'told')) it.toldOk = await toldConfirmed(list, key, b, a, type);
     if (list.some(x => x.kind === 'told') && !it.toldOk) it.held.push('It writes in what the program told us, and the site couldn’t confirm it came from the program’s own claim, so Josh reads it.');
 
     // Each record: an allowed source, a page that can be read, the quote on it.
@@ -519,7 +519,7 @@ async function holdRules(it, { type, b, a, groups, after, before, schoolsAfter, 
   const schoolNames = id => { const s = schoolsAfter.find(x => x.id === id) || (before['data/schools.json'] || []).find(x => x.id === id); return s ? [s.name, s.shortName, ...(s.aliases || [])].filter(Boolean) : [id]; };
 
   // What the program told us wins over its site; a question for its managers waits until claims can be told apart.
-  if (type === 'p' && b && !toldOk) {   // a confirmed manager edit is the program updating its own word
+  if ((type === 'p' || type === 'c') && b && !toldOk) {   // a confirmed manager edit is the program updating its own word (a camp's since step M1)
     const told = (b.told || []).flatMap(t => (t.fields || []).map(f => ({ f, on: t.on })));
     for (const c of flat) {
       if (c.path.startsWith('told') || c.path.startsWith('asks')) continue;
@@ -749,14 +749,27 @@ export function reviewTextReasons(t) {
 // a "told" entry and an evidence item of kind "told" naming the site's edit id. The gate asks the site (told_check)
 // whether that edit is real, still backed by a claim made that way, and carries these very values. Only then does the
 // listing need no quote. Everything in the listing must come from such edits, and only these fields may change.
-const TOLD_PATHS = ['days', 'hours', 'pickupBy', 'cost', 'grades', 'gradeNote', 'schools', 'told', 'notPosted'];
-// The values the edit sets, one per line, the way the site words them (told_sum in src/server/groups-api.php).
+// Since step M1 the same holds for a manager's written update that the queue run read into fields and the manager
+// confirmed ("how": "from its update, confirmed"), on a program or a camp, with the fields a reading may set
+// (RB_FIELDS in src/server/readback.php).
+const TOLD_PATHS = {
+  p: ['days', 'hours', 'pickupBy', 'cost', 'grades', 'gradeNote', 'schools', 'told', 'notPosted',
+    'weekend.days', 'weekend.times', 'weekend.summary', 'weekend.term', 'weekend.cost', 'register.dates', 'register.url', 'register.nextTerm', 'daysOff.dates'],
+  c: ['weeks', 'runs', 'skips', 'hours', 'extended', 'cost', 'weekly', 'signup', 'dates', 'registerUrl', 'season', 'told'],
+};
+const TOLD_HOWS = ['from its listing tools', 'from its update, confirmed'];
+const TOLD_TOOLS = ['days', 'hours', 'pickupBy', 'cost', 'grades', 'gradeNote', 'schools', 'told', 'notPosted'];
+// One way of writing a value, the same as rb_canon in src/server/readback.php: object keys sorted, "posted" left out.
+const canonV = v => Array.isArray(v) ? '[' + v.map(canonV).join(',') + ']' : isObj(v) ? '{' + Object.keys(v).filter(k => k !== 'posted').sort().map(k => JSON.stringify(k) + ':' + canonV(v[k])).join(',') + '}' : JSON.stringify(v ?? null);
+// The values the edit sets, one per line, the way the site words them (told_sum in src/server/groups-api.php,
+// rb_sum_lines in src/server/readback.php): the listing tools' fields, then a line for each other path it sets.
 function toldLines(edit, key, recs) {
   const v = p => { const r = recs.find(x => x.path === p); return r ? r.new : undefined; };
   const sch = recs.find(x => x.path === 'schools');
   const pick = sch && isObj(sch.new) ? Object.keys(sch.new).filter(id => isObj(sch.new[id]) && sch.new[id].relation === 'pickup' && !(isObj(sch.old) && isObj(sch.old[id]) && sch.old[id].relation === 'pickup')).sort() : [];
   const str = x => x === undefined || x === null ? '' : Array.isArray(x) ? x.join(',') : String(x);
-  return [String(edit), key, str(v('days')), str(v('hours')), str(v('pickupBy')), str(v('cost')), str(v('grades')), pick.join(',')].join('\n');
+  const more = recs.filter(x => !TOLD_TOOLS.includes(x.path)).map(x => [x.path, x.path + '\t' + canonV(x.new)]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map(x => x[1]);
+  return [String(edit), key, str(v('days')), str(v('hours')), str(v('pickupBy')), str(v('cost')), str(v('grades')), pick.join(','), ...more].join('\n');
 }
 const toldAsked = new Map();
 async function askTold(edit, key, sum) {
@@ -772,11 +785,11 @@ async function askTold(edit, key, sum) {
   })());
   return toldAsked.get(k);
 }
-async function toldConfirmed(list, key, b, a) {
+async function toldConfirmed(list, key, b, a, type = 'p') {
   if (!list.length || !list.every(x => x.kind === 'told' && x.edit)) return false;
   const edits = [...new Set(list.map(x => x.edit))];
   if (edits.length !== 1) return false;
-  if (!list.every(x => TOLD_PATHS.includes(x.path) && sameish(x.old, at(b, x.path)) && sameish(x.new, at(a, x.path)))) return false;
+  if (!list.every(x => (TOLD_PATHS[type] || []).includes(x.path) && sameish(x.old, at(b, x.path)) && sameish(x.new, at(a, x.path)))) return false;
   // Schools: only links added as pickup, or a nearby link turned into pickup. Nothing taken away.
   const sch = list.find(x => x.path === 'schools');
   if (sch) {
@@ -794,7 +807,7 @@ async function toldConfirmed(list, key, b, a) {
   const was = Array.isArray(tr.old) ? tr.old : [], now = Array.isArray(tr.new) ? tr.new : [];
   if (now.length !== was.length + 1 || !was.every((t, i) => same(t, now[i]))) return false;
   const t = now[now.length - 1];
-  if (!isObj(t) || t.by !== 'program manager' || t.how !== 'from its listing tools') return false;
+  if (!isObj(t) || t.by !== 'program manager' || !TOLD_HOWS.includes(t.how)) return false;
   const sum = crypto.createHash('sha256').update(toldLines(edits[0], key, list)).digest('hex');
   const site = await askTold(edits[0], key, sum);
   return !!(site && site.known && site.match && site.verified);

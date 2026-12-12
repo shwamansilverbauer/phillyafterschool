@@ -32,6 +32,10 @@ const SWITCHES = [
     on: 'The /sponsored/ page, linked from the menu bar and the footer: a labeled tile for each premium listing (paid through Stripe or made premium by hand; not a free program’s no-charge premium), in a new order on every visit. Camps from January 1 to April 30, after-school programs the rest of the year. Each premium listing’s tools get a Sponsored tile tab: its line, its tile, and how often it was seen and opened. Nothing paid shows anywhere else.',
     off: 'No page, no menu or footer link, and no tab. Premium is the same either way.',
     cost: 'Nothing.' },
+  { id: 'readBack', key: 'readBack', name: 'Reading a manager’s update back to them', part: 'Step M1',
+    on: 'When the queue run has read a manager’s written update into the listing’s fields, the manager is emailed to check it, with “That’s right” and “Not quite” (and the same two buttons at the top of their listing tools). “That’s right” from a claim at the program’s own domain puts it on the listing at the next hourly merge with nothing from you. An update nobody confirms in a few days, from any other claim, or with anything flagged comes to you on Updates to approve, with Apply.',
+    off: 'No email to the manager and no buttons in their tools. The run still reads each update into fields, and every reading waits for you on Updates to approve, with Apply.',
+    cost: 'Nothing new: one email through Postmark for each update a manager sends.' },
   { id: 'signupDates', key: 'signupDates', name: 'The sign-up calendar', part: 'Phase 14, Part 2',
     on: 'The /sign-up-dates/ page with every date ahead (starting from a parent’s school, with “On my plans”), the kind beside each date on listings, and the date emails worded by kind (“Tomorrow: last day for the early price at …”).',
     off: 'No page and no link to it, no label beside a date, and the emails read as they did before. The kinds stay in the data.',
@@ -365,8 +369,10 @@ function checkList() {
     // What programs told us themselves: those fields are the program's word, and a check never changes them from the site.
     // "stale" means it is older than TOLD_DAYS with nothing newer covering the same fields: the morning job asks the
     // program's managers to confirm it; a listing with no manager is for the owner to ask.
-    told: programs.filter(p => p.told).flatMap(p => p.told.map(t => ({ program: p.id, name: fullName(p), on: t.on, by: t.by, how: t.how, fields: t.fields, says: t.says, daysAgo: daysSince(t.on), stale: staleTold(p).includes(t) })))
-      .sort((a, b) => a.on.localeCompare(b.on) || a.program.localeCompare(b.program)),
+    // Camps have them too since step M1 (a manager's confirmed update): "camp" in place of "program".
+    told: [...programs.filter(p => p.told).flatMap(p => p.told.map(t => ({ program: p.id, name: fullName(p), on: t.on, by: t.by, how: t.how, fields: t.fields, says: t.says, daysAgo: daysSince(t.on), stale: staleTold(p).includes(t) }))),
+      ...summerCamps.filter(c => c.told).flatMap(c => c.told.map(t => ({ camp: c.id, name: c.name, on: t.on, by: t.by, how: t.how, fields: t.fields, says: t.says, daysAgo: daysSince(t.on), stale: staleTold(c).includes(t) })))]
+      .sort((a, b) => a.on.localeCompare(b.on) || (a.program || a.camp).localeCompare(b.program || b.camp)),
     // Open questions for programs' managers, each emailed once by the morning job to whoever holds the listing.
     asks: programs.filter(p => asksFor(p).length).map(p => ({ program: p.id, name: fullName(p), asks: asksFor(p) })),
     // Summer camps: the camps still showing an older summer come first, then the oldest checks. "todo" is the camps not read yet.
@@ -558,6 +564,20 @@ const MAKER_KINDS = { school: 'Independent and Quaker schools', nature: 'Nature 
     if (Array.isArray(c.dates)) for (const d of c.dates) if (d && kindError(d, at)) errors.push(kindError(d, at));
     if (c.updates !== undefined && (!Array.isArray(c.updates) || c.updates.some(u => !/^\d{4}-\d{2}-\d{2}$/.test(u?.date || '') || typeof u.text !== 'string' || !u.text.trim() || u.text.length > 300))) errors.push(`${at}: each updates entry needs a date (YYYY-MM-DD) and a text of up to 300 characters`);
     if (!c.check || !isUrl(c.check.url) || !['fetch', 'browser', 'person'].includes(c.check.how) || !c.check.look) errors.push(`${at}: check needs url, how (fetch, browser or person) and look: the quickest way to read this camp again`);
+    // What the camp itself told us (step M1: a manager's confirmed update), in the same shape as a program's "told":
+    // the fields it covers are the camp's word, and the camp run and the monthly check leave them alone.
+    if (c.told !== undefined) {
+      if (!Array.isArray(c.told) || !c.told.length) errors.push(`${at}: told must be a list`);
+      else for (const t of c.told) {
+        if (!t || !/^\d{4}-\d{2}-\d{2}$/.test(t.on || '')) errors.push(`${at}: each told entry needs "on", the date (YYYY-MM-DD)`);
+        if (!['program manager', 'provider', 'school'].includes(t?.by)) errors.push(`${at}: a told entry's "by" must be program manager, provider or school`);
+        if (typeof t?.how !== 'string' || !t.how.trim()) errors.push(`${at}: a told entry needs "how" (from its update, confirmed, …)`);
+        if (!Array.isArray(t?.fields) || !t.fields.length || t.fields.some(f => typeof f !== 'string' || !f.trim())) errors.push(`${at}: a told entry needs "fields", the fields it covers`);
+        if (typeof t?.says !== 'string' || !t.says.trim()) errors.push(`${at}: a told entry needs "says", what was said, in a sentence`);
+      }
+    }
+    if (c.runs !== undefined && (!Array.isArray(c.runs) || c.runs.some(r => !Array.isArray(r) || r.length !== 2 || r.some(d => !/^\d{4}-\d{2}-\d{2}$/.test(d)) || r[0] > r[1]))) errors.push(`${at}: "runs" is a list of [first day, last day] pairs (YYYY-MM-DD)`);
+    if (c.skips !== undefined && (!Array.isArray(c.skips) || c.skips.some(d => !/^\d{4}-\d{2}-\d{2}$/.test(d)))) errors.push(`${at}: "skips" is a list of days (YYYY-MM-DD), one in each week the camp doesn't run`);
     // Grades for the shared grade picker, worked out from ages: pre-K is 3 and 4, kindergarten 5, 1st grade 6, and so on.
     const lo = c.ageMin ?? null, hi = c.ageMax ?? null;
     c._grades = lo === null && hi === null ? null : GRADES.filter(g => { const a = g === 'PK' ? 4 : g === 'K' ? 5 : Number(g) + 5; return (lo === null || a >= Math.floor(lo)) && (hi === null || a <= hi); });
@@ -4672,20 +4692,11 @@ function editClaimsPhp(part = 'claims') {
   <p class="hint" id="claims-read-only">Your account sees ${UPD ? 'what managers sent and what is waiting' : 'which listings are claimed and what is waiting'}, with no buttons. Who sent each one, and deciding it, are for someone who can decide.</p>
 <?php } ?>
 ${UPD ? `
-  <h2>Changes program managers have proposed (<?php echo count($edits); ?> new)</h2>
-  <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } elseif ($push) { ?><p class="hint">Under each update is the listing as it is on the site. Change what the update asks for and press <b>Push it live</b>: one commit, on the site in about ten minutes once the build and its tests pass. The change is marked as the program’s own word, so no run puts the website’s older words back, and the manager is told. The queue run also reads each update once a day; one it settles leaves this list by itself.</p><?php } elseif ($decide) { ?><p class="hint">Nothing here has changed the site yet. Pushing one live needs Publish. Once it’s on the site another way, use “Already on the site”.</p><?php } ?>
-  <?php foreach ($edits as $x) { ?><div class="panel">
-    <h3>${e('$name($x["listing"])')} <span class="hint">${e('$x["listing"]')}</span></h3>
-    <?php if ($decide) { ?><p class="hint">From ${e('$x["first"] . " " . $x["last"]')} &lt;${e('$x["email"]')}&gt;, ${e('$day($x["created"])')}</p>
-    <pre class="edit-ask">${e('$x["body"]')}<?php if ($x["link"] !== '') { ?>
-
-Link: ${e('$x["link"]')}<?php } ?></pre>
-    <?php $fv = isset($forms[(int) $x['id']]) ? $forms[(int) $x['id']] : null; if (is_array($fv)) { echo cp_form_html($x['id'], $fv, $csrf); } elseif ($fv === 'camp') { ?><p class="hint">Camps can’t be pushed from here yet (they come with step M2). Change it another way, then use “Already on the site”.</p><?php } elseif ($fv === 'unread') { ?><p class="hint">The listing couldn’t be read from GitHub just now, so there’s no form to push it. Reload in a minute.</p><?php } elseif ($fv === 'missing') { ?><p class="hint">This listing isn’t in data/programs.json on main (a hidden test listing, say), so it can’t be pushed from here.</p><?php } elseif ($push) { ?><p class="hint">There’s no form to push it: the GitHub key file isn’t on the server.</p><?php } ?>
-    <p class="hint">Handled it another way? “Already on the site” tells the manager it’s live, so use it only once it is.</p>
-    ${form('$x["id"]', act('edit_done', 'Already on the site') + act('edit_no', 'Decline'))}<?php } else { ?><p class="hint">A change to the listing, sent ${e('$day($x["created"])')}. Waiting for a decision.</p><?php } ?>
-  </div><?php } ?>
-  <?php if ($handled) { ?><h2>Updates handled in the last 90 days (<?php echo count($handled); ?>)</h2>
-  <?php foreach ($handled as $x) echo cp_handled_html($x, $name($x['listing']), $day($x['decided']), $decide); ?><?php } ?>
+  <h2 id="updates">Changes program managers have proposed (<?php echo count($edits); ?> waiting)</h2>
+  <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } elseif ($decide) { ?><p class="hint"><?php echo $RB_ON ? 'The queue run reads each update into the listing’s fields, and the manager is emailed to check it. One they confirm from a claim at the program’s own domain goes on the listing at the next hourly merge with nothing from you. What waits for you says why: Apply it, change it first, or decline it.' : 'The queue run reads each update into the listing’s fields. Reading it back to the manager is switched off (Switches), so each reading waits for you: Apply it, change it first, or decline it.'; ?></p><?php } ?>
+  <?php foreach ($edits as $x) { $eid = (int) $x['id']; echo cp_update_html($x, array('decide' => $decide, 'push' => $push, 'csrf' => $csrf, 'page' => $pageN, 'name' => $name($x['listing']), 'day' => $day($x['created']), 'reading' => isset($readings[$eid]) ? $readings[$eid] : null, 'form' => isset($forms[$eid]) ? $forms[$eid] : ($push && !$ready ? 'nokey' : null), 'stuck' => isset($qitems['e' . $eid]) && $qitems['e' . $eid]['state'] === 'held', 'state' => rb_state_line($x, isset($readings[$eid]) ? $readings[$eid] : null, isset($qitems['e' . $eid]) ? $qitems['e' . $eid] : null, 'team', $RB))); } ?>
+  <?php if ($handled) { ?><h2>Handled in the last 90 days (<?php echo count($handled); ?>)</h2>
+  <?php foreach ($handled as $x) { $eid = (int) $x['id']; $rd = isset($readings[$eid]) ? $readings[$eid] : null; echo cp_handled_html($x, $name($x['listing']), $day($x['decided']), $decide, $rd ? rb_state_line($x, $rd, isset($qitems['e' . $eid]) ? $qitems['e' . $eid] : null, 'team', $RB) : '', $rd); } ?><?php } ?>
 
   <h2>Photos waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($photosNew); ?>)</h2>
   <?php if (!$photosNew) { ?><p class="hint">None waiting. A photo shows on a listing only once it’s published: here, or by the autopilot when it’s on and a run has passed it.</p><?php } ?>
@@ -4788,8 +4799,17 @@ $decide = edit_can('decide');
 $push = edit_can('publish');
 $REPO = ${JSON.stringify(/^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '')};
 ${fs.readFileSync(path.join(ROOT, 'src/server/gh.php'), 'utf8')}
+${readbackPhp()}
 ${fs.readFileSync(path.join(ROOT, 'src/server/claims-push.php'), 'utf8')}
 $ready = gh_ready();
+// Step M1: reading a manager's update back to them (the switch), how long a reading waits for their yes, when the queue
+// run reads the queue, the sign-up services a sign-up link may be on, and whether the private queue is there to send
+// "Your update is live" once a change applied here has published.
+$RB_ON = ${READ_BACK.readBack ? 'true' : 'false'};
+$RB = array('days' => ${READ_BACK.readBackDays}, 'runs' => ${JSON.stringify(READ_BACK.queueRunTimes).replace(/"/g, "'").replace(/^\[/, 'array(').replace(/\]$/, ')')}, 'now' => time(), 'wait' => 1200);
+$RB_HOSTS = json_decode('${JSON.stringify(READ_BACK.signupHosts)}', true);
+$RB_DOMAINS = json_decode('${JSON.stringify(Object.fromEntries(Object.entries(claimListings()).map(([k, v]) => [k, v.d || '']))).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}', true);
+$OPS_ON = ${OPS_REPO ? 'true' : 'false'};
 $SITE = ${JSON.stringify(cfg.siteName)};
 $SITE_URL = ${JSON.stringify(cfg.siteUrl)};
 $FROM = ${JSON.stringify(cfg.contactEmail)};
@@ -4803,6 +4823,7 @@ $pinText = function ($x) { if ($x['kind'] === 'social') { $v = json_decode($x['b
   if ($x['kind'] === 'posts') { $v = json_decode($x['body'], true); return is_array($v) ? implode("\n", $v) : $x['body']; }
   if ($x['kind'] !== 'pin') return $x['body']; $p = json_decode($x['body'], true); if (!is_array($p)) return $x['body']; $cols = array('red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'violet', 'pink', 'gray'); return 'Name: ' . $p['n'] . "\nColor: " . (isset($cols[(int) $p['c']]) ? $cols[(int) $p['c']] : '?') . "\nPicture: " . $p['i']; };
 $csrf = hash_hmac('sha256', 'claims-form', edit_key());
+$me = ($acct = edit_account()) ? (string) $acct['email'] : (string) edit_admin();   // who applied or declined an update (step M1)
 $said = isset($_GET['said']) && is_string($_GET['said']) ? substr($_GET['said'], 0, 600) : '';
 // The claimed listings (Claims) and the premium ones (Premium listings), a page at a time: ${CLAIMS_PER_PAGE} to a page, newest
 // first. A button pressed on a page comes back to it.
@@ -4827,7 +4848,7 @@ function cl_pager($at, $pages, $count, $per, $anchor, $label, $tail) {
 }
 $file = dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
 $have = is_file($file);
-$handled = array(); $forms = array();
+$handled = array(); $forms = array(); $readings = array(); $qitems = array();
 $pending = array(); $claims = array(); $declined = array(); $edits = array(); $photosNew = array(); $photosLive = array(); $extrasNew = array(); $extrasLive = array(); $premium = array(); $asks = array(); $paid = array(); $tiles = array();
 $PREMIUM = ${JSON.stringify(GROUPS.premium)};
 $ALWAYS = array(${testListings.filter(p => p.premium === true).map(p => JSON.stringify('p:' + p.id)).join(', ')});   // test listings that are premium without a payment
@@ -4913,14 +4934,57 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $msg = $to === 'ok' ? 'Approved, and they’ve been told.' : 'Done, and they’ve been told.';
     }
   } elseif ($ok && in_array($do, array('edit_done', 'edit_no'), true)) {
-    $st = $db->prepare('SELECT e.id, e.listing, u.email, u.first FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
-    if ($x) {
+    // "I changed it myself" (it is on the site already: the box says so, and the manager is told it is) and Decline,
+    // with the reason in the email. Each settles the update, and its reading if the queue run made one (step M1).
+    $st = $db->prepare('SELECT e.id, e.listing, e.status, u.email, u.first FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
+    $whyText = trim(preg_replace('/[\\x00-\\x1F\\x7F]+/u', ' ', isset($_POST['why_text']) && is_string($_POST['why_text']) ? mb_substr($_POST['why_text'], 0, 300) : '') ?? '');
+    if (!$x) $msg = 'That update isn’t here any more.';
+    elseif (!in_array($x['status'], array('new', 'pr'), true)) $msg = 'That update was already settled.';
+    elseif ($do === 'edit_done' && empty($_POST['sure'])) $msg = 'Is it on the site now? “I changed it myself” emails the manager that it is, so tick the box first, once it is.';
+    else {
       $db->prepare('UPDATE edits SET status = ?, decided = ? WHERE id = ?')->execute(array($do === 'edit_done' ? 'done' : 'declined', time(), $id));
+      cp_reading_state($db, $id, $do === 'edit_done' ? 'live' : 'declined', $me);
+      try { $db->prepare("UPDATE queue_items SET state = 'closed', outcome = ?, told = -2, decided = ? WHERE id = ? AND told <= 0")->execute(array($do === 'edit_done' ? 'published' : 'declined', time(), 'e' . $id)); } catch (Exception $e) { /* no queue yet */ }
       $n = $name($x['listing']);
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM);
       if ($do === 'edit_done') tell($x['email'], $fill(${W.done.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.done.line}, $vv) . "\\n" . $SITE_URL . '/managers/')));
-      else tell($x['email'], $fill(${W.notMade.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.notMade.line}, $vv), $fill(${W.notMade.again}, $vv))));
-      $msg = $do === 'edit_done' ? 'Marked done, and they’ve been told it’s on the site.' : 'Declined, and they’ve been told.';
+      else tell($x['email'], $fill(${W.notMade.subject}, $vv), $paras(array($fill(${W.hi}, $vv), trim($fill(${W.notMade.line}, $vv) . ' ' . $whyText), $fill(${W.notMade.again}, $vv))));
+      $msg = $do === 'edit_done' ? 'Marked as on the site, and they’ve been told it is.' : 'Declined, and they’ve been told' . ($whyText !== '' ? ', with your reason' : '') . '.';
+    }
+  }
+  // Apply a reading (step M1): the values the queue run read from the update, written to the listing on main as one
+  // commit; Edit then apply: the same with the values from the form. Checked here whatever the page showed: Publish, an
+  // update still waiting with a reading, the key, each value's shape.
+  if ($ok && in_array($do, array('rb_apply', 'rb_edit_apply'), true)) {
+    $st = $db->prepare('SELECT e.id, e.listing, e.status, e.body, u.email, u.first FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
+    $r = null; try { $rq = $db->prepare('SELECT * FROM edit_readings WHERE edit_id = ?'); $rq->execute(array($id)); $r = $rq->fetch() ?: null; } catch (Exception $e) { $r = null; }
+    $recs = $r ? (json_decode((string) $r['records'], true) ?: array()) : array();
+    if (!$push) $msg = 'Applying an update is a commit to the site, which needs Publish. Only an owner has it for now.';
+    elseif (!$x || !$r) $msg = 'That update has no reading to apply.';
+    elseif ($x['status'] !== 'new' || !in_array($r['state'], array('waiting', 'confirmed'), true)) $msg = 'That update was already settled.';
+    elseif (!$recs) $msg = 'The run couldn’t put any of that update in a field, so there’s nothing to apply. Change the listing another way, then use “I changed it myself”.';
+    elseif (!$ready) $msg = 'GitHub can’t be reached from here: the key file isn’t on the server.';
+    elseif (!gh_allowed('claims-write', 20)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
+    else {
+      $was = array(); $set = array(); foreach ($recs as $rr) { $was[$rr['path']] = $rr['old']; $set[$rr['path']] = $rr['new']; }
+      $bad = '';
+      if ($do === 'rb_edit_apply') list($set, $bad) = cp_reading_post($x['listing'], $r, isset($_POST['f']) ? $_POST['f'] : array(), array('today' => cp_today(), 'domain' => isset($RB_DOMAINS[$x['listing']]) ? $RB_DOMAINS[$x['listing']] : '', 'hosts' => $RB_HOSTS));
+      if ($bad !== '') $msg = $bad;
+      else {
+        $n = $name($x['listing']);
+        // The told entry's words: the values in plain words, as the listing tools and a manager's yes write them (never
+        // the update's free text, which can hold a name or a phone number).
+        $says = implode(' ', array_map(function ($k) use ($set) { return rb_label($k) . ': ' . rtrim(rb_say($k, $set[$k]), '.') . '.'; }, array_keys($set)));
+        list($rows, $commit, $bad) = cp_commit_reading($x['listing'], $n, $set, $was, mb_substr($says, 0, 1200));
+        if ($bad !== '') $msg = $bad;
+        else {
+          $db->prepare("UPDATE edits SET status = 'done', decided = ?, pushed = ? WHERE id = ?")->execute(array(time(), json_encode(array('commit' => $commit, 'fields' => $rows), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $id));
+          cp_reading_state($db, $id, 'applied', $me);
+          $later = $OPS_ON && cp_tell_later($db, $id, $x['email'], $x['listing'], $n);
+          if (!$later) { $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM); tell($x['email'], $fill(${W.done.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.done.line}, $vv) . "\\n" . $SITE_URL . '/managers/'))); }
+          $msg = 'Applied (commit ' . $commit . '): ' . implode(', ', array_map(function ($f) { return rb_label($f[0]); }, $rows)) . '. The site is publishing again: the listing changes in about ten minutes, once the build and its tests pass. ' . ($later ? 'The manager is emailed once it’s live.' : 'The manager has been told.');
+        }
+      }
     }
   }
   // Push a manager's update live: the fields in the form, written into data/programs.json on main as one commit, with
@@ -4951,9 +5015,11 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
           else {
             try { $db->exec("ALTER TABLE edits ADD COLUMN pushed TEXT NOT NULL DEFAULT ''"); } catch (Exception $e) { /* there already */ }
             $db->prepare("UPDATE edits SET status = 'done', decided = ?, pushed = ? WHERE id = ?")->execute(array(time(), json_encode(array('commit' => $said, 'fields' => $recs), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $id));
-            $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM);
-            tell($x['email'], $fill(${W.done.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.done.line}, $vv) . "\\n" . $SITE_URL . '/managers/')));
-            $msg = 'Pushed live (commit ' . $said . '): ' . implode(', ', array_map(function ($r) { return CP_LABELS[$r[0]]; }, $recs)) . '. The site is publishing again: the listing changes in about ten minutes, once the build and its tests pass. The manager has been told.';
+            cp_reading_state($db, $id, 'applied', $me);
+            // "Your update is live" goes once the site has published it (the hourly job), never before (step M1).
+            $later = $OPS_ON && cp_tell_later($db, $id, $x['email'], $x['listing'], $n);
+            if (!$later) { $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM); tell($x['email'], $fill(${W.done.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.done.line}, $vv) . "\\n" . $SITE_URL . '/managers/'))); }
+            $msg = 'Pushed live (commit ' . $said . '): ' . implode(', ', array_map(function ($r) { return CP_LABELS[$r[0]]; }, $recs)) . '. The site is publishing again: the listing changes in about ten minutes, once the build and its tests pass. ' . ($later ? 'The manager is emailed once it’s live.' : 'The manager has been told.');
           }
         }
       }
@@ -5053,15 +5119,20 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
 if ($have) {
   $all = $db->query('SELECT c.id, c.listing, c.status, c.domain, c.created, u.email, u.first, u.last FROM claims c JOIN users u ON u.id = c.user_id ORDER BY c.id DESC')->fetchAll();
   foreach ($all as $c) { if ($c['status'] === 'pending') $pending[] = $c; elseif ($c['status'] === 'ok') $claims[] = $c; else $declined[] = $c; }
-  $edits = $db->query("SELECT e.id, e.listing, e.body, e.link, e.created, u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status = 'new' ORDER BY e.id")->fetchAll();
+  // Waiting: not settled yet, or on its way to the site (a manager's yes, or the listing tools' pull request), each with its
+  // reading (step M1) and its queue item, for the line that says where it stands.
+  $edits = $db->query("SELECT e.id, e.listing, e.body, e.link, e.created, e.status, e.decided, u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status IN ('new', 'pr', 'sending') ORDER BY e.id")->fetchAll();
+  try { foreach ($db->query('SELECT * FROM edit_readings') as $r) $readings[(int) $r['edit_id']] = $r; } catch (Exception $e) { /* a database from before step M1 */ }
+  try { foreach ($db->query("SELECT id, state, outcome, reason FROM queue_items WHERE substr(id, 1, 1) = 'e'") as $r) $qitems[$r['id']] = $r; } catch (Exception $e) { /* no queue yet */ }
   // Updates settled in the last 90 days, newest first, so what a manager asked for stays on this page once it's done.
   try {
     $ecols = array(); foreach ($db->query('PRAGMA table_info(edits)')->fetchAll() as $col) $ecols[] = $col['name'];
-    $handled = $db->query("SELECT e.id, e.listing, e.body, e.link, e.status, e.decided, " . (in_array('pushed', $ecols, true) ? 'e.pushed' : "'' AS pushed") . ", u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status IN ('done', 'declined') AND e.decided > " . (time() - 90 * 86400) . (in_array('kind', $ecols, true) ? " AND e.kind = ''" : '') . " ORDER BY e.decided DESC LIMIT 40")->fetchAll();
+    $handled = $db->query("SELECT e.id, e.listing, e.body, e.link, e.status, e.decided, " . (in_array('pushed', $ecols, true) ? 'e.pushed' : "'' AS pushed") . ", u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status IN ('done', 'declined', 'fixed') AND e.decided > " . (time() - 90 * 86400) . (in_array('kind', $ecols, true) ? " AND e.kind = ''" : '') . " ORDER BY e.decided DESC LIMIT 40")->fetchAll();
   } catch (Exception $e) { $handled = array(); }
   // The form under each waiting update, for someone who can push it: the program's fields as main has them. Camps have
   // no "told" entries yet, so they aren't pushed from here (step M2).
   if ($push && $ready) foreach ($edits as $x) {
+    if ($x['status'] !== 'new' || isset($readings[(int) $x['id']])) continue;   // on its way, or applied from its reading
     if (substr($x['listing'], 0, 2) !== 'p:') { $forms[(int) $x['id']] = 'camp'; continue; }
     $main = cp_programs();
     if ($main === null) { $forms[(int) $x['id']] = 'unread'; continue; }
@@ -5170,7 +5241,7 @@ function groupPage() {
 // The server side: one file, copied from src/server with the few settings it needs.
 function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
-  const conf = JSON.stringify({ siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF });
+  const conf = JSON.stringify({ siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, ...READ_BACK });
   const src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
   if (!src.includes(`'/*CONFIG*/'`)) throw new Error('src/server/groups-api.php has lost its /*CONFIG*/ marker');
   if (!src.includes('/*MAILER*/')) throw new Error('src/server/groups-api.php has lost its /*MAILER*/ marker');
@@ -5178,7 +5249,8 @@ function groupsApiPhp() {
   if (!src.includes('/*AUTOPILOT*/')) throw new Error('src/server/groups-api.php has lost its /*AUTOPILOT*/ marker');
   if (!src.includes('/*MAIL*/')) throw new Error('src/server/groups-api.php has lost its /*MAIL*/ marker');
   if (!src.includes('/*CONTENT*/')) throw new Error('src/server/groups-api.php has lost its /*CONTENT*/ marker');
-  return src.replace('/*MAILER*/', () => mailerPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace(`'/*CONFIG*/'`, () => `'` + conf.replace(/\\/g, '\\\\').replace(/'/g, `\\'`) + `'`);
+  if (!src.includes('/*READBACK*/')) throw new Error('src/server/groups-api.php has lost its /*READBACK*/ marker');
+  return src.replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace(`'/*CONFIG*/'`, () => `'` + conf.replace(/\\/g, '\\\\').replace(/'/g, `\\'`) + `'`);
 }
 // The private queue's shared code (src/server/queue.php), pasted into the API and the queue page at their /*QUEUE*/
 // marker. The ops repository is where the queue lives (opsRepo in site.config.json); with none, the queue is off.
@@ -5186,6 +5258,20 @@ const queuePhp = () => fs.readFileSync(path.join(ROOT, 'src/server/queue.php'), 
 // The mailbox's shared code (src/server/mail.php, scaling plan Phase 5): pasted into the API and the Needs-you page at
 // their /*MAIL*/ marker.
 const mailPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/mail.php'), 'utf8');
+// A manager's written update read into its listing's fields (src/server/readback.php, step M1): what a reading may
+// set and how it is written, the sum the gate checks, and the plain words. Pasted into the API, Updates to approve and
+// the Needs-you page at their /*READBACK*/ marker.
+const readbackPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/readback.php'), 'utf8');
+// Its settings: the switch ("readBack", on /edit/switches/), how many days a reading waits for the manager's yes before
+// it goes to the owner ("readBackDays" under "groups" in site.config.json, 3 unless set), the queue run's times in
+// Philadelphia ("queueRunTimes", for "next at 2:35 pm"), and the sign-up services a sign-up link may be on (the gate's
+// own list, signupHosts in scripts/gate.config.json).
+const READ_BACK = {
+  readBack: cfg.groups?.readBack === true,
+  readBackDays: Number.isInteger(cfg.groups?.readBackDays) && cfg.groups.readBackDays >= 1 && cfg.groups.readBackDays <= 30 ? cfg.groups.readBackDays : 3,
+  queueRunTimes: Array.isArray(cfg.groups?.queueRunTimes) && cfg.groups.queueRunTimes.every(t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t)) ? cfg.groups.queueRunTimes : ['14:35'],
+  signupHosts: (readJson('scripts/gate.config.json').signupHosts || []).filter(h => typeof h === 'string').map(h => h.toLowerCase()),
+};
 // Reviews and what program managers add, without the owner in the loop (src/server/content.php, scaling plan Phase 6):
 // pasted into the API, the Needs-you page and the queue page at their /*CONTENT*/ marker, after the mailbox's code.
 const contentPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/content.php'), 'utf8');
@@ -6458,9 +6544,10 @@ $AP = json_decode('${php(AP_CONF)}', true);
 $LABELS = json_decode('${php(labels)}', true);
 $SCHOOLS = json_decode('${php(Object.fromEntries(schools.map(s => [s.id, s.shortName])))}', true);${extra ? '\n' + extra : ''}`;
   const page = layout({ title, description, pathName, depth: 2, current: null, hero, body: body.split('<!--CLAIM-WHY-->').join(claimWhyOptions()), noindex: true, quiet: true });
-  return logic.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
+  return logic.replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
 }
-const editNeedsPhp = () => editAutopilotPage('src/server/edit-needs.php', { title: 'Needs you', description: 'Everything waiting for the owner’s say.', pathName: 'edit/needs/' });
+const editNeedsPhp = () => editAutopilotPage('src/server/edit-needs.php', { title: 'Needs you', description: 'Everything waiting for the owner’s say.', pathName: 'edit/needs/', need: ['/*AUTOPILOT*/', '/*READBACK*/'],
+  extra: `$RB = array('days' => ${READ_BACK.readBackDays}, 'runs' => array(${READ_BACK.queueRunTimes.map(t => `'${t}'`).join(', ')}), 'now' => time(), 'wait' => 1200);` });
 const editAutopilotPhp = () => editAutopilotPage('src/server/edit-autopilot.php', { title: 'What the autopilot merged', description: 'Every merge the autopilot made, with Undo.', pathName: 'edit/autopilot/' });
 // The switches (data/switches.json) as this build turned them, for the switches page and the admin home. "live" is
 // what the published site does; the switches page compares it with main to say a change is on its way.
@@ -8089,7 +8176,7 @@ if (!PREVIEW) {
   if (loose.length) console.log(`Note: ${loose.length} pickup link(s) rest on no stored list and no source of their own: ${loose.map(r => `${r.program} → ${r.school}`).join(', ')}.`);
   if (off.length) console.log(`Note: ${off.length} pickup link(s) are not on the provider's own list as last read: ${off.map(r => `${r.program} → ${r.school}`).join(', ')}.`);
   const stale = check.told.filter(t => t.stale);
-  if (stale.length) console.log(`Note: ${stale.length} thing(s) a program told us are more than ${TOLD_DAYS} days old: ${stale.map(t => `${t.program} (${t.fields.join(', ')}, ${t.on})`).join('; ')}. The morning job asks the listing's managers to confirm; a listing nobody has claimed needs the owner to ask.`);
+  if (stale.length) console.log(`Note: ${stale.length} thing(s) a program told us are more than ${TOLD_DAYS} days old: ${stale.map(t => `${t.program || 'camp ' + t.camp} (${t.fields.join(', ')}, ${t.on})`).join('; ')}. The morning job asks the listing's managers to confirm; a listing nobody has claimed needs the owner to ask.`);
   write('data/alerts.json', JSON.stringify(alertsFeed(), null, 2));   // read by scripts/send-alerts.mjs once a day
   // The sitemap. Each page's date is the newest date in the data it is built from (a listing's last check, a school's
   // review, the calendar's check), not the day of the build: a date that moves every night teaches a search engine

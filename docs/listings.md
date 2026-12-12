@@ -314,6 +314,7 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   for each school without a page (one per account from the "ask for your school" button, plus the form's "A school
   to add"), most asked first, with the school's `id` where it is known. Email addresses and phone numbers are taken
   out of the free text. A proposal made within a day of a claim by code carries `"claim": "by code, under a day"`.
+  A proposal's listing can be a camp (`c:…`).
   A review (`v…`, kind `review`) carries `entry`, the exact entry `data/reviews.json` will hold, with its `listing`
   and `program`. A manager's words, offer, pin or sponsored tile line (`x<id>`, kind `words`, `offer`, `pin` or
   `sponsor`, the one line on a premium listing's tile on the Sponsored page, rated like an offer line) carries `text` (a
@@ -333,7 +334,8 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   (`QUEUE_RUN_FAILS`); the morning summary names the run and the step in the site's own words, and anything else the
   file says is ignored. `outcome` is one of `published`, `held`, `declined`,
   `duplicate`, `needs-info`, `no-change` or `failed`; `reason`, for `needs-info` and `declined`, one of `not-on-site`,
-  `need-page`, `need-website`, `need-school`, `not-a-program`, `outside`, `no-own-site` or `closed`; `missing`, for
+  `need-page`, `need-website`, `need-school`, `not-a-program`, `outside`, `no-own-site` or `closed` (and for a `held`
+  proposal, `unplaced`, step M1); `missing`, for
   `needs-info` with `not-on-site` only, a list of the facts no page of the program's own site gave, from `hours`,
   `school`, `register`, `ages`, `place` and `weeks` (`QUEUE_MISSING`; anything else is dropped, and the host keeps
   them in `queue_items.missing`); `pr` on an item overrides
@@ -355,6 +357,13 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   text rules for words, offers and pins; the consent tick for a photo), and the manager is emailed; otherwise the row
   waits for the owner with the run's word beside it. Rows a run passed while the autopilot wasn't on publish, ten of
   each kind an hour, once it is.
+- **A manager's proposal is read into fields in its own file,** `readings/<run>.json` in the ops repository (step M1):
+  `{ "run": "queue-2026-12-13-1435", "items": [{ "item": "e12", "listing": "p:example", "records": [{ "path":
+  "weekend.term", "old": "…", "new": "…" }] }] }`. Values only, in each field's own shape; the item is answered `held`
+  with no `pr` (and `"reason": "unplaced"` when part of it is something no field holds), so its sender isn't told
+  anything yet. `push_run` reads each new file once (`readback_files()`), keeps each reading once in `edit_readings`
+  for an update still waiting on the listing it was sent for, checks every value, and emails the manager to confirm it
+  or sends it to the owner. See "A written update, read back to the manager" in `docs/program-managers.md`.
 - **What happens to an item.** `push_run` reads each new or changed outcome file once. A review follows the same
   path: a merged pull request puts it on the site and thanks its reviewer once ("Thanks for your review", with the
   link); declined, held and failed ones email nobody (`told` -6). `declined`, `duplicate`,
@@ -460,7 +469,8 @@ can be answered:
   `seen` in `data/reading.json`, a camp's `check` notes, and the places `scripts/geocode.mjs` writes to
   `data/geo.json`. An `updates` note's own `date` is a label and needs no quote.
 - Nothing a parent or manager wrote goes in the file. A suggestion is a reason to look and never a source. The one
-  exception is a manager's proposal recorded as a `told` entry, in the program's own words.
+  exception is a program's own email recorded as a `told` entry, in its own words. A manager's proposal is no longer
+  recorded this way by a run (step M1): the run writes a reading for the manager to confirm (below).
 
 `node scripts/gate.mjs --local --draft` writes a record for every changed value that has none yet, with the path, old
 and new values filled in, for the run to add the source, quote and how.
@@ -498,7 +508,15 @@ from the pull request is run. Then `scripts/gate.mjs`:
    `notPosted` change, and the site answers yes to `groups/api.php?action=told_check&id=…&listing=…&sum=…` (`toldLines()`:
    the values the edit sets, one per line): the edit is real, its claim was made with an address at the program's own
    website and still stands, and these are its values. Otherwise it is held for Josh, as every other new `told` entry
-   is.
+   is. **Since step M1** the same goes for a manager's written update the queue run read into fields and the manager
+   confirmed ("how" "from its update, confirmed"), on a program or a camp (`data/camps.json`), with the fields a reading
+   may set: on a program also `weekend.days`, `weekend.times`, `weekend.summary`, `weekend.term`, `weekend.cost`,
+   `register.dates`, `register.url`, `register.nextTerm` and `daysOff.dates`; on a camp `weeks`, `runs`, `skips`,
+   `hours`, `extended`, `cost`, `weekly`, `signup`, `dates`, `registerUrl`, `season` and `told` (`TOLD_PATHS`). The sum
+   then has a line for each of those paths too ("path", a tab, the value written with its keys sorted and "posted" left
+   out; `canonV()` here, `rb_canon()` in `src/server/readback.php`), and `told_check` answers yes only for the values the
+   manager confirmed and a claim at the program's own domain. The rest of the hold list still applies (a price that moves
+   by more than the limit, a closing time moved by more than an hour, a date parents may already have been emailed).
 5. **The hold list,** below.
    **Reviews** (Phase 6) are checked their own way. A new entry in `data/reviews.json` must carry the site's own id
    (`r:<id>` is its key), the fields an entry has and no others, a program and a school the site lists, 1 to 5 stars,
@@ -576,7 +594,8 @@ arrive with those phases.
 | Camps | A `vouch` written onto any camp that doesn't check out, as above |
 | Pickup and on-site links | No quote names the school, a school has dropped off a provider's pickup list, or a school link is removed |
 | Closing | A program or camp reads as closed. A run never removes one |
-| What a program told us | A field the program told us would change to what its site says (it becomes a question to its managers instead), a `told` entry is added that the site doesn't confirm as a manager's own edit from a claim made with an address at the program's website (`told_check`; a run's proposals and emails always wait), or an `asks` question is added (until the gate can tell claimed listings apart) |
+| What a program told us | A field the program (or, since step M1, a camp) told us would change to what its site says (it becomes a question to its managers instead), a `told` entry is added that the site doesn't confirm as a manager's own edit, or a written update the manager confirmed, from a claim made with an address at the program's website (`told_check`; a program's own email recorded by a run always waits), or an `asks` question is added (until the gate can tell claimed listings apart) |
+| A manager's written update | Not in a pull request at all, but on Updates to approve and Needs you (step M1): a reading the manager didn't confirm in 3 days, confirmed from a claim not at the program's own domain, with a part the run couldn't place, with a value the site's checks caught, or that would change the website, phone or email; and with reading back switched off, every reading |
 | Prices and hours | A price moves by more than 40 percent, flips between free and paid, or a closing time moves by more than an hour |
 | Dates emailed to parents | The date is past or more than 12 months out, the quote gives no year and the date is more than 120 days away, the quote holds two dates for one label, or the change moves or removes a date that may already have been emailed (`register.dates`, `daysOff.dates`, a camp's `dates`, a school's `dates`). A sign-up date (`register.dates`, a camp's `dates`) holding anything but `date`, `label` and `kind` (a `posted` is for Josh to set), or a `kind` that isn't `open`, `early`, `aid` or `last` |
 | Notes emailed to parents | An `updates` note or a school's date title isn't built from an approved template (`noteTemplates` in `scripts/gate.config.json`), or a school date was sent in by a parent |

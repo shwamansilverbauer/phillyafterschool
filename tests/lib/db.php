@@ -10,6 +10,7 @@
 //   php tests/lib/db.php <groups.sqlite> editors-drop <prefix>         -> takes the team rows whose address starts with that off again
 //   php tests/lib/db.php <groups.sqlite> premium-unpaid <listing> <days> -> a premium renewal that first failed that many days ago (step P7)
 //   php tests/lib/db.php <groups.sqlite> sponsored-clear               -> every sponsored tile off, all the season's places free (step P7)
+//   php tests/lib/db.php <groups.sqlite> readback-age <edit id> <days>  -> a reading emailed that many days ago, and its update's queue item settled that long ago (step M1)
 $file = $argv[1] ?? '';
 $mode = $argv[2] ?? '';
 if ($file === '' || !is_file($file)) { fwrite(STDERR, "no database at $file\n"); exit(2); }
@@ -68,6 +69,13 @@ if ($mode === 'premium-unpaid') {   // as if a renewal had failed that long ago,
   echo json_encode(array('changed' => $st->rowCount()));
   exit;
 }
+if ($mode === 'readback-age') {   // as if a reading had been emailed, and its queue item settled, that long ago (step M1)
+  $t = time() - (int) round(86400 * (float) ($argv[4] ?? 0)); $id = (int) ($argv[3] ?? 0);
+  $n = $db->prepare('UPDATE edit_readings SET mailed = CASE WHEN mailed > 0 THEN ? ELSE mailed END WHERE edit_id = ?'); $n->execute(array($t, $id));
+  $q = $db->prepare('UPDATE queue_items SET decided = ? WHERE id = ?'); $q->execute(array($t, 'e' . $id));
+  echo json_encode(array('changed' => $n->rowCount() + $q->rowCount()));
+  exit;
+}
 if ($mode === 'sponsored-clear') {   // every sponsored tile taken off, so a test starts with all the season's places (step P7)
   echo json_encode(array('changed' => $db->exec('DELETE FROM sponsored')));
   exit;
@@ -78,5 +86,5 @@ if ($mode === 'select') {
   echo json_encode($db->query($sql)->fetchAll());
   exit;
 }
-fwrite(STDERR, "mode: seed, age, photo, unmeta, editor, editors-drop, premium-unpaid, sponsored-clear or select\n");
+fwrite(STDERR, "mode: seed, age, photo, unmeta, editor, editors-drop, premium-unpaid, sponsored-clear, readback-age or select\n");
 exit(2);
