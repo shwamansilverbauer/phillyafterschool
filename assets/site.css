@@ -1358,6 +1358,18 @@ ol.steps{margin:10px 0 0;padding-left:1.3em;display:flex;flex-direction:column;g
 .claim-edit label{font-weight:700;display:block;margin:10px 0 4px}
 .claim-edits li,.claim-results li{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .claim-body{white-space:pre-line}
+/* A manager's update read back to them (step M1): the reading, field by field, on a phone as rows of three */
+.claim-readback{border:2px solid var(--brand, #96C9FF);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--surface)}
+.claim-readback h4,.claim-readback h2{margin:0 0 6px}
+/* the reading, one row a field: stacked on a phone, three columns on a wide screen (the managers page and the owner's) */
+.reading-rows{margin:8px 0;padding:0;border-top:1px solid var(--line)}
+.reading-rows .rd-row{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.reading-rows dt{font-weight:700;margin:0 0 4px}
+.reading-rows dd{margin:0 0 6px;overflow-wrap:anywhere}
+.reading-rows .rd-k{display:block;font-size:.8rem;color:var(--muted)}
+@media (min-width:720px){.reading-rows .rd-row{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr 1fr;gap:4px 18px}.reading-rows dd{margin:0}}
+.upd-state{margin:4px 0 8px}
+.decline-why input[type="text"]{flex:1 1 14rem;min-width:0;font:inherit;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
 #claim-find{font:inherit;width:100%;max-width:520px;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
 pre.edit-ask{white-space:pre-wrap;font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
 /* The Needs-you page and the autopilot log (edit/needs/, edit/autopilot/): quotes from a provider's page, and the switch's box */

@@ -297,13 +297,361 @@ function gh_allowed($what, $max) {
   return true;
 }
 
-// ----- Pushing a program manager's update live, from /edit/claims/ -----
+// ----- A manager's update, read into the listing's own fields (step M1) -----
+// A manager's written update ("Send an update") goes to the queue run, which reads it into the listing's own fields: a
+// "reading", one record per field (the path, the value the listing has, the value the update gives), values only. The
+// site checks each value the way it checks one from the listing tools, emails the manager to confirm it, and on their
+// "That's right" publishes it the way the listing tools publish (lf_publish in the API: a manager-edit- pull request
+// the autopilot gate confirms with told_check). What isn't confirmed, or is flagged, waits for the owner on Updates to
+// approve with Apply.
+// Pasted by build.mjs into the API (at its READBACK marker), Updates to approve (editClaimsPhp) and the Needs-you page, so the
+// three read a reading, word it and write it the same way. Plain PHP 8, no globals: the caller passes what it knows.
+
+// What a reading may set, by kind of listing (p: a program in data/programs.json, c: a camp in data/camps.json), and
+// the shape of each value. Nothing else: never a website, phone or email, an id, a name or an address (those wait
+// for the owner whatever the claim), and never a "told" or "asks" entry.
+const RB_FIELDS = array(
+  'p' => array('days' => 'wdays', 'hours' => 'text:600', 'pickupBy' => 'text:120', 'cost' => 'text:600', 'grades' => 'grades',
+    'weekend.days' => 'wend', 'weekend.times' => 'times', 'weekend.summary' => 'text:800', 'weekend.term' => 'text:800', 'weekend.cost' => 'text:600',
+    'register.dates' => 'dates', 'register.url' => 'url', 'register.nextTerm' => 'text:800', 'daysOff.dates' => 'isodays'),
+  'c' => array('weeks' => 'text:600', 'runs' => 'runs', 'skips' => 'isodays', 'hours' => 'text:300', 'extended' => 'text:600', 'cost' => 'text:600',
+    'weekly' => 'money', 'signup' => 'text:600', 'dates' => 'dates', 'registerUrl' => 'url', 'season' => 'season'));
+// The words the pages and the emails use for each field.
+const RB_LABELS = array('days' => 'Weekdays it runs', 'hours' => 'Hours', 'pickupBy' => 'Pick up by', 'cost' => 'Cost', 'grades' => 'Grades',
+  'weekend.days' => 'Weekend days', 'weekend.times' => 'Weekend times', 'weekend.summary' => 'Weekend classes', 'weekend.term' => 'Weekend term',
+  'weekend.cost' => 'Weekend cost', 'register.dates' => 'Sign-up dates', 'register.url' => 'Sign-up link', 'register.nextTerm' => 'Next term',
+  'daysOff.dates' => 'Day-off camp dates', 'weeks' => 'Weeks', 'runs' => 'Weeks it runs', 'skips' => 'Weeks off', 'extended' => 'Early and late care',
+  'weekly' => 'Price a week', 'signup' => 'Signing up', 'dates' => 'Sign-up dates', 'registerUrl' => 'Sign-up link', 'season' => 'Summer');
+// Parts of a listing a reading never sets. One the run puts in anyway is kept aside, shown to the owner and never written.
+const RB_CONTACT = array('website', 'phone', 'email', 'address', 'name', 'id');
+// The fields the listing tools set (lf_apply in the API): the first lines of the sum, as before step M1, so an edit
+// from the listing tools has the same sum it always had.
+const RB_TOOLS = array('days', 'hours', 'pickupBy', 'cost', 'grades');
+const RB_KINDS = array('open', 'early', 'aid', 'last');
+const RB_KIND_WORDS = array('open' => 'sign-ups open', 'early' => 'a lower price ends', 'aid' => 'aid applications due', 'last' => 'last day to enroll');
+const LF_NOTE = 'The program itself says it picks up here.';
+// The told entry's "how" for each way a reading is written.
+const RB_HOW_CONFIRMED = 'from its update, confirmed';
+const RB_HOW_APPLIED = 'from its update, applied on Updates to approve';
+
+function rb_kind($key) { return is_string($key) && $key !== '' && $key[0] === 'c' ? 'c' : 'p'; }
+function rb_type($key, $path) { $k = rb_kind($key); return isset(RB_FIELDS[$k][$path]) ? RB_FIELDS[$k][$path] : ''; }
+function rb_label($path) { return isset(RB_LABELS[$path]) ? RB_LABELS[$path] : (string) $path; }
+// Objects (as json_decode gives them) to arrays, all the way down.
+function rb_plain($v) {
+  if (is_object($v)) $v = get_object_vars($v);
+  if (is_array($v)) { $o = array(); foreach ($v as $k => $x) $o[$k] = rb_plain($x); return $o; }
+  return $v;
+}
+function rb_is_list($a) { if (!is_array($a)) return false; $i = 0; foreach ($a as $k => $x) { if ($k !== $i++) return false; } return true; }
+function rb_empty($v) { $v = rb_plain($v); return $v === null || $v === '' || $v === array(); }
+// One way of writing a value, the same in scripts/gate.mjs (canon): object keys sorted, "posted" left out (the day a
+// date reached the site is the site's bookkeeping, not the program's word). The sum is taken over this.
+function rb_canon($v) {
+  $f = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_LINE_TERMINATORS;
+  $obj = is_object($v);
+  if ($obj) $v = get_object_vars($v);
+  if (is_array($v)) {
+    if (!$obj && rb_is_list($v)) return '[' . implode(',', array_map('rb_canon', $v)) . ']';
+    $keys = array_values(array_filter(array_map('strval', array_keys($v)), function ($k) { return $k !== 'posted'; }));
+    sort($keys, SORT_STRING);
+    return '{' . implode(',', array_map(function ($k) use ($v, $f) { return json_encode($k, $f) . ':' . rb_canon($v[$k]); }, $keys)) . '}';
+  }
+  return (string) json_encode($v, $f);
+}
+function rb_same($a, $b) { return (rb_empty($a) && rb_empty($b)) || rb_canon($a) === rb_canon($b); }
+// One line of plain text: control characters and runs of spaces become one space.
+function rb_line($v, $max) {
+  if (!is_string($v)) return '';
+  return mb_substr(trim((string) preg_replace('/[\x00-\x1F\x7F\s]+/u', ' ', $v)), 0, $max);
+}
+function rb_iso($d) { return is_string($d) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $d, $m) && checkdate((int) $m[2], (int) $m[3], (int) $m[1]); }
+function rb_host($u) { $h = parse_url((string) $u, PHP_URL_HOST); return is_string($h) ? strtolower($h) : ''; }
+function rb_base($h) { $p = array_values(array_filter(explode('.', strtolower(trim((string) $h, '. '))), 'strlen')); return count($p) >= 2 ? implode('.', array_slice($p, -2)) : implode('.', $p); }
+// A value from a reading (or from the owner's form) in the shape the data keeps it. $ctx: 'today' (YYYY-MM-DD),
+// 'domain' (the listing's own website's), 'hosts' (signupHosts), 'had' (the value the listing has now, for dates).
+// Gives array(value, '') or array(null, what's wrong, in a sentence).
+function rb_value($type, $v, $ctx) {
+  $v = rb_plain($v);
+  if (strpos($type, 'text:') === 0) {
+    $t = rb_line($v, (int) substr($type, 5));
+    if ($t === '' || mb_strlen((string) $v) > (int) substr($type, 5) + 40) return array(null, 'a value that isn’t one line of text');
+    return array($t, '');
+  }
+  switch ($type) {
+    case 'wdays': case 'wend':
+      $all = $type === 'wdays' ? array('mon', 'tue', 'wed', 'thu', 'fri') : array('sat', 'sun');
+      if (!is_array($v) || !$v || array_diff($v, $all)) return array(null, 'days that aren’t ' . ($type === 'wdays' ? 'weekdays' : 'Saturday or Sunday'));
+      return array(array_values(array_intersect($all, $v)), '');
+    case 'times':
+      if (!is_array($v) || !$v || array_diff(array_keys($v), array('sat', 'sun'))) return array(null, 'weekend times not given by day');
+      $o = array(); foreach (array('sat', 'sun') as $d) if (isset($v[$d])) { $t = rb_line($v[$d], 120); if ($t === '') return array(null, 'an empty weekend time'); $o[$d] = $t; }
+      return array($o, '');
+    case 'grades':
+      return is_string($v) && preg_match('/^(PK|K|[1-8])(-(K|[1-8]))?$/', $v) ? array($v, '') : array(null, 'grades that aren’t a range like K-5');
+    case 'dates':
+      if (!is_array($v) || !rb_is_list($v) || count($v) > 12) return array(null, 'sign-up dates that aren’t a list');
+      $had = array(); foreach (rb_is_list(rb_plain(isset($ctx['had']) ? $ctx['had'] : null)) ? rb_plain($ctx['had']) : array() as $h) if (is_array($h) && isset($h['date'])) $had[] = (string) $h['date'];
+      $o = array();
+      foreach ($v as $d) {
+        if (!is_array($d) || !rb_iso(isset($d['date']) ? $d['date'] : '')) return array(null, 'a sign-up date that isn’t a day');
+        $label = rb_line(isset($d['label']) ? $d['label'] : '', 120);
+        $kind = isset($d['kind']) && in_array($d['kind'], RB_KINDS, true) ? $d['kind'] : '';
+        if ($label === '' || $kind === '') return array(null, 'a sign-up date without its words or its kind');
+        if ($d['date'] < (string) $ctx['today'] && !in_array($d['date'], $had, true)) return array(null, 'a sign-up date that has already passed');
+        $o[] = array('date' => $d['date'], 'label' => $label, 'kind' => $kind);
+      }
+      usort($o, function ($a, $b) { return strcmp($a['date'], $b['date']); });
+      return array($o, '');
+    case 'url':
+      if (!is_string($v) || !preg_match('~^https://[^\s<>"]{4,490}$~', $v)) return array(null, 'a link that doesn’t start with https://');
+      $h = rb_host($v);
+      $ok = $h !== '' && isset($ctx['domain']) && $ctx['domain'] !== '' && rb_base($h) === $ctx['domain'];
+      foreach (isset($ctx['hosts']) && is_array($ctx['hosts']) ? $ctx['hosts'] : array() as $x) if ($h === $x || substr($h, -strlen('.' . $x)) === '.' . $x) $ok = true;
+      return $ok ? array($v, '') : array(null, 'a sign-up link that isn’t on the listing’s own website or a sign-up service the site knows');
+    case 'isodays':
+      if (!is_array($v) || !rb_is_list($v) || count($v) > 40) return array(null, 'days that aren’t a list');
+      foreach ($v as $d) if (!rb_iso($d)) return array(null, 'a day that isn’t one');
+      $v = array_values(array_unique($v)); sort($v, SORT_STRING);
+      return array($v, '');
+    case 'runs':
+      if (!is_array($v) || !rb_is_list($v) || !$v || count($v) > 12) return array(null, 'weeks that aren’t a list of first and last days');
+      foreach ($v as $r) if (!is_array($r) || count($r) !== 2 || !rb_iso($r[0]) || !rb_iso($r[1]) || $r[0] > $r[1]) return array(null, 'a stretch of weeks without a first and last day');
+      usort($v, function ($a, $b) { return strcmp($a[0], $b[0]); });
+      return array(array_values($v), '');
+    case 'money':
+      if (!(is_int($v) || is_float($v)) || $v < 0 || $v > 100000) return array(null, 'a price a week that isn’t a number');
+      return array(is_float($v) && floor($v) === $v ? (int) $v : $v, '');   // 425.0 is written 425, as JSON.parse reads it
+    case 'season':
+      return is_int($v) && $v >= 2025 && $v <= 2100 ? array($v, '') : array(null, 'a summer that isn’t a year');
+  }
+  return array(null, 'a field the site doesn’t know');
+}
+// A reading's records, checked: array(the records it may write, records kept aside (a website, phone or email, or a
+// field the reading may not set), what didn't pass, in sentences). Each record is array('path', 'old', 'new').
+function rb_clean($key, $records, $ctx) {
+  $keep = array(); $aside = array(); $bad = array(); $seen = array();
+  foreach (is_array($records) ? array_slice($records, 0, 30) : array() as $r) {
+    if (!is_array($r) || !isset($r['path']) || !is_string($r['path']) || !array_key_exists('new', $r)) { $bad[] = 'a record without a field'; continue; }
+    $path = $r['path'];
+    $old = array_key_exists('old', $r) ? rb_plain($r['old']) : null;
+    $type = rb_type($key, $path);
+    if ($type === '' || isset($seen[$path])) {
+      $short = preg_replace('/[^A-Za-z0-9._\[\]-]/', '', mb_substr($path, 0, 60));
+      $aside[] = array('path' => $short, 'old' => is_string($old) ? mb_substr($old, 0, 300) : '', 'new' => is_string($r['new']) ? mb_substr($r['new'], 0, 300) : '');
+      continue;
+    }
+    list($v, $why) = rb_value($type, $r['new'], $ctx + array('had' => $old));
+    if ($why !== '') { $bad[] = rb_label($path) . ': ' . $why; continue; }
+    if (rb_same($old, $v)) continue;   // nothing to change
+    $seen[$path] = true;
+    $keep[] = array('path' => $path, 'old' => $old, 'new' => $v);
+  }
+  return array($keep, $aside, $bad);
+}
+// What a listing holds at a dotted path ("weekend.term"), or null.
+function rb_get($o, $path) {
+  foreach (explode('.', $path) as $k) {
+    if (is_object($o) && property_exists($o, $k)) $o = $o->$k;
+    elseif (is_array($o) && array_key_exists($k, $o)) $o = $o[$k];
+    else return null;
+  }
+  return $o;
+}
+// Sets a dotted path on a record (objects, as json_decode gives them), making the object on the way when it isn't
+// there. Values become objects where the data keeps objects ({} stays {}).
+function rb_set($o, $path, $v) {
+  $parts = explode('.', $path); $last = array_pop($parts);
+  foreach ($parts as $k) { if (!isset($o->$k) || !is_object($o->$k)) $o->$k = new stdClass(); $o = $o->$k; }
+  $o->$last = json_decode(json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+}
+// Writes values into one program or camp record and adds one told entry. $set: path => value (only what changes);
+// $pick: school ids it now picks up from (the listing tools only). Sign-up dates already on the listing keep their own
+// entry (and the day each was posted). Gives the records the evidence carries: array(path, old, new) for each path that
+// changed, plus "told" and "notPosted"; array() with nothing to write. A record whose "old" (from the reading) isn't
+// what the listing holds now is a conflict: give $was (path => old) and it writes nothing and gives null.
+function rb_write($p, $set, $pick, $says, $today, $how, $was = null) {
+  $copy = function ($v) { return $v === null ? null : json_decode(json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); };
+  if (is_array($was)) foreach ($was as $path => $old) if (!rb_same(rb_get($p, $path), $old)) return null;
+  $keys = array('days', 'hours', 'pickupBy', 'cost', 'grades', 'gradeNote', 'schools');
+  foreach (array_keys($set) as $k) if (!in_array($k, $keys, true)) $keys[] = $k;
+  $keys[] = 'told'; $keys[] = 'notPosted';
+  $old = array(); foreach ($keys as $k) $old[$k] = $copy(rb_get($p, $k));
+  $fields = array(); $drop = array();
+  foreach ($set as $path => $v) {
+    if (in_array($path, array('register.dates', 'dates'), true)) {
+      // a date already there, unchanged, keeps its own entry
+      $had = rb_get($p, $path); $had = is_array($had) ? $had : array(); $out = array();
+      foreach ($v as $d) {
+        $keep = null;
+        foreach ($had as $o) if (is_object($o) && isset($o->date, $o->label) && $o->date === $d['date'] && $o->label === $d['label'] && (isset($o->kind) ? $o->kind : 'open') === $d['kind']) { $keep = $o; break; }
+        $out[] = $keep ? $keep : (object) $d;
+      }
+      $parts = explode('.', $path); $last = array_pop($parts); $o = $p;
+      foreach ($parts as $k) { if (!isset($o->$k) || !is_object($o->$k)) $o->$k = new stdClass(); $o = $o->$k; }
+      $o->$last = $out;
+    } else rb_set($p, $path, $v);
+    if ($path === 'grades') unset($p->gradeNote);
+    $fields[] = $path;
+    if (in_array($path, array('days', 'hours', 'cost', 'grades'), true)) $drop[] = $path;
+  }
+  if ($pick) {
+    if (!isset($p->schools) || !is_object($p->schools)) $p->schools = new stdClass();
+    foreach ($pick as $sid) {
+      if (isset($p->schools->$sid) && is_object($p->schools->$sid)) { $p->schools->$sid->relation = 'pickup'; $p->schools->$sid->note = LF_NOTE; }
+      else $p->schools->$sid = (object) array('relation' => 'pickup', 'note' => LF_NOTE);
+      $fields[] = 'schools.' . $sid . '.relation';
+    }
+    $drop[] = 'pickup';
+  }
+  if (!$fields) return array();
+  $told = property_exists($p, 'told') && is_array($p->told) ? $p->told : array();
+  $told[] = (object) array('on' => $today, 'by' => 'program manager', 'how' => $how, 'fields' => $fields, 'says' => $says);
+  $p->told = $told;
+  if (property_exists($p, 'notPosted') && is_array($p->notPosted)) {
+    $left = array_values(array_diff($p->notPosted, $drop));
+    if ($left) $p->notPosted = $left; else unset($p->notPosted);
+  }
+  $recs = array();
+  foreach ($keys as $k) {
+    $now = $copy(rb_get($p, $k));
+    if (json_encode($now) !== json_encode($old[$k])) $recs[] = array($k, $old[$k], $now);
+  }
+  return $recs;
+}
+// The sum the gate and the site both take over an edit's values (told_sum in the API, toldLines in scripts/gate.mjs):
+// the edit's id and listing, then the listing tools' fields one per line, then the schools it now picks up from; and,
+// when the edit sets anything else, one line per path ("path<tab>value", in rb_canon's way), in path order.
+function rb_sum_lines($id, $key, $recs) {
+  $v = function ($p) use ($recs) { foreach ($recs as $r) if ($r[0] === $p) return $r[2]; return null; };
+  $s = function ($x) { $x = rb_plain($x); return $x === null ? '' : (is_array($x) ? implode(',', array_map('strval', $x)) : (string) $x); };
+  $pick = array();
+  foreach ($recs as $r) {
+    if ($r[0] !== 'schools') continue;
+    $n = rb_plain($r[2]); $o = rb_plain($r[1]);
+    foreach (is_array($n) ? $n : array() as $sid => $lk) {
+      $was = is_array($o) && isset($o[$sid]['relation']) ? $o[$sid]['relation'] : '';
+      if (is_array($lk) && isset($lk['relation']) && $lk['relation'] === 'pickup' && $was !== 'pickup') $pick[] = (string) $sid;
+    }
+  }
+  sort($pick, SORT_STRING);
+  $lines = array((string) $id, $key, $s($v('days')), $s($v('hours')), $s($v('pickupBy')), $s($v('cost')), $s($v('grades')), implode(',', $pick));
+  $more = array();
+  foreach ($recs as $r) if (!in_array($r[0], array_merge(RB_TOOLS, array('gradeNote', 'schools', 'told', 'notPosted')), true)) $more[$r[0]] = $r[0] . "\t" . rb_canon($r[2]);
+  ksort($more, SORT_STRING);
+  return implode("\n", array_merge($lines, array_values($more)));
+}
+// A reading's records as the evidence will carry them (path, old, new), for the sum the signed link and told_check hold.
+function rb_recs($records) { return array_map(function ($r) { return array($r['path'], $r['old'], $r['new']); }, $records); }
+
+// A data file written back the way the repository keeps it: unescaped, with the file's own indent (data/programs.json
+// has two spaces, as JSON.stringify(v, null, 2) writes it; data/camps.json one). $like is the file as it was read.
+function rb_json($v, $like) {
+  $unit = 2;
+  if (preg_match_all('/^( +)\S/m', (string) $like, $m) && $m[1]) $unit = min(array_map('strlen', $m[1]));
+  $o = json_encode($v, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_LINE_TERMINATORS);
+  return preg_replace_callback('/^( +)/m', function ($x) use ($unit) { return str_repeat(' ', intdiv(strlen($x[1]), 4) * $unit); }, (string) $o) . "\n";
+}
+
+// ----- what the pages and the emails say -----
+function rb_day_text($iso) { $t = strtotime($iso . 'T12:00:00Z'); return $t ? gmdate('M j, Y', $t) : (string) $iso; }
+// A value in plain words.
+function rb_say($path, $v) {
+  $v = rb_plain($v);
+  if (rb_empty($v)) return '(nothing)';
+  $dn = array('mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday');
+  $join = function ($w) { return count($w) < 2 ? implode('', $w) : implode(', ', array_slice($w, 0, -1)) . ' and ' . $w[count($w) - 1]; };
+  switch ($path) {
+    case 'days': case 'weekend.days':
+      if ($v === array('mon', 'tue', 'wed', 'thu', 'fri')) return 'Monday to Friday';
+      return $join(array_map(function ($d) use ($dn) { return isset($dn[$d]) ? $dn[$d] : (string) $d; }, (array) $v));
+    case 'weekend.times':
+      $o = array(); foreach ((array) $v as $d => $t) $o[] = (isset($dn[$d]) ? $dn[$d] : $d) . ' ' . $t; return implode('; ', $o);
+    case 'register.dates': case 'dates':
+      return implode('; ', array_map(function ($d) { return rb_day_text(isset($d['date']) ? $d['date'] : '') . ' (' . (isset($d['kind'], RB_KIND_WORDS[$d['kind']]) ? RB_KIND_WORDS[$d['kind']] : 'sign-ups open') . '): ' . (isset($d['label']) ? $d['label'] : ''); }, (array) $v));
+    case 'runs':
+      return implode('; ', array_map(function ($r) { return rb_day_text($r[0]) . ' to ' . rb_day_text($r[1]); }, (array) $v));
+    case 'skips': case 'daysOff.dates':
+      return implode(', ', array_map('rb_day_text', (array) $v));
+    case 'weekly': return '$' . $v . ' a week';
+  }
+  return is_array($v) ? implode(', ', array_map('strval', $v)) : (string) $v;
+}
+// The reading as lines: array(label, before, after) for each field.
+function rb_rows($records) {
+  return array_map(function ($r) { return array(rb_label($r['path']), rb_say($r['path'], $r['old']), rb_say($r['path'], $r['new'])); }, $records);
+}
+// The reading as the owner's pages show it: one row a field, its name, what the listing says and what the update gives;
+// three columns on a wide screen, stacked on a phone (reading-rows in site.css), so nothing scrolls sideways.
+function rb_rows_html($records) {
+  $h = function ($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); };
+  $o = '<dl class="reading-rows">';
+  foreach (rb_rows($records) as $x) $o .= '<div class="rd-row"><dt>' . $h($x[0]) . '</dt><dd><span class="rd-k">On the listing</span>' . $h($x[1]) . '</dd><dd><span class="rd-k">From the update</span>' . $h($x[2]) . '</dd></div>';
+  return $o . '</dl>';
+}
+function rb_has_dates($records) { foreach ($records as $r) if (in_array($r['path'], array('register.dates', 'dates'), true)) return true; return false; }
+// Why a reading waits for the owner, in a few words after "Waiting for you: ".
+const RB_WHY = array('late' => 'the manager didn’t confirm it in %d days', 'claim' => 'confirmed, but the claim isn’t at the program’s own domain',
+  'unplaced' => 'part of it is something the listing has no field for', 'held' => 'the queue run held it', 'checks' => 'part of the reading didn’t pass the site’s checks',
+  'contact' => 'it changes the website, phone or email', 'changed' => 'the listing changed after it was read', 'nokey' => 'it couldn’t be sent to GitHub from here',
+  'off' => 'reading updates back to managers is switched off', 'gate' => 'its pull request was closed without a merge', 'noclaim' => 'nobody holds the claim now',
+  'answering' => 'the manager’s answer didn’t finish going through');
+// A day, and a clock time, in Philadelphia.
+function rb_ny($t, $fmt) { $d = new DateTime('@' . (int) $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format($fmt); }
+// When the queue run next reads the queue: the next of its times (Philadelphia, "14:35") after $now.
+function rb_next_run($times, $now) {
+  $tz = new DateTimeZone('America/New_York'); $best = 0;
+  foreach (is_array($times) && $times ? $times : array('14:35') as $hm) {
+    if (!preg_match('/^([01]\d|2[0-3]):([0-5]\d)$/', (string) $hm, $m)) continue;
+    $d = new DateTime('@' . (int) $now); $d->setTimezone($tz); $d->setTime((int) $m[1], (int) $m[2]);
+    if ($d->getTimestamp() <= $now) $d->modify('+1 day');
+    if (!$best || $d->getTimestamp() < $best) $best = $d->getTimestamp();
+  }
+  if (!$best) return '';
+  $today = rb_ny($now, 'Y-m-d') === rb_ny($best, 'Y-m-d');
+  return ($today ? 'today' : 'tomorrow') . ' at ' . rb_ny($best, 'g:i a');
+}
+// Where one update stands, in one line. $e: the edit (status, created, decided, pushed); $r: its reading or null
+// (state, why, pr, states as JSON, by); $q: its queue item or null (state, outcome); $who: 'team' (the owner's pages)
+// or 'manager' (their own listing tools, which say the same in their words); $o: 'days' (readBackDays), 'runs' (the
+// queue run's times), 'now'.
+function rb_state_line($e, $r, $q, $who, $o) {
+  $now = isset($o['now']) ? (int) $o['now'] : time(); $team = $who === 'team';
+  $since = function ($st) use ($r) { $s = $r ? json_decode((string) $r['states'], true) : null; return is_array($s) && isset($s[$st]) ? rb_ny((int) $s[$st], 'M j') : ''; };
+  $wait = (int) (isset($o['wait']) ? $o['wait'] : 1200);
+  if ($r) {
+    $st = (string) $r['state']; $why = (string) $r['why'];
+    if ($st === 'live') return 'Live since ' . $since('live');
+    if ($st === 'applied') { $s = json_decode((string) $r['states'], true); $at = is_array($s) && isset($s['applied']) ? (int) $s['applied'] : 0;
+      return $at > $now - $wait ? ($team ? 'Applied, publishing now (live in about ten minutes)' : 'Approved, going on the listing now') : 'Live since ' . $since('applied'); }
+    if ($st === 'declined') return $team ? 'Declined on ' . $since('declined') : 'Not made';
+    if ($st === 'fixed') return $team ? 'The manager said “Not quite” on ' . $since('fixed') . ' and can send it again' : 'You said “Not quite”: send it again with the fix';
+    if ($why !== '') {
+      if (!$team) return $st === 'confirmed' ? 'Confirmed: a person checks it next' : 'A person checks it next';
+      return 'Waiting for you: ' . sprintf(isset(RB_WHY[$why]) ? RB_WHY[$why] : 'it needs a look', (int) (isset($o['days']) ? $o['days'] : 3));
+    }
+    if ($st === 'confirmed') return $team ? 'Confirmed, publishing at the next hourly merge' . ((int) $r['pr'] > 0 ? ' (#' . (int) $r['pr'] . ')' : '') : 'Confirmed: on the listing within the hour';
+    return $team ? 'Read, waiting for the manager to confirm (since ' . $since('waiting') . ')' : 'Read: check it and confirm (since ' . $since('waiting') . ')';
+  }
+  $status = (string) $e['status'];
+  if ($status === 'done') return ($team ? 'Done' : 'Published') . ((int) $e['decided'] > 0 ? ' on ' . rb_ny((int) $e['decided'], 'M j') : '');
+  if ($status === 'declined') return $team ? 'Declined' . ((int) $e['decided'] > 0 ? ' on ' . rb_ny((int) $e['decided'], 'M j') : '') : 'Not made';
+  if ($q && (string) $q['state'] === 'held') return $team ? 'Waiting for you: ' . (isset($q['reason']) && $q['reason'] === 'pr-closed' ? RB_WHY['gate'] : (isset($q['reason']) && $q['reason'] === 'unplaced' ? RB_WHY['unplaced'] : RB_WHY['held'])) : 'A person checks it next';
+  if ($status === 'pr') return $team ? 'Publishing at the next hourly merge' : 'Going on the listing within the hour';
+  if ($status === 'sending') return 'Sending';
+  if ($q && (string) $q['state'] === 'waiting') return $team ? 'In a run’s pull request, waiting for its merge' : 'Going on the listing soon';
+  $next = rb_next_run(isset($o['runs']) ? $o['runs'] : array(), $now);
+  return ($team ? 'Waiting for the queue run' : 'Waiting to be read') . ($next !== '' ? ' (next ' . $next . ')' : '');
+}
+
+// ----- Pushing a program manager's update live, from /edit/updates/ (Updates to approve) -----
 // A manager's "Send an update" is free text. On the claims page, someone with Publish sees the listing's fields as main
 // has them, changes what the update asks for, and pushes it: one commit to data/programs.json on main through the GitHub
 // key, as the switches page does, so the site builds, tests and publishes it in about ten minutes. The change carries a
 // "told" entry ("from the program itself"), so no run puts the website's older words back. Only the fields below can be
-// changed here, each checked the way the build checks it, so a push can't leave main unable to build. Programs only:
-// camps have no "told" entries yet (step M2 adds them). build.mjs pastes this file into the claims page after gh.php.
+// changed here, each checked the way the build checks it, so a push can't leave main unable to build. Programs only
+// (a camp's update is applied from its reading, below). build.mjs pastes this file into the claims page after gh.php
+// and src/server/readback.php.
 
 const CP_DAYS = array('mon', 'tue', 'wed', 'thu', 'fri');
 const CP_WDAYS = array('sat', 'sun');
@@ -530,24 +878,187 @@ function cp_form_html($id, $v, $csrf) {
   }
   return $o . '</fieldset><div class="actions"><button class="btn primary" type="submit" name="do" value="edit_push">Push it live</button></div></form>';
 }
-// One settled update: what it was, how it ended, and for one pushed from here, each field before and after.
-function cp_handled_html($x, $name, $day, $decide) {
+// One settled update: what it was, how it ended, and for one pushed or applied from here, each field before and after.
+// $state is its line in the words the page uses (rb_state_line), and $r its reading, if the queue run made one.
+function cp_handled_html($x, $name, $day, $decide, $state = '', $r = null) {
   $pd = isset($x['pushed']) && $x['pushed'] !== '' ? json_decode($x['pushed'], true) : null;
-  $how = $x['status'] === 'declined' ? 'Declined' : (is_array($pd) ? 'Pushed live from here' : 'Done (marked here, or settled by the queue run)');
-  $o = '<details class="panel handled" data-edit="' . (int) $x['id'] . '"><summary><b>' . cp_h($name) . '</b> · ' . $how . ' · ' . cp_h($day) . '</summary>';
+  $how = $state !== '' ? $state : ($x['status'] === 'declined' ? 'Declined' : (is_array($pd) ? 'Pushed live from here' : 'Done (marked here, or settled by the queue run)'));
+  $o = '<details class="panel handled" data-edit="' . (int) $x['id'] . '"><summary><b>' . cp_h($name) . '</b> · ' . cp_h($how) . ' · ' . cp_h($day) . '</summary>';
+  if ($decide && $r && !is_array($pd)) $o .= cp_reading_table($r);
   if ($decide) {
     $o .= '<p class="hint">From ' . cp_h($x['first'] . ' ' . $x['last']) . ' &lt;' . cp_h($x['email']) . '&gt;</p>'
       . '<pre class="edit-ask">' . cp_h($x['body']) . ($x['link'] !== '' ? "\n\nLink: " . cp_h($x['link']) : '') . '</pre>';
   }
   if (is_array($pd) && !empty($pd['fields'])) {
     $o .= '<div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>';
-    foreach ($pd['fields'] as $r) $o .= '<tr><th scope="row">' . cp_h(array_key_exists($r[0], CP_LABELS) ? CP_LABELS[$r[0]] : $r[0]) . '</th><td>' . cp_h($r[1]) . '</td><td>' . cp_h($r[2]) . '</td></tr>';
+    foreach ($pd['fields'] as $f) $o .= '<tr><th scope="row">' . cp_h(array_key_exists($f[0], CP_LABELS) ? CP_LABELS[$f[0]] : rb_label($f[0])) . '</th><td>' . cp_h($f[1]) . '</td><td>' . cp_h($f[2]) . '</td></tr>';
     $o .= '</tbody></table></div>' . (isset($pd['commit']) ? '<p class="hint">Commit ' . cp_h($pd['commit']) . ' on main.</p>' : '');
   }
   return $o . '</details>';
 }
 
+// ----- Step M1: a manager's update the queue run read into fields (a "reading"), applied from here -----
+// The shared half (what a reading may set, how it is written, its words) is src/server/readback.php, pasted in before
+// this file. Apply writes the reading into the listing on main as one commit, like Push it live, with a told entry
+// ("from its update, applied on Updates to approve"); Edit then apply changes a value first. Programs and camps alike.
+// The manager hears "Your update is live" from the hourly job once the site has had time to publish (cp_tell_later).
+
+// The listing's data file as main has it: the program or camp record (an object inside the decoded file, so changing
+// it changes the file), the decoded file, its sha and its text; or a sentence saying why not.
+function cp_listing($key) {
+  $camp = rb_kind($key) === 'c'; $path = $camp ? 'data/camps.json' : 'data/programs.json';
+  $f = gh_file($path, 'main');
+  if ($f === null || $f[0] === '') return 'The listings couldn’t be read from GitHub. Try again in a minute.';
+  $doc = json_decode($f[0]);
+  $list = $camp ? (is_object($doc) && isset($doc->camps) && is_array($doc->camps) ? $doc->camps : null) : $doc;
+  if (!is_array($list)) return $path . ' on main isn’t in the shape expected, so nothing was changed.';
+  foreach ($list as $x) if (is_object($x) && isset($x->id) && $x->id === substr($key, 2)) return array('path' => $path, 'doc' => $doc, 'rec' => $x, 'sha' => $f[1], 'raw' => $f[0]);
+  return 'This listing isn’t in ' . $path . ' on main (a hidden test listing, say), so it can’t be applied from here.';
+}
+// Writes $set (path => value) into the listing on main, if each field still holds what the reading saw ($was). Gives
+// array(each field before and after in the page's words, the commit, '') or array(array(), '', what's wrong).
+function cp_commit_reading($key, $name, $set, $was, $says) {
+  $L = cp_listing($key);
+  if (is_string($L)) return array(array(), '', $L);
+  $recs = rb_write($L['rec'], $set, array(), $says, cp_today(), RB_HOW_APPLIED, $was);
+  if ($recs === null) return array(array(), '', 'The listing changed on the site after the update was read (a run, or another update), so nothing was written. Look at the listing, then use Edit then apply.');
+  if (!$recs) return array(array(), '', 'Nothing in it is different from the listing, so there was nothing to apply.');
+  list($put, $said) = gh_put($L['path'], rb_json($L['doc'], $L['raw']), $L['sha'], 'Updates to approve: ' . $name . ', a program manager’s update, applied', 'main');
+  if (!$put) return array(array(), '', $said);
+  $rows = array(); foreach ($set as $k => $v) $rows[] = array($k, rb_say($k, isset($was[$k]) ? $was[$k] : null), rb_say($k, $v));
+  return array($rows, $said, '');
+}
+// "Your update is live" from the hourly job, once what was committed here has had time to publish: the manager's
+// queue item, settled as published by the owner ("applied"). False when the queue isn't there to send it.
+function cp_tell_later($db, $eid, $email, $listing, $name) {
+  try {
+    $db->prepare("INSERT OR IGNORE INTO queue_items (id, kind, email, listing, what, seen, state, told) VALUES (?, 'proposal', ?, ?, ?, ?, 'closed', 0)")->execute(array('e' . $eid, $email, $listing, $name, time()));
+    $db->prepare("UPDATE queue_items SET state = 'closed', outcome = 'published', reason = '', run = 'applied', pr = 0, decided = ?, told = 0, email = ? WHERE id = ? AND told <= 0")->execute(array(time(), $email, 'e' . $eid));
+    return true;
+  } catch (Exception $e) { return false; }
+}
+// Moves a reading on, noting when each state began and who moved it.
+function cp_reading_state($db, $eid, $state, $who) {
+  try {
+    $st = $db->prepare('SELECT states FROM edit_readings WHERE edit_id = ?'); $st->execute(array($eid)); $s = json_decode((string) $st->fetchColumn(), true);
+    if (!is_array($s)) $s = array(); $s[$state] = time();
+    $db->prepare("UPDATE edit_readings SET state = ?, why = '', who = ?, states = ? WHERE edit_id = ?")->execute(array($state, $who, json_encode($s), $eid));
+  } catch (Exception $e) { /* a database from before step M1 */ }
+}
+// The reading as a table, field by field: what the listing says, and what the update gives.
+function cp_reading_table($r) {
+  $recs = json_decode((string) $r['records'], true) ?: array();
+  $o = '';
+  if ($recs) {
+    $o .= rb_rows_html($recs);
+    if (rb_has_dates($recs)) $o .= '<p class="hint">It adds or changes sign-up dates: families following the listing are emailed about each one.</p>';
+  } else $o .= '<p class="hint">The run couldn’t put any of it in a field.</p>';
+  $aside = json_decode((string) $r['aside'], true) ?: array();
+  if ($aside) $o .= '<p class="hint">Read, but never applied from here (change it by hand if it’s right): ' . cp_h(implode('; ', array_map(function ($a) { return $a['path'] . ' to “' . $a['new'] . '”'; }, $aside))) . '.</p>';
+  $bad = json_decode((string) $r['bad'], true) ?: array();
+  if ($bad) $o .= '<p class="hint">Left out, because the site’s checks caught it: ' . cp_h(implode('; ', $bad)) . '.</p>';
+  return $o;
+}
+// Edit then apply: each field of the reading as a box to change, in the shape it has.
+function cp_reading_form($id, $key, $r, $csrf, $page) {
+  $recs = json_decode((string) $r['records'], true) ?: array();
+  $u = 'rb' . (int) $id . '-';
+  $dn = array('mon' => 'Mon', 'tue' => 'Tue', 'wed' => 'Wed', 'thu' => 'Thu', 'fri' => 'Fri', 'sat' => 'Sat', 'sun' => 'Sun');
+  $o = '<form method="post" action="./" class="g-form push-form" data-reading="' . (int) $id . '"><input type="hidden" name="csrf" value="' . cp_h($csrf) . '"><input type="hidden" name="id" value="' . (int) $id . '"><input type="hidden" name="page" value="' . (int) $page . '">';
+  foreach ($recs as $i => $x) {
+    $path = $x['path']; $type = rb_type($key, $path); $v = $x['new']; $n = 'f[' . cp_h($path) . ']'; $fid = $u . $i; $lab = cp_h(rb_label($path));
+    if ($type === 'wdays' || $type === 'wend') {
+      $o .= '<fieldset class="push-ticks"><legend>' . $lab . '</legend>';
+      foreach ($type === 'wdays' ? array('mon', 'tue', 'wed', 'thu', 'fri') : array('sat', 'sun') as $d) $o .= '<label class="tick"><input type="checkbox" name="' . $n . '[]" value="' . $d . '"' . (in_array($d, (array) $v, true) ? ' checked' : '') . '> ' . $dn[$d] . '</label>';
+      $o .= '</fieldset>';
+    } elseif ($type === 'times') {
+      foreach (array('sat', 'sun') as $d) $o .= '<label for="' . $fid . $d . '">' . $lab . ': ' . $dn[$d] . '</label><input id="' . $fid . $d . '" type="text" name="' . $n . '[' . $d . ']" value="' . cp_h(isset($v[$d]) ? $v[$d] : '') . '" maxlength="120">';
+    } elseif ($type === 'dates') {
+      $o .= '<fieldset class="push-dates"><legend>' . $lab . '</legend>';
+      $rows = (array) $v; $rows[] = array('date' => '', 'kind' => 'open', 'label' => '');
+      foreach ($rows as $j => $d) {
+        $o .= '<div class="push-date"><input type="date" name="' . $n . '[' . $j . '][date]" value="' . cp_h($d['date']) . '" aria-label="Day"><select name="' . $n . '[' . $j . '][kind]" aria-label="What kind of date">';
+        foreach (CP_KIND_WORDS as $k => $w) $o .= '<option value="' . $k . '"' . ($d['kind'] === $k ? ' selected' : '') . '>' . cp_h($w) . '</option>';
+        $o .= '</select><input type="text" name="' . $n . '[' . $j . '][label]" value="' . cp_h($d['label']) . '" maxlength="120" placeholder="What happens that day" aria-label="What happens that day"></div>';
+      }
+      $o .= '</fieldset>';
+    } else {
+      $text = $type === 'runs' ? implode("\n", array_map(function ($p) { return $p[0] . ' to ' . $p[1]; }, (array) $v)) : ($type === 'isodays' ? implode("\n", (array) $v) : (string) $v);
+      $long = $type === 'runs' || $type === 'isodays' || (strpos($type, 'text:') === 0 && (int) substr($type, 5) > 300);
+      $hint = $type === 'runs' ? ' (one stretch a line: 2027-06-07 to 2027-06-25)' : ($type === 'isodays' ? ' (one day a line: 2027-02-16)' : '');
+      $o .= '<label for="' . $fid . '">' . $lab . $hint . '</label>' . ($long ? '<textarea id="' . $fid . '" name="' . $n . '" rows="3">' . cp_h($text) . '</textarea>' : '<input id="' . $fid . '" type="text" name="' . $n . '" value="' . cp_h($text) . '">');
+    }
+  }
+  return $o . '<div class="actions"><button class="btn primary" type="submit" name="do" value="rb_edit_apply">Apply with these values</button></div></form>';
+}
+// The same fields from the form, checked the way a reading's values are. Gives array(path => value, '') or
+// array(array(), what's wrong).
+function cp_reading_post($key, $r, $f, $ctx) {
+  $recs = json_decode((string) $r['records'], true) ?: array();
+  $f = is_array($f) ? $f : array(); $set = array();
+  foreach ($recs as $x) {
+    $path = $x['path']; $type = rb_type($key, $path); $v = isset($f[$path]) ? $f[$path] : null;
+    if ($type === 'wdays' || $type === 'wend') $v = is_array($v) ? array_values(array_filter($v, 'is_string')) : array();
+    elseif ($type === 'times') { $t = array(); foreach (array('sat', 'sun') as $d) if (is_array($v) && isset($v[$d]) && is_string($v[$d]) && trim($v[$d]) !== '') $t[$d] = $v[$d]; $v = $t; }
+    elseif ($type === 'dates') { $d = array(); foreach (is_array($v) ? array_slice($v, 0, 13) : array() as $row) if (is_array($row) && (trim((string) ($row['date'] ?? '')) !== '' || trim((string) ($row['label'] ?? '')) !== '')) $d[] = array('date' => (string) ($row['date'] ?? ''), 'kind' => (string) ($row['kind'] ?? 'open'), 'label' => (string) ($row['label'] ?? '')); $v = $d; }
+    elseif ($type === 'runs') { $d = array(); foreach (preg_split('/\R/', is_string($v) ? $v : '') as $line) if (preg_match('/(\d{4}-\d{2}-\d{2})\s*(?:to|-|–)\s*(\d{4}-\d{2}-\d{2})/', $line, $m)) $d[] = array($m[1], $m[2]); $v = $d; }
+    elseif ($type === 'isodays') { preg_match_all('/\d{4}-\d{2}-\d{2}/', is_string($v) ? $v : '', $m); $v = $m[0]; }
+    elseif ($type === 'money' || $type === 'season') $v = is_string($v) && preg_match('/^\d+(\.\d+)?$/', trim($v)) ? (strpos($v, '.') !== false ? (float) $v : (int) $v) : null;
+    list($ok, $why) = rb_value($type, $v, $ctx + array('had' => $x['old']));
+    if ($why !== '') return array(array(), rb_label($path) . ': ' . $why . '.');
+    $set[$path] = $ok;
+  }
+  return array($set, '');
+}
+// One waiting update on Updates to approve. $o: 'decide', 'push' (Publish), 'csrf', 'page', 'name', 'day', 'state'
+// (its line), 'form' (Push it live's values, or why there is no form: 'camp', 'unread', 'missing', 'nokey'),
+// 'reading' (the reading, or null). Someone with Listings and not Decide sees its line and nothing else.
+function cp_update_html($x, $o) {
+  $id = (int) $x['id']; $r = $o['reading'];
+  $h = '<div class="panel upd" id="upd-' . $id . '" data-edit="' . $id . '"><h3>' . cp_h($o['name']) . ' <span class="hint">' . cp_h($x['listing']) . '</span></h3>'
+    . '<p class="upd-state"><b>' . cp_h($o['state']) . '</b></p>';
+  if (!$o['decide']) return $h . '<p class="hint">A change to the listing, sent ' . cp_h($o['day']) . '.</p></div>';
+  $h .= '<p class="hint">From ' . cp_h($x['first'] . ' ' . $x['last']) . ' &lt;' . cp_h($x['email']) . '&gt;, ' . cp_h($o['day']) . '. In their words:</p>'
+    . '<pre class="edit-ask">' . cp_h($x['body']) . ($x['link'] !== '' ? "\n\nLink: " . cp_h($x['link']) : '') . '</pre>';
+  $form = function ($buttons, $extra = '', $cls = 'actions') use ($id, $o) { return '<form method="post" action="./" class="' . $cls . '"><input type="hidden" name="csrf" value="' . cp_h($o['csrf']) . '"><input type="hidden" name="id" value="' . $id . '"><input type="hidden" name="page" value="' . (int) $o['page'] . '">' . $extra . $buttons . '</form>'; };
+  $btn = function ($do, $label, $cls = 'btn') { return '<button class="' . $cls . '" type="submit" name="do" value="' . $do . '">' . $label . '</button>'; };
+  $live = $x['status'] !== 'new' && empty($o['stuck']);   // publishing already (a manager's yes, or the listing tools), unless its pull request was closed
+  if ($r) {
+    $h .= '<p class="hint">How the queue run read it into the listing’s fields:</p>' . cp_reading_table($r);
+    $open = !$live && in_array($r['state'], array('waiting', 'confirmed'), true) && (json_decode((string) $r['records'], true) ?: array());
+    if ($open && $o['push']) {
+      $h .= $form($btn('rb_apply', 'Apply', 'btn primary'))
+        . '<details class="upd-edit"><summary>Edit then apply</summary>' . cp_reading_form($id, $x['listing'], $r, $o['csrf'], $o['page']) . '</details>'
+        . '<p class="hint">Apply writes it to the listing as one commit on main: on the site in about ten minutes, once the build and its tests pass, marked as the program’s own word. The manager is emailed once it’s live.</p>';
+    } elseif ($open) $h .= '<p class="hint">Applying it is a commit to the site, which needs Publish.</p>';
+  } elseif (!$live) {
+    $fv = $o['form'];
+    if (is_array($fv)) $h .= cp_form_html($id, $fv, $o['csrf']);
+    elseif ($fv === 'camp') $h .= '<p class="hint">A camp’s update is applied from its reading, once the queue run has read it.</p>';
+    elseif ($fv === 'unread') $h .= '<p class="hint">The listing couldn’t be read from GitHub just now, so there’s no form to push it. Reload in a minute.</p>';
+    elseif ($fv === 'missing') $h .= '<p class="hint">This listing isn’t in data/programs.json on main (a hidden test listing, say), so it can’t be pushed from here.</p>';
+    elseif ($fv === 'nokey') $h .= '<p class="hint">There’s no form to push it: the GitHub key file isn’t on the server.</p>';
+    elseif (!$o['push']) $h .= '<p class="hint">Nothing here has changed the site yet. Pushing one live needs Publish.</p>';
+  }
+  if (!$live) {
+    $h .= '<details class="upd-other"><summary>Handled it another way, or not making it</summary>'
+      . $form('<label class="tick"><input type="checkbox" name="sure" value="1"> It’s on the site now</label>' . $btn('edit_done', 'I changed it myself'))
+      . '<p class="hint">“I changed it myself” emails the manager that their change is on the site, so tick the box only once it is.</p>'
+      . $form('<input type="text" name="why_text" maxlength="300" placeholder="Why, in a sentence (it goes in the email)" aria-label="Why">' . $btn('edit_no', 'Decline'), '', 'actions decline-why')
+      . '</details>';
+  }
+  return $h . '</div>';
+}
+
 $ready = gh_ready();
+// Step M1: reading a manager's update back to them (the switch), how long a reading waits for their yes, when the queue
+// run reads the queue, the sign-up services a sign-up link may be on, and whether the private queue is there to send
+// "Your update is live" once a change applied here has published.
+$RB_ON = false;
+$RB = array('days' => 3, 'runs' => array('14:35'), 'now' => time(), 'wait' => 1200);
+$RB_HOSTS = json_decode('["hisawyer.com","forms.gle","docs.google.com","jotform.com","typeform.com","eventbrite.com","jackrabbitclass.com","captyn.com","square.site","squareup.com","paypal.com","paypal.me","venmo.com","buy.stripe.com","checkout.stripe.com","regpack.com","ultracamp.com","campbrainregistration.com","campminder.com","linktr.ee"]', true);
+$RB_DOMAINS = json_decode('{"p:test-listing-premium":"phillyafterschool.org","p:test-listing-free":"joshsilverbauer.com","p:imagine-that-philly":"imaginethatphilly.org","p:nebinger-clubs":"philasd.org","p:girls-on-the-run":"gotrphiladelphia.org","p:soccer-shots-bache-martin":"bachemartin.org","p:fairmount-mountain-bike-team":"bachemartin.org","p:beat-the-streets-wrestling":"btsphilly.org","p:philadelphia-city-rowing":"philadelphiacityrowing.org","p:nebinger-arts-partners":"nebingerpta.org","p:meredith-clubs":"meredithmatters.org","p:coppin-clubs":"philasd.org","p:zhang-sah":"zhangsah.org","p:zhang-sah-mt-airy":"zhangsah.org","p:jordan-family-learning-center":"jordanfamilylearningcenter.com","p:shot-tower-rec":"phila.gov","p:chew-playground":"phila.gov","p:wharton-square-playground":"phila.gov","p:disilvestro-playground":"phila.gov","p:francisville-rec":"phila.gov","p:clemente-playground":"phila.gov","p:rumph-rec":"phila.gov","p:mount-airy-playground":"phila.gov","p:marian-anderson-rec":"phila.gov","p:capitolo-playground":"phila.gov","p:markward-playground":"phila.gov","p:philly-inmovement":"phillyinmovement.com","p:settlement-kaleidoscope-plus":"settlementmusic.org","p:philly-art-center-qv":"phillyartcenter.com","p:old-pine":"oldpinecommunitycenter.org","p:parent-infant-center":"parentinfantcenter.org","p:butchers-sew-shop":"butcherssewshop.com","p:mister-johns-music":"misterjohnsmusic.com","p:music-theatre-philly":"musictheatrephilly.com","p:arden-drama-school":"ardentheatre.org","p:walnut-street-theatre-school":"coursestorm.com","p:coco-academy":"cocoacademyphl.com","p:queen-and-rook":"queenandrookcafe.com","p:everland-homework-club":"shopeverland.com","p:beehive-at-bok":"beehiveatbok.com","p:dandelion-after-school":"thedandelionproject.us","p:code-ninjas-south-philly":"codeninjas.com","p:brilliant-minds":"philasd.org","p:early-childhood-environment":"philasd.org","p:principal-academy":"philasd.org","p:little-shepherds":"philasd.org","p:movemakers":"movemakersphilly.com","p:kids-on-12th":"ko12.org","p:columbus-square-rec":"phila.gov","p:hawthorne-cultural-center":"phila.gov","p:starr-garden-rec":"phila.gov","p:palumbo-rec":"phila.gov","p:mighty-writers-el-futuro":"mightywriters.org","p:free-library-leap":"freelibrary.org","p:fleisher-art-memorial":"fleisher.org","p:makom-community":"makomcommunity.org","p:vare-washington-edey":"phila.gov","p:childs-edey":"gpca-phila.org","p:vare-washington-clubs":"vwtigers.com","p:sunrise-mccall":"sunriseofphila.org","p:sunrise-stanton":"sunriseofphila.org","p:mccall-clubs":"philasd.org","p:sawubona-creativity-project":"sawubonacreativityproject.org","p:playarts-day-camps":"playartsphilly.com","p:philly-rock-gym-day-camps":"philarockgym.com","p:skate-the-foundry":"skatethefoundry.com","p:pafa-saturday-art":"pafa.org","p:moore-young-artists-workshop":"moore.edu","p:philadelphia-museum-of-art-kids":"philamuseum.org","p:made-institute-sunday-sewing":"made-institute.com","p:rock-school-for-dance":"therockschool.org","p:koresh-school-of-dance":"koreshdance.org","p:school-of-philadelphia-ballet":"philadelphiaballet.org","p:zazz-dance":"zazzphilly.com","p:ics-21st-century":"independencecharter.org","p:beacon-center":"beaconcenterforchildren.com","p:evolve-dance":"evolvedancephilly.com","p:martial-posture":"martialposture.com","p:yous-fitfulness":"yous.life","p:temple-music-prep-cmsp":"temple.edu","p:wissahickon-skating-club":"wissskating.com","p:penn-ice-rink":"upenn.edu","p:starfinder-saturday-soccer":"starfinderfoundation.org","p:franklin-institute-pacts":"fi.edu","p:macguffin-theatre":"macguffintf.com","p:philadelphia-dance-academy":"philadelphiadanceacademy.com","p:sunrise-kirkbride":"sunriseofphila.org","p:sunrise-key":"sunriseofphila.org","p:kirkbride-clubs":"philasd.org","p:sunrise-southwark":"sunriseofphila.org","p:southwark-clubs":"philasd.org","p:stanton-clubs":"philasd.org","p:marian-anderson-clubs":"philasd.org","p:childs-clubs":"philasd.org","p:bache-martin-clubs":"bachemartin.org","p:greenfield-clubs":"philasd.org","p:east-passyunk-rec":"phila.gov","p:philadelphia-martial-arts-academy":"philadelphiamartialartsacademy.com","p:fitness-alive-south-philly":"fitnessalivephilly.com","p:christian-street-ymca":"philaymca.org","p:hudson-table-philadelphia":"hudsontable.com","p:rizzo-rink":"phila.gov","p:flips-4-kidz":"flips4kidz.com","p:equilibrium-dance-academy":"equilibriumdanceacademy.com","p:blue-chip-flag-south-philadelphia":"bluechipyouthsports.com","p:kumon-south-philadelphia":"kumon.com","p:pennsport-school-of-dance":"pennsportschoolofdance.com","p:philly-pack":"phillypack.org","p:magic-gardens-family-jams":"phillymagicgardens.org","p:phield-house":"phieldhouse.com","p:philadelphia-school-of-circus-arts":"phillycircus.com","p:schuylkill-center":"schuylkillcenter.org","p:flipout-productions":"flipoutproductions.com","p:elite-sports-factory":"elitesportsfactory.com","p:movement-callowhill":"movementgyms.com","p:the-philadelphia-school":"tpschool.org","p:nlarts":"nlarts.org","p:philadelphia-youth-basketball":"phillyyouthbasketball.org","p:awbury-arboretum":"awbury.org","p:skilladelphia":"skilladelphia.org","p:philly-art-center-mt-airy":"phillyartcenter.com","p:philly-art-center-fairmount":"phillyartcenter.com","p:uykq-after-care":"urbanyouthkq.com","p:byers-after-school":"byerschool.org","p:cpa-robert-morris":"caringpeoplealliance.org","p:morris-clubs":"philasd.org","p:water-tower-rec":"phila.gov","p:mastermindz-thomas":"masterycharter.org","p:safehaven-thomas":"masterycharter.org","p:bgc-emlen":"bgcphila.org","p:emlen-clubs":"philasd.org","p:legacy-champions-on-the-rise":"legacyyte.org","p:sbnp-wright":"joinsbnp.org","p:zhang-sah-school-based":"zhangsah.org","p:iac-edmonds":"iacphila.org","p:ymwic-edmonds":"ymwicfoundation.org","p:mander-playground":"phila.gov","p:gathers-rec":"phila.gov","p:happy-hollow-playground":"phila.gov","p:ela-willard":"earlylifeacademy.org","p:wes-willard":"weshealth.org","p:uacs-lea":"philasd.org","p:safe-haven-rhoads":"tocfwh.org","p:rebel-tumblers-rhoads":"rebelartsmovement.com","p:ymca-juniata-park":"philaymca.org","p:asas-juniata-park":"afterschoolallstars.org","p:bgc-greenberg":"bgcphila.org","p:philly-kidz-greenberg":"phillykidzinitiative.com","p:pennypack-environmental-center":"phila.gov","p:gpca-fell":"gpca-phila.org","p:ace-locke":"cchss.org","p:ela-richmond":"earlylifeacademy.org","p:ela-webster":"earlylifeacademy.org","p:webster-clubs":"philasd.org","p:bgc-stephen-girard":"bgcphila.org","p:bgc-mifflin":"bgcphila.org","p:cpa-south-bgc":"caringpeoplealliance.org","p:lee-cultural-center":"phila.gov","p:cohocksink-rec":"phila.gov","p:ymca-dunbar":"philaymca.org","p:catholic-charities-cayuga":"ccphila.org","p:catholic-charities-mayfair":"ccphila.org","p:bgc-bayard-taylor":"bgcphila.org","p:xiente-moffet":"xiente.org","p:al-bustan-moffet":"albustanseeds.org","p:philly-kidz-anne-frank":"phillykidzinitiative.com","p:dendy-rec":"phila.gov","p:hunting-park-rec":"phila.gov","p:towey-playground":"phila.gov","p:ymca-kelley":"philaymca.org","p:ymca-gideon":"philaymca.org","p:ymca-blaine":"philaymca.org","p:ymca-hopkinson":"philaymca.org","p:kelley-clubs":"philasd.org","p:gideon-clubs":"philasd.org","p:blaine-clubs":"philasd.org","p:hopkinson-clubs":"philasd.org","p:penn-alexander-clubs":"philasd.org","p:gpca-steel":"gpca-phila.org","p:steel-clubs":"philasd.org","p:ad-prima-clubs":"adprimacharterschools.org","p:pyn-conwell":"pyninc.org","p:lets-dance-conwell":"philasd.org","p:conwell-clubs":"philasd.org","p:ecs-mya":"ecsphilly.org","p:auni-cooking-club":"upenn.edu","p:mya-clubs":"philasd.org","p:ace-martha-washington":"cchss.org","p:ace-rhoads":"cchss.org","p:dance-exchange-olney":"philasd.org","p:martha-washington-clubs":"philasd.org","p:playarts-afterschool":"playartsphilly.com","p:fishtown-rec":"phila.gov","p:shissler-rec":"phila.gov","p:stem-prep":"stempreparatory.org","p:adaire-clubs":"philasd.org","p:community-academy-clubs":"communityacademy.org","p:change-4-a-dollar-mastery-prep":"masterycharter.org","p:mastery-prep-clubs":"masterycharter.org","p:gamp-clubs":"philasd.org","p:aspira-acap-esperanza":"aspirapa.org","p:aspira-hostos":"aspirapa.org","p:hostos-clubs":"google.com","p:esperanza-elementary-clubs":"esperanzaacademycs.org","p:baywaycares-mastery-cleveland":"masterycharter.org","p:mastery-cleveland-clubs":"masterycharter.org","p:asas-mcdaniel":"afterschoolallstars.org","p:brooklyn-robot-foundry-mcdaniel":"brooklynrobotfoundry.com","p:brooklyn-robot-foundry-fundays":"brooklynrobotfoundry.com","p:sunrise-blankenburg":"sunriseofphila.org","p:blankenburg-clubs":"philasd.org","p:gla-southwest-clubs":"glacharter.org","p:hackett-clubs":"philasd.org","p:uacs-hamilton":"philasd.org","p:hamilton-clubs":"philasd.org","p:christy-rec":"phila.gov","p:baywaycares-mastery-harrity":"masterycharter.org","p:mastery-harrity-clubs":"masterycharter.org","p:right-at-school-ethel-allen":"rightatschool.com","p:ethel-allen-clubs":"philasd.org","p:joshuas-academy-mastery-wister":"masterycharter.org","p:mastery-wister-clubs":"masterycharter.org","p:girls-inc-heston":"girlsincpa-nj.org","p:heston-clubs":"philasd.org","p:sunrise-mcmichael":"sunriseofphila.org","p:mcmichael-clubs":"philasd.org","p:squashsmarts":"squashsmarts.org","p:miles-mack-playground":"phila.gov","p:cora-northwood":"coraservices.org","p:northwood-clubs":"northwoodcs.org","p:uacs-comegys":"philasd.org","p:comegys-clubs":"philasd.org","p:baywaycares-mastery-clymer":"masterycharter.org","p:mastery-clymer-clubs":"masterycharter.org","p:harlem-lacrosse-olney":"harlemlacrosse.org","p:cora-olney":"coraservices.org","p:ziehler-playground":"phila.gov","p:sunrise-bluford":"sunriseofphila.org","p:legacy-mcclure":"legacyyte.org","p:belmont-academy-ost":"belmontcharternetwork.org","p:greener-partners-belmont-academy":"greenerpartners.org","p:belmont-charter-ost":"belmontcharternetwork.org","p:catharine-clubs":"philasd.org","p:mcclure-clubs":"philasd.org","p:bluford-clubs":"philasd.org","p:mccreesh-playground":"phila.gov","p:sunrise-bryant":"sunriseofphila.org","p:bryant-clubs":"philasd.org","p:ecs-add-b-anderson":"ecsphilly.org","p:add-b-anderson-clubs":"philasd.org","p:ymca-rhodes":"philaymca.org","p:rhodes-clubs":"philasd.org","p:shuler-playground":"phila.gov","p:ymca-duckrey":"philaymca.org","p:duckrey-clubs":"philasd.org","p:winchester-playground":"phila.gov","p:ymca-potter-thomas":"philaymca.org","p:potter-thomas-clubs":"philasd.org","p:mastermindz-mastery-mann":"masterycharter.org","p:mastery-mann-clubs":"masterycharter.org","p:mastermindz-mastery-smedley":"masterycharter.org","p:mastery-smedley-clubs":"masterycharter.org","p:tacony-clubs":"ap-schools.org","p:north-light-kidzone":"northlightcommunitycenter.org","p:dobson-clubs":"philasd.org","p:roxy-after-school":"roxboroughchurch.org","p:shawmont-clubs":"philasd.org","p:ymca-base-fitzpatrick":"philaymca.org","p:pyn-fitzpatrick":"pyninc.org","p:fitzpatrick-clubs":"philasd.org","p:launch-philly-dick":"launchphilly.org","p:dick-partners":"philasd.org","p:as-jenks-clubs":"philasd.org","p:cyba-basketball":"cybabasketball.org","p:sunrise-bregy":"sunriseofphila.org","p:bregy-clubs":"philasd.org","p:launch-philly-peirce":"launchphilly.org","p:peirce-clubs":"philasd.org","p:methodist-services-welsh":"mshn.org","p:welsh-partners":"philasd.org","p:fell-partners":"philasd.org","p:pyb-mifflin":"phillyyouthbasketball.org","p:bayard-taylor-partners":"philasd.org","p:legacy-oec":"legacyyte.org","p:oec-clubs":"philasd.org","p:legacy-pennell":"legacyyte.org","p:pennell-clubs":"philasd.org","p:right-at-school-prince-hall":"rightatschool.com","p:prince-hall-clubs":"philasd.org","p:mural-arts-lamberton":"muralarts.org","p:lamberton-clubs":"philasd.org","p:yalc-ellwood":"yalcpa.org","p:ellwood-clubs":"philasd.org","p:ymca-hartranft":"philaymca.org","p:hartranft-clubs":"philasd.org","p:sunrise-barry":"sunriseofphila.org","p:barry-clubs":"philasd.org","p:ymca-sheppard":"philaymca.org","p:sheppard-clubs":"philasd.org","p:bgc-ludlow":"bgcphila.org","p:ludlow-clubs":"philasd.org","p:girard-partners":"philasd.org","p:hackett-partners":"philasd.org","p:baywaycares-northwood":"northwoodcs.org","p:green-woods-clubs":"greenwoodscharter.org","p:sunrise-morton":"sunriseofphila.org","p:morton-clubs":"philasd.org","p:new-foundations-paw-pals":"newfoundations.org","p:new-foundations-clubs":"newfoundations.org","p:bgc-ben-franklin":"bgcphila.org","p:bgc-sullivan":"bgcphila.org","p:bgc-forrest":"bgcphila.org","p:methodist-services-farrell":"mshn.org","p:methodist-services-gompers":"mshn.org","p:al-bustan-farrell":"albustanseeds.org","p:occcda-carnell":"occcda.org","p:yalc-carnell":"yalcpa.org","p:tarken-rec":"phila.gov","p:carmella-playground":"phila.gov","p:gambrel-playground":"phila.gov","p:russo-park":"phila.gov","p:ben-franklin-clubs":"philasd.org","p:sullivan-clubs":"philasd.org","p:farrell-clubs":"philasd.org","p:forrest-clubs":"philasd.org","p:carnell-clubs":"philasd.org","p:bgc-solis-cohen":"bgcphila.org","p:cora-jh-brown":"coraservices.org","p:jh-brown-clubs":"philasd.org","p:penrose-clubs":"philasd.org","p:iac-cooke":"iacphila.org","p:pyn-cooke":"pyninc.org","p:pal-tilden":"phillypal.org","p:tilden-clubs":"philasd.org","p:ad-prima-overbrook-clubs":"adprimacharterschools.org","p:beyond-basic-learning-academy":"btblearningacademy.org","c:philly-art-center":"phillyartcenter.com","c:fleisher-art-memorial-camp":"fleisher.org","c:mister-johns-music-camp":"misterjohnsmusic.com","c:music-theatre-philly-camp":"musictheatrephilly.com","c:movemakers-camp":"movemakersphilly.com","c:queen-and-rook-camp":"queenrookkeep.com","c:parks-and-rec-camps":"phila.gov","c:theatre-horizon-woodmere":"theatrehorizon.org","c:butchers-sew-shop-camp":"jumbula.com","c:clay-studio-camp":"theclaystudio.org","c:pafa-camp":"pafa.org","c:moore-young-artists":"moore.edu","c:school-of-rock-philadelphia":"schoolofrock.com","c:arden-summer-camp":"ardentheatre.org","c:camp-walnut":"coursestorm.com","c:macguffin-camps":"macguffintf.com","c:flipout-camp":"flipoutproductions.com","c:philadelphia-ballet-camps":"philadelphiaballet.org","c:wissahickon-figure-skating":"wissskating.com","c:philadelphia-dance-academy":"philadelphiadanceacademy.com","c:legacy-tennis-camp":"legacyyte.org","c:ceo-camp-phield-house":"phieldhouse.com","c:awbury-adventures":"awbury.org","c:camp-schuylkill":"schuylkillcenter.org","c:morris-arboretum-camp":"morrisarboretum.org","c:circus-arts-camp":"phillycircus.com","c:work-to-ride-camp":"worktoride.net","c:seaport-summer-camp":"phillyseaport.org","c:taller-puertorriqueno-camp":"tallerpr.org","c:camp-tps":"tpschool.org","c:ymca-day-camps":"philaymca.org","c:summer-achievers-edey":"phila.gov","c:allens-lane-art-camp":"allenslane.org","c:nlarts-summer-camp":"nlarts.org","c:yes-and-camp":"yesandcamp.org","c:zazz-summer-camp":"zazzphilly.com","c:sawubona-summer-camp":"sawubonacreativityproject.org","c:zoomdance-camp":"zoomdance.com","c:dandelion-summer-camp":"thedandelionproject.us","c:rutabaga-naturearts":"rutabagatoylibrary.com","c:skate-the-foundry-camp":"skatethefoundry.com","c:lavner-tech-camp-upenn":"lavnercampsandprograms.com","c:philly-rock-gym-camps":"philarockgym.com","c:coco-academy-summer-camp":"cocoacademyphl.com","c:philly-pack-summer-camp":"phillypack.org","c:esf-camps":"esfcamps.com","c:skateboard-academy-rizzo-rink":"bigcartel.com","c:hawk-hill-day-camp":"hawkhilldaycamp.com","c:kids-on-12th-summer-camp":"ko12.org","c:stem-prep-summer-camp":"stempreparatory.org","c:camp-nerd-street":"nerdstreet.com","c:makom-community-camp":"makomcommunity.org","c:natural-creativity-camp":"naturalcreativity.org","c:neighborhub-summer-in-the-city":"oldpinecommunitycenter.org","c:miquon-day-camp":"miquon.org","c:waldorf-school-summer-camps":"phillywaldorf.com","c:greene-street-friends-summerfriends":"greenestreetfriends.org","c:college-settlement-day-camp":"collegesettlement.org","c:ensemble-arts-summer-arts-sessions":"ensembleartsphilly.org","c:play-on-philly-summer":"playonphilly.org","c:la-salle-steam-summer-camp":"lasalle.edu"}', true);
+$OPS_ON = true;
 $SITE = "Philly After School";
 $SITE_URL = "https://phillyafterschool.org";
 $FROM = "contact@phillyafterschool.org";
@@ -565,6 +1076,7 @@ $pinText = function ($x) { if ($x['kind'] === 'social') { $v = json_decode($x['b
 Color: " . (isset($cols[(int) $p['c']]) ? $cols[(int) $p['c']] : '?') . "
 Picture: " . $p['i']; };
 $csrf = hash_hmac('sha256', 'claims-form', edit_key());
+$me = ($acct = edit_account()) ? (string) $acct['email'] : (string) edit_admin();   // who applied or declined an update (step M1)
 $said = isset($_GET['said']) && is_string($_GET['said']) ? substr($_GET['said'], 0, 600) : '';
 // The claimed listings (Claims) and the premium ones (Premium listings), a page at a time: 10 to a page, newest
 // first. A button pressed on a page comes back to it.
@@ -589,7 +1101,7 @@ function cl_pager($at, $pages, $count, $per, $anchor, $label, $tail) {
 }
 $file = dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
 $have = is_file($file);
-$handled = array(); $forms = array();
+$handled = array(); $forms = array(); $readings = array(); $qitems = array();
 $pending = array(); $claims = array(); $declined = array(); $edits = array(); $photosNew = array(); $photosLive = array(); $extrasNew = array(); $extrasLive = array(); $premium = array(); $asks = array(); $paid = array(); $tiles = array();
 $PREMIUM = "on";
 $ALWAYS = array("p:test-listing-premium");   // test listings that are premium without a payment
@@ -675,14 +1187,57 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $msg = $to === 'ok' ? 'Approved, and they’ve been told.' : 'Done, and they’ve been told.';
     }
   } elseif ($ok && in_array($do, array('edit_done', 'edit_no'), true)) {
-    $st = $db->prepare('SELECT e.id, e.listing, u.email, u.first FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
-    if ($x) {
+    // "I changed it myself" (it is on the site already: the box says so, and the manager is told it is) and Decline,
+    // with the reason in the email. Each settles the update, and its reading if the queue run made one (step M1).
+    $st = $db->prepare('SELECT e.id, e.listing, e.status, u.email, u.first FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
+    $whyText = trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', isset($_POST['why_text']) && is_string($_POST['why_text']) ? mb_substr($_POST['why_text'], 0, 300) : '') ?? '');
+    if (!$x) $msg = 'That update isn’t here any more.';
+    elseif (!in_array($x['status'], array('new', 'pr'), true)) $msg = 'That update was already settled.';
+    elseif ($do === 'edit_done' && empty($_POST['sure'])) $msg = 'Is it on the site now? “I changed it myself” emails the manager that it is, so tick the box first, once it is.';
+    else {
       $db->prepare('UPDATE edits SET status = ?, decided = ? WHERE id = ?')->execute(array($do === 'edit_done' ? 'done' : 'declined', time(), $id));
+      cp_reading_state($db, $id, $do === 'edit_done' ? 'live' : 'declined', $me);
+      try { $db->prepare("UPDATE queue_items SET state = 'closed', outcome = ?, told = -2, decided = ? WHERE id = ? AND told <= 0")->execute(array($do === 'edit_done' ? 'published' : 'declined', time(), 'e' . $id)); } catch (Exception $e) { /* no queue yet */ }
       $n = $name($x['listing']);
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM);
       if ($do === 'edit_done') tell($x['email'], $fill('Your change to {name} is published', $vv), $paras(array($fill('Hi {first},', $vv), $fill('The change you sent for “{name}” is on the site now. Have a look, and send another if anything is off:', $vv) . "\n" . $SITE_URL . '/managers/')));
-      else tell($x['email'], $fill('About the change you sent for {name}', $vv), $paras(array($fill('Hi {first},', $vv), $fill('Thanks so much for sending a change for “{name}”! Unfortunately, we weren’t able to make it this time.', $vv), $fill('Please reach out to {contact} or just reply to this email if you’d like to talk it through. We’re happy to help.', $vv))));
-      $msg = $do === 'edit_done' ? 'Marked done, and they’ve been told it’s on the site.' : 'Declined, and they’ve been told.';
+      else tell($x['email'], $fill('About the change you sent for {name}', $vv), $paras(array($fill('Hi {first},', $vv), trim($fill('Thanks so much for sending a change for “{name}”! Unfortunately, we weren’t able to make it this time.', $vv) . ' ' . $whyText), $fill('Please reach out to {contact} or just reply to this email if you’d like to talk it through. We’re happy to help.', $vv))));
+      $msg = $do === 'edit_done' ? 'Marked as on the site, and they’ve been told it is.' : 'Declined, and they’ve been told' . ($whyText !== '' ? ', with your reason' : '') . '.';
+    }
+  }
+  // Apply a reading (step M1): the values the queue run read from the update, written to the listing on main as one
+  // commit; Edit then apply: the same with the values from the form. Checked here whatever the page showed: Publish, an
+  // update still waiting with a reading, the key, each value's shape.
+  if ($ok && in_array($do, array('rb_apply', 'rb_edit_apply'), true)) {
+    $st = $db->prepare('SELECT e.id, e.listing, e.status, e.body, u.email, u.first FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
+    $r = null; try { $rq = $db->prepare('SELECT * FROM edit_readings WHERE edit_id = ?'); $rq->execute(array($id)); $r = $rq->fetch() ?: null; } catch (Exception $e) { $r = null; }
+    $recs = $r ? (json_decode((string) $r['records'], true) ?: array()) : array();
+    if (!$push) $msg = 'Applying an update is a commit to the site, which needs Publish. Only an owner has it for now.';
+    elseif (!$x || !$r) $msg = 'That update has no reading to apply.';
+    elseif ($x['status'] !== 'new' || !in_array($r['state'], array('waiting', 'confirmed'), true)) $msg = 'That update was already settled.';
+    elseif (!$recs) $msg = 'The run couldn’t put any of that update in a field, so there’s nothing to apply. Change the listing another way, then use “I changed it myself”.';
+    elseif (!$ready) $msg = 'GitHub can’t be reached from here: the key file isn’t on the server.';
+    elseif (!gh_allowed('claims-write', 20)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
+    else {
+      $was = array(); $set = array(); foreach ($recs as $rr) { $was[$rr['path']] = $rr['old']; $set[$rr['path']] = $rr['new']; }
+      $bad = '';
+      if ($do === 'rb_edit_apply') list($set, $bad) = cp_reading_post($x['listing'], $r, isset($_POST['f']) ? $_POST['f'] : array(), array('today' => cp_today(), 'domain' => isset($RB_DOMAINS[$x['listing']]) ? $RB_DOMAINS[$x['listing']] : '', 'hosts' => $RB_HOSTS));
+      if ($bad !== '') $msg = $bad;
+      else {
+        $n = $name($x['listing']);
+        // The told entry's words: the values in plain words, as the listing tools and a manager's yes write them (never
+        // the update's free text, which can hold a name or a phone number).
+        $says = implode(' ', array_map(function ($k) use ($set) { return rb_label($k) . ': ' . rtrim(rb_say($k, $set[$k]), '.') . '.'; }, array_keys($set)));
+        list($rows, $commit, $bad) = cp_commit_reading($x['listing'], $n, $set, $was, mb_substr($says, 0, 1200));
+        if ($bad !== '') $msg = $bad;
+        else {
+          $db->prepare("UPDATE edits SET status = 'done', decided = ?, pushed = ? WHERE id = ?")->execute(array(time(), json_encode(array('commit' => $commit, 'fields' => $rows), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $id));
+          cp_reading_state($db, $id, 'applied', $me);
+          $later = $OPS_ON && cp_tell_later($db, $id, $x['email'], $x['listing'], $n);
+          if (!$later) { $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM); tell($x['email'], $fill('Your change to {name} is published', $vv), $paras(array($fill('Hi {first},', $vv), $fill('The change you sent for “{name}” is on the site now. Have a look, and send another if anything is off:', $vv) . "\n" . $SITE_URL . '/managers/'))); }
+          $msg = 'Applied (commit ' . $commit . '): ' . implode(', ', array_map(function ($f) { return rb_label($f[0]); }, $rows)) . '. The site is publishing again: the listing changes in about ten minutes, once the build and its tests pass. ' . ($later ? 'The manager is emailed once it’s live.' : 'The manager has been told.');
+        }
+      }
     }
   }
   // Push a manager's update live: the fields in the form, written into data/programs.json on main as one commit, with
@@ -713,9 +1268,11 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
           else {
             try { $db->exec("ALTER TABLE edits ADD COLUMN pushed TEXT NOT NULL DEFAULT ''"); } catch (Exception $e) { /* there already */ }
             $db->prepare("UPDATE edits SET status = 'done', decided = ?, pushed = ? WHERE id = ?")->execute(array(time(), json_encode(array('commit' => $said, 'fields' => $recs), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $id));
-            $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM);
-            tell($x['email'], $fill('Your change to {name} is published', $vv), $paras(array($fill('Hi {first},', $vv), $fill('The change you sent for “{name}” is on the site now. Have a look, and send another if anything is off:', $vv) . "\n" . $SITE_URL . '/managers/')));
-            $msg = 'Pushed live (commit ' . $said . '): ' . implode(', ', array_map(function ($r) { return CP_LABELS[$r[0]]; }, $recs)) . '. The site is publishing again: the listing changes in about ten minutes, once the build and its tests pass. The manager has been told.';
+            cp_reading_state($db, $id, 'applied', $me);
+            // "Your update is live" goes once the site has published it (the hourly job), never before (step M1).
+            $later = $OPS_ON && cp_tell_later($db, $id, $x['email'], $x['listing'], $n);
+            if (!$later) { $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM); tell($x['email'], $fill('Your change to {name} is published', $vv), $paras(array($fill('Hi {first},', $vv), $fill('The change you sent for “{name}” is on the site now. Have a look, and send another if anything is off:', $vv) . "\n" . $SITE_URL . '/managers/'))); }
+            $msg = 'Pushed live (commit ' . $said . '): ' . implode(', ', array_map(function ($r) { return CP_LABELS[$r[0]]; }, $recs)) . '. The site is publishing again: the listing changes in about ten minutes, once the build and its tests pass. ' . ($later ? 'The manager is emailed once it’s live.' : 'The manager has been told.');
           }
         }
       }
@@ -816,15 +1373,20 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
 if ($have) {
   $all = $db->query('SELECT c.id, c.listing, c.status, c.domain, c.created, u.email, u.first, u.last FROM claims c JOIN users u ON u.id = c.user_id ORDER BY c.id DESC')->fetchAll();
   foreach ($all as $c) { if ($c['status'] === 'pending') $pending[] = $c; elseif ($c['status'] === 'ok') $claims[] = $c; else $declined[] = $c; }
-  $edits = $db->query("SELECT e.id, e.listing, e.body, e.link, e.created, u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status = 'new' ORDER BY e.id")->fetchAll();
+  // Waiting: not settled yet, or on its way to the site (a manager's yes, or the listing tools' pull request), each with its
+  // reading (step M1) and its queue item, for the line that says where it stands.
+  $edits = $db->query("SELECT e.id, e.listing, e.body, e.link, e.created, e.status, e.decided, u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status IN ('new', 'pr', 'sending') ORDER BY e.id")->fetchAll();
+  try { foreach ($db->query('SELECT * FROM edit_readings') as $r) $readings[(int) $r['edit_id']] = $r; } catch (Exception $e) { /* a database from before step M1 */ }
+  try { foreach ($db->query("SELECT id, state, outcome, reason FROM queue_items WHERE substr(id, 1, 1) = 'e'") as $r) $qitems[$r['id']] = $r; } catch (Exception $e) { /* no queue yet */ }
   // Updates settled in the last 90 days, newest first, so what a manager asked for stays on this page once it's done.
   try {
     $ecols = array(); foreach ($db->query('PRAGMA table_info(edits)')->fetchAll() as $col) $ecols[] = $col['name'];
-    $handled = $db->query("SELECT e.id, e.listing, e.body, e.link, e.status, e.decided, " . (in_array('pushed', $ecols, true) ? 'e.pushed' : "'' AS pushed") . ", u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status IN ('done', 'declined') AND e.decided > " . (time() - 90 * 86400) . (in_array('kind', $ecols, true) ? " AND e.kind = ''" : '') . " ORDER BY e.decided DESC LIMIT 40")->fetchAll();
+    $handled = $db->query("SELECT e.id, e.listing, e.body, e.link, e.status, e.decided, " . (in_array('pushed', $ecols, true) ? 'e.pushed' : "'' AS pushed") . ", u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status IN ('done', 'declined', 'fixed') AND e.decided > " . (time() - 90 * 86400) . (in_array('kind', $ecols, true) ? " AND e.kind = ''" : '') . " ORDER BY e.decided DESC LIMIT 40")->fetchAll();
   } catch (Exception $e) { $handled = array(); }
   // The form under each waiting update, for someone who can push it: the program's fields as main has them. Camps have
   // no "told" entries yet, so they aren't pushed from here (step M2).
   if ($push && $ready) foreach ($edits as $x) {
+    if ($x['status'] !== 'new' || isset($readings[(int) $x['id']])) continue;   // on its way, or applied from its reading
     if (substr($x['listing'], 0, 2) !== 'p:') { $forms[(int) $x['id']] = 'camp'; continue; }
     $main = cp_programs();
     if ($main === null) { $forms[(int) $x['id']] = 'unread'; continue; }
@@ -918,7 +1480,7 @@ $premShown = array_slice($prem, ($pageN - 1) * $PER, $PER);
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=b95b6ccd">
+<link rel="stylesheet" href="../../assets/site.css?v=c4647fd9">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
@@ -951,20 +1513,11 @@ $premShown = array_slice($prem, ($pageN - 1) * $PER, $PER);
   <p class="hint" id="claims-read-only">Your account sees what managers sent and what is waiting, with no buttons. Who sent each one, and deciding it, are for someone who can decide.</p>
 <?php } ?>
 
-  <h2>Changes program managers have proposed (<?php echo count($edits); ?> new)</h2>
-  <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } elseif ($push) { ?><p class="hint">Under each update is the listing as it is on the site. Change what the update asks for and press <b>Push it live</b>: one commit, on the site in about ten minutes once the build and its tests pass. The change is marked as the program’s own word, so no run puts the website’s older words back, and the manager is told. The queue run also reads each update once a day; one it settles leaves this list by itself.</p><?php } elseif ($decide) { ?><p class="hint">Nothing here has changed the site yet. Pushing one live needs Publish. Once it’s on the site another way, use “Already on the site”.</p><?php } ?>
-  <?php foreach ($edits as $x) { ?><div class="panel">
-    <h3><?php echo htmlspecialchars($name($x["listing"]), ENT_QUOTES, 'UTF-8'); ?> <span class="hint"><?php echo htmlspecialchars($x["listing"], ENT_QUOTES, 'UTF-8'); ?></span></h3>
-    <?php if ($decide) { ?><p class="hint">From <?php echo htmlspecialchars($x["first"] . " " . $x["last"], ENT_QUOTES, 'UTF-8'); ?> &lt;<?php echo htmlspecialchars($x["email"], ENT_QUOTES, 'UTF-8'); ?>&gt;, <?php echo htmlspecialchars($day($x["created"]), ENT_QUOTES, 'UTF-8'); ?></p>
-    <pre class="edit-ask"><?php echo htmlspecialchars($x["body"], ENT_QUOTES, 'UTF-8'); ?><?php if ($x["link"] !== '') { ?>
-
-Link: <?php echo htmlspecialchars($x["link"], ENT_QUOTES, 'UTF-8'); ?><?php } ?></pre>
-    <?php $fv = isset($forms[(int) $x['id']]) ? $forms[(int) $x['id']] : null; if (is_array($fv)) { echo cp_form_html($x['id'], $fv, $csrf); } elseif ($fv === 'camp') { ?><p class="hint">Camps can’t be pushed from here yet (they come with step M2). Change it another way, then use “Already on the site”.</p><?php } elseif ($fv === 'unread') { ?><p class="hint">The listing couldn’t be read from GitHub just now, so there’s no form to push it. Reload in a minute.</p><?php } elseif ($fv === 'missing') { ?><p class="hint">This listing isn’t in data/programs.json on main (a hidden test listing, say), so it can’t be pushed from here.</p><?php } elseif ($push) { ?><p class="hint">There’s no form to push it: the GitHub key file isn’t on the server.</p><?php } ?>
-    <p class="hint">Handled it another way? “Already on the site” tells the manager it’s live, so use it only once it is.</p>
-    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="id" value="<?php echo (int) $x["id"]; ?>"><input type="hidden" name="page" value="<?php echo (int) $pageN; ?>"><button class="btn" type="submit" name="do" value="edit_done">Already on the site</button><button class="btn" type="submit" name="do" value="edit_no">Decline</button></form><?php } else { ?><p class="hint">A change to the listing, sent <?php echo htmlspecialchars($day($x["created"]), ENT_QUOTES, 'UTF-8'); ?>. Waiting for a decision.</p><?php } ?>
-  </div><?php } ?>
-  <?php if ($handled) { ?><h2>Updates handled in the last 90 days (<?php echo count($handled); ?>)</h2>
-  <?php foreach ($handled as $x) echo cp_handled_html($x, $name($x['listing']), $day($x['decided']), $decide); ?><?php } ?>
+  <h2 id="updates">Changes program managers have proposed (<?php echo count($edits); ?> waiting)</h2>
+  <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } elseif ($decide) { ?><p class="hint"><?php echo $RB_ON ? 'The queue run reads each update into the listing’s fields, and the manager is emailed to check it. One they confirm from a claim at the program’s own domain goes on the listing at the next hourly merge with nothing from you. What waits for you says why: Apply it, change it first, or decline it.' : 'The queue run reads each update into the listing’s fields. Reading it back to the manager is switched off (Switches), so each reading waits for you: Apply it, change it first, or decline it.'; ?></p><?php } ?>
+  <?php foreach ($edits as $x) { $eid = (int) $x['id']; echo cp_update_html($x, array('decide' => $decide, 'push' => $push, 'csrf' => $csrf, 'page' => $pageN, 'name' => $name($x['listing']), 'day' => $day($x['created']), 'reading' => isset($readings[$eid]) ? $readings[$eid] : null, 'form' => isset($forms[$eid]) ? $forms[$eid] : ($push && !$ready ? 'nokey' : null), 'stuck' => isset($qitems['e' . $eid]) && $qitems['e' . $eid]['state'] === 'held', 'state' => rb_state_line($x, isset($readings[$eid]) ? $readings[$eid] : null, isset($qitems['e' . $eid]) ? $qitems['e' . $eid] : null, 'team', $RB))); } ?>
+  <?php if ($handled) { ?><h2>Handled in the last 90 days (<?php echo count($handled); ?>)</h2>
+  <?php foreach ($handled as $x) { $eid = (int) $x['id']; $rd = isset($readings[$eid]) ? $readings[$eid] : null; echo cp_handled_html($x, $name($x['listing']), $day($x['decided']), $decide, $rd ? rb_state_line($x, $rd, isset($qitems['e' . $eid]) ? $qitems['e' . $eid] : null, 'team', $RB) : '', $rd); } ?><?php } ?>
 
   <h2>Photos waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($photosNew); ?>)</h2>
   <?php if (!$photosNew) { ?><p class="hint">None waiting. A photo shows on a listing only once it’s published: here, or by the autopilot when it’s on and a run has passed it.</p><?php } ?>
