@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { streetAddresses, addressKey, townOf } from './scripts/addresses.mjs';
+import { TITLE_MAX, DESC_MAX, withSiteName, firstFit, fitDescription } from './scripts/snippets.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PREVIEW = process.env.PREVIEW === '1';
@@ -763,10 +764,10 @@ const getAppDialog = () => `
 </div></dialog>`;
 function layout({ title, description, pathName, depth, current, hero, body, scripts = '', fragment = false, showStreet = false, noindex = false, jsonLd = null, roomy = false, first = '', theme = '', shareImage = null, shareText = '', quiet = false, next = '' }) {
   const canonical = cfg.siteUrl + '/' + pathName;
-  // Search results show roughly 60 characters of a title and 155 of a description. The site name is added
-  // to a title only when it fits; a long description is cut at a word.
-  const fullTitle = pathName === '' ? (PREVIEW ? cfg.siteName : `${cfg.siteName}: ${cfg.tagline}`) : `${title} | ${cfg.siteName}`.length <= 65 ? `${title} | ${cfg.siteName}` : title;
-  if (description.length > 158) description = description.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '') + '…';
+  // Search results show about 60 characters of a title and 155 of a description (scripts/snippets.mjs). The site name
+  // is added to a title only when both fit; a long description ends at a whole sentence, or a clause, that fits.
+  const fullTitle = pathName === '' ? (PREVIEW ? cfg.siteName : `${cfg.siteName}: ${cfg.tagline}`) : withSiteName(title, cfg.siteName);
+  description = fitDescription(description);
   // The menu: Programs and Schedule Builder, each a <details> group (so it works without scripts) whose first item is
   // the whole list; on a wide screen the script opens a group on hover and sends the label itself to that list, and the
   // first item is hidden there. Then Sponsored (while its switch is on), Suggestion Box and About as plain links, and the
@@ -1749,7 +1750,6 @@ const programAddress = p => {
 // unless the program's own name already does or the result would run long.
 // A program that holds a summer camp says so, with next summer's year once the camp has posted it: parents search
 // "<name> summer camp" and "summer camps 2027", and a title of "hours, cost and pickup" matched neither.
-const firstFit = (...ts) => ts.find(t => t.length <= 65) || ts[ts.length - 1];
 const programTitle = p => {
   const camp = campOf(p), yr = camp && camp.season >= summerYear ? ` ${summerYear}` : '';
   if (campOnly(p) && camp) {
@@ -1763,10 +1763,10 @@ const programTitle = p => {
   const n = fullName(p), plain = `${n}: hours, cost and pickup`, said = `${n} after school: hours, cost, pickup`;
   if (camp) {
     const both = /after[- ]?school|aftercare/i.test(n) ? `${n} and summer camp` : `${n}: after school and summer camp`;
-    if (both.length <= 65) return firstFit(both + yr, both);
+    if (both.length <= TITLE_MAX) return firstFit(both + yr, both);
   }
-  if (`${plain} | ${cfg.siteName}`.length <= 65) return plain;
-  return said.length <= 65 && !/after[- ]?school|aftercare/i.test(n) ? said : plain;
+  if (`${plain} | ${cfg.siteName}`.length <= TITLE_MAX) return plain;
+  return said.length <= TITLE_MAX && !/after[- ]?school|aftercare/i.test(n) ? said : plain;
 };
 
 // A long row on a program's page shows its first two lines; a tap opens the rest. It is a <details>, so it works
@@ -1975,7 +1975,7 @@ ${schoolRows}
   const KIND_WORD = { after: 'after school', weekend: 'weekend classes', off: 'day camps when school is closed', summer: 'summer camp' };
   return layout({
     title: programTitle(p),
-    description: camp ? `${fullName(p)}: ${p.what}. ${kinds.map(k => KIND_WORD[k]).join(', ')}: dates, hours, grades and how to register.` : `${fullName(p)}: ${p.what}. ${servedSummary(p)}. ${kinds.length > 1 ? 'Also ' + kinds.slice(1).map(k => KIND_WORD[k]).join(', ') + '. ' : ''}Grades, hours, cost, registration and parent reviews.`,
+    description: camp ? `${fullName(p)}: ${String(p.what || '').replace(/\.$/, '')}. ${(t => t.charAt(0).toUpperCase() + t.slice(1))(kinds.map(k => KIND_WORD[k]).join(', '))}: dates, hours, grades and how to register.` : `${fullName(p)}: ${String(p.what || '').replace(/\.$/, '')}. ${servedSummary(p)}. ${kinds.length > 1 ? 'Also ' + kinds.slice(1).map(k => KIND_WORD[k]).join(', ') + '. ' : ''}Grades, hours, cost, registration and parent reviews.`,
     pathName: programPath(p), depth: D, current: null, hero, body, ...(p.hidden ? { noindex: true } : {}),
     jsonLd: { '@context': 'https://schema.org', '@graph': [thing, crumbs] },
   });
@@ -2085,7 +2085,7 @@ ${schoolClubs.map(({ s, p, clubs }) => `    <li data-school="${esc(s.id)}"><b><a
   const url = `${cfg.siteUrl}/types/${t.id}/`;
   const said = kindsHere.map(k => ({ after: plural(byKind.after.length, 'after-school program', 'after-school programs'), weekend: plural(byKind.weekend.length, 'weekend class', 'weekend classes'), off: plural(byKind.off.length, 'day-camp program', 'day-camp programs'), summer: plural(byKind.summer.length, 'summer camp', 'summer camps') })[k]);
   return layout({
-    title: `${t.label} for kids in Philadelphia: after school, weekends, camps`,
+    title: firstFit(`${t.label} for kids in Philadelphia: after school, weekends, camps`, `${t.label} for kids in Philadelphia: after school, camps`, `${t.label} for kids in Philadelphia`),
     description: `${t.label} in Philadelphia: ${listNames(said)}. Who picks up from which school, grades, hours, cost and dates.`,
     pathName: `types/${t.id}/`, depth: D, current: null, hero, body,
     jsonLd: { '@context': 'https://schema.org', '@graph': [
@@ -2539,9 +2539,11 @@ ${ALERTS ? `<section class="section when-out" id="remind">
   return layout({
     title: cfg.siteName, pathName: '', depth: 0, current: null, hero, body, fragment: PREVIEW, showStreet: 'go', roomy: true,
     shareText: copyNow(LEDE),   // what a texted or posted link says under the picture: the lede, as it reads today
-    description: 'Philadelphia after-school programs and aftercare, school by school, plus summer camps, day camps on days off and weekend classes: hours, cost, pickup and how to sign up.',
+    description: 'Philadelphia after-school programs and aftercare, school by school, plus summer camps, day camps on days off and weekend classes: hours, cost and pickup.',
     jsonLd: { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'WebSite', '@id': cfg.siteUrl + '/#website', name: cfg.siteName, url: cfg.siteUrl + '/', description: cfg.tagline, publisher: { '@id': cfg.siteUrl + '/#org' } },
+      // The name Google shows above the result: the same name as the title, og:site_name and the Organization, plus the
+      // run-together spelling people type (the domain and the Instagram handle) as the alternate.
+      { '@type': 'WebSite', '@id': cfg.siteUrl + '/#website', name: cfg.siteName, alternateName: cfg.siteName.replace(/\s+/g, ''), url: cfg.siteUrl + '/', description: cfg.tagline, publisher: { '@id': cfg.siteUrl + '/#org' } },
       { '@type': 'Organization', '@id': cfg.siteUrl + '/#org', name: cfg.siteName, url: cfg.siteUrl + '/', logo: cfg.siteUrl + '/icon-512.png', ...(isUrl(cfg.instagram) ? { sameAs: [cfg.instagram] } : {}), ...(cfg.contactEmail ? { email: cfg.contactEmail } : {}), ...(cfg.builtBy ? { founder: { '@type': 'Person', name: cfg.builtBy.name, url: cfg.builtBy.url } } : {}) },
       { '@type': 'ItemList', name: 'Schools', itemListElement: [...schools].sort((a, b) => a.shortName.localeCompare(b.shortName)).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: `${cfg.siteUrl}/${x.id}/` })) },
     ] },
@@ -2636,7 +2638,7 @@ ${wkNear.map(p => listRow('weekend', p, D)).join('\n')}
 </section>`;
   const url = `${cfg.siteUrl}/${hoodPath(h)}`;
   return layout({
-    title: `${h.name}, Philadelphia: after-school programs, weekend classes and camps`,
+    title: firstFit(`${h.name}, Philadelphia: after-school programs, weekend classes and camps`, `${h.name}, Philadelphia: after-school programs and camps`, `${h.name}: after-school programs and camps`),
     description: `${plural(based.length, 'after-school program', 'after-school programs')} based in ${h.name}, Philadelphia${comes.length ? `, plus ${comes.length} more that pick up from ${listNames(h.schools.map(s => s.shortName))}` : ''}${wkHere.length ? `, ${plural(wkHere.length, 'weekend class', 'weekend classes')}` : ''}${sumHere.length ? `, ${plural(sumHere.length, 'summer camp', 'summer camps')}` : ''}. Hours, cost, pickup and reviews.`,
     pathName: hoodPath(h), depth: D, current: null, hero, body,
     jsonLd: { '@context': 'https://schema.org', '@graph': [
@@ -7625,7 +7627,9 @@ ${near.map(([x, m]) => `<a class="prow" href="${campLink(x, D)}"><h3>${esc(x.nam
   const desc = [campAges(c), campWeeksShort(c), campHoursShort(c), campPrice(c)].filter(Boolean).join(', ');
   return layout({
     title: (where => c.season >= year ? firstFit(`${c.name}: summer camp ${year} ${where}`, `${c.name}: summer camp ${year}`, `${c.name}: summer camp ${where}`) : `${c.name}: summer camp ${where}`)(c.town ? 'near Philadelphia' : 'in Philadelphia'),
-    description: `${c.name}: ${c.what.replace(/\.$/, '')}. ${desc ? desc + '. ' : ''}Weeks, hours, cost and how to sign up.`,
+    // Everything, when it fits; when it doesn't, the ages and the weekly price stay up front, in brackets after the name,
+    // and the summary follows (ended at a sentence or clause by layout()).
+    description: (full => full.length <= DESC_MAX ? full : `${c.name}${(f => f ? ` (${f})` : '')([campAges(c), campPrice(c)].filter(Boolean).map(x => x.charAt(0).toLowerCase() + x.slice(1)).join(', '))}: ${c.what.replace(/\.$/, '')}.`)(`${c.name}: ${c.what.replace(/\.$/, '')}. ${desc ? desc + '. ' : ''}Weeks, hours, cost and how to sign up.`),
     pathName: campPath(c), depth: D, current: null, hero, body, showStreet: 'summer',
     jsonLd: { '@context': 'https://schema.org', '@graph': [
       { '@type': c.address && coordsOf(c.address).length ? 'LocalBusiness' : 'Organization', '@id': url + '#camp', name: c.name, description: c.what, url: c.website, ...(coordsOf(c.address).length ? { address: c.town ? `${streetAddresses(c.address)[0]}` : `${streetAddresses(c.address)[0]}, Philadelphia, PA`, geo: { '@type': 'GeoCoordinates', latitude: coordsOf(c.address)[0][0], longitude: coordsOf(c.address)[0][1] } } : {}), ...(c.phone ? { telephone: '+1-' + c.phone } : {}) },
@@ -7684,8 +7688,8 @@ ${todo.length ? `<section class="section">
   <p class="hint">${T(`Listings come from each camp’s public pages and are not endorsements. Dates, prices and openings change, so confirm with the camp before you plan around it.`)}</p>
 </section>`;
   return layout({
-    title: `Philadelphia summer day camps ${summerYear}: ages, weeks, hours and prices`,
-    description: `${list.length} summer day camps in and around Philadelphia in one list${posted && posted < list.length ? `, ${posted} with ${summerYear} dates posted so far` : ''}: ages, weeks, hours, cost, before and after care, and when sign-ups open. Filter by type, grade and part of the city.`,
+    title: `Philadelphia summer camps ${summerYear}: ages, weeks, hours, prices`,
+    description: `${list.length} summer day camps in and around Philadelphia${posted && posted < list.length ? `, ${posted} with ${summerYear} dates posted so far` : ''}: ages, weeks, hours, cost, before and after care, and sign-up dates.`,
     pathName: campsPath, depth: D, current: null, hero, body, showStreet: 'summer',
     shareImage: { page: true, alt: `${cfg.siteName}: summer day camps in Philadelphia` },
     jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${cfg.siteUrl}/${campPath(c)}` })) },
