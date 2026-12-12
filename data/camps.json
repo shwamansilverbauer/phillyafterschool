@@ -88,7 +88,7 @@
      "url": "https://fleisher.org/children-and-youth-programs-2/"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-12",
    "check": {
     "url": "https://fleisher.org/children-and-youth-programs-2/",
     "how": "fetch",
@@ -394,7 +394,7 @@
      "url": "https://butcher-s-sew-shop-junior.jumbula.com/summer-camp"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-12",
    "check": {
     "url": "https://butcher-s-sew-shop-junior.jumbula.com/summer-camp",
     "how": "fetch",
@@ -755,7 +755,7 @@
      "url": "https://www.flipoutproductions.com/summer-camp"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-12",
    "check": {
     "url": "https://www.flipoutproductions.com/summer-camp",
     "how": "browser",
@@ -1097,7 +1097,7 @@
      "url": "https://schuylkillcenter.org/education/camp-schuylkill/"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-12",
    "check": {
     "url": "https://schuylkillcenter.org/education/camp-schuylkill/",
     "how": "fetch",
@@ -1152,13 +1152,13 @@
      "url": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp"
     }
    ],
-   "checked": "2026-12-01",
+   "checked": "2026-12-12",
    "check": {
     "url": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
     "how": "fetch",
     "look": "Session dates, member and non-member prices, hours and age groups are all in the body text of the summer camp page."
    },
-   "signup": "Registration opens January 26, 2027 at 12 pm for Premier members, January 27 for members with a youth add-on and January 28 for everyone. Each child is limited to three weeks at first, with a waitlist from January 30.",
+   "signup": "Registration opens January 26, 2027 at 12 pm for Premier members, January 27 for members with a youth add-on and January 28 for everyone. Each child is limited to three weeks at first, with a waitlist from January 29.",
    "dates": [
     {
      "date": "2027-01-26",
@@ -1292,7 +1292,7 @@
      "url": "https://www.phillyseaport.org/camp"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-12",
    "check": {
     "url": "https://www.phillyseaport.org/camp",
     "how": "fetch",
@@ -1555,7 +1555,7 @@
      "url": "https://www.nlarts.org/summer-art-camp"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-12",
    "check": {
     "url": "https://www.nlarts.org/summer-art-camp",
     "how": "browser",
@@ -1750,7 +1750,7 @@
      "url": "https://www.thedandelionproject.us/summer-camp"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-12",
    "check": {
     "url": "https://www.thedandelionproject.us/summer-camp",
     "how": "browser",
@@ -2824,6 +2824,11 @@
    "name": "Al-Bustan Seeds of Culture summer day camp at Bartram’s Garden",
    "url": "https://www.albustanseeds.org/",
    "why": "Found on 2026-12-09 as an Arab arts and culture day camp held at Bartram’s Garden in Southwest Philadelphia, but the organization’s own site has no camp page, dates or prices, so it could not be read."
+  },
+  {
+   "name": "Philadelphia Youth Basketball Early Years Summer Learning Camp",
+   "url": "https://www.phillyyouthbasketball.org/programs",
+   "why": "Found on 2026-12-12: its programs page names an Early Years Summer Learning Camp for kindergarten to 4th grade at its center at 4250 Wissahickon Ave, but gives no dates, hours or cost."
   }
  ],
  "dropped": [
@@ -3050,6 +3055,69 @@
    "camp": null,
    "checked": "2026-12-11",
    "note": "Has run a summer theatre camp in West Philadelphia; its home page showed no summer camp on 2026-12-11."
+  },
+  {
+   "name": "La Salle University",
+   "kind": "college",
+   "website": "https://www.lasalle.edu/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-12",
+   "note": "Runs a three-week STEAM Summer Enrichment Camp for grades 1 to 9 on its main campus, proposed on 2026-12-12 in a separate pull request for Josh."
+  },
+  {
+   "name": "Temple University",
+   "kind": "college",
+   "website": "https://www.temple.edu/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-12",
+   "note": "Its non-credit summer programs are for grades 6 to 9 on the Ambler campus only (summer 2026 page, seen 2026-12-12)."
+  },
+  {
+   "name": "Saint Joseph’s University",
+   "kind": "college",
+   "website": "https://www.sju.edu/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "A company runs Future Stars day camps for ages 5 to 13 on its University City campus; not yet read."
+  },
+  {
+   "name": "Chestnut Hill College",
+   "kind": "college",
+   "website": "https://www.chc.edu/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Has hosted a full-day camp and sports camps on its campus; not yet read."
+  },
+  {
+   "name": "Drexel University",
+   "kind": "college",
+   "website": "https://drexel.edu/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Has run Young Dragons, a summer camp for middle school students, and literacy camps; the Young Dragons page answered 404 on 2026-12-12."
+  },
+  {
+   "name": "Philadelphia Youth Basketball",
+   "kind": "sports",
+   "website": "https://www.phillyyouthbasketball.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-12",
+   "note": "Names an Early Years Summer Learning Camp for kindergarten to 4th grade (in todo: no dates, hours or cost posted)."
+  },
+  {
+   "name": "Beat the Streets Philadelphia",
+   "kind": "sports",
+   "website": "https://www.btsphilly.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "A youth wrestling nonprofit with programs across the city; whether it runs a summer day camp is not yet read."
   }
  ],
  "sweeps": [
@@ -3081,12 +3149,12 @@
   {
    "kind": "college",
    "area": "Philadelphia",
-   "done": null
+   "done": "2026-12-12"
   },
   {
    "kind": "sports",
    "area": "Philadelphia",
-   "done": null
+   "done": "2026-12-12"
   },
   {
    "kind": "school",
