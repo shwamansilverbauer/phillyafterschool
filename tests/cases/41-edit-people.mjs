@@ -120,7 +120,7 @@ test('each preset opens only its pages: Marketing edits wording, sees numbers an
   const c = await S.get('claims/');
   eq(c.status, 200); includes(c.html, 'id="claims-read-only"');
   includes(c.html, '>Claimed listings ('); excludes(c.html, mgr); excludes(c.html, 'Reyes');
-  excludes(c.html, 'name="csrf"', 'no form at all'); excludes(c.html, 'Give a listing to an account by hand'); excludes(c.html, '<th scope="col">Who</th>');
+  excludes(c.html, 'name="csrf"', 'no form at all'); excludes(c.html, 'Give a listing to an account by hand'); excludes(c.html, 'class="cl-cell cl-who"');
   // Updates to approve, to read too: what waits, no name, no button.
   const u = await S.get('updates/');
   eq(u.status, 200); includes(u.html, 'id="claims-read-only"'); includes(u.html, '>Changes program managers have proposed (');
@@ -148,10 +148,10 @@ test('each preset opens only its pages: Marketing edits wording, sees numbers an
 
   // The menu: the server tells each account its own pages, and an owner every one.
   const team = async email => (await teamOf(ctx, email)).team;
-  eq((await team(sam)).join(' '), 'edit/home/ edit/stats/ edit/switches/ edit/claims/ edit/updates/ edit/requests/ edit/');
+  eq((await team(sam)).join(' '), 'edit/home/ edit/stats/ edit/switches/ edit/claims/ edit/premium/ edit/updates/ edit/requests/ edit/');
   eq((await team(rae)).join(' '), 'edit/home/ edit/switches/ edit/ edit/emails/');
   const own = await teamOf(ctx, site.admins[0]);
-  ok(own.admin === true); ok(own.team.includes('edit/people/') && own.team.includes('edit/needs/') && own.team.length === 12, own.team.join(' '));
+  ok(own.admin === true); ok(own.team.includes('edit/people/') && own.team.includes('edit/needs/') && own.team.length === 13, own.team.join(' '));
   ok(!('team' in (await teamOf(ctx, other))), 'a parent is told nothing');
   // site.js draws only those doors, and forgets them on signing out.
   const js = site.read('assets/site.js'), gjs = site.read('assets/groups.js');
@@ -209,7 +209,7 @@ test('today’s editors keep what they could do (the Editor preset), Needs you s
   for (const rel of ['home/', '', 'emails/', 'stats/', 'claims/', 'requests/', 'queue/', 'needs/', 'autopilot/', 'switches/']) eq((await E.get(rel)).status, 200, rel || 'edit/');
   eq((await E.get('people/')).to, '../home/', 'People is for owners');
   includes((await E.get('claims/')).html, 'Give a listing to an account by hand');
-  eq((await teamOf(ctx, ed)).team.join(' '), 'edit/home/ edit/needs/ edit/stats/ edit/switches/ edit/claims/ edit/updates/ edit/requests/ edit/queue/ edit/autopilot/ edit/ edit/emails/');
+  eq((await teamOf(ctx, ed)).team.join(' '), 'edit/home/ edit/needs/ edit/stats/ edit/switches/ edit/claims/ edit/premium/ edit/updates/ edit/requests/ edit/queue/ edit/autopilot/ edit/ edit/emails/');
   // Needs you: claims and the rest are theirs; the switch, Approve and Decline, publishing a review and the mail are not.
   const n = await E.get('needs/');
   excludes(n.html, 'value="approve"'); excludes(n.html, 'name="to" value="on"'); excludes(n.html, 'value="review_ok"');

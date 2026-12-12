@@ -139,12 +139,16 @@ These are the only parts of the site that store anything about a child on the se
   A claimed listing shows a "Claimed" mark, fetched from `groups/api.php?action=claimed` (listing keys only, never
   who). A manager can propose changes to a listing they hold; nothing changes on the site. Each claim and each
   proposed change is emailed to the contact address. Behind the edit sign-in, `/edit/claims/` (Claims) is where the
-  owner approves or declines a waiting claim and takes a claim away, with every claimed listing 25 to a page; and
-  `/edit/updates/` (Updates to approve) is where a proposed change is pushed live or declined, with managers' photos,
-  logos, words, lines and pins. The manager is emailed each time. The two pages are one builder in `build.mjs`
-  (`editClaimsPhp('claims')` and `editClaimsPhp('updates')`) and share every handler, so a button posts to the page it
-  is on, and the Needs-you page's buttons still post to `/edit/claims/`. Each links to the other with what waits there;
-  a button pressed on a page of claimed listings comes back to that page. Declining or taking a claim away needs a reason, picked from a list or
+  owner approves or declines a waiting claim and takes a claim away, with every claimed listing 10 to a page;
+  `/edit/premium/` (Premium listings) has only the premium ones, 10 to a page, with how each is paid for and its
+  Sponsored tile (see "The Sponsored page" in `docs/program-managers.md`); and `/edit/updates/` (Updates to approve)
+  is where a proposed change is pushed live or declined, with managers' photos, logos, words, lines and pins. The
+  manager is emailed each time. The three pages are one builder in `build.mjs` (`editClaimsPhp('claims')`,
+  `editClaimsPhp('premium')` and `editClaimsPhp('updates')`) and share every handler, so a button posts to the page it
+  is on, and the Needs-you page's buttons still post to `/edit/claims/`. Each is its own item in the Admin menu (they
+  no longer link to each other); a button pressed on a page of listings comes back to that page. A listing is one row
+  (`cl-list` in `site.css`): columns on a wide screen, a card on a phone, so nothing scrolls sideways; "Take the claim
+  away" opens its reason under the row. Declining or taking a claim away needs a reason, picked from a list or
   typed, and the email says it (see "The emails" in `docs/emails.md`). A proposed change also goes to the research runs through the private
   queue (see "The private queue" in `docs/listings.md`); when a run settles it, it is marked there and the manager
   gets that answer instead. One account can hold 12 claims and one listing 5 claimants.

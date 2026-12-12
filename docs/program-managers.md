@@ -389,10 +389,13 @@ original idea: the site says its listings are not endorsements, so a paid place 
 - **Counts.** A tile seen (once per tab) and a tile opened are counted on the site's own server (`sponsored_hits`:
   the listing, the season, the kind, the day, a number; nothing about who, and not a manager's own visits). The
   manager's tab shows both for the season, or the last one out of season. A script driving a browser isn't counted.
-- **Taking a tile off.** `/edit/claims/` lists the listings on the page now under "On the Sponsored page now", with
-  when their premium began and how often each tile was seen and opened. "Take the tile off" (Decide; Listings sees the
-  list without it) takes it off for the season and keeps the listing premium, for a listing that shouldn't be promoted;
-  "Put it back" undoes it. Nobody is emailed (`sponsored` keeps these, with status `off`).
+- **Taking a tile off.** Premium listings (`/edit/premium/`, in the Admin menu) lists every listing with premium on,
+  newest first, 10 to a page: who holds its claim, since when and how it is paid for, and its tile this season: on the
+  page or taken off, with how often it was seen and opened, or why it has none (a test listing, a free program's
+  no-charge premium, not its season, nobody holding the claim). "Take the tile off" (Decide; Listings sees the list
+  without it) takes it off for the season and keeps the listing premium, for a listing that shouldn't be promoted;
+  "Put it back" undoes it. Nobody is emailed (`sponsored` keeps these, with status `off`). "Turn premium off" is there
+  too; for a listing whose claim was taken away while it stayed premium, it goes by the listing and emails nobody.
 - **Free listings** never have to pay for anything: the tile is part of paid premium, and their listing is the same
   either way.
 
@@ -463,7 +466,7 @@ stored like any other, with `domain` set to `by hand` (the list of claimed listi
 emailed, and from then on everything a manager can do works for it, including being made premium. Nothing on the
 public site can do this: the form is behind the edit sign-in and its own token.
 
-**Who opens `/edit/claims/` and `/edit/updates/`** (step A1; "Site admins" in `docs/setup.md`). Each opens with `listings`, to read: which
+**Who opens `/edit/claims/`, `/edit/premium/` and `/edit/updates/`** (step A1; "Site admins" in `docs/setup.md`). Each opens with `listings`, to read: which
 listings are claimed, since when, and whether by hand, premium or not, and what waits (a claim, a change, a photo or
 logo, words or an offer), each with its day and state. That view has no buttons, no "Who" column, no manager's name or
 address, no photos (`?photo=` answers 403) and no grant form. Every button, who sent each thing, the photos and the
