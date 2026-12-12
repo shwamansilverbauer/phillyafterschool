@@ -19,7 +19,7 @@ $ASKS_ON = true;
 const SW_FILE = 'data/switches.json';
 const SW_ABOUT = 'Feature switches, turned on and off from /edit/switches/ (each change there is one commit to this file, and the site publishes again). The build reads them over "groups" in site.config.json. See docs/setup.md, "Switches".';
 $EDIT_ADMINS = json_decode('["contact@phillyafterschool.org","contact@schoolsoutwhatnow.com"]', true);
-$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/people/","People",null]],"limit":25}', true);
+$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/people/","People",null]],"limit":25}', true);
 header('Cache-Control: no-store, private');
 header('X-Robots-Tag: noindex');
 function edit_key() {
@@ -346,7 +346,7 @@ foreach ($SWITCHES as $s) {
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0b4e10cb">
+<link rel="stylesheet" href="../../assets/site.css?v=b95b6ccd">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
@@ -369,6 +369,7 @@ foreach ($SWITCHES as $s) {
   
 </div>
 <main class="wrap">
+<?php if (function_exists('edit_pages') && edit_signed_in()) { $pasTeam = array(); foreach (edit_pages() as $pasP) $pasTeam[] = $pasP[0]; if ($pasTeam) echo '<script>try{localStorage.removeItem("pas-admin");localStorage.setItem("pas-team",' . json_encode(implode(',', $pasTeam)) . ')}catch(e){}</script>'; } ?>
 <div class="prose stats switches">
 <?php if ($said !== '') { ?><div class="panel sw-said" role="status"><p><?php echo se($said); ?></p></div><?php } ?>
 <?php if (!$ready) { ?><div class="panel"><p>GitHub can’t be reached from here (the key file isn’t on the server), so switches can’t be turned from this page. What’s shown is what the published site does.</p></div><?php } ?>
@@ -386,28 +387,33 @@ foreach ($SWITCHES as $s) {
     </form>
   </section>
 <?php } ?>
+<?php if (!$admin) { ?><p class="hint">Your account can see the switches but not turn them. That needs Switches, which only an owner has for now.</p><?php } ?>
+<?php // Each switch shows its name and whether it's on; the rest (what on and off do, the cost, the button) opens under it. ?>
 <?php foreach ($rows as $r) { ?>
-  <section class="panel sw-row<?php echo $r['next'] ? ' is-on' : ''; ?>" id="sw-<?php echo se($r['id']); ?>" data-switch="<?php echo se($r['id']); ?>" data-live="<?php echo $r['live'] ? 'on' : 'off'; ?>">
-    <div class="sw-top">
+  <details class="panel sw-row<?php echo $r['next'] ? ' is-on' : ''; ?>" id="sw-<?php echo se($r['id']); ?>" data-switch="<?php echo se($r['id']); ?>" data-live="<?php echo $r['live'] ? 'on' : 'off'; ?>">
+    <summary class="sw-top">
       <h2><?php echo se($r['name']); ?></h2>
       <span class="sw-state <?php echo $r['moving'] ? 'moving' : ($r['next'] ? 'on' : 'off'); ?>"><?php echo $r['moving'] ? ($r['next'] ? 'Turning on' : 'Turning off') : ($r['next'] ? 'On' : 'Off'); ?></span>
-    </div>
+    </summary>
+    <div class="sw-more">
     <p class="hint"><?php echo se($r['part']); ?></p>
     <?php if ($r['moving']) { ?><p class="sw-moving">The site is publishing this change. It’s live once the build and its tests pass, usually within ten minutes. If it still says this after half an hour, the publish stopped: GitHub’s Actions page (Build and publish) says why, and the site stays as it was.</p><?php } ?>
     <p><b>On:</b> <?php echo se($r['on']); ?></p>
     <p><b>Off:</b> <?php echo se($r['off']); ?></p>
     <p class="hint">Cost: <?php echo se($r['cost']); ?></p>
     <?php if ($admin && $ready && !$r['moving']) { ?><p><a class="btn<?php echo $r['next'] ? '' : ' primary'; ?>" href="./?ask=<?php echo rawurlencode($r['id']); ?>#ask"><?php echo $r['next'] ? 'Turn off' : 'Turn on'; ?></a></p><?php } ?>
-  </section>
+    </div>
+  </details>
 <?php } ?>
-<?php if (!$admin) { ?><p class="hint">Your account can see the switches but not turn them. That needs Switches, which only an owner has for now.</p><?php } ?>
 <?php if ($history) { ?>
-  <section class="panel">
-    <h2>Recent changes</h2>
+  <details class="panel sw-row sw-recent">
+    <summary class="sw-top"><h2>Recent changes</h2></summary>
+    <div class="sw-more">
     <ul class="sw-history">
     <?php foreach ($history as $h) { ?><li><b><?php echo se($h['when']); ?></b> <?php echo $h['url'] !== '' ? '<a href="' . se($h['url']) . '">' . se($h['what']) . '</a>' : se($h['what']); ?></li><?php } ?>
     </ul>
-  </section>
+    </div>
+  </details>
 <?php } ?>
   <p class="hint">Prices, payment links, premium, the mail settings and who is an admin stay in <code>site.config.json</code>, changed by a pull request, so a signed-in browser can’t change them.</p>
   <p><a class="btn" href="../home/">Admin home</a></p>
@@ -505,7 +511,7 @@ foreach ($SWITCHES as $s) {
   <p class="hint"><span data-copy="632056cf5c">It’s this same site, kept like an app: free, nothing from an app store, and it opens right to your plans.</span></p>
   <button type="button" class="btn primary" data-dialog-close><span data-copy="5b8027fa0e">Got it</span></button>
 </div></dialog>
-<script src="../../assets/site.js?v=2309ad7c" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=e5ee8942" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 
 </body>
 </html>

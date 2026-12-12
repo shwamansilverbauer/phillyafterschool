@@ -18,7 +18,7 @@ $ASKS_ON = true;
 const SW_FILE = 'data/switches.json';
 const SW_ABOUT = 'Feature switches, turned on and off from /edit/switches/ (each change there is one commit to this file, and the site publishes again). The build reads them over "groups" in site.config.json. See docs/setup.md, "Switches".';
 $EDIT_ADMINS = json_decode('["contact@phillyafterschool.org","contact@schoolsoutwhatnow.com"]', true);
-$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/people/","People",null]],"limit":25}', true);
+$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/people/","People",null]],"limit":25}', true);
 header('Cache-Control: no-store, private');
 header('X-Robots-Tag: noindex');
 function edit_key() {
@@ -711,13 +711,16 @@ $asks = $ASKS_ON && isset($open['edit/requests/']) ? $num("SELECT COUNT(*) FROM 
 $on = 0; foreach ($SWITCHES as $s) if ($s['live']) $on++;
 // What managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins.
 $updates = isset($open['edit/updates/']) ? $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')") : 0;
+// Listings with premium on now (a row past its end, or unpaid for a week, no longer counts), for Premium listings.
+$premiumN = isset($open['edit/premium/']) ? $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')') : 0;
 // The pages, in the order they're needed: what waits, then the numbers, the switches, and the tools.
 $team = 0; if ($owner && $db !== null) { try { $team = (int) $db->query('SELECT COUNT(*) FROM editors')->fetchColumn(); } catch (Exception $e) { $team = 0; } }
 $PAGES = array(
   array('needs/', 'Needs you', $waiting ? ($waiting . ' waiting: ' . implode(', ', $parts) . '.') : 'Nothing is waiting for you.', 'Run pull requests the gate held, claims, reviews, managers’ photos and words, premium sign-ups, held queue items and mail, and the autopilot switch.'),
   array('stats/', 'Site numbers', number_format($accounts) . ' ' . ($accounts === 1 ? 'account' : 'accounts') . '.', 'Accounts, plans, follows, asks and the share of accounts that follow something. Counts only.'),
   array('switches/', 'Switches', $on . ' of ' . count($SWITCHES) . ' on.', 'Turn features on and off. Each change publishes the site again.'),
-  array('claims/', 'Claims', '', 'The claims waiting for a yes, every claimed listing a page at a time with its premium, the Sponsored page’s tiles, and the hidden test listings.'),
+  array('claims/', 'Claims', '', 'The claims waiting for a yes, every claimed listing ten at a time with its premium, giving a listing by hand, and the hidden test listings.'),
+  array('premium/', 'Premium listings', $premiumN . ' ' . ($premiumN === 1 ? 'listing has' : 'listings have') . ' premium on.', 'Every premium listing ten at a time: who runs it, how it’s paid for, and its tile on the Sponsored page this season, with Take the tile off.'),
   array('updates/', 'Updates to approve', $updates ? $updates . ' waiting.' : 'Nothing waiting.', 'What managers sent for their listings: proposed changes with Push it live, photos and logos, words, offer lines and pins.'),
   array('requests/', 'Families asking', $ASKS_ON ? ($asks ? $asks . ' open ' . ($asks === 1 ? 'ask' : 'asks') . ' at listings nobody has claimed.' : 'No ask waiting at an unclaimed listing.') : 'Asks are switched off.', 'Asks for pickup at every listing, with a line to copy into the outreach sheet for the ones nobody has claimed.'),
   array('queue/', 'The queue', '', 'What came in through the site for the runs to read, with Rush and notes.'),
@@ -756,7 +759,7 @@ $PAGES = array_values(array_filter($PAGES, function ($p) use ($open) { return is
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0b4e10cb">
+<link rel="stylesheet" href="../../assets/site.css?v=b95b6ccd">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
@@ -779,6 +782,7 @@ $PAGES = array_values(array_filter($PAGES, function ($p) use ($open) { return is
   
 </div>
 <main class="wrap">
+<?php if (function_exists('edit_pages') && edit_signed_in()) { $pasTeam = array(); foreach (edit_pages() as $pasP) $pasTeam[] = $pasP[0]; if ($pasTeam) echo '<script>try{localStorage.removeItem("pas-admin");localStorage.setItem("pas-team",' . json_encode(implode(',', $pasTeam)) . ')}catch(e){}</script>'; } ?>
 <div class="prose stats admin-home">
   <?php if (isset($open['edit/needs/'])) { ?><section class="panel ah-now<?php echo $waiting ? ' has-waiting' : ''; ?>">
     <h2><?php echo $waiting ? he($waiting . ' ' . ($waiting === 1 ? 'thing needs' : 'things need') . ' you') : 'Nothing needs you right now'; ?></h2>
@@ -896,7 +900,7 @@ $PAGES = array_values(array_filter($PAGES, function ($p) use ($open) { return is
   <p class="hint"><span data-copy="632056cf5c">It’s this same site, kept like an app: free, nothing from an app store, and it opens right to your plans.</span></p>
   <button type="button" class="btn primary" data-dialog-close><span data-copy="5b8027fa0e">Got it</span></button>
 </div></dialog>
-<script src="../../assets/site.js?v=2309ad7c" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=e5ee8942" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 
 </body>
 </html>

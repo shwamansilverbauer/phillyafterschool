@@ -89,7 +89,7 @@ $SCHOOLS = json_decode('{"nebinger":"Nebinger","meredith":"Meredith","coppin":"C
 $PERMS = json_decode('[{"id":"wording","name":"Wording","about":"Edit and publish the site’s wording and the emails’ wording, and leave and close notes on sentences."},{"id":"emails","name":"Emails","about":"Open The site’s emails."},{"id":"numbers","name":"Numbers","about":"Open Site numbers."},{"id":"listings","name":"Listings","about":"See every listing’s state: claimed or not, since when, premium or not, and what families asked for. No manager’s name or address, and no buttons."},{"id":"decide","name":"Decide","about":"Decide claims, photos, words, offers and queue items, decline a held review, give a listing to an account by hand and make one premium. Sees managers’ names and addresses. Includes Listings."},{"id":"publish","name":"Publish","about":"Approve or decline a run’s pull request, Undo, and publish a review."},{"id":"mail","name":"Mail","about":"See and answer Mail for you."},{"id":"switches","name":"Switches","about":"Turn a switch, and change the autopilot’s mode."},{"id":"accounts","name":"Accounts","about":"Look up one account by its address and help it."}]', true);
 $PRESETS = json_decode('{"marketing":{"name":"Marketing","for":"Social media and marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","for":"Creative direction, editing and copy","can":["wording","emails"]},"editor":{"name":"Editor","for":"What an editor could do before people had permissions","can":["wording","emails","numbers","decide"]}}', true);
 $EDIT_ADMINS = json_decode('["contact@phillyafterschool.org","contact@schoolsoutwhatnow.com"]', true);
-$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/people/","People",null]],"limit":25}', true);
+$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/people/","People",null]],"limit":25}', true);
 header('Cache-Control: no-store, private');
 header('X-Robots-Tag: noindex');
 function edit_key() {
@@ -493,7 +493,7 @@ $later = array(); foreach ($PERMS as $p) if (!in_array($p['id'], $EDIT_TEAM['off
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0b4e10cb">
+<link rel="stylesheet" href="../../assets/site.css?v=b95b6ccd">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
@@ -516,54 +516,66 @@ $later = array(); foreach ($PERMS as $p) if (!in_array($p['id'], $EDIT_TEAM['off
   
 </div>
 <main class="wrap">
+<?php if (function_exists('edit_pages') && edit_signed_in()) { $pasTeam = array(); foreach (edit_pages() as $pasP) $pasTeam[] = $pasP[0]; if ($pasTeam) echo '<script>try{localStorage.removeItem("pas-admin");localStorage.setItem("pas-team",' . json_encode(implode(',', $pasTeam)) . ')}catch(e){}</script>'; } ?>
 <div class="prose stats people" data-people-page>
 <?php if ($said !== '') { ?><div class="panel sw-said" role="status"><p><?php echo pe($said); ?></p></div><?php } ?>
   <section class="panel">
     <h2>Owners</h2>
     <p class="hint">Owners can do everything. Owners are changed in <code>site.config.json</code>, by a pull request, so a signed-in browser can never make one.</p>
-    <ul class="people-owners"><?php foreach ($owners as $o) { ?><li><b><?php echo pe($o['email']); ?></b> <span class="hint">· <?php echo $o['seen'] ? 'last on the site ' . pe(pday($o['seen'])) : 'not signed in yet'; ?></span></li><?php } ?></ul>
+    <ul class="people-list people-owners"><?php foreach ($owners as $o) { ?><li class="pp-person">
+      <div class="pp-head"><b class="pp-name pp-mail"><?php echo pe($o['email']); ?></b> <span class="pp-chip pp-owner">Owner</span></div>
+      <p class="hint pp-meta"><?php echo $o['seen'] ? 'Last on the site ' . pe(pday($o['seen'])) : 'Not signed in yet'; ?></p>
+    </li><?php } ?></ul>
   </section>
 
-  <h2>The team (<?php echo count($rows); ?> of <?php echo (int) $EDIT_TEAM['limit']; ?>)</h2>
-  <?php if (!$rows) { ?><p class="hint">Nobody yet besides the owners.</p><?php } ?>
-  <?php foreach ($rows as $r) { $pre = people_preset_of($r['can_list']); $id = substr(hash('sha256', $r['email']), 0, 10); ?>
-  <section class="panel people-row" id="p-<?php echo pe($id); ?>" data-person="<?php echo pe($r['email']); ?>" data-preset="<?php echo pe($pre); ?>">
-    <h3><?php echo pe($r['name']); ?> <span class="hint"><?php echo pe(people_preset_name($pre)); ?></span></h3>
-    <p class="hint"><?php echo pe($r['email']); ?> · added <?php echo pe(pday($r['added'])); ?><?php if ((string) $r['added_by'] !== '') { ?> by <?php echo pe($r['added_by']); ?><?php } ?> · <?php echo $r['seen'] ? 'last on the site ' . pe(pday($r['seen'])) : 'not signed in yet'; ?></p>
-    <p>Opens: <?php echo pe(implode(', ', people_pages($r['can_list']))); ?>.</p>
-    <details class="people-change"><summary>Change what <?php echo pe($r['name']); ?> can do, or take them off</summary>
-    <form method="post" action="./" class="people-ticks">
-      <input type="hidden" name="csrf" value="<?php echo pe($csrf); ?>"><input type="hidden" name="email" value="<?php echo pe($r['email']); ?>">
-      <fieldset><legend>What they can do <span class="hint">(each is explained at the foot of the page)</span></legend>
-      <?php foreach ($offered as $p) { $has = in_array($p['id'], $r['can_list'], true) || ($p['id'] === 'listings' && in_array('decide', $r['can_list'], true)); ?><label class="people-tick"><input type="checkbox" name="can[]" value="<?php echo pe($p['id']); ?>"<?php echo $has ? ' checked' : ''; ?>> <?php echo pe($p['name']); ?></label>
-      <?php } ?></fieldset>
-      <div class="actions"><button class="btn" type="submit" name="do" value="ticks">Save the ticks</button></div>
-    </form>
-    <form method="post" action="./" class="actions people-preset">
-      <input type="hidden" name="csrf" value="<?php echo pe($csrf); ?>"><input type="hidden" name="email" value="<?php echo pe($r['email']); ?>">
-      <label>Or make them <select name="preset"><?php foreach ($PRESETS as $k => $p) { ?><option value="<?php echo pe($k); ?>"<?php echo $k === $pre ? ' selected' : ''; ?>><?php echo pe($p['name']); ?></option><?php } ?></select></label>
-      <button class="btn" type="submit" name="do" value="preset">Use this preset</button>
-    </form>
-    <form method="post" action="./" class="actions people-remove">
-      <input type="hidden" name="csrf" value="<?php echo pe($csrf); ?>"><input type="hidden" name="email" value="<?php echo pe($r['email']); ?>">
-      <button class="btn" type="submit" name="do" value="remove">Take <?php echo pe($r['name']); ?> off the team</button>
-    </form>
-    </details>
+  <section class="panel">
+    <h2>The team (<?php echo count($rows); ?> of <?php echo (int) $EDIT_TEAM['limit']; ?>)</h2>
+    <?php if (!$rows) { ?><p class="hint">Nobody yet besides the owners. Add someone below.</p><?php } else { ?>
+    <ul class="people-list">
+    <?php foreach ($rows as $r) { $pre = people_preset_of($r['can_list']); $id = substr(hash('sha256', $r['email']), 0, 10); ?>
+    <li class="pp-person people-row" id="p-<?php echo pe($id); ?>" data-person="<?php echo pe($r['email']); ?>" data-preset="<?php echo pe($pre); ?>">
+      <div class="pp-head"><h3 class="pp-name"><?php echo pe($r['name']); ?></h3> <span class="pp-chip"><?php echo pe(people_preset_name($pre)); ?></span></div>
+      <p class="hint pp-meta"><span class="pp-mail"><?php echo pe($r['email']); ?></span> · added <?php echo pe(pday($r['added'])); ?><?php if ((string) $r['added_by'] !== '') { ?> by <span class="pp-mail"><?php echo pe($r['added_by']); ?></span><?php } ?> · <?php echo $r['seen'] ? 'last on the site ' . pe(pday($r['seen'])) : 'not signed in yet'; ?></p>
+      <p class="pp-opens"><span class="pp-k">Opens</span> <?php foreach (people_pages($r['can_list']) as $pg) { ?><span class="pp-page"><?php echo pe($pg); ?></span> <?php } ?></p>
+      <details class="people-change"><summary>Change what <?php echo pe($r['name']); ?> can do, or take them off</summary>
+      <div class="pp-edit">
+        <form method="post" action="./" class="people-ticks">
+          <input type="hidden" name="csrf" value="<?php echo pe($csrf); ?>"><input type="hidden" name="email" value="<?php echo pe($r['email']); ?>">
+          <fieldset><legend>What they can do <span class="hint">(each is explained at the foot of the page)</span></legend>
+          <?php foreach ($offered as $p) { $has = in_array($p['id'], $r['can_list'], true) || ($p['id'] === 'listings' && in_array('decide', $r['can_list'], true)); ?><label class="people-tick"><input type="checkbox" name="can[]" value="<?php echo pe($p['id']); ?>"<?php echo $has ? ' checked' : ''; ?>> <?php echo pe($p['name']); ?></label>
+          <?php } ?></fieldset>
+          <div class="actions"><button class="btn primary" type="submit" name="do" value="ticks">Save the ticks</button></div>
+        </form>
+        <form method="post" action="./" class="people-preset">
+          <input type="hidden" name="csrf" value="<?php echo pe($csrf); ?>"><input type="hidden" name="email" value="<?php echo pe($r['email']); ?>">
+          <label for="pp-pre-<?php echo pe($id); ?>">Or make them</label>
+          <div class="pp-inline"><select id="pp-pre-<?php echo pe($id); ?>" name="preset"><?php foreach ($PRESETS as $k => $p) { ?><option value="<?php echo pe($k); ?>"<?php echo $k === $pre ? ' selected' : ''; ?>><?php echo pe($p['name']); ?></option><?php } ?></select>
+          <button class="btn" type="submit" name="do" value="preset">Use this preset</button></div>
+        </form>
+        <form method="post" action="./" class="actions people-remove">
+          <input type="hidden" name="csrf" value="<?php echo pe($csrf); ?>"><input type="hidden" name="email" value="<?php echo pe($r['email']); ?>">
+          <button class="btn pp-danger" type="submit" name="do" value="remove">Take <?php echo pe($r['name']); ?> off the team</button>
+        </form>
+      </div>
+      </details>
+    </li>
+    <?php } ?>
+    </ul>
+    <?php } ?>
   </section>
-  <?php } ?>
 
   <section class="panel" id="add">
     <h2>Add a person</h2>
     <?php if (count($rows) >= (int) $EDIT_TEAM['limit']) { ?><p>The team has <?php echo (int) $EDIT_TEAM['limit']; ?> people, which is as many as it can have. Take someone off first.</p><?php } else { ?>
     <p class="hint">Use the address they sign in to the site with (a code by email, or Google). They don’t need an account yet: the pages open once they make one with this address. They get one email saying they were added, by whom, and which pages they can open, and each owner gets one too.</p>
-    <form method="post" action="./" class="g-form people-add">
+    <form method="post" action="./" class="people-add">
       <input type="hidden" name="csrf" value="<?php echo pe($csrf); ?>">
-      <label for="people-email">Their address</label><input id="people-email" type="email" name="email" required maxlength="120" autocomplete="off">
-      <label for="people-name">Their name</label><input id="people-name" type="text" name="name" required maxlength="40" autocomplete="off">
-      <label for="people-preset">To start with</label><select id="people-preset" name="preset" required><option value="">Pick a preset</option><?php foreach ($PRESETS as $k => $p) { ?><option value="<?php echo pe($k); ?>"><?php echo pe($p['name'] . ': ' . $p['for']); ?></option><?php } ?></select>
-      <div class="actions"><button class="btn primary" type="submit" name="do" value="add">Add them</button></div>
+      <div class="pp-field"><label for="people-email">Their address</label><input id="people-email" type="email" name="email" required maxlength="120" autocomplete="off"></div>
+      <div class="pp-field"><label for="people-name">Their name</label><input id="people-name" type="text" name="name" required maxlength="40" autocomplete="off"></div>
+      <div class="pp-field pp-wide"><label for="people-preset">To start with</label><select id="people-preset" name="preset" required><option value="">Pick a preset</option><?php foreach ($PRESETS as $k => $p) { ?><option value="<?php echo pe($k); ?>"><?php echo pe($p['name'] . ': ' . $p['for']); ?></option><?php } ?></select></div>
+      <div class="actions pp-wide"><button class="btn primary" type="submit" name="do" value="add">Add them</button></div>
+      <p class="hint pp-wide">You can tick or untick anything once they’re on the list.</p>
     </form>
-    <p class="hint">You can tick or untick anything once they’re on the list.</p>
     <?php } ?>
   </section>
 
@@ -669,7 +681,7 @@ $later = array(); foreach ($PERMS as $p) if (!in_array($p['id'], $EDIT_TEAM['off
   <p class="hint"><span data-copy="632056cf5c">It’s this same site, kept like an app: free, nothing from an app store, and it opens right to your plans.</span></p>
   <button type="button" class="btn primary" data-dialog-close><span data-copy="5b8027fa0e">Got it</span></button>
 </div></dialog>
-<script src="../../assets/site.js?v=2309ad7c" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=e5ee8942" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 
 </body>
 </html>

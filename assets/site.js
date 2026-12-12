@@ -1629,7 +1629,7 @@ document.addEventListener('click', function (e) {
     m.className = 'menu admin-menu' + (/\/edit\//.test(location.pathname) ? ' here' : ''); m.id = 'admin-menu'; m.setAttribute('data-pages', pages.join(','));
     sm.textContent = 'Admin'; m.appendChild(sm);
     // every page the owner keeps the site with, in the order the admin home lists them
-    [['Admin home', 'edit/home/'], ['Needs you', 'edit/needs/'], ['Site numbers', 'edit/stats/'], ['Switches', 'edit/switches/'], ['Claims', 'edit/claims/'], ['Updates to approve', 'edit/updates/'], ['Families asking', 'edit/requests/'], ['The queue', 'edit/queue/'], ['What the autopilot merged', 'edit/autopilot/'], ['Edit the site’s wording', 'edit/'], ['The site’s emails', 'edit/emails/'], ['People', 'edit/people/']].forEach(function (x) {
+    [['Admin home', 'edit/home/'], ['Needs you', 'edit/needs/'], ['Site numbers', 'edit/stats/'], ['Switches', 'edit/switches/'], ['Claims', 'edit/claims/'], ['Premium listings', 'edit/premium/'], ['Updates to approve', 'edit/updates/'], ['Families asking', 'edit/requests/'], ['The queue', 'edit/queue/'], ['What the autopilot merged', 'edit/autopilot/'], ['Edit the site’s wording', 'edit/'], ['The site’s emails', 'edit/emails/'], ['People', 'edit/people/']].forEach(function (x) {
       if (pages.indexOf('*') < 0 && pages.indexOf(x[1]) < 0) return;   // a page this account can't open
       var li = document.createElement('li'), a = document.createElement('a');
       a.textContent = x[0]; a.href = root + x[1];
