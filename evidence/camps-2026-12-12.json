@@ -1,0 +1,80 @@
+{
+  "run": "camps-2026-12-12",
+  "items": [
+    {
+      "item": "camp:morris-arboretum-camp",
+      "kind": "update",
+      "listing": "c:morris-arboretum-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "signup",
+          "old": "Registration opens January 26, 2027 at 12 pm for Premier members, January 27 for members with a youth add-on and January 28 for everyone. Each child is limited to three weeks at first, with a waitlist from January 30.",
+          "new": "Registration opens January 26, 2027 at 12 pm for Premier members, January 27 for members with a youth add-on and January 28 for everyone. Each child is limited to three weeks at first, with a waitlist from January 29.",
+          "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+          "quote": "If you are interested in registering for more than three weeks, join the waitlist beginning January 29, 2027.",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Registration opens January 26, 2027 at 12 pm for Premier members, January 27 for members with a youth add-on and January 28 for everyone. Each child is limited to three weeks at first, with a waitlist from January 30.",
+          "new": "Registration opens January 26, 2027 at 12 pm for Premier members, January 27 for members with a youth add-on and January 28 for everyone. Each child is limited to three weeks at first, with a waitlist from January 29.",
+          "source": "https://www.morrisarboretum.org/learn-discover/kids-families/summer-camp",
+          "quote": "Save the Date: Early registration begins for Premier members on January 26, 2027 at 12 pm. Registration opens for regular members with a youth add-on beginning on January 27 at 12 pm. General registration opens January 28, 2027, at 12 pm.",
+          "read": "2026-12-12",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:butchers-sew-shop-camp",
+      "kind": "update",
+      "listing": "c:butchers-sew-shop-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:dandelion-summer-camp",
+      "kind": "update",
+      "listing": "c:dandelion-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:fleisher-art-memorial-camp",
+      "kind": "update",
+      "listing": "c:fleisher-art-memorial-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:flipout-camp",
+      "kind": "update",
+      "listing": "c:flipout-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:nlarts-summer-camp",
+      "kind": "update",
+      "listing": "c:nlarts-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:seaport-summer-camp",
+      "kind": "update",
+      "listing": "c:seaport-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:camp-schuylkill",
+      "kind": "update",
+      "listing": "c:camp-schuylkill",
+      "outcome": "no-change",
+      "fields": []
+    }
+  ]
+}
