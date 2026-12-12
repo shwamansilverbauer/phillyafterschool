@@ -29,14 +29,14 @@ test('titles: the home page names Philadelphia and camps; a program with a summe
     Object.assign(camp(camps, 'allens-lane-art-camp'), { season: 2026 });
   });
   ok(b.ok, b.out.slice(-2000));
-  includes(b.title('index.html'), 'Philadelphia after-school programs and camps', 'the home page');
+  eq(b.title('index.html'), 'Philly After School: Philadelphia aftercare and camps', 'the home page');
   includes(b.read('index.html'), 'plus summer camps, day camps on days off and weekend classes', 'the home page’s description');
   eq(b.title('programs/zazz-dance/index.html'), 'ZAZZ: after school and summer camp | Philly After School', 'a 2026 camp: summer camp, no year');
   eq(b.title('summer-camps/allens-lane-art-camp/index.html'), 'Allens Lane Art Center summer art camp: summer camp in Philadelphia', 'a camp still on 2026: no year');
   const plain = b.programs.find(p => !b.camps.some(c => c.program === p.id) && !p.daysOff && !p.weekend && Object.keys(p.schools || {}).length && !p.hidden);
   excludes(b.title(`programs/${plain.id}/index.html`), 'summer camp', 'a program with no camp is left as it was');
   const list = b.read('summer-camps/index.html');
-  includes(b.title('summer-camps/index.html'), 'Philadelphia summer day camps 2027', 'the camps list names next summer');
+  includes(b.title('summer-camps/index.html'), 'Philadelphia summer camps 2027', 'the camps list names next summer');
   const posted = b.camps.filter(c => c.season >= 2027).length;
   includes(list, `, ${posted} with 2027 dates posted so far:`, 'and says how many have posted it');
 
@@ -45,7 +45,7 @@ test('titles: the home page names Philadelphia and camps; a program with a summe
     Object.assign(camp(camps, 'allens-lane-art-camp'), { season: 2027 });
   });
   ok(b2.ok, b2.out.slice(-2000));
-  eq(b2.title('programs/zazz-dance/index.html'), 'ZAZZ: after school and summer camp 2027 | Philly After School', 'its camp posted 2027');
+  eq(b2.title('programs/zazz-dance/index.html'), 'ZAZZ: after school and summer camp 2027', 'its camp posted 2027 (the site’s name would take it past 60 characters)');
   includes(b2.title('summer-camps/allens-lane-art-camp/index.html'), 'summer camp 2027', 'a camp that posted 2027');
 }, { timeout: 85000 });
 

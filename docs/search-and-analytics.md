@@ -26,10 +26,25 @@ It is a word for counting: no name, address or listing goes to analytics with it
 
 ## Being found by search engines
 
-Five things, all built by `build.mjs` unless it says otherwise.
+Six things, all built by `build.mjs` unless it says otherwise.
+
+- **Titles and descriptions that fit a results page** (`scripts/snippets.mjs`, used by `layout()`). Google shows
+  about 60 characters of a title and 155 of a description and cuts the rest with "…". So the site's name goes after a
+  title (" | Philly After School") only when both fit in 60 (`withSiteName()`; `firstFit()` picks the first wording of
+  several that fits, as neighborhood, type and camp titles do), and a description that runs long is ended by
+  `fitDescription()`: at the last whole sentence that fits, or else at the last colon, semicolon or spaced dash, or a
+  comma (not one inside brackets or quotes, nor one that closes a hanging "and …" or "with …"), closed with a full
+  stop. Only when nothing clean says enough (under 70 characters) is it cut at a word with "…"; that is a handful of
+  pages with one very long first sentence. Before this the build cut every long description at a word and printed the
+  "…" itself, which 612 of the 721 indexed pages showed, the home page included ("hours, cost, pickup and…"). A camp
+  whose full description is too long puts its ages and weekly price in brackets after its name instead ("School of
+  Rock Philadelphia (ages 7–18, $569 a week): …"). The home page's `WebSite` markup carries `alternateName`
+  ("PhillyAfterSchool") beside its `name`, which Google uses with the title and `og:site_name` to pick the name it shows
+  above the result in place of the bare domain.
 
 - **Titles that say what parents type.** The home page's title is the site's name and `tagline` in `site.config.json`
-  ("Philadelphia after-school programs and camps"). A program that holds a summer camp says "summer camp" in its title
+  ("Philly After School: Philadelphia aftercare and camps", 53 characters: Google cut the old one, "…programs and
+  camps", after 59). A program that holds a summer camp says "summer camp" in its title
   (`programTitle()`: "ZAZZ: after school and summer camp", or for a program with no after-school part, "summer camp and
   weekend classes" and the like), and adds next summer's year (`summerYear`) once its camp's `season` reaches it ("…
   summer camp 2027"). A camp's own page does the same, and the camps list's title always names next summer, with its
