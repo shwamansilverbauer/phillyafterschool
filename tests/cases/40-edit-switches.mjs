@@ -98,6 +98,6 @@ test('the admin home: every owner page linked, what waits on Needs you, the swit
   includes((await get('stats/')).html, 'href="../home/"'); includes((await get('needs/')).html, 'href="../home/"');
   // The Admin menu, built in the browser for an admin, lists every page.
   const js = site.read('assets/site.js');
-  for (const rel of ['edit/home/', 'edit/needs/', 'edit/switches/', 'edit/stats/', 'edit/claims/', 'edit/updates/', 'edit/requests/', 'edit/queue/', 'edit/autopilot/', 'edit/emails/', 'edit/people/']) includes(js, `'${rel}'`);
+  for (const rel of ['edit/home/', 'edit/needs/', 'edit/switches/', 'edit/stats/', 'edit/claims/', 'edit/premium/', 'edit/updates/', 'edit/requests/', 'edit/queue/', 'edit/autopilot/', 'edit/emails/', 'edit/people/']) includes(js, `'${rel}'`);
   noKey(site);
 });

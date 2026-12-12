@@ -1,6 +1,6 @@
 // The Admin menu in a browser (step A1): someone on the team gets a menu for the first time, with only the pages their
 // account opens, as the server told that account; an owner gets every page, People included; a parent gets none; and
-// a change on People reaches the menu the next time the account is read.
+// a change on People reaches the menu the next time the account is read, or at once on any admin page.
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, ok, eq, someone } from '../lib/harness.mjs';
@@ -30,7 +30,7 @@ test('the Admin menu: Marketing sees only its pages, an owner every one with Peo
   const b = await ctx.browser();
 
   const ts = await b.context(site, { sid: site.seed(sam, 'Sam').sid });
-  eq((await menu(ts)).join(' '), 'edit/home/ edit/stats/ edit/switches/ edit/claims/ edit/updates/ edit/requests/ edit/');
+  eq((await menu(ts)).join(' '), 'edit/home/ edit/stats/ edit/switches/ edit/claims/ edit/premium/ edit/updates/ edit/requests/ edit/');
   // Creative now: the next time the account is read, the menu follows.
   ok((await people(site, owner, { do: 'preset', email: sam, preset: 'creative' })).includes('Sam is now Creative'));
   eq((await menu(ts)).join(' '), 'edit/home/ edit/switches/ edit/ edit/emails/');
@@ -39,7 +39,17 @@ test('the Admin menu: Marketing sees only its pages, an owner every one with Peo
 
   const to = await b.context(site, { sid: owner.replace(/^pas_s=/, '') });
   const all = await menu(to);
-  eq(all.length, 12); ok(all.includes('edit/people/') && all.includes('edit/needs/'), all.join(' '));
+  eq(all.length, 13); ok(all.includes('edit/premium/') && all.includes('edit/updates/'), all.join(' ')); ok(all.includes('edit/people/') && all.includes('edit/needs/'), all.join(' '));
+  // A browser whose note is from before pages were added (Premium listings, Updates to approve): any admin page it
+  // opens brings the menu up to date, without a visit to the account pages.
+  const pg = await to.open('/');
+  await pg.evaluate(() => localStorage.setItem('pas-team', 'edit/home/,edit/claims/'));
+  await to.open('/');
+  eq((await pg.$$eval('#admin-menu a', as => as.length)), 2, 'the stale note draws two doors');
+  await to.open('/edit/switches/');
+  const fresh = await pg.$$eval('#admin-menu a', as => as.map(a => a.getAttribute('href').replace(/^(\.\.\/)+/, '')));
+  eq(fresh.length, 13); ok(fresh.includes('edit/premium/') && fresh.includes('edit/updates/'), fresh.join(' '));
+  eq(to.errors.length, 0, to.errors.join('\n'));
   await to.close();
 
   const tp = await b.context(site, { sid: site.seed(someone('menu-parent'), 'Pat').sid });

@@ -105,8 +105,8 @@ test('the webhook: a signed payment makes a listing premium with no click, once;
   ok(c.premium, 'premium tools'); eq(c.premium.billing.via, 'stripe'); eq(c.premium.billing.link, 'https://billing.stripe.com/p/login/test_portal0001');
   const needs = await (await fetch(`${site.base}/edit/needs/`, { headers: { Cookie: site.adminCookie() } })).text();
   excludes(needs.slice(needs.indexOf('Premium sign-ups'), needs.indexOf('Premium sign-ups') + 2000), p.name, 'no longer a sign-up waiting');
-  const claims = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: site.adminCookie() } })).text();
-  includes(claims, 'paid through Stripe');
+  const prem = await (await fetch(`${site.base}/edit/premium/`, { headers: { Cookie: site.adminCookie() } })).text();
+  includes(prem, 'paid through Stripe');
 });
 
 test('a cancellation keeps premium to the end of what was paid for; a failed renewal emails once and ends premium seven days later unless it is paid', async (ctx) => {
@@ -282,24 +282,27 @@ test('the Sponsored page: premium (paid through Stripe or made by hand) comes wi
     cl = await claimOf(ctx, m1, k1);
     eq(cl.sponsor.views, 1); eq(cl.sponsor.clicks, 1);
     eq(site.sql(`SELECT COUNT(*) AS n FROM sponsored_hits WHERE listing IN ('${k2}', '${pk}')`)[0].n, 0, 'only tiles on the page are counted');
-    // Claims and changes lists the tiles on the page now; taking one off keeps it premium, and Put it back undoes it.
-    let cp = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: owner } })).text();
-    let part = cp.slice(cp.indexOf('id="tiles"'), cp.indexOf('id="grant"'));
-    includes(part, 'On the Sponsored page now (1)'); includes(part, esc(c1.name)); includes(part, '1, 1'); excludes(part, esc(c2.name));
-    let r = await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf, do: 'tile_off', tile: k1 }).toString(), redirect: 'manual' });
+    // Premium listings shows each premium listing's tile this season; taking one off keeps it premium, and Put it back
+    // undoes it.
+    let cp = await (await fetch(`${site.base}/edit/premium/`, { headers: { Cookie: owner } })).text();
+    let part = cp.slice(cp.indexOf('id="tiles"'), cp.indexOf('</ol>', cp.indexOf('id="tiles"')));
+    includes(part, '<b>1</b> on the Sponsored page now'); excludes(part, esc(c2.name), 'premium off: not listed');
+    const row1 = part.slice(part.indexOf(esc(c1.name)), part.indexOf('</li>', part.indexOf(esc(c1.name))));
+    includes(row1, 'On the page'); includes(row1, 'Seen 1, opened 1 this season'); includes(row1, 'Take the tile off');
+    let r = await fetch(`${site.base}/edit/premium/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf, do: 'tile_off', tile: k1 }).toString(), redirect: 'manual' });
     includes(decodeURIComponent(r.headers.get('location') || ''), 'still premium');
     ok(!(await ctx.api().okay('GET', 'sponsored')).tiles.some(x => x.l === k1), 'off the page');
     cl = await claimOf(ctx, m1, k1); eq(cl.sponsor.off, true); ok(cl.premium, 'still premium');
-    cp = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: owner } })).text();
-    includes(cp, 'On the Sponsored page now (0)'); includes(cp, 'Put it back');
-    await fetch(`${site.base}/edit/claims/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf, do: 'tile_on', tile: k1 }).toString(), redirect: 'manual' });
+    cp = await (await fetch(`${site.base}/edit/premium/`, { headers: { Cookie: owner } })).text();
+    includes(cp, '<b>0</b> on the Sponsored page now, <b>1</b> taken off this season'); includes(cp, 'Taken off this season'); includes(cp, 'Put it back');
+    await fetch(`${site.base}/edit/premium/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf, do: 'tile_on', tile: k1 }).toString(), redirect: 'manual' });
     ok((await ctx.api().okay('GET', 'sponsored')).tiles.some(x => x.l === k1), 'back on');
     // Someone with Listings alone sees the list but no button.
     const lm = someone('sp-tiles-mkt');
     const ptok = (await (await fetch(`${site.base}/edit/people/`, { headers: { Cookie: owner } })).text()).match(/name="csrf" value="([0-9a-f]{64})"/)[1];
     await fetch(`${site.base}/edit/people/`, { method: 'POST', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: ptok, do: 'add', email: lm, name: 'Lou', preset: 'marketing' }).toString(), redirect: 'manual' });
-    cp = await (await fetch(`${site.base}/edit/claims/`, { headers: { Cookie: 'pas_s=' + site.seed(lm, 'Lou').sid } })).text();
-    includes(cp, 'On the Sponsored page now (1)'); excludes(cp, 'Take the tile off');
+    cp = await (await fetch(`${site.base}/edit/premium/`, { headers: { Cookie: 'pas_s=' + site.seed(lm, 'Lou').sid } })).text();
+    includes(cp, '<b>1</b> on the Sponsored page now'); includes(cp, 'On the page'); excludes(cp, 'Take the tile off');
     // The tile follows premium: a cancellation keeps it to the end of what was paid for, then it goes.
     const sub = premiumRow(site, k1).sub, now = Math.floor(Date.now() / 1000);
     await hook(site, event('customer.subscription.deleted', { id: sub, object: 'subscription', customer: premiumRow(site, k1).customer, current_period_end: now + 86400 }));

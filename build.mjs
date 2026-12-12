@@ -825,6 +825,10 @@ function layout({ title, description, pathName, depth, current, hero, body, scri
     <span class="top-login"><span class="top-wide">Already have an account?</span> <a href="${link('account/', depth)}${next ? '?next=' + next : ''}">Log in</a></span>
   </div></div></div>
 ` : '';
+  // On the admin pages (PHP, behind the sign-in), the server notes which admin pages this account opens before site.js
+  // draws the Admin menu, so a page added since the account pages last told this browser (Premium listings, say) is in
+  // the menu at once, and one taken away goes. Only for someone signed in to the team; the sign-in page writes nothing.
+  const teamNote = GATED && pathName.startsWith('edit/') ? `<?php if (function_exists('edit_pages') && edit_signed_in()) { $pasTeam = array(); foreach (edit_pages() as $pasP) $pasTeam[] = $pasP[0]; if ($pasTeam) echo '<script>try{localStorage.removeItem("pas-admin");localStorage.setItem("pas-team",' . json_encode(implode(',', $pasTeam)) . ')}catch(e){}</script>'; } ?>\n` : '';
   const page = `${quiet ? '' : gtmBody}<script>document.documentElement.className+=' js';${quiet ? "document.documentElement.setAttribute('data-quiet','');" : ''}try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
 ${topbar}<header class="band sitebar${theme ? ' ' + theme : ''}">
   <div class="in bar">
@@ -840,7 +844,7 @@ ${hero}
   ${showStreet === 'dayoff' ? dayScene() : showStreet === 'weekend' ? weekendScene() : showStreet === 'summer' ? summerScene() : showStreet ? street(showStreet) : ''}
 </div>
 <main class="wrap${roomy ? ' roomy' : ''}">
-${body}
+${teamNote}${body}
 </main>
 <footer class="foot"><div class="in">
   <nav class="foot-cols" aria-label="Footer">
@@ -4635,23 +4639,29 @@ function claimWords() {
     premium: { subject: w('premium', '{name} now has a premium listing'), line: w('premium', '“{name}” on {site} now has the premium tools: up to six photos and a logo, a section in your own words, an offer or event line, a button parents can use to send you a question, fuller numbers, and a flyer to print. You’ll find them under your listing here:') },
   };
 }
-// Two pages from one builder, sharing every handler (a form posts to the page it is on, and the Needs-you page's
-// buttons post to /edit/claims/): "claims" (/edit/claims/: the claims waiting for a yes, every claimed listing a page
-// at a time, the Sponsored page's tiles, giving a listing by hand, the declined) and "updates" (/edit/updates/: what
-// managers sent that waits for a look: proposed changes with Push it live, photos and logos, words, offer lines, pins
-// and social links, and what of theirs is on the site).
+// Three pages from one builder, sharing every handler (a form posts to the page it is on, and the Needs-you page's
+// buttons post to /edit/claims/): "claims" (/edit/claims/: the claims waiting for a yes, every claimed listing ten at a
+// time, giving a listing by hand, the declined), "premium" (/edit/premium/: every premium listing ten at a time, how it
+// is paid for and its tile on the Sponsored page this season, with Take the tile off) and "updates" (/edit/updates/:
+// what managers sent that waits for a look: proposed changes with Push it live, photos and logos, words, offer lines,
+// pins and social links, and what of theirs is on the site). Each is its own item in the Admin menu.
+// A listing is one row of a list that lays out as columns on a wide screen and as a card on a phone, so nothing in it
+// ever scrolls sideways (cl-list in site.css).
+const CLAIMS_PER_PAGE = 10;
 function editClaimsPhp(part = 'claims') {
   const W = claimWords();
-  const UPD = part === 'updates';
+  const UPD = part === 'updates', PREM = part === 'premium';
+  const PREM_ON = GROUPS.premium !== 'off';
   const hero = UPD ? `    <h1>Updates to approve</h1>
-    <p class="lede">What program managers sent for their listings: changes to the listing, photos and logos, and the words, offer lines and pins on premium listings.</p>` : `    <h1>Claims</h1>
-    <p class="lede">The claims waiting for your yes, every claimed listing with its premium, and the Sponsored page’s tiles. What managers send for their listings is on Updates to approve.</p>`;
+    <p class="lede">What program managers sent for their listings: changes to the listing, photos and logos, and the words, offer lines and pins on premium listings.</p>` : PREM ? `    <h1>Premium listings</h1>
+    <p class="lede">Every listing with premium on: who runs it, how it’s paid for, and its tile on the Sponsored page this season.</p>` : `    <h1>Claims</h1>
+    <p class="lede">The claims waiting for your yes, and every claimed listing with its premium. Premium listings and what managers send have their own pages in the Admin menu.</p>`;
   const e = v => `<?php echo htmlspecialchars(${v}, ENT_QUOTES, 'UTF-8'); ?>`;
   const act = (does, label, cls = 'btn') => `<button class="${cls}" type="submit" name="do" value="${does}">${label}</button>`;
   const form = (idVar, buttons) => `<form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="id" value="<?php echo (int) ${idVar}; ?>"><input type="hidden" name="page" value="<?php echo (int) $pageN; ?>">${buttons}</form>`;
   // Declining or taking a claim away says why: a reason from the list, or the owner's own words.
   const declineForm = (idVar, does, label) => `<form method="post" action="./" class="actions decline-why"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="id" value="<?php echo (int) ${idVar}; ?>"><input type="hidden" name="page" value="<?php echo (int) $pageN; ?>"><select name="why" required aria-label="Why">${claimWhyOptions()}</select><input type="text" name="why_text" maxlength="300" placeholder="Your own words, if Other" aria-label="Your own words">${act(does, label)}</form>`;
-  const body = `<div class="prose stats">
+  const body = `<div class="prose stats${UPD ? '' : ' claims-page'}">
 <?php if ($said !== '') { ?><p class="flag">${e('$said')}</p><?php } ?>
 <?php if (!$have) { ?>
   <div class="panel"><p>${UPD ? 'Nothing yet: managers send updates once they have claimed a listing.' : 'Nobody has claimed a listing yet.'}</p></div>
@@ -4660,7 +4670,6 @@ function editClaimsPhp(part = 'claims') {
   <p class="hint" id="claims-read-only">Your account sees ${UPD ? 'what managers sent and what is waiting' : 'which listings are claimed and what is waiting'}, with no buttons. Who sent each one, and deciding it, are for someone who can decide.</p>
 <?php } ?>
 ${UPD ? `
-  <p class="claims-other"><a class="btn" href="../claims/">Claims<?php echo $pending ? ' (' . count($pending) . ' waiting for a yes)' : ''; ?></a></p>
   <h2>Changes program managers have proposed (<?php echo count($edits); ?> new)</h2>
   <?php if (!$edits) { ?><p class="hint">None waiting.</p><?php } elseif ($push) { ?><p class="hint">Under each update is the listing as it is on the site. Change what the update asks for and press <b>Push it live</b>: one commit, on the site in about ten minutes once the build and its tests pass. The change is marked as the program’s own word, so no run puts the website’s older words back, and the manager is told. The queue run also reads each update once a day; one it settles leaves this list by itself.</p><?php } elseif ($decide) { ?><p class="hint">Nothing here has changed the site yet. Pushing one live needs Publish. Once it’s on the site another way, use “Already on the site”.</p><?php } ?>
   <?php foreach ($edits as $x) { ?><div class="panel">
@@ -4705,8 +4714,25 @@ ${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links wa
   </div><?php } ?><?php } ?>
 
 ` : ''}
+` : PREM ? `
+  <h2 id="premium">Premium listings (<?php echo count($prem); ?>)</h2>
+  <?php if (!$prem) { ?><p class="hint">No listing has premium on yet. A listing turns premium when its manager pays through Stripe, or when you press Make it premium on Claims.</p><?php } else { ?>
+  <p class="hint">${GROUPS.premium === 'preview' ? 'Premium is being tried out: its manager gets the premium tools, and what they add shows on the listing only to them (after you approve it). Nobody else sees it until premium is switched on for the site.' : 'Premium is on: a premium listing’s photos, own words, offer line, social links, Instagram posts and question button show to everyone, after you approve what the manager sends on Updates to approve.'}</p>
+  <p class="hint"><?php echo $spKind === 'c' ? 'The Sponsored page shows camps now, January 1 to April 30.' : 'The Sponsored page shows after-school programs now, May 1 to December 31.'; ?> A listing paid through Stripe or made premium by hand has a tile there in its season, with how often it was seen and opened; a free program’s no-charge premium doesn’t. Taking a tile off keeps the listing premium and emails nobody, and Put it back undoes it.${SPONSORED ? '' : ' The Sponsored page is switched off right now, so no tile shows anywhere until it’s on again.'}</p>
+  <p class="cl-sum" id="tiles"><b><?php echo count(array_filter($tiles, function ($x) { return !$x['off']; })); ?></b> on the Sponsored page now<?php $tOff = count(array_filter($tiles, function ($x) { return $x['off']; })); if ($tOff) { ?>, <b><?php echo $tOff; ?></b> taken off this season<?php } ?>.</p>
+  <?php echo cl_pager($pageN, $pages, count($prem), $PER, 'premium', 'Premium listings', ', newest premium first.'); ?>
+  <ol class="cl-list cl-premium<?php echo $decide ? ' cl-decide' : ''; ?>" aria-labelledby="premium">
+    <li class="cl-head" aria-hidden="true"><span>Listing</span><?php if ($decide) { ?><span>Who runs it</span><?php } ?><span>Premium</span><span>Sponsored tile</span></li>
+    <?php foreach ($premShown as $x) { $c = $x['claim']; $t = $x['tile']; ?><li class="cl-row">
+      <div class="cl-cell cl-name"><span class="cl-k">Listing</span><b>${e('$name($x["listing"])')}</b></div>
+      <?php if ($decide) { ?><div class="cl-cell cl-who"><span class="cl-k">Who runs it</span><?php if ($c) { ?>${e('$c["first"] . " " . $c["last"]')}<span class="hint cl-mail">${e('$c["email"]')}</span><?php } else { ?><span class="hint">Nobody holds the claim now.</span><?php } ?></div><?php } ?>
+      <div class="cl-cell cl-prem"><span class="cl-k">Premium</span><?php if ($x['always']) { ?><b>Always</b><span class="hint">a test listing</span><?php } else { ?><b>Since ${e('$day($x["since"])')}</b><?php if (isset($paid[$x["listing"]])) { ?><span class="hint">${e('$paid[$x["listing"]]')}</span><?php } ?><?php if ($decide) { ?><?php if ($c) { ?>${form('$c["id"]', act('premium_off', 'Turn premium off'))}<?php } else { ?><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="listing" value="${e('$x["listing"]')}"><input type="hidden" name="page" value="<?php echo (int) $pageN; ?>">${act('premium_off', 'Turn premium off')}</form><?php } ?><?php } ?><?php } ?></div>
+      <div class="cl-cell cl-tile"><span class="cl-k">Sponsored tile</span><?php if ($t) { ?><b><?php echo $t['off'] ? 'Taken off this season' : 'On the page'; ?></b><span class="hint">Seen ${e('(int) $t["views"]')}, opened ${e('(int) $t["clicks"]')} this season</span><?php if ($decide) { ?><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="tile" value="${e('$x["listing"]')}"><input type="hidden" name="page" value="<?php echo (int) $pageN; ?>"><?php if ($t['off']) { ?>${act('tile_on', 'Put it back')}<?php } else { ?>${act('tile_off', 'Take the tile off')}<?php } ?></form><?php } ?><?php } else { ?><span class="hint">${e('$x["why"]')}</span><?php } ?></div>
+    </li><?php } ?>
+  </ol>
+  <?php echo cl_pager($pageN, $pages, count($prem), $PER, 'premium', 'Premium listings', ', newest premium first.'); ?>
+  <?php } ?>
 ` : `
-  <p class="claims-other"><a class="btn" href="../updates/">Updates to approve<?php $nUpd = count($edits) + count($photosNew) + count($extrasNew); echo $nUpd ? ' (' . $nUpd . ' waiting)' : ''; ?></a></p>
   <h2>Waiting for <?php echo $decide ? 'your' : 'a'; ?> yes (<?php echo count($pending); ?>)</h2>
   <?php if (!$pending) { ?><p class="hint">Nothing waiting. A claim only lands here when the listing’s website is one many people share (the city, the school district, a university, a booking site).</p><?php } ?>
   <?php foreach ($pending as $c) { ?><div class="panel">
@@ -4718,19 +4744,21 @@ ${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links wa
 
   <h2 id="claimed">Claimed listings (<?php echo count($claims); ?>)</h2>${testListings.length ? `
   <p class="hint" id="test-listings">Your test listings, hidden from the rest of the site: ${testListings.map(p => `<a href="../../programs/${esc(p.id)}/">${esc(p.name)}</a> (claimed with an address at ${esc(p.claimDomain)}${p.premium === true ? ', always premium' : ''})`).join(' and ')}.</p>` : ''}
-  <?php if (!$claims) { ?><p class="hint">None yet.</p><?php } else { ?>${GROUPS.premium !== 'off' ? `
-  <p class="hint">${GROUPS.premium === 'preview' ? 'Premium is being tried out: when you make a listing premium, its manager gets the premium tools, and what they add shows on the listing only to them (after you approve it). Nobody else sees it until premium is switched on for the site.' : 'Premium is on: a premium listing’s photos, own words, offer line, social links, Instagram posts and question button show to everyone, after you approve what the manager sends.'}</p>` : ''}
-  <?php if ($pages > 1) { ?><nav class="pager" aria-label="Claimed listings, by page"><p class="hint">Listings <?php echo (($pageN - 1) * $PER + 1) . ' to ' . min($pageN * $PER, count($claims)) . ' of ' . count($claims); ?>, newest claim first.</p><p class="pager-links"><?php if ($pageN > 1) { ?><a class="btn" href="./?page=<?php echo $pageN - 1; ?>#claimed" rel="prev">Newer</a> <?php } ?><?php for ($pp = 1; $pp <= $pages; $pp++) { ?><?php if ($pp === $pageN) { ?><span class="pager-at" aria-current="page"><?php echo $pp; ?></span> <?php } else { ?><a href="./?page=<?php echo $pp; ?>#claimed"><?php echo $pp; ?></a> <?php } ?><?php } ?><?php if ($pageN < $pages) { ?><a class="btn" href="./?page=<?php echo $pageN + 1; ?>#claimed" rel="next">Older</a><?php } ?></p></nav><?php } ?>
-  <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Listing</th><?php if ($decide) { ?><th scope="col">Who</th><?php } ?><th scope="col">Since</th>${GROUPS.premium !== 'off' ? '<th scope="col">Premium</th>' : ''}<?php if ($decide) { ?><th scope="col"></th><?php } ?></tr></thead><tbody>
-  <?php foreach ($claimsShown as $c) { ?><tr><th scope="row">${e('$name($c["listing"])')}</th><?php if ($decide) { ?><td>${e('$c["first"] . " " . $c["last"]')}<br><span class="hint">${e('$c["email"]')}<?php if (isset($c["domain"]) && $c["domain"] === 'by hand') { ?> · given by hand<?php } ?></span></td><?php } ?><td>${e('$day($c["created"])')}<?php if (!$decide && isset($c["domain"]) && $c["domain"] === 'by hand') { ?><br><span class="hint">given by hand</span><?php } ?></td>${GROUPS.premium !== 'off' ? `<td><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><br><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><br><span class="hint">since ${e('$day($premium[$c["listing"]])')}<?php if (isset($paid[$c["listing"]])) { ?> · ${e('$paid[$c["listing"]]')}<?php } ?></span><?php if ($decide) { ?>${form('$c["id"]', act('premium_off', 'Turn off'))}<?php } ?><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><br><span class="hint">${e('$day($asks[(int) $c["id"]]["created"])')}</span><?php } elseif (!$decide) { ?>Not premium<?php } ?><?php if ($decide) { ?>${form('$c["id"]', act('premium_on', 'Make it premium'))}<?php } ?><?php } ?></td>` : ''}<?php if ($decide) { ?><td>${declineForm('$c["id"]', 'claim_remove', 'Take the claim away')}</td><?php } ?></tr><?php } ?>
-  </tbody></table></div>
-  <?php if ($pages > 1) { ?><nav class="pager" aria-label="Claimed listings, by page"><p class="hint">Listings <?php echo (($pageN - 1) * $PER + 1) . ' to ' . min($pageN * $PER, count($claims)) . ' of ' . count($claims); ?>, newest claim first.</p><p class="pager-links"><?php if ($pageN > 1) { ?><a class="btn" href="./?page=<?php echo $pageN - 1; ?>#claimed" rel="prev">Newer</a> <?php } ?><?php for ($pp = 1; $pp <= $pages; $pp++) { ?><?php if ($pp === $pageN) { ?><span class="pager-at" aria-current="page"><?php echo $pp; ?></span> <?php } else { ?><a href="./?page=<?php echo $pp; ?>#claimed"><?php echo $pp; ?></a> <?php } ?><?php } ?><?php if ($pageN < $pages) { ?><a class="btn" href="./?page=<?php echo $pageN + 1; ?>#claimed" rel="next">Older</a><?php } ?></p></nav><?php } ?>
+  <?php if (!$claims) { ?><p class="hint">None yet.</p><?php } else { ?>${GROUPS.premium === 'preview' ? `
+  <p class="hint">Premium is being tried out: when you make a listing premium, its manager gets the premium tools, and what they add shows on the listing only to them (after you approve it). Nobody else sees it until premium is switched on for the site.</p>` : ''}
+  <?php echo cl_pager($pageN, $pages, count($claims), $PER, 'claimed', 'Claimed listings', ', newest claim first.'); ?>
+  <ol class="cl-list cl-claims<?php echo $decide ? ' cl-decide' : ''; ?>${PREM_ON ? '' : ' cl-no-prem'}" aria-labelledby="claimed">
+    <li class="cl-head" aria-hidden="true"><span>Listing</span><?php if ($decide) { ?><span>Who</span><?php } ?><span>Claimed</span>${PREM_ON ? '<span>Premium</span>' : ''}<?php if ($decide) { ?><span></span><?php } ?></li>
+    <?php foreach ($claimsShown as $c) { $byHand = isset($c["domain"]) && $c["domain"] === 'by hand'; ?><li class="cl-row">
+      <div class="cl-cell cl-name"><span class="cl-k">Listing</span><b>${e('$name($c["listing"])')}</b></div>
+      <?php if ($decide) { ?><div class="cl-cell cl-who"><span class="cl-k">Who</span>${e('$c["first"] . " " . $c["last"]')}<span class="hint cl-mail">${e('$c["email"]')}</span></div><?php } ?>
+      <div class="cl-cell cl-since"><span class="cl-k">Claimed</span>${e('$day($c["created"])')}<?php if ($byHand) { ?><span class="hint">given by hand</span><?php } ?></div>${PREM_ON ? `
+      <div class="cl-cell cl-prem"><span class="cl-k">Premium</span><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><span class="hint">since ${e('$day($premium[$c["listing"]])')}<?php if (isset($paid[$c["listing"]])) { ?> · ${e('$paid[$c["listing"]]')}<?php } ?></span><?php if ($decide) { ?>${form('$c["id"]', act('premium_off', 'Turn off'))}<?php } ?><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><span class="hint">${e('$day($asks[(int) $c["id"]]["created"])')}</span><?php } elseif (!$decide) { ?>Not premium<?php } ?><?php if ($decide) { ?>${form('$c["id"]', act('premium_on', 'Make it premium'))}<?php } ?><?php } ?></div>` : ''}
+      <?php if ($decide) { ?><details class="cl-away"><summary>Take the claim away</summary>${declineForm('$c["id"]', 'claim_remove', 'Take the claim away')}</details><?php } ?>
+    </li><?php } ?>
+  </ol>
+  <?php echo cl_pager($pageN, $pages, count($claims), $PER, 'claimed', 'Claimed listings', ', newest claim first.'); ?>
   <?php } ?>
-  <?php if ($tiles) { ?><h2 id="tiles">On the Sponsored page now (<?php echo count(array_filter($tiles, function ($x) { return !$x['off']; })); ?>)</h2>
-  <p class="hint"><?php echo $spKind === 'c' ? 'Camps, January to April 30.' : 'After-school programs, May to December.'; ?> Every premium listing, paid through Stripe or made premium by hand, has a tile (step P7; not a free program’s no-charge premium), with how often it was seen and opened this season. Taking a tile off keeps the listing premium and emails nobody; Put it back undoes it.</p>
-  <div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Listing</th><th scope="col">Premium since</th><th scope="col">Seen, opened</th><?php if ($decide) { ?><th scope="col"></th><?php } ?></tr></thead><tbody>
-  <?php foreach ($tiles as $x) { ?><tr><th scope="row">${e('$name($x["listing"])')}<?php if ($x['off']) { ?><br><span class="hint">taken off</span><?php } ?></th><td>${e('$day($x["since"])')}</td><td>${e('(int) $x["views"] . ", " . (int) $x["clicks"]')}</td><?php if ($decide) { ?><td><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="${e('$csrf')}"><input type="hidden" name="tile" value="${e('$x["listing"]')}"><?php if ($x['off']) { ?>${act('tile_on', 'Put it back')}<?php } else { ?>${act('tile_off', 'Take the tile off')}<?php } ?></form></td><?php } ?></tr><?php } ?>
-  </tbody></table></div><?php } ?>
   <?php if ($decide) { ?><h2 id="grant">Give a listing to an account by hand</h2>
   <p class="hint">For someone you know runs a program whose email address isn’t at the program’s website (a Gmail address, say). They need a free account on the site first, with their name on it. The listing then shows as claimed, and they’re emailed.</p>
   <form method="post" action="./" class="g-form grant-form"><input type="hidden" name="csrf" value="${e('$csrf')}">
@@ -4743,11 +4771,11 @@ ${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links wa
 `}<?php } ?>
   <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
 </div>`;
-  const page = layout({ title: UPD ? 'Updates to approve' : 'Claims', description: UPD ? 'What program managers sent for their listings, waiting for a look.' : 'Claims on listings, and every claimed listing.', pathName: UPD ? 'edit/updates/' : 'edit/claims/', depth: 2, current: null, hero, body, noindex: true, quiet: true });
+  const page = layout({ title: UPD ? 'Updates to approve' : PREM ? 'Premium listings' : 'Claims', description: UPD ? 'What program managers sent for their listings, waiting for a look.' : PREM ? 'Every premium listing, how it is paid for, and its Sponsored tile.' : 'Claims on listings, and every claimed listing.', pathName: UPD ? 'edit/updates/' : PREM ? 'edit/premium/' : 'edit/claims/', depth: 2, current: null, hero, body, noindex: true, quiet: true });
   const names = JSON.stringify(Object.fromEntries(Object.entries(claimListings()).map(([k, v]) => [k, v.n]))).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   return `<?php
-// ${UPD ? 'Updates to approve: what program managers sent for their listings' : 'The owner’s review page for listing claims'}. Generated by build.mjs (editClaimsPhp); edit it there.
-// /edit/claims/ and /edit/updates/ are the same code, each showing its own part.
+// ${UPD ? 'Updates to approve: what program managers sent for their listings' : PREM ? 'Premium listings: every listing with premium on, and its Sponsored tile' : 'The owner’s review page for listing claims'}. Generated by build.mjs (editClaimsPhp); edit it there.
+// /edit/claims/, /edit/premium/ and /edit/updates/ are the same code, each showing its own part.
 ${mailerPhp()}
 ${editAuthPhp()}
 // Opens with Listings, to read: which listings are claimed, since when, premium or not, and what waits, with no buttons
@@ -4774,10 +4802,27 @@ $pinText = function ($x) { if ($x['kind'] === 'social') { $v = json_decode($x['b
   if ($x['kind'] !== 'pin') return $x['body']; $p = json_decode($x['body'], true); if (!is_array($p)) return $x['body']; $cols = array('red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'violet', 'pink', 'gray'); return 'Name: ' . $p['n'] . "\nColor: " . (isset($cols[(int) $p['c']]) ? $cols[(int) $p['c']] : '?') . "\nPicture: " . $p['i']; };
 $csrf = hash_hmac('sha256', 'claims-form', edit_key());
 $said = isset($_GET['said']) && is_string($_GET['said']) ? substr($_GET['said'], 0, 600) : '';
-// The claimed listings, a page at a time: 25 to a page, newest claim first. A button pressed on a page comes back to it.
-$PER = 25;
+// The claimed listings (Claims) and the premium ones (Premium listings), a page at a time: ${CLAIMS_PER_PAGE} to a page, newest
+// first. A button pressed on a page comes back to it.
+$PER = ${CLAIMS_PER_PAGE};
+$PART = '${part}';
 $pageN = isset($_REQUEST['page']) && is_string($_REQUEST['page']) && ctype_digit($_REQUEST['page']) ? max(1, (int) $_REQUEST['page']) : 1;
-$pages = 1; $claimsShown = array();
+$pages = 1; $claimsShown = array(); $prem = array(); $premShown = array(); $via = array();
+// The pager above and below a list: Newer, the page numbers (the first, the last and two either side of this one), Older.
+function cl_pager($at, $pages, $count, $per, $anchor, $label, $tail) {
+  if ($pages < 2) return '';
+  $h = '<nav class="pager" aria-label="' . $label . ', by page"><p class="hint">Listings ' . (($at - 1) * $per + 1) . ' to ' . min($at * $per, $count) . ' of ' . $count . $tail . '</p><p class="pager-links">';
+  if ($at > 1) $h .= '<a class="btn" href="./?page=' . ($at - 1) . '#' . $anchor . '" rel="prev">Newer</a> ';
+  $last = 0;
+  for ($pp = 1; $pp <= $pages; $pp++) {
+    if ($pp !== 1 && $pp !== $pages && abs($pp - $at) > 2) continue;
+    if ($last && $pp > $last + 1) $h .= '<span class="pager-gap" aria-hidden="true">…</span> ';
+    $h .= $pp === $at ? '<span class="pager-at" aria-current="page">' . $pp . '</span> ' : '<a href="./?page=' . $pp . '#' . $anchor . '">' . $pp . '</a> ';
+    $last = $pp;
+  }
+  if ($at < $pages) $h .= '<a class="btn" href="./?page=' . ($at + 1) . '#' . $anchor . '" rel="next">Older</a>';
+  return $h . '</p></nav>';
+}
 $file = dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
 $have = is_file($file);
 $handled = array(); $forms = array();
@@ -4972,6 +5017,11 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
           $db->prepare('DELETE FROM premium WHERE listing = ?')->execute(array($c['listing']));
           $msg = 'Premium is off for that listing. What its manager added is kept, and hidden.';
         }
+      } elseif ($do === 'premium_off' && isset($_POST['listing']) && is_string($_POST['listing'])) {
+        // From Premium listings: a listing still premium after its claim was taken away has no claim to name. Nobody
+        // holds it, so nobody is emailed.
+        $st = $db->prepare('DELETE FROM premium WHERE listing = ?'); $st->execute(array($_POST['listing']));
+        if ($st->rowCount()) $msg = 'Premium is off for that listing. Nobody held its claim, so nobody was told.';
       }
     } catch (Exception $e) { $msg = 'That didn’t go through: the database isn’t ready for premium yet. Open the site once and try again.'; }
   }
@@ -5001,8 +5051,6 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
 if ($have) {
   $all = $db->query('SELECT c.id, c.listing, c.status, c.domain, c.created, u.email, u.first, u.last FROM claims c JOIN users u ON u.id = c.user_id ORDER BY c.id DESC')->fetchAll();
   foreach ($all as $c) { if ($c['status'] === 'pending') $pending[] = $c; elseif ($c['status'] === 'ok') $claims[] = $c; else $declined[] = $c; }
-  $pages = max(1, (int) ceil(count($claims) / $PER)); if ($pageN > $pages) $pageN = $pages;
-  $claimsShown = array_slice($claims, ($pageN - 1) * $PER, $PER);
   $edits = $db->query("SELECT e.id, e.listing, e.body, e.link, e.created, u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status = 'new' ORDER BY e.id")->fetchAll();
   // Updates settled in the last 90 days, newest first, so what a manager asked for stays on this page once it's done.
   try {
@@ -5036,11 +5084,12 @@ if ($have) {
     }
   } catch (Exception $e) { /* a database from before the Sponsored page */ }
   if ($PREMIUM !== 'off') try {
-    foreach ($db->query('SELECT listing, since FROM premium') as $x) $premium[$x['listing']] = (int) $x['since'];
+    foreach ($db->query('SELECT listing, since FROM premium ORDER BY since DESC, rowid DESC') as $x) $premium[$x['listing']] = (int) $x['since'];   // newest first; the same second, the later one first
     // How each is paid for (step P7), for the Premium column: through Stripe, at no charge for a free program, or by hand,
     // and whether it is cancelled or a renewal failed. A row past its end is left out, as the rest of the site does.
     try { foreach ($db->query('SELECT listing, via, ends, unpaid FROM premium') as $x) {
       if (((int) $x['ends'] > 0 && (int) $x['ends'] <= time()) || ((int) $x['unpaid'] > 0 && (int) $x['unpaid'] <= time() - 7 * 86400)) { unset($premium[$x['listing']]); continue; }
+      $via[$x['listing']] = (string) $x['via'];
       $paid[$x['listing']] = ($x['via'] === 'stripe' ? 'paid through Stripe' : ($x['via'] === 'free' ? 'free program, no charge' : 'made premium by hand'))
         . ((int) $x['ends'] > 0 ? ', ends ' . $day((int) $x['ends']) : '') . ((int) $x['unpaid'] > 0 ? ', a payment failed ' . $day((int) $x['unpaid']) : '');
     } } catch (Exception $e) { /* a database from before payments through Stripe */ }
@@ -5050,7 +5099,32 @@ if ($have) {
       if ($x['status'] === 'new') $extrasNew[] = $x; elseif ($x['kind'] !== 'offer' || $x['until'] >= $today) $extrasLive[] = $x;
     }
   } catch (Exception $e) { /* a database from before premium: it is made the next time anyone opens the site */ }
+  // Premium listings: every listing whose premium is on now, newest first, with the claim that stands on it (the newest,
+  // if one does), and its tile on the Sponsored page this season or why it has none. A test listing that is always
+  // premium counts once it is claimed.
+  if ($PREMIUM !== 'off') {
+    $tileBy = array(); foreach ($tiles as $x) $tileBy[$x['listing']] = $x;
+    $claimBy = array(); foreach ($claims as $c) if (!isset($claimBy[$c['listing']])) $claimBy[$c['listing']] = $c;
+    $since = $premium; foreach ($ALWAYS as $k) if (isset($claimBy[$k]) && !isset($since[$k])) $since[$k] = (int) $claimBy[$k]['created'];
+    arsort($since);
+    foreach ($since as $k => $t) {
+      $always = in_array($k, $ALWAYS, true);
+      $why = '';
+      if (!isset($tileBy[$k])) {
+        if ($always || in_array($k, $HIDDEN, true)) $why = 'None: a test listing.';
+        elseif (isset($via[$k]) && $via[$k] === 'free') $why = 'None: a free program’s no-charge premium.';
+        elseif (substr($k, 0, 1) !== $spKind) $why = substr($k, 0, 1) === 'c' ? 'Not this season: camps have tiles January 1 to April 30.' : 'Not this season: after-school programs have tiles May 1 to December 31.';
+        elseif (!isset($claimBy[$k])) $why = 'None while nobody holds the claim.';
+        else $why = 'None.';
+      }
+      $prem[] = array('listing' => $k, 'since' => (int) $t, 'always' => $always, 'claim' => isset($claimBy[$k]) ? $claimBy[$k] : null, 'tile' => isset($tileBy[$k]) ? $tileBy[$k] : null, 'why' => $why);
+    }
+  }
 }
+// The page shown: the claimed listings, or the premium ones.
+$pages = max(1, (int) ceil(($PART === 'premium' ? count($prem) : count($claims)) / $PER)); if ($pageN > $pages) $pageN = $pages;
+$claimsShown = array_slice($claims, ($pageN - 1) * $PER, $PER);
+$premShown = array_slice($prem, ($pageN - 1) * $PER, $PER);
 ?>
 ${page}`;
 }
@@ -5774,6 +5848,7 @@ const TEAM_PAGES = [
   ['edit/stats/', 'Site numbers', ['numbers']],
   ['edit/switches/', 'Switches', []],
   ['edit/claims/', 'Claims', ['listings']],
+  ...(GROUPS && GROUPS.premium !== 'off' ? [['edit/premium/', 'Premium listings', ['listings']]] : []),
   ['edit/updates/', 'Updates to approve', ['listings']],
   ['edit/requests/', 'Families asking', ['listings']],
   ['edit/queue/', 'The queue', ['decide']],
@@ -7936,7 +8011,7 @@ write('review-policy/index.html', reviewPolicyPage());
 if (GATED) write('edit/index.php', editIndexPhp()); else write('edit/index.html', editPage());
 if (GATED && GROUPS) write('edit/stats/index.php', editStatsPhp());
 if (GATED && GROUPS) write('edit/requests/index.php', editRequestsPhp());
-if (GATED && GROUPS) { write('edit/claims/index.php', editClaimsPhp('claims')); write('edit/updates/index.php', editClaimsPhp('updates')); }
+if (GATED && GROUPS) { write('edit/claims/index.php', editClaimsPhp('claims')); write('edit/updates/index.php', editClaimsPhp('updates')); if (GROUPS.premium !== 'off') write('edit/premium/index.php', editClaimsPhp('premium')); }
 if (GATED) write('edit/queue/index.php', editQueuePhp());
 if (GATED && GROUPS) write('edit/needs/index.php', editNeedsPhp());
 if (GATED && GROUPS) write('edit/autopilot/index.php', editAutopilotPhp());

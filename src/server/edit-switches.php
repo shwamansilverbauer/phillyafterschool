@@ -111,28 +111,33 @@ foreach ($SWITCHES as $s) {
     </form>
   </section>
 <?php } ?>
+<?php if (!$admin) { ?><p class="hint">Your account can see the switches but not turn them. That needs Switches, which only an owner has for now.</p><?php } ?>
+<?php // Each switch shows its name and whether it's on; the rest (what on and off do, the cost, the button) opens under it. ?>
 <?php foreach ($rows as $r) { ?>
-  <section class="panel sw-row<?php echo $r['next'] ? ' is-on' : ''; ?>" id="sw-<?php echo se($r['id']); ?>" data-switch="<?php echo se($r['id']); ?>" data-live="<?php echo $r['live'] ? 'on' : 'off'; ?>">
-    <div class="sw-top">
+  <details class="panel sw-row<?php echo $r['next'] ? ' is-on' : ''; ?>" id="sw-<?php echo se($r['id']); ?>" data-switch="<?php echo se($r['id']); ?>" data-live="<?php echo $r['live'] ? 'on' : 'off'; ?>">
+    <summary class="sw-top">
       <h2><?php echo se($r['name']); ?></h2>
       <span class="sw-state <?php echo $r['moving'] ? 'moving' : ($r['next'] ? 'on' : 'off'); ?>"><?php echo $r['moving'] ? ($r['next'] ? 'Turning on' : 'Turning off') : ($r['next'] ? 'On' : 'Off'); ?></span>
-    </div>
+    </summary>
+    <div class="sw-more">
     <p class="hint"><?php echo se($r['part']); ?></p>
     <?php if ($r['moving']) { ?><p class="sw-moving">The site is publishing this change. It’s live once the build and its tests pass, usually within ten minutes. If it still says this after half an hour, the publish stopped: GitHub’s Actions page (Build and publish) says why, and the site stays as it was.</p><?php } ?>
     <p><b>On:</b> <?php echo se($r['on']); ?></p>
     <p><b>Off:</b> <?php echo se($r['off']); ?></p>
     <p class="hint">Cost: <?php echo se($r['cost']); ?></p>
     <?php if ($admin && $ready && !$r['moving']) { ?><p><a class="btn<?php echo $r['next'] ? '' : ' primary'; ?>" href="./?ask=<?php echo rawurlencode($r['id']); ?>#ask"><?php echo $r['next'] ? 'Turn off' : 'Turn on'; ?></a></p><?php } ?>
-  </section>
+    </div>
+  </details>
 <?php } ?>
-<?php if (!$admin) { ?><p class="hint">Your account can see the switches but not turn them. That needs Switches, which only an owner has for now.</p><?php } ?>
 <?php if ($history) { ?>
-  <section class="panel">
-    <h2>Recent changes</h2>
+  <details class="panel sw-row sw-recent">
+    <summary class="sw-top"><h2>Recent changes</h2></summary>
+    <div class="sw-more">
     <ul class="sw-history">
     <?php foreach ($history as $h) { ?><li><b><?php echo se($h['when']); ?></b> <?php echo $h['url'] !== '' ? '<a href="' . se($h['url']) . '">' . se($h['what']) . '</a>' : se($h['what']); ?></li><?php } ?>
     </ul>
-  </section>
+    </div>
+  </details>
 <?php } ?>
   <p class="hint">Prices, payment links, premium, the mail settings and who is an admin stay in <code>site.config.json</code>, changed by a pull request, so a signed-in browser can’t change them.</p>
   <p><a class="btn" href="../home/">Admin home</a></p>

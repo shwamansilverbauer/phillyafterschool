@@ -120,7 +120,7 @@ or Google, like any account). There is no shared password.
 | `wording` | Edit and publish the site's wording and the emails' wording; leave and close notes on sentences |
 | `emails` | Open The site's emails |
 | `numbers` | Open Site numbers |
-| `listings` | See every listing's state on Claims, Updates to approve and Families asking: claimed or not, since when, premium or not, what waits. No manager's name or address, and no buttons |
+| `listings` | See every listing's state on Claims, Premium listings, Updates to approve and Families asking: claimed or not, since when, premium or not, what waits. No manager's name or address, and no buttons |
 | `decide` | Decide claims, photos, words, offers and queue items; decline a held review; give a listing to an account by hand; make one premium. Sees managers' names and addresses. Includes `listings` |
 | `publish`, `mail`, `switches`, `accounts` | Approving run pull requests, Undo and publishing a review; Mail for you; turning a switch and the autopilot's mode; looking up an account. **Not offered yet**: they come with a second step at sign-in (step A5). Until then only owners have them, and a row that lists one is ignored (`TEAM_OFFERED`) |
 
@@ -143,6 +143,7 @@ the menu all read it.
 | Site numbers, `/edit/stats/` | `numbers` | |
 | Families asking, `/edit/requests/` | `listings` | |
 | Claims, `/edit/claims/` | `listings`, to read | Every button, the "Who" column and the grant form: `decide` |
+| Premium listings, `/edit/premium/` | `listings`, to read | Turn premium off, the tile buttons and the "Who runs it" column: `decide`. Not built while premium is `off` |
 | Updates to approve, `/edit/updates/` | `listings`, to read | Every button, who sent each thing and the photos: `decide`; Push it live: `publish` |
 | The queue, `/edit/queue/` | `decide` | |
 | Needs you, `/edit/needs/` | `decide`, `publish` or `mail` | Claims, photos, words, premium and queue items, and declining a review: `decide`. Approve, Decline, Undo and publishing a review: `publish`. Mail: `mail` (anyone else sees a count). The autopilot's mode: `switches` |
@@ -172,6 +173,10 @@ the menu all read it.
   waits on Needs you that is theirs to do, by kind, each switch on or off, and a card for each of their pages with a line
   about it and its count where there is one. Counts only. Each page links back to it.
 - `/edit/claims/` also links to the hidden test listings.
+- **Every admin page brings the menu up to date.** Before `site.js` draws the Admin group, each page under `/edit/`
+  writes the pages this account opens into `pas-team` (`teamNote` in `layout()`, from `edit_pages()`), so a page added
+  later (Premium listings, say) is in the menu the moment any admin page is opened, without a visit to the account
+  pages. The sign-in page writes nothing.
 - The old Editors box on `/edit/` is now a link to People. `editor_add` and `editor_drop` in `edit/send.php` still work
   for owners and give the Editor preset, so nothing that called them breaks.
 - To add or remove an owner, change `admins` and publish. Removing an address closes the pages for it at once.
@@ -193,8 +198,9 @@ from the Admin menu and the admin home.
   `"groups"` in `site.config.json`, so the code reads them where it always has; a setting that isn't in the file falls
   back to `site.config.json`, and one set in both gets a `Note:` (the file wins). The build stops on a setting it
   doesn't know or one of the wrong shape (true or false; `"requests"` a list of words).
-- **On the page,** each switch has its name, its part of the plan, what turning it on does, what turning it off does,
-  its cost, and On or Off as the published site has it. "Turn on" or "Turn off" first shows a step saying what will
+- **On the page,** each switch shows its name and On or Off as the published site has it; the rest (its part of the
+  plan, what turning it on does, what turning it off does, its cost and the button) folds under the name, closed when
+  the page loads (a `<details>` each, as "Recent changes" is). "Turn on" or "Turn off" first shows a step saying what will
   happen; "Yes" makes one commit to `data/switches.json` on main through the key `/edit/` publishes with ("Switches:
   The sign-up calendar on, from /edit/switches/"). That starts the publish like any merge: the build and the tests run,
   and the site changes in about ten minutes. Until then the page says "Turning on" (main and the published site

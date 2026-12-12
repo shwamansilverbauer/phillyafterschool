@@ -3321,6 +3321,20 @@ dialog.getapp .pas-dialog-in{text-align:left}
 .sw-said{background:var(--sky-bg);color:var(--sky-ink)}
 .sw-history{margin:0;padding-left:1.1em}
 .sw-history li{margin:4px 0}
+/* each switch is a <details>: its name and On or Off show; the rest opens under it (closed when the page loads) */
+details.sw-row{display:block;padding:0}
+details.sw-row>summary.sw-top{list-style:none;cursor:pointer;flex-wrap:nowrap;align-items:center;padding:16px 22px;border-radius:15px}
+details.sw-row>summary.sw-top::-webkit-details-marker{display:none}
+details.sw-row>summary.sw-top h2{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0}
+details.sw-row>summary.sw-top .sw-state{flex:none}
+details.sw-row>summary.sw-top h2::before{content:"";flex:none;width:.42em;height:.42em;margin-left:.1em;border-right:3px solid var(--link);border-bottom:3px solid var(--link);transform:rotate(-45deg);transition:transform .15s}
+details.sw-row[open]>summary.sw-top h2::before{transform:rotate(45deg)}
+details.sw-row>summary.sw-top:hover h2{color:var(--link)}
+details.sw-row>summary.sw-top:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+details.sw-row[open]>summary.sw-top{padding-bottom:6px}
+.sw-more{display:flex;flex-direction:column;gap:8px;padding:0 22px 20px}
+.sw-more p{margin:0}
+.switches{gap:10px}
 .ah-now.has-waiting{border-left:6px solid var(--yellow)}
 .ah-switches{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
 .ah-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
@@ -3330,18 +3344,55 @@ dialog.getapp .pas-dialog-in{text-align:left}
 .ah-page p{margin:0}
 .ah-count{font-weight:700}
 /* ----- People (/edit/people/): who is on the team and what each can do ----- */
-.people-owners{margin:0;padding-left:1.1em}
-.people-row h3{margin:0 0 4px}
-.people-ticks fieldset{border:0;margin:8px 0 0;padding:0}
-.people-ticks legend{font-weight:700;padding:0;margin-bottom:6px}
-.people-change summary{cursor:pointer;font-weight:700;color:var(--link)}
-.people-tick{display:inline-block;margin:0 14px 8px 0;line-height:1.4;white-space:nowrap}
-.people-tick input{margin-right:6px}
+.people .btn{cursor:pointer;font:inherit;font-weight:700;background:var(--surface)}
+.people .btn.primary{background:var(--btn);color:var(--btn-ink)}
+.people .btn.pp-danger{border-color:var(--red);color:var(--red)}
+.people select,.people input[type="email"],.people input[type="text"]{font:inherit;min-height:44px;max-width:100%;box-sizing:border-box;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.people h2{margin:0}
+.prose .people-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.pp-person{display:flex;flex-direction:column;gap:6px;padding:16px 0;border-top:1px solid var(--line)}
+.pp-person:first-child{border-top:0;padding-top:6px}
+.pp-person:last-child{padding-bottom:0}
+.pp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.pp-name{margin:0;font-size:1.1rem}
+.pp-chip{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:var(--sky-bg);color:var(--sky-ink)}
+.pp-chip.pp-owner{background:var(--yellow);color:var(--yellow-ink)}
+.pp-meta{margin:0}
+.pp-mail{overflow-wrap:anywhere}
+.pp-opens{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pp-k{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.pp-page{font-size:.85rem;line-height:1.3;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.people-change{margin-top:2px}
+.people-change>summary{cursor:pointer;font-weight:700;color:var(--link);width:fit-content}
+.pp-edit{display:flex;flex-direction:column;gap:16px;margin-top:10px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.pp-edit form{margin:0}
+.people-ticks fieldset{border:0;margin:0;padding:0}
+.people-ticks legend{font-weight:700;padding:0;margin-bottom:8px}
 .people-ticks legend .hint{font-weight:400}
-.people-preset select{margin-left:6px}
-.people-remove{margin-top:4px}
-.people-perms dt{font-weight:700;margin-top:8px}
-.people-perms dd{margin:2px 0 0}
+.people-tick{display:inline-flex;align-items:center;gap:8px;margin:0 6px 8px 0;padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);line-height:1.2;white-space:nowrap;cursor:pointer}
+.people-tick:has(input:checked){border-color:var(--btn);background:var(--sky-bg);color:var(--sky-ink);font-weight:700}
+.people-tick input{margin:0;width:1.05em;height:1.05em;accent-color:var(--btn)}
+.people-ticks .actions{margin-top:4px}
+.people-preset{display:flex;flex-direction:column;gap:6px}
+.people-preset label{font-weight:700}
+.pp-inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.people-remove{align-self:stretch;padding-top:14px;border-top:1px solid var(--line)}
+.people-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:4px}
+.pp-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pp-field label{font-weight:700}
+.pp-field input,.pp-field select{width:100%}
+.pp-wide{grid-column:1/-1}
+.people-add .actions{align-items:center;gap:8px 14px}
+.people-add>p{margin:-6px 0 0}
+.people-perms{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 20px;margin:4px 0 6px}
+.people-perms dt{font-weight:700;margin:0}
+.people-perms dd{margin:0}
+@media (max-width:600px){
+  .people-add{grid-template-columns:minmax(0,1fr)}
+  .people-perms{grid-template-columns:minmax(0,1fr);gap:2px}
+  .people-perms dd{margin-bottom:10px}
+  .pp-edit{padding:14px}
+}
 /* ----- the Sponsored page (step P7): every tile labeled, drawn from the listing's own facts ----- */
 .sp-what{margin-top:18px}
 .sp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
@@ -3356,10 +3407,53 @@ dialog.getapp .pas-dialog-in{text-align:left}
 .sp-preview{max-width:320px;margin:10px 0}
 .sp-preview .sp-tile{pointer-events:none}
 .pm-sponsored{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-/* ----- Claims and Updates to approve: the link to the other page, and the claimed listings a page at a time ----- */
-.claims-other{margin:0 0 18px}
+/* ----- Claims, Premium listings and Updates to approve: the listings a page at a time ----- */
 .pager{margin:10px 0 14px}
+.pager-gap{color:var(--muted)}
 .pager .hint{margin:0 0 6px}
 .pager-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}
 .pager-links a:not(.btn),.pager-at{display:inline-block;min-width:2.2em;padding:6px 8px;text-align:center;border-radius:10px}
 .pager-at{background:var(--ink);color:#fff;font-weight:700}
+/* Claims and Premium listings run the width of the page, so a listing's row fits without scrolling sideways; their
+   sentences keep a comfortable line. A listing is one row: columns on a wide screen, a card on a phone. The column
+   names are read out with each cell (cl-k), and drawn once at the top on a wide screen (cl-head). */
+.claims-page{max-width:none}
+.claims-page>p,.claims-page>.pager{max-width:75ch}
+.claims-page>.panel,.claims-page>.grant-form{max-width:66ch}
+.cl-sum{margin:0}
+.prose .cl-list{display:block;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.cl-head,.cl-row{display:grid;grid-template-columns:var(--cl-cols);gap:6px 20px;align-items:start;padding:14px 20px}
+.cl-head{padding-block:10px;background:var(--bg);font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.cl-row{border-top:1px solid var(--line)}
+.cl-row:nth-child(odd){background:#FBFCFE}
+.cl-cell{min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere;line-height:1.35}
+.cl-cell .hint{font-size:.88rem}
+.cl-cell .actions{margin-top:6px}
+.cl-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.cl-list .btn{cursor:pointer;font:inherit;font-size:.88rem;font-weight:700;padding:5px 13px;background:var(--surface)}
+.cl-claims{--cl-cols:minmax(0,1.7fr) minmax(0,.8fr) minmax(0,1.2fr)}
+.cl-claims.cl-decide{--cl-cols:minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.15fr) 10.5rem}
+.cl-claims.cl-no-prem{--cl-cols:minmax(0,2fr) minmax(0,1fr)}
+.cl-claims.cl-no-prem.cl-decide{--cl-cols:minmax(0,1.4fr) minmax(0,1.6fr) minmax(0,.8fr) 10.5rem}
+.cl-premium{--cl-cols:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr)}
+.cl-premium.cl-decide{--cl-cols:minmax(0,1.25fr) minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,1.3fr)}
+/* Take the claim away: a small button at the end of the row; open, the reason and the button take a line of their own */
+.cl-away{justify-self:end}
+.cl-away>summary{list-style:none;cursor:pointer;display:inline-block;font-size:.88rem;font-weight:700;color:var(--red);border:2px solid currentColor;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.cl-away>summary::-webkit-details-marker{display:none}
+.cl-away>summary:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.cl-away[open]{grid-column:1/-1;justify-self:stretch;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.cl-away[open]>summary{margin-bottom:10px}
+.cl-away .decline-why{margin:0;align-items:center}
+.cl-away select,.cl-away input[type="text"]{font:inherit;font-size:.95rem;min-height:40px;box-sizing:border-box;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.cl-away select{max-width:100%}
+.cl-away input[type="text"]{flex:1 1 220px;min-width:0}
+@media (max-width:760px){
+  .cl-head{display:none}
+  .cl-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;padding:16px}
+  .cl-name,.cl-who,.cl-away,.cl-premium .cl-cell{grid-column:1/-1}
+  .cl-name b{font-size:1.05rem}
+  .cl-k{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:normal;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .cl-name .cl-k{display:none}
+  .cl-away{justify-self:start}
+}
