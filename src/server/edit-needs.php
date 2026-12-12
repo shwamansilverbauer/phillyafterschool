@@ -16,13 +16,15 @@
 // has those three. They write to GitHub with the key file /edit/ publishes with; Send puts the reply in mail_out, and
 // the mailbox script sends it from the site's address within ten minutes. The buttons for claims, photos, words,
 // premium and queue items need Decide and post to those pages' own handlers, which check it again, send their emails as
-// before and come back here.
+// before and come back here. A manager's update waiting for the owner (step M1) shows its reading, with Apply (Publish)
+// and Decline (Decide) posting to Updates to approve, which checks them again.
 /*CONFIG*/
 /*AUTH*/
 /*GH*/
 /*AUTOPILOT*/
 /*MAIL*/
 /*CONTENT*/
+/*READBACK*/
 edit_open(array('decide', 'publish', 'mail'));
 $db = edit_db();
 $canDecide = edit_can('decide');
@@ -297,6 +299,18 @@ function pr_reason($p, $mode) {
       <a class="btn" href="https://dashboard.stripe.com/<?php echo (int) $x['live'] === 1 ? '' : 'test/'; ?>events/<?php echo ne($x['id']); ?>" rel="noopener noreferrer" target="_blank">Open in Stripe</a>
       <button class="btn" type="submit" name="do" value="pay_aside">Set aside</button>
     </form>
+  </div><?php } ?></section><?php } ?>
+
+  <?php if ($held['updates']) { ?><section id="updates"><h2>Managers’ updates waiting for you (<?php echo count($held['updates']); ?>)</h2>
+  <p class="hint">The queue run read each one into its listing’s fields. Apply writes it to the listing as one commit; to change a value first, or to say it’s on the site already, open it on Updates to approve.</p>
+  <?php foreach ($held['updates'] as $x) { $rows = rb_rows(json_decode((string) $x['records'], true) ?: array()); ?><div class="panel needs-item" id="upd-<?php echo (int) $x['edit_id']; ?>">
+    <h3><?php echo ne(nlabel($x['listing'])); ?></h3>
+    <p><b><?php echo ne(rb_state_line(array('status' => 'new', 'decided' => 0), $x, null, 'team', $RB)); ?></b></p>
+    <p class="hint">From <?php echo ne(trim($x['first'] . ' ' . $x['last'])); ?> &lt;<?php echo ne($x['email']); ?>&gt; · <?php echo ne(nday($x['created'])); ?>. In their words:</p>
+    <pre class="edit-ask"><?php echo ne($x['body']); ?></pre>
+    <?php if ($rows) echo rb_rows_html(json_decode((string) $x['records'], true) ?: array()); ?>
+    <form method="post" action="../updates/" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($claimsCsrf); ?>"><input type="hidden" name="back" value="needs"><input type="hidden" name="id" value="<?php echo (int) $x['edit_id']; ?>"><?php if ($rows && $canPublish) { ?><button class="btn primary" type="submit" name="do" value="rb_apply">Apply</button><?php } ?><a class="btn" href="../updates/#upd-<?php echo (int) $x['edit_id']; ?>">Edit then apply, or more</a></form>
+    <form method="post" action="../updates/" class="actions decline-why"><input type="hidden" name="csrf" value="<?php echo ne($claimsCsrf); ?>"><input type="hidden" name="back" value="needs"><input type="hidden" name="id" value="<?php echo (int) $x['edit_id']; ?>"><input type="text" name="why_text" maxlength="300" placeholder="Why, in a sentence (it goes in the email)" aria-label="Why"><button class="btn" type="submit" name="do" value="edit_no">Decline</button></form>
   </div><?php } ?></section><?php } ?>
 
   <?php if ($held['queue']) { ?><h2>Held by a run (<?php echo count($held['queue']); ?>)</h2>

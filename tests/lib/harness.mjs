@@ -255,12 +255,12 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   cfg.groups = { ...(cfg.groups || {}), premiumBilling: 'https://billing.stripe.com/p/login/test_portal0001', stripeLinkIds: { premium: ['plink_testpremiummonth01', 'plink_testpremiumyear01'] } };
   fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + '\n');
   // The switches (data/switches.json, turned from /edit/switches/): the tests run every one on, whatever the live site
-  // has: asks for pickup and the new account's dates screen (Phase 14, Part 1), the sign-up calendar (Part 2) and the
-  // Sponsored page (step P7). The builds with them off are tested on their own (34-build-requests.mjs,
-  // 37-build-signup-dates.mjs, 43-api-stripe.mjs).
+  // has: asks for pickup and the new account's dates screen (Phase 14, Part 1), the sign-up calendar (Part 2), the
+  // Sponsored page (step P7) and reading a manager's update back to them (step M1). The builds with them off are tested on
+  // their own (34-build-requests.mjs, 37-build-signup-dates.mjs, 43-api-stripe.mjs; read-back off in 48-api-read-back.mjs).
   const swFile = path.join(copy, 'data/switches.json');
   const sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
-  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true }, null, 2) + '\n');
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true }, null, 2) + '\n');
   log(`building for ${TODAY} …`);
   const out = execFileSync('node', ['build.mjs'], { cwd: copy, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
   fs.renameSync(path.join(copy, 'dist'), pub);
@@ -310,6 +310,8 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
     oldEditor(email, name = 'Robin') { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'editor', email, name], { encoding: 'utf8' })); },
     // Moves when a premium listing's renewal first failed this many days back (step P7), as if that much time had passed.
     premiumUnpaid(listing, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'premium-unpaid', listing, String(days)], { encoding: 'utf8' })); },
+    // A reading emailed, and its update's queue item settled, this many days back (step M1), as if that much time had passed.
+    readbackAge(editId, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'readback-age', String(editId), String(days)], { encoding: 'utf8' })); },
     sponsoredClear() { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'sponsored-clear'], { encoding: 'utf8' })); },
     // The Sponsored page's season on the test server: 'c' (camps, January to April) or 'p' (after-school programs); null for the real date.
     sponsorSeason(k) { const f = path.join(dir, 'pas-test-season'); if (k) fs.writeFileSync(f, k); else fs.rmSync(f, { force: true }); },

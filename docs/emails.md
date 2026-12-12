@@ -91,7 +91,9 @@ The claims page (`/edit/claims/`) sends six plain emails of its own, listed afte
 from the claims page)": the claim approved; the claim declined or taken away, with the reason the owner picks
 (their address isn't at the program's website, the program said no, the program couldn't be reached, the program
 already manages it, or the owner's own words, all of it required before a decline goes through); the listing given
-by hand; a proposed change published (pushed live from the page, or marked "Already on the site") or not made; and a listing made premium. Their sentences go through
+by hand; a proposed change published (marked "I changed it myself", or, when the private queue isn't there to send
+"Your update is live" after the publish, pushed live or applied from the page) or not made (with the owner's reason, if
+typed); and a listing made premium. Their sentences go through
 `emailCopy()` (`claimWords()` in `build.mjs`); the Needs-you page's Decline offers the same reasons.
 
 People (`/edit/people/`, step A1) sends two plain emails by the site's own mailer, written in
@@ -106,6 +108,15 @@ links to their tools and to Stripe's billing page), "A premium payment didn't go
 stops unless the card is updated). While the Sponsored page is on, the first says the listing also comes with a tile
 there (camps from January to April, after-school programs the rest of the year). A line for a tile on the Sponsored
 page waiting for its look tells the owner, as the other things managers add do.
+
+A manager's written update (step M1; "A written update, read back to the manager" in `docs/program-managers.md`)
+sends one email, written in `groups-api.php` like the rest: "Read back: check how we read your update", to the
+manager who sent it once the queue run has read it into the listing's fields, with each field before and after,
+whether a person or the hourly merge puts it on, a line about sign-up dates when it has some, and the two buttons
+"That's right" and "Not quite" (each works once, for 7 days). It goes only while the switch `readBack` is on. Once
+the change has published, the manager gets "Your update is live", the same answer an edit from the listing tools
+gets, never before: after Apply or Push it live on Updates to approve too. Each one waiting for the owner tells the
+owner once ("A manager's update waits for you"), with the reason.
 
 One email the site words but doesn't send itself is there too: "Your school is here", the one to people who asked
 for a school once it has a page. Its heading, intro and reason line, and the item's title, text and button, go

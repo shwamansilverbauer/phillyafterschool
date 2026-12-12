@@ -3,5 +3,6 @@
   "requests": ["pickup"],
   "firstFollow": true,
   "signupDates": true,
-  "sponsored": true
+  "sponsored": true,
+  "readBack": false
 }

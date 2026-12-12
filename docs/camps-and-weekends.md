@@ -106,6 +106,15 @@ Only what a camp's own site says goes in. To update a camp: open `check.url` the
 fields, set `season` to the summer the page now describes, set `checked` to today, and fix `check` if the page moved.
 The build writes the whole worklist into `data/check.json` under `camps`, oldest summer first.
 
+**What a camp told us** (`told`, since step M1). A camp's manager can send a written update from its listing tools;
+the queue run reads it into the camp's fields, and once the manager confirms it (or Josh applies it) the camp carries
+a `told` entry in the same shape as a program's: `{ "on", "by": "program manager", "how", "fields", "says" }`. The
+fields it covers are the camp's own word: the camp run and the monthly check never change them from the site, and a
+disagreement goes to Josh. The build checks each entry as it checks a program's, and lists them in `data/check.json`
+under "told" with `"camp"`. The fields a confirmed update may set on a camp are `weeks`, `runs`, `skips`, `hours`,
+`extended`, `cost`, `weekly`, `signup`, `dates`, `registerUrl` and `season` (see "A written update, read back to the
+manager" in `docs/program-managers.md`). The build also checks `runs` (pairs of days) and `skips` (days) are in shape.
+
 **The summer schedule** (`/summer-schedule/`, the planner) and **the weeks chart** (`/summer-camps/weeks/`, "When
 each camp runs", for everyone; `summerWeeksPage()`) are built from the same file. They lay out the coming summer as weeks,
 Monday to Friday, from the week of the district's last day (`lastDay` in `data/days-off.json`) to the week before
