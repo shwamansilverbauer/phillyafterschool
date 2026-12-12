@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 491,
+    "pages": 495,
     "pagesNeedingABrowser": 102,
     "pagesNeedingAPerson": 30,
-    "links": 484,
+    "links": 490,
     "pickupLinks": 137,
     "pickupOnAStoredList": 115,
     "pickupFromAThirdPartyList": 0,
@@ -3701,6 +3701,42 @@
       "school": "tilden",
       "relation": "onsite",
       "checked": "2026-12-06"
+    },
+    {
+      "program": "beyond-basic-learning-academy",
+      "school": "blaine",
+      "relation": "nearby",
+      "checked": "2026-12-11"
+    },
+    {
+      "program": "beyond-basic-learning-academy",
+      "school": "dick",
+      "relation": "nearby",
+      "checked": "2026-12-11"
+    },
+    {
+      "program": "beyond-basic-learning-academy",
+      "school": "gideon",
+      "relation": "nearby",
+      "checked": "2026-12-11"
+    },
+    {
+      "program": "beyond-basic-learning-academy",
+      "school": "kelley",
+      "relation": "nearby",
+      "checked": "2026-12-11"
+    },
+    {
+      "program": "beyond-basic-learning-academy",
+      "school": "morris",
+      "relation": "nearby",
+      "checked": "2026-12-11"
+    },
+    {
+      "program": "beyond-basic-learning-academy",
+      "school": "wright",
+      "relation": "nearby",
+      "checked": "2026-12-11"
     }
   ],
   "pages": [
@@ -6627,6 +6663,38 @@
       "how": "fetch",
       "programs": [
         "blue-chip-flag-south-philadelphia"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.btblearningacademy.org/",
+      "how": "fetch",
+      "programs": [
+        "beyond-basic-learning-academy"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+      "how": "fetch",
+      "programs": [
+        "beyond-basic-learning-academy"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.btblearningacademy.org/contact",
+      "how": "fetch",
+      "programs": [
+        "beyond-basic-learning-academy"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.btblearningacademy.org/enrollment",
+      "how": "fetch",
+      "programs": [
+        "beyond-basic-learning-academy"
       ],
       "lists": []
     },
