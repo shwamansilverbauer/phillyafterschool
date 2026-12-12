@@ -1,0 +1,434 @@
+{
+ "run": "queue-2026-12-11-1921",
+ "items": [
+  {
+   "item": "s84d47b4763",
+   "kind": "new-listing",
+   "listing": "p:beyond-basic-learning-academy",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Beyond Basic Learning Academy",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "Beyond Basic Learning Academy, Brewerytown",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Before- and after-school care at a Brewerytown child care center, with homework help, STEM activities and hands-on enrichment",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "School-Age Program Before- and after-school care with homework assistance, STEM activities, and hands-on enrichment.",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "aftercare",
+      "stem"
+     ],
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "Before- and after-school care with homework assistance, STEM activities, and hands-on enrichment.",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "keywords",
+     "old": null,
+     "new": [
+      "aftercare",
+      "after school",
+      "before care",
+      "before school",
+      "childcare",
+      "homework",
+      "STEM",
+      "Beyond Basic",
+      "Ridge Avenue",
+      "Brewerytown"
+     ],
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "Beyond Basic Learning Academy, Brewerytown A warm Philadelphia location where children learn, create, and grow. 2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "2443 Ridge Ave",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "neighborhoods",
+     "old": null,
+     "new": [
+      "Brewerytown"
+     ],
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "Beyond Basic Learning Academy, Brewerytown",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "gradeNote",
+     "old": null,
+     "new": "Ages 5–13",
+     "source": "https://www.btblearningacademy.org/",
+     "quote": "Toddler Preschool School-Age 12 months to 3 years 3 to 5 years 5 to 13 years",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "The center is open 7:00 am to 6:00 pm, Monday to Friday.",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "215-309-3133 • Mon–Fri, 7 AM–6 PM",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "days",
+     "old": null,
+     "new": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "215-309-3133 • Mon–Fri, 7 AM–6 PM",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "pickupBy",
+     "old": null,
+     "new": "6:00 pm",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "215-309-3133 • Mon–Fri, 7 AM–6 PM",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "Not posted yet",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "notPosted",
+     "old": null,
+     "new": [
+      "cost",
+      "pickup"
+     ],
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-309-3133",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "215-309-3133 • Mon–Fri, 7 AM–6 PM",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "email",
+     "old": null,
+     "new": "info@btblearningacademy.org",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "register.how",
+     "old": null,
+     "new": "contact",
+     "source": "https://www.btblearningacademy.org/enrollment",
+     "quote": "Complete the interest form on our Contact page to tell us about your family and request a tour.",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "register.url",
+     "old": null,
+     "new": "https://www.btblearningacademy.org/contact",
+     "source": "https://www.btblearningacademy.org/enrollment",
+     "quote": "",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "register.note",
+     "old": null,
+     "new": "Fill in the interest form on its Contact page to tell them about your family and request a tour.",
+     "source": "https://www.btblearningacademy.org/enrollment",
+     "quote": "Complete the interest form on our Contact page to tell us about your family and request a tour.",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Its own page lists before- and after-school care in its School-Age Program, alongside its toddler and preschool programs. Its site doesn’t post prices or say whether it picks children up from any school, so ask.",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "Our Programs at Brewerytown Toddler Program",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "Its own page lists before- and after-school care in its School-Age Program, alongside its toddler and preschool programs. Its site doesn’t post prices or say whether it picks children up from any school, so ask.",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "School-Age Program Before- and after-school care with homework assistance, STEM activities, and hands-on enrichment.",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.btblearningacademy.org/beyondbasiclearningacademy].label",
+     "old": null,
+     "new": "Beyond Basic Learning Academy: Brewerytown location",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.btblearningacademy.org/beyondbasiclearningacademy].url",
+     "old": null,
+     "new": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.btblearningacademy.org/].label",
+     "old": null,
+     "new": "Beyond Basic Schools: programs and ages",
+     "source": "https://www.btblearningacademy.org/",
+     "quote": "",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.btblearningacademy.org/].url",
+     "old": null,
+     "new": "https://www.btblearningacademy.org/",
+     "source": "https://www.btblearningacademy.org/",
+     "quote": "",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.btblearningacademy.org/enrollment].label",
+     "old": null,
+     "new": "Beyond Basic Schools: enrollment",
+     "source": "https://www.btblearningacademy.org/enrollment",
+     "quote": "",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.btblearningacademy.org/enrollment].url",
+     "old": null,
+     "new": "https://www.btblearningacademy.org/enrollment",
+     "source": "https://www.btblearningacademy.org/enrollment",
+     "quote": "",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.gideon.relation",
+     "old": null,
+     "new": "nearby",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.gideon.distance",
+     "old": null,
+     "new": "about a third of a mile southeast, on Ridge Avenue",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.gideon.note",
+     "old": null,
+     "new": "Doesn’t say it picks up.",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.dick.relation",
+     "old": null,
+     "new": "nearby",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.dick.distance",
+     "old": null,
+     "new": "about a third of a mile south, on Ridge Avenue",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.dick.note",
+     "old": null,
+     "new": "Doesn’t say it picks up.",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.kelley.relation",
+     "old": null,
+     "new": "nearby",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.kelley.distance",
+     "old": null,
+     "new": "about a third of a mile northeast, on Ridge Avenue",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.kelley.note",
+     "old": null,
+     "new": "Doesn’t say it picks up.",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.blaine.relation",
+     "old": null,
+     "new": "nearby",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.blaine.distance",
+     "old": null,
+     "new": "about half a mile southeast, on Ridge Avenue",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.blaine.note",
+     "old": null,
+     "new": "Doesn’t say it picks up.",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.wright.relation",
+     "old": null,
+     "new": "nearby",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.wright.distance",
+     "old": null,
+     "new": "about half a mile south, on Ridge Avenue",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.wright.note",
+     "old": null,
+     "new": "Doesn’t say it picks up.",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morris.relation",
+     "old": null,
+     "new": "nearby",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morris.distance",
+     "old": null,
+     "new": "about half a mile northeast, on Ridge Avenue",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    },
+    {
+     "path": "schools.morris.note",
+     "old": null,
+     "new": "Doesn’t say it picks up.",
+     "source": "https://www.btblearningacademy.org/beyondbasiclearningacademy",
+     "quote": "2443 Ridge Avenue, Philadelphia, PA 19121",
+     "read": "2026-12-11",
+     "how": "fetch"
+    }
+   ]
+  }
+ ]
+}
