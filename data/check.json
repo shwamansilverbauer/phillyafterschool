@@ -8843,7 +8843,7 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 60,
+      "camps": 61,
       "showingNextSummer": 22,
       "needingABrowser": 28,
       "needingAPerson": 1,
@@ -9246,6 +9246,17 @@
         "look": "Open the “Programs” tab under the heading; the Summer Camp card is under “Events & Camps”. Rates are behind the “View Rates” button (a JotForm).",
         "notes": "The old address, /stem-summer-camp, returns 404. The site also has a cookie banner (decline it).",
         "signup": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site."
+      },
+      {
+        "camp": "la-salle-steam-summer-camp",
+        "name": "La Salle University STEAM Summer Enrichment Camp",
+        "season": 2026,
+        "checked": "2026-12-12",
+        "url": "https://www.lasalle.edu/summer-camp/",
+        "how": "fetch",
+        "look": "The theme and dates sit under the theme heading near the top; grades are in the paragraph below; registration dates under “Registration”.",
+        "notes": "Read with a headless browser on 2026-12-12 (lasalle.edu/?p=456 redirects here). Hours and tuition are only on the registration form PDF linked from the page.",
+        "signup": "For 2026, registration opened March 2 and forms and payment were due June 5. Families register with an online form or a paper form sent by email or mail."
       },
       {
         "camp": "camp-schuylkill",
