@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3149,23 +3149,6 @@
   },
   "alerts": [
     {
-      "id": "campnews-mister-johns-music-camp-2026-12-09",
-      "kind": "update",
-      "date": "2026-12-09",
-      "sendOn": "2026-12-10",
-      "expires": "2026-12-12",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "mister-johns-music-camp"
-      ],
-      "when": "Update",
-      "title": "Mister John’s Music",
-      "text": "Summer 2027 is posted: 11 weeks from June 7, $425 a week.",
-      "url": "https://phillyafterschool.org/programs/mister-johns-music/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp"
-    },
-    {
       "id": "campnews-zazz-summer-camp-2026-12-10",
       "kind": "update",
       "date": "2026-12-10",
@@ -3181,61 +3164,6 @@
       "text": "Summer 2027 is posted: 10 weeks from June 14, $375 a week.",
       "url": "https://phillyafterschool.org/programs/zazz-dance/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp"
-    },
-    {
-      "id": "reg-philly-pack-2026-12-12",
-      "schools": [],
-      "programs": [
-        "philly-pack"
-      ],
-      "part": "weekend",
-      "title": "Philly PACK",
-      "url": "https://phillyafterschool.org/programs/philly-pack/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "dateKind": "open",
-      "say": "sign-ups open at Philly PACK",
-      "kind": "register",
-      "date": "2026-12-12",
-      "sendOn": "2026-12-06",
-      "when": "Saturday, December 12 · Opens",
-      "text": "Spring 2027 registration opens."
-    },
-    {
-      "id": "reg-philly-pack-2026-12-12-day",
-      "schools": [],
-      "programs": [
-        "philly-pack"
-      ],
-      "part": "weekend",
-      "title": "Philly PACK",
-      "url": "https://phillyafterschool.org/programs/philly-pack/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "dateKind": "open",
-      "say": "sign-ups open at Philly PACK",
-      "kind": "today",
-      "date": "2026-12-12",
-      "sendOn": "2026-12-12",
-      "when": "Today, Saturday, December 12 · Opens",
-      "text": "Spring 2027 registration opens."
-    },
-    {
-      "id": "reg-philly-pack-2026-12-12-eve",
-      "schools": [],
-      "programs": [
-        "philly-pack"
-      ],
-      "part": "weekend",
-      "title": "Philly PACK",
-      "url": "https://phillyafterschool.org/programs/philly-pack/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "dateKind": "open",
-      "say": "sign-ups open at Philly PACK",
-      "kind": "soon",
-      "date": "2026-12-12",
-      "sendOn": "2026-12-11",
-      "expires": "2026-12-11",
-      "when": "Tomorrow, Saturday, December 12 · Opens",
-      "text": "Spring 2027 registration opens."
     },
     {
       "id": "off-gla-southwest-2026-12-14",
