@@ -75,6 +75,554 @@
       "listing": "c:camp-schuylkill",
       "outcome": "no-change",
       "fields": []
+    },
+    {
+      "item": "camp:greene-street-friends-summerfriends",
+      "kind": "update",
+      "listing": "c:greene-street-friends-summerfriends",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "CALENDAR & COSTS: SUMMER 2027 Weekly Camps: June 21 - August 13, 2027",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": "June 15 to August 7, 2026, by the week",
+          "new": "June 21 to August 13, 2027, by the week",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "Weekly Camps: June 21 - August 13, 2027",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "The page says the 2027 calendar and costs are coming soon.",
+          "new": "The page says registration for summer 2027 is coming soon.",
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "Registration for summer 2027 coming soon!",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": "These are the summer 2026 dates and price; the camp says 2027’s are coming soon.",
+          "new": null,
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "CALENDAR & COSTS: SUMMER 2027",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-13]",
+          "old": null,
+          "new": {
+            "date": "2026-12-13",
+            "text": "Summer 2027 is posted: 8 weeks from June 21, $450 a week."
+          },
+          "source": "https://greenestreetfriends.org/summerfriends",
+          "quote": "CALENDAR & COSTS: SUMMER 2027 Weekly Camps: June 21 - August 13, 2027 Camp Schedule: 8:00 AM - 3:30 PM, Monday - Friday Cost: $450/week",
+          "read": "2026-12-13",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:allens-lane-art-camp",
+      "kind": "update",
+      "listing": "c:allens-lane-art-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://allenslane.org/summer-camp/",
+          "quote": "About 2027 Summer Camp 8 Weeks Ages 5-12 June 14 – August 6",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 15 to August 7, 2026. No camp June 19 or July 3.",
+          "new": "June 14 to August 6, 2027, eight weeks",
+          "source": "https://allenslane.org/summer-camp/",
+          "quote": "About 2027 Summer Camp 8 Weeks Ages 5-12 June 14 – August 6",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "Sign-ups for 2026 started January 26 at 8 am.",
+          "new": "Registration for summer 2027 opens January 25, 2027 at 8 am.",
+          "source": "https://allenslane.org/summer-camp/",
+          "quote": "About 2027 Summer Camp 8 Weeks Ages 5-12 June 14 – August 6 REGISTRATION OPENS JANUARY 25, 8:00 AM!",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-13]",
+          "old": null,
+          "new": {
+            "date": "2026-12-13",
+            "text": "Summer 2027 is posted."
+          },
+          "source": "https://allenslane.org/summer-camp/",
+          "quote": "About 2027 Summer Camp 8 Weeks Ages 5-12 June 14 – August 6",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The 2027 weeks are posted; the prices, discounts and care fees shown are still the 2026 ones, and the 2027 schedule of workshops will be posted in the new year.",
+          "source": "https://allenslane.org/summer-camp/",
+          "quote": "Our summer 2027 schedule will be posted in the new year",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The 2027 weeks are posted; the prices, discounts and care fees shown are still the 2026 ones, and the 2027 schedule of workshops will be posted in the new year.",
+          "source": "https://allenslane.org/summer-camp/",
+          "quote": "Camp Costs for 2026",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-25]",
+          "old": null,
+          "new": {
+            "date": "2027-01-25",
+            "label": "Summer 2027 registration opens at 8 am",
+            "kind": "open"
+          },
+          "source": "https://allenslane.org/summer-camp/",
+          "quote": "REGISTRATION OPENS JANUARY 25, 8:00 AM!",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-25]",
+          "old": null,
+          "new": {
+            "date": "2027-01-25",
+            "label": "Summer 2027 registration opens at 8 am",
+            "kind": "open"
+          },
+          "source": "https://allenslane.org/summer-camp/",
+          "quote": "SUMMER CAMP 2027",
+          "read": "2026-12-13",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:riverbend-gladwyne-camp",
+      "kind": "new-listing",
+      "listing": "c:riverbend-gladwyne-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Riverbend summer camp at the Gladwyne Preserve",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "Summer Camp at Riverbend's Gladwyne Preserve",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "nature",
+            "daycamp"
+          ],
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "Riverbend’s original summer camp, running since 1982, with hiking, stream stomping, and camp animals for ages 5 to 13 on our Gladwyne preserve.",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 5 to 13, in four groups",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "AGES 5 to 13",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 5,
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "AGES 5 to 13",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 13,
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "AGES 5 to 13",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "DATES June 7 to September 3, 2027",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 7 to September 3, 2027",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "DATES June 7 to September 3, 2027",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3:30 pm, Monday to Friday",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "HOURS 9:00 AM to 3:30 PM, Mon to Fri",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Before care 8 to 9 am and after care 3:30 to 6 pm.",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "Before care runs 8:00 to 9:00 AM and aftercare runs 3:30 to 6:00 PM.",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$680 a week",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "TUITION $680 per week",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 680,
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "TUITION $680 per week",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "TUITION $680 per week",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "A limited number of summer camp scholarships, with preference given to PA ACCESS card holders.",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "Riverbend offers a limited number of summer camp scholarships to help make camp affordable for more families, with preference given to PA ACCESS card holders.",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1950 Spring Mill Rd, Gladwyne, PA 19035",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "1950 Spring Mill Road Gladwyne, PA 19035",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Gladwyne, PA",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "1950 Spring Mill Road Gladwyne, PA 19035",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Riverbend Environmental Education Center’s original nature day camp, with hiking, stream stomping, camp animals, games and crafts outdoors on its Gladwyne preserve, in four age groups.",
+          "source": "https://www.riverbendeec.org/",
+          "quote": "Riverbend Environmental Education Center connects people to nature, equitably advancing environmental literacy through outdoor STEM education and free play in nature",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Riverbend Environmental Education Center’s original nature day camp, with hiking, stream stomping, camp animals, games and crafts outdoors on its Gladwyne preserve, in four age groups.",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "Riverbend’s original summer camp, running since 1982, with hiking, stream stomping, and camp animals for ages 5 to 13 on our Gladwyne preserve.",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "2027 Heat Safety Guide",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "237455526",
+          "source": "https://www.riverbendeec.org/summercamp/gladwyne",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:drexel-young-dragons",
+      "kind": "new-listing",
+      "listing": "c:drexel-young-dragons",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Young Dragons summer STEAM camps at Drexel University",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "The Young Dragons program is a summer camp offered by the ExCITe Center at Drexel University.",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Free week-long camps from Drexel’s ExCITe Center where middle schoolers explore a different science, technology, engineering, arts or math topic each week through hands-on projects.",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "Each week long camp will provide students the opportunity to explore different STEAM topics through fun hands on projects and activities.",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "stem"
+          ],
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "YOUNG DRAGONS MIDDLE SCHOOL SUMMER STEAM PROGRAM",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Rising 6th to 8th graders who live or attend school in West Philadelphia",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "Young Dragons is a series of free weekly camps for rising 6th-8th grade students that live or attend school in West Philadelphia.",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "Young Dragons Summer STEAM 2026 applications are now open!",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Free",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "Young Dragons is a series of free weekly camps",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "free",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "Young Dragons is a series of free weekly camps",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-301-6503",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "Questions: Email YoungDragons@drexel.edu or call/text (215) 301-6503 with any questions.",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Only for students who live or attend school in West Philadelphia. The page doesn’t give the weeks, hours or where on campus camp meets; ask the program by email or text.",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "free weekly camps for rising 6th-8th grade students that live or attend school in West Philadelphia",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "A series of week-long camps; the weeks aren’t posted yet",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "Young Dragons is a series of free weekly camps for rising 6th-8th grade students",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page still links the 2026 application form; nothing newer is posted.",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "Young Dragons Summer STEAM 2026 applications are now open! 2026 APPLICATION FORM",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [],
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://drexel.edu/excite/learning/young-dragons",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231352630",
+          "source": "https://drexel.edu/excite/learning/young-dragons",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:neighborhub-summer-in-the-city",
+      "kind": "update",
+      "listing": "c:neighborhub-summer-in-the-city",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:circus-arts-camp",
+      "kind": "update",
+      "listing": "c:circus-arts-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:camp-nerd-street",
+      "kind": "update",
+      "listing": "c:camp-nerd-street",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:ceo-camp-phield-house",
+      "kind": "update",
+      "listing": "c:ceo-camp-phield-house",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:natural-creativity-camp",
+      "kind": "update",
+      "listing": "c:natural-creativity-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:wissahickon-figure-skating",
+      "kind": "update",
+      "listing": "c:wissahickon-figure-skating",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:work-to-ride-camp",
+      "kind": "update",
+      "listing": "c:work-to-ride-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:rutabaga-naturearts",
+      "kind": "update",
+      "listing": "c:rutabaga-naturearts",
+      "outcome": "no-change",
+      "fields": []
     }
   ]
 }
