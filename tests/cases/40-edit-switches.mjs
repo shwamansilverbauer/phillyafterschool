@@ -82,7 +82,7 @@ test('switches: an editor sees them and can’t turn one; a stranger is sent to 
   await fetch(`${site.base}/edit/send.php`, { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: admin }, body: JSON.stringify({ action: 'editor_drop', email: editorEmail }) });
 });
 
-test('the admin home: every owner page linked, what waits on Needs you, the switches, and the Admin menu listing them all', async ({ site, github }) => {
+test('the admin home: every owner page linked, what waits on Needs you, the switches, and the side menu listing them all', async ({ site, github }) => {
   withKey(site); onMain(github);
   const { get } = pages(site);
   const p = await get('home/');
@@ -96,8 +96,8 @@ test('the admin home: every owner page linked, what waits on Needs you, the swit
   // Every owner page opens for an admin, and links back home.
   for (const rel of ['switches/', 'home/', 'needs/', 'autopilot/', 'stats/', 'requests/', 'claims/', 'people/']) eq((await get(rel)).status, 200, rel);
   includes((await get('stats/')).html, 'href="../home/"'); includes((await get('needs/')).html, 'href="../home/"');
-  // The Admin menu, built in the browser for an admin, lists every page.
-  const js = site.read('assets/site.js');
-  for (const rel of ['edit/home/', 'edit/needs/', 'edit/switches/', 'edit/stats/', 'edit/claims/', 'edit/premium/', 'edit/updates/', 'edit/requests/', 'edit/queue/', 'edit/autopilot/', 'edit/emails/', 'edit/people/']) includes(js, `'${rel}'`);
+  // The side menu, written by the server into every admin page's frame (step A10), lists every page for an admin.
+  const sideNav = p.html.slice(p.html.indexOf('<nav class="adm-side"'));
+  for (const rel of ['../home/', '../needs/', '../switches/', '../stats/', '../claims/', '../premium/', '../updates/', '../requests/', '../queue/', '../autopilot/', '../', '../emails/', '../people/']) includes(sideNav, `<a href="${rel}"`);
   noKey(site);
 });

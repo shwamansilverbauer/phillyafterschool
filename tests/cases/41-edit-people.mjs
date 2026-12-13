@@ -153,9 +153,10 @@ test('each preset opens only its pages: Marketing edits wording, sees numbers an
   const own = await teamOf(ctx, site.admins[0]);
   ok(own.admin === true); ok(own.team.includes('edit/people/') && own.team.includes('edit/needs/') && own.team.length === 13, own.team.join(' '));
   ok(!('team' in (await teamOf(ctx, other))), 'a parent is told nothing');
-  // site.js draws only those doors, and forgets them on signing out.
+  // site.js draws its one door, "Admin", while the account opens any admin page, and forgets it on signing out; the
+  // server writes each person's side menu itself (step A10).
   const js = site.read('assets/site.js'), gjs = site.read('assets/groups.js');
-  includes(js, "store('pas-team')"); includes(js, 'pages.indexOf(x[1]) < 0'); includes(gjs, "setItem('pas-team'"); includes(gjs, "noteTeam(null)");
+  includes(js, "store('pas-team')"); includes(js, "a.id = 'admin-link'"); includes(gjs, "setItem('pas-team'"); includes(gjs, "noteTeam(null)");
 });
 
 test('ticks, presets and removal: a change reaches the next page, a person with only Numbers can’t edit the wording, and taking someone off closes every page at once', async ({ site, mail }) => {

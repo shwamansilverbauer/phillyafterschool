@@ -435,5 +435,5 @@ function code_review_html($p, $rv, $last) {
   </div><?php } ?><?php } ?>
   </section><?php } ?>
 
-  <p><a class="btn" href="../home/">Admin home</a> <a class="btn" href="../autopilot/">What the autopilot merged</a> <a class="btn" href="../claims/">Claims</a> <a class="btn" href="../updates/">Updates to approve</a> <a class="btn" href="../queue/">The queue</a> <a class="btn" href="../">Back to editing</a></p>
+  <p><a class="btn" href="../autopilot/">What the autopilot merged</a> <a class="btn" href="../claims/">Claims</a> <a class="btn" href="../updates/">Updates to approve</a> <a class="btn" href="../queue/">The queue</a> <a class="btn" href="../">Back to editing</a></p>
 </div>
