@@ -3319,7 +3319,7 @@ dialog.getapp .pas-dialog-in{text-align:left}
 .fit-line[hidden]{display:none}
 .fit-line .clear{font-weight:700}
 /* ----- sign-up dates for someone signed in ("datesNeedAccount"): the lock where a listing's dates would be, and
-   the preview on /sign-up-dates/. Both are .when-out, so they go once the browser is signed in. ----- */
+   the line and the locked rows on /sign-up-dates/. All are .when-out, so they go once the browser is signed in. ----- */
 .date-lock{display:flex;gap:8px;align-items:flex-start;margin-top:6px;padding:9px 12px;background:var(--sky-bg);color:var(--sky-ink);border-radius:12px;line-height:1.45;font-size:.97rem}
 .date-lock .lock-i{flex:none;margin-top:2px}
 .date-lock-t b{color:var(--ink)}
@@ -3327,20 +3327,13 @@ dialog.getapp .pas-dialog-in{text-align:left}
 .date-lock .date-lock-go a{font-weight:700;white-space:nowrap;margin-right:0}
 .fold + .date-lock{margin-top:8px}
 .anchor{display:block;height:0;scroll-margin-top:130px}
-#dates-list{display:contents}   /* the list's parts keep the page's spacing; signed out, .when-in hides it all */
-.date-tease .tease-card{display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--yellow);border-radius:20px;padding:22px 26px}
-.tease-kicker{display:flex;gap:8px;align-items:center;margin:0;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.tease-card h2{margin:0}
-.tease-counts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.tease-counts li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:8rem}
-.tease-counts b{font-family:var(--display);font-weight:800;font-size:1.8rem;line-height:1;color:var(--ink)}
-.tease-counts .dkind{margin-right:0}
-.tease-who,.tease-why{margin:0;color:var(--ink)}
-.tease-why{padding-left:1.2em}
-.tease-why li{margin:3px 0}
-.tease-go{display:flex;flex-wrap:wrap;gap:10px 12px;margin:2px 0 0}
-.tease-card .hint{margin:0}
-@media (max-width:640px){.date-tease .tease-card{padding:18px 18px 20px}.tease-counts li{min-width:0;flex:1 1 40%}}
+.date-band{margin-top:14px;max-width:46rem}
+.drow-locked{color:var(--sky-ink)}
+.drow-locked span{font-size:.7rem;line-height:1.25;margin-top:4px;color:var(--sky-ink)}
+.drow-locked .lock-i{width:22px;height:22px}
+.drow-lockline .date-lock-go{display:inline-flex;flex-wrap:wrap;gap:2px 16px}
+.drow-lockline .date-lock-go a{font-weight:700;white-space:nowrap}
+@media (max-width:640px){.drow-locked{align-items:center}.drow-locked span{margin-top:0}}
 .drow-mi{font-size:.85rem;color:var(--muted)}
 .drow-mi::before{content:"· ";color:var(--line)}
 .drow-mi[hidden]{display:none}
