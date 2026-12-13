@@ -2688,6 +2688,18 @@
         "relation": "pickup",
         "note": "Philly InMovement’s Queen Village pickup list names Independence Charter School for Wednesdays only.",
         "checked": "2026-11-01"
+      },
+      "vare-washington": {
+        "relation": "nearby",
+        "distance": "about half a mile from Vare-Washington",
+        "note": "Vare-Washington’s own aftercare page lists InMovement among other aftercare options in South Philly. It doesn’t say it picks up from the school, and the program’s own pickup list doesn’t name Vare-Washington, so ask before counting on pickup.",
+        "sources": [
+          {
+            "label": "Vare-Washington: before and aftercare at VW",
+            "url": "https://web.vwtigers.com/before-and-aftercare-at-vw/"
+          }
+        ],
+        "checked": "2026-12-12"
       }
     },
     "pickupLists": [
@@ -2814,6 +2826,18 @@
       "mccall": {
         "relation": "pickup",
         "checked": "2026-12-01"
+      },
+      "vare-washington": {
+        "relation": "nearby",
+        "distance": "about a third of a mile from Vare-Washington",
+        "note": "Vare-Washington’s own aftercare page lists Settlement Music among other aftercare options in South Philly. It doesn’t say it picks up from the school, and the program’s own pickup list doesn’t name Vare-Washington, so ask before counting on pickup.",
+        "sources": [
+          {
+            "label": "Vare-Washington: before and aftercare at VW",
+            "url": "https://web.vwtigers.com/before-and-aftercare-at-vw/"
+          }
+        ],
+        "checked": "2026-12-12"
       }
     },
     "pickupLists": [
@@ -3108,6 +3132,18 @@
         "relation": "pickup",
         "distance": "about four blocks from McCall",
         "checked": "2026-12-01"
+      },
+      "vare-washington": {
+        "relation": "nearby",
+        "distance": "about two-thirds of a mile from Vare-Washington",
+        "note": "Vare-Washington’s own aftercare page lists Old Pine Community Center (now The NeighborHub) among other aftercare options in South Philly. It doesn’t say it picks up from the school, and the program’s own pickup list doesn’t name Vare-Washington, so ask before counting on pickup.",
+        "sources": [
+          {
+            "label": "Vare-Washington: before and aftercare at VW",
+            "url": "https://web.vwtigers.com/before-and-aftercare-at-vw/"
+          }
+        ],
+        "checked": "2026-12-12"
       }
     },
     "pickupLists": [
@@ -4738,6 +4774,18 @@
           }
         ],
         "checked": "2026-11-07"
+      },
+      "vare-washington": {
+        "relation": "nearby",
+        "distance": "about a mile from Vare-Washington",
+        "note": "Vare-Washington’s own aftercare page lists Code Ninjas among other aftercare options in South Philly. It doesn’t say it picks up from the school, and the program’s own pickup list doesn’t name Vare-Washington, so ask before counting on pickup.",
+        "sources": [
+          {
+            "label": "Vare-Washington: before and aftercare at VW",
+            "url": "https://web.vwtigers.com/before-and-aftercare-at-vw/"
+          }
+        ],
+        "checked": "2026-12-12"
       }
     },
     "neighborhoods": [
