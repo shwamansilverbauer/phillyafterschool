@@ -3140,6 +3140,14 @@
     {
       "id": "la-salle-steam-summer-camp",
       "name": "La Salle University STEAM Summer Enrichment Camp"
+    },
+    {
+      "id": "drexel-young-dragons",
+      "name": "Young Dragons summer STEAM camps at Drexel University"
+    },
+    {
+      "id": "riverbend-gladwyne-camp",
+      "name": "Riverbend summer camp at the Gladwyne Preserve"
     }
   ],
   "added": {
@@ -3163,6 +3171,40 @@
       "title": "ZAZZ Dance & Drama",
       "text": "Summer 2027 is posted: 10 weeks from June 14, $375 a week.",
       "url": "https://phillyafterschool.org/programs/zazz-dance/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp"
+    },
+    {
+      "id": "campnews-allens-lane-art-camp-2026-12-13",
+      "kind": "update",
+      "date": "2026-12-13",
+      "sendOn": "2026-12-14",
+      "expires": "2026-12-16",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "allens-lane-art-camp"
+      ],
+      "when": "Update",
+      "title": "Allens Lane Art Center summer art camp",
+      "text": "Summer 2027 is posted.",
+      "url": "https://phillyafterschool.org/summer-camps/allens-lane-art-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp"
+    },
+    {
+      "id": "campnews-greene-street-friends-summerfriends-2026-12-13",
+      "kind": "update",
+      "date": "2026-12-13",
+      "sendOn": "2026-12-14",
+      "expires": "2026-12-16",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "greene-street-friends-summerfriends"
+      ],
+      "when": "Update",
+      "title": "SummerFriends Camp at Greene Street Friends School",
+      "text": "Summer 2027 is posted: 8 weeks from June 21, $450 a week.",
+      "url": "https://phillyafterschool.org/summer-camps/greene-street-friends-summerfriends/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp"
     },
     {
@@ -14310,6 +14352,42 @@
       "text": "From Mastery Wister’s own calendar. No listed program has posted a camp for it yet.",
       "url": "https://phillyafterschool.org/mastery-wister/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Mastery Wister’s week"
+    },
+    {
+      "id": "campreg-allens-lane-art-camp-2027-01-25",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "allens-lane-art-camp"
+      ],
+      "title": "Allens Lane Art Center summer art camp",
+      "url": "https://phillyafterschool.org/summer-camps/allens-lane-art-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Allens Lane Art Center summer art camp",
+      "kind": "register",
+      "date": "2027-01-25",
+      "sendOn": "2027-01-24",
+      "when": "Monday, January 25 · Opens",
+      "text": "Summer 2027 registration opens at 8 am."
+    },
+    {
+      "id": "campreg-allens-lane-art-camp-2027-01-25-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "allens-lane-art-camp"
+      ],
+      "title": "Allens Lane Art Center summer art camp",
+      "url": "https://phillyafterschool.org/summer-camps/allens-lane-art-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Allens Lane Art Center summer art camp",
+      "kind": "today",
+      "date": "2027-01-25",
+      "sendOn": "2027-01-25",
+      "when": "Today, Monday, January 25 · Opens",
+      "text": "Summer 2027 registration opens at 8 am."
     },
     {
       "id": "campreg-awbury-adventures-2027-01-25",
