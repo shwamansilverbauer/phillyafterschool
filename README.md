@@ -58,6 +58,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [Where things are: distances and the map](docs/pages.md#where-things-are-distances-and-the-map)
   - [Program pages](docs/pages.md#program-pages)
   - [The sign-up calendar](docs/pages.md#the-sign-up-calendar)
+  - [Sign-up dates need an account](docs/pages.md#sign-up-dates-need-an-account)
   - [Finding programs: filters, types and the school finder](docs/pages.md#finding-programs-filters-types-and-the-school-finder)
   - [Neighborhood pages](docs/pages.md#neighborhood-pages)
   - [The menu](docs/pages.md#the-menu)

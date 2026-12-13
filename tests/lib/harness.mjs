@@ -256,11 +256,12 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + '\n');
   // The switches (data/switches.json, turned from /edit/switches/): the tests run every one on, whatever the live site
   // has: asks for pickup and the new account's dates screen (Phase 14, Part 1), the sign-up calendar (Part 2), the
-  // Sponsored page (step P7) and reading a manager's update back to them (step M1). The builds with them off are tested on
-  // their own (34-build-requests.mjs, 37-build-signup-dates.mjs, 43-api-stripe.mjs; read-back off in 48-api-read-back.mjs).
+  // Sponsored page (step P7), reading a manager's update back to them (step M1) and sign-up dates needing an account.
+  // The builds with them off are tested on their own (34-build-requests.mjs, 37-build-signup-dates.mjs,
+  // 43-api-stripe.mjs, 50-build-dates-gate.mjs; read-back off in 48-api-read-back.mjs).
   const swFile = path.join(copy, 'data/switches.json');
   const sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
-  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true }, null, 2) + '\n');
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true }, null, 2) + '\n');
   log(`building for ${TODAY} …`);
   const out = execFileSync('node', ['build.mjs'], { cwd: copy, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
   fs.renameSync(path.join(copy, 'dist'), pub);
@@ -304,6 +305,9 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
     },
     // Make a sign-in look as if it was last used, and began, so many days ago.
     ageSession(sid, idleDays, ageDays) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'age', sid, String(idleDays), String(ageDays)], { encoding: 'utf8' })); },
+    // Forget the sign-in emails counted against the address every test comes from, so a late test can use the real
+    // email flow (the server allows ten an address a quarter hour; the per-email limit still holds).
+    unthrottleIp() { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'unthrottle-ip'], { encoding: 'utf8' })); },
     // Forget one of the server's own values in its meta table (the morning summary's "done today", say).
     unmeta(k) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'unmeta', k], { encoding: 'utf8' })); },
     // A row of the editors table as it was before people had permissions (step A1): no preset, nothing listed.

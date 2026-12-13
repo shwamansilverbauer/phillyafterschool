@@ -6,6 +6,7 @@
 //   php tests/lib/db.php <groups.sqlite> age <sid> <idle days> <age days> -> a sign-in last used, and begun, that long ago
 //   php tests/lib/db.php <groups.sqlite> photo                         -> {"id":..}: a listing photo's record (its file is the test's to write)
 //   php tests/lib/db.php <groups.sqlite> unmeta <key>                  -> forgets one of the server's own values in meta
+//   php tests/lib/db.php <groups.sqlite> unthrottle-ip                 -> forgets the sign-in emails counted against the tests' one address (127.0.0.1)
 //   php tests/lib/db.php <groups.sqlite> editor <email> <name>         -> a row of the editors table as it was before step A1 (no preset, no permissions)
 //   php tests/lib/db.php <groups.sqlite> editors-drop <prefix>         -> takes the team rows whose address starts with that off again
 //   php tests/lib/db.php <groups.sqlite> premium-unpaid <listing> <days> -> a premium renewal that first failed that many days ago (step P7)
@@ -41,6 +42,11 @@ if ($mode === 'age') {   // as the server would have left it at that last visit:
   $now = time(); $seen = $now - (int) round(86400 * (float) ($argv[4] ?? 0)); $created = $now - (int) round(86400 * (float) ($argv[5] ?? 0));
   $st = $db->prepare('UPDATE sessions SET seen = ?, created = ?, expires = ? WHERE sid_hash = ?');
   $st->execute(array($seen, $created, min($seen + 14 * 86400, $created + 90 * 86400), hash('sha256', $argv[3] ?? '')));
+  echo json_encode(array('changed' => $st->rowCount()));
+  exit;
+}
+if ($mode === 'unthrottle-ip') {   // every test signs in from 127.0.0.1: a late test that uses the real email flow starts below the address's limit
+  $st = $db->prepare("DELETE FROM throttle WHERE k LIKE 'ip:%'"); $st->execute();
   echo json_encode(array('changed' => $st->rowCount()));
   exit;
 }

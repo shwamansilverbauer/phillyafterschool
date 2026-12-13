@@ -159,6 +159,44 @@ nothing paid or popular moves a row.
 - **The switch** is "The sign-up calendar" on `/edit/switches/` (`"signupDates"` in `data/switches.json`). Off, there is no page, no link to
   it, no label beside a date, and the emails read as they did before kinds; the kinds in the data are still
   checked by the build and the gate.
+- **Signed out**, with "Sign-up dates need an account" on, the list is a preview: see the next section.
+
+## Sign-up dates need an account
+
+With the switch "Sign-up dates need an account" on (`"datesNeedAccount"` in `data/switches.json`, off until Josh turns
+it on at `/edit/switches/`; `DATES_GATE` in `build.mjs`, never in the preview), sign-up dates are for someone signed in.
+It covers every place a sign-up date shows, and the words that say the same thing:
+
+- **A program's "Next term"** (its `register.nextTerm` words and its `register.dates`), on its own page and on its
+  card on a school's page (`nextTermHtml()`).
+- **A camp's "Signing up" and "Dates"** rows (its `signup` words and its `dates`), on its own page and as a program's
+  Summer section (`summerBlock()`).
+- **A school's "This week"**: its sign-up lines (`schoolWeekSection()`).
+- **The sign-up calendar** (`/sign-up-dates/`): the filters and every row, in one block (`#dates-list`).
+
+How it works:
+
+- **Nothing is taken out of the page.** Each of those carries `.when-in dates-gated`, so it shows only once the browser
+  is signed in (the `signed` class on `<html>`, as the menu and the planners use). The dates stay in the HTML for search
+  engines, and each page that has some says so in its structured data, Google's markup for content behind a sign-in
+  (`isAccessibleForFree: false` on the `.dates-gated` parts; `withGatedLd()`, added by `layout()`). Someone who reads
+  the page's source can find them: this is a reason to make an account, not a lock on secret data.
+- **The lock** (`datesLock()`, `.date-lock`, `.when-out`) stands where the dates would be. It says how many are posted
+  and whether one is the day the price goes up ("2 sign-up dates are posted, including when the price goes up."), with
+  "Log in to see them" (`/account/`) and "Create a free account" (`/register/`). Where only words are behind it (a next
+  term, or a camp's "Signing up" with no date), it is just the two links. Both come back to the page:
+  `next=d:p:<program>` to the program's page at `#signup-dates` (a camp that is a program's Summer section uses its
+  program), `d:c:<camp>` to a camp's own page, `d:s:<school>` to the school's `#this-week`. The server keeps these as a
+  sign-in's next (by email or Google), and `goNext()` in `groups.js` follows them.
+- **The sign-up calendar's preview** (`#see-dates`, `.date-tease`): how many dates are ahead and how many of each kind,
+  who has posted them (A to Z, the first twelve as links, then "and N more"; nothing ranked), three lines on what the
+  list does, and "Create a free account" and "Log in", each with `next=dates`. The page keeps its title, its
+  description and its place in the sitemap. The key to the kinds goes with the list.
+- **Analytics**: the two links are `pas_plan_cta` with place `dates-listing`, `dates-week` or `dates-page`.
+- **Not covered**: a deadline written inside other words, such as a cost ("20% off when you register by December 31") or
+  a register note, still shows. Hiding a listing's cost or notes would hide the basics. Date emails and update emails
+  already need an account (a follow), with the switch on or off.
+- **Off**, every date shows to everyone, as before, and none of the above is in any page.
 
 ## Finding programs: filters, types and the school finder
 

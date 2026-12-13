@@ -4,5 +4,6 @@
   "firstFollow": true,
   "signupDates": true,
   "sponsored": true,
-  "readBack": false
+  "readBack": false,
+  "datesNeedAccount": false
 }

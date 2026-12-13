@@ -414,7 +414,9 @@ its own page.
   its address here, because the claim rests on it. The old address stays a subscriber in Klaviyo with nothing
   followed; remove it there by hand if someone asks.
 - **Where a sign-in lands.** Signing in on `/account/` or `/register/` with nowhere else to go lands on the
-  profile, after the "Finish your account" step for a new account. Arriving already signed in, each page stays
+  profile, after the "Finish your account" step for a new account. With `next=dates` it lands on `/sign-up-dates/`, and with `next=d:p:<program>`,
+  `d:c:<camp>` or `d:s:<school>` back on that page, where its sign-up dates now show (from a lock; see "Sign-up dates
+  need an account" in `docs/pages.md`). Arriving already signed in, each page stays
   put. `next=profile` is accepted like the other destinations.
 - **Links to parts.** A link to a part that lives on the other page is sent across: `/profile/#following` (which
   earlier emails used) goes to `/account/#following`, `/profile/#emails` to `/account/#emails`. The lists are
