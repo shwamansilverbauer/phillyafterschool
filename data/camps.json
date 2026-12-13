@@ -2714,6 +2714,46 @@
     "look": "Dates, times, location, eligibility, tuition and financial aid are in the page text; “Program Sessions”, “Meals” and the rest open on a click under “Important Information For Summer”.",
     "notes": "A plain fetch got HTTP 403 on 2026-12-11; a headless browser read it. The “Location” section was empty, so the street address isn’t posted. Details are also in a summer handbook PDF."
    }
+  },
+  {
+   "id": "la-salle-steam-summer-camp",
+   "name": "La Salle University STEAM Summer Enrichment Camp",
+   "what": "Science, technology, engineering, art and math lessons around a yearly theme on La Salle’s main campus, taught by the university’s education graduate students with faculty on hand, plus games, art, sports and writing.",
+   "types": [
+    "stem",
+    "daycamp"
+   ],
+   "ages": "Entering 1st to 9th grade",
+   "ageMin": 6,
+   "ageMax": 14,
+   "season": 2026,
+   "weeks": "July 6 to July 24, 2026, as one three-week camp",
+   "address": "1900 W Olney Ave",
+   "neighborhoods": [
+    "North Philadelphia"
+   ],
+   "phone": "215-951-1094",
+   "website": "https://www.lasalle.edu/summer-camp/",
+   "price": "paid",
+   "signup": "For 2026, registration opened March 2 and forms and payment were due June 5. Families register with an online form or a paper form sent by email or mail.",
+   "note": "The camp page gives no daily hours or price; those are on the registration form. The dates shown are summer 2026’s.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "231352654"
+   },
+   "sources": [
+    {
+     "label": "La Salle University Summer STEAM Enrichment Camp",
+     "url": "https://www.lasalle.edu/summer-camp/"
+    }
+   ],
+   "checked": "2026-12-12",
+   "check": {
+    "url": "https://www.lasalle.edu/summer-camp/",
+    "how": "fetch",
+    "look": "The theme and dates sit under the theme heading near the top; grades are in the paragraph below; registration dates under “Registration”.",
+    "notes": "Read with a headless browser on 2026-12-12 (lasalle.edu/?p=456 redirects here). Hours and tuition are only on the registration form PDF linked from the page."
+   }
   }
  ],
  "todo": [

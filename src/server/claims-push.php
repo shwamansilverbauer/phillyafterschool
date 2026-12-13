@@ -1,10 +1,11 @@
-// ----- Pushing a program manager's update live, from /edit/claims/ -----
+// ----- Pushing a program manager's update live, from /edit/updates/ (Updates to approve) -----
 // A manager's "Send an update" is free text. On the claims page, someone with Publish sees the listing's fields as main
 // has them, changes what the update asks for, and pushes it: one commit to data/programs.json on main through the GitHub
 // key, as the switches page does, so the site builds, tests and publishes it in about ten minutes. The change carries a
 // "told" entry ("from the program itself"), so no run puts the website's older words back. Only the fields below can be
-// changed here, each checked the way the build checks it, so a push can't leave main unable to build. Programs only:
-// camps have no "told" entries yet (step M2 adds them). build.mjs pastes this file into the claims page after gh.php.
+// changed here, each checked the way the build checks it, so a push can't leave main unable to build. Programs only
+// (a camp's update is applied from its reading, below). build.mjs pastes this file into the claims page after gh.php
+// and src/server/readback.php.
 
 const CP_DAYS = array('mon', 'tue', 'wed', 'thu', 'fri');
 const CP_WDAYS = array('sat', 'sun');
@@ -231,19 +232,174 @@ function cp_form_html($id, $v, $csrf) {
   }
   return $o . '</fieldset><div class="actions"><button class="btn primary" type="submit" name="do" value="edit_push">Push it live</button></div></form>';
 }
-// One settled update: what it was, how it ended, and for one pushed from here, each field before and after.
-function cp_handled_html($x, $name, $day, $decide) {
+// One settled update: what it was, how it ended, and for one pushed or applied from here, each field before and after.
+// $state is its line in the words the page uses (rb_state_line), and $r its reading, if the queue run made one.
+function cp_handled_html($x, $name, $day, $decide, $state = '', $r = null) {
   $pd = isset($x['pushed']) && $x['pushed'] !== '' ? json_decode($x['pushed'], true) : null;
-  $how = $x['status'] === 'declined' ? 'Declined' : (is_array($pd) ? 'Pushed live from here' : 'Done (marked here, or settled by the queue run)');
-  $o = '<details class="panel handled" data-edit="' . (int) $x['id'] . '"><summary><b>' . cp_h($name) . '</b> · ' . $how . ' · ' . cp_h($day) . '</summary>';
+  $how = $state !== '' ? $state : ($x['status'] === 'declined' ? 'Declined' : (is_array($pd) ? 'Pushed live from here' : 'Done (marked here, or settled by the queue run)'));
+  $o = '<details class="panel handled" data-edit="' . (int) $x['id'] . '"><summary><b>' . cp_h($name) . '</b> · ' . cp_h($how) . ' · ' . cp_h($day) . '</summary>';
+  if ($decide && $r && !is_array($pd)) $o .= cp_reading_table($r);
   if ($decide) {
     $o .= '<p class="hint">From ' . cp_h($x['first'] . ' ' . $x['last']) . ' &lt;' . cp_h($x['email']) . '&gt;</p>'
       . '<pre class="edit-ask">' . cp_h($x['body']) . ($x['link'] !== '' ? "\n\nLink: " . cp_h($x['link']) : '') . '</pre>';
   }
   if (is_array($pd) && !empty($pd['fields'])) {
     $o .= '<div class="stat-scroll"><table class="stat-table wrap"><thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>';
-    foreach ($pd['fields'] as $r) $o .= '<tr><th scope="row">' . cp_h(array_key_exists($r[0], CP_LABELS) ? CP_LABELS[$r[0]] : $r[0]) . '</th><td>' . cp_h($r[1]) . '</td><td>' . cp_h($r[2]) . '</td></tr>';
+    foreach ($pd['fields'] as $f) $o .= '<tr><th scope="row">' . cp_h(array_key_exists($f[0], CP_LABELS) ? CP_LABELS[$f[0]] : rb_label($f[0])) . '</th><td>' . cp_h($f[1]) . '</td><td>' . cp_h($f[2]) . '</td></tr>';
     $o .= '</tbody></table></div>' . (isset($pd['commit']) ? '<p class="hint">Commit ' . cp_h($pd['commit']) . ' on main.</p>' : '');
   }
   return $o . '</details>';
+}
+
+// ----- Step M1: a manager's update the queue run read into fields (a "reading"), applied from here -----
+// The shared half (what a reading may set, how it is written, its words) is src/server/readback.php, pasted in before
+// this file. Apply writes the reading into the listing on main as one commit, like Push it live, with a told entry
+// ("from its update, applied on Updates to approve"); Edit then apply changes a value first. Programs and camps alike.
+// The manager hears "Your update is live" from the hourly job once the site has had time to publish (cp_tell_later).
+
+// The listing's data file as main has it: the program or camp record (an object inside the decoded file, so changing
+// it changes the file), the decoded file, its sha and its text; or a sentence saying why not.
+function cp_listing($key) {
+  $camp = rb_kind($key) === 'c'; $path = $camp ? 'data/camps.json' : 'data/programs.json';
+  $f = gh_file($path, 'main');
+  if ($f === null || $f[0] === '') return 'The listings couldn’t be read from GitHub. Try again in a minute.';
+  $doc = json_decode($f[0]);
+  $list = $camp ? (is_object($doc) && isset($doc->camps) && is_array($doc->camps) ? $doc->camps : null) : $doc;
+  if (!is_array($list)) return $path . ' on main isn’t in the shape expected, so nothing was changed.';
+  foreach ($list as $x) if (is_object($x) && isset($x->id) && $x->id === substr($key, 2)) return array('path' => $path, 'doc' => $doc, 'rec' => $x, 'sha' => $f[1], 'raw' => $f[0]);
+  return 'This listing isn’t in ' . $path . ' on main (a hidden test listing, say), so it can’t be applied from here.';
+}
+// Writes $set (path => value) into the listing on main, if each field still holds what the reading saw ($was). Gives
+// array(each field before and after in the page's words, the commit, '') or array(array(), '', what's wrong).
+function cp_commit_reading($key, $name, $set, $was, $says) {
+  $L = cp_listing($key);
+  if (is_string($L)) return array(array(), '', $L);
+  $recs = rb_write($L['rec'], $set, array(), $says, cp_today(), RB_HOW_APPLIED, $was);
+  if ($recs === null) return array(array(), '', 'The listing changed on the site after the update was read (a run, or another update), so nothing was written. Look at the listing, then use Edit then apply.');
+  if (!$recs) return array(array(), '', 'Nothing in it is different from the listing, so there was nothing to apply.');
+  list($put, $said) = gh_put($L['path'], rb_json($L['doc'], $L['raw']), $L['sha'], 'Updates to approve: ' . $name . ', a program manager’s update, applied', 'main');
+  if (!$put) return array(array(), '', $said);
+  $rows = array(); foreach ($set as $k => $v) $rows[] = array($k, rb_say($k, isset($was[$k]) ? $was[$k] : null), rb_say($k, $v));
+  return array($rows, $said, '');
+}
+// "Your update is live" from the hourly job, once what was committed here has had time to publish: the manager's
+// queue item, settled as published by the owner ("applied"). False when the queue isn't there to send it.
+function cp_tell_later($db, $eid, $email, $listing, $name) {
+  try {
+    $db->prepare("INSERT OR IGNORE INTO queue_items (id, kind, email, listing, what, seen, state, told) VALUES (?, 'proposal', ?, ?, ?, ?, 'closed', 0)")->execute(array('e' . $eid, $email, $listing, $name, time()));
+    $db->prepare("UPDATE queue_items SET state = 'closed', outcome = 'published', reason = '', run = 'applied', pr = 0, decided = ?, told = 0, email = ? WHERE id = ? AND told <= 0")->execute(array(time(), $email, 'e' . $eid));
+    return true;
+  } catch (Exception $e) { return false; }
+}
+// Moves a reading on, noting when each state began and who moved it.
+function cp_reading_state($db, $eid, $state, $who) {
+  try {
+    $st = $db->prepare('SELECT states FROM edit_readings WHERE edit_id = ?'); $st->execute(array($eid)); $s = json_decode((string) $st->fetchColumn(), true);
+    if (!is_array($s)) $s = array(); $s[$state] = time();
+    $db->prepare("UPDATE edit_readings SET state = ?, why = '', who = ?, states = ? WHERE edit_id = ?")->execute(array($state, $who, json_encode($s), $eid));
+  } catch (Exception $e) { /* a database from before step M1 */ }
+}
+// The reading as a table, field by field: what the listing says, and what the update gives.
+function cp_reading_table($r) {
+  $recs = json_decode((string) $r['records'], true) ?: array();
+  $o = '';
+  if ($recs) {
+    $o .= rb_rows_html($recs);
+    if (rb_has_dates($recs)) $o .= '<p class="hint">It adds or changes sign-up dates: families following the listing are emailed about each one.</p>';
+  } else $o .= '<p class="hint">The run couldn’t put any of it in a field.</p>';
+  $aside = json_decode((string) $r['aside'], true) ?: array();
+  if ($aside) $o .= '<p class="hint">Read, but never applied from here (change it by hand if it’s right): ' . cp_h(implode('; ', array_map(function ($a) { return $a['path'] . ' to “' . $a['new'] . '”'; }, $aside))) . '.</p>';
+  $bad = json_decode((string) $r['bad'], true) ?: array();
+  if ($bad) $o .= '<p class="hint">Left out, because the site’s checks caught it: ' . cp_h(implode('; ', $bad)) . '.</p>';
+  return $o;
+}
+// Edit then apply: each field of the reading as a box to change, in the shape it has.
+function cp_reading_form($id, $key, $r, $csrf, $page) {
+  $recs = json_decode((string) $r['records'], true) ?: array();
+  $u = 'rb' . (int) $id . '-';
+  $dn = array('mon' => 'Mon', 'tue' => 'Tue', 'wed' => 'Wed', 'thu' => 'Thu', 'fri' => 'Fri', 'sat' => 'Sat', 'sun' => 'Sun');
+  $o = '<form method="post" action="./" class="g-form push-form" data-reading="' . (int) $id . '"><input type="hidden" name="csrf" value="' . cp_h($csrf) . '"><input type="hidden" name="id" value="' . (int) $id . '"><input type="hidden" name="page" value="' . (int) $page . '">';
+  foreach ($recs as $i => $x) {
+    $path = $x['path']; $type = rb_type($key, $path); $v = $x['new']; $n = 'f[' . cp_h($path) . ']'; $fid = $u . $i; $lab = cp_h(rb_label($path));
+    if ($type === 'wdays' || $type === 'wend') {
+      $o .= '<fieldset class="push-ticks"><legend>' . $lab . '</legend>';
+      foreach ($type === 'wdays' ? array('mon', 'tue', 'wed', 'thu', 'fri') : array('sat', 'sun') as $d) $o .= '<label class="tick"><input type="checkbox" name="' . $n . '[]" value="' . $d . '"' . (in_array($d, (array) $v, true) ? ' checked' : '') . '> ' . $dn[$d] . '</label>';
+      $o .= '</fieldset>';
+    } elseif ($type === 'times') {
+      foreach (array('sat', 'sun') as $d) $o .= '<label for="' . $fid . $d . '">' . $lab . ': ' . $dn[$d] . '</label><input id="' . $fid . $d . '" type="text" name="' . $n . '[' . $d . ']" value="' . cp_h(isset($v[$d]) ? $v[$d] : '') . '" maxlength="120">';
+    } elseif ($type === 'dates') {
+      $o .= '<fieldset class="push-dates"><legend>' . $lab . '</legend>';
+      $rows = (array) $v; $rows[] = array('date' => '', 'kind' => 'open', 'label' => '');
+      foreach ($rows as $j => $d) {
+        $o .= '<div class="push-date"><input type="date" name="' . $n . '[' . $j . '][date]" value="' . cp_h($d['date']) . '" aria-label="Day"><select name="' . $n . '[' . $j . '][kind]" aria-label="What kind of date">';
+        foreach (CP_KIND_WORDS as $k => $w) $o .= '<option value="' . $k . '"' . ($d['kind'] === $k ? ' selected' : '') . '>' . cp_h($w) . '</option>';
+        $o .= '</select><input type="text" name="' . $n . '[' . $j . '][label]" value="' . cp_h($d['label']) . '" maxlength="120" placeholder="What happens that day" aria-label="What happens that day"></div>';
+      }
+      $o .= '</fieldset>';
+    } else {
+      $text = $type === 'runs' ? implode("\n", array_map(function ($p) { return $p[0] . ' to ' . $p[1]; }, (array) $v)) : ($type === 'isodays' ? implode("\n", (array) $v) : (string) $v);
+      $long = $type === 'runs' || $type === 'isodays' || (strpos($type, 'text:') === 0 && (int) substr($type, 5) > 300);
+      $hint = $type === 'runs' ? ' (one stretch a line: 2027-06-07 to 2027-06-25)' : ($type === 'isodays' ? ' (one day a line: 2027-02-16)' : '');
+      $o .= '<label for="' . $fid . '">' . $lab . $hint . '</label>' . ($long ? '<textarea id="' . $fid . '" name="' . $n . '" rows="3">' . cp_h($text) . '</textarea>' : '<input id="' . $fid . '" type="text" name="' . $n . '" value="' . cp_h($text) . '">');
+    }
+  }
+  return $o . '<div class="actions"><button class="btn primary" type="submit" name="do" value="rb_edit_apply">Apply with these values</button></div></form>';
+}
+// The same fields from the form, checked the way a reading's values are. Gives array(path => value, '') or
+// array(array(), what's wrong).
+function cp_reading_post($key, $r, $f, $ctx) {
+  $recs = json_decode((string) $r['records'], true) ?: array();
+  $f = is_array($f) ? $f : array(); $set = array();
+  foreach ($recs as $x) {
+    $path = $x['path']; $type = rb_type($key, $path); $v = isset($f[$path]) ? $f[$path] : null;
+    if ($type === 'wdays' || $type === 'wend') $v = is_array($v) ? array_values(array_filter($v, 'is_string')) : array();
+    elseif ($type === 'times') { $t = array(); foreach (array('sat', 'sun') as $d) if (is_array($v) && isset($v[$d]) && is_string($v[$d]) && trim($v[$d]) !== '') $t[$d] = $v[$d]; $v = $t; }
+    elseif ($type === 'dates') { $d = array(); foreach (is_array($v) ? array_slice($v, 0, 13) : array() as $row) if (is_array($row) && (trim((string) ($row['date'] ?? '')) !== '' || trim((string) ($row['label'] ?? '')) !== '')) $d[] = array('date' => (string) ($row['date'] ?? ''), 'kind' => (string) ($row['kind'] ?? 'open'), 'label' => (string) ($row['label'] ?? '')); $v = $d; }
+    elseif ($type === 'runs') { $d = array(); foreach (preg_split('/\R/', is_string($v) ? $v : '') as $line) if (preg_match('/(\d{4}-\d{2}-\d{2})\s*(?:to|-|–)\s*(\d{4}-\d{2}-\d{2})/', $line, $m)) $d[] = array($m[1], $m[2]); $v = $d; }
+    elseif ($type === 'isodays') { preg_match_all('/\d{4}-\d{2}-\d{2}/', is_string($v) ? $v : '', $m); $v = $m[0]; }
+    elseif ($type === 'money' || $type === 'season') $v = is_string($v) && preg_match('/^\d+(\.\d+)?$/', trim($v)) ? (strpos($v, '.') !== false ? (float) $v : (int) $v) : null;
+    list($ok, $why) = rb_value($type, $v, $ctx + array('had' => $x['old']));
+    if ($why !== '') return array(array(), rb_label($path) . ': ' . $why . '.');
+    $set[$path] = $ok;
+  }
+  return array($set, '');
+}
+// One waiting update on Updates to approve. $o: 'decide', 'push' (Publish), 'csrf', 'page', 'name', 'day', 'state'
+// (its line), 'form' (Push it live's values, or why there is no form: 'camp', 'unread', 'missing', 'nokey'),
+// 'reading' (the reading, or null). Someone with Listings and not Decide sees its line and nothing else.
+function cp_update_html($x, $o) {
+  $id = (int) $x['id']; $r = $o['reading'];
+  $h = '<div class="panel upd" id="upd-' . $id . '" data-edit="' . $id . '"><h3>' . cp_h($o['name']) . ' <span class="hint">' . cp_h($x['listing']) . '</span></h3>'
+    . '<p class="upd-state"><b>' . cp_h($o['state']) . '</b></p>';
+  if (!$o['decide']) return $h . '<p class="hint">A change to the listing, sent ' . cp_h($o['day']) . '.</p></div>';
+  $h .= '<p class="hint">From ' . cp_h($x['first'] . ' ' . $x['last']) . ' &lt;' . cp_h($x['email']) . '&gt;, ' . cp_h($o['day']) . '. In their words:</p>'
+    . '<pre class="edit-ask">' . cp_h($x['body']) . ($x['link'] !== '' ? "\n\nLink: " . cp_h($x['link']) : '') . '</pre>';
+  $form = function ($buttons, $extra = '', $cls = 'actions') use ($id, $o) { return '<form method="post" action="./" class="' . $cls . '"><input type="hidden" name="csrf" value="' . cp_h($o['csrf']) . '"><input type="hidden" name="id" value="' . $id . '"><input type="hidden" name="page" value="' . (int) $o['page'] . '">' . $extra . $buttons . '</form>'; };
+  $btn = function ($do, $label, $cls = 'btn') { return '<button class="' . $cls . '" type="submit" name="do" value="' . $do . '">' . $label . '</button>'; };
+  $live = $x['status'] !== 'new' && empty($o['stuck']);   // publishing already (a manager's yes, or the listing tools), unless its pull request was closed
+  if ($r) {
+    $h .= '<p class="hint">How the queue run read it into the listing’s fields:</p>' . cp_reading_table($r);
+    $open = !$live && in_array($r['state'], array('waiting', 'confirmed'), true) && (json_decode((string) $r['records'], true) ?: array());
+    if ($open && $o['push']) {
+      $h .= $form($btn('rb_apply', 'Apply', 'btn primary'))
+        . '<details class="upd-edit"><summary>Edit then apply</summary>' . cp_reading_form($id, $x['listing'], $r, $o['csrf'], $o['page']) . '</details>'
+        . '<p class="hint">Apply writes it to the listing as one commit on main: on the site in about ten minutes, once the build and its tests pass, marked as the program’s own word. The manager is emailed once it’s live.</p>';
+    } elseif ($open) $h .= '<p class="hint">Applying it is a commit to the site, which needs Publish.</p>';
+  } elseif (!$live) {
+    $fv = $o['form'];
+    if (is_array($fv)) $h .= cp_form_html($id, $fv, $o['csrf']);
+    elseif ($fv === 'camp') $h .= '<p class="hint">A camp’s update is applied from its reading, once the queue run has read it.</p>';
+    elseif ($fv === 'unread') $h .= '<p class="hint">The listing couldn’t be read from GitHub just now, so there’s no form to push it. Reload in a minute.</p>';
+    elseif ($fv === 'missing') $h .= '<p class="hint">This listing isn’t in data/programs.json on main (a hidden test listing, say), so it can’t be pushed from here.</p>';
+    elseif ($fv === 'nokey') $h .= '<p class="hint">There’s no form to push it: the GitHub key file isn’t on the server.</p>';
+    elseif (!$o['push']) $h .= '<p class="hint">Nothing here has changed the site yet. Pushing one live needs Publish.</p>';
+  }
+  if (!$live) {
+    $h .= '<details class="upd-other"><summary>Handled it another way, or not making it</summary>'
+      . $form('<label class="tick"><input type="checkbox" name="sure" value="1"> It’s on the site now</label>' . $btn('edit_done', 'I changed it myself'))
+      . '<p class="hint">“I changed it myself” emails the manager that their change is on the site, so tick the box only once it is.</p>'
+      . $form('<input type="text" name="why_text" maxlength="300" placeholder="Why, in a sentence (it goes in the email)" aria-label="Why">' . $btn('edit_no', 'Decline'), '', 'actions decline-why')
+      . '</details>';
+  }
+  return $h . '</div>';
 }

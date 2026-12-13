@@ -13,6 +13,9 @@ Association's lists first, then the places that run camps ("makers" in `data/cam
 night (a kind of place in one area) that add places to that list. See "Camps outside the city" and "Finding camps" in
 [`../camps-and-weekends.md`](../camps-and-weekends.md).
 
+Since step M1 a camp can carry "told" entries (a manager's confirmed update), which the run leaves alone as runs do on
+a program's: paste the prompt again once that pull request is merged.
+
 **In the Claude app** (Scheduled tasks, new task):
 
 | Setting | Value |
@@ -69,6 +72,7 @@ RULES
 - Never change a camp's "id", and never remove a camp: one whose site says it won't run, has closed or moved out of reach moves to "dropped" with a one-sentence "why" and today's date as "seen", and goes under "Needs your decision". "weeks" and "free-and-low-cost" can't be a camp's id.
 - You may edit only data/camps.json, data/geo.json (only by running scripts/geocode.mjs) and data/reading.json (a page that needs a browser or a person, with a one-sentence "why" and today's date as "seen"), plus your evidence file. Never edit data/programs.json, data/schools.json, data/news.json or any other data file, and never build.mjs, src/, scripts/, email/, .github/ or site.config.json.
 - A site that refuses automated reading (robots.txt, a bot check, a 403): don't work around it. Note it and move on.
+- A camp can carry "told": what the camp itself said through its manager's confirmed update (step M1), with the date, how and the fields it covers. Those fields are the camp's word: never change them to what the website says, and never remove, shorten or rewrite a "told" entry, or add one. When the website says something different, leave the field and say so under "Needs your decision" with both versions and the source link.
 - Commit as "Claude <noreply@anthropic.com>". Never set a made-up commit address.
 
 VALIDATE

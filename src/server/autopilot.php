@@ -382,7 +382,7 @@ function ap_emailed(PDO $db, array $row): array {
 // $mode: the autopilot's switch. While it is "on", a manager's item no run has held is with the runs (it publishes when
 // one passes it), so only held ones are here; a claim whose code was sent and is still good waits for the claimant.
 function needs_held(?PDO $db, string $mode = ''): array {
-  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'payments' => array(), 'queue' => array(), 'mail' => array());
+  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'payments' => array(), 'updates' => array(), 'queue' => array(), 'mail' => array());
   if ($db === null) return $out;
   $rows = function ($sql) use ($db) { try { return $db->query($sql)->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { return array(); } };
   try {
@@ -404,17 +404,22 @@ function needs_held(?PDO $db, string $mode = ''): array {
   $out['payments'] = $rows("SELECT * FROM stripe_events WHERE state = 'held' ORDER BY created DESC LIMIT 60");
   // An email a run held is shown with the mail (below), with its message and a draft, not here.
   // A review a run held is shown with the reviews (above), with its words, not here.
-  $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v') ORDER BY decided DESC");
+  // A manager's update the queue run read into its listing's fields (step M1) that waits for the owner: not confirmed in
+  // time, a claim not at the program's own domain, a part the run couldn't place, something the site's checks caught.
+  // Shown with its reading and Apply, not with the run's other held items.
+  $out['updates'] = $rows("SELECT r.*, e.body, e.link, e.created, u.email, u.first, u.last FROM edit_readings r JOIN edits e ON e.id = r.edit_id JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE r.why != '' AND r.state IN ('waiting', 'confirmed') AND e.status = 'new' ORDER BY r.edit_id DESC LIMIT 60");
+  $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v') AND NOT EXISTS (SELECT 1 FROM edit_readings r WHERE 'e' || r.edit_id = queue_items.id) ORDER BY decided DESC");
+  if (!$out['queue'] && !$out['updates']) $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v') ORDER BY decided DESC");   // a database from before step M1
   // Mail from people the hold list (or a run) kept for the owner (the mailbox, Phase 5). Sealed: the page opens it.
   $out['mail'] = $rows("SELECT id, gid, thread, via, sealed, draft, subject, domain, dkim, listings, shared, account, outreach, attachments, hold, created FROM mail_in WHERE state = 'held' ORDER BY created DESC LIMIT 60");
   return $out;
 }
 function needs_count(array $held, array $prs): int { $n = count($prs); foreach ($held as $list) $n += count($list); return $n; }
 // What one person on the team is shown of that (step A1): only the blocks their permissions cover. Claims, photos,
-// words, premium sign-ups, held payments and held queue items are for Decide; reviews, run pull requests, the shadow report and the
+// words, premium sign-ups, held payments, managers' updates waiting (step M1) and held queue items are for Decide; reviews, run pull requests, the shadow report and the
 // spot-check for Decide or Publish; mail for Mail. Gives array($held, $prs) with the rest left empty.
 function needs_for(array $held, array $prs, bool $decide, bool $publish, bool $mail): array {
-  if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'payments', 'queue') as $k) $held[$k] = array();
+  if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'payments', 'updates', 'queue') as $k) $held[$k] = array();
   if (!$decide && !$publish) { $held['reviews'] = array(); $prs = array(); }
   if (!$mail) $held['mail'] = array();
   return array($held, $prs);

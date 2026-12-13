@@ -1787,6 +1787,33 @@
     var wanted = byKey[cq.l] ? cq.l : (byKey[sget('pas-claim')] ? sget('pas-claim') : '');   // the listing someone has said they want
     if (byKey[cq.l]) sset('pas-claim', cq.l);   // kept through signing in
     var findText = (cq.q || '').replace(/\+/g, ' ').slice(0, 80);
+    // Arriving from the email that reads a manager's update back to them (step M1): its token, and which button they
+    // pressed. The page shows the reading and asks once more, so opening the link changes nothing by itself.
+    var rbTok = /^[0-9]{1,9}\.[0-9]{9,11}\.[0-9a-f]{40}$/.test(cq.rb || '') ? cq.rb : '', rbWant = cq.a === 'no' ? 'no' : 'yes', rbView = null, rbDone = '', rbBad = false;
+    if (rbTok) call('readback_view', null, '&t=' + encodeURIComponent(rbTok)).then(function (d) { rbView = d; render(); });
+    // A reading the manager said "Not quite" to: their own lines go back in the update form, to fix and send again.
+    var rbFix = function (listing) { var f = null; try { f = JSON.parse(sget('pas-rb-fix') || 'null'); } catch (e) { f = null; } return f && f.listing === listing ? f : null; };
+    // The reading as a table: each field, what the listing says now, and what it would say.
+    var rbTable = function (rd) {
+      var t = el('dl', 'reading-rows claim-reading');
+      (rd.rows || []).forEach(function (x) {
+        var row = el('div', 'rd-row'), now = el('dd'), would = el('dd');
+        now.appendChild(el('span', 'rd-k', 'Your listing says now')); now.appendChild(document.createTextNode(x[1]));
+        would.appendChild(el('span', 'rd-k', 'It would say')); would.appendChild(document.createTextNode(x[2]));
+        row.appendChild(el('dt', null, x[0])); row.appendChild(now); row.appendChild(would); t.appendChild(row);
+      });
+      var box = el('div', 'claim-reading-wrap'); box.appendChild(t);
+      if (rd.dates) box.appendChild(el('p', 'hint', 'Families who follow your listing are emailed about each sign-up date: the morning after it goes on, the day before it and the morning of it.'));
+      return box;
+    };
+    var rbAnswer = function (body, done) {
+      call('readback_answer', body).then(function (r) {
+        if (!r.ok) { done(r.message || 'That didn’t go through. Try again.', true); return; }
+        pushStep(r.fixed ? 'readback_no' : r.confirmed ? 'readback_yes' : 'readback_seen');
+        if (r.fixed) { sset('pas-rb-fix', JSON.stringify({ listing: r.listing, body: r.body })); tabOf[r.listing] = 'update'; }
+        done(r.said || '', false);
+      });
+    };
     var cMe = null, cDomain = '', cClaims = [], cMail = true, cState = 'checking';   // checking | out | name | in
     var said = '', saidBad = false;
     var PERSONAL = /^(gmail|googlemail|yahoo|hotmail|outlook|live|msn|aol|icloud|me|comcast|verizon|proton|protonmail)\.(com|net|me)$/;
@@ -1917,6 +1944,22 @@
       if (c.status === 'pending') item.appendChild(el('p', 'hint', 'This listing’s website is one many people share, so a person checks the claim. You’ll get an email either way.'));
       if (c.status === 'declined') item.appendChild(el('p', 'hint', 'We couldn’t confirm this one. Reply to the email we sent if that looks wrong.'));
       if (c.gone) item.appendChild(el('p', 'hint', 'This listing has been taken off the site.'));
+      // An update the queue run read into the listing's fields, waiting for a yes (step M1): at the top, before the tabs.
+      if (c.status === 'ok' && !c.gone && c.readings && c.readings.length) c.readings.forEach(function (rd) {
+        var rbI = el('div', 'claim-readback'); rbI.id = 'reading-' + rd.id;
+        rbI.appendChild(el('h4', null, 'Check how we read your update'));
+        rbI.appendChild(el('p', 'hint', 'Nothing has changed on your listing yet. “That’s right” puts it on; “Not quite” opens your update again to fix it.'));
+        rbI.appendChild(rbTable(rd));
+        var rbA = el('div', 'actions'), rbY = btn('btn primary', 'That’s right'), rbN = btn('btn', 'Not quite');
+        [[rbY, 'yes'], [rbN, 'no']].forEach(function (b) {
+          b[0].addEventListener('click', function () {
+            rbY.disabled = true; rbN.disabled = true;
+            rbAnswer({ id: rd.id, a: b[1] }, function (text, bad) { said = text; saidBad = bad; reload().then(render); });
+          });
+        });
+        rbA.appendChild(rbY); rbA.appendChild(rbN); rbI.appendChild(rbA);
+        item.appendChild(rbI);
+      });
       if (c.status === 'ok' && !c.gone) {
         var view = el('a', 'btn', 'See the listing');
         view.href = c.listing.charAt(0) === 'p' ? page('programs/' + c.listing.slice(2) + '/') : page('summer-camps/' + c.listing.slice(2) + '/');
@@ -2067,7 +2110,17 @@
         var fh = field(form, 'ch-' + c.listing, 'Days and hours', 'input', { type: 'text', maxLength: 300, placeholder: 'Monday to Friday, dismissal to 6:30 pm' });
         var fo = field(form, 'ce-' + c.listing, 'Anything else', 'textarea', { rows: 3, maxLength: 1500, placeholder: 'Grades, pickup schools, how to register, what the listing gets wrong.' });
         var li = field(form, 'cl-' + c.listing, 'A page on your website that shows it (optional)', 'input', { type: 'url', maxLength: 300, placeholder: 'https://' });
-        form.appendChild(el('p', 'hint', 'A person reads this and updates the listing, usually within a few days. You’ll get an email when it’s published.'));
+        form.appendChild(el('p', 'hint', c.readBack ? 'We read it into your listing and email you to check it, usually within a day.' : 'A person reads this and updates the listing, usually within a few days. You’ll get an email when it’s published.'));
+        // "Not quite" on a reading: the manager's own lines back in the boxes they came from, to fix and send again.
+        var fix = rbFix(c.listing);
+        if (fix && typeof fix.body === 'string') {
+          var parts0 = { Dates: fd, Cost: fc, 'Days and hours': fh, Other: fo }, cur = null;
+          fix.body.split('\n').forEach(function (line) {
+            var m = /^(Dates|Cost|Days and hours|Other): ?(.*)$/.exec(line);
+            if (m) { cur = parts0[m[1]]; cur.value = m[2]; } else if (cur) cur.value += '\n' + line; else { cur = fo; fo.value = line; }
+          });
+          form.insertBefore(el('p', 'g-status', 'Your update, as you sent it: fix what we got wrong and send it again.'), form.children[1]);
+        }
         var fs2 = el('p', 'g-status'); fs2.setAttribute('aria-live', 'polite'); form.appendChild(fs2);
         var sb = el('button', 'btn primary', 'Send the update'); sb.type = 'submit';
         var fa2 = el('div', 'actions'); fa2.appendChild(sb); form.appendChild(fa2);
@@ -2080,7 +2133,8 @@
           call('edit_add', { listing: c.listing, body: parts.map(function (x) { return x[0] + ': ' + x[1].replace(/^\s+|\s+$/g, ''); }).join('\n'), link: li.value.trim() }).then(function (r) {
             sb.disabled = false;
             if (!r.ok) { fs2.textContent = r.message; fs2.className = 'g-status bad'; return; }
-            said = 'Sent. We’ll email you when the update to ' + c.name + ' is published.'; saidBad = false;
+            said = c.readBack ? 'Sent. We’ll read it into ' + c.name + '’s listing and email you to check it, usually within a day.' : 'Sent. We’ll email you when the update to ' + c.name + ' is published.'; saidBad = false;
+            if (rbFix(c.listing)) sset('pas-rb-fix', null);
             pushStep('change_sent');
             cClaims = r.claims || []; render();
           });
@@ -2090,7 +2144,7 @@
           var ul = el('ul', 'g-list claim-edits');
           c.edits.forEach(function (x) {
             var li2 = el('li');
-            li2.appendChild(el('span', 'claim-status ' + (x.status === 'done' ? 'ok' : x.status === 'declined' ? 'declined' : 'pending'), (EDIT[x.status] || x.status) + (when(x.created) ? ' · sent ' + when(x.created) : '')));
+            li2.appendChild(el('span', 'claim-status ' + (x.status === 'done' ? 'ok' : x.status === 'declined' ? 'declined' : 'pending'), (x.state || EDIT[x.status] || x.status) + (when(x.created) ? ' · sent ' + when(x.created) : '')));
             li2.appendChild(el('span', 'claim-body', x.body.length > 260 ? x.body.slice(0, 260) + '…' : x.body));
             ul.appendChild(li2);
           });
@@ -2573,6 +2627,33 @@
         claimsBox.appendChild(top);
       }
       if (said) { var sp = el('p', 'g-status ' + (saidBad ? 'bad' : 'good'), said); sp.setAttribute('role', 'status'); claimsBox.appendChild(sp); }
+      if (rbTok) {   // from the read-back email (step M1)
+        var rbBox = el('section', 'panel claim-readback'); rbBox.id = 'readback';
+        if (rbDone) { var rdp = el('p', 'g-status ' + (rbBad ? 'bad' : 'good'), rbDone); rdp.setAttribute('role', 'status'); rbBox.appendChild(rdp); }
+        else if (!rbView) rbBox.appendChild(el('p', 'hint', 'Opening your update…'));
+        else if (!rbView.ok) rbBox.appendChild(el('p', 'g-status bad', rbView.message || 'That link didn’t open.'));
+        else {
+          rbBox.appendChild(el('h2', null, 'Is this how your update to ' + rbView.reading.name + ' should read?'));
+          rbBox.appendChild(rbTable(rbView.reading));
+          if (rbView.said) rbBox.appendChild(el('p', 'hint', rbView.said));
+          else {
+            rbBox.appendChild(el('p', 'hint', 'Nothing has changed on your listing yet. “That’s right” puts it on; “Not quite” opens your update again to fix it.'));
+            var rbActs = el('div', 'actions'), rbYes = btn(rbWant === 'yes' ? 'btn primary' : 'btn', 'That’s right'), rbNo = btn(rbWant === 'no' ? 'btn primary' : 'btn', 'Not quite');
+            [[rbYes, 'yes'], [rbNo, 'no']].forEach(function (b) {
+              b[0].addEventListener('click', function () {
+                rbYes.disabled = true; rbNo.disabled = true;
+                rbAnswer({ t: rbTok, a: b[1] }, function (text, bad) {
+                  rbDone = text + (b[1] === 'no' && cState !== 'in' && !bad ? ' Sign in below with the address the email went to, and your update is in the form under the listing’s Update tab.' : ''); rbBad = bad;
+                  try { history.replaceState(null, '', location.pathname); } catch (e) { /* the box still says what happened */ }
+                  if (cState === 'in') reload().then(render); else render();
+                });
+              });
+            });
+            rbActs.appendChild(rbYes); rbActs.appendChild(rbNo); rbBox.appendChild(rbActs);
+          }
+        }
+        claimsBox.appendChild(rbBox);
+      }
 
       if (cState === 'name') {   // a new account: a name first, so we know who is claiming
         var fin = el('section', 'panel');

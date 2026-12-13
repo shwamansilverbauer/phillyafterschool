@@ -57,6 +57,8 @@
     "stripeLinkIds": { "premium": ["plink_1UPWOFLERBvQrEDWmBXy4jMO", "plink_1UPWOHLERBvQrEDWWIcP3J77"] },
     "klaviyoList": "Wib7TV",
     "claimByCode": true,
+    "readBackDays": 3,
+    "queueRunTimes": ["14:35"],
     "reviewNewAccount": "hold",
     "googleClientId": "420915102949-7gfu5o00gn6oionaijid2jak6om38rda.apps.googleusercontent.com"
   }

@@ -1,0 +1,243 @@
+{
+  "run": "camps-2026-12-12-held",
+  "items": [
+    {
+      "item": "camp:la-salle-steam-summer-camp",
+      "kind": "new-listing",
+      "listing": "c:la-salle-steam-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "La Salle University STEAM Summer Enrichment Camp",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "The La Salle STEAM Summer Enrichment Camp offers all students entering 1st – 9th grade (as of September 2026) inclusive, engaging, and integrated learning experiences across all subject areas.",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Science, technology, engineering, art and math lessons around a yearly theme on La Salle’s main campus, taught by the university’s education graduate students with faculty on hand, plus games, art, sports and writing.",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "In addition to their exploration of science, technology, engineering, art, and mathematics, students will learn about the rich history and culture of soccer",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "stem",
+            "daycamp"
+          ],
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "In addition to their exploration of science, technology, engineering, art, and mathematics, students will learn about the rich history and culture of soccer",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Entering 1st to 9th grade",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "The La Salle STEAM Summer Enrichment Camp offers all students entering 1st – 9th grade (as of September 2026) inclusive, engaging, and integrated learning experiences across all subject areas.",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 6,
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "The La Salle STEAM Summer Enrichment Camp offers all students entering 1st – 9th grade (as of September 2026) inclusive, engaging, and integrated learning experiences across all subject areas.",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 14,
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "The La Salle STEAM Summer Enrichment Camp offers all students entering 1st – 9th grade (as of September 2026) inclusive, engaging, and integrated learning experiences across all subject areas.",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "FIFA Fever Monday, July 6 – Friday, July 24 The 2026 FIFA World Cup",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "July 6 to July 24, 2026, as one three-week camp",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "FIFA Fever Monday, July 6 – Friday, July 24 The 2026 FIFA World Cup",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1900 W Olney Ave",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "Location: La Salle University, Main Campus 1900 W. Olney Avenue, Philadelphia, PA 19141",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "North Philadelphia"
+          ],
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "Location: La Salle University, Main Campus 1900 W. Olney Avenue, Philadelphia, PA 19141",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-951-1094",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "Phone: (215) 951-1094",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.lasalle.edu/summer-camp/",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "The La Salle STEAM Summer Enrichment Camp offers all students entering 1st – 9th grade (as of September 2026) inclusive, engaging, and integrated learning experiences across all subject areas.",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "Registration for the La Salle STEAM Summer Camp opens on Monday, March 2, 2026. All forms and payment are due Friday, June 5, 2026. Families can register by submitting one of the following: A completed online registration form. A completed hard copy registration form",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "For 2026, registration opened March 2 and forms and payment were due June 5. Families register with an online form or a paper form sent by email or mail.",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "Registration for the La Salle STEAM Summer Camp opens on Monday, March 2, 2026. All forms and payment are due Friday, June 5, 2026. Families can register by submitting one of the following: A completed online registration form. A completed hard copy registration form",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page gives no daily hours or price; those are on the registration form. The dates shown are summer 2026’s.",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "Registration for the La Salle STEAM Summer Camp opens on Monday, March 2, 2026. All forms and payment are due Friday, June 5, 2026. Families can register by submitting one of the following: A completed online registration form. A completed hard copy registration form",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231352654",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.lasalle.edu/summer-camp/].label",
+          "old": null,
+          "new": "La Salle University Summer STEAM Enrichment Camp",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.lasalle.edu/summer-camp/].url",
+          "old": null,
+          "new": "https://www.lasalle.edu/summer-camp/",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Science, technology, engineering, art and math lessons around a yearly theme on La Salle’s main campus, taught by the university’s education graduate students with faculty on hand, plus games, art, sports and writing.",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "Students will have opportunities to play games, explore, create and make art, learn new sports, and practice personal wellness techniques as a part of their camp experience.",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Science, technology, engineering, art and math lessons around a yearly theme on La Salle’s main campus, taught by the university’s education graduate students with faculty on hand, plus games, art, sports and writing.",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "Supervised by University faculty, our teachers are prepared to differentiate instruction",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "The La Salle STEAM Summer Enrichment Camp offers all students entering 1st – 9th grade (as of September 2026) inclusive, engaging, and integrated learning experiences across all subject areas.",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "July 6 to July 24, 2026, as one three-week camp",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "The La Salle STEAM Summer Enrichment Camp offers all students entering 1st – 9th grade (as of September 2026) inclusive, engaging, and integrated learning experiences across all subject areas.",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "For 2026, registration opened March 2 and forms and payment were due June 5. Families register with an online form or a paper form sent by email or mail.",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "The La Salle STEAM Summer Enrichment Camp offers all students entering 1st – 9th grade (as of September 2026)",
+          "read": "2026-12-12",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page gives no daily hours or price; those are on the registration form. The dates shown are summer 2026’s.",
+          "source": "https://www.lasalle.edu/summer-camp/",
+          "quote": "The La Salle STEAM Summer Enrichment Camp offers all students entering 1st – 9th grade (as of September 2026)",
+          "read": "2026-12-12",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
