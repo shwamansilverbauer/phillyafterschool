@@ -18,6 +18,11 @@
 // premium and queue items need Decide and post to those pages' own handlers, which check it again, send their emails as
 // before and come back here. A manager's update waiting for the owner (step M1) shows its reading, with Apply (Publish)
 // and Decline (Decide) posting to Updates to approve, which checks them again.
+//
+// Code waiting for you (step W1): every open code pull request, the held ones first, each with the gate's reasons or
+// "Going by itself at the next hourly merge", how much it changes, Approve, Decline and Open on GitHub. These need
+// publish-code, which only an owner has. "Code merges by itself", off and on, sits beside the autopilot's switch and
+// needs Switches: one commit to data/autopilot.json, keeping the runs' mode.
 /*CONFIG*/
 /*AUTH*/
 /*GH*/
@@ -31,6 +36,7 @@ $canDecide = edit_can('decide');
 $canPublish = edit_can('publish');
 $canMail = edit_can('mail');
 $canSwitch = edit_can('switches');
+$canCode = edit_can('publish-code');   // owners only (step W1)
 $ctx = array('db' => $db, 'gh' => 'gh', 'repo' => $REPO, 'branches' => $AP['branches'], 'authors' => $AP['authors'], 'allow' => $AP['allow'], 'evidenceDir' => $AP['evidenceDir'], 'site' => $SITE_URL);
 $ready = $db !== null && gh_ready();
 $NY = new DateTimeZone('America/New_York');
@@ -144,7 +150,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       }
     }
   } elseif ($ok && in_array($do, array('approve', 'decline'), true) && !$canPublish) $msg = 'Your account can’t approve or decline a run’s pull request. That needs Publish, which only an owner has for now.';
-  elseif ($ok && $do === 'switch' && !$canSwitch) $msg = 'Your account can’t change the autopilot. That needs Switches, which only an owner has for now.';
+  elseif ($ok && in_array($do, array('code_approve', 'code_decline'), true) && !$canCode) $msg = 'Your account can’t approve or decline a code pull request. That needs Publish code, which only an owner has.';
+  elseif ($ok && in_array($do, array('switch', 'code_mode'), true) && !$canSwitch) $msg = 'Your account can’t change the autopilot. That needs Switches, which only an owner has for now.';
   elseif ($ok && $do === 'looked' && !$canDecide && !$canPublish) $msg = 'Your account can’t do that.';
   elseif ($ok && $do === 'pay_aside' && !$canDecide) $msg = 'Your account can’t decide on a payment. That needs Decide.';
   // A held payment (step P7): set aside once it is dealt with in Stripe.
@@ -157,10 +164,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       else { $db->prepare("UPDATE stripe_events SET state = 'aside', decided = ? WHERE id = ?")->execute(array(time(), $pid)); $msg = 'Set aside. Nothing changed on the site.'; }
     } catch (Exception $e) { $msg = 'That couldn’t be done: the database isn’t ready for payments yet.'; }
   }
-  elseif ($ok && !$ready && in_array($do, array('approve', 'decline', 'switch', 'sync'), true)) $msg = 'GitHub can’t be reached from here: the key file is missing on the server.';
-  elseif ($ok && in_array($do, array('approve', 'decline', 'switch'), true) && !gh_allowed('needs-write', 30)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
+  elseif ($ok && !$ready && in_array($do, array('approve', 'decline', 'switch', 'code_approve', 'code_decline', 'code_mode', 'sync'), true)) $msg = 'GitHub can’t be reached from here: the key file is missing on the server.';
+  elseif ($ok && in_array($do, array('approve', 'decline', 'switch', 'code_approve', 'code_decline', 'code_mode'), true) && !gh_allowed('needs-write', 30)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
   elseif ($ok && $do === 'approve' && $pr > 0) { list($done, $msg) = ap_approve($ctx, $pr, isset($_POST['head']) && is_string($_POST['head']) ? $_POST['head'] : ''); if (!$done) $jump = '#pr-' . $pr; }
   elseif ($ok && $do === 'decline' && $pr > 0) list($done, $msg) = ap_decline($ctx, $pr);
+  // A code pull request (step W1): Approve merges the commit shown, Decline closes it.
+  elseif ($ok && $do === 'code_approve' && $pr > 0) { list($done, $msg) = ap_code_approve($ctx, $pr, isset($_POST['head']) && is_string($_POST['head']) ? $_POST['head'] : ''); $jump = $done ? '#code' : '#code-' . $pr; }
+  elseif ($ok && $do === 'code_decline' && $pr > 0) { list($done, $msg) = ap_code_decline($ctx, $pr); $jump = '#code'; }
+  elseif ($ok && $do === 'code_mode') { list($done, $msg) = ap_code_mode_set($ctx, isset($_POST['to']) && is_string($_POST['to']) ? $_POST['to'] : ''); $jump = '#switch'; }
   elseif ($ok && $do === 'switch') {
     $to = isset($_POST['to']) && is_string($_POST['to']) ? $_POST['to'] : '';
     $passed = $db !== null && ap_report($db, $today)['passed'];
@@ -182,12 +193,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $sync = $ready ? ap_sync($ctx) : array('state' => 'off');
 $modeInfo = $ready ? ap_mode($ctx) : array('mode' => '');
 $mode = $modeInfo['mode'];
+$codeMode = isset($modeInfo['code']) ? (string) $modeInfo['code'] : '';
 $prs = $db !== null ? ap_waiting($db, $mode) : array();
+$codePrs = $db !== null && $canCode ? ap_code_open($db) : array();   // every open code pull request, for owners
+$codeWaiting = $db !== null && $canCode ? count(ap_code_waiting($db, $codeMode)) : 0;
 $held = needs_held($db, $mode);
 $mailWaiting = count($held['mail']);   // a count for anyone without Mail
 list($held, $prs) = needs_for($held, $prs, $canDecide, $canPublish, $canMail);
 $seesRuns = $canDecide || $canPublish;   // run pull requests, reviews, the shadow report, the spot-check
-$total = needs_count($held, $prs);
+$total = needs_count($held, $prs) + $codeWaiting;
 $report = $db !== null ? ap_report($db, $today) : array('rows' => array(), 'first' => '', 'days' => 0, 'judged' => 0, 'wrong' => array(), 'passed' => false);
 $spot = $db !== null ? ap_spot($db, (new DateTime('now', $NY))->format('o-\WW')) : array();
 $synced = $db !== null ? (int) ap_meta($db, 'ap_synced') : 0;
@@ -200,6 +214,16 @@ function pr_reason($p, $mode) {
   if ($p['gate'] === 'held') return 'The gate held it: ' . (int) $p['held_n'] . ' held, ' . (int) $p['publish'] . ' listing' . ((int) $p['publish'] === 1 ? '' : 's') . ' would publish. Its comment says why.' . $stale;
   if ($p['gate'] === 'nothing') return 'The gate found no data changes to check.' . $stale;
   return 'The gate would publish all of it (' . (int) $p['changes'] . ' change' . ((int) $p['changes'] === 1 ? '' : 's') . '). ' . ($mode === 'on' ? 'The hourly merge takes it, built and tested together with any other run that’s ready.' : 'While the autopilot isn’t on, it waits for your merge.') . $stale;
+}
+// Where a code pull request stands (step W1), in a sentence.
+function code_state($p, $codeMode) {
+  $m = ap_code_meta($p);
+  $stale = $p['gate_head'] !== '' && $p['gate_head'] !== $p['head'] ? ' (The gate checked an earlier commit; it checks again within a few minutes of a push.)' : '';
+  if ($p['gate'] === '') return 'The gate hasn’t checked it yet. It does within a few minutes of the pull request opening or changing.';
+  if ((int) $p['held'] === 1 || $p['gate'] === 'held') return 'Held for you.' . $stale;
+  if ($codeMode !== 'on') return 'Nothing on the hold list, but code doesn’t merge by itself while that’s off: it waits for your Approve.' . $stale;
+  if ((isset($m['tests']) ? $m['tests'] : '') !== 'passed') return 'Nothing on the hold list. Its tests haven’t passed on this commit yet, so it isn’t merged.' . $stale;
+  return 'Going by itself at the next hourly merge.' . $stale;
 }
 ?>
 /*HERO*/
@@ -223,7 +247,28 @@ function pr_reason($p, $mode) {
       <?php if ($mode !== 'on' && !$report['passed']) { ?><label class="needs-anyway"><input type="checkbox" name="anyway" value="1"> Switch on even though the shadow test hasn’t been passed</label><?php } ?>
     </form>
     <p class="hint">One commit to <code>data/autopilot.json</code> on main. The gate reads it the next time it runs, and a run’s pull request can never change it.</p><?php } ?>
+    <?php if ($mode !== '') { ?><h3 id="code-mode">Code merges by itself: <?php echo $codeMode === 'on' ? 'on' : 'off'; ?></h3>
+    <p><?php if ($codeMode === 'on') { ?>A code pull request with nothing on the hold list merges at the hourly merge, one an hour, after its test merge with main is built and tested once more. A held one waits below.<?php } else { ?>The gate comments on each code pull request and says what it would do. Every one waits for your Approve, or your merge on GitHub.<?php } ?></p>
+    <?php if ($canSwitch) { ?><form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($csrf); ?>"><input type="hidden" name="do" value="code_mode">
+      <?php if ($codeMode === 'on') { ?><button class="btn" type="submit" name="to" value="off">Turn it off</button><?php } else { ?><button class="btn primary" type="submit" name="to" value="on">Turn it on</button><?php } ?>
+    </form><?php } ?><?php } ?>
   </section>
+
+  <?php if ($canCode) { ?><section id="code"><h2>Code waiting for you (<?php echo (int) $codeWaiting; ?>)</h2>
+  <?php if (!$codePrs) { ?><p class="hint">No code pull request is open.</p><?php } ?>
+  <?php foreach ($codePrs as $p) { $m = ap_code_meta($p); $why = (int) $p['held'] === 1 || $p['gate'] === 'held' ? ap_code_reasons((string) $p['gate_body']) : array(); ?><div class="panel needs-item" id="code-<?php echo (int) $p['pr']; ?>">
+    <h3><?php echo ne($p['title']); ?></h3>
+    <p class="hint">#<?php echo (int) $p['pr']; ?> · <code><?php echo ne($p['branch']); ?></code> · opened <?php echo ne(nday($p['created'])); ?><?php if (isset($m['files'])) { ?> · <?php echo (int) $m['files']; ?> file<?php echo (int) $m['files'] === 1 ? '' : 's'; ?>, +<?php echo isset($m['added']) ? (int) $m['added'] : 0; ?> −<?php echo isset($m['removed']) ? (int) $m['removed'] : 0; ?><?php } ?><?php if ((int) $p['held']) { ?> · <b>needs-josh</b><?php } ?></p>
+    <p><?php echo ne(code_state($p, $codeMode)); ?></p>
+    <?php if ($why) { ?><ul class="needs-why"><?php foreach ($why as $w) { ?><li><?php echo ne($w); ?></li><?php } ?></ul><?php } ?>
+    <?php if ($p['gate_body'] !== '') { ?><details class="needs-gate"><summary>The gate’s comment</summary><div><?php echo ap_md($p['gate_body']); ?></div></details><?php } ?>
+    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($csrf); ?>"><input type="hidden" name="pr" value="<?php echo (int) $p['pr']; ?>"><input type="hidden" name="head" value="<?php echo ne($p['head']); ?>">
+      <?php if ($ready) { ?><button class="btn primary" type="submit" name="do" value="code_approve">Approve</button><button class="btn" type="submit" name="do" value="code_decline">Decline</button><?php } ?>
+      <a class="btn" href="https://github.com/<?php echo ne($REPO); ?>/pull/<?php echo (int) $p['pr']; ?>" rel="noopener" target="_blank">Open on GitHub</a>
+    </form>
+  </div><?php } ?>
+  <?php if ($codePrs && $ready) { ?><p class="hint">Approve merges the commit shown here, as one commit keeping its title, if its tests passed on that commit; the site builds, tests and publishes it in a few minutes. It doesn’t wait for the hour. Decline closes it without merging; it can be reopened on GitHub. A merged one can be undone from what the autopilot merged.</p><?php } ?>
+  </section><?php } ?>
 
   <?php if ($seesRuns) { ?><h2>Pull requests from the runs (<?php echo count($prs); ?>)</h2>
   <?php if (!$prs) { ?><p class="hint"><?php echo $mode === 'on' ? 'None held. The rest merged themselves; see what the autopilot merged.' : 'No run pull request is open.'; ?></p><?php } ?>

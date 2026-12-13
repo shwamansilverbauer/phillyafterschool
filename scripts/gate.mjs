@@ -27,8 +27,15 @@
 //       The shadow report: for each run's pull request, what the gate said beside what Josh did, and whether the
 //       test for switching autopilot on has been passed.
 //
+// Code pull requests (step W1): every other pull request from a branch in this repository, by the owner's account.
+// --local on a code branch says what the change touches and whether anything on the hold list ("code" in
+// scripts/gate.config.json) holds it for Josh. In the workflow, --stage lays out GitHub's whole test merge (its own
+// code and tests, for the read-only job to build and test), and --judge reads the change as git objects, comments, and,
+// with "Code merges by itself" on (data/autopilot.json, "code"), labels it autopilot-ready or needs-josh.
+//
 // Settings: scripts/gate.config.json. The switch: data/autopilot.json. Tests: tests/cases/06-gate.mjs, with a
-// stand-in for the provider sites, GitHub and the domain registry (GATE_TEST_ORIGIN, GATE_API, GATE_TODAY).
+// stand-in for the provider sites, GitHub and the domain registry (GATE_TEST_ORIGIN, GATE_API, GATE_TODAY), and
+// tests/cases/52-gate-code.mjs for code pull requests.
 import fs from 'node:fs';
 import os from 'node:os';
 import crypto from 'node:crypto';
@@ -37,6 +44,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { robots as robotsFor, disallowed, UA_BASE } from './robots.mjs';
 import { htmlText, lines as linesOf, htmlLinks } from './page-text.mjs';
+import { rangesOf, nameAt } from './code-map.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/gate.config.json'), 'utf8'));
@@ -923,6 +931,233 @@ function printLocal(v) {
   if (held.length) console.log(`\nMove the held listings to a second pull request (their keys are above), and keep this one clean.`);
 }
 
+// ---------------------------------------------------------------- code pull requests (step W1)
+// A pull request from a branch in this repository that isn't a run's or a manager's edit is code: a step's, a fix's,
+// work from a side chat. The gate reads what it changes as git objects (never running any of it), holds it when it
+// touches a row of the hold list ("code" in scripts/gate.config.json) and says why in plain words, and otherwise lets
+// it go by itself at the hourly merge, once "Code merges by itself" is on. Its own code and tests are built and tested
+// in the workflow's read-only job, on GitHub's test merge with main. See docs/listings.md, "Code pull requests".
+const CODE = CFG.code || { hold: [], emailSteps: [], review: false };
+export const isRunBranch = ref => CFG.branches.some(b => String(ref || '').startsWith(b));
+// Whether a pull request is a code pull request the gate judges: '' when it is, or why it is left alone.
+export function eligibleCode(pr) {
+  if (!pr || !pr.head || !pr.base) return 'not a pull request';
+  if (pr.head.repo && pr.head.repo.full_name !== pr.base.repo.full_name) return 'it comes from a fork';
+  if (isRunBranch(pr.head.ref)) return 'its branch is a run’s';
+  if (CFG.authors.length && !CFG.authors.includes(pr.user && pr.user.login)) return `its author (${pr.user && pr.user.login}) isn’t the owner’s account`;
+  if (pr.base.ref !== 'main') return 'it isn’t aimed at main';
+  if (pr.state !== 'open') return 'it is closed';
+  return '';
+}
+// "Step M2: …" names its step.
+export const stepOf = title => { const m = /^Step ([A-Z]\d+[a-z]?):/.exec(String(title || '')); return m ? m[1] : ''; };
+// "Code merges by itself": data/autopilot.json's "code", off unless it says "on".
+export const codeMode = (text = null) => { const d = parse(text === null ? (fs.existsSync(path.join(ROOT, 'data/autopilot.json')) ? fs.readFileSync(path.join(ROOT, 'data/autopilot.json'), 'utf8') : null) : text) || {}; return d.code === 'on' ? 'on' : 'off'; };
+
+// What a change touches, file by file, from git: { path, old, status (A, M, D, R, C or T), binary, hunks }, each hunk
+// with the lines it removed (numbered as in base) and added (numbered as in the change). target null: the working tree,
+// untracked files included (a session's own check before it opens its pull request).
+export function codeChanges(base, target = null, cwd = ROOT) {
+  const run = a => git(a, cwd);
+  const files = new Map();
+  const ns = run(['diff', '--name-status', '-M', '-z', base, ...(target ? [target] : [])]).split('\0');
+  for (let i = 0; i < ns.length - 1;) {
+    const st = ns[i++]; if (!st) continue;
+    const s = st[0];
+    if (s === 'R' || s === 'C') { const old = ns[i++], now = ns[i++]; files.set(now, { path: now, old, status: s, binary: false, hunks: [] }); }
+    else { const p = ns[i++]; files.set(p, { path: p, old: p, status: s, binary: false, hunks: [] }); }
+  }
+  if (!target) for (const p of run(['ls-files', '--others', '--exclude-standard', '-z']).split('\0').filter(Boolean)) if (!files.has(p)) files.set(p, { path: p, old: p, status: 'A', binary: false, hunks: [], untracked: true });
+  // The lines, from one diff with no context.
+  const text = run(['diff', '-U0', '--no-color', '--no-ext-diff', '-M', base, ...(target ? [target] : [])]);
+  let cur = null, h = null;
+  for (const line of text.split('\n')) {
+    let m;
+    if ((m = /^diff --git a\/(.+) b\/(.+)$/.exec(line))) { cur = files.get(m[2]) || files.get(m[1]) || null; h = null; continue; }
+    if (!cur) continue;
+    if (/^Binary files /.test(line)) { cur.binary = true; continue; }
+    if ((m = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/.exec(line))) { h = { oldStart: +m[1], oldLines: m[2] === undefined ? 1 : +m[2], newStart: +m[3], newLines: m[4] === undefined ? 1 : +m[4], removed: [], added: [] }; cur.hunks.push(h); continue; }
+    if (!h) continue;
+    if (line.startsWith('-') && !line.startsWith('--- ')) h.removed.push(line.slice(1));
+    else if (line.startsWith('+') && !line.startsWith('+++ ')) h.added.push(line.slice(1));
+  }
+  // A file new to the branch and not yet committed: every line of it is added.
+  for (const f of files.values()) if (f.untracked) { const t = fs.readFileSync(path.join(cwd, f.path), 'utf8'); const lines = t.split('\n'); if (lines[lines.length - 1] === '') lines.pop(); f.hunks.push({ oldStart: 0, oldLines: 0, newStart: 1, newLines: lines.length, removed: [], added: lines }); }
+  const read = (side, p) => side === 'base' ? gitShow(base, p, cwd) : target ? gitShow(target, p, cwd) : (fs.existsSync(path.join(cwd, p)) ? fs.readFileSync(path.join(cwd, p), 'utf8') : null);
+  return { files: [...files.values()], read };
+}
+
+// Where a file sits, in plain words, for the comment's "What it touches".
+function codeArea(p) {
+  if (p === 'build.mjs') return 'The build and the pages (build.mjs)';
+  if (p === 'src/server/groups-api.php') return 'The accounts API (src/server/groups-api.php)';
+  if (p.startsWith('src/server/')) return 'The admin pages and the server’s shared code (src/server/)';
+  if (/^src\/[^/]+\.js$/.test(p)) return 'The pages’ scripts (src/)';
+  if (p.startsWith('src/')) return 'The pages’ other files (src/)';
+  if (p.startsWith('tests/')) return 'Tests';
+  if (p.startsWith('docs/') || p === 'README.md' || p === 'CLAUDE.md') return 'Docs';
+  if (p.startsWith('data/') || p.startsWith('evidence/')) return 'Data';
+  if (p === 'site.config.json') return 'Settings (site.config.json)';
+  if (p.startsWith('scripts/')) return 'Scripts';
+  if (p.startsWith('.github/')) return 'GitHub workflows';
+  if (p.startsWith('email/') || p.startsWith('mail/')) return 'Email';
+  if (p.startsWith('analytics/')) return 'Analytics';
+  return 'Other files';
+}
+const inPaths = (p, list) => list.some(x => x === '*' || (x.endsWith('/') ? p.startsWith(x) : p === x));
+const nameRe = n => /^\/(.*)\/$/.test(n) ? new RegExp(n.slice(1, -1)) : null;
+const nameHit = (name, list) => list.some(n => { const re = nameRe(n); return re ? re.test(name) : n === name; });
+// A change to an object of settings, path by path: what was there and changed or went. A key that is new is fine.
+function settingsChanged(a, b, at = '') {
+  const out = [];
+  for (const k of Object.keys(a || {})) {
+    const p = at ? `${at}.${k}` : k;
+    if (!b || !(k in b)) out.push(`${p} removed`);
+    else if (isObj(a[k]) && isObj(b[k])) out.push(...settingsChanged(a[k], b[k], p));
+    else if (!same(a[k], b[k])) out.push(`${p} changed`);
+  }
+  return out;
+}
+const OFF_VALUES = [false, 'off', '', null, 0];
+const isOffValue = v => OFF_VALUES.includes(v) || (Array.isArray(v) && !v.length);
+
+// The judgment on a code pull request. changes: what codeChanges() gives. Nothing here runs the pull request's code.
+export function judgeCode({ files, read }, { tests = 'skipped', conflict = false, branch = '', title = '' } = {}) {
+  const cfg = CODE, held = [], seen = new Set();
+  const hold = (row, where) => { const key = row.area + '|' + where; if (seen.has(key)) return; seen.add(key); let h = held.find(x => x.area === row.area); if (!h) { h = { area: row.area, why: row.why, where: [] }; held.push(h); } if (h.where.length < 12) h.where.push(where); };
+  const ranges = new Map();
+  const rangesAt = (side, p) => { const k = side + ':' + p; if (!ranges.has(k)) { const t = read(side, p); ranges.set(k, t === null ? [] : rangesOf(t, p)); } return ranges.get(k); };
+  // The names (functions, constants, routes) a file's change falls in, on either side.
+  const namesTouched = new Map();
+  const touched = f => {
+    if (namesTouched.has(f.path)) return namesTouched.get(f.path);
+    const out = new Set();
+    if (f.status === 'D') for (const r of rangesAt('base', f.old)) out.add(r.name);
+    else if (f.status === 'A') for (const r of rangesAt('head', f.path)) out.add(r.name);
+    else for (const h of f.hunks) {
+      for (let i = 0; i < h.removed.length; i++) { const n = nameAt(rangesAt('base', f.old), h.oldStart + i); if (n) out.add(n); }
+      for (let i = 0; i < h.added.length; i++) { const n = nameAt(rangesAt('head', f.path), h.newStart + i); if (n) out.add(n); }
+    }
+    namesTouched.set(f.path, out);
+    return out;
+  };
+  const textLines = (side, p) => { const t = read(side, p); if (t === null) return []; const l = t.split('\n'); if (l[l.length - 1] === '') l.pop(); return l; };
+  const lineHit = (f, rule) => {
+    const re = new RegExp(rule.pattern, 'i'), near = rule.near || 0;
+    for (const h of f.hunks) {
+      const sides = [['head', f.path, h.newStart, h.added], ...(rule.side === 'added' ? [] : [['base', f.old, h.oldStart, h.removed]])];
+      for (const [side, p, start, lines] of sides) {
+        if (!lines.length) continue;
+        if (lines.some(l => re.test(l))) return true;
+        if (near) { const all = textLines(side, p); for (let i = Math.max(0, start - 1 - near); i < Math.min(all.length, start - 1 + lines.length + near); i++) if (re.test(all[i])) return true; }
+      }
+    }
+    return false;
+  };
+  for (const row of cfg.hold || []) {
+    const fileList = (row.files || []).flatMap(x => x === '@allow' ? CFG.allow : [x]);
+    for (const f of files) {
+      const paths = [...new Set([f.path, f.old])];
+      if (fileList.length && paths.some(p => inPaths(p, fileList))) hold(row, `\`${f.path}\`${f.status === 'D' ? ' (deleted)' : f.status === 'A' ? ' (new)' : ''}`);
+      if (row.deleted && (f.status === 'D' || f.status === 'R') && inPaths(f.old, row.deleted)) hold(row, `\`${f.old}\` ${f.status === 'D' ? 'deleted' : 'renamed'}`);
+      for (const [file, names] of Object.entries(row.functions || {})) {
+        if (!paths.includes(file)) continue;
+        for (const n of touched(f)) if (nameHit(n, names)) hold(row, `\`${n}\` in \`${file}\``);
+      }
+      for (const rule of row.lines || []) if (paths.some(p => inPaths(p, rule.files || ['*'])) && lineHit(f, rule)) hold(row, `a changed line in \`${f.path}\``);
+    }
+    if (row.check === 'tests') {
+      for (const f of files) {
+        if (!f.old.startsWith('tests/cases/') && !f.path.startsWith('tests/cases/')) continue;
+        if (f.status === 'D') hold(row, `\`${f.old}\` deleted`);
+        else if (f.status === 'R') hold(row, `\`${f.old}\` renamed to \`${f.path}\``);
+        else if (f.status !== 'A' && !cfg.review) hold(row, `\`${f.path}\` changed`);
+      }
+    }
+    if (row.check === 'settings') {
+      const f = files.find(x => x.path === 'site.config.json' || x.old === 'site.config.json');
+      if (f) {
+        const a = parse(read('base', 'site.config.json')), b = f.status === 'D' ? null : parse(read('head', 'site.config.json'));
+        if (b === undefined || (b === null && f.status !== 'A')) hold(row, '`site.config.json` can’t be read as JSON, or was removed');
+        else for (const w of settingsChanged(a || {}, b || {})) hold(row, `\`${w.replace(/ (changed|removed)$/, '')}\` ${w.endsWith('removed') ? 'removed' : 'changed'}`);
+      }
+    }
+    if (row.check === 'switches') {
+      const f = files.find(x => x.path === 'data/switches.json' || x.old === 'data/switches.json');
+      if (f) {
+        const a = parse(read('base', 'data/switches.json')) || {}, b = f.status === 'D' ? null : parse(read('head', 'data/switches.json'));
+        if (!isObj(b)) hold(row, '`data/switches.json` can’t be read as JSON, or was removed');
+        else {
+          for (const k of Object.keys(a)) if (k !== 'about' && !(k in b)) hold(row, `the switch \`${k}\` taken out`);
+          for (const k of Object.keys(b)) {
+            if (k === 'about') continue;
+            if (!(k in a)) { if (!isOffValue(b[k])) hold(row, `the new switch \`${k}\` is added on (${JSON.stringify(b[k])}); add it off`); }
+            else if (!same(a[k], b[k])) hold(row, `the switch \`${k}\` changed from ${JSON.stringify(a[k])} to ${JSON.stringify(b[k])}`);
+          }
+        }
+      }
+    }
+    if (row.check === 'instructions') {
+      for (const f of files) {
+        if (f.path.startsWith('docs/runs/')) continue;
+        for (const h of f.hunks) for (const l of h.added) { const w = hidden(l); if (w) { hold(row, `\`${f.path}\`: “${w.slice(0, 60)}”`); break; } }
+      }
+    }
+  }
+  if (conflict) held.push({ area: 'It no longer merges cleanly', why: 'It conflicts with main, so it can’t be checked or merged as it stands. A session brings it up to date.', where: [] });
+  if (tests === 'failed') held.push({ area: 'Its tests', why: 'The build or a test failed on its test merge with main. The session that wrote it fixes it, or Josh approves it anyway.', where: [] });
+  // What it touches, by area: the files, and in the two big files the functions and routes.
+  const areas = new Map();
+  let added = 0, removed = 0;
+  for (const f of files) {
+    const a = codeArea(f.path);
+    if (!areas.has(a)) areas.set(a, { area: a, files: [], names: [] });
+    const x = areas.get(a);
+    x.files.push(f.status === 'A' ? `${f.path} (new)` : f.status === 'D' ? `${f.path} (deleted)` : f.status === 'R' ? `${f.old} → ${f.path}` : f.path);
+    if (f.path === 'build.mjs' || f.path === 'src/server/groups-api.php') for (const n of touched(f)) if (n !== '(top of the file)' && !x.names.includes(n)) x.names.push(n);
+    for (const h of f.hunks) { added += h.added.length; removed += h.removed.length; }
+  }
+  const verdict = held.length ? 'held' : 'publish';
+  return { kind: 'code', branch, title, step: stepOf(title), today: TODAY, verdict, tests, conflict, held, areas: [...areas.values()], counts: { files: files.length, added, removed, held: held.length } };
+}
+
+// The gate's comment on a code pull request, in plain words. The hidden line carries what the hourly merge and the
+// Needs-you page read: the verdict, the commit it checked, the tests' result and the mode it was judged in.
+export function codeComment(v, { mode = 'off', head = '', base = '' } = {}) {
+  const meta = { kind: 'code', verdict: v.verdict, mode, head, base, tests: v.tests, branch: v.branch, step: v.step, today: v.today, changes: v.counts.files, files: v.counts.files, added: v.counts.added, removed: v.counts.removed, listings: 0, publish: 0, held: v.counts.held, whole: 0 };
+  const out = [`<!-- ${MARK} ${JSON.stringify(meta)} -->`];
+  out.push(`### Autopilot gate: ${v.verdict === 'held' ? `code, held for Josh (${plural(v.held.length, 'reason')})` : 'code, nothing on the hold list.'}`);
+  out.push(mode === 'on'
+    ? (v.verdict === 'held' ? '_Code merges by itself is on, but this waits for Josh on Needs you._'
+      : v.tests === 'passed' ? '_Code merges by itself is on: this merges at the next hourly merge, by itself, after its test merge with main is built and tested once more._'
+        : '_Code merges by itself is on, but the tests haven’t passed on this commit, so it isn’t merged. It is checked again when the pull request changes._')
+    : '_Code merges by itself is off: the gate only says what it would do. Josh merges by hand, as before._');
+  if (v.held.length) {
+    out.push('', '**Held, and why**');
+    for (const h of v.held) out.push(`- **${h.area}**${h.where.length ? ': ' + h.where.join('; ') : ''}. ${h.why}`);
+  }
+  out.push('', '**What it touches**');
+  for (const a of v.areas) {
+    const files = a.files.length > 6 ? `${a.files.slice(0, 6).map(f => `\`${f}\``).join(', ')} and ${a.files.length - 6} more` : a.files.map(f => `\`${f}\``).join(', ');
+    out.push(`- ${a.area}: ${files}${a.names.length ? `. In it: ${a.names.slice(0, 14).map(n => `\`${n}\``).join(', ')}${a.names.length > 14 ? ` and ${a.names.length - 14} more` : ''}` : ''}`);
+  }
+  if (!v.areas.length) out.push('- Nothing: the pull request changes no file.');
+  const checks = [`tests ${v.tests === 'passed' ? '✓' : v.tests === 'failed' ? '✗' : 'not run here'} (its own code and tests, on its test merge with main)`, `${plural(v.counts.files, 'file')}, +${v.counts.added} −${v.counts.removed}`];
+  out.push('', `<sub>Checks: ${checks.join(' · ')}. Commit ${head ? head.slice(0, 7) : 'working tree'}, ${v.today}. Rules: docs/listings.md, “Code pull requests”; the hold list is \`code\` in scripts/gate.config.json.</sub>`);
+  return out.join('\n') + '\n';
+}
+function printCode(v, mode) {
+  console.log(`\nThe gate, on the code branch ${v.branch}: ${v.verdict === 'held' ? `held for Josh (${plural(v.held.length, 'reason')}).` : 'nothing on the hold list.'}`);
+  for (const h of v.held) console.log(`  HELD ${h.area}${h.where.length ? ': ' + h.where.join('; ').replace(/`/g, '') : ''}\n      ${h.why}`);
+  for (const a of v.areas) console.log(`  touches ${a.area}: ${a.files.length} file(s)${a.names.length ? ` (${a.names.slice(0, 10).join(', ')}${a.names.length > 10 ? ', …' : ''})` : ''}`);
+  console.log(`  ${plural(v.counts.files, 'file')}, +${v.counts.added} −${v.counts.removed}.`);
+  console.log(v.verdict === 'held'
+    ? '\nIt will wait for Josh on Needs you. Say so at the top of the pull request and in your last message, with the reasons above, and why the step needs them.'
+    : mode === 'on'
+      ? '\nIt will go by itself: once its tests pass on GitHub, the hourly merge takes it (one code pull request an hour). Say so in the pull request and in your last message.'
+      : '\nNothing is held, but “Code merges by itself” is off on main, so Josh merges it by hand. Say so in the pull request and in your last message.');
+}
+
 // ---------------------------------------------------------------- GitHub
 async function gh(method, p, body) {
   for (let i = 1; ; i++) {
@@ -965,8 +1200,9 @@ export function copyMain(dir) {
 
 async function prStage(n, dir) {
   const m = mode();
-  if (m === 'off') { console.log('Autopilot is off (data/autopilot.json): nothing to do.'); output('skip', 'true'); return; }
   let pr = await ghOk('GET', `/repos/${REPO}/pulls/${n}`);
+  if (pr && pr.head && !isRunBranch(pr.head.ref)) return codeStage(n, pr, dir);
+  if (m === 'off') { console.log('Autopilot is off (data/autopilot.json): nothing to do.'); output('skip', 'true'); return; }
   const why = eligible(pr);
   if (why) { console.log(`Pull request #${n} is left alone: ${why}.`); output('skip', 'true'); return; }
   for (let i = 0; i < 12 && pr.mergeable === null; i++) { await new Promise(r => setTimeout(r, 5000)); pr = await ghOk('GET', `/repos/${REPO}/pulls/${n}`); }
@@ -987,9 +1223,59 @@ async function prStage(n, dir) {
   output('skip', 'false'); output('head', state.head);
 }
 
+// A code pull request's stage (step W1): GitHub's whole test merge, its own code and tests, for the read-only job to
+// build and test. Nothing in this step runs it. The judge reads the change from the same git objects.
+async function codeStage(n, pr, dir) {
+  const why = eligibleCode(pr);
+  if (why) { console.log(`Pull request #${n} is left alone: ${why}.`); output('skip', 'true'); return; }
+  for (let i = 0; i < 12 && pr.mergeable === null; i++) { await new Promise(r => setTimeout(r, 5000)); pr = await ghOk('GET', `/repos/${REPO}/pulls/${n}`); }
+  const state = { kind: 'code', pr: n, branch: pr.head.ref, title: String(pr.title || '').slice(0, 200), head: pr.head.sha, mode: codeMode(), conflict: pr.mergeable === false };
+  fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  if (state.conflict) copyMain(dir);   // nothing to build of its own: main's, so the job still runs and the judge says why
+  else {
+    git(['fetch', '--no-tags', '--depth=2', 'origin', `+refs/pull/${n}/merge:refs/gate/merge`]);
+    const [merge, base, head] = git(['rev-list', '--parents', '-n', '1', 'refs/gate/merge']).trim().split(/\s+/);
+    if (head !== pr.head.sha) throw new Error(`GitHub's test merge is for ${head}, not the pull request's head ${pr.head.sha}; run again in a minute.`);
+    Object.assign(state, { merge, base });
+    const tar = execFileSync('git', ['archive', '--format=tar', merge], { cwd: ROOT, maxBuffer: 1024e6 });
+    execFileSync('tar', ['-x', '-C', dir], { input: tar, maxBuffer: 1024e6 });
+  }
+  fs.rmSync(path.join(dir, 'tests/.scratch'), { recursive: true, force: true });
+  git(['init', '-q'], dir); git(['add', '-A'], dir);   // the tests list the files a repository tracks
+  fs.writeFileSync(path.join(dir, '.gate-state.json'), JSON.stringify(state, null, 1));
+  console.log(`Staged code pull request #${n} (${state.branch} at ${state.head.slice(0, 7)}) in ${dir}${state.conflict ? ': it conflicts with main' : ''}.`);
+  output('skip', 'false'); output('head', state.head); output('kind', 'code');
+}
+async function codeJudge(n, dir, state, tests, post) {
+  let v;
+  if (state.conflict) v = judgeCode({ files: [], read: () => null }, { tests, conflict: true, branch: state.branch, title: state.title });
+  else v = judgeCode(codeChanges(state.base, state.merge), { tests, branch: state.branch, title: state.title });
+  const body = codeComment(v, { mode: state.mode, head: state.head, base: state.base });
+  fs.writeFileSync(path.join(dir, 'verdict.json'), JSON.stringify({ ...v, head: state.head, base: state.base, mode: state.mode }, null, 1));
+  fs.writeFileSync(path.join(dir, 'comment.md'), body);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, body);
+  console.log(body);
+  if (!post) return v;
+  const comments = await ghOk('GET', `/repos/${REPO}/issues/${n}/comments?per_page=100`);
+  const mine = (comments || []).filter(c => (c.body || '').includes(`<!-- ${MARK} `)).pop();
+  if (mine) await ghOk('PATCH', `/repos/${REPO}/issues/comments/${mine.id}`, { body }); else await ghOk('POST', `/repos/${REPO}/issues/${n}/comments`, { body });
+  const off = async label => { const r = await gh('DELETE', `/repos/${REPO}/issues/${n}/labels/${label}`); if (!r.ok && r.status !== 404) throw new Error(`could not take the label ${label} off: ${r.status}`); };
+  // With the mode off, the comment is all: no label. On, held is needs-josh (the site tells the owner once, from its
+  // hourly job), and nothing held with the tests passed is autopilot-ready for the hourly merge.
+  if (state.mode !== 'on') { await off(READY); await off('needs-josh'); return v; }
+  if (v.verdict === 'held') { await ghOk('POST', `/repos/${REPO}/issues/${n}/labels`, { labels: ['needs-josh'] }); await off(READY); }
+  else {
+    await off('needs-josh');
+    if (tests === 'passed') { await ghOk('POST', `/repos/${REPO}/issues/${n}/labels`, { labels: [READY] }); console.log(`#${n} at ${state.head.slice(0, 7)} is ready: the hourly merge takes it, by itself.`); }
+    else await off(READY);
+  }
+  return v;
+}
+
 async function prJudge(n, dir, tests, post, buildCheck = true, testedHead = '') {
   const state = JSON.parse(fs.readFileSync(path.join(dir, '.gate-state.json'), 'utf8'));
   if (testedHead && testedHead !== state.head) { console.log(`The tests ran on ${testedHead.slice(0, 7)}, not ${state.head.slice(0, 7)}: counted as not run.`); tests = 'skipped'; }
+  if (state.kind === 'code') return codeJudge(n, dir, state, tests, post);
   let v;
   if (state.conflict) v = finish({ whole: ['It conflicts with main, so it can’t be checked or merged as it stands. The next run brings it up to date.'], notes: [], items: new Map(), tests, branch: state.branch });
   else v = await judge({ before: filesAt(state.base), after: Object.fromEntries(CFG.allow.map(f => [f, fs.existsSync(path.join(dir, f)) ? parse(fs.readFileSync(path.join(dir, f), 'utf8')) : null])), changed: state.changed, evidenceText: gitShow(state.merge, CFG.evidenceDir + state.branch + '.json'), branch: state.branch, tests, buildCheck, mainReading: parse(gitShow(state.base, 'data/reading.json')) });
@@ -1019,6 +1305,13 @@ async function local() {
   const base = opt('base') || 'origin/main';
   const mb = git(['merge-base', base, 'HEAD']).trim();
   const branch = opt('branch') || git(['rev-parse', '--abbrev-ref', 'HEAD']).trim();
+  if (!isRunBranch(branch)) {   // a code branch (step W1): the hold list on what it changes, working tree included
+    const cm = codeMode(gitShow(base, 'data/autopilot.json'));
+    const title = opt('title') || '';
+    const v = judgeCode(codeChanges(mb, null), { branch, title });
+    if (flag('json')) console.log(JSON.stringify({ ...v, mode: cm }, null, 1)); else printCode(v, cm);
+    process.exit(v.verdict === 'held' ? 1 : 0);
+  }
   const changed = [...new Set([...git(['diff', '--name-only', mb]).split('\n'), ...git(['ls-files', '--others', '--exclude-standard']).split('\n')].filter(Boolean))];
   const after = Object.fromEntries(CFG.allow.map(f => [f, fs.existsSync(path.join(ROOT, f)) ? parse(fs.readFileSync(path.join(ROOT, f), 'utf8')) : null]));
   const evFile = path.join(ROOT, CFG.evidenceDir, branch + '.json');
@@ -1257,6 +1550,7 @@ async function report() {
 
 export const _reset = () => { pages.clear(); ages.clear(); asked.clear(); toldAsked.clear(); };
 export { windowWith, onTemplate, readEvidence, gh, ghOk, eligible, toldLines, CFG, MARK, READY, REPO, TODAY };
+export const CODE_CFG = CODE;
 
 // ---------------------------------------------------------------- start
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -1266,7 +1560,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     else if (opt('pr') && opt('judge')) { await prJudge(+opt('pr'), path.resolve(opt('judge')), opt('tests') || 'skipped', flag('post'), !flag('no-build'), opt('tested-head') || ''); }
     else if (opt('replay')) await replay(+opt('replay'));
     else if (flag('report')) await report();
-    else { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(0, 27).join('\n')); process.exit(2); }
+    else { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(0, 34).join('\n')); process.exit(2); }
     process.exit(0);
   } catch (e) { console.error('The gate stopped: ' + (e && e.stack || e)); process.exit(2); }
 }

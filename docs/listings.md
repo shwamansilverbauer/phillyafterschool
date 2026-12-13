@@ -477,13 +477,15 @@ and new values filled in, for the run to add the source, quote and how.
 
 ### What the gate checks
 
-`.github/workflows/autopilot.yml` runs on every pull request whose branch starts with `queue-`, `new-schools-`,
-`weekly-`, `monthly-check-` or `manager-edit-` (`branches` in `scripts/gate.config.json`), from this repository (never a
-fork) and from the account the runs use. Anything else is left alone, so a code pull request is never named with one of
-those starts: the gate would take it for a run's and comment. What starts it is `.github/workflows/gate-kick.yml`: on
-each such pull request being opened or pushed to, it asks for one run of `autopilot.yml` on `main` with the pull
-request's number (the same as Actions > Autopilot gate > Run workflow, "Check this pull request again"), and does
-nothing else. It used to start from `pull_request_target`, which GitHub blocks by default in public repositories since
+`.github/workflows/autopilot.yml` runs these data checks on every pull request whose branch starts with `queue-`,
+`new-schools-`, `camps-`, `weekly-`, `monthly-check-` or `manager-edit-` (`branches` in `scripts/gate.config.json`), from
+this repository (never a fork) and from the account the runs use. Since step W1 every other pull request from a branch
+in this repository, by that same account (the owner's), is a code pull request, and the gate judges it its own way
+(below, "Code pull requests"). A fork's, or one by anyone else, is left alone and waits for Josh on GitHub. So a code
+pull request is never named with one of the runs' starts: the gate would take it for a run's. What starts it is
+`.github/workflows/gate-kick.yml`: on each pull request from this repository being opened or pushed to, it asks for one
+run of `autopilot.yml` on `main` with the pull request's number (the same as Actions > Autopilot gate > Run workflow,
+"Check this pull request again"), and does nothing else. It used to start from `pull_request_target`, which GitHub blocks by default in public repositories since
 December 2, 2026; between then and the fix, run pull requests got no verdict. It runs the workflow file and the gate as they are on `main`: GitHub's test merge of the pull request is
 fetched as git objects and only the allowlisted data files are copied out of it, next to `main`'s code. Nothing else
 from the pull request is run. Then `scripts/gate.mjs`:
@@ -572,13 +574,96 @@ hand: Actions > Autopilot gate > Run workflow, with "merge" set to `yes`). Only 
    are sent to the gate again, so the ones opened before the switch was turned on can be ready by the next hour.
 
 The judge job no longer needs write access to the repository's contents; only the merge job has it. With the switch
-at `shadow` or `off` the hourly merge does nothing. Tests: `tests/cases/08-autopilot-merge.mjs`.
+at `shadow` or `off` the hourly merge does nothing for the runs. Tests: `tests/cases/08-autopilot-merge.mjs`.
+
+**Code goes first, alone** (step W1). With "Code merges by itself" on, an hour that finds a code pull request ready takes
+that one and nothing else, and the runs' batch waits for the next hour. See "Code pull requests", next.
+
+### Code pull requests
+
+Planned as step W1 of the master plan, Dec 13, 2026, when Josh said he isn't reading the pull requests and doesn't want
+to be a bottleneck. A code pull request merges by itself unless it touches the hold list; then it waits for him on
+Needs you. Merging isn't launching: a feature still arrives with its switch off.
+
+**Which pull requests.** Every one into `main` from a branch in this repository that isn't a run's or a manager's edit
+(`isRunBranch()` and `eligibleCode()` in `scripts/gate.mjs`), opened by one of `authors` in `scripts/gate.config.json`
+(the owner's account, which the sessions push with): a step's, a fix's, and work from a side chat alike. A fork's, or
+one by anyone else (a bot, say), is left alone: nothing comments, nothing labels it, and it waits for Josh on GitHub.
+
+**What the gate does with one.**
+
+1. **The test.** `gate-kick.yml` starts `autopilot.yml` on `main` for it, as for a run's. Its read-only job lays out
+   GitHub's test merge of the pull request with `main`, whole (`git archive`, `codeStage()`), and runs `node build.mjs`
+   and `node tests/run.mjs` there: the pull request's own code and its own tests. That step runs with no token that can
+   write, and without the step's output files (`env -u GITHUB_OUTPUT …`), so only the workflow's own shell records
+   whether it passed.
+2. **The judge.** A second job, on `main`'s code, reads what the pull request changes as git objects
+   (`codeChanges()`: each file's status and each changed line), and never runs any of it. It maps the changed lines of a
+   file to its functions, constants and routes with `rangesOf()` in `scripts/code-map.mjs` (the same declarations the
+   code map lists, plus top-level constants and the API's routes), and applies the hold list (`judgeCode()`).
+3. **The comment.** One comment, replaced when the pull request changes, in plain words: what it touches by area (and,
+   in `build.mjs` and the accounts API, by function and route), what on the hold list holds it and why, or that nothing
+   does; the tests' result; and the commit it checked. Its hidden line carries `"kind": "code"`, the verdict, the mode,
+   the commit, the tests, the step (from a title starting "Step X:"), the files and the lines added and removed.
+4. **The labels,** by `"code"` in `data/autopilot.json` ("Code merges by itself"). `off`: the comment and nothing more,
+   so Josh sees what it would have done (there is no separate shadow period). `on`: nothing held and the tests passed,
+   `autopilot-ready`; anything held, or a failed test, `needs-josh`. The site's hourly job tells the owners once for
+   each held one (`code_watch()`, one notification on the phone).
+
+**The hold list** (`code.hold` in `scripts/gate.config.json`; the whole list is in step W1's pull request). If in doubt,
+hold: a list is a net, and what a change means is the review run's job (step W2).
+
+| Row | Holds a code pull request that |
+|---|---|
+| The rules and the checks | Changes `CLAUDE.md`, anything under `.github/`, `scripts/gate.mjs`, `scripts/gate.config.json`, `scripts/merger.mjs`, `scripts/code-map.mjs`, `tests/run.mjs` or `tests/lib/harness.mjs` (the stand-in server). A change must not loosen the checks that judge it |
+| A test | Deletes or renames a file in `tests/cases/`, or, until the review run is on (`code.review`, step W2), changes one that exists. A new test is fine |
+| A setting in `site.config.json` | Changes or removes a setting that exists, at any depth (`admins`, prices, payment links, the mail settings, `termsUpdated`, `privacyUpdated`). Adding a new one is fine |
+| A switch | Adds a switch to `data/switches.json` that isn't off (`false`, `"off"` or an empty list), changes or takes out one that exists, or touches `data/autopilot.json` at all |
+| Data the runs or the edit pages write | Changes a file on the data gate's allowlist, `data/copy.json` or anything under `evidence/` |
+| Money | Changes a `stripe_`, `premium_` or `sponsor_` function, `is_premium`, `claim_holders`, or the routes `POST stripe_hook`, `POST premium_free`, `POST premium_ask` and `GET sponsored` in the accounts API; or a line that names `stripe/hook.php` or writes to the `premium` or `sponsored` tables |
+| Who gets in | Changes the sign-in, sessions and claims-by-domain functions and routes in the accounts API (`need_user`, `is_admin`, `sign_in`, `POST login_start` and the rest), `editAuthPhp` and the `edit_*` functions it writes (`edit_admin`, `edit_can`, `edit_signed_in` and the rest), `ADMINS`, `GATED`, the `TEAM_*` tables, or `src/server/edit-people.php` |
+| What is kept about a child | Changes `seal`, `unseal`, `seal_key`, `seal_existing` or `SEALED`, anything under `analytics/`, a line within 12 of one that talks to Klaviyo in the pages' scripts, or a line in `build.mjs` that names Klaviyo |
+| The privacy page and the terms | Changes `privacyPage` or `termsPage` |
+| Mail and notifications that already go out | Changes `send_mail`, `push_send`, `push_to_user`, `owner_push` or `push_due`, the site's mailer (`MAILER_ON`, `MAILER_OFF`, `mailerPhp`), `scripts/send-alerts.mjs`, anything under `email/`, or `mail/Code.gs`. A new email behind a switch that is off isn't held |
+| Deleting | Deletes or renames a file under `data/`, or adds a line that drops or renames a table, column or index |
+| Text that addresses an AI | Adds a line, anywhere but the runs' own prompts in `docs/runs/`, that matches the hidden-instruction patterns (`hiddenInstructions`). Josh pastes the runs' prompts into their tasks himself |
+| (no row) | It no longer merges cleanly into `main`, or its build or a test failed on its test merge: held with that reason, for a session to fix |
+
+**The hourly merge** (`scripts/merger.mjs`, with `"code": "on"`). Once an hour, before the runs' batch, it takes the
+oldest code pull request labeled ready whose gate comment is a clean, tested code verdict on the commit it is at now
+(`pickCode()`), and only that one. Its test merge with that hour's `main` is laid out whole and built and tested once
+more in the read-only job; then it is squash-merged at the commit the gate checked, keeping its title ("Step M2: …
+(#123)"), and `publish.yml` is started, which builds and tests a third time before anything is live. A failed build or
+test labels it `needs-josh` with the reason in the gate's comment; one that no longer merges cleanly is held for a
+session to bring up to date; one that moved loses its label and the gate looks again. A pull request whose title names a
+step in `code.emailSteps` (M2, P8, B3, C3, C4, C5: they change what parents are emailed) isn't taken on a day, in New
+York, that another of them merged: it waits for the next day, whatever its label. Code pull requests judged while the
+mode was off go back to the gate, five an hour, once it is on.
+
+**What Josh sees and does.** On Needs you, "Code waiting for you" (for owners: `publish-code`) and the switch "Code
+merges by itself" (for `switches`); on the log, code merges with Undo; in the morning summary, one line; on his phone,
+one notification for each held one. See "The Needs-you page, the log, Undo and the switch" and "The morning summary" in
+`docs/emails.md`.
+
+**What a session does.** It never merges and never approves a pull request. Before it ends it runs
+`node scripts/gate.mjs --local --title "Step X: …"` on its branch (the hold list on its working tree, uncommitted
+changes included; exit code 1 when anything is held) and says, at the top of the pull request and in its last message,
+whether it will go by itself or wait for Josh, and why. A pull request that has to touch the hold list says so at its
+top, with why the step needs it. Nobody splits or reshapes a change to get round the list.
+
+**Turning it off.** "Code merges by itself" off, on Needs you: every code pull request then waits for Josh, and the gate
+only comments.
+
+**Tuning,** as for the data gate: after a month, a row that held ten pull requests Josh approved every time gets
+loosened, and a merged change he undid becomes a new row and a new test. Tests: `tests/cases/52-gate-code.mjs`,
+`53-merge-code.mjs` and `54-api-code-needs.mjs`.
 
 ### What waits for Josh
 
 The working definition of "suspicious". Anything that matches a row is held, with the row's reason in the comment.
 Everything else publishes. The rows marked *later* need the private queue, the mailbox or the accounts database, and
-arrive with those phases.
+arrive with those phases. These rows are for the runs' data; a code pull request has its own list (the last row, and
+"Code pull requests" above).
 
 | Area | Held when |
 |---|---|
@@ -613,6 +698,7 @@ arrive with those phases.
 | Mail from people | Text that addresses an AI or asks to skip a rule, legal words (lawyer, subpoena, takedown), a safety complaint, a request for someone's data, a refund or payment dispute, a school district or City address, the press, or a sponsor or partner inquiry (the last, legal and safety also push to Josh's phone at once). Checked by the host when the email comes in, before any run sees it (`mail_hold_reason()` in `src/server/mail.php`) |
 | The sender | More than three items from one sender in a day, an item that runs down another program, or an update to one program sent from another program's email domain: the queue run answers these `held` (its prompt, `docs/runs/queue-run.md`), so they wait for Josh with no pull request |
 | Payments | *Later* (Phase 7) |
+| Code (step W1) | A code pull request touches a row of its hold list (`code.hold`: the rules and the checks, a test, a setting, a switch, data, money, who gets in, what is kept about a child, the privacy page and the terms, mail that already goes out, deleting, text that addresses an AI), its build or a test failed, or it no longer merges cleanly. With "Code merges by itself" off, every code pull request |
 
 **Where the numbers live.** The data thresholds and the templates are starting values in `scripts/gate.config.json`.
 Sender and spam thresholds will live in a private file on the host, because the repository is public.
@@ -647,10 +733,22 @@ and shows each person only the blocks their permissions cover (`needs_for()` in 
 count, and the admin home's, are of those blocks only. Claims, photos, words, premium sign-ups, payments that match
 no listing and held queue items: `decide`. Run pull requests, reviews, the shadow report and the spot-check: `decide` or `publish`. Approve, Decline,
 Undo and publishing a review: `publish`; declining a review: `decide`. Mail for you: `mail` (anyone else sees how many
-emails wait). The switch: `switches`. Each button checks its permission on the server, whatever the page showed. Until
-step A5 only an owner has `publish`, `mail` or `switches`; the Editor preset has `decide`, which is what an editor
-could do before.
+emails wait). The switch, and "Code merges by itself": `switches`. Code waiting for you, with its Approve and Decline,
+and Undo on a code merge: `publish-code`, which only an owner has (step W1). Each button checks its permission on the
+server, whatever the page showed. Until step A5 only an owner has `publish`, `mail` or `switches`; the Editor preset has
+`decide`, which is what an editor could do before.
 
+- **Code waiting for you** (step W1), for owners: every open code pull request, the held ones first, then oldest first.
+  Each shows its title, its branch, how much it changes (files, lines added and removed, from the gate's comment), where
+  it stands ("Held for you" with the gate's reasons; "Going by itself at the next hourly merge"; "Its tests haven't
+  passed on this commit yet"; or, while code doesn't merge by itself, that it waits for the Approve), the gate's comment,
+  and **Open on GitHub**. **Approve** squash-merges the exact commit shown, keeping its title, with the key, so GitHub
+  starts `publish.yml` by itself: any open one, held or not, without waiting for the review or the hour (Josh in a
+  hurry). It is refused when the pull request moved since the page was opened, when the gate's own comment doesn't say
+  its tests passed on that commit, or when it conflicts with `main`. GitHub refuses a change to `.github/` merged with a
+  key that lacks the Workflows permission: such a one is merged on GitHub. **Decline** closes it unmerged. The count
+  at the top includes the code pull requests waiting for Josh: held ones while code merges by itself, every open one
+  while it doesn't.
 - **Run pull requests.** Open ones the gate held (the label `needs-josh`), and, while the switch is `shadow` or `off`,
   every open one, so they can be merged from a phone. Each shows the gate's reason in a sentence and its comment.
   Only a comment by the workflow's own account (`github-actions[bot]`) with the gate's mark counts: anyone can comment
@@ -690,12 +788,16 @@ could do before.
 - **The switch:** the mode, with a button for each of the other two. A button makes one commit to
   `data/autopilot.json` on main (its `about` line kept, `[skip ci]` in the message, since nothing on the site changes).
   Switching on before the shadow test is passed needs a box ticked. The gate reads the file from main and holds any
-  run's pull request that touches it.
+  run's pull request that touches it. Under it, **Code merges by itself** (step W1), off or on, with one button: the same
+  one commit to the same file, keeping the runs' mode and the `about` line (`ap_code_mode_set()`). Turning the runs'
+  mode keeps the code mode. Any pull request that touches the file is held.
 - **A failed publish** shows at the top, with the link to the run on GitHub.
 
 **The log,** `/edit/autopilot/` (`src/server/edit-autopilot.php`): every run pull request merged, newest first, by the
 autopilot or by hand, with what it changed from its evidence file at the merge (the listing, the value before and
-after, the quote and the page) and **Undo…**, which asks once more. Undo has GitHub make the revert itself (the GraphQL
+after, the quote and the page) and **Undo…**, which asks once more. Since step W1 code merges are on it too, marked
+"Code", by their titles, "by the hourly merge" or "by a person"; their Undo works the same way and needs
+`publish-code`. Undo has GitHub make the revert itself (the GraphQL
 `revertPullRequest`, the same as the Revert button on a pull request) and merges that with the key, so the site
 republishes in a few minutes. A revert that clashes with a later change is refused by GitHub and nothing changes: use
 the Revert button on GitHub, which shows the clash. An entry says when an email about the change may already have
@@ -705,5 +807,7 @@ notes and new schools, a morning send at 8 since the merge. The log opens with `
 
 **Where it's kept.** The pages look at GitHub at most every five minutes ("Look again" asks now): the runs' pull
 requests changed since the last look, the gate's comment on each, who merged it, and each merged one's evidence file,
-into `ap_prs` and `ap_changes` in the accounts database. Only provider quotes are in them, as in the evidence files.
+into `ap_prs` and `ap_changes` in the accounts database. Code pull requests are kept in `ap_prs` too, with `kind` set to
+`code`, the gate's hidden line as plain values (`gate_meta`) and when the owner was notified (`told`): three columns
+added on first open (step W1). Only provider quotes are in them, as in the evidence files.
 The morning summary (`docs/emails.md`, "The morning summary") reads the same tables.

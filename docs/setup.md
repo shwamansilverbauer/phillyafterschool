@@ -62,6 +62,15 @@ A research run's pull request also gets a comment from the autopilot gate (`.git
 "The autopilot gate"). While `data/autopilot.json` says `shadow`, the gate only comments and Josh merges by hand; once it
 says `on`, a run's pull request with nothing held merges itself and the gate starts step 2.
 
+**Code** (step W1; "Code pull requests" in `docs/listings.md`). Every other pull request from a branch in this repository
+by the owner's account gets the gate's comment too: its own code and tests built and tested on its test merge with
+`main`, what it touches, and whether anything on the hold list holds it for Josh. While `"code"` in
+`data/autopilot.json` is `off`, that comment is all, and Josh merges by hand (or with Approve on Needs you). Once it is
+`on`, one with nothing held and its tests passed is merged by the hourly merge, one an hour, after its test merge with
+that hour's `main` is built and tested once more; a held one waits for Josh on Needs you. A session never merges a pull
+request, and never approves one. Every code merge can be undone from `/edit/autopilot/`, which is safe because the
+database only grows.
+
 To put the site on a different host, run `node build.mjs` and upload the contents of `dist/`.
 
 ## Rebuilt every night
@@ -122,7 +131,8 @@ or Google, like any account). There is no shared password.
 | `numbers` | Open Site numbers |
 | `listings` | See every listing's state on Claims, Premium listings, Updates to approve and Families asking: claimed or not, since when, premium or not, what waits. No manager's name or address, and no buttons |
 | `decide` | Decide claims, photos, words, offers and queue items; decline a held review; give a listing to an account by hand; make one premium. Sees managers' names and addresses. Includes `listings` |
-| `publish`, `mail`, `switches`, `accounts` | Approving run pull requests, Undo and publishing a review; Mail for you; turning a switch and the autopilot's mode; looking up an account. **Not offered yet**: they come with a second step at sign-in (step A5). Until then only owners have them, and a row that lists one is ignored (`TEAM_OFFERED`) |
+| `publish`, `mail`, `switches`, `accounts` | Approving run pull requests, Undo and publishing a review; Mail for you; turning a switch, the autopilot's mode and "Code merges by itself"; looking up an account. **Not offered yet**: they come with a second step at sign-in (step A5). Until then only owners have them, and a row that lists one is ignored (`TEAM_OFFERED`) |
+| `publish-code` | Approve and Decline on a code pull request ("Code waiting for you" on Needs you), and Undo on a code merge (step W1). **Owners only**: it is marked `owners: true` in `TEAM_PERMS`, is never in `TEAM_OFFERED`, and People shows it as for owners. Who else may have it is Josh's call |
 
 An owner picks a **preset** when adding someone, then can tick or untick anything:
 
@@ -146,8 +156,8 @@ the menu all read it.
 | Premium listings, `/edit/premium/` | `listings`, to read | Turn premium off, the tile buttons and the "Who runs it" column: `decide`. Not built while premium is `off` |
 | Updates to approve, `/edit/updates/` | `listings`, to read | Every button, who sent each thing and the photos: `decide`; Push it live: `publish` |
 | The queue, `/edit/queue/` | `decide` | |
-| Needs you, `/edit/needs/` | `decide`, `publish` or `mail` | Claims, photos, words, premium and queue items, and declining a review: `decide`. Approve, Decline, Undo and publishing a review: `publish`. Mail: `mail` (anyone else sees a count). The autopilot's mode: `switches` |
-| What the autopilot merged, `/edit/autopilot/` | `decide` or `publish` | Undo: `publish` |
+| Needs you, `/edit/needs/` | `decide`, `publish` or `mail` | Claims, photos, words, premium and queue items, and declining a review: `decide`. Approve, Decline, Undo and publishing a review: `publish`. Mail: `mail` (anyone else sees a count). The autopilot's mode and "Code merges by itself": `switches`. Code waiting for you, with Approve and Decline: `publish-code` (owners) |
+| What the autopilot merged, `/edit/autopilot/` | `decide` or `publish` | Undo on a run's merge: `publish`. Undo on a code merge: `publish-code` (owners) |
 | Switches, `/edit/switches/` | Anyone on the team, to read | Turning one: `switches` |
 | People, `/edit/people/` | Owners | |
 

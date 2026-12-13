@@ -8,6 +8,9 @@
 //   node scripts/code-map.mjs --check   say whether it is current (exit 1 if not); writes nothing
 //
 // Plain Node, no packages. The output carries no date, so it only changes when the code does.
+//
+// The gate imports rangesOf() and nameAt() from here (step W1): the same declarations the map finds, used to say which
+// function, constant or route a changed line of a code pull request falls in, so the hold list can name functions.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,6 +19,42 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outAt = process.argv.indexOf('--out');   // --out <file>: write there instead (the tests use it)
 const OUT = outAt > 0 ? path.resolve(process.argv[outAt + 1]) : path.join(ROOT, 'docs', 'code-map.md');
+
+// ---------- ranges, for the gate ----------
+// Every top-level declaration in a file starts a range that runs to the line before the next one: in JavaScript a
+// function, a class, or a const, let or var; in PHP (a .php file, or the PHP that build.mjs writes from inside its
+// template strings, which starts at the left margin too) a function or a constant; and in the accounts API each route
+// ("  case 'POST name':") once the switch on the method and action has begun. The comment lines just above a
+// declaration belong to it. Lines before the first declaration are "(top of the file)".
+const DECL_JS = /^(?:export )?(?:async )?(?:function\*? ([A-Za-z_$][\w$]*)\s*\(|class ([A-Za-z_$][\w$]*)\b|(?:const|let|var) ([A-Za-z_$][\w$]*)\s*=)/;
+const DECL_PHP = /^(?:function ([A-Za-z_]\w*)\s*\(|const ([A-Za-z_]\w*)\s*=|define\('([A-Za-z_]\w*)')/;
+const ROUTE = /^ {2}case '(GET|POST) ([\w-]+)':/;
+const SWITCH_LINE = /^switch \(\$method \. ' ' \. \$action\)/;
+const COMMENT = /^\s*(\/\/|\/\*|\*|#)/;
+export function rangesOf(text, rel = '') {
+  const lines = String(text).split('\n');
+  if (lines[lines.length - 1] === '') lines.pop();
+  const php = /\.php$/.test(rel);
+  const starts = [];   // [name, line] (1-based), before leading comments are added
+  let inSwitch = false;
+  lines.forEach((line, i) => {
+    if (php && SWITCH_LINE.test(line)) { inSwitch = true; starts.push(['(the routes)', i + 1]); return; }
+    if (inSwitch) { const r = ROUTE.exec(line); if (r) starts.push([`${r[1]} ${r[2]}`, i + 1]); return; }
+    const m = (php ? DECL_PHP : DECL_JS).exec(line) || (php ? null : DECL_PHP.exec(line));
+    if (m) starts.push([m[1] || m[2] || m[3], i + 1]);
+  });
+  // The comment lines right above a declaration belong to it.
+  const begin = starts.map(([, at], k) => { let s = at; const floor = k ? starts[k - 1][1] + 1 : 1; while (s - 1 >= floor && COMMENT.test(lines[s - 2]) && lines[s - 2].trim() !== '') s--; return s; });
+  const out = [];
+  if (!starts.length || begin[0] > 1) out.push({ name: '(top of the file)', start: 1, end: starts.length ? begin[0] - 1 : lines.length });
+  starts.forEach(([name], k) => out.push({ name, start: begin[k], end: k + 1 < starts.length ? begin[k + 1] - 1 : lines.length }));
+  return out;
+}
+// The range a line falls in (1-based), or null past the end.
+export function nameAt(ranges, line) {
+  for (const r of ranges) if (line >= r.start && line <= r.end) return r.name;
+  return null;
+}
 
 // "// ---------- site copy ----------" opens a section; "// ----- this week at a school -----" a part of one.
 const BANNER = /^(\s*)\/\/ (-{3,}) (.+?)(?: -{3,})?\s*$/;
@@ -61,6 +100,9 @@ function sectionTable(secs) {
   return rows.join('\n');
 }
 
+// ---------- the map itself: only when this file is run, not when the gate imports it ----------
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) writeMap();
+function writeMap() {
 // ---------- build.mjs ----------
 const build = readLines('build.mjs');
 const buildSecs = sections(build, line => {
@@ -135,3 +177,4 @@ fs.writeFileSync(OUT, md);
 const fnCount = s => s.reduce((n, x) => n + x.fns.length, 0);
 console.log(`${before === md ? 'Unchanged' : 'Wrote'} ${path.relative(ROOT, OUT)}: build.mjs ${buildSecs.length} sections, ${fnCount(buildSecs)} functions; ` +
   `groups-api.php ${apiSecs.length} sections, ${fnCount(apiSecs)} functions, ${routeCount} routes.`);
+}

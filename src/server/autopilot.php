@@ -14,6 +14,11 @@
 // $ctx, given by the caller: db (the accounts database), gh (a function(method, path, body) that calls GitHub's API
 // with the key file and gives array(status, decoded answer)), repo ("owner/name" of the public repository), branches,
 // authors, allow and evidenceDir (from scripts/gate.config.json), site (the site's address).
+//
+// Code pull requests (step W1) are kept here too, with kind "code": every other pull request from a branch in this
+// repository by one of the authors. The gate's comment on one says what it touches and what on the hold list held
+// it; "code" in data/autopilot.json says whether one with nothing held merges by itself. Approve and Decline on them,
+// and Undo on a code merge, need publish-code, which only an owner has (the pages check it).
 const AP_MODES = array('off', 'shadow', 'on');
 const AP_SWITCH = 'data/autopilot.json';
 const AP_BOT = 'github-actions[bot]';   // who GitHub credits a merge or a comment by a workflow's own token to: the gate
@@ -34,10 +39,21 @@ function ap_meta_set(PDO $db, string $k, string $v): void {
 // undone: when that was merged. ap_changes: each changed value a merged run brought, from its evidence file (provider
 // quotes only), and when the owner said it looked right.
 function ap_schema(PDO $db): void {
+  static $done = array();
+  $id = spl_object_id($db);
+  if (isset($done[$id])) return;
   $db->exec("CREATE TABLE IF NOT EXISTS ap_prs (pr INTEGER PRIMARY KEY, branch TEXT NOT NULL, title TEXT NOT NULL DEFAULT '', author TEXT NOT NULL DEFAULT '', state TEXT NOT NULL DEFAULT 'open', head TEXT NOT NULL DEFAULT '', node TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL DEFAULT 0, updated TEXT NOT NULL DEFAULT '', closed INTEGER NOT NULL DEFAULT 0, merged INTEGER NOT NULL DEFAULT 0, merged_by TEXT NOT NULL DEFAULT '', merge_sha TEXT NOT NULL DEFAULT '', held INTEGER NOT NULL DEFAULT 0, seen TEXT NOT NULL DEFAULT '', gate TEXT NOT NULL DEFAULT '', gate_head TEXT NOT NULL DEFAULT '', gate_mode TEXT NOT NULL DEFAULT '', gate_body TEXT NOT NULL DEFAULT '', gate_at TEXT NOT NULL DEFAULT '', changes INTEGER NOT NULL DEFAULT 0, listings INTEGER NOT NULL DEFAULT 0, publish INTEGER NOT NULL DEFAULT 0, held_n INTEGER NOT NULL DEFAULT 0, evidence INTEGER NOT NULL DEFAULT 0, undo_pr INTEGER NOT NULL DEFAULT 0, undone INTEGER NOT NULL DEFAULT 0)");
   $db->exec("CREATE TABLE IF NOT EXISTS ap_changes (pr INTEGER NOT NULL, n INTEGER NOT NULL, item TEXT NOT NULL DEFAULT '', kind TEXT NOT NULL DEFAULT '', listing TEXT NOT NULL DEFAULT '', path TEXT NOT NULL DEFAULT '', old TEXT NOT NULL DEFAULT '', new TEXT NOT NULL DEFAULT '', source TEXT NOT NULL DEFAULT '', quote TEXT NOT NULL DEFAULT '', looked INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (pr, n))");
   $db->exec('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+  // Step W1: kind (run or code), told (the owner was notified that a held code pull request waits), gate_meta (the
+  // gate's hidden line as it was read: for code, the files, lines, step and mode). Added the way the API adds a column.
+  $cols = array();
+  foreach ($db->query('PRAGMA table_info(ap_prs)')->fetchAll(PDO::FETCH_ASSOC) as $c) $cols[(string) $c['name']] = true;
+  foreach (array('kind' => "TEXT NOT NULL DEFAULT 'run'", 'told' => 'INTEGER NOT NULL DEFAULT 0', 'gate_meta' => "TEXT NOT NULL DEFAULT ''") as $k => $type) if (!isset($cols[$k])) $db->exec('ALTER TABLE ap_prs ADD COLUMN ' . $k . ' ' . $type);
+  $done[$id] = true;
 }
+// The tables, made or brought up to date once a request, before anything reads them. False when the database won't.
+function ap_db(?PDO $db): bool { if ($db === null) return false; try { ap_schema($db); return true; } catch (Exception $e) { return false; } }
 function ap_time($iso): int { $t = is_string($iso) && $iso !== '' ? strtotime($iso) : false; return $t === false ? 0 : (int) $t; }
 function ap_cut($s, int $max): string { $s = trim((string) preg_replace('/\s+/u', ' ', (string) $s)); return function_exists('mb_substr') ? mb_substr($s, 0, $max, 'UTF-8') : substr($s, 0, $max); }
 function ap_run_branch(array $ctx, string $ref): bool { foreach ($ctx['branches'] as $b) if ($b !== '' && strpos($ref, (string) $b) === 0) return true; return false; }
@@ -46,6 +62,15 @@ function ap_is_run(array $ctx, $p): bool {
   if (!is_array($p) || !isset($p['number'], $p['head']['ref'], $p['base']['ref'])) return false;
   if ((string) $p['base']['ref'] !== 'main' || !ap_run_branch($ctx, (string) $p['head']['ref'])) return false;
   if ((isset($p['head']['repo']['full_name']) ? (string) $p['head']['repo']['full_name'] : '') !== $ctx['repo']) return false;   // a fork is never a run
+  $who = isset($p['user']['login']) ? (string) $p['user']['login'] : '';
+  return !$ctx['authors'] || in_array($who, $ctx['authors'], true);
+}
+// Whether it is a code pull request (step W1): the gate's eligibleCode(). Aimed at main, from a branch in this
+// repository that isn't a run's, by one of the authors. A fork's, or anyone else's, is neither: it waits on GitHub.
+function ap_is_code(array $ctx, $p): bool {
+  if (!is_array($p) || !isset($p['number'], $p['head']['ref'], $p['base']['ref'])) return false;
+  if ((string) $p['base']['ref'] !== 'main' || ap_run_branch($ctx, (string) $p['head']['ref'])) return false;
+  if ((isset($p['head']['repo']['full_name']) ? (string) $p['head']['repo']['full_name'] : '') !== $ctx['repo']) return false;
   $who = isset($p['user']['login']) ? (string) $p['user']['login'] : '';
   return !$ctx['authors'] || in_array($who, $ctx['authors'], true);
 }
@@ -67,7 +92,7 @@ function ap_gate_comment($comments): ?array {
 function ap_sync(array $ctx, bool $force = false): array {
   $db = $ctx['db'];
   if ($db === null || $ctx['repo'] === '') return array('state' => 'off');
-  try { ap_schema($db); } catch (Exception $e) { return array('state' => 'failed', 'why' => 'database'); }
+  if (!ap_db($db)) return array('state' => 'failed', 'why' => 'database');
   if (!$force && (int) ap_meta($db, 'ap_synced') > time() - AP_SYNC_EVERY) return array('state' => 'fresh');
   ap_meta_set($db, 'ap_synced', (string) time());
   $gh = $ctx['gh'];
@@ -80,12 +105,13 @@ function ap_sync(array $ctx, bool $force = false): array {
   ap_meta_set($db, 'ap_why', '');
   $known = array();
   foreach ($db->query('SELECT pr, seen, merged_by, evidence, state FROM ap_prs')->fetchAll(PDO::FETCH_ASSOC) as $r) $known[(int) $r['pr']] = $r;
-  $up = $db->prepare("INSERT INTO ap_prs (pr, branch, title, author, state, head, node, created, updated, closed, merged, merge_sha, held) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(pr) DO UPDATE SET branch = excluded.branch, title = excluded.title, author = excluded.author, state = excluded.state, head = excluded.head, node = excluded.node, updated = excluded.updated, closed = excluded.closed, merged = excluded.merged, merge_sha = excluded.merge_sha, held = excluded.held");
+  $up = $db->prepare("INSERT INTO ap_prs (pr, branch, title, author, state, head, node, created, updated, closed, merged, merge_sha, held, kind) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(pr) DO UPDATE SET branch = excluded.branch, title = excluded.title, author = excluded.author, state = excluded.state, head = excluded.head, node = excluded.node, updated = excluded.updated, closed = excluded.closed, merged = excluded.merged, merge_sha = excluded.merge_sha, held = excluded.held, kind = excluded.kind");
   $res = array('state' => 'synced', 'prs' => 0, 'comments' => 0, 'mergers' => 0, 'evidence' => 0);
   $budget = AP_DETAILS_A_SYNC;
   foreach ($list as $p) {
-    if (!ap_is_run($ctx, $p)) continue;
+    $kind = ap_is_run($ctx, $p) ? 'run' : (ap_is_code($ctx, $p) ? 'code' : '');
+    if ($kind === '') continue;
     $n = (int) $p['number'];
     $state = !empty($p['merged_at']) ? 'merged' : ((string) $p['state'] === 'closed' ? 'closed' : 'open');
     $held = 0;
@@ -93,7 +119,7 @@ function ap_sync(array $ctx, bool $force = false): array {
     $updated = isset($p['updated_at']) ? (string) $p['updated_at'] : '';
     $up->execute(array($n, (string) $p['head']['ref'], ap_cut(isset($p['title']) ? $p['title'] : '', 200), isset($p['user']['login']) ? (string) $p['user']['login'] : '', $state,
       isset($p['head']['sha']) ? (string) $p['head']['sha'] : '', isset($p['node_id']) ? (string) $p['node_id'] : '', ap_time(isset($p['created_at']) ? $p['created_at'] : ''), $updated,
-      ap_time(isset($p['closed_at']) ? $p['closed_at'] : ''), ap_time(isset($p['merged_at']) ? $p['merged_at'] : ''), isset($p['merge_commit_sha']) ? (string) $p['merge_commit_sha'] : '', $held));
+      ap_time(isset($p['closed_at']) ? $p['closed_at'] : ''), ap_time(isset($p['merged_at']) ? $p['merged_at'] : ''), isset($p['merge_commit_sha']) ? (string) $p['merge_commit_sha'] : '', $held, $kind));
     $res['prs']++;
     $was = isset($known[$n]) ? $known[$n] : null;
     // The gate's comment, when the pull request has changed since it was last read.
@@ -105,9 +131,9 @@ function ap_sync(array $ctx, bool $force = false): array {
         if ($g !== null) {
           $m = $g['meta'];
           $num = function ($k) use ($m) { return isset($m[$k]) && is_int($m[$k]) ? max(0, $m[$k]) : 0; };
-          $db->prepare('UPDATE ap_prs SET gate = ?, gate_head = ?, gate_mode = ?, gate_body = ?, gate_at = ?, changes = ?, listings = ?, publish = ?, held_n = ? WHERE pr = ?')
+          $db->prepare('UPDATE ap_prs SET gate = ?, gate_head = ?, gate_mode = ?, gate_body = ?, gate_at = ?, changes = ?, listings = ?, publish = ?, held_n = ?, gate_meta = ? WHERE pr = ?')
             ->execute(array(isset($m['verdict']) && in_array($m['verdict'], array('publish', 'held', 'nothing'), true) ? $m['verdict'] : '', isset($m['head']) && is_string($m['head']) ? substr($m['head'], 0, 40) : '',
-              isset($m['mode']) && in_array($m['mode'], AP_MODES, true) ? $m['mode'] : '', substr($g['body'], 0, 20000), $g['at'], $num('changes'), $num('listings'), $num('publish'), $num('held'), $n));
+              isset($m['mode']) && in_array($m['mode'], AP_MODES, true) ? $m['mode'] : '', substr($g['body'], 0, 20000), $g['at'], $num('changes'), $num('listings'), $num('publish'), $num('held'), ap_cut(json_encode(ap_meta_clean($m), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), 2000), $n));
         }
         $db->prepare('UPDATE ap_prs SET seen = ? WHERE pr = ?')->execute(array($updated, $n));
         $res['comments']++;
@@ -123,13 +149,22 @@ function ap_sync(array $ctx, bool $force = false): array {
         $res['mergers']++;
       }
     }
-    // What it changed, from its evidence file as merged. Read once.
-    if ($state === 'merged' && $budget > 0 && (!$was || (int) $was['evidence'] === 0)) {
+    // What it changed, from its evidence file as merged. Read once. A code pull request has none.
+    if ($state === 'merged' && $kind === 'code' && (!$was || (int) $was['evidence'] === 0)) $db->prepare('UPDATE ap_prs SET evidence = -1 WHERE pr = ?')->execute(array($n));
+    elseif ($state === 'merged' && $budget > 0 && (!$was || (int) $was['evidence'] === 0)) {
       $budget--;
       $res['evidence'] += ap_evidence($ctx, $n);
     }
   }
   return $res;
+}
+// The gate's hidden line, kept as plain values only: what the pages show of a code pull request (files, lines added and
+// removed, its step, the tests' result, the mode it was judged in, where it was held).
+function ap_meta_clean(array $m): array {
+  $out = array();
+  foreach (array('kind', 'verdict', 'mode', 'tests', 'step', 'heldAt', 'today') as $k) if (isset($m[$k]) && is_string($m[$k]) && preg_match('/^[A-Za-z0-9 _.:-]{0,40}$/', $m[$k])) $out[$k] = $m[$k];
+  foreach (array('files', 'added', 'removed', 'held', 'changes') as $k) if (isset($m[$k]) && is_int($m[$k])) $out[$k] = max(0, $m[$k]);
+  return $out;
 }
 // A merged run's evidence file, read into ap_changes: for each changed value, where it sits, before and after, the page
 // and the quote. Gives 1 when it was read (or found missing), 0 when GitHub didn't answer (tried again next look).
@@ -162,19 +197,30 @@ function ap_evidence(array $ctx, int $n): int {
 // ----- the switch -----
 // data/autopilot.json on main, as GitHub has it: array(mode, sha, about), mode '' when it can't be read. Remembered for
 // a minute, unless $fresh.
+// "code" is the code pull requests' mode (step W1): "on" or "off", and anything else reads as off.
 function ap_mode(array $ctx, bool $fresh = false): array {
   $db = $ctx['db'];
   if (!$fresh && $db !== null && (int) ap_meta($db, 'ap_mode_at') > time() - 60) {
     $m = ap_meta($db, 'ap_mode');
-    if (in_array($m, AP_MODES, true)) return array('mode' => $m, 'sha' => '', 'about' => '');
+    if (in_array($m, AP_MODES, true)) return array('mode' => $m, 'code' => ap_meta($db, 'ap_code') === 'on' ? 'on' : 'off', 'sha' => '', 'about' => '');
   }
   $gh = $ctx['gh'];
   list($c, $f) = $gh('GET', '/repos/' . $ctx['repo'] . '/contents/' . AP_SWITCH . '?ref=main', null);
-  if ($c !== 200 || !is_array($f) || !isset($f['content'])) return array('mode' => '', 'sha' => '', 'about' => '', 'why' => $c === 401 ? 'refused' : 'github ' . $c);
+  if ($c !== 200 || !is_array($f) || !isset($f['content'])) return array('mode' => '', 'code' => '', 'sha' => '', 'about' => '', 'why' => $c === 401 ? 'refused' : 'github ' . $c);
   $d = json_decode((string) base64_decode(str_replace("\n", '', (string) $f['content'])), true);
   $m = is_array($d) && isset($d['mode']) && in_array($d['mode'], AP_MODES, true) ? (string) $d['mode'] : 'off';   // the gate reads anything else as off
-  if ($db !== null) { ap_meta_set($db, 'ap_mode', $m); ap_meta_set($db, 'ap_mode_at', (string) time()); }
-  return array('mode' => $m, 'sha' => isset($f['sha']) ? (string) $f['sha'] : '', 'about' => is_array($d) && isset($d['about']) && is_string($d['about']) ? $d['about'] : '');
+  $code = is_array($d) && isset($d['code']) && $d['code'] === 'on' ? 'on' : 'off';
+  if ($db !== null) { ap_meta_set($db, 'ap_mode', $m); ap_meta_set($db, 'ap_code', $code); ap_meta_set($db, 'ap_mode_at', (string) time()); }
+  return array('mode' => $m, 'code' => $code, 'has_code' => is_array($d) && array_key_exists('code', $d), 'sha' => isset($f['sha']) ? (string) $f['sha'] : '', 'about' => is_array($d) && isset($d['about']) && is_string($d['about']) ? $d['about'] : '');
+}
+// data/autopilot.json written back: its about line, the runs' mode, and the code mode where the file has one (or this
+// is setting it). One commit on main, [skip ci]: nothing on the site changes. Gives array(status, answer).
+function ap_switch_put(array $ctx, array $cur, string $mode, string $code, string $message): array {
+  $about = $cur['about'] !== '' ? $cur['about'] : 'The autopilot switch, read by .github/workflows/autopilot.yml from main: "off", "shadow" or "on". See docs/listings.md, "The autopilot gate".';
+  $flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+  $text = "{\n  \"about\": " . json_encode($about, $flags) . ",\n  \"mode\": " . json_encode($mode, $flags) . ($code !== '' ? ",\n  \"code\": " . json_encode($code, $flags) : '') . "\n}\n";
+  $gh = $ctx['gh'];
+  return $gh('PUT', '/repos/' . $ctx['repo'] . '/contents/' . AP_SWITCH, array('message' => $message . ' [skip ci]', 'content' => base64_encode($text), 'sha' => $cur['sha'], 'branch' => 'main'));
 }
 // Turns the switch: one commit to data/autopilot.json on main, keeping its "about" line and its layout. Marked
 // [skip ci]: nothing on the site changes, and the gate reads the file from main the next time it runs.
@@ -184,15 +230,29 @@ function ap_mode_set(array $ctx, string $to): array {
   $cur = ap_mode($ctx, true);
   if ($cur['mode'] === '' || $cur['sha'] === '') return array(false, 'The switch couldn’t be read from GitHub. Check the key file on the server, then try again.');
   if ($cur['mode'] === $to) return array(true, 'The autopilot was already ' . $to . '.');
-  $about = $cur['about'] !== '' ? $cur['about'] : 'The autopilot switch, read by .github/workflows/autopilot.yml from main: "off", "shadow" or "on". See docs/listings.md, "The autopilot gate".';
-  $flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
-  $text = "{\n  \"about\": " . json_encode($about, $flags) . ",\n  \"mode\": " . json_encode($to, $flags) . "\n}\n";
-  $gh = $ctx['gh'];
-  list($c, $r) = $gh('PUT', '/repos/' . $ctx['repo'] . '/contents/' . AP_SWITCH, array('message' => 'Autopilot: ' . $cur['mode'] . ' to ' . $to . ', from the Needs-you page [skip ci]', 'content' => base64_encode($text), 'sha' => $cur['sha'], 'branch' => 'main'));
+  list($c, $r) = ap_switch_put($ctx, $cur, $to, !empty($cur['has_code']) ? $cur['code'] : '', 'Autopilot: ' . $cur['mode'] . ' to ' . $to . ', from the Needs-you page');
   if (($c === 200 || $c === 201) && is_array($r) && isset($r['commit']['sha'])) {
     if ($ctx['db'] !== null) { ap_meta_set($ctx['db'], 'ap_mode', $to); ap_meta_set($ctx['db'], 'ap_mode_at', (string) time()); }
     $say = array('off' => 'The autopilot is off: the gate does nothing.', 'shadow' => 'The autopilot is in shadow mode: the gate comments on each run’s pull request and merges nothing.', 'on' => 'The autopilot is on: a run’s pull request with nothing held merges itself, and the site publishes.');
     return array(true, $say[$to] . ' (commit ' . substr((string) $r['commit']['sha'], 0, 7) . ')');
+  }
+  if ($c === 409) return array(false, 'Someone else changed the switch at the same moment. Look again and try once more.');
+  if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key. Check the key file on the server.');
+  if ($c === 422) return array(false, 'GitHub refused the commit, most likely the rule on main: the key’s owner must be allowed to bypass it.');
+  return array(false, 'GitHub didn’t take the change (HTTP ' . $c . ').');
+}
+
+// "Code merges by itself" (step W1), off or on: the same one commit, keeping the runs' mode and the about line.
+function ap_code_mode_set(array $ctx, string $to): array {
+  if (!in_array($to, array('on', 'off'), true)) return array(false, 'Code merging by itself is either on or off.');
+  $cur = ap_mode($ctx, true);
+  if ($cur['mode'] === '' || $cur['sha'] === '') return array(false, 'The switch couldn’t be read from GitHub. Check the key file on the server, then try again.');
+  if ($cur['code'] === $to && !empty($cur['has_code'])) return array(true, 'Code merging by itself was already ' . $to . '.');
+  list($c, $r) = ap_switch_put($ctx, $cur, $cur['mode'], $to, 'Code merges by itself: ' . $cur['code'] . ' to ' . $to . ', from the Needs-you page');
+  if (($c === 200 || $c === 201) && is_array($r) && isset($r['commit']['sha'])) {
+    if ($ctx['db'] !== null) { ap_meta_set($ctx['db'], 'ap_code', $to); ap_meta_set($ctx['db'], 'ap_mode_at', (string) time()); }
+    $say = $to === 'on' ? 'Code merges by itself: a code pull request with nothing on the hold list goes at the hourly merge, one an hour, and a held one waits here.' : 'Code merging by itself is off: every code pull request waits for you, and the gate only comments.';
+    return array(true, $say . ' (commit ' . substr((string) $r['commit']['sha'], 0, 7) . ')');
   }
   if ($c === 409) return array(false, 'Someone else changed the switch at the same moment. Look again and try once more.');
   if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key. Check the key file on the server.');
@@ -232,6 +292,48 @@ function ap_approve(array $ctx, int $n, string $head): array {
   if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key: it needs Pull requests and Contents, read and write, on this repository.');
   return array(false, 'GitHub didn’t merge #' . $n . ' (HTTP ' . $c . ').');
 }
+// Approve a code pull request (step W1, publish-code): merges it at the commit shown, as one squash commit keeping its
+// title, with the site's key, so GitHub starts the publish by itself. Any open one, held or going by itself, without
+// waiting for the review or the hour; refused when it moved since the page was opened, or when the gate's own comment
+// doesn't say its tests passed on that commit.
+function ap_code_approve(array $ctx, int $n, string $head): array {
+  $gh = $ctx['gh'];
+  list($c, $p) = $gh('GET', '/repos/' . $ctx['repo'] . '/pulls/' . $n, null);
+  if ($c !== 200 || !is_array($p)) return array(false, 'GitHub couldn’t be read (HTTP ' . $c . '). Try again in a minute.');
+  if (!ap_is_code($ctx, $p)) return array(false, 'Pull request #' . $n . ' isn’t a code pull request from this repository, so it isn’t merged from here.');
+  if (!empty($p['merged'])) return array(true, '#' . $n . ' was already merged.');
+  if ((string) $p['state'] !== 'open') return array(false, '#' . $n . ' is closed.');
+  if (!preg_match('/^[0-9a-f]{40}$/', $head) || (isset($p['head']['sha']) ? (string) $p['head']['sha'] : '') !== $head) return array(false, '#' . $n . ' has changed since this page was opened. Look at it again before approving.');
+  list($c, $comments) = $gh('GET', '/repos/' . $ctx['repo'] . '/issues/' . $n . '/comments?per_page=100', null);
+  $g = $c === 200 ? ap_gate_comment($comments) : null;
+  if ($g === null || (isset($g['meta']['kind']) ? $g['meta']['kind'] : '') !== 'code' || (isset($g['meta']['head']) ? (string) $g['meta']['head'] : '') !== $head) return array(false, 'The gate hasn’t checked #' . $n . ' at this commit yet. It does within a few minutes of a push; look again then.');
+  if ((isset($g['meta']['tests']) ? $g['meta']['tests'] : '') !== 'passed') return array(false, '#' . $n . '’s tests haven’t passed on this commit, so it isn’t merged. A session fixes it first.');
+  if (isset($p['mergeable']) && $p['mergeable'] === false) return array(false, '#' . $n . ' conflicts with main. A session brings it up to date first.');
+  list($c, $r) = $gh('PUT', '/repos/' . $ctx['repo'] . '/pulls/' . $n . '/merge', array('merge_method' => 'squash', 'sha' => $head, 'commit_title' => ap_cut(isset($p['title']) ? $p['title'] : 'Code', 180) . ' (#' . $n . ')', 'commit_message' => 'Approved from the Needs-you page.'));
+  if ($c === 200 && is_array($r) && !empty($r['merged'])) {
+    if ($ctx['db'] !== null) $ctx['db']->prepare("UPDATE ap_prs SET state = 'merged', merged = ?, merge_sha = ?, held = 0 WHERE pr = ?")->execute(array(time(), isset($r['sha']) ? (string) $r['sha'] : '', $n));
+    return array(true, 'Merged #' . $n . '. The site builds, tests and publishes it in a few minutes.');
+  }
+  if ($c === 409) return array(false, '#' . $n . ' changed while it was being merged. Look at it again.');
+  if ($c === 405) return array(false, 'GitHub won’t merge #' . $n . ' yet (it may still be checking it, or it conflicts with main). Try again in a minute.');
+  if ($c === 401 || $c === 403 || $c === 422) return array(false, 'GitHub refused to merge #' . $n . ' with the site’s key. A change to the workflows (.github/) needs a key with the Workflows permission: merge it on GitHub instead.');
+  return array(false, 'GitHub didn’t merge #' . $n . ' (HTTP ' . $c . ').');
+}
+// Decline a code pull request (publish-code): closes it unmerged. It can be reopened on GitHub.
+function ap_code_decline(array $ctx, int $n): array {
+  $gh = $ctx['gh'];
+  list($c, $p) = $gh('GET', '/repos/' . $ctx['repo'] . '/pulls/' . $n, null);
+  if ($c !== 200 || !is_array($p)) return array(false, 'GitHub couldn’t be read (HTTP ' . $c . ').');
+  if (!ap_is_code($ctx, $p)) return array(false, 'Pull request #' . $n . ' isn’t a code pull request from this repository.');
+  if ((string) $p['state'] !== 'open') return array(true, '#' . $n . ' was already closed.');
+  list($c, $r) = $gh('PATCH', '/repos/' . $ctx['repo'] . '/pulls/' . $n, array('state' => 'closed'));
+  if ($c === 200) {
+    if ($ctx['db'] !== null) $ctx['db']->prepare("UPDATE ap_prs SET state = 'closed', closed = ?, held = 0 WHERE pr = ?")->execute(array(time(), $n));
+    return array(true, 'Closed #' . $n . ' without merging it. It can be reopened on GitHub.');
+  }
+  if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key: it needs Pull requests, read and write, on this repository.');
+  return array(false, 'GitHub didn’t close #' . $n . ' (HTTP ' . $c . ').');
+}
 // Decline: closes a run's pull request without merging it. Its queue items, if any, then wait for the owner as held.
 function ap_decline(array $ctx, int $n): array {
   $gh = $ctx['gh'];
@@ -252,7 +354,7 @@ function ap_decline(array $ctx, int $n): array {
 // change is refused by GitHub, and nothing changes. Safe to press again: an undo already made is merged, not made twice.
 function ap_undo(array $ctx, int $n): array {
   $db = $ctx['db'];
-  if ($db === null) return array(false, 'The accounts database isn’t there.');
+  if ($db === null || !ap_db($db)) return array(false, 'The accounts database isn’t there.');
   $st = $db->prepare("SELECT * FROM ap_prs WHERE pr = ? AND state = 'merged'"); $st->execute(array($n)); $row = $st->fetch(PDO::FETCH_ASSOC);
   if (!$row) return array(false, 'Pull request #' . $n . ' isn’t a merged run.');
   if ((int) $row['undone'] > 0) return array(true, '#' . $n . ' is already undone.');
@@ -313,10 +415,34 @@ function ap_undo_check(array $ctx): int {
 // ----- reading what's kept -----
 // The run pull requests waiting for the owner: held by the gate, or, while the autopilot isn't on, every open one.
 function ap_waiting(PDO $db, string $mode): array {
-  try { return $db->query("SELECT * FROM ap_prs WHERE state = 'open'" . ($mode === 'on' ? ' AND held = 1' : '') . ' ORDER BY created DESC, pr DESC')->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { return array(); }
+  if (!ap_db($db)) return array();
+  try { return $db->query("SELECT * FROM ap_prs WHERE state = 'open' AND kind = 'run'" . ($mode === 'on' ? ' AND held = 1' : '') . ' ORDER BY created DESC, pr DESC')->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { return array(); }
 }
-// Every merged run, newest first, with what it changed.
+// Every open code pull request (step W1), the held ones first, then oldest first.
+function ap_code_open(PDO $db): array {
+  if (!ap_db($db)) return array();
+  try { return $db->query("SELECT * FROM ap_prs WHERE state = 'open' AND kind = 'code' ORDER BY held DESC, created ASC, pr ASC")->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { return array(); }
+}
+// The code pull requests waiting for the owner: held, or, while code doesn't merge by itself, every open one.
+function ap_code_waiting(PDO $db, string $code): array {
+  return array_values(array_filter(ap_code_open($db), function ($p) use ($code) { return $code !== 'on' || (int) $p['held'] === 1; }));
+}
+// The gate's hidden line on a code pull request, as kept (ap_meta_clean): files, added, removed, step, tests, mode.
+function ap_code_meta(array $p): array { $m = json_decode(isset($p['gate_meta']) ? (string) $p['gate_meta'] : '', true); return is_array($m) ? $m : array(); }
+// The gate's reasons for holding a code pull request, from its comment: the "Held, and why" lines, in plain text.
+function ap_code_reasons(string $body): array {
+  $out = array(); $in = false;
+  foreach (preg_split('/\r?\n/', $body) as $line) {
+    if (strpos($line, '**Held, and why**') === 0) { $in = true; continue; }
+    if ($in && preg_match('/^- (.+)$/', $line, $m)) { $out[] = trim(str_replace(array('**', '`'), '', $m[1])); continue; }
+    if ($in && trim($line) !== '') $in = false;
+  }
+  if (preg_match('/\*\*Held at the hourly merge, for Josh:\*\* (.+)/', $body, $m)) $out[] = 'Held at the hourly merge: ' . trim($m[1]);
+  return array_slice($out, 0, 12);
+}
+// Every merged pull request, the runs' and code (step W1), newest first, with what a run changed.
 function ap_merges(PDO $db, int $limit = 40): array {
+  if (!ap_db($db)) return array();
   try {
     $rows = $db->query("SELECT * FROM ap_prs WHERE state = 'merged' ORDER BY merged DESC, pr DESC LIMIT " . max(1, $limit))->fetchAll(PDO::FETCH_ASSOC);
     $ch = $db->prepare('SELECT * FROM ap_changes WHERE pr = ? ORDER BY n');
@@ -329,7 +455,8 @@ function ap_merges(PDO $db, int $limit = 40): array {
 // same all week (each change's place is a hash of the week and the change), undone runs left out.
 function ap_spot(PDO $db, string $week, int $want = 10): array {
   try {
-    $st = $db->prepare("SELECT c.*, p.title, p.branch, p.merged FROM ap_changes c JOIN ap_prs p ON p.pr = c.pr WHERE p.state = 'merged' AND p.merged_by = ? AND p.merged > ? AND p.undone = 0");
+    if (!ap_db($db)) return array();
+    $st = $db->prepare("SELECT c.*, p.title, p.branch, p.merged FROM ap_changes c JOIN ap_prs p ON p.pr = c.pr WHERE p.state = 'merged' AND p.kind = 'run' AND p.merged_by = ? AND p.merged > ? AND p.undone = 0");
     $st->execute(array(AP_BOT, time() - 7 * 86400));
     $all = $st->fetchAll(PDO::FETCH_ASSOC);
   } catch (Exception $e) { return array(); }
@@ -340,7 +467,7 @@ function ap_spot(PDO $db, string $week, int $want = 10): array {
 // it said beside what happened, and whether the test for switching on has been passed (five days since the first
 // comment, at least 30 changes judged on decided pull requests, none the gate would have merged that was closed).
 function ap_report(PDO $db, string $today): array {
-  try { $rows = $db->query("SELECT pr, branch, title, gate, changes, state, gate_at, merged_by FROM ap_prs WHERE gate != '' ORDER BY pr DESC")->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { $rows = array(); }
+  try { if (!ap_db($db)) throw new Exception('no database'); $rows = $db->query("SELECT pr, branch, title, gate, changes, state, gate_at, merged_by FROM ap_prs WHERE gate != '' AND kind = 'run' ORDER BY pr DESC")->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { $rows = array(); }
   $judged = 0; $wrong = array(); $first = '';
   foreach ($rows as $r) {
     $day = substr((string) $r['gate_at'], 0, 10);

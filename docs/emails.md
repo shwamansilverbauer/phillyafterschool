@@ -378,12 +378,16 @@ calls `push_run` every ten minutes, so that is about 7:30-7:40; without it, the 
 in `site.config.json` turns it on (it is); `"off"` stops it, and the sign-up digest above comes back. It is editable at
 `/edit/emails/` as "The morning summary". What it says, counts and links only, never a parent's address:
 
-- **Published yesterday:** each run pull request merged, by the autopilot or by hand, with what it changed by kind
+- **Published yesterday:** each run pull request merged (code is on its own line, below), by the autopilot or by hand, with what it changed by kind
   (from its evidence file), the answers emailed to senders, managers' photos and words published, and anything undone;
   and (step P7) listings that went premium through Stripe, free programs that turned premium on, and cancellations,
   failed payments and premiums that ended.
-- **Waiting for you:** how many things the Needs-you page holds, by kind (held mail and payments that match no listing
-  included), with its link, and the autopilot's mode. While asks are on (Phase 14), a line when families' asks for pickup wait at listings nobody has
+- **Waiting for you:** how many things the Needs-you page holds, by kind (held mail, payments that match no listing and
+  code pull requests waiting for you included), with its link, and the autopilot's mode. One line for code (step W1),
+  when there is any: how many code pull requests merged yesterday, by title, and how many wait for you, with how long
+  the oldest has waited, linking to Needs you's "Code waiting for you" ("Code: 1 merged yesterday (#123 Step M2: …);
+  1 waiting for you, the oldest for 2 days."). A code pull request waits for you when the gate held it, or, while "Code
+  merges by itself" is off, as soon as it is open. While asks are on (Phase 14), a line when families' asks for pickup wait at listings nobody has
   claimed, linking to `/edit/requests/` ("Asks at listings nobody has claimed" in `docs/requests.md`).
 - **Mail:** emails from people that came in yesterday (while mail stays in the inbox: how many, left there for you to
   answer), and when the site handles them how many were held, replies that went from the site's
@@ -395,7 +399,7 @@ in `site.config.json` turns it on (it is); `"off"` stops it, and the sign-up dig
   yesterday morning and the step it stopped at (from its outcome file's `"failed"`), the mailbox script's last check-in (and,
   when it says so, that it can't send from the site's address or what went wrong in its last run), the hourly site
   check (an open "Site check:" issue means failing), the last publish, and the copy of the database off the host.
-- **Cost this week:** run pull requests, answers to the queue, the model tokens the runs reported in their outcome
+- **Cost this week:** run pull requests (not code), answers to the queue, the model tokens the runs reported in their outcome
   files, the emails sent through Postmark (the mailer counts them day by day in `phillyafterschool-mail.json`), and
   the emails the mailbox sent (replies and outreach, inside the Google account's own sending limits).
   Klaviyo's profile count isn't readable from the site, which holds no Klaviyo key, so the summary says to look there.
@@ -409,6 +413,11 @@ every nine minutes, `publish_watch()`); a failed one sends one notification, "Th
 the Needs-you page, where the link to the run is. Each failure is told once. An email from a person with legal words,
 a safety complaint or a sponsor or partner inquiry is pushed the same way the moment it comes in (`owner_push()`, from
 `mail_store()`), and a closure alert (Phase 8) will be too.
+
+**A held code pull request is pushed once** (step W1). `push_run` also looks for code pull requests the gate held
+(`code_watch()`, from the copy the pages keep, refreshed at most every five minutes): each one sends one notification,
+"Code waits for you", with its number and title, which opens it on the Needs-you page. Each is told once, even if it is
+held again after a new push. No new email: the morning summary's line covers the rest.
 
 ## The mailbox script
 

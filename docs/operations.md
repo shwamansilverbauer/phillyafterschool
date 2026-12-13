@@ -100,7 +100,18 @@ happening, and the check itself says so if a daily job stops.
 
 **The owner's own notices.** The morning summary (`docs/emails.md`, "The morning summary") says each day how the runs,
 the site check, the last publish and the copy off the host stand, and a failed publish is pushed to the site admins'
-phones at once. Both come from the hourly `push_run`.
+phones at once. Both come from the hourly `push_run`. So does one notification for each code pull request the gate
+held (step W1, `code_watch()`), the first time the hourly job sees it held.
+
+**Code that merges by itself** (step W1; "Code pull requests" in `docs/listings.md`). With "Code merges by itself" on,
+a code pull request is built and tested three times before it is live: on its own test merge when it is opened or
+pushed to (the gate's read-only job), on its test merge with that hour's `main` (the hourly merge's read-only job), and
+by `publish.yml` after the merge. A failure at either of the first two holds it for Josh; a failure in the publish
+leaves the live site as it was, as for any merge. No job that runs a pull request's own code has a token that can
+write, or the step's output files. If a code merge goes wrong, Undo on `/edit/autopilot/` has GitHub revert it and
+the site republishes; the database only grows (rule 15 of the master plan), so an undo never needs anything run by hand.
+It costs nothing while the repository is public: one more gate run for each code pull request, and the hourly merge's
+build and test for each one it takes. To stop it, turn "Code merges by itself" off on Needs you.
 
 ## Sending email
 

@@ -5956,7 +5956,7 @@ const GATED = !PREVIEW && !!GROUPS && ADMINS.length > 0;
 // "admins" and can do everything; they change only by a pull request, so a signed-in browser never makes one. Everyone
 // else on the team is a row in the editors table with a list of these words, picked on /edit/people/ from a preset and
 // ticks. Only the words in OFFERED can be given or count for anything: publish, mail, switches and accounts wait for
-// step A5 (a second step at sign-in), and until then only an owner has them.
+// step A5 (a second step at sign-in), and until then only an owner has them. publish-code (step W1) is an owner's alone.
 const TEAM_PERMS = [
   { id: 'wording', name: 'Wording', about: 'Edit and publish the site’s wording and the emails’ wording, and leave and close notes on sentences.' },
   { id: 'emails', name: 'Emails', about: 'Open The site’s emails.' },
@@ -5967,6 +5967,9 @@ const TEAM_PERMS = [
   { id: 'mail', name: 'Mail', about: 'See and answer Mail for you.' },
   { id: 'switches', name: 'Switches', about: 'Turn a switch, and change the autopilot’s mode.' },
   { id: 'accounts', name: 'Accounts', about: 'Look up one account by its address and help it.' },
+  // Step W1: approving or declining a code pull request the gate held, and Undo on a code merge. Owners only: it is
+  // never in TEAM_OFFERED, and who else may have it is Josh's call (the master plan, area W).
+  { id: 'publish-code', name: 'Publish code', about: 'Approve or decline a code pull request on Needs you, and undo a code merge. Owners only.', owners: true },
 ];
 const TEAM_OFFERED = ['wording', 'emails', 'numbers', 'listings', 'decide'];
 // The presets, in the order People offers them. "editor" is what an editor could do before step A1, so a row from

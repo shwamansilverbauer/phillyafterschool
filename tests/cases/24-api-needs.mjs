@@ -57,7 +57,11 @@ test('Needs you: a held run pull request shows with the gate’s reason, a look-
   includes(h, `Queue run ${t}`); includes(h, 'The gate held it: 1 held, 1 listing would publish'); includes(h, `listing held ${t}-real`);
   excludes(h, `${t}-fake`, 'a comment by anyone but the gate’s own account is ignored');
   includes(h, `Switch flipper ${t}`); excludes(h, `Clean weekly ${t}`, 'autopilot on: only held ones show');
-  for (const x of ['Code change', 'From a fork', 'Someone else']) excludes(h, `${x} ${t}`, x + ' isn’t a run');
+  // A code pull request isn't a run: since step W1 it shows in its own block, "Code waiting for you", for an owner.
+  const runsPart = h.slice(h.indexOf('Pull requests from the runs'));
+  excludes(runsPart, `Code change ${t}`, 'a code pull request isn’t with the runs');
+  includes(h.slice(h.indexOf('id="code"'), h.indexOf('Pull requests from the runs')), `Code change ${t}`, 'it is under Code waiting for you');
+  for (const x of ['From a fork', 'Someone else']) excludes(h, `${x} ${t}`, x + ' isn’t a run, and isn’t code the gate judges');
   includes(h, 'The autopilot is on'); includes(h, '>Approve<'); includes(h, `https://github.com/${REPO}/pull/${held.number}`);
   const c = csrf(h);
   // The switch can't be flipped through a run: Approve refuses it, and nothing is merged.

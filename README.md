@@ -13,7 +13,7 @@ agents: the commands, the standing rules and which file to open for a task.
 | [`docs/setup.md`](docs/setup.md) | **Setup, building and publishing.** What is in the repository, the settings file, the build, and how a change reaches the live site. |
 | [`docs/tests.md`](docs/tests.md) | **Tests.** Running the tests, and building the site for a fixed day. |
 | [`docs/operations.md`](docs/operations.md) | **Backups, monitoring and sending email.** The accounts database backups, the restore drill, monitoring, and how the site sends email. |
-| [`docs/listings.md`](docs/listings.md) | **Schools and listings: adding, editing, keeping current.** Adding a school, editing a listing, the scheduled research runs, the monthly check, the autopilot gate, the hourly merge and the Needs-you page. |
+| [`docs/listings.md`](docs/listings.md) | **Schools and listings: adding, editing, keeping current.** Adding a school, editing a listing, the scheduled research runs, the monthly check, the autopilot gate, code pull requests, the hourly merge and the Needs-you page. |
 | [`docs/runs/`](docs/runs/) | **The scheduled runs' prompts.** The queue run, five schools a day, the weekly run and the monthly check: each task's prompt, schedule, model and connectors, to paste into the Claude app. |
 | [`docs/pages.md`](docs/pages.md) | **The public pages.** Program, school and neighborhood pages, the sign-up calendar, finding programs, the menu, the map and the small pages. |
 | [`docs/camps-and-weekends.md`](docs/camps-and-weekends.md) | **Summer camps and weekend classes.** The summer camp pages and plan, and the weekend classes list. |
@@ -51,6 +51,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [A school's clubs, listed one by one](docs/listings.md#a-schools-clubs-listed-one-by-one)
   - [Keeping it current](docs/listings.md#keeping-it-current)
   - [The autopilot gate](docs/listings.md#the-autopilot-gate)
+  - [Code pull requests](docs/listings.md#code-pull-requests)
   - [The Needs-you page, the log, Undo and the switch](docs/listings.md#the-needs-you-page-the-log-undo-and-the-switch)
 - [`docs/pages.md`](docs/pages.md)
   - [Schools that aren't covered yet](docs/pages.md#schools-that-arent-covered-yet)

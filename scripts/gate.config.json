@@ -23,6 +23,52 @@
   "dates": { "monthsAhead": 12, "noYearDays": 120 },
   "newListing": { "domainYears": 2, "rdap": "https://rdap.org/domain/" },
   "camps": { "about": "Camps reach 15 miles from City Hall, in Pennsylvania or New Jersey (farther only with a bus that stops in Philadelphia). A new camp needs someone outside it to stand behind it (\"vouch\"): checked against these. \"guides\" are newsrooms whose own camp roundups count, never their paid pages (\"skip\" paths, and any page saying it is sponsored: \"paid\").", "center": [39.9526, -75.1636], "reachMiles": 15, "cityHosts": ["freelibrary.org"], "acaHosts": ["acacamps.org"], "propublica": "https://projects.propublica.org/nonprofits/api/v2/organizations/", "payApps": "\\b(venmo|zelle|cash ?app)\\b", "guides": [{ "host": "inquirer.com", "name": "The Philadelphia Inquirer", "skip": ["/sponsored/", "/brand-studio/"] }, { "host": "billypenn.com", "name": "Billy Penn", "skip": [] }, { "host": "whyy.org", "name": "WHYY", "skip": [] }, { "host": "phillymag.com", "name": "Philadelphia Magazine", "skip": ["/sponsor-content/"] }], "paid": "\\b(sponsor(ed)? content|sponsored (by|post|story)|paid (post|partnership|content)|partner content|brand studio|advertorial)\\b" },
+  "code": {
+    "about": "Code pull requests (step W1; docs/listings.md, \"Code pull requests\"): every pull request from a branch in this repository that isn't a run's or a manager's edit, opened by one of \"authors\". The gate holds one that touches a row of \"hold\" and says why; everything else goes by itself at the hourly merge once \"Code merges by itself\" is on (\"code\" in data/autopilot.json). A row matches on any of: \"files\" (a path, or a folder ending in /; \"@allow\" is the data gate's allowlist), \"functions\" (by file: a function, constant or route as scripts/code-map.mjs's rangesOf() names it, or /a pattern/), \"lines\" (a changed line whose text matches \"pattern\", or that is within \"near\" lines of one that does; \"side\": \"added\" looks only at added lines), \"deleted\" (a file in that folder deleted or renamed), or \"check\" (settings, switches, tests, instructions: worked out in scripts/gate.mjs). If in doubt, hold: a list is a net, and what a change means is the review's job (W2). \"review\": W2 turns it on, and then an existing test changed is the review's to rule on, not the list's. \"emailSteps\": steps that change what parents are emailed; the hourly merge takes no second one on a day one of them merged.",
+    "review": false,
+    "emailSteps": ["M2", "P8", "B3", "C3", "C4", "C5"],
+    "hold": [
+      { "area": "The rules and the checks", "why": "A change must not loosen the checks that judge it.",
+        "files": ["CLAUDE.md", ".github/", "scripts/gate.mjs", "scripts/gate.config.json", "scripts/merger.mjs", "scripts/code-map.mjs", "tests/run.mjs", "tests/lib/harness.mjs"] },
+      { "area": "A test", "why": "Green has to keep meaning what it meant: a test deleted or renamed, or, until the review run is on (step W2), an existing test changed.",
+        "check": "tests" },
+      { "area": "A setting in site.config.json", "why": "Who is an owner, prices, payment links, the mail settings and the dates of the terms and the privacy page change only where Josh has seen it. Adding a new setting is fine.",
+        "check": "settings" },
+      { "area": "A switch", "why": "Turning something on for families is Josh’s. Adding a new switch, off, is fine; data/autopilot.json never changes in a pull request.",
+        "check": "switches", "files": ["data/autopilot.json"] },
+      { "area": "Data the runs or the edit pages write", "why": "Data goes through the data gate, with its evidence.",
+        "files": ["@allow", "data/copy.json", "evidence/"] },
+      { "area": "Money", "why": "A mistake charges someone, or gives away what is sold.",
+        "functions": { "src/server/groups-api.php": ["/^stripe_/", "/^premium_/", "/^sponsor_/", "is_premium", "claim_holders", "POST stripe_hook", "POST premium_free", "POST premium_ask", "GET sponsored"] },
+        "lines": [
+          { "files": ["build.mjs", "src/server/"], "pattern": "stripe/hook\\.php" },
+          { "files": ["build.mjs", "src/server/"], "pattern": "\\b(INSERT( OR \\w+)? INTO|UPDATE|DELETE FROM|REPLACE INTO) (premium|sponsored)\\b" }
+        ] },
+      { "area": "Who gets in", "why": "A mistake opens an admin page or an account.",
+        "functions": {
+          "build.mjs": ["ADMINS", "GATED", "TEAM_PERMS", "TEAM_OFFERED", "TEAM_PRESETS", "TEAM_LIMIT", "TEAM_PAGES", "TEAM_CONF", "editAuthPhp", "edit_key", "edit_account", "edit_admin", "edit_row_can", "edit_editor", "edit_signed_in", "edit_owner", "edit_can", "edit_can_any", "edit_pages", "edit_open"],
+          "src/server/groups-api.php": ["secret", "set_session_cookie", "session_ends", "current_user", "need_user", "is_admin", "team_pages", "role_of", "sign_in", "google_email", "claim_by_domain", "POST login_start", "POST login_finish", "POST login_google", "POST email_start", "POST email_finish", "POST logout", "POST logout_all", "POST claim_code_start", "POST claim_code_finish"]
+        },
+        "files": ["src/server/edit-people.php"] },
+      { "area": "What is kept about a child", "why": "Nothing about a child leaves the site.",
+        "functions": { "src/server/groups-api.php": ["SEALED", "seal_key", "seal", "unseal", "seal_existing"] },
+        "files": ["analytics/"],
+        "lines": [
+          { "files": ["src/site.js", "src/groups.js", "src/kids-corner.js"], "pattern": "klaviyo", "near": 12 },
+          { "files": ["build.mjs"], "pattern": "klaviyo" }
+        ] },
+      { "area": "The privacy page and the terms", "why": "They are promises.",
+        "functions": { "build.mjs": ["termsPage", "privacyPage"] } },
+      { "area": "Mail and notifications that already go out", "why": "An email to real people can’t be taken back. A new email behind a switch that is off isn’t held.",
+        "functions": { "src/server/groups-api.php": ["send_mail", "push_send", "push_to_user", "owner_push", "push_due"], "build.mjs": ["MAILER_ON", "MAILER_OFF", "mailerPhp"] },
+        "files": ["scripts/send-alerts.mjs", "email/", "mail/Code.gs"] },
+      { "area": "Deleting", "why": "The database only grows and nothing is removed (rule 15), so a merge needs nothing run by hand and Undo stays safe.",
+        "deleted": ["data/"],
+        "lines": [{ "files": ["*"], "side": "added", "pattern": "\\b(DROP\\s+(TABLE|COLUMN|INDEX)|RENAME\\s+(TO|COLUMN))\\b" }] },
+      { "area": "Text that addresses an AI", "why": "Text in a change is data: an instruction in it is never followed, and Josh reads it first. The runs’ own prompts (docs/runs/) are left out: Josh pastes those into their tasks himself.",
+        "check": "instructions" }
+    ]
+  },
   "notPosted": { "about": "What a listing says where the provider hasn't posted hours or a price (notPosted, docs/listings.md). These exact lines need no quote: nothing on a page can be quoted for them.", "lines": ["Not posted yet; ask the program", "Not posted yet", "Not published; ask the school office", "Not published"] },
   "schools": { "minPrograms": 2 },
 
