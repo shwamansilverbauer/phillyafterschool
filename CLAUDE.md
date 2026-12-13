@@ -30,6 +30,8 @@ accounts, plans, claims and the edit pages. This repository is **public**.
 | `node scripts/precheck.mjs` | The free pre-read before the monthly check |
 | `node scripts/gate.mjs --local` | The autopilot gate on your branch before a run opens its pull request: what would publish, what is held. `--draft` adds evidence records to fill in; `--split <dir>` moves the held listings to `<dir>` for a second pull request. On a code branch (anything but a run's), add `--title "Step X: …"`: what the change touches and whether the hold list holds it for Josh (exit code 1 when it does) |
 | `node scripts/queue-work.mjs <ops clone>` | The queue run's worklist: items not yet answered, oldest first, 15 at most, or "Nothing to do." |
+| `node scripts/review-work.mjs <ops clone>` | The review run's worklist (step W2): code pull requests not yet read at their commit, oldest first, 5 at most, or "Nothing to do." |
+| `node scripts/gate.mjs --code <ref> --title "Step X: …"` | The hold list on a fetched branch, judged from main's own checkout as git objects, running none of it (the review run uses it) |
 | `node scripts/gate.mjs --report` | The shadow report: the gate's verdicts beside what Josh did (`--replay 10` checks pull requests already decided) |
 
 The tests need `node`, `php` with pdo_sqlite, openssl and curl, and Playwright for the browser tests (`PLAYWRIGHT_DIR`
@@ -69,13 +71,15 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | `scripts/merger.mjs` | The hourly merge: everything the gate labeled `autopilot-ready`, built and tested together, merged, one publish; or one ready code pull request, alone (run by `autopilot.yml` only) |
 | `scripts/code-map.mjs` | Writes `docs/code-map.md`, and gives the gate `rangesOf()`: which function, constant or route a changed line falls in |
 | `scripts/queue-work.mjs` | What the queue run has left to work, from a clone of the ops repository |
-| `docs/runs/` | The five scheduled tasks' prompts (queue, camps, schools, weekly, monthly), schedules, models and connectors. The Claude app holds the live copy; change the file by pull request, then paste |
+| `scripts/review-work.mjs` | What the review run has left to read (step W2), from a clone of the ops repository |
+| `docs/runs/` | The six scheduled tasks' prompts (queue, camps, schools, weekly, monthly, and the review run that reads code pull requests), schedules, models and connectors. The Claude app holds the live copy; change the file by pull request, then paste |
 | `.github/workflows/` | `publish.yml` (build, test, publish to `live`), `test.yml` (every pull request), `autopilot.yml` (the gate on run and code pull requests, and the hourly merge), `gate-kick.yml` (starts the gate for each pull request from this repository), `alerts.yml`, `monitor.yml`, `precheck.yml` |
 
 **How a change goes live.** A merge to `main` runs `publish.yml`: build, tests, then the finished files go to the
 `live` branch, which the host deploys. A failed build or test stops it and the live site stays as it was. Who merges
 (step W1): the hourly merge takes a run's pull request with nothing held, and, with "Code merges by itself" on, a code
-pull request with nothing on the hold list; Josh merges the rest, or approves it on Needs you. A session never does.
+pull request with nothing on the hold list that the review run (a second session, step W2) has read and passed; Josh
+merges the rest, or approves it on Needs you. A session never does.
 
 **The plan.** Everything left to build is in `plan/master-plan.md` in the private ops repository
 (`shwamansilverbauer/phillyafterschool-ops`): what is built, the queue of steps, and each step's spec. A step's session
@@ -90,7 +94,7 @@ reads it, all of it, before it starts.
 | The scheduled runs (queue run, camp run, school run, weekly, monthly) and their prompts | [`docs/listings.md`](docs/listings.md): "Keeping it current" and "The scheduled runs"; the prompts are in [`docs/runs/`](docs/runs/) |
 | The private queue, outcome files, the answers to senders | [`docs/listings.md`](docs/listings.md): "The private queue" |
 | Evidence files, the autopilot gate, what waits for Josh, the hourly merge | [`docs/listings.md`](docs/listings.md): "The autopilot gate" and "Publishing in batches" |
-| Code pull requests: the hold list, "Code merges by itself", Code waiting for you, a session's own check | [`docs/listings.md`](docs/listings.md): "Code pull requests" |
+| Code pull requests: the hold list, the review run (`docs/runs/review-run.md`, `reviews/` and `queue/code.json`, `code_check`), "Code merges by itself", Code waiting for you, a session's own check | [`docs/listings.md`](docs/listings.md): "Code pull requests" |
 | The Needs-you page, Approve, Undo, the switch | [`docs/listings.md`](docs/listings.md): "The Needs-you page, the log, Undo and the switch" |
 | The morning summary, pushes to the owner's phone | [`docs/emails.md`](docs/emails.md): "The morning summary" |
 | The mailbox script, mail from people, replies, the outreach sender, `X-PAS-Kind` | [`docs/emails.md`](docs/emails.md): "The mailbox script" |

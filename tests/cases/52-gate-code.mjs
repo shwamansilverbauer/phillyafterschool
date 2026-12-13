@@ -31,6 +31,8 @@ function scratch() {
   return { dir, base, variant, g, cleanup: () => fs.rmSync(dir, { recursive: true, force: true }) };
 }
 const areas = v => v.held.map(h => h.area);
+// A copy of the scripts with the review (step W2) off in its gate.config.json, so these tests check step W1 as built.
+const reviewOff = dir => { const f = path.join(dir, 'scripts/gate.config.json'); const c = JSON.parse(fs.readFileSync(f, 'utf8')); c.code.review = false; fs.writeFileSync(f, JSON.stringify(c, null, 2) + '\n'); };
 const said = v => v.held.map(h => `${h.area}: ${h.where.join('; ')}`).join(' | ');
 
 test('the gate on a code pull request: a clean change (docs, a new test, ordinary functions) holds nothing, and its comment says what it touches by area, function by function', async () => {
@@ -66,13 +68,17 @@ test('the hold list, row by row: each holds a code pull request with its reason,
     // The rules and the checks.
     held('rules', ({ read, write }) => write('CLAUDE.md', read('CLAUDE.md') + '\nA new rule.\n'), 'The rules and the checks', 'CLAUDE.md');
     held('workflow', ({ write }) => write('.github/workflows/new.yml', 'name: new\n'), 'The rules and the checks', '.github/workflows/new.yml');
-    // A test: changed (until the review run is on), deleted, renamed. A new one is fine (the clean test above).
-    held('test-changed', ({ read, write }) => write('tests/cases/01-build.mjs', read('tests/cases/01-build.mjs') + '\n// looser\n'), 'A test', '01-build.mjs` changed');
+    // A test: changed (with the review off), deleted, renamed. A new one is fine (the clean test above). With the
+    // review on (step W2 turns it on in the config), a changed one is the review's to rule on, not the list's.
+    const reviewWas = CODE_CFG.review;
+    CODE_CFG.review = false;
+    try { held('test-changed', ({ read, write }) => write('tests/cases/01-build.mjs', read('tests/cases/01-build.mjs') + '\n// looser\n'), 'A test', '01-build.mjs` changed'); }
+    finally { CODE_CFG.review = reviewWas; }
     held('test-deleted', ({ rm }) => rm('tests/cases/01-build.mjs'), 'A test', 'deleted');
     held('test-renamed', ({ git }) => git('mv', 'tests/cases/01-build.mjs', 'tests/cases/01-built.mjs'), 'A test', 'renamed');
     CODE_CFG.review = true;
     try { clear('test-changed-reviewed', ({ read, write }) => write('tests/cases/01-build.mjs', read('tests/cases/01-build.mjs') + '\n// changed\n')); }
-    finally { CODE_CFG.review = false; }
+    finally { CODE_CFG.review = reviewWas; }
     // Settings: a new one is fine, a changed one waits.
     const cfg = s => JSON.parse(s);
     clear('setting-new', ({ read, write }) => { const c = cfg(read('site.config.json')); c.aNewSetting = 3; write('site.config.json', JSON.stringify(c, null, 2) + '\n'); });
@@ -172,6 +178,7 @@ test('the gate in the workflow on code: the stage is the pull request’s whole 
   try {
     fs.mkdirSync(work);
     fs.cpSync(path.join(ROOT, 'scripts'), path.join(work, 'scripts'), { recursive: true });
+    reviewOff(work);   // step W1's own behaviour; the review (step W2) is tested in 56-gate-code-review.mjs
     writeIn('data/autopilot.json', JSON.stringify({ about: 'x', mode: 'on', code: 'off' }, null, 2) + '\n');
     writeIn('CLAUDE.md', '# Rules\n'); writeIn('docs/pages.md', '# Pages\n');
     execFileSync('git', ['init', '-q', '--bare', bare]);

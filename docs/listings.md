@@ -223,9 +223,11 @@ and late August (rec centers post their listings).
 
 ### The scheduled runs
 
-Five scheduled tasks in the owner's Claude app do the research (scaling plan, Phase 4; the camp run since December 2026). None of them pushes to `main` or
-to `live`, and none merges: each ends in a pull request with an evidence file, which the autopilot gate checks (see
-"The autopilot gate"). With the switch `on`, a clean one is merged at the next hourly merge and the site publishes;
+Five scheduled tasks in the owner's Claude app do the research (scaling plan, Phase 4; the camp run since December 2026),
+and a sixth, the review run (step W2), reads code pull requests before they can merge by themselves (see "Code pull
+requests"; it opens no pull request of its own). None of them pushes to `main` or to `live`, and none merges: each
+research run ends in a pull request with an evidence file, which the autopilot gate checks (see "The autopilot
+gate"). With the switch `on`, a clean one is merged at the next hourly merge and the site publishes;
 anything the gate holds waits for Josh on the Needs-you page. Each run checks itself first (`node scripts/gate.mjs
 --local`) and moves what the gate would hold into a second pull request, `<branch>-held`, so one held listing never
 holds up the rest (`--split`, see "What the gate checks"). Each writes `outcomes/<run>.json` to the private ops
@@ -241,6 +243,7 @@ the live copy: a change to a prompt is made in the file by pull request, then pa
 | The school run | Mondays and Thursdays, 3:23 am | Adds up to three schools someone is waiting for (`next-schools.mjs --wanted`: Josh's list, families' asks, schools a stored pickup list names); with none, it stops at once. Until December 2026 it was "five schools a day" | GitHub, Google Sheets | [`five-schools.md`](runs/five-schools.md) |
 | The weekly run | Mondays, 6:59 am | The link sweep and the What's new drafts | GitHub | [`weekly-run.md`](runs/weekly-run.md) |
 | The monthly check | The 1st, 8:53 am, after the free pre-read | Re-reads every listing, weekend block and summer camp, and the district calendar, starting from the pre-read | GitHub | [`monthly-check.md`](runs/monthly-check.md) |
+| The review run (step W2) | Every two hours from 7:07 am to 11:07 pm | A second session reads each open code pull request at the commit it is at, against its step's spec and the standing rules, and answers `ok` or `hold` in the ops repository; it never pushes to this repository Ends within a minute when nothing is waiting. See "Code pull requests" | GitHub | [`review-run.md`](runs/review-run.md) |
 
 Each task needs both repositories, `shwamansilverbauer/phillyafterschool` and `shwamansilverbauer/phillyafterschool-ops`,
 in its settings in the Claude app: the queue and the outcome files live in the ops repository, and a run can't add a
@@ -364,6 +367,20 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   anything yet. `push_run` reads each new file once (`readback_files()`), keeps each reading once in `edit_readings`
   for an update still waiting on the listing it was sent for, checks every value, and emails the manager to confirm it
   or sends it to the owner. See "A written update, read back to the manager" in `docs/program-managers.md`.
+- **Code for the review run, in its own file** (step W2): `queue/code.json` in the ops repository, which the hourly
+  `push_run` writes only when it changes (`code_review_queue()`): `{ "written", "items": [{ "pr", "branch", "commit",
+  "title", "opened" }] }`, each open code pull request not yet read at the commit it is at. It is a file of its own, so
+  the queue run never sees it, and nothing a parent or manager wrote is in it. The review run answers in
+  `reviews/<run>.json`: `{ "run": "review-2026-12-14-0907", "items": [{ "pr": 102, "commit": "<40 hex>", "answer":
+  "ok", "says": ["…"] }, { "pr": 103, "commit": "…", "answer": "hold", "rule": "child", "says": ["…"] }] }`. `rule`,
+  for a hold, is one of `scope`, `child`, `quiet`, `names`, `paid`, `ids`, `mail`, `perm`, `switch`, `db`, `tests`,
+  `words`, `instructions`, `too-big` or `other` (`CODE_REVIEW_RULES` in `src/server/autopilot.php`; a hold with any
+  other word is kept as `other`, so it still holds); `says` is up to five plain sentences. `push_run` reads each new
+  file once (`code_review_files()`) into `code_reviews` in the accounts database, the first answer for a commit
+  standing, and nothing else in the file is read. The answers' words stay there, for the owner on Needs you, and are
+  never posted on GitHub. The run also writes an `outcomes/<run>.json` with no items, for its tokens and a failure.
+  `node scripts/review-work.mjs <ops clone>` is its worklist: what `queue/code.json` lists, less what any reviews file
+  already answered at that commit, oldest first, five a run, or "Nothing to do.".
 - **What happens to an item.** `push_run` reads each new or changed outcome file once. A review follows the same
   path: a merged pull request puts it on the site and thanks its reviewer once ("Thanks for your review", with the
   link); declined, held and failed ones email nobody (`told` -6). `declined`, `duplicate`,
@@ -611,12 +628,12 @@ one by anyone else (a bot, say), is left alone: nothing comments, nothing labels
    each held one (`code_watch()`, one notification on the phone).
 
 **The hold list** (`code.hold` in `scripts/gate.config.json`; the whole list is in step W1's pull request). If in doubt,
-hold: a list is a net, and what a change means is the review run's job (step W2).
+hold: a list is a net, and what a change means is the review run's job (step W2, below).
 
 | Row | Holds a code pull request that |
 |---|---|
 | The rules and the checks | Changes `CLAUDE.md`, anything under `.github/`, `scripts/gate.mjs`, `scripts/gate.config.json`, `scripts/merger.mjs`, `scripts/code-map.mjs`, `tests/run.mjs` or `tests/lib/harness.mjs` (the stand-in server). A change must not loosen the checks that judge it |
-| A test | Deletes or renames a file in `tests/cases/`, or, until the review run is on (`code.review`, step W2), changes one that exists. A new test is fine |
+| A test | Deletes or renames a file in `tests/cases/`. A new test is fine. A changed one is the review's to rule on (`code.review`, on since step W2); with the review off, a changed one is held here too |
 | A setting in `site.config.json` | Changes or removes a setting that exists, at any depth (`admins`, prices, payment links, the mail settings, `termsUpdated`, `privacyUpdated`). Adding a new one is fine |
 | A switch | Adds a switch to `data/switches.json` that isn't off (`false`, `"off"` or an empty list), changes or takes out one that exists, or touches `data/autopilot.json` at all |
 | Data the runs or the edit pages write | Changes a file on the data gate's allowlist, `data/copy.json` or anything under `evidence/` |
@@ -629,9 +646,48 @@ hold: a list is a net, and what a change means is the review run's job (step W2)
 | Text that addresses an AI | Adds a line, anywhere but the runs' own prompts in `docs/runs/`, that matches the hidden-instruction patterns (`hiddenInstructions`). Josh pastes the runs' prompts into their tasks himself |
 | (no row) | It no longer merges cleanly into `main`, or its build or a test failed on its test merge: held with that reason, for a session to fix |
 
+**A second session reads it** (step W2): the review run ([`docs/runs/review-run.md`](runs/review-run.md)), a scheduled
+task that didn't write the code. Every two hours from 7 am to 11 pm it reads each open code pull request not yet read
+at the commit it is at (the site lists them in `queue/code.json`; see "The private queue"), five a run: the whole
+change against `main`, the step's spec in the master plan (or the pull request's own description), the standing rules
+in `CLAUDE.md`, and what main's own gate says about it (`node scripts/gate.mjs --code <ref>`, which judges a fetched
+branch from main's checkout as git objects and runs none of it). It never checks the branch out, builds it or runs it,
+never pushes to this repository and never touches the pull request. It answers `ok` or `hold` with one rule from a
+fixed list and up to five sentences in `reviews/<run>.json`, and the site keeps the answer (`code_reviews`).
+
+| Rule | It holds when |
+|---|---|
+| `scope` | It does more, or less, than its step's spec (or its own description) says |
+| `child` | Something about a child could reach analytics, Klaviyo, a log, an admin page or another service |
+| `quiet` | A quiet page would load something from another site |
+| `names` | A person's name or address, or a secret, is in a file, a test, a commit or the pull request |
+| `paid` | Something paid changes an order, or something paid isn't labeled |
+| `ids` | An `id` changes, or a program, school or camp is removed |
+| `mail` | A new email lacks its `/*EMAIL …*/` mark, goes to someone the spec doesn't name, or isn't behind its switch |
+| `perm` | An admin page or button doesn't check `edit_can()` on the server |
+| `switch` | The feature isn't off when built, or something changes for families with its switch off |
+| `db` | A table or column is renamed or removed, or a table keyed by an account isn't deleted with it |
+| `tests` | A feature has no tests, or a changed test no longer checks what it checked and the pull request doesn't say why |
+| `words` | Wording edits in `data/copy.json` weren't carried across a reworded sentence |
+| `instructions` | Text in the change addresses an AI or asks to skip a rule (the hold list's own row catches the plain cases; this is the second net) |
+| `too-big` | The run couldn't read all of it |
+| `other` | Anything else, said in a sentence |
+
+With `"review": true` under `code` in `scripts/gate.config.json` (on since step W2), the gate asks the site, `GET
+code_check` with the pull request's number and commit (`askCode()`), and the site answers `known` and `passed`, yes or
+no, never why. Nothing on the hold list and the tests passed: with the review's ok for that commit, `autopilot-ready`;
+with no answer yet, neither label, and the comment says it waits for the review; with a hold, `needs-josh`, with "The
+review" as its reason and nothing of what the review found. A new push is a new commit, read again. The comment's
+hidden line carries `"review"`: `ok`, `hold`, `waiting`, `unasked` (the site couldn't be asked), `skipped` (the hold
+list holds it already, so the gate didn't ask) or `off`. Each hour the hourly merge asks the site about each open code
+pull request whose comment says `waiting` or `unasked` at its current commit, and sends the ones it has an answer for
+back to the gate (`recheck()`), so a pull request read at 9:07 is ready by the next hour and merged the hour after.
+One the gate judged before the review was on (its comment has no `"review"`) goes back to the gate once, to be asked.
+Approve on Needs you still merges any open one without waiting for the review.
+
 **The hourly merge** (`scripts/merger.mjs`, with `"code": "on"`). Once an hour, before the runs' batch, it takes the
-oldest code pull request labeled ready whose gate comment is a clean, tested code verdict on the commit it is at now
-(`pickCode()`), and only that one. Its test merge with that hour's `main` is laid out whole and built and tested once
+oldest code pull request labeled ready whose gate comment is a clean, tested code verdict on the commit it is at now,
+with the review's ok when the review is on (`pickCode()`), and only that one. Its test merge with that hour's `main` is laid out whole and built and tested once
 more in the read-only job; then it is squash-merged at the commit the gate checked, keeping its title ("Step M2: …
 (#123)"), and `publish.yml` is started, which builds and tests a third time before anything is live. A failed build or
 test labels it `needs-josh` with the reason in the gate's comment; one that no longer merges cleanly is held for a
@@ -640,9 +696,9 @@ step in `code.emailSteps` (M2, P8, B3, C3, C4, C5: they change what parents are 
 York, that another of them merged: it waits for the next day, whatever its label. Code pull requests judged while the
 mode was off go back to the gate, five an hour, once it is on.
 
-**What Josh sees and does.** On Needs you, "Code waiting for you" (for owners: `publish-code`) and the switch "Code
-merges by itself" (for `switches`); on the log, code merges with Undo; in the morning summary, one line; on his phone,
-one notification for each held one. See "The Needs-you page, the log, Undo and the switch" and "The morning summary" in
+**What Josh sees and does.** On Needs you, "Code waiting for you" (for owners: `publish-code`), with what the review
+run said under each one, and the switch "Code merges by itself" (for `switches`); on the log, code merges with Undo; in
+the morning summary, one line; on his phone, one notification for each held one, a review's hold included. See "The Needs-you page, the log, Undo and the switch" and "The morning summary" in
 `docs/emails.md`.
 
 **What a session does.** It never merges and never approves a pull request. Before it ends it runs
@@ -652,11 +708,14 @@ whether it will go by itself or wait for Josh, and why. A pull request that has 
 top, with why the step needs it. Nobody splits or reshapes a change to get round the list.
 
 **Turning it off.** "Code merges by itself" off, on Needs you: every code pull request then waits for Josh, and the gate
-only comments.
+only comments. The review alone is turned off with `"review": false` in `scripts/gate.config.json` (a pull request,
+which waits for Josh): code then goes on the hold list and its tests alone, and a changed test is held by the list
+again. Pausing the scheduled task without that leaves every clean code pull request waiting for a review.
 
 **Tuning,** as for the data gate: after a month, a row that held ten pull requests Josh approved every time gets
 loosened, and a merged change he undid becomes a new row and a new test. Tests: `tests/cases/52-gate-code.mjs`,
-`53-merge-code.mjs` and `54-api-code-needs.mjs`.
+`53-merge-code.mjs` and `54-api-code-needs.mjs`, and for the review `55-api-code-review.mjs` and
+`56-gate-code-review.mjs`.
 
 ### What waits for Josh
 
@@ -699,6 +758,7 @@ arrive with those phases. These rows are for the runs' data; a code pull request
 | The sender | More than three items from one sender in a day, an item that runs down another program, or an update to one program sent from another program's email domain: the queue run answers these `held` (its prompt, `docs/runs/queue-run.md`), so they wait for Josh with no pull request |
 | Payments | *Later* (Phase 7) |
 | Code (step W1) | A code pull request touches a row of its hold list (`code.hold`: the rules and the checks, a test, a setting, a switch, data, money, who gets in, what is kept about a child, the privacy page and the terms, mail that already goes out, deleting, text that addresses an AI), its build or a test failed, or it no longer merges cleanly. With "Code merges by itself" off, every code pull request |
+| Code (step W2) | The review run read it at its commit and answered `hold`, with one of its rules (`scope`, `child`, `quiet`, `names`, `paid`, `ids`, `mail`, `perm`, `switch`, `db`, `tests`, `words`, `instructions`, `too-big`, `other`). One it hasn't read yet waits, unlabeled, and isn't counted as waiting for Josh |
 
 **Where the numbers live.** The data thresholds and the templates are starting values in `scripts/gate.config.json`.
 Sender and spam thresholds will live in a private file on the host, because the repository is public.
@@ -741,8 +801,13 @@ server, whatever the page showed. Until step A5 only an owner has `publish`, `ma
 - **Code waiting for you** (step W1), for owners: every open code pull request, the held ones first, then oldest first.
   Each shows its title, its branch, how much it changes (files, lines added and removed, from the gate's comment), where
   it stands ("Held for you" with the gate's reasons; "Going by itself at the next hourly merge"; "Its tests haven't
-  passed on this commit yet"; or, while code doesn't merge by itself, that it waits for the Approve), the gate's comment,
-  and **Open on GitHub**. **Approve** squash-merges the exact commit shown, keeping its title, with the key, so GitHub
+  passed on this commit yet"; that it waits for the review run to read this commit, or that the review passed or held
+  it and the gate takes that in within the hour; or, while code doesn't merge by itself, that it waits for the
+  Approve), the gate's comment, and **Open on GitHub**. Since step W2, under the gate's reasons, what the review run
+  said about the commit it is at: "found nothing to hold", or "held it" with its rule in the site's words and the
+  word itself; its sentences; or that it read an earlier commit, or hasn't read it yet. Above the list, when the
+  review run's last answer came in. The review's words are shown here only, to owners, and are never posted on GitHub:
+  Josh approves anyway, declines, or pastes the sentences to a session to fix. **Approve** squash-merges the exact commit shown, keeping its title, with the key, so GitHub
   starts `publish.yml` by itself: any open one, held or not, without waiting for the review or the hour (Josh in a
   hurry). It is refused when the pull request moved since the page was opened, when the gate's own comment doesn't say
   its tests passed on that commit, or when it conflicts with `main`. GitHub refuses a change to `.github/` merged with a

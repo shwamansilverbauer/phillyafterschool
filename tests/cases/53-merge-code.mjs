@@ -9,6 +9,8 @@ import http from 'node:http';
 import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import { test, ok, eq, includes, ROOT } from '../lib/harness.mjs';
+// A copy of the scripts with the review (step W2) off in its gate.config.json, so these tests check step W1 as built.
+const reviewOff = dir => { const f = path.join(dir, 'scripts/gate.config.json'); const c = JSON.parse(fs.readFileSync(f, 'utf8')); c.code.review = false; fs.writeFileSync(f, JSON.stringify(c, null, 2) + '\n'); };
 
 const run = promisify(execFile);
 const BOT = 'github-actions[bot]';
@@ -60,6 +62,7 @@ test('the hourly merge and code: one ready code pull request an hour, alone and 
   try {
     fs.mkdirSync(work);
     fs.cpSync(path.join(ROOT, 'scripts'), path.join(work, 'scripts'), { recursive: true });
+    reviewOff(work);   // step W1's own behaviour; the review (step W2) is in 56-gate-code-review.mjs
     writeIn('data/programs.json', JSON.stringify([{ id: 'alpha', name: 'Alpha', hours: '3:00 to 6:00 pm' }], null, 2) + '\n');
     writeIn('data/autopilot.json', JSON.stringify({ mode: 'on', code: 'on' }));
     writeIn('docs/a.md', '# A\n'); writeIn('docs/b.md', '# B\n');
@@ -153,6 +156,7 @@ test('two steps that change what parents are emailed never merge on the same day
     gh.pulls.clear(); gh.labels.clear(); gh.comments.clear();
     fs.mkdirSync(work);
     fs.cpSync(path.join(ROOT, 'scripts'), path.join(work, 'scripts'), { recursive: true });
+    reviewOff(work);   // step W1's own behaviour; the review (step W2) is in 56-gate-code-review.mjs
     writeIn('data/autopilot.json', JSON.stringify({ mode: 'off', code: 'on' })); writeIn('docs/m.md', '# M\n');
     execFileSync('git', ['init', '-q', '--bare', bare]);
     g('init', '-q', '-b', 'main'); g('add', '-A'); g('commit', '-q', '-m', 'main'); g('remote', 'add', 'origin', 'file://' + bare); g('push', '-q', 'origin', 'main');
