@@ -7,7 +7,12 @@
 #   "shadow"  the comment only; Josh merges by hand
 #   "on"      with nothing held and the tests passed, it labels the pull request autopilot-ready, and the hourly merge
 #             below takes it
-# Any other pull request is left alone, as before.
+# Code pull requests (step W1; docs/listings.md, "Code pull requests"): every other pull request from a branch in this
+# repository, by the owner's account (never a fork's). The read-only job builds and tests GitHub's test merge with the
+# pull request's own code and tests; the judge reads what it changes as git objects, never running any of it, and
+# holds it when it touches the hold list ("code" in scripts/gate.config.json). data/autopilot.json's "code" decides
+# the rest: "off", the comment only; "on", autopilot-ready or needs-josh, and the hourly merge takes one ready code
+# pull request an hour, alone, after building and testing its test merge with that hour's main once more.
 #
 # The hourly merge (scripts/merger.mjs, scaling plan Phase 4): every ready pull request, laid on main together, built
 # and tested once with main's code, then each squash-merged at the commit the gate checked, and one publish started.
@@ -61,7 +66,7 @@ jobs:
   # Main's code with the pull request's data: build and test. Read-only.
   test:
     # Started for one pull request by gate-kick.yml, or by hand ("Check this pull request again"). The gate itself
-    # leaves alone anything that isn't a run's pull request from this repository.
+    # leaves alone a fork's pull request and one by anyone but the owner's account.
     if: github.event_name == 'workflow_dispatch' && inputs.pr != ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -107,8 +112,10 @@ jobs:
         working-directory: ${{ runner.temp }}/gate
         env:
           PLAYWRIGHT_DIR: ${{ github.workspace }}/node_modules/playwright
+        # A code pull request's own code runs here, so it runs without the step's output files: only this shell writes
+        # the result. The job's token can only read.
         run: |
-          if node build.mjs && node tests/run.mjs; then echo "result=passed" >> "$GITHUB_OUTPUT"; else echo "result=failed" >> "$GITHUB_OUTPUT"; fi
+          if env -u GITHUB_OUTPUT -u GITHUB_ENV -u GITHUB_PATH -u GITHUB_STEP_SUMMARY sh -c 'node build.mjs && node tests/run.mjs'; then echo "result=passed" >> "$GITHUB_OUTPUT"; else echo "result=failed" >> "$GITHUB_OUTPUT"; fi
 
   # The checks, the comment and the labels (needs-josh, or autopilot-ready for the hourly merge). It merges nothing.
   judge:
@@ -162,6 +169,7 @@ jobs:
       pull-requests: read
     outputs:
       mode: ${{ steps.stage.outputs.mode }}
+      code: ${{ steps.stage.outputs.code }}
       skip: ${{ steps.stage.outputs.skip }}
       batch: ${{ steps.stage.outputs.batch }}
       result: ${{ steps.tests.outputs.result }}
@@ -174,7 +182,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: The ready pull requests' data, together, and nothing else
+      - name: The ready pull requests' data, together, and nothing else (or one code pull request's test merge, alone)
         id: stage
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -199,12 +207,12 @@ jobs:
         env:
           PLAYWRIGHT_DIR: ${{ github.workspace }}/node_modules/playwright
         run: |
-          if node build.mjs && node tests/run.mjs; then echo "result=passed" >> "$GITHUB_OUTPUT"; else echo "result=failed" >> "$GITHUB_OUTPUT"; fi
+          if env -u GITHUB_OUTPUT -u GITHUB_ENV -u GITHUB_PATH -u GITHUB_STEP_SUMMARY sh -c 'node build.mjs && node tests/run.mjs'; then echo "result=passed" >> "$GITHUB_OUTPUT"; else echo "result=failed" >> "$GITHUB_OUTPUT"; fi
 
   # The hourly merge, second half: merge the batch and start one publish (or hold it, if it failed), then tidy the labels.
   merge:
     needs: batch
-    if: needs.batch.outputs.mode == 'on'
+    if: needs.batch.outputs.mode == 'on' || needs.batch.outputs.code == 'on'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

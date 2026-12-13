@@ -170,7 +170,8 @@ $rows = people_rows($db);
 $owners = array();
 foreach ($EDIT_ADMINS as $o) $owners[] = array('email' => $o, 'seen' => $db !== null ? people_seen($db, $o) : 0);
 $offered = array(); foreach ($PERMS as $p) if (in_array($p['id'], $EDIT_TEAM['offered'], true)) $offered[] = $p;
-$later = array(); foreach ($PERMS as $p) if (!in_array($p['id'], $EDIT_TEAM['offered'], true)) $later[] = $p['name'];
+$later = array(); $ownersOnly = array();
+foreach ($PERMS as $p) if (!in_array($p['id'], $EDIT_TEAM['offered'], true)) { if (!empty($p['owners'])) $ownersOnly[] = $p; else $later[] = $p['name']; }   // step W1: Publish code is an owner's alone
 ?>
 /*HERO*/
     <h1>People</h1>
@@ -243,6 +244,7 @@ $later = array(); foreach ($PERMS as $p) if (!in_array($p['id'], $EDIT_TEAM['off
     <dl class="people-perms"><?php foreach ($offered as $p) { ?><dt><?php echo pe($p['name']); ?></dt><dd><?php echo pe($p['about']); ?></dd><?php } ?></dl>
     <p class="hint">The presets: <?php $i = 0; foreach ($PRESETS as $p) { echo ($i++ ? '; ' : '') . pe($p['name'] . ' (' . $p['for'] . ')'); } ?>.</p>
     <?php if ($later) { ?><p class="hint"><?php echo pe(implode(', ', $later)); ?> come with a second step at sign-in. Until then only owners have them.</p><?php } ?>
+    <?php foreach ($ownersOnly as $p) { ?><p class="hint"><b><?php echo pe($p['name']); ?></b>: <?php echo pe($p['about']); ?></p><?php } ?>
     <p class="hint">A person taken off the team loses every admin page on their next click. Nobody’s name or address goes into the site’s public code: they stay in the accounts database on the server.</p>
   </section>
   <p><a class="btn" href="../home/">Admin home</a></p>

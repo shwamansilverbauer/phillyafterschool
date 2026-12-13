@@ -1,4 +1,5 @@
-# Starts the autopilot gate for a run's pull request (docs/listings.md, "What the gate checks").
+# Starts the autopilot gate for a pull request from this repository: a run's, a manager's edit, or code (docs/listings.md,
+# "What the gate checks" and "Code pull requests").
 #
 # The gate used to start from pull_request_target, which GitHub blocks by default in public repositories since
 # December 2, 2026. This starts it the other way: on an ordinary pull_request event, it asks for one run of
@@ -8,7 +9,8 @@
 #
 # Why that's safe: only someone who can push to this repository can open a pull request from one of its branches, and a
 # fork's pull request gets a read-only token, so its request to start the gate is refused (the gate leaves forks alone
-# anyway). The branch starts below match `branches` in scripts/gate.config.json; the gate checks them again itself.
+# anyway). Since step W1 it starts for every branch in this repository: the gate tells a run's branch (`branches` in
+# scripts/gate.config.json) from code, and leaves alone a pull request by anyone but the owner's account.
 name: Start the autopilot gate
 
 on:
@@ -21,9 +23,7 @@ permissions:
 
 jobs:
   kick:
-    if: >-
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      (startsWith(github.head_ref, 'queue-') || startsWith(github.head_ref, 'new-schools-') || startsWith(github.head_ref, 'camps-') || startsWith(github.head_ref, 'weekly-') || startsWith(github.head_ref, 'monthly-check-') || startsWith(github.head_ref, 'manager-edit-'))
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

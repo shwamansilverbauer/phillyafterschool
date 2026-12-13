@@ -1,6 +1,7 @@
 # The queue run
 
-A new scheduled task (scaling plan, Phase 4). It works the private queue twice a day, in place of the weekly run.
+A new scheduled task (scaling plan, Phase 4). It works the private queue once a day, at 2:35 pm (it ran twice a day
+until early December 2026), in place of the weekly run.
 Since Phase 6 it also rates reviews and what program managers add to a premium listing (words, offer lines, pins,
 photos and logos): reviews are answered in the outcomes file like the rest, managers' items in a decisions file.
 **After the Phase 6 pull request is merged, paste the new prompt below into the task** (it replaces the old one).
@@ -22,14 +23,15 @@ them alone as it does a program's. **Paste the prompt again once the step M1 pul
 | Setting | Value |
 |---|---|
 | Name | Philly After School queue run |
-| Schedule | Every day at 5:41 am and 12:41 pm, New York time (`CRON_TZ=America/New_York 41 5,12 * * *`) |
+| Schedule | Every day at 2:35 pm, New York time (`CRON_TZ=America/New_York 35 14 * * *`). If it changes, change `queueRunTimes` in `site.config.json` to match: the managers' and owner's pages say "next at {time}" from it |
 | Model | The one the weekly run uses today (claude-fable-5-1) |
 | Repositories | `shwamansilverbauer/phillyafterschool` and `shwamansilverbauer/phillyafterschool-ops`, both with push access |
 | Connectors | Claude Code Remote (GitHub) only |
 | Notifications | Push on, email off |
 
-The 5:41 run's pull request is checked by the gate and, with the autopilot on, merged at the next hourly merge, so
-its changes are live before the 7:30 morning summary. When the queue is empty the run ends within a minute.
+The run's pull request is checked by the gate and, with the autopilot on, merged at the next hourly merge, so its
+changes are live by late afternoon and in the next morning's summary. When the queue is empty the run ends within a
+minute. Nothing in the prompt names the time, so a change of schedule needs no new paste.
 
 Paste everything in the box below as the task's prompt.
 

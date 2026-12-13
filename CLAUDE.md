@@ -28,7 +28,7 @@ accounts, plans, claims and the edit pages. This repository is **public**.
 | `node scripts/geocode.mjs` | Puts new addresses in `data/geo.json` (the build notes any missing) |
 | `node scripts/linkcheck.mjs` | Dead and moved links in the data |
 | `node scripts/precheck.mjs` | The free pre-read before the monthly check |
-| `node scripts/gate.mjs --local` | The autopilot gate on your branch before a run opens its pull request: what would publish, what is held. `--draft` adds evidence records to fill in; `--split <dir>` moves the held listings to `<dir>` for a second pull request |
+| `node scripts/gate.mjs --local` | The autopilot gate on your branch before a run opens its pull request: what would publish, what is held. `--draft` adds evidence records to fill in; `--split <dir>` moves the held listings to `<dir>` for a second pull request. On a code branch (anything but a run's), add `--title "Step X: …"`: what the change touches and whether the hold list holds it for Josh (exit code 1 when it does) |
 | `node scripts/queue-work.mjs <ops clone>` | The queue run's worklist: items not yet answered, oldest first, 15 at most, or "Nothing to do." |
 | `node scripts/gate.mjs --report` | The shadow report: the gate's verdicts beside what Josh did (`--replay 10` checks pull requests already decided) |
 
@@ -47,7 +47,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | `data/reading.json` | Pages that need a browser or a person to read |
 | `data/geo.json` | Places for the map and distances, written by `scripts/geocode.mjs` |
 | `data/copy.json` | Wording edits made on `/edit/`. Never edit by hand |
-| `data/autopilot.json` | The autopilot switch: `off`, `shadow` or `on`. Only Josh changes it; a run's pull request that touches it is held |
+| `data/autopilot.json` | The autopilot switch: `mode` (`off`, `shadow` or `on`) for the runs, and `code` (`off` or `on`, "Code merges by itself") for code pull requests. Only Josh changes it, from Needs you; any pull request that touches it is held |
 | `evidence/<branch>.json` | A run's evidence: for each changed value, the provider's page and a quote from it. Provider quotes only |
 | `data/reviews.json`, `data/news.json`, `data/school-dates.json`, `data/days-off.json` | Reviews (each with the site's own id since Phase 6), What's new, dates for a school, the District's days off |
 | `site.config.json` | Site settings. Keys and secrets never go here |
@@ -59,19 +59,27 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | `src/server/claims-push.php` | Pushing a program manager's update live from `/edit/updates/` (Updates to approve; `/edit/claims/`, `/edit/premium/` and it are one builder, `editClaimsPhp()`): the form, the checks, one commit to `data/programs.json` on main with a `told` entry (pasted into the claims page after `gh.php`) |
 | `src/server/edit-home.php`, `edit-switches.php`, `edit-people.php` | The admin home, the switches page, and People (`/edit/people/`: who is on the team and what each can do, for owners) |
 | `src/server/queue.php` | The private queue's shared code (pasted into the API and the queue page): gathers the items, writes `queue/open.json` to the ops repository |
-| `src/server/autopilot.php`, `edit-needs.php`, `edit-autopilot.php` | The Needs-you page (`/edit/needs/`), the autopilot log with Undo (`/edit/autopilot/`), the switch, and what the morning summary reads (pasted into the API) |
+| `src/server/autopilot.php`, `edit-needs.php`, `edit-autopilot.php` | The Needs-you page (`/edit/needs/`) with Code waiting for you, the autopilot log with Undo (`/edit/autopilot/`), the switch and "Code merges by itself", and what the morning summary reads (pasted into the API) |
+| `src/server/readback.php` | A manager's written update read back to them (step M1): the readings from the ops repository, the email's links, "That's right" and "Not quite", Apply (pasted into the API, Updates to approve and Needs you) |
 | `src/server/mail.php` | The mailbox's shared code (pasted into the API, the Needs-you page and the queue page): the mail tables, sealing, the hold list for mail, the signature check |
 | `src/server/content.php` | Reviews and what managers add, without the owner (pasted into the API, the Needs-you page and the queue page, after `mail.php`): the reviews table, the text and account rules, the queue's review and content items, the signed photo links |
 | `mail/Code.gs` | The mailbox script, pasted into script.google.com inside the contact@ Google account: files the inbox, posts mail people wrote to the site, sends the replies and the outreach. Runs every 10 minutes |
 | `tests/` | The tests (`tests/README.md` says how to write one) |
-| `scripts/gate.mjs`, `scripts/gate.config.json` | The autopilot gate and its thresholds and templates |
-| `scripts/merger.mjs` | The hourly merge: everything the gate labeled `autopilot-ready`, built and tested together, merged, one publish (run by `autopilot.yml` only) |
+| `scripts/gate.mjs`, `scripts/gate.config.json` | The autopilot gate and its thresholds and templates; for code pull requests, the hold list (`code` in the config) |
+| `scripts/merger.mjs` | The hourly merge: everything the gate labeled `autopilot-ready`, built and tested together, merged, one publish; or one ready code pull request, alone (run by `autopilot.yml` only) |
+| `scripts/code-map.mjs` | Writes `docs/code-map.md`, and gives the gate `rangesOf()`: which function, constant or route a changed line falls in |
 | `scripts/queue-work.mjs` | What the queue run has left to work, from a clone of the ops repository |
 | `docs/runs/` | The five scheduled tasks' prompts (queue, camps, schools, weekly, monthly), schedules, models and connectors. The Claude app holds the live copy; change the file by pull request, then paste |
-| `.github/workflows/` | `publish.yml` (build, test, publish to `live`), `test.yml` (every pull request), `autopilot.yml` (the gate on run pull requests, and the hourly merge), `gate-kick.yml` (starts the gate for each run pull request), `alerts.yml`, `monitor.yml`, `precheck.yml` |
+| `.github/workflows/` | `publish.yml` (build, test, publish to `live`), `test.yml` (every pull request), `autopilot.yml` (the gate on run and code pull requests, and the hourly merge), `gate-kick.yml` (starts the gate for each pull request from this repository), `alerts.yml`, `monitor.yml`, `precheck.yml` |
 
 **How a change goes live.** A merge to `main` runs `publish.yml`: build, tests, then the finished files go to the
-`live` branch, which the host deploys. A failed build or test stops it and the live site stays as it was.
+`live` branch, which the host deploys. A failed build or test stops it and the live site stays as it was. Who merges
+(step W1): the hourly merge takes a run's pull request with nothing held, and, with "Code merges by itself" on, a code
+pull request with nothing on the hold list; Josh merges the rest, or approves it on Needs you. A session never does.
+
+**The plan.** Everything left to build is in `plan/master-plan.md` in the private ops repository
+(`shwamansilverbauer/phillyafterschool-ops`): what is built, the queue of steps, and each step's spec. A step's session
+reads it, all of it, before it starts.
 
 ## Which doc for which task
 
@@ -82,6 +90,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | The scheduled runs (queue run, camp run, school run, weekly, monthly) and their prompts | [`docs/listings.md`](docs/listings.md): "Keeping it current" and "The scheduled runs"; the prompts are in [`docs/runs/`](docs/runs/) |
 | The private queue, outcome files, the answers to senders | [`docs/listings.md`](docs/listings.md): "The private queue" |
 | Evidence files, the autopilot gate, what waits for Josh, the hourly merge | [`docs/listings.md`](docs/listings.md): "The autopilot gate" and "Publishing in batches" |
+| Code pull requests: the hold list, "Code merges by itself", Code waiting for you, a session's own check | [`docs/listings.md`](docs/listings.md): "Code pull requests" |
 | The Needs-you page, Approve, Undo, the switch | [`docs/listings.md`](docs/listings.md): "The Needs-you page, the log, Undo and the switch" |
 | The morning summary, pushes to the owner's phone | [`docs/emails.md`](docs/emails.md): "The morning summary" |
 | The mailbox script, mail from people, replies, the outreach sender, `X-PAS-Kind` | [`docs/emails.md`](docs/emails.md): "The mailbox script" |
@@ -114,17 +123,27 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 
 ## Standing rules
 
-These come from the site's own rules and from the scaling plan's "Rules for Opus in every session". They hold in
+These come from the site's own rules and from the master plan's "Rules for Opus in every session". They hold in
 every session and every scheduled run.
 
 **Scope**
 
-- One task or phase per session. Work on a branch (scaling work: `scale/phase-N-<slug>`) and open one pull request
-  to `main`. Never push to `main` or `live`, and never merge a code pull request.
+- One task or step per session. Work on a branch (a step of the plan: `scale/step-X-<slug>`) and open one pull request
+  to `main`. Never push to `main` or `live`. Never merge a pull request, and never approve one: the hourly merge or Josh
+  does (step W1).
+- Before ending, run `node scripts/gate.mjs --local --title "<the pull request's title>"`, and say at the top of the
+  pull request and in the last message whether it will go by itself or wait for Josh, and why. A pull request that has
+  to touch the hold list (a price, a setting, the gate, the tests' harness) says so at its top, with why the work needs
+  it. Never split or reshape a change to get round the list: it is a net, not a permission.
+- The session that builds a step updates `plan/master-plan.md` in the ops repository before it ends (the plan's rule
+  16): the Built table, the queue, the step's "Built" line with its pull request, and a "Since this was written" note
+  wherever what it built differs from a spec. Commit straight to the ops repository's `main` as
+  `Claude <noreply@anthropic.com>`, pulling first, because the runs commit there too.
 - When a choice is left open, take the option that keeps a person in the loop. List it in the pull request under
   "Decisions I made" and carry on.
 - Stop and ask Josh before anything that can't be undone and could go either way: deleting data, emailing real
-  people, changing a price or the terms.
+  people, changing a price or the terms. That covers `admins`, a payment link or the mail settings in
+  `site.config.json` too: the hold list would catch them, but ask first.
 
 **What the site publishes**
 
@@ -171,4 +190,4 @@ every session and every scheduled run.
 **The pull request description, written for a non-developer**
 
 - What changed, how to try it on a phone, what Josh has to do (keys, settings, switches), what it costs each month,
-  and how to turn it off.
+  how to turn it off, and whether it will merge by itself or wait for Josh, and why.

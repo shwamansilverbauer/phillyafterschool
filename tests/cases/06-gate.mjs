@@ -552,7 +552,7 @@ test('the gate in the workflow: shadow mode comments and labels and merges nothi
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
 
-test('how the gate starts: never pull_request_target (GitHub blocks it in public repositories); gate-kick.yml asks for main’s autopilot.yml with the pull request’s number, for the run branches only', () => {
+test('how the gate starts: never pull_request_target (GitHub blocks it in public repositories); gate-kick.yml asks for main’s autopilot.yml with the pull request’s number, for every branch in this repository (step W1: code too), and the gate sorts runs from code', () => {
   const dir = path.join(ROOT, '.github/workflows');
   for (const f of fs.readdirSync(dir).filter(f => /\.ya?ml$/.test(f))) {
     const on = (fs.readFileSync(path.join(dir, f), 'utf8').match(/^on:\n((?:[ #].*\n|\n)+)/m) || [, ''])[1];
@@ -564,9 +564,10 @@ test('how the gate starts: never pull_request_target (GitHub blocks it in public
   excludes(kick, 'actions/checkout', 'it checks out nothing from the pull request');
   includes(kick, 'gh workflow run autopilot.yml --repo "$GITHUB_REPOSITORY" --ref main -f pr="$PR"', 'it asks for main’s gate, for this pull request');
   includes(kick, 'github.event.pull_request.head.repo.full_name == github.repository', 'never for a fork');
-  const starts = [...kick.matchAll(/startsWith\(github\.head_ref, '([^']+)'\)/g)].map(m => m[1]);
-  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/gate.config.json'), 'utf8'));
-  eq(starts.sort().join(' '), [...cfg.branches].sort().join(' '), 'the same branch starts as the gate’s own list');
+  // Since step W1 every branch in this repository starts the gate: the gate itself tells a run's branch from code
+  // (isRunBranch, eligible, eligibleCode in scripts/gate.mjs), and leaves a fork or another author alone.
+  excludes(kick, 'startsWith(github.head_ref', 'no list of branch starts: code pull requests are judged too');
+  matches(kick, /^    if: github\.event\.pull_request\.head\.repo\.full_name == github\.repository\n/m, 'the one condition: this repository');
   const gate = fs.readFileSync(path.join(dir, 'autopilot.yml'), 'utf8');
   matches(gate, /^  test:\n(?:    #.*\n)*    if: github\.event_name == 'workflow_dispatch' && inputs\.pr != ''\n/m, 'the gate’s check starts only from a run for one pull request');
   excludes(gate, 'github.event.pull_request', 'nothing in the gate reads a pull_request event any more');

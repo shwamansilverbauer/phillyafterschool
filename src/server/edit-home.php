@@ -19,13 +19,15 @@ $ctx = array('db' => $db, 'gh' => 'gh', 'repo' => $REPO, 'branches' => $AP['bran
 function he($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
 // What waits on the Needs-you page, by kind (the same count that page shows), from the copy the pages keep.
 if ($ready) ap_sync($ctx);
-$mode = $ready ? ap_mode($ctx)['mode'] : '';
+$modeInfo = $ready ? ap_mode($ctx) : array('mode' => '', 'code' => '');
+$mode = $modeInfo['mode'];
 $prs = $db !== null && isset($open['edit/needs/']) ? ap_waiting($db, $mode) : array();
 $held = isset($open['edit/needs/']) ? needs_held($db, $mode) : needs_held(null);
 list($held, $prs) = needs_for($held, $prs, edit_can('decide'), edit_can('publish'), edit_can('mail'));   // only what is theirs to do
-$waiting = needs_count($held, $prs);
+$code = $db !== null && isset($open['edit/needs/']) && edit_can('publish-code') ? count(ap_code_waiting($db, isset($modeInfo['code']) ? (string) $modeInfo['code'] : '')) : 0;   // step W1: owners only
+$waiting = needs_count($held, $prs) + $code;
 $parts = array();
-foreach (array(array(count($prs), 'run pull request', 'run pull requests'), array(count($held['claims']), 'claim', 'claims'), array(count($held['reviews']), 'review', 'reviews'), array(count($held['photos']) + count($held['extras']), 'photo, word or offer', 'photos, words or offers'), array(count($held['premium']), 'premium sign-up', 'premium sign-ups'), array(count($held['payments']), 'payment', 'payments'), array(count($held['updates']), 'manager’s update', 'managers’ updates'), array(count($held['queue']), 'queue item', 'queue items'), array(count($held['mail']), 'email', 'emails')) as $p) if ($p[0] > 0) $parts[] = $p[0] . ' ' . ($p[0] === 1 ? $p[1] : $p[2]);
+foreach (array(array($code, 'code pull request', 'code pull requests'), array(count($prs), 'run pull request', 'run pull requests'), array(count($held['claims']), 'claim', 'claims'), array(count($held['reviews']), 'review', 'reviews'), array(count($held['photos']) + count($held['extras']), 'photo, word or offer', 'photos, words or offers'), array(count($held['premium']), 'premium sign-up', 'premium sign-ups'), array(count($held['payments']), 'payment', 'payments'), array(count($held['updates']), 'manager’s update', 'managers’ updates'), array(count($held['queue']), 'queue item', 'queue items'), array(count($held['mail']), 'email', 'emails')) as $p) if ($p[0] > 0) $parts[] = $p[0] . ' ' . ($p[0] === 1 ? $p[1] : $p[2]);
 $num = function ($sql) use ($db) { if ($db === null) return 0; try { return (int) $db->query($sql)->fetchColumn(); } catch (Exception $e) { return 0; } };
 $accounts = isset($open['edit/stats/']) ? $num('SELECT COUNT(*) FROM users') : 0;
 $asks = $ASKS_ON && isset($open['edit/requests/']) ? $num("SELECT COUNT(*) FROM requests r WHERE r.state = 'open' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')") : 0;

@@ -3605,6 +3605,23 @@ function publish_watch(bool $force = false): array {
   }
   return array('state' => 'none');
 }
+// Code pull requests the gate held (step W1): one notification to the owners for each, the first time the hourly job
+// sees it held, from the copy the pages keep (it looks at GitHub at most every five minutes). Gives how many were told.
+function code_watch(): array {
+  global $CFG;
+  if (!ap_github_ready()) return array('state' => 'off');
+  $ctx = ap_ctx(); $db = $ctx['db'];
+  $sync = ap_sync($ctx);
+  if ($sync['state'] === 'failed' || !ap_db($db)) return array('state' => 'failed');
+  $told = 0;
+  try { $rows = $db->query("SELECT pr, title FROM ap_prs WHERE kind = 'code' AND state = 'open' AND held = 1 AND told = 0 ORDER BY pr LIMIT 10")->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { return array('state' => 'failed'); }
+  foreach ($rows as $r) {
+    $db->prepare('UPDATE ap_prs SET told = ? WHERE pr = ?')->execute(array(now(), (int) $r['pr']));   // once, whatever the phone said
+    owner_push('Code waits for you', '#' . (int) $r['pr'] . ' ' . mb_substr((string) $r['title'], 0, 120, 'UTF-8') . ': the gate held it. Tap for the reasons on Needs you.', $CFG['siteUrl'] . '/edit/needs/#code-' . (int) $r['pr'], 'code-' . (int) $r['pr']);
+    $told++;
+  }
+  return array('state' => $told ? 'told' : 'none', 'told' => $told);
+}
 function sum_plural(int $n, string $one, string $many = ''): string { return $n . ' ' . ($n === 1 ? $one : ($many !== '' ? $many : $one . 's')); }
 function sum_when(int $t): string { if ($t <= 0) return 'never'; $d = new DateTime('@' . $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format('D M j, g:i a'); }
 // The morning summary. $today is a New York date and $clock its time ("07:30"); the tests choose both, and force it.
@@ -3623,9 +3640,11 @@ function owner_summary(string $today, string $clock, bool $force = false): array
   $week = (new DateTime($today . ' 00:00:00', $tz))->modify('-7 days'); $weekStart = $week->getTimestamp(); $weekIso = $week->format('Y-m-d');
   $site = (string) $CFG['siteUrl']; $repo = isset($CFG['repo']) ? (string) $CFG['repo'] : '';
   $ctx = ap_ctx(); $db = db();
+  ap_db($db);   // the kept copy's columns, before anything here reads it
   $gh = ap_github_ready();
   $sync = $gh ? ap_sync($ctx, true) : array('state' => 'off');
-  $mode = $gh ? ap_mode($ctx, true)['mode'] : '';
+  $modeInfo = $gh ? ap_mode($ctx, true) : array('mode' => '', 'code' => '');
+  $mode = $modeInfo['mode']; $codeMode = isset($modeInfo['code']) ? (string) $modeInfo['code'] : '';
   $v = array('site' => $CFG['siteName'], 'day' => $yday->format('l, F j'));
   $num = function (string $sql, array $args = array()): int { try { return (int) val($sql, $args); } catch (Exception $e) { return 0; } };
   $rows = function (string $sql, array $args = array()): array { try { return q($sql, $args)->fetchAll(); } catch (Exception $e) { return array(); } };
@@ -3636,7 +3655,7 @@ function owner_summary(string $today, string $clock, bool $force = false): array
   $lines = array();
   $KINDS = array('update' => array('update'), 'new-listing' => array('new listing'), 'new-school' => array('new school page'), 'link' => array('link'), 'date' => array('date'), 'note' => array('note'), 'told' => array('word from a program', 'words from programs'), 'review' => array('review'), 'news' => array('What’s new item', 'What’s new items'));
   $published = 0;
-  foreach ($rows("SELECT * FROM ap_prs WHERE state = 'merged' AND merged >= ? AND merged < ? ORDER BY merged", array($start, $end)) as $p) {
+  foreach ($rows("SELECT * FROM ap_prs WHERE state = 'merged' AND kind = 'run' AND merged >= ? AND merged < ? ORDER BY merged", array($start, $end)) as $p) {
     $published++;
     $what = array();
     foreach ($rows('SELECT kind, COUNT(*) AS n FROM ap_changes WHERE pr = ? GROUP BY kind ORDER BY n DESC', array((int) $p['pr'])) as $k) { $w = isset($KINDS[$k['kind']]) ? $KINDS[$k['kind']] : array('change'); $what[] = sum_plural((int) $k['n'], $w[0], isset($w[1]) ? $w[1] : ''); }
@@ -3659,13 +3678,21 @@ function owner_summary(string $today, string $clock, bool $force = false): array
 
   // Waiting for you.
   $prs = ap_waiting($db, $mode); $held = needs_held($db, $mode);
-  $waiting = needs_count($held, $prs);
+  $codeWait = ap_code_waiting($db, $codeMode);   // step W1
+  $waiting = needs_count($held, $prs) + count($codeWait);
   $parts = array();
-  foreach (array(array(count($prs), 'run pull request'), array(count($held['claims']), 'claim'), array(count($held['reviews']), 'review'), array(count($held['photos']), 'photo'), array(count($held['extras']), 'manager’s words or offer', 'managers’ words or offers'), array(count($held['premium']), 'premium sign-up'), array(count($held['payments']), 'payment that matches no listing', 'payments that match no listing'), array(count($held['updates']), 'manager’s update to apply', 'managers’ updates to apply'), array(count($held['queue']), 'item a run held', 'items a run held'), array(count($held['mail']), 'email from a person', 'emails from people')) as $x) if ($x[0]) $parts[] = sum_plural($x[0], $x[1], isset($x[2]) ? $x[2] : '');
+  foreach (array(array(count($codeWait), 'code pull request'), array(count($prs), 'run pull request'), array(count($held['claims']), 'claim'), array(count($held['reviews']), 'review'), array(count($held['photos']), 'photo'), array(count($held['extras']), 'manager’s words or offer', 'managers’ words or offers'), array(count($held['premium']), 'premium sign-up'), array(count($held['payments']), 'payment that matches no listing', 'payments that match no listing'), array(count($held['updates']), 'manager’s update to apply', 'managers’ updates to apply'), array(count($held['queue']), 'item a run held', 'items a run held'), array(count($held['mail']), 'email from a person', 'emails from people')) as $x) if ($x[0]) $parts[] = sum_plural($x[0], $x[1], isset($x[2]) ? $x[2] : '');
   $lines = array();
   $lines[] = array($waiting ? t(__T("{n} things wait for your say: {list}."), $v + array('n' => $waiting, 'list' => implode(', ', $parts))) : t(__T("Nothing is waiting for you."), $v), $site . '/edit/needs/');
   if ($mode !== '') $lines[] = array(t(__T("The autopilot is {mode}."), $v + array('mode' => $mode)), '');
   elseif ($gh) $lines[] = array(t(__T("The autopilot’s switch couldn’t be read from GitHub."), $v), '');
+  // Code (step W1): one line, what merged yesterday by title, and what waits for you with how long the oldest has.
+  $codeMerged = array();
+  foreach ($rows("SELECT pr, title FROM ap_prs WHERE state = 'merged' AND kind = 'code' AND merged >= ? AND merged < ? ORDER BY merged", array($start, $end)) as $c) $codeMerged[] = '#' . (int) $c['pr'] . ' ' . (string) $c['title'];
+  $oldest = 0; foreach ($codeWait as $c) if ((int) $c['created'] > 0 && ($oldest === 0 || (int) $c['created'] < $oldest)) $oldest = (int) $c['created'];
+  $days = $oldest > 0 ? max(0, (int) floor(($end - $oldest) / 86400)) : 0;
+  $since = !$codeWait ? '' : ($days >= 2 ? t(__T(", the oldest for {days} days"), $v + array('days' => $days)) : ($days === 1 ? t(__T(", the oldest for a day"), $v) : t(__T(", the oldest since yesterday"), $v)));
+  if ($codeMerged || $codeWait) $lines[] = array(t(__T("Code: {merged} merged yesterday{list}; {waiting} waiting for you{since}."), $v + array('merged' => count($codeMerged), 'list' => $codeMerged ? ' (' . implode('; ', $codeMerged) . ')' : '', 'waiting' => count($codeWait), 'since' => $since)), $codeWait ? $site . '/edit/needs/#code' : '');
   // Families' asks at listings nobody has claimed (Phase 14): nothing is emailed to those programs, so they wait here.
   if (request_on()) {
     $un = $rows("SELECT r.listing, COUNT(*) AS n FROM requests r WHERE r.state = 'open' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok') GROUP BY r.listing");
@@ -3750,7 +3777,7 @@ function owner_summary(string $today, string $clock, bool $force = false): array
 
   // Cost this week.
   $files = $num('SELECT COUNT(*) FROM queue_runs WHERE read >= ?', array($weekStart));
-  $opened = $num('SELECT COUNT(*) FROM ap_prs WHERE created >= ?', array($weekStart));
+  $opened = $num("SELECT COUNT(*) FROM ap_prs WHERE created >= ? AND kind = 'run'", array($weekStart));
   $tokens = $num("SELECT COALESCE(SUM(n), 0) FROM tally WHERE k = 'run_tokens' AND day >= ? AND day < ?", array($weekIso, $today));
   $mails = pas_mail_week();
   $fromBox = $num("SELECT COUNT(*) FROM mail_out WHERE state = 'sent' AND sent >= ?", array($weekStart));
@@ -4587,6 +4614,7 @@ switch ($method . ' ' . $action) {
       'digest' => signup_digest($digestDay, (int) $nyNow->format('G'), $test && !empty($in['digest_force'])),
       'summary' => $test && empty($in['summary_go']) ? array('state' => 'test') : owner_summary($test && preg_match('/^\d{4}-\d{2}-\d{2}$/', str($in, 'summary_today', 10)) ? str($in, 'summary_today', 10) : today_ny(), $test && preg_match('/^\d{2}:\d{2}$/', str($in, 'summary_clock', 5)) ? str($in, 'summary_clock', 5) : $nyNow->format('H:i')),
       'publish' => $test && empty($in['watch_go']) ? array('state' => 'test') : publish_watch($test),
+      'code' => $test && empty($in['code_go']) ? array('state' => 'test') : code_watch(),   // step W1
       'offsite' => offsite_run($test && !empty($in['offsite_force'])));
     if (!$dry && !$open) out(array('ok' => true, 'ran' => false, 'why' => 'outside the morning', 'told' => $told) + $off);
     if (!$dry) {

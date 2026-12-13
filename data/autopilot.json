@@ -1,4 +1,5 @@
 {
-  "about": "The autopilot switch, read by .github/workflows/autopilot.yml from main. \"off\": the gate does nothing. \"shadow\": the gate comments on each run's pull request and merges nothing; Josh merges by hand. \"on\": a run's pull request with nothing held merges itself and the site publishes. A run's pull request can never change this file. See docs/listings.md, \"The autopilot gate\".",
-  "mode": "on"
+  "about": "The autopilot switch, read by .github/workflows/autopilot.yml from main. \"mode\" is for the runs' pull requests: \"off\": the gate does nothing. \"shadow\": the gate comments on each run's pull request and merges nothing; Josh merges by hand. \"on\": a run's pull request with nothing held merges itself and the site publishes. \"code\" is for code pull requests (step W1): \"off\": the gate only comments, and Josh merges by hand; \"on\": one with nothing on the hold list merges itself at the hourly merge, and a held one waits for Josh on Needs you. No pull request may change this file. See docs/listings.md, \"The autopilot gate\" and \"Code pull requests\".",
+  "mode": "on",
+  "code": "off"
 }
