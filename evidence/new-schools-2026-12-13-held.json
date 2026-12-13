@@ -1,0 +1,1304 @@
+{
+  "run": "new-schools-2026-12-13-held",
+  "items": [
+    {
+      "item": "school:wissahickon-charter-awbury",
+      "kind": "new-listing",
+      "listing": "p:wcs-after-school",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Wissahickon Charter After School Program",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Wissahickon Charter School’s own after-school program for its kindergarten to 5th grade students, at each campus",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "aftercare"
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "aftercare",
+            "after school",
+            "ASP",
+            "Wissahickon Charter",
+            "WCS",
+            "Awbury",
+            "Fernhill"
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "815 E Washington Ln (Awbury campus) and 4700 Wissahickon Ave (Fernhill campus)",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Mount Airy"
+          ],
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-5",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-5",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "Students in grade K-5 are welcome to enroll either full or part time based on availability.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "For Wissahickon Charter students in kindergarten to 5th grade",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "For Wissahickon Charter students in kindergarten to 5th grade",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "Students in grade K-5 are welcome to enroll either full or part time based on availability.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Not published; ask the school office",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "A $25 registration fee and a one-time $100 activities fee per child, due to hold a spot; the program fee itself isn’t published. Ask the school.",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "A completed registration form, a registration fee of $25 and the one-time Activities Fee of $100 for every child you wish to register is due in order to hold a spot for that child. See the After School Program Handbook for any policies regarding ASP.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notPosted",
+          "old": null,
+          "new": [
+            "days",
+            "hours"
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "A completed registration form, a registration fee of $25 and the one-time Activities Fee of $100 for every child you wish to register is due in order to hold a spot for that child. See the After School Program Handbook for any policies regarding ASP.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-774-4370",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Forms After School Registration Forms - Awbury After School Registration Form - Fernhill Flat Rate Program",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.wissahickoncharter.org/family-resources",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Forms After School Registration Forms - Awbury After School Registration Form - Fernhill Flat Rate Program",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "online",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Forms After School Registration Forms - Awbury After School Registration Form - Fernhill Flat Rate Program",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "register.url",
+          "old": null,
+          "new": "https://docs.google.com/forms/d/e/1FAIpQLSdwZAdDmwmtJkWzlh-w35uYE9waioh5eSe95FIJ4fGfAvfbZA/viewform",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Forms After School Registration Forms - Awbury After School Registration Form - Fernhill Flat Rate Program",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "The school’s Family Resources page links a registration form for each campus. The handbook says places go first come, first served, pending availability, a completed form and an on-time fee payment; children can enroll full or part time.",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Forms After School Registration Forms - Awbury After School Registration Form - Fernhill Flat Rate Program",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "The school’s Family Resources page links a registration form for each campus. The handbook says places go first come, first served, pending availability, a completed form and an on-time fee payment; children can enroll full or part time.",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "The school’s Family Resources page links a registration form for each campus. The handbook says places go first come, first served, pending availability, a completed form and an on-time fee payment; children can enroll full or part time.",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "Students in grade K-5 are welcome to enroll either full or part time based on availability.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "From the school’s own handbook and Family Resources page. The handbook says the program opened on September 8 for 2026–27. It is for Wissahickon Charter’s own students.",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "For the 2026-27 SY, the After School Program is scheduled to open on Tuesday, September 8th.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.wissahickoncharter.org/family-resources].label",
+          "old": null,
+          "new": "Wissahickon Charter: Family Resources",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Forms After School Registration Forms - Awbury After School Registration Form - Fernhill Flat Rate Program",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.wissahickoncharter.org/family-resources].url",
+          "old": null,
+          "new": "https://www.wissahickoncharter.org/family-resources",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Forms After School Registration Forms - Awbury After School Registration Form - Fernhill Flat Rate Program",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf].label",
+          "old": null,
+          "new": "Wissahickon Charter Student and Family Handbook 2026–27",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf].url",
+          "old": null,
+          "new": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.wissahickon-charter-awbury.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Forms After School Registration Forms - Awbury After School Registration Form - Fernhill Flat Rate Program",
+          "read": "2026-12-13",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:wissahickon-charter-awbury",
+      "kind": "new-listing",
+      "listing": "p:wcs-sports-clubs",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "School sports and extracurricular activities",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Sports teams and extracurricular activities Wissahickon Charter School runs for its own students, most of them after school",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "clubs"
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "clubs",
+            "sports",
+            "basketball",
+            "wrestling",
+            "extracurricular",
+            "Wissahickon Charter",
+            "WCS"
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "Ask the school",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Not published; ask the school office",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not published",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notPosted",
+          "old": null,
+          "new": [
+            "days",
+            "hours",
+            "cost",
+            "grades"
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-774-4370",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Gymnasium The Gym is host to PE class, basketball practices and games, wrestling practice and meets, community meetings, and more.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "school",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Ask the school office (267-774-4370). The handbook says students must meet academic and behavior standards to play on a team.",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "In order to participate in our sports teams, students must meet required academic and behavior standards.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The school’s handbook says it offers a variety of extracurricular activities and sports, most after school, at the Fernhill or the Awbury campus. Its Awbury tour page says the gym hosts basketball practices and games and wrestling practice and meets. It doesn’t list the activities or their grades; ask the office what runs at Awbury.",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The school’s handbook says it offers a variety of extracurricular activities and sports, most after school, at the Fernhill or the Awbury campus. Its Awbury tour page says the gym hosts basketball practices and games and wrestling practice and meets. It doesn’t list the activities or their grades; ask the office what runs at Awbury.",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Gymnasium The Gym is host to PE class, basketball practices and games, wrestling practice and meets, community meetings, and more.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury].label",
+          "old": null,
+          "new": "Wissahickon Charter: take a tour of Awbury",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Gymnasium The Gym is host to PE class, basketball practices and games, wrestling practice and meets, community meetings, and more.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury].url",
+          "old": null,
+          "new": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Gymnasium The Gym is host to PE class, basketball practices and games, wrestling practice and meets, community meetings, and more.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf].label",
+          "old": null,
+          "new": "Wissahickon Charter Student and Family Handbook 2026–27",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf].url",
+          "old": null,
+          "new": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.wissahickon-charter-awbury.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Gymnasium The Gym is host to PE class, basketball practices and games, wrestling practice and meets, community meetings, and more.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Basketball].name",
+          "old": null,
+          "new": "Basketball",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Gymnasium The Gym is host to PE class, basketball practices and games, wrestling practice and meets, community meetings, and more.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Basketball].what",
+          "old": null,
+          "new": "Basketball practices and games in the Awbury gym",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Gymnasium The Gym is host to PE class, basketball practices and games, wrestling practice and meets, community meetings, and more.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Basketball].tags",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Gymnasium The Gym is host to PE class, basketball practices and games, wrestling practice and meets, community meetings, and more.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Wrestling].name",
+          "old": null,
+          "new": "Wrestling",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Gymnasium The Gym is host to PE class, basketball practices and games, wrestling practice and meets, community meetings, and more.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Wrestling].what",
+          "old": null,
+          "new": "Wrestling practice and meets in the Awbury gym",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Gymnasium The Gym is host to PE class, basketball practices and games, wrestling practice and meets, community meetings, and more.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "clubs[Wrestling].tags",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Gymnasium The Gym is host to PE class, basketball practices and games, wrestling practice and meets, community meetings, and more.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:wissahickon-charter-awbury",
+      "kind": "new-school",
+      "listing": "s:wissahickon-charter-awbury",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Wissahickon Charter School, Awbury campus",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Welcome to Awbury A private road leads all visitors to the main entrance of the Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "name",
+          "old": null,
+          "new": "Wissahickon Charter School, Awbury campus",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "shortName",
+          "old": null,
+          "new": "Wissahickon Charter (Awbury)",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Welcome to Awbury A private road leads all visitors to the main entrance of the Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "shortName",
+          "old": null,
+          "new": "Wissahickon Charter (Awbury)",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "aliases",
+          "old": null,
+          "new": [
+            "Wissahickon Charter School Awbury",
+            "Wissahickon Charter Awbury",
+            "WCS Awbury",
+            "Wissahickon Charter School (E Washington Ln)"
+          ],
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+          "quote": "Welcome to Awbury A private road leads all visitors to the main entrance of the Awbury campus.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "aliases",
+          "old": null,
+          "new": [
+            "Wissahickon Charter School Awbury",
+            "Wissahickon Charter Awbury",
+            "WCS Awbury",
+            "Wissahickon Charter School (E Washington Ln)"
+          ],
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "815 E Washington Ln, Philadelphia, PA 19138",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhood",
+          "old": null,
+          "new": "Mount Airy",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-8",
+          "source": "https://www.wissahickoncharter.org/",
+          "quote": "Wissahickon Charter School is a K-8 tuition-free public charter school with curricular and cultural emphases on the environment, service learning, peace and conflict resolution, and family involvement.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissal",
+          "old": null,
+          "new": "3:15 pm",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/day-in-the-life-student",
+          "quote": "3:15pm It was a good day. Mom is picking me up and I'm going to see if I can stump her with the new math fact I learned!",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "the Awbury campus dismisses at 3:15 pm; on the calendar’s early-dismissal days school ends at 12:45 pm, and late pickup for K–6 starts at 3:45 pm (1:00 pm on early days), at $1 a minute after 15 minutes",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/day-in-the-life-student",
+          "quote": "3:15pm It was a good day. Mom is picking me up and I'm going to see if I can stump her with the new math fact I learned!",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "the Awbury campus dismisses at 3:15 pm; on the calendar’s early-dismissal days school ends at 12:45 pm, and late pickup for K–6 starts at 3:45 pm (1:00 pm on early days), at $1 a minute after 15 minutes",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 18, 2026 12:45 pm Dismissal for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "the Awbury campus dismisses at 3:15 pm; on the calendar’s early-dismissal days school ends at 12:45 pm, and late pickup for K–6 starts at 3:45 pm (1:00 pm on early days), at $1 a minute after 15 minutes",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "Late pick up for K-6 students begins at 3:45pm on normal school days and 1pm on early dismissal days.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "the Awbury campus dismisses at 3:15 pm; on the calendar’s early-dismissal days school ends at 12:45 pm, and late pickup for K–6 starts at 3:45 pm (1:00 pm on early days), at $1 a minute after 15 minutes",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "15 Minutes ● Parents are notified ● Fee of $1 per minute begins",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-774-4370",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.wissahickoncharter.org/",
+          "source": "https://www.wissahickoncharter.org/",
+          "quote": "Wissahickon Charter School is a K-8 tuition-free public charter school with curricular and cultural emphases on the environment, service learning, peace and conflict resolution, and family involvement.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.source.label",
+          "old": null,
+          "new": "Wissahickon Charter 2026–27 calendar",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "Wissahickon Charter School 2026-2027 Calendar",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.source.url",
+          "old": null,
+          "new": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "Wissahickon Charter School 2026-2027 Calendar",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.lastDay",
+          "old": null,
+          "new": "2027-06-10",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "June 10, 2027 Last Day for Students, 12:45 pm Dismissal for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-07].date",
+          "old": null,
+          "new": "2026-09-07",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 7, 2026 Labor Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-07].name",
+          "old": null,
+          "new": "Labor Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 7, 2026 Labor Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-21].date",
+          "old": null,
+          "new": "2026-09-21",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 21, 2026 Yom Kippur",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-21].name",
+          "old": null,
+          "new": "Yom Kippur",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 21, 2026 Yom Kippur",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-02].date",
+          "old": null,
+          "new": "2026-10-02",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "October 2, 2026 School Closed for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-02].name",
+          "old": null,
+          "new": "Professional development, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "October 2, 2026 School Closed for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-12].date",
+          "old": null,
+          "new": "2026-10-12",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "October 12, 2026 Indigenous Peoples’ Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-12].name",
+          "old": null,
+          "new": "Indigenous Peoples’ Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "October 12, 2026 Indigenous Peoples’ Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-06].date",
+          "old": null,
+          "new": "2026-11-06",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 6, 2026 School Closed for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-06].name",
+          "old": null,
+          "new": "Professional development, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 6, 2026 School Closed for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-11].date",
+          "old": null,
+          "new": "2026-11-11",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 11, 2026 Veterans Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-11].name",
+          "old": null,
+          "new": "Veterans Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 11, 2026 Veterans Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-24].date",
+          "old": null,
+          "new": "2026-11-24",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 24, 2026",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-24].name",
+          "old": null,
+          "new": "Report card writing day, staff only",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 24, 2026",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-25].date",
+          "old": null,
+          "new": "2026-11-25",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 25-27, 2026 Thanksgiving Holiday",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-25].end",
+          "old": null,
+          "new": "2026-11-27",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 25-27, 2026 Thanksgiving Holiday",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-25].name",
+          "old": null,
+          "new": "Thanksgiving holiday",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 25-27, 2026 Thanksgiving Holiday",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-11].date",
+          "old": null,
+          "new": "2026-12-11",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "December 11, 2026 School Closed for Report Card Conferences",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-11].name",
+          "old": null,
+          "new": "Report card conferences, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "December 11, 2026 School Closed for Report Card Conferences",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-21].date",
+          "old": null,
+          "new": "2026-12-21",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "December 21, 2026 - January 1, 2027 Winter Recess",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-21].end",
+          "old": null,
+          "new": "2027-01-01",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "December 21, 2026 - January 1, 2027 Winter Recess",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-21].name",
+          "old": null,
+          "new": "Winter recess",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "December 21, 2026 - January 1, 2027 Winter Recess",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-04].date",
+          "old": null,
+          "new": "2027-01-04",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "January 4, 2027 School Closed for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-04].name",
+          "old": null,
+          "new": "Professional development, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "January 4, 2027 School Closed for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-18].date",
+          "old": null,
+          "new": "2027-01-18",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "January 18, 2027 Martin Luther King Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-18].name",
+          "old": null,
+          "new": "Martin Luther King Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "January 18, 2027 Martin Luther King Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-05].date",
+          "old": null,
+          "new": "2027-02-05",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 5, 2027 School Closed for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-05].name",
+          "old": null,
+          "new": "Professional development, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 5, 2027 School Closed for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-15].date",
+          "old": null,
+          "new": "2027-02-15",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 15, 2027 Presidents’ Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-15].name",
+          "old": null,
+          "new": "Presidents’ Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 15, 2027 Presidents’ Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-16].date",
+          "old": null,
+          "new": "2027-02-16",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 16, 2027 Flex Day - School Closed (unless 2 or more snow days before 2/13/26)",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-16].name",
+          "old": null,
+          "new": "Flex day, school closed unless there have been two or more snow days",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 16, 2027 Flex Day - School Closed (unless 2 or more snow days before 2/13/26)",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-05].date",
+          "old": null,
+          "new": "2027-03-05",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 5, 2027",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-05].name",
+          "old": null,
+          "new": "Report card writing day, staff only",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 5, 2027",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-10].date",
+          "old": null,
+          "new": "2027-03-10",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 10, 2027 Eid Al-Fitr",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-10].name",
+          "old": null,
+          "new": "Eid al-Fitr",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 10, 2027 Eid Al-Fitr",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-19].date",
+          "old": null,
+          "new": "2027-03-19",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 19, 2027 School Closed for Report Card Conferences",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-19].name",
+          "old": null,
+          "new": "Report card conferences, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 19, 2027 School Closed for Report Card Conferences",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-22].date",
+          "old": null,
+          "new": "2027-03-22",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 22-26, 2027 Spring Break - School Closed",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-22].end",
+          "old": null,
+          "new": "2027-03-26",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 22-26, 2027 Spring Break - School Closed",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-22].name",
+          "old": null,
+          "new": "Spring break",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 22-26, 2027 Spring Break - School Closed",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-29].date",
+          "old": null,
+          "new": "2027-03-29",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 29, 2027 School Closed for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-29].name",
+          "old": null,
+          "new": "Professional development, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 29, 2027 School Closed for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-17].date",
+          "old": null,
+          "new": "2027-05-17",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "May 17, 2027 Eid Al-Adha",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-17].name",
+          "old": null,
+          "new": "Eid al-Adha",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "May 17, 2027 Eid Al-Adha",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-31].date",
+          "old": null,
+          "new": "2027-05-31",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "May 31, 2027 Memorial Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-31].name",
+          "old": null,
+          "new": "Memorial Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "May 31, 2027 Memorial Day",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Wissahickon Charter has a second campus, Fernhill, at 4700 Wissahickon Ave. This page is for the Awbury campus on Washington Lane.",
+            "If you know a program that serves Wissahickon Charter (Awbury) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "A completed registration form, a registration fee of $25 and the one-time Activities Fee of $100 for every child you wish to register is due in order to hold a spot for that child. See the After School Program Handbook for any policies regarding ASP.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Wissahickon Charter has a second campus, Fernhill, at 4700 Wissahickon Ave. This page is for the Awbury campus on Washington Lane.",
+            "If you know a program that serves Wissahickon Charter (Awbury) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Wissahickon Charter has a second campus, Fernhill, at 4700 Wissahickon Ave. This page is for the Awbury campus on Washington Lane.",
+            "If you know a program that serves Wissahickon Charter (Awbury) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 21, 2026 Yom Kippur",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Wissahickon Charter has a second campus, Fernhill, at 4700 Wissahickon Ave. This page is for the Awbury campus on Washington Lane.",
+            "If you know a program that serves Wissahickon Charter (Awbury) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 10, 2027 Eid Al-Fitr",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Wissahickon Charter has a second campus, Fernhill, at 4700 Wissahickon Ave. This page is for the Awbury campus on Washington Lane.",
+            "If you know a program that serves Wissahickon Charter (Awbury) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 18, 2026 12:45 pm Dismissal for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Wissahickon Charter has a second campus, Fernhill, at 4700 Wissahickon Ave. This page is for the Awbury campus on Washington Lane.",
+            "If you know a program that serves Wissahickon Charter (Awbury) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "April 27-29, 2027 12:45 Dismissal: English/Language Arts PSSA, Grades 3-8",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Wissahickon Charter has a second campus, Fernhill, at 4700 Wissahickon Ave. This page is for the Awbury campus on Washington Lane.",
+            "If you know a program that serves Wissahickon Charter (Awbury) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "May 4-5, 2027 12:45 Dismissal: Mathematics PSSA, Grades 3-8",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Wissahickon Charter has a second campus, Fernhill, at 4700 Wissahickon Ave. This page is for the Awbury campus on Washington Lane.",
+            "If you know a program that serves Wissahickon Charter (Awbury) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "June 10, 2027 Last Day for Students, 12:45 pm Dismissal for Professional Development",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Wissahickon Charter has a second campus, Fernhill, at 4700 Wissahickon Ave. This page is for the Awbury campus on Washington Lane.",
+            "If you know a program that serves Wissahickon Charter (Awbury) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138 Phone: 267.774.4370 Fax: 215.438.2708 Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144",
+          "read": "2026-12-13",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:wissahickon-charter-awbury",
+      "kind": "news",
+      "listing": "n:2026-12-13|One more school: Wissahickon Charter (Awbury)",
+      "outcome": "published",
+      "fields": []
+    }
+  ]
+}
