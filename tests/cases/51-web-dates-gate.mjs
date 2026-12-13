@@ -1,41 +1,49 @@
-// Sign-up dates need an account, in a browser (the tests run the switch on): signed out, the sign-up calendar is a
-// preview with no rows and a listing shows the lock instead of its dates; signing in from a lock comes back to the
-// same listing with its dates showing; and the server keeps the new places a sign-in can come back to.
+// Sign-up dates need an account, in a browser (the tests run the switch on): signed out, the sign-up calendar shows
+// every row, the days sign-ups open with their dates and the other kinds locked; a listing shows the lock in place of
+// a locked date; the home page has no Sign-up dates box; signing in from a lock comes back to the same listing with its
+// dates showing; and the server keeps the new places a sign-in can come back to.
 import fs from 'node:fs';
 import { test, ok, eq, includes, someone, codeIn } from '../lib/harness.mjs';
 
-const flat = s => s.replace(/\s+/g, ' ').trim();
-// A program with a date ahead (from the calendar's own rows) whose page shows it: a weekend-only listing's page has no
-// "Next term" row.
+// A program with a locked date ahead (from the calendar's own rows) whose page shows it: a weekend-only listing's page
+// has no "Next term" row.
 const datedProgram = site => [...new Set([...site.read('sign-up-dates/index.html').matchAll(/data-key="p:([a-z0-9-]+)"/g)].map(m => m[1]))]
-  .find(id => site.read(`programs/${id}/index.html`).includes('<div class="cal date-lock when-out">'));
+  .find(id => site.read(`programs/${id}/index.html`).includes('<span class="cal date-lock when-out">'));
 
-test('signed out: the sign-up calendar is a preview (no rows, no months in the strip), a listing shows the lock instead of its dates, and signed in both show the dates', async (ctx) => {
+test('signed out: the sign-up calendar shows every row with the locked kinds’ dates hidden, a listing shows the lock instead of a locked date, the home page has no Sign-up dates; signed in, all of it shows', async (ctx) => {
   const id = datedProgram(ctx.site);
-  ok(id, 'a program with a date ahead');
+  ok(id, 'a program with a locked date ahead');
+  const html = ctx.site.read('sign-up-dates/index.html');
+  const all = (html.match(/<div class="drow dk-/g) || []).length, locked = (html.match(/<div class="drow dk-(early|aid|last)"/g) || []).length;
+  ok(locked > 0 && locked < all, `some rows are locked and some aren’t (${locked} of ${all})`);
   const b = await ctx.browser();
   const t = await b.context(ctx.site);
   const page = await t.open('/sign-up-dates/');
-  ok(await page.locator('#see-dates').isVisible(), 'the preview shows');
-  eq(await page.locator('.drow:visible').count(), 0, 'no row shows');
-  ok(!(await page.locator('#dates-list').isVisible()), 'nor the filters');
-  eq(await page.locator('.jump-wrap a[href^="#m-"]').count(), 0, 'and the strip under the menu names no month');
-  includes(flat(await page.locator('#see-dates').innerText()), 'DATES AHEAD, IN ONE LIST');
-  includes(await page.locator('#see-dates a.btn.primary').getAttribute('href'), 'register/?next=dates');
+  eq(await page.locator('.drow:visible').count(), all, 'every row shows, for search and for parents');
+  eq(await page.locator('.drow-locked:visible').count(), locked, 'the locked ones without their date');
+  eq(await page.locator('.drow.dk-open .drow-when:visible').count(), all - locked, 'the days sign-ups open with theirs');
+  eq(await page.locator('.drow-label.dates-gated:visible').count(), 0, 'no locked row’s label');
+  ok(await page.locator('.date-band').isVisible(), 'the line above the list');
+  includes(await page.locator('.drow-lockline a').first().getAttribute('href'), 'account/?next=dates');
+  const home = await t.open('/');
+  eq(await home.locator('#start a[href$="sign-up-dates/"]:visible').count(), 0, 'no Sign-up dates on the home page');
   const prog = await t.open(`/programs/${id}/`);
   ok(await prog.locator('.date-lock').first().isVisible(), 'the lock shows on the listing');
-  eq(await prog.locator('.cal[data-date]:visible').count(), 0, 'and no date');
+  eq(await prog.locator('.cal.dates-gated:visible').count(), 0, 'and no locked date');
   includes(await prog.locator('.date-lock a').first().getAttribute('href'), `account/?next=d:p:${id}`);
   eq(t.errors.length, 0, t.errors.join(' | '));
   await t.close();
-  // Signed in, the same two pages show the dates and no lock.
+  // Signed in, all of it shows and no lock.
   const pat = ctx.api().as(someone('gate'), 'Pat', 'Lee');
   const s = await b.context(ctx.site, { sid: pat.cookie });
   const list = await s.open('/sign-up-dates/');
-  ok(await list.locator('.drow:visible').count() > 0, 'the rows show');
-  ok(!(await list.locator('#see-dates').isVisible()), 'and not the preview');
+  eq(await list.locator('.drow-when:not(.drow-locked):visible').count(), all, 'every row’s date shows');
+  eq(await list.locator('.drow-locked:visible').count(), 0, 'and no lock');
+  ok(!(await list.locator('.date-band').isVisible()), 'nor the line');
+  const h2 = await s.open('/');
+  eq(await h2.locator('#start a[href$="sign-up-dates/"]:visible').count(), 1, 'Sign-up dates on the home page');
   const p2 = await s.open(`/programs/${id}/`);
-  ok(await p2.locator('.cal[data-date]:visible').count() > 0, 'the listing’s dates show');
+  ok(await p2.locator('.cal.dates-gated:visible').count() > 0, 'the listing’s locked dates show');
   eq(await p2.locator('.date-lock:visible').count(), 0, 'and no lock');
   eq(s.errors.length, 0, s.errors.join(' | '));
   await s.close();

@@ -41,8 +41,8 @@ const SWITCHES = [
     off: 'No page and no link to it, no label beside a date, and the emails read as they did before. The kinds stay in the data.',
     cost: 'Nothing.' },
   { id: 'datesNeedAccount', key: 'datesNeedAccount', name: 'Sign-up dates need an account', part: 'Dec 2026',
-    on: 'Sign-up dates, early-price deadlines and a camp’s “Signing up” details show only to someone signed in: on /sign-up-dates/, on every program and camp page, on a school’s list and in its “This week”. Signed out, each spot says how many dates are posted (and whether one is when the price goes up), with “Log in to see them” and “Create a free account”, which bring the person back to the same page. /sign-up-dates/ shows how many dates are ahead, of each kind, and who has posted them. The pages stay in Google.',
-    off: 'Everyone sees every date, as before. Date emails and update emails need an account (a follow) either way.',
+    on: 'When sign-ups open stays open to everyone (it’s what parents search for). When an early price ends, when aid is due and the last day to enroll show only to someone signed in: on /sign-up-dates/, on every program and camp page, on a school’s list and in its “This week”. Signed out, each spot says what is posted (“When the price goes up is posted.”) with “Log in to see it” and “Create a free account”, which bring the person back to the same page. The Sign-up dates box on the home page shows only signed in. The pages stay in Google.',
+    off: 'Everyone sees every date, as before, and the home page shows Sign-up dates to everyone. Date emails and update emails need an account (a follow) either way.',
     cost: 'Nothing.' },
 ];
 const SWITCH_FILE = fs.existsSync(path.join(ROOT, 'data/switches.json')) ? readJson('data/switches.json') : {};
@@ -1068,24 +1068,25 @@ const registerText = p => {
   if (r.how === 'school') t = [t, p.phone ? `School office: ${phoneLink(p)}.` : ''].filter(Boolean).join(' ');
   return t;
 };
-// ----- sign-up dates for someone signed in only ("datesNeedAccount"; docs/pages.md "Sign-up dates need an account") -----
-// The dates stay in the page, so search engines still read them (each page says so in its structured data, the way a
-// paywall does), but they carry .when-in and show only once the browser is signed in. In their place, .when-out, a
-// line says how many dates are posted, and whether one is the day the price goes up, with "Log in to see them" and
+// ----- sign-up dates for someone signed in ("datesNeedAccount"; docs/pages.md "Sign-up dates need an account") -----
+// The day sign-ups open is for everyone: it's what parents search for. The other kinds of date (the day a lower price
+// ends, aid applications due, the last day to enroll) show only signed in. They stay in the page, so search engines
+// still read them (each page says so in its structured data, the way a paywall does), but carry .when-in. In their
+// place, .when-out, a line says what is posted ("When the price goes up is posted.") with "Log in to see it" and
 // "Create a free account". Each comes back to where it was: "back" is the sign-in's next (d:p:<program>,
 // d:c:<camp>, d:s:<school> or dates).
-const gatedCls = () => DATES_GATE ? ' when-in dates-gated' : '';
+const dateLocked = d => DATES_GATE && dateKind(d) !== 'open';
+const gatedCls = d => dateLocked(d) ? ' when-in dates-gated' : '';
 const LOCK_ICON = `<svg class="lock-i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7zm2 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>`;
 const lockLinks = (depth, back, place, one) => `<span class="date-lock-go"><a href="${link('account/', depth)}?next=${esc(back)}" data-plan-cta="${place}">${one ? T(`Log in to see it`) : T(`Log in to see them`)}</a> <a href="${link('register/', depth)}?next=${esc(back)}" data-plan-cta="${place}">${T(`Create a free account`)}</a></span>`;
-// dates: the date entries behind the lock. None when only words are behind it (a program's "Next term", a camp's
-// "Signing up"): then the line is just the two links. tag: span or div.
+// The lock for one spot's dates: '' when none of them is locked. tag: span or div.
+const LOCKED_ONE = { early: `When the price goes up is posted.`, aid: `When aid applications are due is posted.`, last: `The last day to enroll is posted.` };
 const datesLock = (dates, depth, back, place, tag = 'span') => {
-  if (!DATES_GATE) return '';
-  const n = dates.length, early = SIGNUP_DATES && dates.some(d => dateKind(d) === 'early');
-  const say = !n ? ''
-    : n === 1 ? (early ? T(`A sign-up date is posted: the day the price goes up.`) : T(`A sign-up date is posted.`))
-    : early ? T(`{n} sign-up dates are posted, including when the price goes up.`, { n }) : T(`{n} sign-up dates are posted.`, { n });
-  return `<${tag} class="cal date-lock when-out">${LOCK_ICON}<span class="date-lock-t">${say ? `<b>${say}</b> ` : ''}${lockLinks(depth, back, place, n <= 1)}</span></${tag}>`;
+  const locked = dates.filter(dateLocked);
+  if (!locked.length) return '';
+  const n = locked.length, early = locked.some(d => dateKind(d) === 'early');
+  const say = n === 1 ? T(LOCKED_ONE[dateKind(locked[0])]) : early ? T(`{n} deadlines are posted, including when the price goes up.`, { n }) : T(`{n} deadlines are posted.`, { n });
+  return `<${tag} class="cal date-lock when-out">${LOCK_ICON}<span class="date-lock-t"><b>${say}</b> ${lockLinks(depth, back, place, n === 1)}</span></${tag}>`;
 };
 // The structured data that tells search engines some of the page is for signed-in visitors (Google's markup for
 // content behind a sign-in), added to a page's graph when it holds gated dates.
@@ -1096,15 +1097,16 @@ const withGatedLd = (ld, html) => {
   const { '@context': ctx, '@graph': graph, ...rest } = ld;
   return { '@context': ctx || 'https://schema.org', '@graph': [...(graph || [rest]), gatedLd()] };
 };
-const datesHtml = (p, depth) => upcomingDates(p).map(d => `<span class="cal" data-date="${d.date}">${kindTag(d)}<b>${shortDate(d.date)}:</b> ${esc(d.label)}. ${PREVIEW ? '' : `<a href="${link('cal/' + p.id + '-' + d.date + '.ics', depth)}" data-track="calendar">Add to calendar</a> `}<a href="${esc(gcalUrl(p, d))}" target="_blank" rel="noopener" data-track="calendar">${PREVIEW ? 'Add to Google Calendar' : 'Google Calendar'}</a></span>`).join('');
-// A program's "Next term" row: what it says about its next term, then its sign-up dates. Both are about signing up,
-// so with "datesNeedAccount" on both are behind the lock. folded: the program page folds long words (fold()).
-// anchor: the program page's, where a sign-in from the lock lands (#signup-dates).
+const datesHtml = (p, depth) => upcomingDates(p).map(d => `<span class="cal${gatedCls(d)}" data-date="${d.date}">${kindTag(d)}<b>${shortDate(d.date)}:</b> ${esc(d.label)}. ${PREVIEW ? '' : `<a href="${link('cal/' + p.id + '-' + d.date + '.ics', depth)}" data-track="calendar">Add to calendar</a> `}<a href="${esc(gcalUrl(p, d))}" target="_blank" rel="noopener" data-track="calendar">${PREVIEW ? 'Add to Google Calendar' : 'Google Calendar'}</a></span>`).join('');
+// A program's "Next term" row: what it says about its next term, then its sign-up dates, the locked ones with the lock
+// after them (and the words too, when there is a locked date). folded: the program page folds long words (fold()). anchor: the program page's, where a sign-in from
+// the lock lands (#signup-dates).
 const nextTermHtml = (p, depth, { folded = false, anchor = false } = {}) => {
-  const words = esc(p.register.nextTerm || ''), ds = upcomingDates(p);
-  const html = folded ? fold(words, datesHtml(p, depth)) : words + datesHtml(p, depth);
-  if (!DATES_GATE || !html) return html;
-  return `<div class="when-in dates-gated">${anchor ? '<span class="anchor" id="signup-dates"></span>' : ''}${html}</div>${datesLock(ds, depth, `d:p:${p.id}`, 'dates-listing', 'div')}`;
+  const lock = datesLock(upcomingDates(p), depth, `d:p:${p.id}`, 'dates-listing');
+  const words = folded ? fold(esc(p.register.nextTerm || '')) : esc(p.register.nextTerm || '');
+  const dates = (anchor && lock ? '<span class="anchor" id="signup-dates"></span>' : '') + datesHtml(p, depth) + lock;
+  // the words sit beside a locked date, and often say it, so they are locked with it
+  return (lock && words ? `<div class="when-in dates-gated">${words}</div>` : words) + dates;
 };
 const average = revs => revs.reduce((a, x) => a + x.stars, 0) / revs.length;
 const reviewItems = revs => revs.map(x => `<li><span class="stars" role="img" aria-label="${x.stars} out of 5 stars">${stars(x.stars)}</span><p>${esc(x.comment)}</p><span class="by">${x.kid ? `${esc(kidBy(x))} at ${esc(schoolShort(x.school))}` : `${esc(x.name)}, ${esc(schoolShort(x.school))} parent`}, ${monthYear(x.date)}</span></li>`).join('');
@@ -2380,13 +2382,13 @@ function schoolWeekSection(s) {
   const sd = schoolDatesFile.schools?.[s.id] || {};
   const weeks = [schoolWeek(s, thisMonday()), schoolWeek(s, isoAdd(thisMonday(), 7))];
   const tag = l => l.by === 'parent' ? ` <span class="wk-by">${T(`from a parent`)}</span>` : l.by === 'school' ? ` <span class="wk-by">${T(`school calendar`)}</span>` : '';
-  // a day's sign-up lines, signed out with "datesNeedAccount" on: the lock in their place (they keep .when-in)
+  // a day's locked sign-up lines ("datesNeedAccount"): the lock after them, signed out (they keep .when-in)
   const weekLock = su => su.length ? datesLock(su.map(l => l.rd), 1, `d:s:${s.id}`, 'dates-week') : '';
   const show = (w, title) => {
     const days = [...new Set(w.lines.map(l => l.d))];
     return `<div class="wk-card">
       <h3>${title} <span class="hint">${esc(weekLabel(w.monday).replace(/^Week of /, ''))}</span></h3>
-      ${days.length ? `<dl>${days.map(d => `<dt>${esc(dayDate(d))}</dt><dd>${w.lines.filter(l => l.d === d).map(l => `<span class="wk-${l.kind}${l.kind === 'signup' ? gatedCls() : ''}">${l.href ? `<a href="${link(l.href, 1)}">${esc(l.what)}</a>` : esc(l.what)}${l.note ? ` <span class="hint">${esc(l.note)}</span>` : ''}${tag(l)}</span>`).join('')}${weekLock(w.lines.filter(l => l.d === d && l.kind === 'signup'))}</dd>`).join('')}</dl>` : `<p class="hint">${T(`Nothing out of the ordinary that we know of.`)}</p>`}
+      ${days.length ? `<dl>${days.map(d => `<dt>${esc(dayDate(d))}</dt><dd>${w.lines.filter(l => l.d === d).map(l => `<span class="wk-${l.kind}${l.kind === 'signup' ? gatedCls(l.rd) : ''}">${l.href ? `<a href="${link(l.href, 1)}">${esc(l.what)}</a>` : esc(l.what)}${l.note ? ` <span class="hint">${esc(l.note)}</span>` : ''}${tag(l)}</span>`).join('')}${weekLock(w.lines.filter(l => l.d === d && l.kind === 'signup'))}</dd>`).join('')}</dl>` : `<p class="hint">${T(`Nothing out of the ordinary that we know of.`)}</p>`}
     </div>`;
   };
   return `<section class="section this-week" id="this-week">
@@ -2559,6 +2561,7 @@ function homePage() {
   };
   const who = k => `<span class="start-who" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false">${WHO[k]}</svg></span>`;
   const go = (href, label, hint, icon) => `<a class="start-go" href="${href}"><span class="start-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="${ICON[icon]}"/></svg></span><span><b>${label}</b>${hint ? `<small>${hint}</small>` : ''}</span></a>`;
+  // Parents' list: with "datesNeedAccount" on, Sign-up dates is only for someone signed in.
   const body = `${nextOffBar(0)}
 <section class="section" id="start">
   <div class="starts">
@@ -2566,7 +2569,7 @@ function homePage() {
       <div class="start-head">${who('parent')}<div><p class="kicker">${T(`Start here`)}</p> <h2>${T(`Parents`)}</h2></div></div>
       <div class="start-list">
         ${go(link(schedulesPath, 0), T(`Build a schedule`), T(`The school week, days off and the summer`), 'week')}
-        ${SIGNUP_DATES ? go(link(datesPath, 0), T(`Sign-up dates`), T(`When camps and classes open registration, and when prices go up`), 'clock') : ''}
+        ${SIGNUP_DATES ? (DATES_GATE ? '<span class="when-in" style="display:contents">' : '') + go(link(datesPath, 0), T(`Sign-up dates`), T(`When camps and classes open registration, and when prices go up`), 'clock') + (DATES_GATE ? '</span>' : '') : ''}
         ${GROUPS ? `<span class="when-out" style="display:contents">${go(link('register/', 0), T(`Create a free account`), T(`Keep every plan, and get the whole year in one calendar`), 'person')}</span>` : ''}
         ${GROUPS && daysOff ? `<span class="when-in" style="display:contents">${go(link('to-do/', 0), T(`To-do list`), T(`The camp days you’ve planned and haven’t signed up for yet`), 'tick')}</span>` : ''}
       </div>
@@ -7682,17 +7685,18 @@ const campWeeksShort = c => { const m = /(January|February|March|April|May|June|
 function summerBlock(c, D, inProgram = false) {
   const year = summerYear;
   const where = [c.address, c.town ? T(`outside Philadelphia`) : (c.neighborhoods || []).join(', ')].filter(Boolean);
+  const rows = [['Ages', fold(esc(c.ages || ''))], ['Weeks', fold(esc(c.weeks || ''))], ['Hours', fold(esc(c.hours || ''))], ['Before and after', fold(esc(c.extended || ''))], ['Cost', fold(esc(c.cost || ''))], ['Help with cost', fold(esc(c.aid || ''))], ['Where', esc(where.length === 2 ? `${where[0]} (${where[1]})` : where[0] || '')], ['Bus from Philadelphia', fold(esc(c.bus || ''))], ['Signing up', fold(esc(c.signup || ''))], ['Phone', c.phone ? `<a href="tel:+1-${esc(c.phone)}">${esc(c.phone)}</a>` : '']]
+    .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`);
   const campDates = (c.dates || []).filter(d => d.date >= TODAY);
-  // With "datesNeedAccount" on, "Signing up" and "Dates" show only signed in, and a "Signing up" row with the lock
-  // stands in their place signed out (see datesLock()). On a program's page the lock brings the person back to it.
-  const gated = DATES_GATE && (campDates.length > 0 || !!c.signup), gCls = gated ? ' class="when-in dates-gated"' : '';
-  const host = inProgram && programs.find(p => p.id === c.program);
-  const anchor = gated && !(host && upcomingDates(host).length) ? '<span class="anchor" id="signup-dates"></span>' : '';
-  const rows = [['Ages', fold(esc(c.ages || ''))], ['Weeks', fold(esc(c.weeks || ''))], ['Hours', fold(esc(c.hours || ''))], ['Before and after', fold(esc(c.extended || ''))], ['Cost', fold(esc(c.cost || ''))], ['Help with cost', fold(esc(c.aid || ''))], ['Where', esc(where.length === 2 ? `${where[0]} (${where[1]})` : where[0] || '')], ['Bus from Philadelphia', fold(esc(c.bus || ''))], ['Signing up', c.signup ? anchor + fold(esc(c.signup)) : '', gCls], ['Phone', c.phone ? `<a href="tel:+1-${esc(c.phone)}">${esc(c.phone)}</a>` : '']]
-    .filter(([, v]) => v).map(([k, v, cls = '']) => `<dt${cls}>${k}</dt><dd${cls}>${v}</dd>`);
   const campCal = campAsListing(c);
-  if (campDates.length) rows.splice(-1, 0, `<dt${gCls}>Dates</dt><dd class="dates${gated ? ' when-in dates-gated' : ''}">${c.signup ? '' : anchor}${campDates.map(d => `<span class="cal" data-date="${d.date}">${kindTag(d)}<b>${shortDate(d.date)}:</b> ${esc(d.label.replace(/\.$/, ''))}. ${PREVIEW ? '' : `<a href="${link('cal/' + campCal.id + '-' + d.date + '.ics', D)}" data-track="calendar">Add to calendar</a> `}<a href="${esc(gcalUrl(campCal, d))}" target="_blank" rel="noopener" data-track="calendar">${PREVIEW ? 'Add to Google Calendar' : 'Google Calendar'}</a></span>`).join('')}</dd>`);
-  if (gated) rows.splice(-1, 0, `<dt class="when-out">Signing up</dt><dd class="when-out">${datesLock(campDates, D, host ? `d:p:${host.id}` : `d:c:${c.id}`, 'dates-listing', 'div')}</dd>`);
+  // With "datesNeedAccount" on, the locked kinds of date show only signed in, with the lock after them (datesLock()). On a
+  // program's page the lock brings the person back to the program.
+  const host = inProgram && programs.find(p => p.id === c.program);
+  const lock = datesLock(campDates, D, host ? `d:p:${host.id}` : `d:c:${c.id}`, 'dates-listing');
+  const anchor = lock && !(host && upcomingDates(host).some(dateLocked)) ? '<span class="anchor" id="signup-dates"></span>' : '';
+  // its "Signing up" words sit beside the locked date, and often say it, so they are locked with it
+  if (lock && c.signup) { const i = rows.findIndex(x => x.startsWith('<dt>Signing up</dt>')); if (i > -1) rows[i] = rows[i].replace('<dt>', '<dt class="when-in dates-gated">').replace('<dd>', '<dd class="when-in dates-gated">'); }
+  if (campDates.length) rows.splice(-1, 0, `<dt>Dates</dt><dd class="dates">${anchor}${campDates.map(d => `<span class="cal${gatedCls(d)}" data-date="${d.date}">${kindTag(d)}<b>${shortDate(d.date)}:</b> ${esc(d.label.replace(/\.$/, ''))}. ${PREVIEW ? '' : `<a href="${link('cal/' + campCal.id + '-' + d.date + '.ics', D)}" data-track="calendar">Add to calendar</a> `}<a href="${esc(gcalUrl(campCal, d))}" target="_blank" rel="noopener" data-track="calendar">${PREVIEW ? 'Add to Google Calendar' : 'Google Calendar'}</a></span>`).join('')}${lock}</dd>`);
   const plan = summerPlan.camps.find(x => x.c.id === c.id) || { on: [], exact: false };
   const old = c.season && c.season < year;
   // on a program's page the camp's own facts, which its own page keeps in the hero
@@ -7929,13 +7933,13 @@ function datesPage() {
   const D = 1, rows = signupDateRows();
   const weekdayShort = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
   const row = (r, i) => {
-    const k = dateKind(r.d), calId = r.cal.id;
+    const k = dateKind(r.d), calId = r.cal.id, g = gatedCls(r.d);
     return `<div class="drow dk-${k}" id="d-${esc(r.key.replace(':', '-'))}-${r.d.date}" ${itemAttrs({ ...r.shaped, _kind: r.kind }, [r.d.label, DATE_KIND_FILTER[k], ...(r.shaped.neighborhoods || [])])} data-dkind="${k}" data-key="${esc(r.key)}">
-    <p class="drow-when"><span>${weekdayShort(r.d.date)}</span><b>${shortDate(r.d.date)}</b></p>
+    <p class="drow-when${g}"><span>${weekdayShort(r.d.date)}</span><b>${shortDate(r.d.date)}</b></p>${g ? `<p class="drow-when drow-locked when-out">${LOCK_ICON}<span>${T(`Free with an account`)}</span></p>` : ''}
     <div class="drow-main">
       <p class="drow-top">${kindTag(r.d)}<a class="drow-name" href="${r.href(D)}">${esc(r.name)}</a> <span class="drow-kind">${esc(KIND_NAME[r.kind])}</span><span class="drow-mi" data-mi hidden></span></p>
-      <p class="drow-label">${esc(r.d.label.trim().replace(/\.$/, ''))}.</p>
-      <p class="drow-acts">${PREVIEW ? '' : `<a href="${link('cal/' + calId + '-' + r.d.date + '.ics', D)}" data-track="calendar">${T(`Add to calendar`)}</a>`}<a href="${esc(gcalUrl(r.cal, r.d))}" target="_blank" rel="noopener" data-track="calendar">${T(`Google Calendar`)}</a></p>
+      <p class="drow-label${g}">${esc(r.d.label.trim().replace(/\.$/, ''))}.</p>
+      <p class="drow-acts${g}">${PREVIEW ? '' : `<a href="${link('cal/' + calId + '-' + r.d.date + '.ics', D)}" data-track="calendar">${T(`Add to calendar`)}</a>`}<a href="${esc(gcalUrl(r.cal, r.d))}" target="_blank" rel="noopener" data-track="calendar">${T(`Google Calendar`)}</a></p>${g ? `<p class="drow-acts drow-lockline when-out">${lockLinks(D, 'dates', 'dates-page', true)}</p>` : ''}
     </div>
     ${followMini(D, r.key, r.name, 'dates', i === 0)}
   </div>`;
@@ -7957,37 +7961,18 @@ function datesPage() {
   const dkindRow = kindsHere.length > 1 ? `<div class="frow" id="by-dkind"><span class="flabel">Date</span><div class="rail" role="group" aria-label="Kind of date">${dbtn('ALL', 'Any date', null)}${kindsHere.map(k => dbtn(k, DATE_KIND_FILTER[k], counts[k])).join('')}</div></div>` : '';
   const hero = `    <h1>${T(`Sign-up dates`)}</h1>
     <p class="lede">${T(`When sign-ups open, when an early price ends, when aid applications are due and the last day to enroll, for every camp and program that has posted a date. Each one comes from the program’s own site.`)}</p>`;
-  // Signed out, with "datesNeedAccount" on (docs/pages.md "Sign-up dates need an account"): the list stays in the page
-  // for search engines (.when-in, marked as for signed-in visitors in the structured data), and a preview stands in
-  // its place: how many dates are ahead, of each kind, who has posted them (A to Z, nothing ranked), what the list
-  // does, and the two buttons, which come back here.
-  const gated = DATES_GATE && rows.length > 0;
-  const who = [...new Map(rows.map(r => [r.key, r])).values()].sort((a, b) => a.name.localeCompare(b.name));
-  const WHO_SHOWN = 12;
-  const tease = !gated ? '' : `<section class="section date-tease when-out" id="see-dates">
-  <div class="tease-card">
-    <p class="tease-kicker">${LOCK_ICON}${T(`Free with an account`)}</p>
-    <h2>${rows.length === 1 ? T(`One date ahead, in one list`) : T(`{n} dates ahead, in one list`, { n: rows.length })}</h2>
-    <ul class="tease-counts">${kindsHere.map(k => `<li class="dk-${k}"><b>${counts[k]}</b><span class="dkind dk-${k}">${T(DATE_KIND_LABEL[k])}</span></li>`).join('')}</ul>
-    <p class="tease-who"><b>${T(`Posted so far by`)}</b> ${who.slice(0, WHO_SHOWN).map(r => `<a href="${r.href(D)}">${esc(r.name)}</a>`).join(', ')}${who.length > WHO_SHOWN ? `, ${T(`and {n} more`, { n: who.length - WHO_SHOWN })}` : ''}.</p>
-    <ul class="tease-why">
-      <li>${T(`It starts from your school, and can narrow to what’s on your plans.`)}</li>
-      <li>${T(`Put any date on your calendar in one tap, or follow it and get an email the day before.`)}</li>
-      <li>${T(`Every date comes from the program’s own site.`)}</li>
-    </ul>
-    <p class="tease-go"><a class="btn primary big" href="${link('register/', D)}?next=dates" data-plan-cta="dates-page">${T(`Create a free account`)}</a><a class="btn big" href="${link('account/', D)}?next=dates" data-plan-cta="dates-page">${T(`Log in`)}</a></p>
-    <p class="hint">${T(`No password to remember: we email you a code, or you use Google.`)}</p>
-  </div>
-</section>`;
+  // With "datesNeedAccount" on (docs/pages.md "Sign-up dates need an account"), a line above the list says which dates
+  // are for an account, signed out, when any of them is on the page.
+  const lockedHere = rows.filter(r => dateLocked(r.d)).length;
+  const band = !lockedHere ? '' : `<div class="cal date-lock date-band when-out">${LOCK_ICON}<span class="date-lock-t"><b>${T(`When sign-ups open is for everyone. When an early price ends, when aid is due and the last day to enroll are free with an account.`)}</b> ${lockLinks(D, 'dates', 'dates-page', false)}</span></div>`;
   const body = `<section class="section">
   <p class="flag camp-guide">${T(`Camps usually open sign-ups between December and March, and the popular ones fill fast. Dates move, so check with the program before you plan around one.`)}</p>
-  <p class="dkind-key${gated ? ' when-in' : ''}">${DATE_KINDS.filter(k => counts[k]).map(k => `<span class="dkind dk-${k}">${T(DATE_KIND_LABEL[k])}</span> ${T({ open: `sign-ups open`, early: `the last day for a lower price`, aid: `aid or scholarship applications due`, last: `the last day to enroll` }[k])}`).join('<span class="dot" aria-hidden="true"> · </span>')}</p>
+  <p class="dkind-key">${DATE_KINDS.filter(k => counts[k]).map(k => `<span class="dkind dk-${k}">${T(DATE_KIND_LABEL[k])}</span> ${T({ open: `sign-ups open`, early: `the last day for a lower price`, aid: `aid or scholarship applications due`, last: `the last day to enroll` }[k])}`).join('<span class="dot" aria-hidden="true"> · </span>')}</p>${band}
 </section>
-${tease}
-${rows.length ? `${gated ? '<div class="when-in dates-gated" id="dates-list">' : ''}${filterBar({ list: rows.map(r => ({ ...r.shaped, _kind: r.kind })), depth: D, show: { type: true, grade: false, age: true, hood: true, cost: false, day: false }, rows: dkindRow, searchLabel: `Looking for a particular camp or program?`, placeholder: 'A name, or try dance, swim, Northwest…' }).replace('data-filters', `data-filters data-fit="${esc(JSON.stringify(fit))}" data-fit-ll="${esc(JSON.stringify(SCHOOL_LL))}" data-remember="kind type hood plan" data-noun="date" data-nouns="dates"`)}
+${rows.length ? `${filterBar({ list: rows.map(r => ({ ...r.shaped, _kind: r.kind })), depth: D, show: { type: true, grade: false, age: true, hood: true, cost: false, day: false }, rows: dkindRow, searchLabel: `Looking for a particular camp or program?`, placeholder: 'A name, or try dance, swim, Northwest…' }).replace('data-filters', `data-filters data-fit="${esc(JSON.stringify(fit))}" data-fit-ll="${esc(JSON.stringify(SCHOOL_LL))}" data-remember="kind type hood plan" data-noun="date" data-nouns="dates"`)}
 <p class="fit-line" data-fit-line hidden></p>
 ${noMatch(D)}
-${sections}${gated ? '</div>' : ''}` : `<section class="section"><p class="ask">${T(`No program or camp on the site has posted a date ahead yet. They show up here as soon as one does.`)}</p></section>`}
+${sections}` : `<section class="section"><p class="ask">${T(`No program or camp on the site has posted a date ahead yet. They show up here as soon as one does.`)}</p></section>`}
 <section class="section">
   ${datesBox(D, { pick: true, place: 'dates', cls: 'wide', title: T(`Get these by email`), lede: T(`Follow your school, and the sign-up dates at the programs that serve it reach you by email. For a summer camp, tap Follow on its date.`), hint: T(`Each date reaches you the morning after it’s posted here, then again the day before and at about 8 that morning. Days off come in a {day} round-up.`, { day: SEND_DAY_NAME }), old: { place: 'dates', title: T(`Get these by email`), lede: T(`Pick your school, then leave your first name and an email address. The sign-up dates at the programs that serve it come by email.`) } })}
 </section>
