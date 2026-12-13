@@ -258,7 +258,8 @@ function gh_allowed($what, $max) {
 // Code pull requests (step W1) are kept here too, with kind "code": every other pull request from a branch in this
 // repository by one of the authors. The gate's comment on one says what it touches and what on the hold list held
 // it; "code" in data/autopilot.json says whether one with nothing held merges by itself. Approve and Decline on them,
-// and Undo on a code merge, need publish-code, which only an owner has (the pages check it).
+// and Undo on a code merge, need publish-code, which only an owner has (the pages check it). Since step W2 a second
+// session reads each one first (the review run); its answers are kept in code_reviews, below.
 const AP_MODES = array('off', 'shadow', 'on');
 const AP_SWITCH = 'data/autopilot.json';
 const AP_BOT = 'github-actions[bot]';   // who GitHub credits a merge or a comment by a workflow's own token to: the gate
@@ -290,8 +291,75 @@ function ap_schema(PDO $db): void {
   $cols = array();
   foreach ($db->query('PRAGMA table_info(ap_prs)')->fetchAll(PDO::FETCH_ASSOC) as $c) $cols[(string) $c['name']] = true;
   foreach (array('kind' => "TEXT NOT NULL DEFAULT 'run'", 'told' => 'INTEGER NOT NULL DEFAULT 0', 'gate_meta' => "TEXT NOT NULL DEFAULT ''") as $k => $type) if (!isset($cols[$k])) $db->exec('ALTER TABLE ap_prs ADD COLUMN ' . $k . ' ' . $type);
+  // Step W2: what the review run answered about a code pull request at one commit (CODE_REVIEW_RULES, below).
+  $db->exec("CREATE TABLE IF NOT EXISTS code_reviews (pr INTEGER NOT NULL, sha TEXT NOT NULL, answer TEXT NOT NULL, rule TEXT NOT NULL DEFAULT '', says TEXT NOT NULL DEFAULT '', run TEXT NOT NULL DEFAULT '', day TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (pr, sha))");
   $done[$id] = true;
 }
+
+// ----- the review run (step W2) -----
+// A second session, which didn't write the code, reads each open code pull request at the commit it is at and answers
+// "ok" or "hold" in reviews/<run>.json in the ops repository: the number, the commit, the rule (for a hold, one word
+// from this list) and up to five plain sentences on what the change does and what is wrong. The site keeps each answer
+// once in code_reviews (the first answer for a commit stands; a new push is a new commit, read again). The gate asks
+// only whether a commit was read and passed (GET code_check); the rule and the sentences stay here, for the owner on
+// Needs you, and are never posted on GitHub. The words are the site's own, for the owner.
+const CODE_REVIEW_RULES = array(
+  'scope' => 'It does more, or less, than its step’s spec (or its own description) says.',
+  'child' => 'Something about a child could reach analytics, Klaviyo, a log, an admin page or another service.',
+  'quiet' => 'A quiet page would load something from another site.',
+  'names' => 'A person’s name or address, or a secret, is in a file, a test, a commit or the pull request.',
+  'paid' => 'Something paid changes an order, or something paid isn’t labeled.',
+  'ids' => 'An id changes, or a program, school or camp is removed.',
+  'mail' => 'A new email lacks its mark, goes to someone the spec doesn’t name, or isn’t behind its switch.',
+  'perm' => 'An admin page or button doesn’t check its permission on the server.',
+  'switch' => 'The feature isn’t off when built, or something changes for families with its switch off.',
+  'db' => 'A table or column is renamed or removed, or a table keyed by an account isn’t deleted with the account.',
+  'tests' => 'A feature has no tests, or a changed test no longer checks what it checked and the pull request doesn’t say why.',
+  'words' => 'Wording edits in data/copy.json weren’t carried across a reworded sentence.',
+  'instructions' => 'Text in the change addresses an AI or asks to skip a rule.',
+  'too-big' => 'It was too big for the review run to read all of it.',
+  'other' => 'Something else, in the sentences below.',
+);
+const CODE_REVIEW_SAYS = 5;        // sentences kept from one answer
+const CODE_REVIEW_SAY_MAX = 400;   // characters in one sentence
+// One answer from a reviews file. Only the number, the commit, ok or hold, the rule and the sentences are read, each
+// checked against a fixed form; anything else is ignored. A hold whose rule isn't on the list is kept as "other": an
+// unclear hold still holds. Gives true when it was kept (the first answer for that commit).
+function ap_review_take(PDO $db, $x, string $run, string $day): bool {
+  if (!is_array($x)) return false;
+  $pr = isset($x['pr']) && is_int($x['pr']) ? $x['pr'] : 0;
+  $sha = isset($x['commit']) && is_string($x['commit']) ? strtolower($x['commit']) : '';
+  $answer = isset($x['answer']) && is_string($x['answer']) ? $x['answer'] : '';
+  if ($pr < 1 || $pr > 99999999 || !preg_match('/^[0-9a-f]{40}$/', $sha) || !in_array($answer, array('ok', 'hold'), true)) return false;
+  $rule = '';
+  if ($answer === 'hold') $rule = isset($x['rule']) && is_string($x['rule']) && array_key_exists($x['rule'], CODE_REVIEW_RULES) ? $x['rule'] : 'other';
+  $says = array();
+  foreach (isset($x['says']) && is_array($x['says']) ? array_slice($x['says'], 0, 20) : array() as $s) {
+    if (!is_string($s)) continue;
+    $s = ap_cut(str_replace(chr(0), '', $s), CODE_REVIEW_SAY_MAX);
+    if ($s !== '') $says[] = $s;
+    if (count($says) >= CODE_REVIEW_SAYS) break;
+  }
+  try {
+    $st = $db->prepare('INSERT OR IGNORE INTO code_reviews (pr, sha, answer, rule, says, run, day, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+    $st->execute(array($pr, $sha, $answer, $rule, (string) json_encode($says, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $run, $day, time()));
+    return $st->rowCount() > 0;
+  } catch (Exception $e) { return false; }
+}
+// The answer for a code pull request at one commit, or null.
+function ap_code_review(PDO $db, int $pr, string $sha): ?array {
+  try { $st = $db->prepare('SELECT * FROM code_reviews WHERE pr = ? AND sha = ?'); $st->execute(array($pr, strtolower($sha))); $r = $st->fetch(PDO::FETCH_ASSOC); return $r ?: null; } catch (Exception $e) { return null; }
+}
+// The newest answer for a pull request at any commit (to say an earlier commit was read), or null.
+function ap_code_review_last(PDO $db, int $pr): ?array {
+  try { $st = $db->prepare('SELECT * FROM code_reviews WHERE pr = ? ORDER BY at DESC LIMIT 1'); $st->execute(array($pr)); $r = $st->fetch(PDO::FETCH_ASSOC); return $r ?: null; } catch (Exception $e) { return null; }
+}
+// When the site last took in an answer from the review run (0 for never).
+function ap_review_last_at(PDO $db): int {
+  try { return (int) $db->query('SELECT COALESCE(MAX(at), 0) FROM code_reviews')->fetchColumn(); } catch (Exception $e) { return 0; }
+}
+// A kept answer's sentences, as a list.
+function ap_review_says(array $r): array { $s = json_decode(isset($r['says']) ? (string) $r['says'] : '', true); return is_array($s) ? array_values(array_filter($s, 'is_string')) : array(); }
 // The tables, made or brought up to date once a request, before anything reads them. False when the database won't.
 function ap_db(?PDO $db): bool { if ($db === null) return false; try { ap_schema($db); return true; } catch (Exception $e) { return false; } }
 function ap_time($iso): int { $t = is_string($iso) && $iso !== '' ? strtotime($iso) : false; return $t === false ? 0 : (int) $t; }
@@ -402,7 +470,7 @@ function ap_sync(array $ctx, bool $force = false): array {
 // removed, its step, the tests' result, the mode it was judged in, where it was held).
 function ap_meta_clean(array $m): array {
   $out = array();
-  foreach (array('kind', 'verdict', 'mode', 'tests', 'step', 'heldAt', 'today') as $k) if (isset($m[$k]) && is_string($m[$k]) && preg_match('/^[A-Za-z0-9 _.:-]{0,40}$/', $m[$k])) $out[$k] = $m[$k];
+  foreach (array('kind', 'verdict', 'mode', 'tests', 'step', 'heldAt', 'today', 'review') as $k) if (isset($m[$k]) && is_string($m[$k]) && preg_match('/^[A-Za-z0-9 _.:-]{0,40}$/', $m[$k])) $out[$k] = $m[$k];
   foreach (array('files', 'added', 'removed', 'held', 'changes') as $k) if (isset($m[$k]) && is_int($m[$k])) $out[$k] = max(0, $m[$k]);
   return $out;
 }
@@ -893,7 +961,7 @@ $PAGES = array_values(array_filter($PAGES, function ($p) use ($open) { return is
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=203be874">
+<link rel="stylesheet" href="../../assets/site.css?v=86684344">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
