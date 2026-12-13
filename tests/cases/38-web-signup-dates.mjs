@@ -52,7 +52,9 @@ test('the sign-up calendar starts from the saved school: its after-school progra
   ok(sid, 'a school with some of the dates and not all');
   const want = rows.filter(r => fitsRow(sid, r)).map(r => r.id).sort();
   const b = await ctx.browser();
-  const t = await b.context(ctx.site, {});
+  // signed in: with "datesNeedAccount" on (as the tests run it), the list shows only to an account (50-web-dates-gate.mjs)
+  const sam = ctx.api().as(someone('webdates'), 'Sam', 'Ray');
+  const t = await b.context(ctx.site, { sid: sam.cookie });
   await t.ctx.addInitScript(id => { try { localStorage.setItem('pas-my-school', JSON.stringify({ id, name: 'Our School' })); } catch (e) { /* storage blocked */ } }, sid);
   const page = await t.open('/sign-up-dates/');
   const shown = async () => (await page.locator('.drow:visible').evaluateAll(els => els.map(e => e.id))).sort();

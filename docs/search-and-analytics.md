@@ -140,7 +140,9 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   weeks_covered, children), `pas_todo` (action, days: a camp day ticked as signed up on the To do page),
   `pas_group_share` (method), `pas_cheer` (what: a milestone celebrated once).
 - **Accounts and asking.** `pas_signup` (step, method, role, account), `pas_plan_tour` (planner, view: a signed-out
-  visitor flipping through a planner's tour), `pas_plan_cta` (place, next), `pas_account_ask` (place), `pas_favorite`
+  visitor flipping through a planner's tour), `pas_plan_cta` (place, next; with sign-up dates needing an account the
+  place is also `dates-listing`, `dates-week` or `dates-page`, from a lock or the sign-up calendar's preview, and next is
+  `d` or `dates`), `pas_account_ask` (place), `pas_favorite`
   (action, listing, place), `pas_alert_signup` (school, program_id, camp_id, place): the address is never sent to
   analytics. `pas_ask` (program_id, listing_kind): a question sent through a listing, never the question or who asked.
   `pas_request` (request_kind, step, program_type; Phase 14): a family asking a program for pickup from its school.

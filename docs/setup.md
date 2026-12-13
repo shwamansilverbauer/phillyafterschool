@@ -213,7 +213,8 @@ from the Admin menu and the admin home.
   (`"firstFollow"`) and "The sign-up calendar" (`"signupDates"`); and step P7's "The Sponsored page"
   (`"sponsored"`; see "The Sponsored page" in `docs/program-managers.md`); and step M1's "Reading a manager's update
   back to them" (`"readBack"`, built off; see "A written update, read back to the manager" in
-  `docs/program-managers.md`). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
+  `docs/program-managers.md`); and "Sign-up dates need an account" (`"datesNeedAccount"`, built off; see the section of
+  that name in `docs/pages.md`). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
   reading waits for the manager's yes before it goes to Josh, 3) and `"queueRunTimes"` (when the queue run reads the
   queue, Philadelphia time, for "next at 2:35 pm"). Prices, payment links, premium, the mail settings
   and the admins list stay in `site.config.json`, changed by a pull request, so a signed-in browser can't change who

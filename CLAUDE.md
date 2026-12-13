@@ -103,6 +103,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | The site's wording and its emails on `/edit/` | [`docs/emails.md`](docs/emails.md): "Editing the site's wording" and "The emails" |
 | Date emails (Klaviyo), push notifications, this week at your school | [`docs/emails.md`](docs/emails.md) |
 | The sign-up calendar (`/sign-up-dates/`) and a date's kind (open, early, aid, last) | [`docs/pages.md`](docs/pages.md): "The sign-up calendar"; the field in [`docs/listings.md`](docs/listings.md): "Edit a listing" |
+| Sign-up dates for signed-in visitors only (the lock, the calendar's preview, `"datesNeedAccount"`) | [`docs/pages.md`](docs/pages.md): "Sign-up dates need an account" |
 | How mail is sent (Postmark), backups, monitoring | [`docs/operations.md`](docs/operations.md) |
 | Settings, building, site admins, the domain | [`docs/setup.md`](docs/setup.md) |
 | The switches page (`/edit/switches/`, `data/switches.json`), the admin home, the Admin menu, adding a new feature's switch | [`docs/setup.md`](docs/setup.md): "Switches" and "Site admins" |
