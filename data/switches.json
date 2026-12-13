@@ -5,5 +5,5 @@
   "signupDates": true,
   "sponsored": true,
   "readBack": true,
-  "datesNeedAccount": false
+  "datesNeedAccount": true
 }
