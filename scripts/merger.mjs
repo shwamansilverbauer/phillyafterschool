@@ -26,14 +26,17 @@
 // tests it once more; then it is squash-merged at the commit the gate checked, keeping its title, and one publish
 // starts. A failed build or test holds it for Josh; one that no longer merges cleanly is held for a session to bring
 // up to date; and a step in "emailSteps" (scripts/gate.config.json, "code") isn't taken on a day another of them merged.
-// Tests: tests/cases/08-autopilot-merge.mjs and tests/cases/53-merge-code.mjs, against a stand-in GitHub (GATE_API,
-// GATE_REPO; GATE_TODAY or PAS_TODAY for the day).
+// Since step W2 (with "review" on in "code"), a code pull request is taken only when the gate's comment also says a
+// second session read that commit and passed it; and each hour, one that was waiting for that review goes back to the
+// gate once the site has an answer for its commit (GET code_check), so it can be ready by the next hour.
+// Tests: tests/cases/08-autopilot-merge.mjs, tests/cases/53-merge-code.mjs and tests/cases/56-gate-code-review.mjs,
+// against a stand-in GitHub (GATE_API, GATE_REPO; GATE_TODAY or PAS_TODAY for the day; GATE_SITE for the site).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { gh, ghOk, eligible, eligibleCode, isRunBranch, codeMode, stepOf, CFG, CODE_CFG, READY, REPO, TODAY, copyMain } from './gate.mjs';
+import { gh, ghOk, eligible, eligibleCode, isRunBranch, codeMode, stepOf, askCode, reviewLets, CFG, CODE_CFG, READY, REPO, TODAY, copyMain } from './gate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BOT = process.env.GATE_BOT || 'github-actions[bot]';   // who GitHub credits the gate's comment to
@@ -88,6 +91,7 @@ async function pickCode(open, batch) {
     if (why) { batch.dropped.push({ n, act: 'unlabel', why }); continue; }
     const g = await gateComment(n);
     if (!g || g.meta.kind !== 'code' || g.meta.mode !== 'on' || g.meta.verdict !== 'publish' || g.meta.tests !== 'passed') { batch.dropped.push({ n, act: 'unlabel', why: 'the gate’s last word on it isn’t a clean, tested code verdict with code merging by itself on' }); continue; }
+    if (CODE_CFG.review && !reviewLets(g.meta.review)) { batch.dropped.push({ n, act: 'unlabel', why: 'the gate’s last word on it doesn’t say a second session read that commit and passed it' }); continue; }
     if (g.meta.head !== pr.head.sha) { batch.dropped.push({ n, act: 'unlabel', why: `it moved to ${pr.head.sha.slice(0, 7)} after the gate checked ${String(g.meta.head).slice(0, 7)}; the gate checks it again` }); continue; }
     const step = stepOf(pr.title);
     if (step && (CODE_CFG.emailSteps || []).includes(step)) {
@@ -268,7 +272,8 @@ async function merge(batch, tests) {
 }
 // Open run pull requests the gate last judged while the switch was shadow or off (or never judged): checked again, a
 // few an hour, so the ones opened before the switch was turned on can be ready too. Held ones wait for Josh.
-// The same for code pull requests last judged while "Code merges by itself" was off, once it is on.
+// The same for code pull requests last judged while "Code merges by itself" was off, once it is on; and (step W2) for
+// one the gate found clean and tested but waiting for the review run, once the site has an answer for its commit.
 async function recheck() {
   const list = await ghOk('GET', `/repos/${REPO}/pulls?state=open&per_page=100`);
   const runsOn = mode() === 'on', codeOn = codeMode() === 'on';
@@ -279,7 +284,18 @@ async function recheck() {
     const run = !eligible(pr), code = !run && !eligibleCode(pr);
     if (!(run && runsOn) && !(code && codeOn)) continue;
     const g = await gateComment(pr.number);
-    if (g && g.meta.mode === 'on') continue;
+    if (g && g.meta.mode === 'on') {
+      // Step W2: clean and tested, waiting for a second session's word on this commit. Back to the gate once there is one.
+      // One judged before the review was on (no "review" in its comment) goes back once, to be asked about it.
+      if (!code || !CODE_CFG.review || g.meta.head !== pr.head.sha) continue;
+      const before = g.meta.verdict === 'publish' && g.meta.review === undefined;
+      if (!before && !['waiting', 'unasked'].includes(g.meta.review)) continue;
+      const a = before ? { known: true } : await askCode(pr.number, pr.head.sha);
+      if (!a || !a.known) continue;
+      await toGate(pr.number); n++;
+      console.log(`#${pr.number}: ${before ? 'judged before the review was on' : `the review run has answered for ${pr.head.sha.slice(0, 7)}`}: sent to the gate again.`);
+      continue;
+    }
     await toGate(pr.number); n++;
     console.log(`#${pr.number} was last judged with ${code ? 'code merging by itself' : 'the autopilot'} ${g ? g.meta.mode : 'not yet on'}: sent to the gate again.`);
   }
@@ -293,7 +309,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       let batch; try { batch = JSON.parse(opt('batch') || process.env.BATCH || ''); } catch { batch = null; }
       if (!batch || !Array.isArray(batch.prs) || !Array.isArray(batch.dropped)) throw new Error('no batch to merge: pass the stage job’s "batch" output with --batch');
       await merge(batch, opt('tests') || 'skipped');
-    } else { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(0, 31).join('\n')); process.exit(2); }
+    } else { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(0, 34).join('\n')); process.exit(2); }
     process.exit(0);
   } catch (e) { console.error('The hourly merge stopped: ' + (e && e.stack || e)); process.exit(2); }
 }

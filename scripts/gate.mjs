@@ -32,10 +32,16 @@
 // scripts/gate.config.json) holds it for Josh. In the workflow, --stage lays out GitHub's whole test merge (its own
 // code and tests, for the read-only job to build and test), and --judge reads the change as git objects, comments, and,
 // with "Code merges by itself" on (data/autopilot.json, "code"), labels it autopilot-ready or needs-josh.
+//   node scripts/gate.mjs --code <ref> [--base origin/main] [--title "Step X: …"] [--json]
+//       The same judgment on a committed branch (a fetched pull request), from main's own checkout: the change is read
+//       as git objects and nothing from it is run. The review run uses it (docs/runs/review-run.md).
+// Since step W2, with "review" on in "code", a second session reads each code pull request first (the review run): the
+// judge asks the site (GET code_check) whether that commit was read and passed, and makes it ready only with that ok.
+// A review's hold holds it, with its reasons on Needs you, never here.
 //
 // Settings: scripts/gate.config.json. The switch: data/autopilot.json. Tests: tests/cases/06-gate.mjs, with a
-// stand-in for the provider sites, GitHub and the domain registry (GATE_TEST_ORIGIN, GATE_API, GATE_TODAY), and
-// tests/cases/52-gate-code.mjs for code pull requests.
+// stand-in for the provider sites, GitHub and the domain registry (GATE_TEST_ORIGIN, GATE_API, GATE_TODAY),
+// tests/cases/52-gate-code.mjs for code pull requests, and tests/cases/56-gate-code-review.mjs for the review (GATE_SITE).
 import fs from 'node:fs';
 import os from 'node:os';
 import crypto from 'node:crypto';
@@ -954,6 +960,42 @@ export const stepOf = title => { const m = /^Step ([A-Z]\d+[a-z]?):/.exec(String
 // "Code merges by itself": data/autopilot.json's "code", off unless it says "on".
 export const codeMode = (text = null) => { const d = parse(text === null ? (fs.existsSync(path.join(ROOT, 'data/autopilot.json')) ? fs.readFileSync(path.join(ROOT, 'data/autopilot.json'), 'utf8') : null) : text) || {}; return d.code === 'on' ? 'on' : 'off'; };
 
+// The review run's answer (step W2), as the site gives it (GET code_check): has a second session read this pull
+// request at this commit, and did it pass it? { known, passed }, or null when the site couldn't be asked. Never why:
+// the review's rule and sentences are for Josh on Needs you.
+const codeAsked = new Map();
+export async function askCode(n, head) {
+  const k = n + ' ' + head;
+  if (!codeAsked.has(k)) codeAsked.set(k, (async () => {
+    if (!SITE || !Number.isInteger(n) || n < 1 || !/^[0-9a-f]{40}$/.test(String(head))) return null;
+    try {
+      const r = await get(`${SITE}/groups/api.php?action=code_check&pr=${n}&sha=${head}`, { headers: { accept: 'application/json', 'user-agent': UA, 'x-pas': '1' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && j.ok === true ? { known: j.known === true, passed: j.passed === true } : null;
+    } catch { return null; }
+  })());
+  return codeAsked.get(k);
+}
+// What the review says about a judged code pull request: "off" (the review isn't on), "skipped" (the hold list holds it
+// already, so the gate didn't ask), "ok", "hold", "waiting" (no answer for this commit yet) or "unasked" (the site
+// couldn't be asked). A hold becomes a reason; only "off" and "ok" let it be ready.
+export async function reviewCode(v, n, head) {
+  if (!CODE.review) return 'off';
+  if (v.verdict !== 'publish') return 'skipped';
+  const a = await askCode(n, head);
+  return !a ? 'unasked' : !a.known ? 'waiting' : a.passed ? 'ok' : 'hold';
+}
+export function withReview(v, review) {
+  v.review = review;
+  if (review === 'hold') {
+    v.held.push({ area: 'The review', why: 'A second session read this commit and held it. What it found is on Needs you, for Josh; it isn’t posted here.', where: [] });
+    v.verdict = 'held'; v.counts.held = v.held.length;
+  }
+  return v;
+}
+export const reviewLets = review => review === 'off' || review === 'ok';
+
 // What a change touches, file by file, from git: { path, old, status (A, M, D, R, C or T), binary, hunks }, each hunk
 // with the lines it removed (numbered as in base) and added (numbered as in the change). target null: the working tree,
 // untracked files included (a session's own check before it opens its pull request).
@@ -1118,24 +1160,31 @@ export function judgeCode({ files, read }, { tests = 'skipped', conflict = false
     for (const h of f.hunks) { added += h.added.length; removed += h.removed.length; }
   }
   const verdict = held.length ? 'held' : 'publish';
-  return { kind: 'code', branch, title, step: stepOf(title), today: TODAY, verdict, tests, conflict, held, areas: [...areas.values()], counts: { files: files.length, added, removed, held: held.length } };
+  // The review (step W2) isn't known here: the workflow's judge asks the site for it (reviewCode, withReview).
+  return { kind: 'code', branch, title, step: stepOf(title), today: TODAY, verdict, tests, conflict, held, areas: [...areas.values()], counts: { files: files.length, added, removed, held: held.length }, review: cfg.review ? 'unasked' : 'off' };
 }
 
 // The gate's comment on a code pull request, in plain words. The hidden line carries what the hourly merge and the
 // Needs-you page read: the verdict, the commit it checked, the tests' result and the mode it was judged in.
 export function codeComment(v, { mode = 'off', head = '', base = '' } = {}) {
-  const meta = { kind: 'code', verdict: v.verdict, mode, head, base, tests: v.tests, branch: v.branch, step: v.step, today: v.today, changes: v.counts.files, files: v.counts.files, added: v.counts.added, removed: v.counts.removed, listings: 0, publish: 0, held: v.counts.held, whole: 0 };
+  const review = v.review || 'off';
+  const meta = { kind: 'code', verdict: v.verdict, mode, head, base, tests: v.tests, branch: v.branch, step: v.step, today: v.today, changes: v.counts.files, files: v.counts.files, added: v.counts.added, removed: v.counts.removed, listings: 0, publish: 0, held: v.counts.held, whole: 0, review };
   const out = [`<!-- ${MARK} ${JSON.stringify(meta)} -->`];
   out.push(`### Autopilot gate: ${v.verdict === 'held' ? `code, held for Josh (${plural(v.held.length, 'reason')})` : 'code, nothing on the hold list.'}`);
   out.push(mode === 'on'
     ? (v.verdict === 'held' ? '_Code merges by itself is on, but this waits for Josh on Needs you._'
-      : v.tests === 'passed' ? '_Code merges by itself is on: this merges at the next hourly merge, by itself, after its test merge with main is built and tested once more._'
-        : '_Code merges by itself is on, but the tests haven’t passed on this commit, so it isn’t merged. It is checked again when the pull request changes._')
+      : v.tests !== 'passed' ? '_Code merges by itself is on, but the tests haven’t passed on this commit, so it isn’t merged. It is checked again when the pull request changes._'
+        : reviewLets(review) ? '_Code merges by itself is on: this merges at the next hourly merge, by itself, after its test merge with main is built and tested once more._'
+          : '_Code merges by itself is on: once a second session has read this commit and passed it, this merges at the next hourly merge, by itself. The hourly merge asks about the review each hour._')
     : '_Code merges by itself is off: the gate only says what it would do. Josh merges by hand, as before._');
   if (v.held.length) {
     out.push('', '**Held, and why**');
     for (const h of v.held) out.push(`- **${h.area}**${h.where.length ? ': ' + h.where.join('; ') : ''}. ${h.why}`);
   }
+  // The review (step W2): only whether a second session read this commit and passed it. What it found stays off GitHub.
+  if (review === 'ok') out.push('', '**The review:** a second session read this commit and passed it.');
+  else if (review === 'waiting') out.push('', '**The review:** waiting. A second session (the review run, every two hours from 7 am to 11 pm) reads this commit before it can go by itself.');
+  else if (review === 'unasked') out.push('', '**The review:** the site couldn’t be asked whether a second session has read this commit, so it waits. The hourly merge asks again.');
   out.push('', '**What it touches**');
   for (const a of v.areas) {
     const files = a.files.length > 6 ? `${a.files.slice(0, 6).map(f => `\`${f}\``).join(', ')} and ${a.files.length - 6} more` : a.files.map(f => `\`${f}\``).join(', ');
@@ -1154,7 +1203,9 @@ function printCode(v, mode) {
   console.log(v.verdict === 'held'
     ? '\nIt will wait for Josh on Needs you. Say so at the top of the pull request and in your last message, with the reasons above, and why the step needs them.'
     : mode === 'on'
-      ? '\nIt will go by itself: once its tests pass on GitHub, the hourly merge takes it (one code pull request an hour). Say so in the pull request and in your last message.'
+      ? (CODE.review
+        ? '\nIt will go by itself if the review passes it: once its tests pass on GitHub and a second session (the review run) has read it and found nothing to hold, the hourly merge takes it (one code pull request an hour). A review that holds it sends it to Josh. Say so in the pull request and in your last message.'
+        : '\nIt will go by itself: once its tests pass on GitHub, the hourly merge takes it (one code pull request an hour). Say so in the pull request and in your last message.')
       : '\nNothing is held, but “Code merges by itself” is off on main, so Josh merges it by hand. Say so in the pull request and in your last message.');
 }
 
@@ -1250,6 +1301,7 @@ async function codeJudge(n, dir, state, tests, post) {
   let v;
   if (state.conflict) v = judgeCode({ files: [], read: () => null }, { tests, conflict: true, branch: state.branch, title: state.title });
   else v = judgeCode(codeChanges(state.base, state.merge), { tests, branch: state.branch, title: state.title });
+  withReview(v, await reviewCode(v, n, state.head));   // step W2: a second session's ok, or its hold
   const body = codeComment(v, { mode: state.mode, head: state.head, base: state.base });
   fs.writeFileSync(path.join(dir, 'verdict.json'), JSON.stringify({ ...v, head: state.head, base: state.base, mode: state.mode }, null, 1));
   fs.writeFileSync(path.join(dir, 'comment.md'), body);
@@ -1266,8 +1318,8 @@ async function codeJudge(n, dir, state, tests, post) {
   if (v.verdict === 'held') { await ghOk('POST', `/repos/${REPO}/issues/${n}/labels`, { labels: ['needs-josh'] }); await off(READY); }
   else {
     await off('needs-josh');
-    if (tests === 'passed') { await ghOk('POST', `/repos/${REPO}/issues/${n}/labels`, { labels: [READY] }); console.log(`#${n} at ${state.head.slice(0, 7)} is ready: the hourly merge takes it, by itself.`); }
-    else await off(READY);
+    if (tests === 'passed' && reviewLets(v.review)) { await ghOk('POST', `/repos/${REPO}/issues/${n}/labels`, { labels: [READY] }); console.log(`#${n} at ${state.head.slice(0, 7)} is ready: the hourly merge takes it, by itself.`); }
+    else { await off(READY); if (tests === 'passed') console.log(`#${n} at ${state.head.slice(0, 7)} waits for the review run (${v.review}): the hourly merge asks again.`); }
   }
   return v;
 }
@@ -1321,6 +1373,19 @@ async function local() {
   if (flag('draft')) draft(v, evFile, before, after);
   if (flag('json')) console.log(JSON.stringify(v, null, 1)); else printLocal(v);
   if (opt('split')) split(v, path.resolve(opt('split')), mb, branch, evFile);
+  process.exit(v.verdict === 'held' ? 1 : 0);
+}
+
+// --code <ref> (step W2): a committed code branch judged from main's own checkout, as git objects, never run. For the
+// review run, which reads a pull request it didn't write and must not run its code. The review isn't asked here.
+function codeRef(ref) {
+  const base = opt('base') || 'origin/main';
+  const target = git(['rev-parse', '--verify', ref + '^{commit}']).trim();
+  const mb = git(['merge-base', base, target]).trim();
+  const v = judgeCode(codeChanges(mb, target), { branch: opt('branch') || ref, title: opt('title') || '' });
+  const cm = codeMode(gitShow(base, 'data/autopilot.json'));
+  if (flag('json')) console.log(JSON.stringify({ ...v, head: target, base: mb, mode: cm }, null, 1));
+  else { printCode(v, cm); console.log(`  (commit ${target.slice(0, 7)}, against ${base} at ${mb.slice(0, 7)})`); }
   process.exit(v.verdict === 'held' ? 1 : 0);
 }
 
@@ -1548,7 +1613,7 @@ async function report() {
   console.log(md);
 }
 
-export const _reset = () => { pages.clear(); ages.clear(); asked.clear(); toldAsked.clear(); };
+export const _reset = () => { pages.clear(); ages.clear(); asked.clear(); toldAsked.clear(); codeAsked.clear(); };
 export { windowWith, onTemplate, readEvidence, gh, ghOk, eligible, toldLines, CFG, MARK, READY, REPO, TODAY };
 export const CODE_CFG = CODE;
 
@@ -1556,11 +1621,12 @@ export const CODE_CFG = CODE;
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     if (flag('local')) await local();
+    else if (opt('code')) codeRef(opt('code'));
     else if (opt('pr') && opt('stage')) await prStage(+opt('pr'), path.resolve(opt('stage')));
     else if (opt('pr') && opt('judge')) { await prJudge(+opt('pr'), path.resolve(opt('judge')), opt('tests') || 'skipped', flag('post'), !flag('no-build'), opt('tested-head') || ''); }
     else if (opt('replay')) await replay(+opt('replay'));
     else if (flag('report')) await report();
-    else { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(0, 34).join('\n')); process.exit(2); }
+    else { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(0, 44).join('\n')); process.exit(2); }
     process.exit(0);
   } catch (e) { console.error('The gate stopped: ' + (e && e.stack || e)); process.exit(2); }
 }

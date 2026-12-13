@@ -113,6 +113,19 @@ the site republishes; the database only grows (rule 15 of the master plan), so a
 It costs nothing while the repository is public: one more gate run for each code pull request, and the hourly merge's
 build and test for each one it takes. To stop it, turn "Code merges by itself" off on Needs you.
 
+**The review run** (step W2; `docs/runs/review-run.md`, and "Code pull requests" in `docs/listings.md`). Before a code
+pull request can merge by itself, a second session reads it: a scheduled task in the owner's Claude app, every two
+hours from 7 am to 11 pm. It works from two files in the ops repository: `queue/code.json`, which the hourly `push_run`
+writes when the list of open code pull requests not yet read at their commit changes, and its own answers,
+`reviews/<run>.json`, which `push_run` reads into `code_reviews` in the accounts database. Both go through the key file
+the queue already uses (`phillyafterschool-github.key`, Contents read and write on the ops repository); nothing new is
+kept on the host. The gate asks `GET code_check` for each code pull request it judges, and the hourly merge asks again
+for those waiting, so the site has to answer for code to go by itself: while it doesn't, clean code pull requests wait
+(neither ready nor held). If the task stops running, the same happens, and Needs you says when its last answer came
+in. What it costs: the Claude plan's usage for up to nine short sessions a day, most of which find nothing to read
+and end within a minute; GitHub Actions, nothing more than before. To stop the review alone, set `"review": false`
+under `code` in `scripts/gate.config.json` (a pull request, which waits for Josh) and pause the task.
+
 ## Sending email
 
 The site's own emails (sign-in codes, invitations, notices to managers and to you, and what the forms send to the

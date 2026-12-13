@@ -22,7 +22,9 @@
 // Code waiting for you (step W1): every open code pull request, the held ones first, each with the gate's reasons or
 // "Going by itself at the next hourly merge", how much it changes, Approve, Decline and Open on GitHub. These need
 // publish-code, which only an owner has. "Code merges by itself", off and on, sits beside the autopilot's switch and
-// needs Switches: one commit to data/autopilot.json, keeping the runs' mode.
+// needs Switches: one commit to data/autopilot.json, keeping the runs' mode. Since step W2, under the gate's reasons:
+// what the review run said about the commit it is at (its rule in the site's words, and its sentences), which is
+// never posted on GitHub, and when its last answer came in.
 /*CONFIG*/
 /*AUTH*/
 /*GH*/
@@ -215,15 +217,36 @@ function pr_reason($p, $mode) {
   if ($p['gate'] === 'nothing') return 'The gate found no data changes to check.' . $stale;
   return 'The gate would publish all of it (' . (int) $p['changes'] . ' change' . ((int) $p['changes'] === 1 ? '' : 's') . '). ' . ($mode === 'on' ? 'The hourly merge takes it, built and tested together with any other run that’s ready.' : 'While the autopilot isn’t on, it waits for your merge.') . $stale;
 }
-// Where a code pull request stands (step W1), in a sentence.
-function code_state($p, $codeMode) {
+// Where a code pull request stands (step W1), in a sentence. $rv: the review run's answer for the commit it is at (W2).
+function code_state($p, $codeMode, $rv = null) {
   $m = ap_code_meta($p);
   $stale = $p['gate_head'] !== '' && $p['gate_head'] !== $p['head'] ? ' (The gate checked an earlier commit; it checks again within a few minutes of a push.)' : '';
   if ($p['gate'] === '') return 'The gate hasn’t checked it yet. It does within a few minutes of the pull request opening or changing.';
   if ((int) $p['held'] === 1 || $p['gate'] === 'held') return 'Held for you.' . $stale;
   if ($codeMode !== 'on') return 'Nothing on the hold list, but code doesn’t merge by itself while that’s off: it waits for your Approve.' . $stale;
   if ((isset($m['tests']) ? $m['tests'] : '') !== 'passed') return 'Nothing on the hold list. Its tests haven’t passed on this commit yet, so it isn’t merged.' . $stale;
+  // Step W2: clean and tested, and waiting for a second session to read this commit.
+  if (in_array(isset($m['review']) ? $m['review'] : '', array('waiting', 'unasked'), true)) {
+    if ($rv !== null && $rv['answer'] === 'ok') return 'Nothing on the hold list, and the review run passed this commit. The gate takes that in within the hour; then it goes by itself at the next hourly merge.' . $stale;
+    if ($rv !== null) return 'Nothing on the hold list, but the review run held this commit (below). The gate marks it held within the hour.' . $stale;
+    return 'Nothing on the hold list, and its tests passed. It waits for the review run to read this commit; with its ok, it goes by itself at the next hourly merge.' . $stale;
+  }
   return 'Going by itself at the next hourly merge.' . $stale;
+}
+// What the review run said about a code pull request (step W2), for owners: the answer for the commit it is at, or that
+// it read an earlier one, or that it hasn't read it yet; with the rule in the site's words and the run's sentences.
+function code_review_html($p, $rv, $last) {
+  if ($rv === null && $last === null) return '<p class="hint needs-review">The review run hasn’t read it yet.</p>';
+  $r = $rv !== null ? $rv : $last;
+  $when = ne(preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $r['day']) ? date('M j', (int) strtotime($r['day'] . ' 12:00:00')) : nday($r['at']));
+  $rule = array_key_exists((string) $r['rule'], CODE_REVIEW_RULES) ? (string) $r['rule'] : 'other';
+  $what = $r['answer'] === 'ok' ? 'found nothing to hold' : 'held it. ' . ne(CODE_REVIEW_RULES[$rule]);
+  $lead = $rv !== null ? 'The review run read this commit (' . $when . ') and ' . $what
+    : 'The review run read an earlier commit, <code>' . ne(substr((string) $r['sha'], 0, 7)) . '</code> (' . $when . '), and ' . $what;
+  $out = '<div class="needs-review"><p><b>' . rtrim($lead, '.') . '.</b>' . ($r['answer'] === 'hold' ? ' <span class="hint">Rule: ' . ne($rule) . '.</span>' : '') . ($rv === null ? ' It reads this commit on its next pass.' : '') . '</p>';
+  $says = ap_review_says($r);
+  if ($says) { $out .= '<ul class="needs-why">'; foreach ($says as $s) $out .= '<li>' . ne($s) . '</li>'; $out .= '</ul>'; }
+  return $out . '</div>';
 }
 ?>
 /*HERO*/
@@ -254,13 +277,15 @@ function code_state($p, $codeMode) {
     </form><?php } ?><?php } ?>
   </section>
 
-  <?php if ($canCode) { ?><section id="code"><h2>Code waiting for you (<?php echo (int) $codeWaiting; ?>)</h2>
+  <?php if ($canCode) { $reviewLast = $db !== null ? ap_review_last_at($db) : 0; ?><section id="code"><h2>Code waiting for you (<?php echo (int) $codeWaiting; ?>)</h2>
   <?php if (!$codePrs) { ?><p class="hint">No code pull request is open.</p><?php } ?>
-  <?php foreach ($codePrs as $p) { $m = ap_code_meta($p); $why = (int) $p['held'] === 1 || $p['gate'] === 'held' ? ap_code_reasons((string) $p['gate_body']) : array(); ?><div class="panel needs-item" id="code-<?php echo (int) $p['pr']; ?>">
+  <?php if ($codePrs) { ?><p class="hint">A second session reads each one before it can go by itself: the review run, every two hours from 7 am to 11 pm. <?php echo $reviewLast > 0 ? 'Its last answer came in ' . ne(nwhen($reviewLast)) . '.' : 'No answer from it has come in yet: if this lasts past a day, check the task “Philly After School review run” in the Claude app.'; ?></p><?php } ?>
+  <?php foreach ($codePrs as $p) { $m = ap_code_meta($p); $why = (int) $p['held'] === 1 || $p['gate'] === 'held' ? ap_code_reasons((string) $p['gate_body']) : array(); $rv = $db !== null && $p['head'] !== '' ? ap_code_review($db, (int) $p['pr'], (string) $p['head']) : null; $rvLast = $rv === null && $db !== null ? ap_code_review_last($db, (int) $p['pr']) : null; ?><div class="panel needs-item" id="code-<?php echo (int) $p['pr']; ?>">
     <h3><?php echo ne($p['title']); ?></h3>
     <p class="hint">#<?php echo (int) $p['pr']; ?> · <code><?php echo ne($p['branch']); ?></code> · opened <?php echo ne(nday($p['created'])); ?><?php if (isset($m['files'])) { ?> · <?php echo (int) $m['files']; ?> file<?php echo (int) $m['files'] === 1 ? '' : 's'; ?>, +<?php echo isset($m['added']) ? (int) $m['added'] : 0; ?> −<?php echo isset($m['removed']) ? (int) $m['removed'] : 0; ?><?php } ?><?php if ((int) $p['held']) { ?> · <b>needs-josh</b><?php } ?></p>
-    <p><?php echo ne(code_state($p, $codeMode)); ?></p>
+    <p><?php echo ne(code_state($p, $codeMode, $rv)); ?></p>
     <?php if ($why) { ?><ul class="needs-why"><?php foreach ($why as $w) { ?><li><?php echo ne($w); ?></li><?php } ?></ul><?php } ?>
+    <?php echo code_review_html($p, $rv, $rvLast); ?>
     <?php if ($p['gate_body'] !== '') { ?><details class="needs-gate"><summary>The gate’s comment</summary><div><?php echo ap_md($p['gate_body']); ?></div></details><?php } ?>
     <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($csrf); ?>"><input type="hidden" name="pr" value="<?php echo (int) $p['pr']; ?>"><input type="hidden" name="head" value="<?php echo ne($p['head']); ?>">
       <?php if ($ready) { ?><button class="btn primary" type="submit" name="do" value="code_approve">Approve</button><button class="btn" type="submit" name="do" value="code_decline">Decline</button><?php } ?>
