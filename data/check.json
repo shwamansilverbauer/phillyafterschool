@@ -4,7 +4,7 @@
     "pages": 495,
     "pagesNeedingABrowser": 102,
     "pagesNeedingAPerson": 30,
-    "links": 490,
+    "links": 494,
     "pickupLinks": 137,
     "pickupOnAStoredList": 115,
     "pickupFromAThirdPartyList": 0,
@@ -3737,6 +3737,30 @@
       "school": "wright",
       "relation": "nearby",
       "checked": "2026-12-11"
+    },
+    {
+      "program": "code-ninjas-south-philly",
+      "school": "vare-washington",
+      "relation": "nearby",
+      "checked": "2026-12-12"
+    },
+    {
+      "program": "old-pine",
+      "school": "vare-washington",
+      "relation": "nearby",
+      "checked": "2026-12-12"
+    },
+    {
+      "program": "philly-inmovement",
+      "school": "vare-washington",
+      "relation": "nearby",
+      "checked": "2026-12-12"
+    },
+    {
+      "program": "settlement-kaleidoscope-plus",
+      "school": "vare-washington",
+      "relation": "nearby",
+      "checked": "2026-12-12"
     }
   ],
   "pages": [
@@ -3954,6 +3978,19 @@
         "shissler-rec",
         "stem-prep",
         "adaire-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
+      "how": "fetch",
+      "programs": [
+        "philly-inmovement",
+        "settlement-kaleidoscope-plus",
+        "old-pine",
+        "code-ninjas-south-philly",
+        "vare-washington-edey",
+        "vare-washington-clubs"
       ],
       "lists": []
     },
@@ -4738,15 +4775,6 @@
       "programs": [
         "launch-philly-dick",
         "dick-partners"
-      ],
-      "lists": []
-    },
-    {
-      "url": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
-      "how": "fetch",
-      "programs": [
-        "vare-washington-edey",
-        "vare-washington-clubs"
       ],
       "lists": []
     },
