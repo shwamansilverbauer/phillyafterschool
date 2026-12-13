@@ -503,7 +503,8 @@
     if (aq.groups) set('pas-groups', '1');   // while groups are a pilot, this is the way in for someone who wasn't invited to one
     var ainfo = {}; try { ainfo = JSON.parse(document.getElementById('groups-data').textContent); } catch (e) { /* older page */ }
     var groupsOn = host.getAttribute('data-pilot') !== '1' || get('pas-groups') === '1';
-    var wantNext = /^(board|summer|daysoff|calendar|todo|kids|passport|profile)$/.test(aq.next || '') ? aq.next : view === 'profile' ? 'profile' : 'account';
+    // dates and d:<key>: from a lock on sign-up dates (the sign-up calendar, or a program, camp or school page)
+    var wantNext = /^(board|summer|daysoff|calendar|todo|kids|passport|profile|dates|d:[pcs]:[a-z0-9-]{1,80})$/.test(aq.next || '') ? aq.next : view === 'profile' ? 'profile' : 'account';
     var goNext = function (next) {
       if (next === 'join') { location.href = page('join/'); return true; }
       if (next === 'board') { location.href = page('board/') + '?back=1'; return true; }
@@ -515,6 +516,9 @@
       if (next === 'kids' || next === 'passport') { location.href = page('kids-playground/'); return true; }   // "passport": Kids' Playground's first name
       if (next === 'profile') { if (view === 'profile') return false; location.href = page('profile/'); return true; }
       if (next === 'managers' || next === 'directors') { location.href = page('managers/'); return true; }
+      if (next === 'dates') { location.href = page('sign-up-dates/'); return true; }   // signed in from the sign-up calendar's preview
+      var dm = /^d:(p|c|s):([a-z0-9-]+)$/.exec(next || '');   // signed in from a listing's or a school's locked sign-up dates: back there, dates showing
+      if (dm) { location.href = markHref(dm[1] + ':' + dm[2]) + (dm[1] === 's' ? '#this-week' : '#signup-dates'); return true; }
       var fm = /^[fv]:(p|c|s):([a-z0-9-]+)$/.exec(next || '');   // signed in from a Follow or Save button: back to that page
       if (fm) { location.href = markHref(fm[1] + ':' + fm[2]) + '#by-email'; return true; }
       var rm = /^r:pickup:p:([a-z0-9-]+):[a-z0-9-]+(?::[a-z.]+)?$/.exec(next || '');   // signed in from "Ask for pickup": back to the program, where the ask now shows
