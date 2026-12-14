@@ -71,7 +71,9 @@ test('more fields in a browser: a weekend-only listing has weekend fields and no
     await row.getByRole('button', { name: 'Add the day off' }).click();
     eq(await row.locator('.more-chips li').count(), 1);
     await wk.getByRole('button', { name: 'Save' }).click();
-    await p1.waitForFunction(() => /within the hour/.test(document.body.innerText));
+    // The answer the page shows once the save is through (the hint under each form already says "within the hour",
+    // so waiting for those words alone could read the edit while it is still being sent).
+    await p1.waitForFunction(() => /Saved\. It goes on .* within the hour/.test(document.body.innerText));
     const e = site.sql(`SELECT status, pr FROM edits WHERE listing = '${MADE}' AND kind = 'fields' ORDER BY id DESC LIMIT 1`)[0];
     eq(e.status, 'pr'); ok(+e.pr > 0);
     includes(JSON.parse(github.repo.read('data/programs.json', github.pulls[e.pr].head.ref))[0].weekend.term, 'Spring session:');
