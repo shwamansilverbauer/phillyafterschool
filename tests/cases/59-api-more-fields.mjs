@@ -85,10 +85,12 @@ test('more fields (step M2): switched off, the tools carry none of them, a camp 
     const cf = (await mine(c, MJ_CAMP)).fields;
     eq(cf.camp, true); ok(cf.live, 'a claim at the camp’s own domain goes on by itself');
     deepEq(cf.more.runs, camp(MJ_CAMP.slice(2)).runs); eq(cf.more.weekly, camp(MJ_CAMP.slice(2)).weekly);
-    // The switches page offers it, and the repository has it off.
+    // The switches page offers it, and the repository's switches file has it, on or off: Josh turns it from that page,
+    // so whether it is off is his to say, not a test's (a check that it stayed off stopped the publish once he turned
+    // it on, Dec 14).
     const sw = await edPage(site, 'switches').get();
     includes(sw.html, 'More of the listing in the manager’s own tools'); includes(sw.html, 'Step M2');
-    eq(dataFile('data/switches.json').moreFields, false, 'built off');
+    eq(typeof dataFile('data/switches.json').moreFields, 'boolean', 'in the switches file');
   } finally { await drop(m, FREE); await drop(c, MJ_CAMP); }
 });
 
