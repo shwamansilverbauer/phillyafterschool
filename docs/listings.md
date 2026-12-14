@@ -66,6 +66,14 @@ Fields worth knowing:
   from the program itself, on <date>". After 120 days (`TOLD_DAYS`) an entry is stale: the morning job asks the
   listing's managers, once, whether it still holds, and a newer `told` entry covering the same fields is the answer.
   Add an entry whenever a fact is written in from a message rather than a page; never delete one, add a newer one.
+  **What a manager sets itself.** From its listing tools, a claimed listing's manager sets `days`, `hours`,
+  `pickupBy`, `cost`, `grades` and pickup schools; with step M2's switch on (`moreFields`), also the `weekend` block's
+  `days`, `times`, `summary`, `term` and `cost`, `register.dates`, `register.url`, `register.nextTerm` and
+  `daysOff.dates`, and on a camp `weeks`, `runs`, `skips`, `season`, `hours`, `extended`, `weekly`, `cost` and `dates`.
+  The site writes them in the shapes above ("Sign-ups for Fall 2027 open March 1, 2027." for `register.nextTerm`), each
+  change with a `told` entry ("from its listing tools"), and they go live through the gate (see "Program managers' own
+  fields" in `docs/program-managers.md`). Edit those fields by hand only to fix what the program got wrong, with a newer
+  `told` entry.
 - `asks`: open questions for the program's managers, each `{ "id": "a-short-id", "on": "YYYY-MM-DD", "question": "…" }`
   (up to 600 characters). The monthly check writes one when a provider's site and the listing disagree on a field
   the program told us; the morning job emails it once to whoever holds the listing (see "Emails to program managers").

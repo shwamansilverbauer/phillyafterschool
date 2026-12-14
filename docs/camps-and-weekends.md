@@ -115,6 +115,14 @@ under "told" with `"camp"`. The fields a confirmed update may set on a camp are 
 `extended`, `cost`, `weekly`, `signup`, `dates`, `registerUrl` and `season` (see "A written update, read back to the
 manager" in `docs/program-managers.md`). The build also checks `runs` (pairs of days) and `skips` (days) are in shape.
 
+**A camp's own tools** (step M2, with the switch `moreFields` on). A claimed camp's Update tab on `/managers/` has its
+weeks (the first and last day, and a box for each week between to tick the ones off), hours, early and late care,
+the price of a week and the price line, and its sign-up dates. The site writes them in this file's shapes: `weeks` as
+one range the schedule reads ("June 14 to August 20, 2027, no camp the week of July 5"), with `runs` and `skips` when
+there are weeks off or the camp already had `runs`; `season` from the year of the weeks; `hours` as "9 am to 3 pm". They
+publish as a confirmed update does, with a `told` entry, so the camp run leaves them alone (see "More of the listing in
+its own fields" in `docs/program-managers.md`).
+
 **The summer schedule** (`/summer-schedule/`, the planner) and **the weeks chart** (`/summer-camps/weeks/`, "When
 each camp runs", for everyone; `summerWeeksPage()`) are built from the same file. They lay out the coming summer as weeks,
 Monday to Friday, from the week of the district's last day (`lastDay` in `data/days-off.json`) to the week before
@@ -184,6 +192,15 @@ add new ones there.
 
 Optional `"times": { "sat": "9:30 am to 12:30 pm", "sun": "..." }` gives the short time shown in the week builder
 and on the card when a parent has typed nothing of their own.
+
+**Set by the program's manager** (step M2, with the switch `moreFields` on). A claimed listing's Update tab on
+`/managers/` has its weekend classes: the days, each class's start and end (with its ages when a day has more than
+one: "10 am to noon (ages 6 to 10), 2 to 4 pm (ages 11 and up)"), what the classes are, the sessions (a name, the
+first and last day, the days off inside it, written as the `term` sentence: "Spring 2027: March 21 to June 6, with no
+class March 28 or May 9."), and the price for a session. A listing with weekend classes and no weekday program no longer
+sees the weekday boxes there. A listing without a `weekend` block can add one; that always waits for Josh, and Apply
+gives the block its `url` and `sources` (the listing's own website). Each change carries a `told` entry, so a check
+leaves those fields alone (see "More of the listing in its own fields" in `docs/program-managers.md`).
 
 A place found in a sweep for weekend classes, where nothing else about it has been read, carries
 `"scope": "weekend"`. Its page then says only its weekend classes have been read, instead of saying it has no

@@ -1760,6 +1760,17 @@ function claim_out(array $c): array {
     $fields = array('now' => $l[$c['listing']]['f'], 'np' => isset($l[$c['listing']]['np']) ? $l[$c['listing']]['np'] : array(),
       'live' => $full && claim_by_domain($full, $l[$c['listing']]) && manager_fields_mode() === 'publish', 'schools' => school_names());
   }
+  // Step M2's fields, while its switch is on: what the listing has now for each ("more"), and for a listing with camps
+  // on days off, the District's days off ahead to pick from. A camp's tools are these alone ("camp").
+  if ($c['status'] === 'ok' && more_fields_on() && isset($l[$c['listing']]['x']) && is_array($l[$c['listing']]['x'])) {
+    if ($fields === null) {
+      $full = row('SELECT status, via, domain FROM claims WHERE id = ?', array($c['id']));
+      $fields = array('camp' => $c['listing'][0] === 'c', 'live' => $full && claim_by_domain($full, $l[$c['listing']]) && manager_fields_mode() === 'publish');
+    }
+    $fields['more'] = $l[$c['listing']]['x'];
+    $fields['today'] = today_ny();
+    if (isset($l[$c['listing']]['x']['off']) && is_array($l[$c['listing']]['x']['off'])) { $fields['district'] = array(); foreach (more_district_days(today_ny()) as $d => $n) $fields['district'][] = array($d, $n); }
+  }
   $ph = row("SELECT id, status, alt FROM photos WHERE claim_id = ? AND kind = 'photo' AND status != 'declined' ORDER BY id DESC LIMIT 1", array($c['id']));
   $live = photo_live($c['listing']);
   $asked = premium_mode() !== 'off' ? row('SELECT plan, created FROM premium_asks WHERE claim_id = ?', array($c['id'])) : null;
@@ -1901,6 +1912,299 @@ function my_claims(int $uid): array {
   foreach (q("SELECT id, listing, status, via FROM claims WHERE user_id = ? ORDER BY id", array($uid)) as $c) $out[] = claim_out($c);
   return $out;
 }
+// ---------- more of the listing in the manager's own tools (step M2) ----------
+// With the switch "moreFields" on (/edit/switches/), a manager sets more of the listing itself on /managers/
+// (listing_more): a program's weekend classes (the days, each class's start and end with its ages, the sessions with
+// their days off, the price), its sign-up dates with their kinds, its sign-up link, when next term's sign-ups open and
+// its day-off camp dates; and a claimed camp's weeks, hours, early and late care, price and sign-up dates. The site
+// writes each value in the data's own shape and words, and it goes through step M1's path: from a claim at the program's
+// own domain, lf_publish opens a manager-edit- pull request the gate confirms with told_check, published at the next
+// hourly merge; from any other claim, or when something needs a person (a word the text rules catch, weekend classes
+// added to a listing that had none, a sign-up link the site couldn't open, the listing changed since the page was
+// built, no key), it waits for the owner as a reading the manager has already confirmed, with Apply on Updates to
+// approve. It never goes to the queue run. See "Program managers' own fields" in docs/program-managers.md.
+function more_fields_on(): bool { global $CFG; if (isset($GLOBALS['PAS_MORE'])) return (bool) $GLOBALS['PAS_MORE']; return !empty($CFG['moreFields']); }   // the tests can turn it on for one request
+const MORE_DAY = array('sat' => 'Saturday', 'sun' => 'Sunday');
+const MORE_KIND_LABEL = array('open' => 'Sign-ups open', 'early' => 'The lower price ends', 'aid' => 'Aid applications due', 'last' => 'Last day to enroll');
+// "14:30" (a time box's value) in minutes, or -1.
+function lf_mins(string $hm): int { return preg_match('/^([01]?\d|2[0-3]):([0-5]\d)$/', $hm, $m) ? (int) $m[1] * 60 + (int) $m[2] : -1; }
+// A time the way weekend classes and camps write theirs: "2", "9:30" and its "am" or "pm", or "noon".
+function lf_clock(string $hm): array {
+  $n = lf_mins($hm); if ($n < 0) return array('', '');
+  $h = intdiv($n, 60); $m = $n % 60;
+  if ($n === 720) return array('noon', '');
+  return array(($h % 12 === 0 ? 12 : $h % 12) . ($m ? ':' . str_pad((string) $m, 2, '0', STR_PAD_LEFT) : ''), $h >= 12 ? 'pm' : 'am');
+}
+// A start and an end as the data writes them: "10 am to noon", "2 to 4 pm", "9:30 am to 12:30 pm". '' when either isn't
+// a time or the end isn't after the start.
+function lf_span(string $from, string $to): string {
+  $f = lf_mins($from); $t = lf_mins($to);
+  if ($f < 0 || $t <= $f) return '';
+  list($a, $am) = lf_clock($from); list($b, $bm) = lf_clock($to);
+  if ($am !== '' && $am === $bm) return $a . ' to ' . $b . ' ' . $bm;
+  return trim($a . ' ' . $am) . ' to ' . trim($b . ' ' . $bm);
+}
+// "March 21", or "December 6, 2026" with the year.
+function lf_md(string $iso, bool $year = false): string { $t = strtotime($iso . 'T12:00:00Z'); return $t ? gmdate($year ? 'F j, Y' : 'F j', $t) : $iso; }
+function lf_join(array $w, string $and = 'and'): string { $w = array_values($w); return count($w) < 2 ? implode('', $w) : implode(', ', array_slice($w, 0, -1)) . ' ' . $and . ' ' . $w[count($w) - 1]; }
+function lf_monday(string $iso): string { $t = strtotime($iso . 'T12:00:00Z'); return gmdate('Y-m-d', $t - ((int) gmdate('N', $t) - 1) * 86400); }
+// One session of weekend classes as the data's "term" writes it: "Spring 2027: March 21 to June 6, with no class
+// March 28 or May 9." The year goes on each day only when the session crosses into a new one.
+function lf_session(string $name, string $first, string $last, array $off): string {
+  $y = substr($first, 0, 4) !== substr($last, 0, 4);
+  $day = function ($d) use ($y) { return lf_md($d, $y); };
+  return $name . ': ' . $day($first) . ' to ' . $day($last) . ($off ? ', with no class ' . lf_join(array_map($day, $off), 'or') : '') . '.';
+}
+// A camp's weeks as one range, as the summer schedule reads them ("weeks" in docs/camps-and-weekends.md): "June 14 to
+// August 20, 2027", then "no camp the weeks of July 5 and August 2" for the weeks off.
+function lf_weeks_line(string $first, string $last, array $off): string {
+  return lf_md($first) . ' to ' . lf_md($last) . ', ' . substr($last, 0, 4) . ($off ? ', no camp the week' . (count($off) > 1 ? 's' : '') . ' of ' . lf_join(array_map('lf_md', $off)) : '');
+}
+// The District's weekdays off from the school year's calendar (data/days-off.json, pasted in by the build), today or
+// later: date => the day's name. The day-off camp dates a manager ticks are picked from these.
+function more_district_days(string $today): array {
+  global $CFG; $out = array();
+  foreach (isset($CFG['districtOff']) && is_array($CFG['districtOff']) ? $CFG['districtOff'] : array() as $d) if (is_array($d) && isset($d[0], $d[1]) && rb_iso($d[0]) && $d[0] >= $today) $out[$d[0]] = (string) $d[1];
+  ksort($out);
+  return $out;
+}
+// Whether a sign-up link opens for anyone: one GET, following up to five redirects, eight seconds at most, reading no
+// more than the start of the page. 'ok': a page came back. 'gone': nothing is there (404 or 410). 'closed': it asks for
+// a sign-in (401, or it lands on a sign-in page). '': it can't be told from here (the site refused a script, a server
+// error, a timeout), so a person looks. Only a link on the listing's own website or a sign-up service the site knows
+// gets this far. Under the tests' server, a page is stood in by a file under links/ in the stand-in GitHub, so no test
+// reaches the internet.
+function lf_link_opens(string $url): string {
+  $p = parse_url($url);
+  if (!is_array($p) || (isset($p['scheme']) ? $p['scheme'] : '') !== 'https' || !isset($p['host']) || isset($p['port']) || isset($p['user']) || isset($p['pass'])) return 'gone';
+  if (!function_exists('curl_init')) return '';
+  $test = PHP_SAPI === 'cli-server' && getenv('PAS_TEST_GITHUB');   // the local test server only
+  $path = isset($p['path']) ? (string) $p['path'] : '/';
+  $get = $test ? rtrim((string) getenv('PAS_TEST_GITHUB'), '/') . '/repos/links/links/contents/links/' . strtolower((string) $p['host']) . $path : $url;
+  $c = curl_init($get);
+  curl_setopt_array($c, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 5, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 5,
+    CURLOPT_RANGE => '0-65535', CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; PhillyAfterSchool sign-up link check)', CURLOPT_HTTPHEADER => array('Accept: text/html,*/*')));
+  curl_exec($c);
+  $code = (int) curl_getinfo($c, CURLINFO_RESPONSE_CODE);
+  $final = $test ? $url : (string) curl_getinfo($c, CURLINFO_EFFECTIVE_URL);
+  curl_close($c);
+  if ($code === 404 || $code === 410) return 'gone';
+  if ($code === 401) return 'closed';
+  if ($code >= 200 && $code < 300) return preg_match('~/(log-?in|sign-?in|signin|users/sign_in|auth)(/|\.|$)~i', (string) parse_url($final, PHP_URL_PATH)) ? 'closed' : 'ok';
+  return '';
+}
+// What the listing has now at a path a manager's M2 field sets, from what the build told the API ("x" on each listing).
+function more_old(array $x, string $path) {
+  if (strpos($path, 'weekend.') === 0) { $k = substr($path, 8); $v = isset($x['wk']) && is_array($x['wk']) && isset($x['wk'][$k]) ? $x['wk'][$k] : null; }
+  else {
+    $map = array('register.dates' => 'dates', 'register.url' => 'url', 'register.nextTerm' => 'next', 'daysOff.dates' => 'off');
+    $k = isset($map[$path]) ? $map[$path] : $path;
+    $v = isset($x[$k]) ? $x[$k] : null;
+  }
+  return $v === '' ? null : $v;
+}
+// One part of the form, read into the listing's own fields: array(records (path, old, new) that change something, why
+// it waits for the owner or ''). A refusal stops here with a sentence for the manager (fail). Each value then passes
+// the checks a reading's does (rb_clean), and every word in it the site's text rules: a link, an email address or a
+// phone number is refused, anything else they catch goes to a person first.
+function more_part(string $key, string $part, array $x, array $in, array $ctx): array {
+  $camp = $key[0] === 'c'; $set = array(); $why = '';
+  $text = function (array $a, string $k, int $max, string $label, string $field) use (&$why) {
+    $v = str($a, $k, $max + 1);
+    if (mb_strlen($v, 'UTF-8') > $max) fail($field, $label . ' is too long: keep it to ' . $max . ' characters.');
+    if ($v === '') return '';
+    $h = content_text_holds($v, mod_cfg(), mod_private(), 'content');
+    if (in_array('link', $h, true) || in_array('contact', $h, true)) fail($field, $label . ': no links, email addresses or phone numbers here.');
+    if ($h && $why === '') $why = 'words';
+    return $v;
+  };
+  $list = function ($v, int $max) { return is_array($v) ? array_slice(array_values($v), 0, $max) : array(); };
+  $today = (string) $ctx['today']; $far = (string) ((int) substr($today, 0, 4) + 2) . substr($today, 4);
+  if ($part === 'weekend') {
+    if ($camp) fail('part', 'A camp’s weeks are set in its own fields.');
+    $wk = isset($x['wk']) && is_array($x['wk']) ? $x['wk'] : null;
+    $days = array_values(array_intersect(array('sat', 'sun'), array_map('strval', $list(isset($in['days']) ? $in['days'] : null, 2))));
+    if (!$days) fail('days', 'Tick the day or days the classes meet.');
+    $set['weekend.days'] = $days;
+    // Each class's start and end, with its ages when a day has more than one: "10 am to noon (ages 6 to 10), 2 to 4 pm (ages 11 and up)".
+    $classes = isset($in['classes']) && is_array($in['classes']) ? $in['classes'] : array(); $times = array();
+    foreach ($days as $d) {
+      $rows = array_values(array_filter($list(isset($classes[$d]) ? $classes[$d] : null, 7), function ($r) { return is_array($r) && (str($r, 'from', 5) !== '' || str($r, 'to', 5) !== ''); }));
+      if (count($rows) > 6) fail('classes', 'List six classes a day at most.');
+      $out = array();
+      foreach ($rows as $r) {
+        $span = lf_span(str($r, 'from', 5), str($r, 'to', 5));
+        if ($span === '') fail('classes', 'Give each class on ' . MORE_DAY[$d] . ' a start time and a later end time.');
+        if (count($rows) > 1) {
+          $ages = $text($r, 'ages', 40, 'A class’s ages', 'classes');
+          if ($ages === '') fail('classes', 'With more than one class on ' . MORE_DAY[$d] . ', say each one’s ages, like “6 to 10”.');
+          $span .= ' (' . (preg_match('/^\d/', $ages) ? 'ages ' : '') . $ages . ')';
+        }
+        $out[] = $span;
+      }
+      if ($out) $times[$d] = implode(', ', $out);
+    }
+    // A day taken off takes its times with it; a day added keeps none until they're given.
+    $had = $wk && isset($wk['times']) && is_array($wk['times']) ? $wk['times'] : array(); $all = array();
+    foreach ($days as $d) { if (isset($times[$d])) $all[$d] = $times[$d]; elseif (isset($had[$d])) $all[$d] = $had[$d]; }
+    if ($all) $set['weekend.times'] = $all;
+    elseif ($had) fail('classes', 'Give the class times for ' . lf_join(array_map(function ($d) { return MORE_DAY[$d]; }, $days)) . ', so the old times don’t stay on a day the classes no longer meet.');
+    $sum = $text($in, 'summary', 400, 'What the classes are', 'summary');
+    if ($sum !== '') $set['weekend.summary'] = $sum;
+    elseif (!$wk) fail('summary', 'Say in a sentence what the classes are, and for what ages.');
+    // Sessions: a name, the first and last day, and the days off inside it, written as the listing's term.
+    $ss = array_values(array_filter($list(isset($in['sessions']) ? $in['sessions'] : null, 7), function ($s) { return is_array($s) && (str($s, 'name', 60) !== '' || str($s, 'first', 10) !== '' || str($s, 'last', 10) !== ''); }));
+    if (count($ss) > 4) fail('sessions', 'List four sessions at most: the ones families are in now or can still sign up for.');
+    usort($ss, function ($a, $b) { return strcmp(str($a, 'first', 10), str($b, 'first', 10)); });
+    $terms = array();
+    foreach ($ss as $s) {
+      $name = $text($s, 'name', 40, 'A session’s name', 'sessions');
+      if ($name === '') fail('sessions', 'Give each session a name, like “Spring 2027”.');
+      $first = str($s, 'first', 10); $last = str($s, 'last', 10);
+      if (!rb_iso($first) || !rb_iso($last) || $first > $last) fail('sessions', 'Give ' . $name . ' its first and last day, the first one first.');
+      if ($last < $today) fail('sessions', $name . ' has ended. List the sessions families are in now or can still sign up for.');
+      if ($first > $far) fail('sessions', $name . ' is more than two years away.');
+      $off = array();
+      foreach ($list(isset($s['off']) ? $s['off'] : null, 13) as $d) {
+        if (!is_string($d) || !rb_iso($d) || $d < $first || $d > $last) fail('sessions', 'Each day off in ' . $name . ' has to fall between its first and last day.');
+        $off[] = $d;
+      }
+      if (count($off) > 12) fail('sessions', 'List twelve days off a session at most.');
+      $off = array_values(array_unique($off)); sort($off, SORT_STRING);
+      $terms[] = lf_session($name, $first, $last, $off);
+    }
+    if ($terms) $set['weekend.term'] = implode(' ', $terms);
+    elseif (!$wk && !$times) fail('sessions', 'Give the class times or a session, so families know when the classes meet.');
+    $cost = $text($in, 'cost', 200, 'The price', 'cost');
+    if ($cost !== '') $set['weekend.cost'] = $cost;
+    if (!$wk) $why = 'adds';   // a new part of the listing: a person adds it
+  } elseif ($part === 'dates') {
+    $path = $camp ? 'dates' : 'register.dates';
+    $rows = array_values(array_filter($list(isset($in['dates']) ? $in['dates'] : null, 13), function ($r) { return is_array($r) && (str($r, 'date', 10) !== '' || str($r, 'label', 120) !== ''); }));
+    if (count($rows) > 12) fail('dates', 'List twelve sign-up dates at most.');
+    $new = array();
+    foreach ($rows as $r) {
+      $d = str($r, 'date', 10); $kind = str($r, 'kind', 6);
+      if (!rb_iso($d)) fail('dates', 'Give each sign-up date as a day.');
+      if ($d < $today) fail('dates', rb_day_text($d) . ' has already gone by. A sign-up date has to be today or later.');
+      if ($d > $far) fail('dates', rb_day_text($d) . ' is more than two years away.');
+      if (!in_array($kind, RB_KINDS, true)) fail('dates', 'Say what each date is: sign-ups open, a lower price ends, aid applications are due, or the last day to enroll.');
+      $label = $text($r, 'label', 120, 'What a date is for', 'dates');
+      $new[] = array('date' => $d, 'label' => $label !== '' ? $label : MORE_KIND_LABEL[$kind], 'kind' => $kind);
+    }
+    // Dates that have gone by stay as the listing has them (the newest, when there are too many to keep).
+    $past = array_values(array_filter(isset($x['dates']) && is_array($x['dates']) ? $x['dates'] : array(), function ($h) use ($today) { return is_array($h) && isset($h['date'], $h['label']) && $h['date'] < $today; }));
+    usort($past, function ($a, $b) { return strcmp($b['date'], $a['date']); });
+    $past = array_map(function ($h) { return array('date' => $h['date'], 'label' => $h['label'], 'kind' => isset($h['kind']) ? $h['kind'] : 'open'); }, array_slice($past, 0, max(0, 12 - count($new))));
+    $set[$path] = array_merge($past, $new);
+  } elseif ($part === 'link') {
+    if ($camp) fail('part', 'A camp’s sign-up link is changed by an update below.');
+    if ((isset($x['how']) ? $x['how'] : '') !== 'online') fail('url', 'The listing says families sign up another way (by phone, at the school or by getting in touch). To sign them up online instead, send an update below.');
+    $url = str($in, 'url', 500);
+    if (!preg_match('~^https://~i', $url)) fail('url', 'Paste the link families use to sign up. It starts with https://');
+    list($v, $bad) = rb_value('url', $url, $ctx);
+    if ($bad !== '') fail('url', 'That link isn’t on your listing’s own website or a sign-up service the site knows. Use a page on your own website, or send an update below and a person will look.');
+    $o = lf_link_opens($v);
+    if ($o === 'gone') fail('url', 'That link doesn’t open: there’s no page there. Check it and paste it again.');
+    if ($o === 'closed') fail('url', 'That link asks families to sign in first. Paste the page anyone can open.');
+    if ($o === '' && $why === '') $why = 'link';
+    $set['register.url'] = $v;
+  } elseif ($part === 'next') {
+    if ($camp) fail('part', 'A camp’s sign-up dates are set in its own fields.');
+    $term = $text($in, 'term', 40, 'The term', 'term');
+    if ($term === '') fail('term', 'Name the term, like “Fall 2027” or “the 2027–28 school year”.');
+    $d = str($in, 'date', 10);
+    if (!rb_iso($d) || $d < $today) fail('date', 'Give the day sign-ups open, today or later.');
+    if ($d > $far) fail('date', 'That day is more than two years away.');
+    $set['register.nextTerm'] = 'Sign-ups for ' . $term . ' open ' . lf_md($d, true) . '.';
+  } elseif ($part === 'off') {
+    if ($camp || !isset($x['off']) || !is_array($x['off'])) fail('off', 'This listing has no camps on days off yet. Send an update below to add them, and a person will.');
+    $offer = more_district_days($today);
+    $tick = array_values(array_intersect(array_keys($offer), array_map('strval', $list(isset($in['dates']) ? $in['dates'] : null, 60))));
+    // Only the District's days off ahead are offered: any other day the listing has stays as it is.
+    $keep = array_values(array_filter($x['off'], function ($d) use ($offer) { return is_string($d) && !isset($offer[$d]); }));
+    $set['daysOff.dates'] = array_values(array_unique(array_merge($keep, $tick)));
+  } elseif ($part === 'camp') {
+    if (!$camp) fail('part', 'These are a summer camp’s fields.');
+    $first = str($in, 'first', 10); $last = str($in, 'last', 10);
+    if ($first !== '' || $last !== '') {
+      if (!rb_iso($first) || !rb_iso($last) || $first > $last) fail('weeks', 'Give camp’s first and last day, the first one first.');
+      if (substr($first, 0, 4) !== substr($last, 0, 4)) fail('weeks', 'Camp’s first and last day have to fall in the same summer.');
+      if ($last < $today) fail('weeks', 'That summer has gone by. Give next summer’s first and last day.');
+      if ($first > $far) fail('weeks', 'That summer is more than two years away.');
+      $off = array();
+      foreach ($list(isset($in['off']) ? $in['off'] : null, 13) as $d) {
+        if (!is_string($d) || !rb_iso($d) || lf_monday($d) < lf_monday($first) || $d > $last) fail('weeks', 'Each week off has to fall between camp’s first and last day.');
+        $off[] = lf_monday($d);
+      }
+      $off = array_values(array_unique($off)); sort($off, SORT_STRING);
+      if (count($off) > 12) fail('weeks', 'List twelve weeks off at most.');
+      $set['weeks'] = lf_weeks_line($first, $last, $off);
+      // The schedule reads "runs" before the line, so a camp that has them, or now has weeks off, gets them written too.
+      if ($off || !empty($x['runs'])) { $set['runs'] = array(array($first, $last)); $set['skips'] = $off; }
+      $set['season'] = (int) substr($first, 0, 4);
+    }
+    $from = str($in, 'from', 5); $to = str($in, 'to', 5);
+    if ($from !== '' || $to !== '') {
+      $span = lf_span($from, $to);
+      if ($span === '') fail('hours', 'Give the hours camp runs: a start time and a later end time.');
+      $set['hours'] = $span;
+    }
+    $ext = $text($in, 'extended', 300, 'Early and late care', 'extended');
+    if ($ext !== '') $set['extended'] = $ext;
+    $w = isset($in['weekly']) ? $in['weekly'] : '';
+    if ($w !== '' && $w !== null) {
+      if (!is_numeric($w) || (float) $w < 0 || (float) $w > 5000 || round((float) $w, 2) != (float) $w) fail('weekly', 'Give the price of a full week as a number of dollars, like 425.');
+      $set['weekly'] = floor((float) $w) == (float) $w ? (int) $w : round((float) $w, 2);
+    }
+    $cost = $text($in, 'cost', 200, 'The price line', 'cost');
+    if ($cost !== '') $set['cost'] = $cost;
+  } else fail('part', 'That part of the form isn’t one the site knows.');
+  $records = array();
+  foreach ($set as $p => $v) {
+    $o = more_old($x, $p);
+    // The form sends dates in date order: a list that only puts the listing's own in order changes nothing.
+    if (in_array($p, array('register.dates', 'dates'), true) && is_array($o)) { $s = $o; usort($s, function ($a, $b) { return strcmp((string) $a['date'], (string) $b['date']); }); list($n) = rb_value('dates', $v, $ctx + array('had' => $o)); if ($n !== null && rb_same($s, $n)) continue; }
+    $records[] = array('path' => $p, 'old' => $o, 'new' => $v);
+  }
+  list($keep, $aside, $bad) = rb_clean($key, $records, $ctx);
+  if ($aside || $bad) fail('fields', 'Part of that didn’t pass the site’s checks (' . implode('; ', array_merge(array_map(function ($a) { return $a['path']; }, $aside), $bad)) . '). Send it as an update below instead.');
+  if (!$keep) fail('same', 'That’s what the listing says already. Change a field, then save it.');
+  return array($keep, $why);
+}
+// Sends what a manager set: a pull request the gate confirms from a claim at the program's own domain, otherwise a
+// reading the manager has confirmed, waiting for the owner (its queue item is held from the start, so the queue run
+// never reads it again). Gives array(live: a pull request was opened, its number, why it waits for the owner).
+function more_send(array $u, array $c, string $key, array $keep, string $why): array {
+  $l = listings();
+  $says = readback_says($keep);
+  $set = array(); $was = array(); foreach ($keep as $r) { $set[$r['path']] = $r['new']; $was[$r['path']] = $r['old']; }
+  q("INSERT INTO edits (claim_id, listing, body, link, status, created, kind, fields) VALUES (?, ?, ?, '', 'sending', ?, 'fields', ?)", array($c['id'], $key, $says, now(), json_encode(array('set' => $set, 'was' => $was), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)));
+  $eid = (int) db()->lastInsertId();
+  q('DELETE FROM queue_items WHERE id = ?', array('e' . $eid));   // a deleted edit's id, used again: its queue item is no longer anyone's
+  if ($why === '' && !(manager_fields_mode() === 'publish' && claim_by_domain($c, $l[$key]))) $why = 'claim';
+  $pr = 0; $sum = '';
+  if ($why === '') {
+    // The listing as the page showed it ("was"): if a run or another update changed it since, nothing is written.
+    list($pr, $sum) = lf_publish($eid, $key, array('set' => $set, 'was' => $was), $says);
+    if ($pr === -1) $why = 'changed'; elseif ($pr < 1) $why = 'nokey';
+  }
+  $name = (string) $l[$key]['n'];
+  if ($pr > 0) {
+    q("UPDATE edits SET status = 'pr', pr = ?, sum = ? WHERE id = ?", array($pr, $sum, $eid));
+    q("INSERT OR REPLACE INTO queue_items (id, kind, email, listing, what, seen, state, outcome, run, pr, decided, told) VALUES (?, 'proposal', ?, ?, ?, ?, 'waiting', 'published', 'listing-tools', ?, ?, 0)", array('e' . $eid, $u['email'], $key, $name, now(), $pr, now()));
+    bump('more_live');
+    tell_owner('A manager’s update goes live: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who claimed “' . $name . '” with an address at its website, set from the listing tools:' . "\n\n" . $says . "\n\nIt is in pull request #" . $pr . ', which the autopilot gate checks: with the switch on it publishes at the next hourly merge; in shadow mode, merge it by hand.', 'updates');
+    return array(true, $pr, '');
+  }
+  q("UPDATE edits SET status = 'new' WHERE id = ?", array($eid));
+  q("INSERT INTO edit_readings (edit_id, listing, records, aside, bad, state, why, sum, run, states, created, yes_claim) VALUES (?, ?, ?, '[]', '[]', 'confirmed', ?, ?, 'listing-tools', ?, ?, ?)",
+    array($eid, $key, json_encode($keep, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $why, told_sum($eid, $key, rb_recs($keep)), json_encode(array('confirmed' => now())), now(), (int) $c['id']));
+  q("INSERT OR REPLACE INTO queue_items (id, kind, email, listing, what, seen, state, outcome, reason, run, decided, told) VALUES (?, 'proposal', ?, ?, ?, ?, 'held', 'held', 'tools', 'listing-tools', ?, 0)", array('e' . $eid, $u['email'], $key, $name, now(), now()));
+  bump('more_held');
+  readback_tell_owner($eid);
+  return array(false, 0, $why);
+}
 // ---------- a manager's written update, read back to them (step M1) ----------
 // The queue run reads a written update ("Send an update") into the listing's own fields and writes that reading to
 // readings/<run>.json in the ops repository, values only. push_run reads each file once (readback_files), checks every
@@ -1992,12 +2296,12 @@ function readback_take($x, string $run): bool {
 }
 // One note to the owner when a reading comes to them, with the reason in plain words.
 function readback_tell_owner(int $eid): void {
-  $r = row('SELECT r.listing, r.why, r.records, e.body FROM edit_readings r JOIN edits e ON e.id = r.edit_id WHERE r.edit_id = ?', array($eid));
+  $r = row('SELECT r.listing, r.why, r.records, r.run, e.body FROM edit_readings r JOIN edits e ON e.id = r.edit_id WHERE r.edit_id = ?', array($eid));
   if (!$r) return;
   $l = listings(); $name = isset($l[$r['listing']]) ? (string) $l[$r['listing']]['n'] : (string) $r['listing'];
   $rows = rb_rows(json_decode((string) $r['records'], true) ?: array());
   tell_owner('A manager’s update waits for you: ' . $name, 'Waiting for you: ' . sprintf(isset(RB_WHY[$r['why']]) ? RB_WHY[$r['why']] : 'it needs a look', readback_days()) . '.'
-    . ($rows ? "\n\nHow the queue run read it:\n" . implode("\n", array_map(function ($x) { return $x[0] . ': ' . $x[1] . ' → ' . $x[2]; }, $rows)) : '')
+    . ($rows ? "\n\n" . ($r['run'] === 'listing-tools' ? 'What the manager set in the listing’s tools' : 'How the queue run read it') . ":\n" . implode("\n", array_map(function ($x) { return $x[0] . ': ' . $x[1] . ' → ' . $x[2]; }, $rows)) : '')
     . "\n\nApply it, change it first, or decline it on Updates to approve.", 'updates', 'manager-content');
 }
 // The email's two links: a token for one reading, signed with the host's key over its sum (so a link confirms exactly
@@ -3988,6 +4292,13 @@ function year_end(): int {
   return ($t && $t > now() + 14 * 86400) ? $t : now() + 300 * 86400;
 }
 
+// The tests turn step M2's switch on or off for one request ("test_more" in the request, or the X-PAS-Test-More header a
+// browser test sends), the way they turn readBack; only under the local test server.
+if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') {
+  $tm = isset($in['test_more']) && is_string($in['test_more']) ? $in['test_more'] : (isset($_GET['test_more']) && is_string($_GET['test_more']) ? $_GET['test_more'] : (isset($_SERVER['HTTP_X_PAS_TEST_MORE']) ? (string) $_SERVER['HTTP_X_PAS_TEST_MORE'] : ''));
+  if ($tm === 'on' || $tm === 'off') $GLOBALS['PAS_MORE'] = $tm === 'on';
+}
+
 tidy();
 backup();
 
@@ -4830,7 +5141,10 @@ switch ($method . ' ' . $action) {
     if (!q("UPDATE edit_readings SET why = 'answering' WHERE edit_id = ? AND state = 'waiting' AND why = ''", array((int) $r['edit_id']))->rowCount()) out(array('ok' => true, 'done' => true, 'said' => 'This update has been answered already.'));
     if ($a === 'no') {
       readback_fix($r);
-      out(array('ok' => true, 'fixed' => true, 'listing' => (string) $r['listing'], 'body' => (string) $r['body'], 'said' => 'Thanks. Nothing has changed on your listing. Your update is in the form below: fix what we got wrong and send it again.'));
+      // With step M2's fields on, what the run read goes back into them too, to fix and save there.
+      $vals = array(); if (more_fields_on()) foreach (json_decode((string) $r['records'], true) ?: array() as $x) if (is_array($x) && isset($x['path'])) $vals[$x['path']] = $x['new'];
+      out(array('ok' => true, 'fixed' => true, 'listing' => (string) $r['listing'], 'body' => (string) $r['body'], 'values' => (object) $vals,
+        'said' => $vals ? 'Thanks. Nothing has changed on your listing. What we read is in your listing’s fields below, and your update is in the form under them: fix what we got wrong and save it.' : 'Thanks. Nothing has changed on your listing. Your update is in the form below: fix what we got wrong and send it again.'));
     }
     $said = readback_confirm($r, $claim ?: array('id' => 0, 'status' => ''));
     out(array('ok' => true, 'confirmed' => true, 'listing' => (string) $r['listing'], 'said' => $said));
@@ -5407,6 +5721,23 @@ switch ($method . ' ' . $action) {
       tell_owner('Proposed change: ' . $name, $u['first'] . ' ' . $u['last'] . ' <' . $u['email'] . '>, who has claimed “' . $name . '” (' . $key . '), set from the listing tools:' . "\n\n" . $sayText . "\n\nIt goes to the queue run as a proposed change.", 'updates');
     }
     out(array('ok' => true, 'live' => $pr > 0, 'claims' => my_claims($u['id'])));
+  }
+
+  // ----- more of the listing in the manager's own tools (step M2; see "more of the listing" above) -----
+  // One part of the form a time ("part": weekend, dates, link, next, off, camp), so each save is one change.
+  case 'POST listing_more': {
+    $u = need_user();
+    if (!more_fields_on()) fail('off', 'These fields aren’t switched on yet. Send the change as an update below instead.', 403);
+    $key = str($in, 'listing', 90);
+    $c = row("SELECT id, status, via, domain FROM claims WHERE user_id = ? AND listing = ? AND status = 'ok'", array($u['id'], $key));
+    if (!$c) fail('claim', 'You can change the listing once your claim on it stands.', 403);
+    $l = listings();
+    if (!preg_match('/^[pc]:[a-z0-9-]{1,80}$/', $key) || !isset($l[$key]['x']) || !is_array($l[$key]['x'])) fail('listing', 'This listing doesn’t have these fields. Send the change as an update below instead.');
+    list($keep, $why) = more_part($key, str($in, 'part', 10), $l[$key]['x'], $in, readback_ctx($key));
+    if (too_many('more:' . $u['id'], 8, 86400)) fail('slow', 'That’s a lot of changes for one day. Try again tomorrow.', 429);
+    note('more:' . $u['id']);
+    list($live, , $why) = more_send($u, $c, $key, $keep, $why);
+    out(array('ok' => true, 'live' => $live, 'why' => $why, 'claims' => my_claims($u['id'])));
   }
 
   // ----- a profile: the school and the weeks someone chose to keep with their account -----
