@@ -30,9 +30,10 @@ test('closings in the tests’ build: the closings page and the quiet answer pag
   includes(site.read('sitemap.xml'), '/closures/</loc>');
   includes(site.read('account/index.html'), '"closures":1'); includes(site.read('account/index.html'), '{"id":"nebinger","name":"Nebinger","d":1}');
   includes(site.read('managers/index.html'), 'data-closures="1"');
-  // The switches page knows both switches.
+  // The switches file has the setting, on or off: Josh turns it from /edit/switches/, so whether it is off is his to
+  // say, not a test's (test 59's check that its switch stayed off stopped the publish once it was turned on, #113).
   const sw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/switches.json'), 'utf8'));
-  ok(Array.isArray(sw.closures) && sw.closures.length === 0, 'built off in the repository');
+  ok(Array.isArray(sw.closures) && sw.closures.every(x => x === 'watch' || x === 'families'), 'in the switches file');
 });
 
 function buildWith(families, { policy = 'allday', early = 'early', time = '12:30 pm', kind = 'early' } = {}) {
