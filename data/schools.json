@@ -5073,5 +5073,133 @@
       "This page is for the Overbrook campus. Ad Prima’s other campus is in Mt. Airy, at 8034 Thouron Ave.",
       "If you know a program that serves Ad Prima Overbrook and isn’t here, send it in and it goes on this page."
     ]
+  },
+  {
+    "id": "wissahickon-charter-awbury",
+    "name": "Wissahickon Charter School, Awbury campus",
+    "shortName": "Wissahickon Charter (Awbury)",
+    "aliases": [
+      "Wissahickon Charter School Awbury",
+      "Wissahickon Charter Awbury",
+      "WCS Awbury",
+      "Wissahickon Charter School (E Washington Ln)"
+    ],
+    "address": "815 E Washington Ln, Philadelphia, PA 19138",
+    "neighborhood": "Mount Airy",
+    "grades": "K-8",
+    "dismissal": "3:15 pm",
+    "dismissalNote": "the Awbury campus dismisses at 3:15 pm; on the calendar’s early-dismissal days school ends at 12:45 pm, and late pickup for K–6 starts at 3:45 pm (1:00 pm on early days), at $1 a minute after 15 minutes",
+    "phone": "267-774-4370",
+    "website": "https://www.wissahickoncharter.org/",
+    "calendar": {
+      "source": {
+        "label": "Wissahickon Charter 2026–27 calendar",
+        "url": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf"
+      },
+      "checked": "2026-12-13",
+      "lastDay": "2027-06-10",
+      "days": [
+        {
+          "date": "2026-09-07",
+          "name": "Labor Day"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Yom Kippur"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Professional development, school closed"
+        },
+        {
+          "date": "2026-10-12",
+          "name": "Indigenous Peoples’ Day"
+        },
+        {
+          "date": "2026-11-06",
+          "name": "Professional development, school closed"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Veterans Day"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Report card writing day, staff only"
+        },
+        {
+          "date": "2026-11-25",
+          "end": "2026-11-27",
+          "name": "Thanksgiving holiday"
+        },
+        {
+          "date": "2026-12-11",
+          "name": "Report card conferences, school closed"
+        },
+        {
+          "date": "2026-12-21",
+          "end": "2027-01-01",
+          "name": "Winter recess"
+        },
+        {
+          "date": "2027-01-04",
+          "name": "Professional development, school closed"
+        },
+        {
+          "date": "2027-01-18",
+          "name": "Martin Luther King Day"
+        },
+        {
+          "date": "2027-02-05",
+          "name": "Professional development, school closed"
+        },
+        {
+          "date": "2027-02-15",
+          "name": "Presidents’ Day"
+        },
+        {
+          "date": "2027-02-16",
+          "name": "Flex day, school closed unless there have been two or more snow days"
+        },
+        {
+          "date": "2027-03-05",
+          "name": "Report card writing day, staff only"
+        },
+        {
+          "date": "2027-03-10",
+          "name": "Eid al-Fitr"
+        },
+        {
+          "date": "2027-03-19",
+          "name": "Report card conferences, school closed"
+        },
+        {
+          "date": "2027-03-22",
+          "end": "2027-03-26",
+          "name": "Spring break"
+        },
+        {
+          "date": "2027-03-29",
+          "name": "Professional development, school closed"
+        },
+        {
+          "date": "2027-05-17",
+          "name": "Eid al-Adha"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Memorial Day"
+        }
+      ]
+    },
+    "lastReviewed": "2026-12-13",
+    "added": "2026-12-13",
+    "notes": [
+      "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+      "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+      "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+      "Wissahickon Charter has a second campus, Fernhill, at 4700 Wissahickon Ave. This page is for the Awbury campus on Washington Lane.",
+      "If you know a program that serves Wissahickon Charter (Awbury) and isn’t here, send it in and it goes on this page."
+    ]
   }
 ]

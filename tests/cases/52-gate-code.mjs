@@ -89,7 +89,8 @@ test('the hold list, row by row: each holds a code pull request with its reason,
     clear('switch-new-off', ({ read, write }) => { const x = sw(read); x.brandNew = false; x.aList = []; write('data/switches.json', JSON.stringify(x, null, 2) + '\n'); });
     held('switch-new-on', ({ read, write }) => { const x = sw(read); x.brandNew = true; write('data/switches.json', JSON.stringify(x, null, 2) + '\n'); }, 'A switch', 'the new switch `brandNew` is added on');
     held('switch-turned', ({ read, write }) => { const x = sw(read); x.datesNeedAccount = !x.datesNeedAccount; write('data/switches.json', JSON.stringify(x, null, 2) + '\n'); }, 'A switch', 'the switch `datesNeedAccount` changed');
-    held('autopilot', ({ read, write }) => write('data/autopilot.json', read('data/autopilot.json').replace('"code": "off"', '"code": "on"')), 'A switch', 'data/autopilot.json');
+    // Flips "code" whichever way the live file has it: the test can't depend on Josh's switch (it broke when he turned it on).
+    held('autopilot', ({ read, write }) => { const a = JSON.parse(read('data/autopilot.json')); a.code = a.code === 'on' ? 'off' : 'on'; write('data/autopilot.json', JSON.stringify(a, null, 2) + '\n'); }, 'A switch', 'data/autopilot.json');
     // Data the runs and the edit pages write.
     held('data', ({ read, write }) => write('data/programs.json', read('data/programs.json') + '\n'), 'Data the runs or the edit pages write', 'data/programs.json');
     // Money.

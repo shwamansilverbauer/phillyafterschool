@@ -30861,6 +30861,131 @@
     }
   },
   {
+    "id": "wcs-after-school",
+    "name": "Wissahickon Charter After School Program",
+    "what": "Wissahickon Charter School’s own after-school program for its kindergarten to 5th grade students, at each campus",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "ASP",
+      "Wissahickon Charter",
+      "WCS",
+      "Awbury",
+      "Fernhill"
+    ],
+    "address": "815 E Washington Ln (Awbury campus) and 4700 Wissahickon Ave (Fernhill campus)",
+    "neighborhoods": [
+      "Mount Airy"
+    ],
+    "grades": "K-5",
+    "gradeNote": "For Wissahickon Charter students in kindergarten to 5th grade",
+    "hours": "Not published; ask the school office",
+    "cost": "A $25 registration fee and a one-time $100 activities fee per child, due to hold a spot; the program fee itself isn’t published. Ask the school.",
+    "notPosted": [
+      "days",
+      "hours"
+    ],
+    "price": "paid",
+    "phone": "267-774-4370",
+    "email": "",
+    "website": "https://www.wissahickoncharter.org/family-resources",
+    "register": {
+      "how": "online",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdwZAdDmwmtJkWzlh-w35uYE9waioh5eSe95FIJ4fGfAvfbZA/viewform",
+      "note": "The school’s Family Resources page links a registration form for each campus. The handbook says places go first come, first served, pending availability, a completed form and an on-time fee payment; children can enroll full or part time."
+    },
+    "note": "From the school’s own handbook and Family Resources page. The handbook says the program opened on September 8 for 2026–27. It is for Wissahickon Charter’s own students.",
+    "sources": [
+      {
+        "label": "Wissahickon Charter: Family Resources",
+        "url": "https://www.wissahickoncharter.org/family-resources"
+      },
+      {
+        "label": "Wissahickon Charter Student and Family Handbook 2026–27",
+        "url": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf"
+      }
+    ],
+    "lastVerified": "2026-12-13",
+    "schools": {
+      "wissahickon-charter-awbury": {
+        "relation": "onsite",
+        "checked": "2026-12-13"
+      }
+    }
+  },
+  {
+    "id": "wcs-sports-clubs",
+    "name": "School sports and extracurricular activities",
+    "what": "Sports teams and extracurricular activities Wissahickon Charter School runs for its own students, most of them after school",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "clubs",
+      "sports",
+      "basketball",
+      "wrestling",
+      "extracurricular",
+      "Wissahickon Charter",
+      "WCS"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "267-774-4370",
+    "email": "",
+    "website": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (267-774-4370). The handbook says students must meet academic and behavior standards to play on a team."
+    },
+    "note": "The school’s handbook says it offers a variety of extracurricular activities and sports, most after school, at the Fernhill or the Awbury campus. Its Awbury tour page says the gym hosts basketball practices and games and wrestling practice and meets. It doesn’t list the activities or their grades; ask the office what runs at Awbury.",
+    "sources": [
+      {
+        "label": "Wissahickon Charter: take a tour of Awbury",
+        "url": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-awbury"
+      },
+      {
+        "label": "Wissahickon Charter Student and Family Handbook 2026–27",
+        "url": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf"
+      }
+    ],
+    "lastVerified": "2026-12-13",
+    "schools": {
+      "wissahickon-charter-awbury": {
+        "relation": "onsite",
+        "checked": "2026-12-13"
+      }
+    },
+    "clubs": [
+      {
+        "name": "Basketball",
+        "what": "Basketball practices and games in the Awbury gym",
+        "tags": [
+          "movement"
+        ]
+      },
+      {
+        "name": "Wrestling",
+        "what": "Wrestling practice and meets in the Awbury gym",
+        "tags": [
+          "movement"
+        ]
+      }
+    ]
+  },
+  {
     "id": "phillys-got-dance",
     "name": "Philly’s Got Dance",
     "what": "A West Philadelphia dance studio on Locust Street with Saturday classes for kids: hip-hop, tumbling, ballet, jazz and majorette",
