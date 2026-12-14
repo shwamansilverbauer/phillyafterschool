@@ -1,7 +1,8 @@
 <?php
 // The admin home (/edit/home/): every page the owner keeps the site with, on one page, with what's waiting on each up
 // top. Counts only: no name, address or anything about a child is shown here. Opens for anyone on the team, and shows
-// each person only the cards of the pages their permissions open (edit_pages(), step A1).
+// each person only the cards of the pages their permissions open (edit_pages(), step A1), under the side menu's
+// headings (step A10). The "Admin" link on the public site opens it.
 // Generated into edit/home/index.php by build.mjs, which fills in the marked lines (the config with the switches as the
 // published site has them, the sign-in check, the GitHub helpers and the autopilot's shared code, which counts what
 // waits on the Needs-you page) and lays out the page from the parts after /*HERO*/ and /*BODY*/; edit this file, not
@@ -907,84 +908,125 @@ $code = $db !== null && isset($open['edit/needs/']) && edit_can('publish-code') 
 $waiting = needs_count($held, $prs) + $code;
 $parts = array();
 foreach (array(array($code, 'code pull request', 'code pull requests'), array(count($prs), 'run pull request', 'run pull requests'), array(count($held['claims']), 'claim', 'claims'), array(count($held['reviews']), 'review', 'reviews'), array(count($held['photos']) + count($held['extras']), 'photo, word or offer', 'photos, words or offers'), array(count($held['premium']), 'premium sign-up', 'premium sign-ups'), array(count($held['payments']), 'payment', 'payments'), array(count($held['updates']), 'manager’s update', 'managers’ updates'), array(count($held['queue']), 'queue item', 'queue items'), array(count($held['mail']), 'email', 'emails')) as $p) if ($p[0] > 0) $parts[] = $p[0] . ' ' . ($p[0] === 1 ? $p[1] : $p[2]);
-$num = function ($sql) use ($db) { if ($db === null) return 0; try { return (int) $db->query($sql)->fetchColumn(); } catch (Exception $e) { return 0; } };
-$accounts = isset($open['edit/stats/']) ? $num('SELECT COUNT(*) FROM users') : 0;
-$asks = $ASKS_ON && isset($open['edit/requests/']) ? $num("SELECT COUNT(*) FROM requests r WHERE r.state = 'open' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')") : 0;
-$on = 0; foreach ($SWITCHES as $s) if ($s['live']) $on++;
-// What managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins.
-$updates = isset($open['edit/updates/']) ? $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')") : 0;
-// Listings with premium on now (a row past its end, or unpaid for a week, no longer counts), for Premium listings.
-$premiumN = isset($open['edit/premium/']) ? $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')') : 0;
-// The pages, in the order they're needed: what waits, then the numbers, the switches, and the tools.
-$team = 0; if ($owner && $db !== null) { try { $team = (int) $db->query('SELECT COUNT(*) FROM editors')->fetchColumn(); } catch (Exception $e) { $team = 0; } }
+// The other cards' counts are the side menu's (admin_counts(), in the frame adminLayout() writes into every admin
+// page), so the two never disagree.
+$counts = admin_counts();
+$say = function ($to) use ($counts) { return isset($counts[$to]) ? $counts[$to]['say'] : ''; };
+// Each page's card: the line with its count, where it has one, and what the page is for. They are drawn under the side
+// menu's headings, in its order (admin_groups()).
 $PAGES = array(
-  array('needs/', 'Needs you', $waiting ? ($waiting . ' waiting: ' . implode(', ', $parts) . '.') : 'Nothing is waiting for you.', 'Run pull requests the gate held, claims, reviews, managers’ photos and words, premium sign-ups, held queue items and mail, and the autopilot switch.'),
-  array('stats/', 'Site numbers', number_format($accounts) . ' ' . ($accounts === 1 ? 'account' : 'accounts') . '.', 'Accounts, plans, follows, asks and the share of accounts that follow something. Counts only.'),
-  array('switches/', 'Switches', $on . ' of ' . count($SWITCHES) . ' on.', 'Turn features on and off. Each change publishes the site again.'),
-  array('claims/', 'Claims', '', 'The claims waiting for a yes, every claimed listing ten at a time with its premium, giving a listing by hand, and the hidden test listings.'),
-  array('premium/', 'Premium listings', $premiumN . ' ' . ($premiumN === 1 ? 'listing has' : 'listings have') . ' premium on.', 'Every premium listing ten at a time: who runs it, how it’s paid for, and its tile on the Sponsored page this season, with Take the tile off.'),
-  array('updates/', 'Updates to approve', $updates ? $updates . ' waiting.' : 'Nothing waiting.', 'What managers sent for their listings: proposed changes with Push it live, photos and logos, words, offer lines and pins.'),
-  array('requests/', 'Families asking', $ASKS_ON ? ($asks ? $asks . ' open ' . ($asks === 1 ? 'ask' : 'asks') . ' at listings nobody has claimed.' : 'No ask waiting at an unclaimed listing.') : 'Asks are switched off.', 'Asks for pickup at every listing, with a line to copy into the outreach sheet for the ones nobody has claimed.'),
-  array('queue/', 'The queue', '', 'What came in through the site for the runs to read, with Rush and notes.'),
-  array('autopilot/', 'What the autopilot merged', '', 'Every merge the autopilot made, with what it changed and Undo.'),
-  array('', 'Edit the site’s wording', '', 'Turn on editing and change any sentence on the site, with notes and who can edit.'),
-  array('emails/', 'The site’s emails', '', 'Every email the site sends, to edit like a page.'),
-  array('people/', 'People', $team . ' on the team, besides the owners.', 'Who is on the team and what each person can open and do. Add, change or remove anyone.'),
+  'edit/needs/' => array($waiting ? ($waiting . ' waiting: ' . implode(', ', $parts) . '.') : 'Nothing is waiting for you.', 'Run pull requests the gate held, claims, reviews, managers’ photos and words, premium sign-ups, held queue items and mail, and the autopilot switch.'),
+  'edit/stats/' => array($say('edit/stats/'), 'Accounts, plans, follows, asks and the share of accounts that follow something. Counts only.'),
+  'edit/switches/' => array($say('edit/switches/'), 'Turn features on and off. Each change publishes the site again.'),
+  'edit/claims/' => array('', 'The claims waiting for a yes, every claimed listing ten at a time with its premium, giving a listing by hand, and the hidden test listings.'),
+  'edit/premium/' => array($say('edit/premium/'), 'Every premium listing ten at a time: who runs it, how it’s paid for, and its tile on the Sponsored page this season, with Take the tile off.'),
+  'edit/updates/' => array($say('edit/updates/'), 'What managers sent for their listings: proposed changes with Push it live, photos and logos, words, offer lines and pins.'),
+  'edit/requests/' => array($say('edit/requests/'), 'Asks for pickup at every listing, with a line to copy into the outreach sheet for the ones nobody has claimed.'),
+  'edit/queue/' => array('', 'What came in through the site for the runs to read, with Rush and notes.'),
+  'edit/autopilot/' => array('', 'Every merge the autopilot made, with what it changed and Undo.'),
+  'edit/' => array('', 'Turn on editing and change any sentence on the site, with notes and who can edit.'),
+  'edit/emails/' => array('', 'Every email the site sends, to edit like a page.'),
+  'edit/people/' => array($say('edit/people/'), 'Who is on the team and what each person can open and do. Add, change or remove anyone.'),
 );
-// Only the cards for pages this person can open: a door that wouldn't open isn't drawn.
-$PAGES = array_values(array_filter($PAGES, function ($p) use ($open) { return isset($open['edit/' . $p[0]]); }));
+// Only the cards for pages this person can open, in the side menu's groups: a door that wouldn't open isn't drawn, and a
+// heading with none of their pages under it isn't either. A page added to TEAM_PAGES and TEAM_GROUPS gets a card with its
+// name even before it has a line here.
+$GROUPS = array();
+foreach (admin_groups() as $g) {
+  $cards = array();
+  foreach ($g[1] as $p) if (isset($open[$p[0]]) && $p[0] !== 'edit/home/') $cards[] = array('../' . substr($p[0], 5), $p[1], isset($PAGES[$p[0]]) ? $PAGES[$p[0]][0] : '', isset($PAGES[$p[0]]) ? $PAGES[$p[0]][1] : '');
+  if ($cards) $GROUPS[] = array($g[0], $cards);
+}
+?>
+<?php
+// The side menu's groups (TEAM_GROUPS in build.mjs): each heading, and its pages as array(address, name).
+function admin_groups() {
+  return json_decode('[["",[["edit/home/","Admin home"]]],["To do",[["edit/needs/","Needs you"],["edit/claims/","Claims"],["edit/updates/","Updates to approve"],["edit/queue/","The queue"]]],["Listings",[["edit/premium/","Premium listings"],["edit/requests/","Families asking"]]],["Words and emails",[["edit/","Edit the site’s wording"],["edit/emails/","The site’s emails"]]],["Numbers",[["edit/stats/","Site numbers"]]],["Running the site",[["edit/autopilot/","What the autopilot merged"],["edit/switches/","Switches"]]],["People",[["edit/people/","People"]]]]', true);
+}
+// What the side menu shows beside a page's name, and the admin home on that page's card: one count for each page that
+// has one, worked out once a request, only for the pages this person opens. 'n' is the number beside the name ('' for
+// none), 'say' the card's line, 'wait' whether it is something waiting. Only counts this server keeps: one that needs
+// GitHub (what waits on Needs you) is the admin home's alone, so the frame never waits on another service. Counts,
+// never who.
+function admin_counts() {
+  static $out = null;
+  if ($out !== null) return $out;
+  $out = array();
+  $open = array(); foreach (edit_pages() as $p) $open[$p[0]] = true;
+  $db = edit_db();
+  $num = function ($sql) use ($db) { if ($db === null) return 0; try { return (int) $db->query($sql)->fetchColumn(); } catch (Exception $e) { return 0; } };
+  $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
+  if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
+  // the switches as this build turned them, the same as the switches page and the admin home's list
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '6 of 6', '6 of 6 on.', false);
+  // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
+  if (isset($open['edit/premium/'])) { $n = $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')'); $put('edit/premium/', (string) $n, $n . ' ' . ($n === 1 ? 'listing has' : 'listings have') . ' premium on.', false); }
+  // what managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins
+  if (isset($open['edit/updates/'])) { $n = $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')"); $put('edit/updates/', $n ? (string) $n : '', $n ? $n . ' waiting.' : 'Nothing waiting.', true); }
+  // asks for pickup at listings nobody has claimed
+  if (isset($open['edit/requests/'])) {
+    if (!true) $put('edit/requests/', '', 'Asks are switched off.', true);
+    else { $n = $num("SELECT COUNT(*) FROM requests r WHERE r.state = 'open' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')"); $put('edit/requests/', $n ? (string) $n : '', $n ? $n . ' open ' . ($n === 1 ? 'ask' : 'asks') . ' at listings nobody has claimed.' : 'No ask waiting at an unclaimed listing.', true); }
+  }
+  // People opens only for owners
+  if (isset($open['edit/people/'])) { $n = $num('SELECT COUNT(*) FROM editors'); $put('edit/people/', (string) $n, $n . ' on the team, besides the owners.', false); }
+  return $out;
+}
+// The side menu: each group's heading and the pages this person opens in it, the open page marked, and a count beside
+// a page wherever the admin home has one on its card. A group with none of their pages is left out. $here is the open
+// page's address; $up is how this page reaches /edit/ ('' from /edit/ itself, '../' from a page under it).
+function admin_side($here, $up) {
+  $h = function ($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); };
+  $open = array(); foreach (edit_pages() as $p) $open[$p[0]] = $p[1];
+  $counts = admin_counts();
+  $out = '';
+  foreach (admin_groups() as $g) {
+    $items = '';
+    foreach ($g[1] as $p) {
+      if (!isset($open[$p[0]])) continue;
+      $href = $up . substr($p[0], 5);
+      $c = isset($counts[$p[0]]) && $counts[$p[0]]['n'] !== '' ? $counts[$p[0]] : null;
+      $items .= '<li><a href="' . $h($href === '' ? './' : $href) . '"' . ($p[0] === $here ? ' aria-current="page"' : '') . '><span class="adm-name">' . $h($open[$p[0]]) . '</span>'
+        . ($c ? '<span class="adm-n' . ($c['wait'] ? ' adm-wait' : '') . '" aria-hidden="true">' . $h($c['n']) . '</span><span class="vh">: ' . $h($c['say']) . '</span>' : '') . '</a></li>';
+    }
+    if ($items === '') continue;
+    $out .= '<div class="adm-group">' . ($g[0] !== '' ? '<p class="adm-gh" aria-hidden="true">' . $h($g[0]) . '</p><ul aria-label="' . $h($g[0]) . '">' : '<ul>') . $items . '</ul></div>';
+  }
+  return $out;
+}
 ?>
 <!doctype html>
-<html lang="en" data-gate="1">
+<html lang="en" class="adm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Admin home | Philly After School</title>
 <meta name="description" content="Every page the owner keeps the site with, and what’s waiting.">
-<link rel="canonical" href="https://phillyafterschool.org/edit/home/">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Admin home | Philly After School">
-<meta property="og:description" content="Every page the owner keeps the site with, and what’s waiting.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://phillyafterschool.org/edit/home/">
-<meta property="og:site_name" content="Philly After School">
-<meta property="og:image" content="https://phillyafterschool.org/share.png?v=1a5458e0">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Philly After School: a row of Philadelphia rowhouses, a school and a yellow school bus">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg?v=88f8afa0" type="image/svg+xml">
 <link rel="icon" href="../../favicon.png?v=58f67f81" type="image/png" sizes="48x48">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=5456ed0b">
-<link rel="manifest" href="../../manifest.json">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=86684344">
+<link rel="stylesheet" href="../../assets/site.css?v=d5d77e51">
+<link rel="stylesheet" href="../../assets/admin.css?v=af744023">
 </head>
 <body>
-<script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1'){document.documentElement.className+=' signed';if(localStorage.getItem('pas-role')==='parent')document.documentElement.className+=' parent'}}catch(e){}</script>
-<div class="band topstrip when-out"><div class="topbar"><div class="in">
-    <span class="top-claim"><span class="top-wide">Run a program or camp?</span><span class="top-narrow">Run a program?</span> <a href="../../managers/">Claim your listing</a></span>
-    <span class="top-login"><span class="top-wide">Already have an account?</span> <a href="../../account/">Log in</a></span>
-  </div></div></div>
-<header class="band sitebar">
-  <div class="in bar">
-    <a class="brand" href="../../"><img class="logo" src="../../logo.png?v=05a08149" alt="Philly After School" width="773" height="240"></a>
-    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav"><span class="menu-bars" aria-hidden="true"></span>Menu</button>
-    <nav class="nav" id="site-nav" aria-label="Site"><details class="menu" data-top="../../all-programs/"><summary>Programs</summary><ul><li class="menu-all"><a href="../../all-programs/">All Programs</a></li><li><a href="../../programs/">After School</a></li><li><a href="../../weekends/">Weekend Activities</a></li><li><a href="../../day-camps/">Day Camps</a></li><li><a href="../../summer-camps/">Summer Camps</a></li><li><a href="../../sign-up-dates/">Sign-up Dates</a></li></ul></details><details class="menu" data-top="../../schedules/"><summary>Schedule Builder</summary><ul><li class="menu-all"><a href="../../schedules/">Build a Schedule</a></li><li><a href="../../board/">After School</a></li><li><a href="../../days-off/">Days Off</a></li><li><a href="../../summer-schedule/">Summer</a></li><li><a href="../../calendar/">My Calendar</a></li></ul></details><details class="menu when-out nav-feat" data-top="../../features/"><summary>Account Features</summary><ul><li class="menu-all"><a href="../../features/">All Account Features</a></li><li><a href="../../features/calendar/">Calendar & Sharing</a></li><li><a href="../../features/parent-portal/">Parent Portal</a></li><li><a href="../../features/kids-playground/">Kids’ Playground</a></li></ul></details><a class="nav-app" href="#getapp" data-getapp>Get the app</a><a class="nav-more" href="../../suggest/">Suggestion Box</a><a class="nav-more" href="../../about/">About</a><a class="when-in nav-acct" href="../../profile/">My Profile</a><a class="nav-cta when-out" href="../../register/">Create a free account</a><a class="nav-cta when-in" href="../../account/" data-news="2026-12-13" data-pm="1">Parent Portal<span class="news-dot" hidden><span class="vh"> (something new)</span></span></a><a class="when-in nav-kc" href="../../kids-playground/"><svg class="nav-kc-bulb" viewBox="0 0 24 30" width="20" height="25" aria-hidden="true" focusable="false"><path d="M8.5 20C8.5 17 3 15 3 10C3 5 7 1.5 12 1.5S21 5 21 10C21 15 15.5 17 15.5 20Z" fill="#F3C613" stroke="#0B2140" stroke-width="1.6"/><rect x="8.3" y="20" width="7.4" height="3" rx="1.5" fill="#E6F2FF" stroke="#0B2140" stroke-width="1.3"/><rect x="8.8" y="23" width="6.4" height="3" rx="1.5" fill="#96C9FF" stroke="#0B2140" stroke-width="1.3"/><circle cx="9.3" cy="9.5" r="1.4" fill="#0B2140"/><circle cx="14.7" cy="9.5" r="1.4" fill="#0B2140"/><path d="M9.3 12.6Q12 15.4 14.7 12.6" fill="none" stroke="#0B2140" stroke-width="1.4" stroke-linecap="round"/></svg><span class="vh">Kids’ </span>Playground</a></nav>
-  </div>
+<script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1')document.documentElement.className+=' signed'}catch(e){}</script>
+<a class="adm-skip" href="#adm-page">Skip to the page</a>
+<header class="adm-top">
+  <a class="adm-brand" href="../home/"><img src="../../favicon.svg?v=88f8afa0" alt="Philly After School" width="34" height="34"><span>Admin</span></a>
+  <details class="adm-menu"><summary>Menu</summary><nav aria-label="Admin pages"><?php echo admin_side('edit/home/', '../'); ?></nav></details>
+  <nav class="adm-acct" aria-label="The site and your account"><a href="../../">View the site</a><a href="../../profile/">My Profile</a><a href="../?out=1">Sign out</a></nav>
 </header>
-<div class="band pagehead">
-  <div class="in hero">
+<div class="adm-frame">
+  <nav class="adm-side" aria-label="Admin pages"><?php echo admin_side('edit/home/', '../'); ?></nav>
+  <main class="adm-main" id="adm-page" tabindex="-1">
+    <div class="adm-head">
     <h1>Admin home</h1>
     <p class="lede">Everything you keep the site with, on one page, with what’s waiting up top. Counts only: nobody is named here.</p>
-  </div>
-  
-</div>
-<main class="wrap">
-<?php if (function_exists('edit_pages') && edit_signed_in()) { $pasTeam = array(); foreach (edit_pages() as $pasP) $pasTeam[] = $pasP[0]; if ($pasTeam) echo '<script>try{localStorage.removeItem("pas-admin");localStorage.setItem("pas-team",' . json_encode(implode(',', $pasTeam)) . ')}catch(e){}</script>'; } ?>
+    </div>
+<?php if (edit_signed_in()) { $pasTeam = array(); foreach (edit_pages() as $pasP) $pasTeam[] = $pasP[0]; if ($pasTeam) echo '<script>try{localStorage.removeItem("pas-admin");localStorage.setItem("pas-team",' . json_encode(implode(',', $pasTeam)) . ')}catch(e){}</script>'; } ?>
 <div class="prose stats admin-home">
   <?php if (isset($open['edit/needs/'])) { ?><section class="panel ah-now<?php echo $waiting ? ' has-waiting' : ''; ?>">
     <h2><?php echo $waiting ? he($waiting . ' ' . ($waiting === 1 ? 'thing needs' : 'things need') . ' you') : 'Nothing needs you right now'; ?></h2>
@@ -998,111 +1040,25 @@ $PAGES = array_values(array_filter($PAGES, function ($p) use ($open) { return is
     </ul>
     <p><a class="btn" href="../switches/"><?php echo edit_can('switches') ? 'Turn them on or off' : 'See what each one does'; ?></a></p>
   </section>
-  <div class="ah-pages">
-  <?php foreach ($PAGES as $p) { ?>
-    <a class="panel ah-page" href="../<?php echo he($p[0]); ?>">
-      <h2><?php echo he($p[1]); ?></h2>
-      <?php if ($p[2] !== '') { ?><p class="ah-count"><?php echo he($p[2]); ?></p><?php } ?>
-      <p class="hint"><?php echo he($p[3]); ?></p>
-    </a>
+  <?php foreach ($GROUPS as $g) { ?>
+  <section class="ah-group">
+    <?php if ($g[0] !== '') { ?><h2><?php echo he($g[0]); ?></h2><?php } ?>
+    <div class="ah-pages">
+    <?php foreach ($g[1] as $p) { ?>
+      <a class="panel ah-page" href="<?php echo he($p[0]); ?>">
+        <h3><?php echo he($p[1]); ?></h3>
+        <?php if ($p[2] !== '') { ?><p class="ah-count"><?php echo he($p[2]); ?></p><?php } ?>
+        <?php if ($p[3] !== '') { ?><p class="hint"><?php echo he($p[3]); ?></p><?php } ?>
+      </a>
+    <?php } ?>
+    </div>
+  </section>
   <?php } ?>
-  </div>
   <?php if (!$owner) { ?><p class="hint">These are the pages your account opens. An owner can change what you can do, on People.</p><?php } ?>
 </div>
 
-</main>
-<footer class="foot"><div class="in">
-  <nav class="foot-cols" aria-label="Footer">
-    <div class="foot-brand">
-      <a class="brand" href="../../"><img class="logo" src="../../logo-text.png?v=1a5884ce" alt="Philly After School" width="479" height="184"></a>
-      <p><span data-copy="2ded0fc514" data-was="After-school programs in Philadelphia, sorted by the school your child goes to.">After-school programs, day camps, &amp; summer camps in Philadelphia.</span></p>
-      <p class="foot-support"><span></span> <a class="btn foot-cta" href="../../support/">Help the site keep going</a></p>
-      <p class="foot-app"><button type="button" class="btn foot-app-btn" data-getapp><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v14h10V4zm5 15.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg><span data-copy="f353421634">Get the app</span></button></p>
-      <p class="foot-social"><a href="https://www.instagram.com/phillyafterschool/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span data-copy="15099f0ac6">@phillyafterschool on Instagram</span></a></p>
-    </div>
-    <div>
-      <h2><a href="../../all-programs/"><span data-copy="ab14d0a7db">Programs</span></a></h2>
-      <ul>
-        <li><a href="../../programs/"><span data-copy="28369b872d">After School</span></a></li>
-        <li><a href="../../weekends/"><span data-copy="132b22fd26">Weekend Activities</span></a></li>
-        <li><a href="../../day-camps/"><span data-copy="1800517f7a">Day Camps</span></a></li>
-        <li><a href="../../summer-camps/"><span data-copy="3b97ddc88a">Summer Camps</span></a></li>
-        
-        <li><a href="../../sign-up-dates/"><span data-copy="46da0406dd">Sign-up Dates</span></a></li>
-        <li><a href="../../schools/"><span data-copy="808e60f599">By School</span></a></li>
-        <li><a href="../../neighborhoods/"><span data-copy="61da7e6243">By Neighborhood</span></a></li>
-        <li><a href="../../types/"><span data-copy="329298c36a">By Type</span></a></li>
-        <li><a href="../../by-day/"><span data-copy="1f0a4b0561">By Day of Week</span></a></li>
-      </ul>
-    </div>
-    <div>
-      <h2><a href="../../schedules/"><span data-copy="fcfb82d732">Schedule Builder</span></a></h2>
-      <ul>
-        <li><a href="../../board/"><span data-copy="28369b872d">After School</span></a></li>
-        <li><a href="../../days-off/"><span data-copy="da0e59aaf7">Days Off</span></a></li>
-        <li><a href="../../summer-schedule/"><span data-copy="7c92fc5cf6">Summer</span></a></li>
-        <li><a href="../../calendar/"><span data-copy="4b29c410c7">My Calendar</span></a></li>
-        <li><a href="../../alerts/"><span data-copy="8d786c59dd">Reminders by Email</span></a></li>
-        <li><a href="../../profile/"><span data-copy="9ba8d391c5">My Profile</span></a></li>
-      </ul>
-    </div>
-    <div>
-      <h2><a href="../../features/"><span data-copy="74117762be">Account Features</span></a></h2>
-      <ul>
-        <li><a href="../../features/calendar/"><span data-copy="9d4f049b4e">Calendar &amp; Sharing</span></a></li>
-        <li><a href="../../features/parent-portal/"><span data-copy="7ff0f3183b">Parent Portal</span></a></li>
-        <li><a href="../../features/kids-playground/"><span data-copy="9c2eae05db">Kids’ Playground</span></a></li>
-        <li class="when-out"><a href="../../register/"><span data-copy="65e5b31cc6">Create a free account</span></a></li>
-      </ul>
-    </div>
-    <div>
-      <h2><a href="../../about/"><span data-copy="6b21fb791a">About</span></a></h2>
-      <ul>
-        <li><a href="../../about/"><span data-copy="7a5ee4290b">The Story</span></a></li>
-        <li><a href="../../suggest/"><span data-copy="0d514ed933">Suggestion Box</span></a></li>
-        <li><a href="../../review/"><span data-copy="b0a4e87cbc">Write a Review</span></a></li>
-        <li><a href="../../managers/"><span data-copy="91fdb321c8">For Program Managers</span></a></li>
-        <li><a href="../../contact/"><span data-copy="b37456c453">Contact</span></a></li>
-        <li><a href="../../privacy/"><span data-copy="cf01481f62">Privacy</span></a></li>
-        <li><a href="../../terms/"><span data-copy="97738411d6">Terms of Use</span></a></li>
-      </ul>
-    </div>
-  </nav>
-  <div class="foot-fine">
-    <img class="foot-bulb" src="../../bulb-line.png?v=45ab668e" alt="" width="130" height="160">
-    <div class="foot-fine-text">
-    <p><span data-copy="b7e5078568">Listings come from each provider’s public pages and are not endorsements. Prices, hours and pickup routes change, so confirm with the provider before you enroll.</span></p>
-    <p><span data-copy="ab9dba162b" data-tpl="{site} is an independent community project. It is not affiliated with the School District of Philadelphia or any provider listed." data-vars="{&quot;site&quot;:&quot;Philly After School&quot;}">Philly After School is an independent community project. It is not affiliated with the School District of Philadelphia or any provider listed.</span></p>
-    <p>Created, managed, and meticulously vibe coded by <a href="https://joshsilverbauer.com" target="_blank" rel="noopener">Josh Silverbauer</a>.</p>
-    <p>Written, edited, and humanized by Rachael Silverbauer.</p>
-    <p>Logo and design zhuzhing by Sierra Kiarsis.</p>
-    </div>
-  </div>
-</div></footer>
-<dialog id="getapp" class="pas-dialog getapp" aria-labelledby="getapp-h"><div class="pas-dialog-in">
-  <img class="getapp-ic" src="/icon-192.png?v=0b7e72d4" alt="" width="64" height="64">
-  <h2 id="getapp-h"><span data-copy="ff24541c24">Get the Philly After School app</span></h2>
-  <div data-plat="ios" hidden>
-    <p><span data-copy="b0cc91dfdb">On an iPhone or iPad, Apple has you add it yourself. It takes three taps:</span></p>
-    <ol class="getapp-steps"><li><span data-copy="661ec2f0ad">Tap Share (the square with an arrow).</span></li><li><span data-copy="b393ab9e07">Choose “Add to Home Screen”, then “Add”.</span></li><li><span data-copy="396eceecc4">Open it from your Home Screen. With an account, log in there once.</span></li></ol>
-    <p class="hint"><span data-copy="dedf275c2a">Reading this inside Instagram or Facebook? Open the page in Safari first.</span> <span data-copy="f09f53c80b">On an iPhone, the Home Screen copy is also how notifications for the dates you follow reach you.</span></p>
-  </div>
-  <div data-plat="android" hidden>
-    <ol class="getapp-steps"><li><span data-copy="ae765413ff">Open your browser’s menu (the three dots).</span></li><li><span data-copy="0c0fa4d624">Choose “Add to Home screen” or “Install app”.</span></li></ol>
-    <p class="hint"><span data-copy="0df419b4be">Reading this inside Instagram or Facebook? Open the page in Chrome first.</span></p>
-  </div>
-  <div data-plat="mac" hidden>
-    <ol class="getapp-steps"><li><span data-copy="bafb7b454a">In the menu bar at the top of the screen, choose File.</span></li><li><span data-copy="21e3bb81af">Choose “Add to Dock”, then “Add”.</span></li></ol>
-    <p class="hint"><span data-copy="ea35f5e061">It opens in its own window, from the Dock. Safari on an older Mac doesn’t have this; Chrome or Edge can install it there.</span></p>
-  </div>
-  <div data-plat="desktop" hidden>
-    <p><span data-copy="2343d9d4e0">Your browser didn’t offer to install it just now. Most often that means it’s already installed, so look for it with your apps. If not:</span></p>
-    <ol class="getapp-steps"><li><span data-copy="5eed08edbd">Click the install icon at the right end of the address bar.</span></li><li><span data-copy="9fb24f48b5">Or open the browser’s menu and choose “Install Philly After School” (Chrome keeps it under “Cast, save and share”, Edge under “Apps”).</span></li></ol>
-  </div>
-  <p class="hint"><span data-copy="632056cf5c">It’s this same site, kept like an app: free, nothing from an app store, and it opens right to your plans.</span></p>
-  <button type="button" class="btn primary" data-dialog-close><span data-copy="5b8027fa0e">Got it</span></button>
-</div></dialog>
-<script src="../../assets/site.js?v=e5ee8942" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
-
+  </main>
+</div>
+<script src="../../assets/site.js?v=4935aef3" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 </body>
 </html>

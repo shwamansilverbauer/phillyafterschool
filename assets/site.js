@@ -1606,40 +1606,31 @@ document.addEventListener('click', function (e) {
     }
   })();
 
-  // ----- the Admin menu: one more group in the menu, only in a browser where someone on the team is signed in -----
-  // It is built here and not written into the page, so nobody else's page carries the owner pages' addresses. The
-  // account pages note which admin pages the signed-in account can open (pas-team, see groups.js; step A1), and only
-  // those are listed: an owner gets every one, someone on the team only theirs. This only draws the doors. The pages
-  // behind them check the account themselves, so a stale note opens nothing.
+  // ----- the Admin link: one link in the menu, only in a browser where someone on the team is signed in -----
+  // The admin pages are a place of their own (step A10): a frame with its own menu down the side, written by the server
+  // with only the pages that person opens. The public site carries one door to it, "Admin", to the admin home. It is
+  // built here and not written into the page, so nobody else's page carries an admin page's address. The account pages
+  // note which admin pages the signed-in account can open (pas-team, see groups.js; step A1), and every admin page writes
+  // the note again: the link shows when that list isn't empty. It only draws the door: the admin home checks the account
+  // itself, so a stale note opens nothing.
   var teamPages = function () {
     if (store('pas-in') !== '1') return null;
     var t = store('pas-team');
     if (t) return t.split(',');
-    return store('pas-admin') === '1' ? ['*'] : null;   // a note from before step A1: every door, until the account is next read
+    return store('pas-admin') === '1' ? ['*'] : null;   // a note from before step A1: the door, until the account is next read
   };
   var adminNav = function (pages) {
     var on = !!(pages && pages.length);
-    var nav = document.querySelector('#site-nav'), old = document.getElementById('admin-menu'), html = document.documentElement;
-    html.className = html.className.replace(/(^|\s)has-admin(?!\S)/g, '') + (on && nav ? ' has-admin' : '');   // the bar closes up a little to make room
+    var nav = document.querySelector('#site-nav'), old = document.getElementById('admin-link');
     if (old && !on) { old.parentNode.removeChild(old); return null; }
     if (!on || old || !nav) return old || null;
     var brand = document.querySelector('a.brand'), root = brand ? brand.getAttribute('href').replace(/index\.html$/, '') : './';
     if (root === './') root = '';
-    var m = document.createElement('details'), sm = document.createElement('summary'), ul = document.createElement('ul');
-    m.className = 'menu admin-menu' + (/\/edit\//.test(location.pathname) ? ' here' : ''); m.id = 'admin-menu'; m.setAttribute('data-pages', pages.join(','));
-    sm.textContent = 'Admin'; m.appendChild(sm);
-    // every page the owner keeps the site with, in the order the admin home lists them
-    [['Admin home', 'edit/home/'], ['Needs you', 'edit/needs/'], ['Site numbers', 'edit/stats/'], ['Switches', 'edit/switches/'], ['Claims', 'edit/claims/'], ['Premium listings', 'edit/premium/'], ['Updates to approve', 'edit/updates/'], ['Families asking', 'edit/requests/'], ['The queue', 'edit/queue/'], ['What the autopilot merged', 'edit/autopilot/'], ['Edit the site’s wording', 'edit/'], ['The site’s emails', 'edit/emails/'], ['People', 'edit/people/']].forEach(function (x) {
-      if (pages.indexOf('*') < 0 && pages.indexOf(x[1]) < 0) return;   // a page this account can't open
-      var li = document.createElement('li'), a = document.createElement('a');
-      a.textContent = x[0]; a.href = root + x[1];
-      if (location.pathname.replace(/index\.html$/, '').slice(-x[1].length - 1) === '/' + x[1]) a.setAttribute('aria-current', 'page');
-      li.appendChild(a); ul.appendChild(li);
-    });
-    m.appendChild(ul);
-    var before = nav.querySelector('.nav-acct') || nav.querySelector('.nav-cta');   // the groups first, then a signed-in person's own links
-    if (before) nav.insertBefore(m, before); else nav.appendChild(m);
-    return m;
+    var a = document.createElement('a');
+    a.className = 'nav-admin'; a.id = 'admin-link'; a.textContent = 'Admin'; a.href = root + 'edit/home/';
+    var before = nav.querySelector('.nav-acct') || nav.querySelector('.nav-cta');   // just before a signed-in person's own links
+    if (before) nav.insertBefore(a, before); else nav.appendChild(a);
+    return a;
   };
   adminNav(teamPages());
   // A program manager's menu button is about their listing: premium while a listing they hold isn't, their listings
@@ -1714,15 +1705,9 @@ document.addEventListener('click', function (e) {
     }
   };
   menus.forEach(wireMenu);
-  // an admin who signs in or out on this page gets or loses the Admin group without a reload
+  // someone on the team who signs in or out on this page gets or loses the Admin link without a reload
   window.pasAdminNav = function (pages) {
-    var had = document.getElementById('admin-menu'), on = !!(pages && pages.length);
-    if (had && on && had.getAttribute('data-pages') !== pages.join(',')) {   // the account's pages changed: draw it again
-      had.parentNode.removeChild(had); menus = menus.filter(function (x) { return x !== had; }); had = null;
-    }
-    var m = adminNav(on ? pages : null);
-    if (on && m && !had) { menus.push(m); wireMenu(m); }
-    if (!on && had) menus = menus.filter(function (x) { return x !== had; });
+    adminNav(pages && pages.length ? pages : null);
     fitNav();
   };
   // On a wide screen the logo and the menu share one line. When the menu has more in it than usual (a manager who is

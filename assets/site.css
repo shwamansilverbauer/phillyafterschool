@@ -826,12 +826,8 @@ button.btn{cursor:pointer;font-family:inherit}
   .menu summary{gap:8px}
   .nav a.nav-cta{padding:7px 18px;margin-left:4px}
 }
-/* with the Admin group there is one more thing in the bar: keep it on one line, and the name unbroken */
+/* keep the name unbroken. (Someone on the team gets one more link, "Admin": one link needs no room made, step A10.) */
 .brand{white-space:nowrap}
-@media (min-width:1100px) and (max-width:1239px){
-  .has-admin .nav{gap:6px 14px}
-  .has-admin .nav a.nav-cta{padding:7px 14px;margin-left:0}
-}
 /* a fuller menu on a narrower wide screen closes up (site.js adds these only when it would not fit) */
 @media (min-width:1100px){
   html.nav-both .nav > .nav-more{display:none}   /* a parent who is also a program manager: room for their own links */
@@ -3370,7 +3366,7 @@ details.sw-row[open]>summary.sw-top{padding-bottom:6px}
 .ah-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
 .ah-page{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}
 .ah-page:hover{border-color:var(--link)}
-.ah-page h2{margin:0;font-size:1.15rem}
+.ah-page h3{margin:0;font-size:1.12rem}
 .ah-page p{margin:0}
 .ah-count{font-weight:700}
 /* ----- People (/edit/people/): who is on the team and what each can do ----- */

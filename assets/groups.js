@@ -46,10 +46,11 @@
       if (value !== '1') noteTeam(null);   // signed out: the Admin group goes too
     }
   }
-  // Someone on the team (an owner, or anyone an owner added on People) gets one more group in the menu, drawn by
-  // site.js with only the pages their account can open (step A1). This only remembers, in this browser, the list the
-  // server told this account about itself ("pas-team"): every admin page checks the account itself every time. The
-  // older note ("pas-admin") goes, and the list goes on signing out.
+  // Someone on the team (an owner, or anyone an owner added on People) gets one more link in the menu, "Admin", drawn
+  // by site.js while their account opens any admin page (steps A1 and A10; the admin's own side menu is written by the
+  // server). This only remembers, in this browser, the list the server told this account about itself ("pas-team"):
+  // every admin page checks the account itself every time. The older note ("pas-admin") goes, and the list goes on
+  // signing out.
   function noteTeam(pages) {
     var list = Array.isArray(pages) ? pages.filter(function (p) { return typeof p === 'string' && /^edit\/([a-z-]+\/)?$/.test(p); }) : [];
     try {
