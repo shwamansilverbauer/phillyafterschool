@@ -1,7 +1,7 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 499,
+    "pages": 502,
     "pagesNeedingABrowser": 102,
     "pagesNeedingAPerson": 30,
     "links": 496,
@@ -8087,6 +8087,30 @@
       "lists": []
     },
     {
+      "url": "https://www.phillysgotdance.com/",
+      "how": "fetch",
+      "programs": [
+        "phillys-got-dance"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phillysgotdance.com/classes",
+      "how": "fetch",
+      "programs": [
+        "phillys-got-dance"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://www.phillysgotdance.com/registration",
+      "how": "fetch",
+      "programs": [
+        "phillys-got-dance"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://www.phillyyouthbasketball.org/",
       "how": "fetch",
       "programs": [
@@ -8752,6 +8776,15 @@
       "url": "https://made-institute.com/weekend-sewing",
       "how": "fetch",
       "look": "Each of the two class blocks lists its ages, Sunday time, date range and monthly price."
+    },
+    {
+      "program": "phillys-got-dance",
+      "term": "",
+      "checked": "2026-12-13",
+      "url": "https://www.phillysgotdance.com/classes",
+      "how": "fetch",
+      "look": "The classes page lists the Philadelphia Saturday Studio schedule by age group with each class’s hour.",
+      "notes": "Tuition isn’t posted there; the page says to contact the studio."
     }
   ],
   "told": [
