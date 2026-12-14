@@ -113,6 +113,12 @@ camp). The cards are quiet on purpose, plain words with a colored dot for the ki
 label, when someone sorts by distance, is a "From you" card. Nothing on a row is a button: the row is the way
 to the listing's page, and every list opens with the way into its planner (`heroGo()`).
 
+## School closings
+
+`/closures/` and the strip at the top of each school page, while families' side of school closings is on: the
+District's announcement (its words, link and time), then which programs that serve the school are open. See
+"Families" in `docs/closures.md`.
+
 ## The sign-up calendar
 
 `/sign-up-dates/` (Phase 14, Part 2; `datesPage()` in `build.mjs`, rows from `signupDateRows()`): every date ahead

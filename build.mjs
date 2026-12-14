@@ -44,6 +44,16 @@ const SWITCHES = [
     on: 'The /sign-up-dates/ page with every date ahead (starting from a parent’s school, with “On my plans”), the kind beside each date on listings, and the date emails worded by kind (“Tomorrow: last day for the early price at …”).',
     off: 'No page and no link to it, no label beside a date, and the emails read as they did before. The kinds stay in the data.',
     cost: 'Nothing.' },
+  // School closings (step P8; docs/closures.md): one setting that lists what is on. "watch" reads the District's site and
+  // tells only the owners; "families" is the public side, and runs the watch too.
+  { id: 'closuresWatch', key: 'closures', item: 'watch', name: 'The closings watch, for you only', part: 'Step P8',
+    on: 'The site reads the District’s news from 4:30 am to 10:30 pm on school months, and when it posts a closing, a late opening or an early dismissal (seen on two reads at least five minutes apart), it notifies you on your phone, with a way to take it back. Nothing is public and no family or program is told. /edit/closures/ shows what it read.',
+    off: 'Nothing reads the District’s site. The dry run on /edit/closures/ still works.',
+    cost: 'Nothing: one small request to the District’s site every ten minutes in those hours.' },
+  { id: 'closures', key: 'closures', item: 'families', name: 'School closings for families and programs', part: 'Step P8',
+    on: 'Everything the watch finds is public at once: the /closures/ page (the District’s words, then which programs are open), a strip on each affected school’s page, and an email or notification to each family that asked about its school. Every claimed program that serves an affected school gets “Are you open?” with three one-tap answers. Managers set their usual answers on /managers/, families ask on their account page and on the new account’s dates screen. You’re notified of each one, and can take it back from /edit/closures/, which sends a correction. It runs the watch too.',
+    off: 'No page, no strip, no alerts, no roll call, and nothing about closings on /managers/ or the account page. Answers and requests already given are kept.',
+    cost: 'Nothing new: emails through Postmark (one to each family that asked, one to each manager) on the few days the District closes.' },
   { id: 'datesNeedAccount', key: 'datesNeedAccount', name: 'Sign-up dates need an account', part: 'Dec 2026',
     on: 'When sign-ups open stays open to everyone (it’s what parents search for). When an early price ends, when aid is due and the last day to enroll show only to someone signed in: on /sign-up-dates/, on every program and camp page, on a school’s list and in its “This week”. Signed out, each spot says what is posted (“When the price goes up is posted.”) with “Log in to see it” and “Create a free account”, which bring the person back to the same page. The Sign-up dates box on the home page shows only signed in. The pages stay in Google.',
     off: 'Everyone sees every date, as before, and the home page shows Sign-up dates to everyone. Date emails and update emails need an account (a follow) either way.',
@@ -224,6 +234,18 @@ for (const [id, sd] of Object.entries(schoolDatesFile.schools || {})) {
   const source = (e, where) => { if (!['school', 'parent'].includes(e?.by)) errors.push(`${where}: "by" must be "school" or "parent"`); if (e?.by === 'school' && !/^https?:\/\//.test(e.url || '')) errors.push(`${where}: an entry from the school needs the "url" it came from`); if (typeof e?.title !== 'string' || !e.title.trim() || e.title.length > 80) errors.push(`${where}: "title" is needed, up to 80 characters`); if (e?.note !== undefined && (typeof e.note !== 'string' || e.note.length > 160)) errors.push(`${where}: "note" is a sentence of up to 160 characters`); };
   for (const [i, e] of (sd.weekly || []).entries()) { const w = `${at}, weekly ${i + 1}`; source(e, w); if (!WEEKDAY_IDS.includes(e?.day)) errors.push(`${w}: "day" must be one of ${WEEKDAY_IDS.join(', ')}`); for (const k of ['from', 'until']) if (e?.[k] !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(e[k])) errors.push(`${w}: "${k}" must be YYYY-MM-DD`); }
   for (const [i, e] of (sd.dates || []).entries()) { const w = `${at}, dates ${i + 1}`; source(e, w); if (!/^\d{4}-\d{2}-\d{2}$/.test(e?.date || '')) errors.push(`${w}: "date" must be YYYY-MM-DD`); }
+  // A planned early dismissal (step P8): "kind": "early" and the dismissal "time", from the school's own calendar.
+  for (const [list, name] of [[sd.weekly || [], 'weekly'], [sd.dates || [], 'dates']]) for (const [i, e] of list.entries()) {
+    const w = `${at}, ${name} ${i + 1}`;
+    if (e?.kind !== undefined && e.kind !== 'early') errors.push(`${w}: "kind" can only be "early" (an early dismissal)`);
+    if (e?.time !== undefined && !/^(1[0-2]|[1-9]):[0-5]\d (am|pm)$/.test(e.time)) errors.push(`${w}: "time" must read like 12:30 pm`);
+    if (e?.time !== undefined && e?.kind !== 'early') errors.push(`${w}: a "time" goes with "kind": "early"`);
+  }
+}
+// A program's standing answers about school closings (step P8), from its own site with evidence: one word each.
+for (const p of programs) {
+  if (p.closurePolicy !== undefined && !['closed', 'allday', 'normal', 'varies'].includes(p.closurePolicy)) errors.push(`data/programs.json, "${p.id}": "closurePolicy" must be closed, allday, normal or varies`);
+  if (p.earlyPolicy !== undefined && !['early', 'usual', 'ask'].includes(p.earlyPolicy)) errors.push(`data/programs.json, "${p.id}": "earlyPolicy" must be early, usual or ask`);
 }
 const isUrl = u => /^https:\/\/\S+$/.test(u || '');
 // ---------- links out to programs ----------
@@ -1509,6 +1531,13 @@ const weekMonday = iso => isoAdd(iso, -((weekday(iso) + 6) % 7));
 // A sign-up date's line in the week names its kind once the sign-up calendar is on ("Price goes up, Camp X: …").
 const WEEK_KIND = { open: 'Sign-ups', early: 'Price goes up', aid: 'Aid due', last: 'Last day' };
 const DAY_NAMES =['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+// A school's planned early dismissal (step P8: "kind": "early", with its "time") reads the same way wherever it shows.
+const earlyWhat = e => {
+  const t = e.title.trim();
+  if (e.kind !== 'early') return t;
+  if (/early dismissal/i.test(t)) return e.time && !t.includes(e.time) ? `${t} (${e.time})` : t;
+  return `Early dismissal${e.time ? ' at ' + e.time : ''}: ${t}`;
+};
 const schoolWeek = (s, monday) => {
   const sd = schoolDatesFile.schools?.[s.id] || {}, days = [0, 1, 2, 3, 4].map(n => isoAdd(monday, n)), week = [0, 1, 2, 3, 4, 5, 6].map(n => isoAdd(monday, n));
   const closed = new Map(schoolOff(s).flatMap(d => d.dates.map(x => [x, d.name]))), lastDay = schoolLastDay(s);
@@ -1517,8 +1546,8 @@ const schoolWeek = (s, monday) => {
     if (closed.has(d)) { lines.push({ d, kind: 'off', what: `No school: ${closed.get(d)}` }); continue; }
     if (lastDay && d > lastDay) continue;
     if (d === lastDay) lines.push({ d, kind: 'last', what: 'Last day of school' });
-    for (const e of sd.dates || []) if (e.date === d) lines.push({ d, kind: 'date', what: e.title.trim(), note: e.note || '', by: e.by });
-    for (const e of sd.weekly || []) if (e.day === WEEKDAY_IDS[weekday(d) - 1] && (!e.from || e.from <= d) && (!e.until || e.until >= d)) lines.push({ d, kind: 'weekly', what: e.title.trim(), note: e.note || '', by: e.by });
+    for (const e of sd.dates || []) if (e.date === d) lines.push({ d, kind: 'date', what: earlyWhat(e), note: e.note || '', by: e.by, ...(e.kind === 'early' ? { early: e.time || '' } : {}) });
+    for (const e of sd.weekly || []) if (e.day === WEEKDAY_IDS[weekday(d) - 1] && (!e.from || e.from <= d) && (!e.until || e.until >= d)) lines.push({ d, kind: 'weekly', what: earlyWhat(e), note: e.note || '', by: e.by, ...(e.kind === 'early' ? { early: e.time || '' } : {}) });
   }
   for (const p of forSchool(s)) for (const r of p.register.dates || []) if (week.includes(r.date)) lines.push({ d: r.date, kind: 'signup', what: `${SIGNUP_DATES ? WEEK_KIND[dateKind(r)] : 'Sign-ups'}, ${p.name}: ${r.label.trim().replace(/\.$/, '')}`, href: programPath(p), rd: r });
   const order = { off: 0, last: 1, date: 2, weekly: 3, signup: 4 };
@@ -1880,6 +1909,7 @@ const SPOT_ICON = {
   listing: 'M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.3 2.9 1.3 2.9-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.3-2.9-1.3-2.9 2.8-1.6.9-3.1 3.2.3L12 2zm-1.2 13.2 6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4 3.6 3.6z',
   checked: 'M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm-2 7v10h14V9H5zm5.8 8.2-3.3-3.3 1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4-5.7 5.7z',
 };
+SPOT_ICON.snow = 'M11 2h2v3.6l2.5-1.5 1 1.7L13 8v3.3l2.9-1.7V5.9l1.7-1V8l3.1-1.8 1 1.7L18.6 9.7l2.6 1.5-1 1.7-3.6-2.1-2.9 1.7 2.9 1.7 3.6-2.1 1 1.7-2.6 1.5 3.1 1.8-1 1.7-3.1-1.8v3.1l-1.7-1v-3.7L13 12.7V16l3.5 2.1-1 1.7L13 18.4V22h-2v-3.6l-2.5 1.5-1-1.7L11 16v-3.3l-2.9 1.7v3.7l-1.7 1v-3.1l-3.1 1.8-1-1.7 3.1-1.8-2.6-1.5 1-1.7 3.6 2.1 2.9-1.7-2.9-1.7-3.6 2.1-1-1.7 2.6-1.5L2.3 7.9l1-1.7L6.4 8V4.9l1.7 1v3.7L11 11.3V8L7.5 5.9l1-1.7L11 5.6V2z';
 const spotItem = (icon, label, value, cls = '') => value ? `<div class="spot-item${cls ? ' ' + cls : ''}"><span class="spot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="${SPOT_ICON[icon]}"/></svg></span><dt>${label}</dt><dd>${value}</dd></div>` : '';
 // foot: a band across the bottom of the box, under the school labels (the program page's "Ask for pickup")
 const spotlight = (title, items, foot = '') => `<section class="section" id="snapshot" data-jump-to="Spotlight">
@@ -1983,6 +2013,7 @@ ${p.clubs.map(c => `      <article class="club">
     spotItem('pickup', 'Pick up by', esc(p.pickupBy || '')),
     spotItem('reviews', 'Reviews', revs.length ? `<b>${avg.toFixed(1)} out of 5</b> from ${revs.length} ${revs.length === 1 ? 'review' : 'reviews'}` : ''),
     spotItem('spots', 'Spots', spaceSlot('p:' + p.id, D), 'spot-live'),
+    camp ? '' : spotItem('snow', 'When schools close', closureSlot(p, D), p.closurePolicy || p.earlyPolicy ? '' : 'spot-live'),
     spotItem('listing', 'Listing', claimedMark('p:' + p.id, D), 'spot-live'),
     spotItem('checked', 'Checked', longDate(checkedOn(p))),
   ], camp ? '' : askSlot(p, D));
@@ -2388,7 +2419,7 @@ function schoolWeekSection(s) {
     const days = [...new Set(w.lines.map(l => l.d))];
     return `<div class="wk-card">
       <h3>${title} <span class="hint">${esc(weekLabel(w.monday).replace(/^Week of /, ''))}</span></h3>
-      ${days.length ? `<dl>${days.map(d => `<dt>${esc(dayDate(d))}</dt><dd>${w.lines.filter(l => l.d === d).map(l => `<span class="wk-${l.kind}${l.kind === 'signup' ? gatedCls(l.rd) : ''}">${l.href ? `<a href="${link(l.href, 1)}">${esc(l.what)}</a>` : esc(l.what)}${l.note ? ` <span class="hint">${esc(l.note)}</span>` : ''}${tag(l)}</span>`).join('')}${weekLock(w.lines.filter(l => l.d === d && l.kind === 'signup'))}</dd>`).join('')}</dl>` : `<p class="hint">${T(`Nothing out of the ordinary that we know of.`)}</p>`}
+      ${days.length ? `<dl>${days.map(d => `<dt>${esc(dayDate(d))}</dt><dd>${w.lines.filter(l => l.d === d).map(l => `<span class="wk-${l.kind}${l.kind === 'signup' ? gatedCls(l.rd) : ''}${l.early !== undefined ? ' wk-early' : ''}">${l.href ? `<a href="${link(l.href, 1)}">${esc(l.what)}</a>` : esc(l.what)}${l.note ? ` <span class="hint">${esc(l.note)}</span>` : ''}${tag(l)}</span>`).join('')}${weekLock(w.lines.filter(l => l.d === d && l.kind === 'signup'))}</dd>`).join('')}</dl>` : `<p class="hint">${T(`Nothing out of the ordinary that we know of.`)}</p>`}
     </div>`;
   };
   return `<section class="section this-week" id="this-week">
@@ -2426,7 +2457,7 @@ function schoolPage(s) {
 ${list.filter(p => p.schools[s.id].relation === k).map(p => card(p, s)).join('\n')}
   </div>
 </section>`).join('\n');
-  const hero = `    <p class="where">After-school programs and aftercare for ${esc(s.name)}, ${esc(s.address.split(',')[0])}</p>
+  const hero = `${closureStrip(s)}    <p class="where">After-school programs and aftercare for ${esc(s.name)}, ${esc(s.address.split(',')[0])}</p>
     <h1>${s.dismissal ? T(`It’s {time} at {school}. What now?`, { time: clock(s), school: s.shortName }) : T(`School’s out at {school}. What now?`, { school: s.shortName })}</h1>
     <p class="lede">${T(`Every after-school program we could find that runs at the school, picks children up from it, or sits within a short walk. Pick a grade to see what your child can join.`)}</p>
     <div class="mine needs-js-block" data-mine>
@@ -3725,6 +3756,30 @@ const REQUEST_RULES = (() => {
   return Object.fromEntries(Object.keys(d).map(k => [k, Number.isInteger(r[k]) ? r[k] : d[k]]));
 })();
 const FIRST_FOLLOW = !!GROUPS && !PREVIEW && cfg.groups.firstFollow === true;
+// School closings (step P8; docs/closures.md): the two switches (see SWITCHES), and where and when the watch reads.
+// "closures" in site.config.json holds the District's feed (source), its protocol page (page), the windows the watch
+// reads in (months, and times in Philadelphia), and how many minutes apart its two reads must be (confirmMinutes).
+// A school goes by the District's calendar, and so by its closings, unless it keeps its own calendar or is a charter.
+const CL_SWITCH = Array.isArray(cfg.groups?.closures) ? cfg.groups.closures : [];
+const CLOSURES = (() => {
+  const c = cfg.closures || {};
+  const families = !!GROUPS && CL_SWITCH.includes('families');
+  const times = t => Array.isArray(t) && t.length === 2 && t.every(x => /^([01]\d|2[0-3]):[0-5]\d$/.test(x)) && t[0] < t[1];
+  const windows = (Array.isArray(c.windows) ? c.windows : []).filter(w => w && Array.isArray(w.months) && w.months.every(m => Number.isInteger(m) && m >= 1 && m <= 12) && Array.isArray(w.times) && w.times.every(times));
+  return { watch: !!GROUPS && (families || CL_SWITCH.includes('watch')), families, source: /^https:\/\/[^\s]+$/.test(c.source || '') ? c.source.replace(/\/$/, '') : '', page: /^https:\/\/[^\s]+$/.test(c.page || '') ? c.page : '',
+    windows, confirm: Number.isInteger(c.confirmMinutes) && c.confirmMinutes >= 1 && c.confirmMinutes <= 60 ? c.confirmMinutes : 5 };
+})();
+const clDistrict = s => !s.calendar && !/\bcharter\b/i.test(s.name);
+// What the API and the closings page know of each school: id, short name, the names a list on the District's page may
+// use for it, and 1 when it goes by the District's calendar. The District's weekdays off (nothing is announced then).
+const clSchools = () => schools.map(s => [s.id, s.shortName, [...new Set([s.name, s.shortName, ...(s.aliases || [])])], clDistrict(s) ? 1 : 0]);
+const clOff = () => (daysOff?.days || []).flatMap(d => { const out = []; for (let x = d.date; x <= (d.end || d.date); x = isoAdd(x, 1)) out.push(x); return out; });
+const closuresConf = () => ({ ...CLOSURES, schools: clSchools(), off: clOff() });
+const closuresPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/closures.php'), 'utf8');
+// A program's standing answers (closurePolicy, earlyPolicy in data/programs.json, from its own site, or set by its
+// manager on /managers/), in the words the pages use. The API's cl_policy_words() and cl_early_words() say the same.
+const CL_POLICY = { closed: 'Closed when schools close', allday: 'Open all day when schools close', normal: 'Open normal after-school hours when schools close', varies: 'Decides each time schools close' };
+const CL_EARLY = { early: 'Picks up at the early time on early-dismissal days', usual: 'Opens at the usual time on early-dismissal days', ask: 'Ask it about early-dismissal days' };
 // What a premium listing costs, and where it is paid for. The prices are whole dollars: "month" and "year" are what
 // is charged now, "laterMonth" and "laterYear" the regular price a founding price gives way to (leave them out and
 // nothing is said about a later price). "premiumPay" holds two Stripe Payment Links, made in Stripe by the owner: a
@@ -4142,6 +4197,15 @@ const photoSlot = key => GROUPS && !PREVIEW ? `${GROUPS.premium !== 'off' ? '<p 
 // Empty until site.js asks the accounts service; nothing at all while premium is off.
 const premiumSlot = (key, name, depth) => GROUPS && !PREVIEW && GROUPS.premium !== 'off' ? `<div id="premium" class="pm" data-premium="${GROUPS.premium}" data-pm-key="${esc(key)}" data-pm-name="${esc(name)}" data-api="${link('groups/api.php', depth)}" hidden></div>` : '';
 // "Spots open", "Waitlist" or "Full", as the listing's own manager last said it. Empty until the page asks the server.
+// A program's standing answers about school closings (step P8), while families' side of closings is on: what its own
+// site says (closurePolicy, earlyPolicy), which what its manager set on /managers/ replaces in the browser (the public
+// "claimed" request carries it). Empty when neither is known, until a manager says.
+const closureWords = (c, e) => [CL_POLICY[c], CL_EARLY[e]].filter(Boolean).join('. ');
+const closureSlot = (p, depth) => !CLOSURES.families || PREVIEW ? '' : `<span class="closure-mark" data-closure="p:${esc(p.id)}" data-api="${link('groups/api.php', depth)}" data-words="${esc(JSON.stringify({ c: CL_POLICY, e: CL_EARLY }))}"${p.closurePolicy || p.earlyPolicy ? '' : ' hidden'}>${p.closurePolicy || p.earlyPolicy ? `${esc(closureWords(p.closurePolicy, p.earlyPolicy))} <span class="hint">${T(`(from its website)`)}</span>` : ''}</span>`;
+// The strip at the top of a school's page while a closing, late opening or early dismissal is announced for it (step
+// P8): filled in the browser from the public "closures" request, so it shows the moment the watch finds one.
+const closureStrip = s => !CLOSURES.families || PREVIEW ? '' : `<p class="closure-strip" data-closure-strip="${esc(s.id)}" data-name="${esc(s.shortName)}" data-district="${clDistrict(s) ? 1 : 0}" data-api="${link('groups/api.php', 1)}" data-page="${link(closuresPath, 1)}" role="status" hidden></p>
+`;
 const spaceSlot = (key, depth) => GROUPS && !PREVIEW ? `<span class="space-mark" data-space="${esc(key)}" data-api="${link('groups/api.php', depth)}" hidden></span>` : '';
 // "Ask for pickup from {School}" (Phase 14, Part 1; docs/requests.md). An empty slot that site.js fills in for the
 // school saved on this device, or, on a school's own page, for that school. It carries the schools the program already
@@ -4401,7 +4465,7 @@ ${hero}
     <p class="hint">${T(`Making an account means you agree to the`)} <a href="${link('terms/', 1)}">${T(`terms of use`)}</a>.</p>` : ''}
     <p class="hint">${T(`Run a program or camp?`)} <a href="${link('managers/', 1)}">${T(`Claim your listing`)}</a>${T(`. It’s the same account.`)}</p>
   </section>
-  <script type="application/json" id="groups-data">${JSON.stringify({ grades: GRADES, ages: AGES, schools: [...schools].sort((a, b) => a.shortName.localeCompare(b.shortName)).map(s => ({ id: s.id, name: s.shortName })), hoods: accountHoods(), news: NEWS.slice(0, 5), ...(register ? {} : { programs: Object.fromEntries(programs.map(p => [p.id, p.name])), camps: Object.fromEntries(summerCamps.map(c => [c.id, c.name])) }) }).replace(/</g, '\\u003c')}</script>
+  <script type="application/json" id="groups-data">${JSON.stringify({ grades: GRADES, ages: AGES, schools: [...schools].sort((a, b) => a.shortName.localeCompare(b.shortName)).map(s => ({ id: s.id, name: s.shortName, ...(CLOSURES.families && clDistrict(s) ? { d: 1 } : {}) })), ...(CLOSURES.families ? { closures: 1 } : {}), hoods: accountHoods(), news: NEWS.slice(0, 5), ...(register ? {} : { programs: Object.fromEntries(programs.map(p => [p.id, p.name])), camps: Object.fromEntries(summerCamps.map(c => [c.id, c.name])) }) }).replace(/</g, '\\u003c')}</script>
 </div>`;
   return layout({ title: register ? 'Create a free account' : 'Your account', description: register ? `Create a free ${cfg.siteName} account to keep your week, days-off and summer plans, see the whole year in one private calendar, plan with your co-parent, and give your kids a Kids’ Playground of their own.` : `Sign in to ${cfg.siteName} to keep your school and week in a profile, or to share a week.`, pathName: register ? 'register/' : 'account/', depth: 1, current: null, hero: heroGrid, body, noindex: true, quiet: !register, theme: 'acct-head', scripts: groupsScript(1) });
 }
@@ -4414,7 +4478,7 @@ function profilePage() {
   const body = `<div ${groupsAttrs(1)} data-clarity-mask="true" style="display:contents">
   <noscript><p class="ask">${T(`Your profile needs JavaScript turned on.`)}</p></noscript>
   <div class="g-page" id="account" data-view="profile"></div>
-  <script type="application/json" id="groups-data">${JSON.stringify({ grades: GRADES, ages: AGES, schools: [...schools].sort((a, b) => a.shortName.localeCompare(b.shortName)).map(s => ({ id: s.id, name: s.shortName })), hoods: accountHoods(), news: NEWS.slice(0, 5), programs: Object.fromEntries(programs.map(p => [p.id, p.name])) }).replace(/</g, '\\u003c')}</script>
+  <script type="application/json" id="groups-data">${JSON.stringify({ grades: GRADES, ages: AGES, schools: [...schools].sort((a, b) => a.shortName.localeCompare(b.shortName)).map(s => ({ id: s.id, name: s.shortName, ...(CLOSURES.families && clDistrict(s) ? { d: 1 } : {}) })), ...(CLOSURES.families ? { closures: 1 } : {}), hoods: accountHoods(), news: NEWS.slice(0, 5), programs: Object.fromEntries(programs.map(p => [p.id, p.name])) }).replace(/</g, '\\u003c')}</script>
 </div>`;
   return layout({ title: 'My profile', description: `Your ${cfg.siteName} profile: you, your kids, your school, what you follow, your favorites and your plans, on one card.`, pathName: 'profile/', depth: 1, current: null, hero, body, noindex: true, quiet: true, scripts: groupsScript(1) });
 }
@@ -4486,7 +4550,7 @@ function directorsPage() {
   // search moves down the page and the listing's own tools take its place (groups.js).
   const hero = `    <h1>${T(`Run a program or camp? Claim your listing.`)}</h1>
     <p class="lede">${T(`Find your program below and claim it with your work email. Then keep its dates, costs and hours up to date yourself. It’s free, and it takes a couple of minutes.`)}</p>`;
-  const page = `<div class="g-page" id="claims" data-clarity-mask="true"${CLAIM_BY_CODE ? ' data-claim-code="1"' : ''}${GROUPS.photos ? ' data-photos="1"' : ''}${GROUPS.premium !== 'off' ? ` data-qr="${link('assets/qr.js', 1)}${stamp('src/qr.js')}"` : ''}${PM_LISTED ? ` data-pm-from="${PM_PRICE.month}"` : ''}></div>`;
+  const page = `<div class="g-page" id="claims" data-clarity-mask="true"${CLAIM_BY_CODE ? ' data-claim-code="1"' : ''}${CLOSURES.families ? ' data-closures="1"' : ''}${GROUPS.photos ? ' data-photos="1"' : ''}${GROUPS.premium !== 'off' ? ` data-qr="${link('assets/qr.js', 1)}${stamp('src/qr.js')}"` : ''}${PM_LISTED ? ` data-pm-from="${PM_PRICE.month}"` : ''}></div>`;
   const heroGrid = `    <div class="acct-hero-text">
 ${hero}
     </div>
@@ -5304,7 +5368,7 @@ function groupPage() {
 // The server side: one file, copied from src/server with the few settings it needs.
 function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
-  const conf = JSON.stringify({ siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, ...READ_BACK, ...MORE_FIELDS });
+  const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, ...READ_BACK, ...MORE_FIELDS });
   const src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
   if (!src.includes(`'/*CONFIG*/'`)) throw new Error('src/server/groups-api.php has lost its /*CONFIG*/ marker');
   if (!src.includes('/*MAILER*/')) throw new Error('src/server/groups-api.php has lost its /*MAILER*/ marker');
@@ -5313,7 +5377,8 @@ function groupsApiPhp() {
   if (!src.includes('/*MAIL*/')) throw new Error('src/server/groups-api.php has lost its /*MAIL*/ marker');
   if (!src.includes('/*CONTENT*/')) throw new Error('src/server/groups-api.php has lost its /*CONTENT*/ marker');
   if (!src.includes('/*READBACK*/')) throw new Error('src/server/groups-api.php has lost its /*READBACK*/ marker');
-  return src.replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace(`'/*CONFIG*/'`, () => `'` + conf.replace(/\\/g, '\\\\').replace(/'/g, `\\'`) + `'`);
+  if (!src.includes('/*CLOSURES*/')) throw new Error('src/server/groups-api.php has lost its /*CLOSURES*/ marker');
+  return src.replace('/*CLOSURES*/', () => closuresPhp()).replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace(`'/*CONFIG*/'`, () => `'` + conf.replace(/\\/g, '\\\\').replace(/'/g, `\\'`) + `'`);
 }
 // The private queue's shared code (src/server/queue.php), pasted into the API and the queue page at their /*QUEUE*/
 // marker. The ops repository is where the queue lives (opsRepo in site.config.json); with none, the queue is off.
@@ -6013,6 +6078,7 @@ const TEAM_PAGES = [
   ['edit/requests/', 'Families asking', ['listings']],
   ['edit/queue/', 'The queue', ['decide']],
   ['edit/autopilot/', 'What the autopilot merged', ['decide', 'publish']],
+  ['edit/closures/', 'School closings', ['decide', 'publish']],   // step P8: taking an alert back and the dry run need publish
   ['edit/', 'Edit the site’s wording', ['wording']],
   ['edit/emails/', 'The site’s emails', ['emails']],
   ['edit/people/', 'People', null],
@@ -6029,7 +6095,7 @@ const TEAM_GROUPS = [
   ['Listings', ['edit/premium/', 'edit/requests/']],
   ['Words and emails', ['edit/', 'edit/emails/']],
   ['Numbers', ['edit/stats/']],
-  ['Running the site', ['edit/autopilot/', 'edit/switches/']],
+  ['Running the site', ['edit/autopilot/', 'edit/closures/', 'edit/switches/']],
   ['People', ['edit/people/']],
 ];
 // Every admin page has exactly one place: the build stops on one in no group, or in two.
@@ -6757,10 +6823,17 @@ $AP = json_decode('${php(AP_CONF)}', true);
 $LABELS = json_decode('${php(labels)}', true);
 $SCHOOLS = json_decode('${php(Object.fromEntries(schools.map(s => [s.id, s.shortName])))}', true);${extra ? '\n' + extra : ''}`;
   const page = adminLayout({ title, description, pathName, hero, body: body.split('<!--CLAIM-WHY-->').join(claimWhyOptions()) });
-  return logic.replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
+  return logic.replace('/*CLOSURES*/', () => closuresPhp()).replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
 }
 const editNeedsPhp = () => editAutopilotPage('src/server/edit-needs.php', { title: 'Needs you', description: 'Everything waiting for the owner’s say.', pathName: 'edit/needs/', need: ['/*AUTOPILOT*/', '/*READBACK*/'],
   extra: `$RB = array('days' => ${READ_BACK.readBackDays}, 'runs' => array(${READ_BACK.queueRunTimes.map(t => `'${t}'`).join(', ')}), 'now' => time(), 'wait' => 1200);` });
+// School closings (step P8): what the watch read and found, Take it back, and the dry run. The watch's own code
+// (src/server/closures.php) goes in at /*CLOSURES*/, so the dry run reads the District exactly as the watch does.
+const editClosuresPhp = () => {
+  const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  return editAutopilotPage('src/server/edit-closures.php', { title: 'School closings', description: 'What the closings watch read, what it found, and taking an alert back.', pathName: 'edit/closures/', need: ['/*CLOSURES*/'],
+    extra: `$CL = json_decode('${php(closuresConf())}', true);` });
+};
 const editAutopilotPhp = () => editAutopilotPage('src/server/edit-autopilot.php', { title: 'What the autopilot merged', description: 'Every merge the autopilot made, with Undo.', pathName: 'edit/autopilot/' });
 // The switches (data/switches.json) as this build turned them, for the switches page and the admin home. "live" is
 // what the published site does; the switches page compares it with main to say a change is on its way.
@@ -8073,6 +8146,45 @@ ${planLine(T(`See every camp, or line up a camp for each week of the summer.`), 
   });
 }
 
+// ---------- school closings (step P8 of the master plan; docs/closures.md) ----------
+// /closures/: what the District announced (its words, its link, when), then which programs that serve a school are
+// open, by their answer to the roll call, and the ones that haven't said with what they usually do. Everything that
+// changes comes from the public "closures" request in the browser; the page itself carries the programs and schools.
+// Out of season it lists what each program usually does when schools close. /closures/answer/ is where a manager's
+// one-tap links land (quiet: the link carries a signature).
+const closuresPath = 'closures/';
+function closuresPage() {
+  const D = 1;
+  const data = {
+    schools: [...schools].sort((a, b) => a.shortName.localeCompare(b.shortName)).map(s => [s.id, s.shortName, clDistrict(s) ? 1 : 0]),
+    programs: programs.filter(p => !campOnly(p)).map(p => ['p:' + p.id, p.name, link(programPath(p), D), Object.keys(p.schools || {}), p.closurePolicy || '', p.earlyPolicy || '']),
+    words: { c: CL_POLICY, e: CL_EARLY },
+  };
+  const hero = `    <h1>${T(`School closings, late openings and early dismissals`)}</h1>
+    <p class="lede">${T(`When the School District of Philadelphia closes schools, opens late or dismisses early, this page shows its announcement and which after-school programs say they’re open.`)}</p>`;
+  const body = `<div class="prose cl-page" data-closures-page data-api="${link('groups/api.php', D)}">
+  <div class="field cl-pick"><label for="cl-school">${T(`Your school`)}</label><select id="cl-school"><option value="">${T(`Pick a school`)}</option>${data.schools.map(s => `<option value="${esc(s[0])}">${esc(s[1])}</option>`).join('')}</select></div>
+  <div data-cl-now aria-live="polite"><p class="hint">${T(`Checking for an announcement…`)}</p></div>
+  <section class="section">
+    <h2>${T(`How this works`)}</h2>
+    <p>${T(`We read the District’s own website through the day in the school year. An announcement shows here only once it’s been on the District’s site on two looks a few minutes apart, word for word, and we link to it. We never go by the weather, the news or another district.`)}</p>
+    <p>${T(`Programs tell us themselves whether they’re open, the moment the District announces. Until a program answers, you see what it usually does, if it has told us or its website says.`)}</p>
+    <p>${T(`Charter schools keep their own calendars and announce their own closings: check with the school.`)}</p>
+    ${GROUPS ? `<p>${T(`Want an email or a notification when your school closes, opens late or dismisses early?`)} <a href="${link('account/', D)}#emails">${T(`Turn it on in your account`)}</a>.</p>` : ''}
+    ${CLOSURES.page ? `<p><a href="${esc(CLOSURES.page)}" rel="noopener">${T(`The District’s weather and emergency protocol`)}</a> ${T(`says how it decides and announces.`)}</p>` : ''}
+  </section>
+  <script type="application/json" id="closures-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+</div>`;
+  return layout({ title: 'School closings, late openings and early dismissals in Philadelphia', description: 'When Philadelphia schools close, open late or dismiss early: the District’s announcement, and which after-school programs say they’re open.', pathName: closuresPath, depth: D, hero, body });
+}
+function closuresAnswerPage() {
+  const D = 2;
+  const hero = `    <h1>${T(`Are you open?`)}</h1>
+    <p class="lede">${T(`Your answer shows on your listing and on our closings page as soon as you send it.`)}</p>`;
+  const body = `<div class="prose cl-answer" data-closure-answer data-api="${link('groups/api.php', D)}" data-page="${link(closuresPath, D)}"><p class="hint">${T(`Loading…`)}</p></div>`;
+  return layout({ title: 'Are you open?', description: 'A program’s answer to a school closing.', pathName: closuresPath + 'answer/', depth: D, hero, body, noindex: true, quiet: true });
+}
+
 // ---------- the sign-up calendar (Phase 14, Part 2; docs/pages.md "The sign-up calendar") ----------
 // Every date ahead on one page: each program's register.dates and each camp's dates, a month at a time in date order.
 // A row has the date, its kind as a small label, the label itself, the listing's name and link, "Add to calendar" and
@@ -8312,6 +8424,7 @@ if (daysOff) for (const d of offDays) write(dayPath(d) + 'index.html', dayOffPag
 if (summerCamps.length) write(campsPath + 'index.html', summerCampsPage());
 if (summerCamps.length) write(freeCampsPath + 'index.html', freeCampsPage());
 if (SIGNUP_DATES) write(datesPath + 'index.html', datesPage());
+if (CLOSURES.families && !PREVIEW) { write(closuresPath + 'index.html', closuresPage()); write(closuresPath + 'answer/index.html', closuresAnswerPage()); }
 for (const c of summerCamps) write(campPath(c) + 'index.html', c.program ? campMovedPage(c) : campPage(c));
 if (summerCamps.length) { write(summerPath + 'index.html', summerSchedulePage()); write(weeksPath + 'index.html', summerWeeksPage()); }
 if (YEAR_PAGE) write(yearPath + 'index.html', calendarPage());
@@ -8330,6 +8443,7 @@ if (GATED && GROUPS) { write('edit/claims/index.php', editClaimsPhp('claims')); 
 if (GATED) write('edit/queue/index.php', editQueuePhp());
 if (GATED && GROUPS) write('edit/needs/index.php', editNeedsPhp());
 if (GATED && GROUPS) write('edit/autopilot/index.php', editAutopilotPhp());
+if (GATED && GROUPS) write('edit/closures/index.php', editClosuresPhp());
 if (GATED && GROUPS) write('edit/switches/index.php', editSwitchesPhp());
 if (GATED && GROUPS) write('edit/home/index.php', editHomePhp());
 if (GATED && GROUPS) write('edit/people/index.php', editPeoplePhp());
@@ -8425,6 +8539,7 @@ if (!PREVIEW) {
     ...(SCHOOL_PAGES ? uncoveredIndexed().map(x => [uncoveredPath(x), nearDate(x)]) : []),
     ...(weekendPrograms.length ? [[weekendPath, listDate(weekendPrograms)]] : []),
     ['privacy/', newest(cfg.privacyUpdated)],
+    ...(CLOSURES.families ? [[closuresPath, newest(programs.map(p => p.lastVerified))]] : []),
     ...[...(ALERTS ? [alertsPath] : []), schedulesPath, 'board/', 'suggest/', ...(GROUPS ? ['managers/'] : []), ...(PM_LISTED ? ['premium/'] : []), 'ideas/', 'review/', ...(REVIEW_POLICY_LIVE ? ['review-policy/'] : []), 'about/', ...(GROUPS ? [featPath, ...FEATS().map(([f]) => featPath + f + '/')] : []), 'contact/', ...(cfg.termsLive === true ? ['terms/'] : []), 'support/'].map(u => [u, ''])];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url><loc>${cfg.siteUrl}/${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
   // IndexNow: the key file a search engine reads to check that a "these pages changed" note really came from this site.

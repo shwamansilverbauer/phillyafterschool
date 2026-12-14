@@ -187,6 +187,12 @@ It is one of three fixed words, so it goes on the listing at once, without revie
 the claim. The public `claimed` request carries it, and pages fill their `[data-space]` slots from that: the program
 page, its card on school pages, weekend cards and camp cards. This is free and stays free.
 
+**When schools close** (step P8, while families' side of school closings is on). Beside it, a claimed program says
+what it usually does when the District closes schools (Closed, Open all day, Open normal hours, Decided each time) and
+on an early dismissal (We pick up at the early time, We open at the usual time, Ask us), on the listing at once
+(`closure_policy`). When the District announces one, its managers get "Are you open?" with three one-tap answers that
+show straight away on the closings page. Free for every claimed listing. See "The roll call" in `docs/closures.md`.
+
 ## Reviews
 
 Reviews are checked before they appear, and a clean one publishes without the owner (scaling plan, Phase 6). Cards

@@ -27,6 +27,13 @@ Fields worth knowing:
 - `register.nextTerm`: optional. When sign-ups open for the next term, semester or school year, in a sentence with dates. Leave it out when the provider doesn't say.
 - `register.dates`: optional list of `{ "date": "YYYY-MM-DD", "label": "...", "kind": "open" }` for registration openings and deadlines. Each upcoming one gets "Add to calendar" links on the card; past dates drop off by themselves. `kind` (since Phase 14, Part 2) says what the date is: `open` (sign-ups open, and what a date without one means), `early` (a lower price ends: an early-bird rate, a discount with a last day), `aid` (aid or scholarship applications due) or `last` (the last day to enroll or register). The build refuses any other word. A discount or aid with no end date isn't a date: it stays in `cost` or `aid`. A deadline that isn't about signing up (the last day to change or cancel a registration, a refund) isn't one of the four: say it in `register.note` instead. With the sign-up calendar switched on (`"signupDates"` in `data/switches.json`, turned from `/edit/switches/`), the kind shows beside the date ("Price goes up"), on `/sign-up-dates/` and in the emails' words (see "The sign-up calendar" in `docs/pages.md`). A camp's `dates` take the same `kind`. `scripts/date-kinds.mjs` guesses a kind from a label (`--write` keeps its guesses); it set the kinds on the dates already in the data when kinds came in.
 - `note`: the yellow caution box. Use it for anything unconfirmed.
+- `closurePolicy` and `earlyPolicy` (step P8): optional, each only when the program's own site states it, with a quote
+  like any fact. What it does when District schools close: `closed`, `allday` (open all day), `normal` (open normal
+  after-school hours) or `varies` (decided each time); and on an early-dismissal day: `early` (picks up at the early
+  time), `usual` (opens at the usual time) or `ask`. The build refuses any other word. While families' side of school
+  closings is on, the program page shows them ("When schools close"), and the closings page shows them for a program
+  that hasn't answered the day's roll call. What a claimed program's manager sets on `/managers/` replaces them on the
+  page (see "The roll call" in `docs/closures.md`).
 - `notPosted`: what the provider hasn't posted yet, from `days`, `hours`, `cost`, `grades` and `pickup` (each once).
   Since November 25, 2026 a program goes on the site on a minimum: its own site shows it's real (the gate's new-listing
   check), that it runs something for school-age kids, a street address and a way to reach it. Whatever else it hasn't

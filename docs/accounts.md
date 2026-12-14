@@ -240,6 +240,11 @@ These are the only parts of the site that store anything about a child on the se
 
 ## Follow and favorites
 
+**School closings** (step P8, while families' side is on) aren't a follow: an account asks to be told when a school it
+keeps or follows closes, opens late or dismisses early, one school at a time, on the account page under the emails or on
+the new account's dates screen, with nothing ticked (`closure_optins`, gone with the account). See "Families" in
+`docs/closures.md`.
+
 Dates by email now run on accounts. A **follow** means the listing's or school's dates are emailed; a **favorite**
 keeps a listing in the account and emails nothing. `followBox()` in `build.mjs` draws the box: under the spotlight
 on a program's page and on a camp's page, with a line under the two buttons saying which is

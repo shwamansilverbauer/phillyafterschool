@@ -300,6 +300,9 @@ The things a family has to remember that aren't on the district calendar: pictur
   week on that weekday; `dates` entries (`{ "date": "2026-10-14", "title": "Picture day", "note": "K to 2", "by":
   "parent" }`) are single days. `by` is `"parent"` (sent in and approved) or `"school"` (from the school's own
   site, with the `url`). Nothing goes in that hasn't been approved, and the monthly check doesn't touch the file.
+  A school's planned early dismissal (step P8) adds `"kind": "early"` and the dismissal `"time"` (`"12:30 pm"`), from
+  the school's own calendar; it reads "Early dismissal at 12:30 pm: …" on the school page and in this email. A sudden
+  closing or early dismissal isn't here: see `docs/closures.md`.
   The file is keyed by a place's id rather than tied to the district list, so a daycare or preschool can be added
   later as another kind of place.
 - **On the school's page**, `schoolWeekSection()` shows "This week at {school}" (`#this-week`): this week and the

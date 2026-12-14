@@ -6,5 +6,6 @@
   "sponsored": true,
   "readBack": true,
   "moreFields": false,
-  "datesNeedAccount": true
+  "datesNeedAccount": true,
+  "closures": []
 }
