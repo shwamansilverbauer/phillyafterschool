@@ -90,7 +90,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [Kids' Playground](docs/kids-playground.md#kids-playground)
 - [`docs/program-managers.md`](docs/program-managers.md)
   - [Your listing this month](docs/program-managers.md#your-listing-this-month)
-  - [Program managers' own fields](docs/program-managers.md#program-managers-own-fields), with [a written update, read back to the manager](docs/program-managers.md#a-written-update-read-back-to-the-manager-step-m1)
+  - [Program managers' own fields](docs/program-managers.md#program-managers-own-fields), with [a written update, read back to the manager](docs/program-managers.md#a-written-update-read-back-to-the-manager-step-m1) and [more of the listing in its own fields](docs/program-managers.md#more-of-the-listing-in-its-own-fields-step-m2)
   - [Is there space](docs/program-managers.md#is-there-space)
   - [Reviews](docs/program-managers.md#reviews)
   - [Premium listings](docs/program-managers.md#premium-listings)

@@ -36,6 +36,10 @@ const SWITCHES = [
     on: 'When the queue run has read a manager’s written update into the listing’s fields, the manager is emailed to check it, with “That’s right” and “Not quite” (and the same two buttons at the top of their listing tools). “That’s right” from a claim at the program’s own domain puts it on the listing at the next hourly merge with nothing from you. An update nobody confirms in a few days, from any other claim, or with anything flagged comes to you on Updates to approve, with Apply.',
     off: 'No email to the manager and no buttons in their tools. The run still reads each update into fields, and every reading waits for you on Updates to approve, with Apply.',
     cost: 'Nothing new: one email through Postmark for each update a manager sends.' },
+  { id: 'moreFields', key: 'moreFields', name: 'More of the listing in the manager’s own tools', part: 'Step M2',
+    on: 'A claimed listing’s tools on /managers/ get more fields: its weekend classes (the days, each class’s times and ages, the sessions with their days off, the price), its sign-up dates and what each one is, its sign-up link, when next term’s sign-ups open, and the days its camps run when schools are closed. A claimed summer camp gets tools of its own: its weeks and weeks off, hours, early and late care, price and sign-up dates. From a claim made with an address at the program’s own website, each change goes on the listing at the next hourly merge with nothing from you. From any other claim, or when a word or a link needs a look, or when weekend classes are added to a listing that had none, it waits for you on Updates to approve, with Apply. A listing with weekend classes and no weekday program stops seeing the weekday boxes.',
+    off: 'The tools have days, hours, price, grades and pickup schools only, as before, and a camp has “Send an update” only. What managers already changed stays on their listings.',
+    cost: 'Nothing.' },
   { id: 'signupDates', key: 'signupDates', name: 'The sign-up calendar', part: 'Phase 14, Part 2',
     on: 'The /sign-up-dates/ page with every date ahead (starting from a parent’s school, with “On my plans”), the kind beside each date on listings, and the date emails worded by kind (“Tomorrow: last day for the early price at …”).',
     off: 'No page and no link to it, no label beside a date, and the emails read as they did before. The kinds stay in the data.',
@@ -4093,12 +4097,25 @@ const programTile = p => {
   return { n: fullName(p), a: p._grades ? `Grades ${gradeText(p)}` : '', w, h: programHoods(p)[0] || '', u: programPath(p) };
 };
 const claimListings = () => Object.fromEntries([
-  ...testListings.map(p => ['p:' + p.id, { n: p.name, d: p.claimDomain, m: 'match', h: 1, f: listingFields(p), ...(p.price === 'free' ? { fr: 1 } : {}), ...(p.notPosted ? { np: p.notPosted } : {}) }]),
-  ...programs.map(p => ['p:' + p.id, { n: fullName(p), d: baseDomain(p.website), m: claimMode(baseDomain(p.website), !!p.clubs), ...(p.price === 'free' ? { fr: 1 } : {}), ...(reviewsFor(p.id).length ? { r: reviewsFor(p.id).length } : {}), ...(upcomingDates(p).length ? { u: 1 } : {}), ...(asksFor(p).length ? { a: asksFor(p) } : {}), ...(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(p.email || '') ? { e: p.email } : {}), ...(p.notPosted ? { np: p.notPosted } : {}), f: listingFields(p), t: programTile(p) }]),   // r:published reviews, u: a sign-up date still to come (for the emails to its managers), e: the address its website publishes (for a claim by code)
+  ...testListings.map(p => ['p:' + p.id, { n: p.name, d: p.claimDomain, m: 'match', h: 1, f: listingFields(p), x: moreFields(p), ...(p.price === 'free' ? { fr: 1 } : {}), ...(p.notPosted ? { np: p.notPosted } : {}) }]),
+  ...programs.map(p => ['p:' + p.id, { n: fullName(p), d: baseDomain(p.website), m: claimMode(baseDomain(p.website), !!p.clubs), ...(p.price === 'free' ? { fr: 1 } : {}), ...(reviewsFor(p.id).length ? { r: reviewsFor(p.id).length } : {}), ...(upcomingDates(p).length ? { u: 1 } : {}), ...(asksFor(p).length ? { a: asksFor(p) } : {}), ...(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(p.email || '') ? { e: p.email } : {}), ...(p.notPosted ? { np: p.notPosted } : {}), f: listingFields(p), x: moreFields(p), t: programTile(p) }]),   // r:published reviews, u: a sign-up date still to come (for the emails to its managers), e: the address its website publishes (for a claim by code)
   // fr: free for families (premium at no charge, step P7); t: what the listing's tile on the Sponsored page shows
   ...summerCamps.map(c => ['c:' + c.id, { n: c.name + ' (summer camp)', d: baseDomain(c.website), m: claimMode(baseDomain(c.website)), ...(c.price === 'free' ? { fr: 1 } : {}),
-    t: { n: c.name, a: campAges(c), w: campWeeksShort(c), h: (c.neighborhoods || [])[0] || '', u: campLink(c, 0) } }]),
+    t: { n: c.name, a: campAges(c), w: campWeeksShort(c), h: (c.neighborhoods || [])[0] || '', u: campLink(c, 0) }, x: campMoreFields(c) }]),
 ]);
+// What a manager can set from step M2's fields, as the listing has it now (listing_more in src/server/groups-api.php):
+// whether it runs a weekday program (wd), its weekend classes (wk, null without), how families sign up and the link,
+// when next term's sign-ups open, its sign-up dates as the data has them, and its day-off camp dates (off, null when it
+// runs no camps on days off). The API compares a change with these, and a listing changed since gives no pull request.
+function moreFields(p) {
+  const w = p.weekend, r = p.register || {};
+  return { wd: campOnly(p) ? 0 : 1, wk: w ? Object.fromEntries(['days', 'times', 'summary', 'term', 'cost'].filter(k => w[k] !== undefined).map(k => [k, w[k]])) : null,
+    how: r.how || '', url: r.url || '', next: r.nextTerm || '', dates: moreDates(r.dates), off: p.daysOff ? (p.daysOff.dates || []) : null };
+}
+// The same for a summer camp: its weeks line (with runs and skips where it has them), hours, early and late care, price,
+// sign-up dates and the summer they describe.
+const campMoreFields = c => ({ ...Object.fromEntries(['weeks', 'runs', 'skips', 'hours', 'extended', 'cost', 'weekly', 'season'].filter(k => c[k] !== undefined).map(k => [k, c[k]])), dates: moreDates(c.dates) });
+const moreDates = list => (list || []).map(d => ({ date: d.date, label: d.label, ...(d.kind ? { kind: d.kind } : {}) }));
 // What a manager can set from the fields in its listing tools, as the listing has it now (src/server/groups-api.php,
 // "listing_fields"): days, hours, pick up by, cost, grades, and which schools it picks up from or runs at.
 function listingFields(p) {
@@ -5287,7 +5304,7 @@ function groupPage() {
 // The server side: one file, copied from src/server with the few settings it needs.
 function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
-  const conf = JSON.stringify({ siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, ...READ_BACK });
+  const conf = JSON.stringify({ siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, ...READ_BACK, ...MORE_FIELDS });
   const src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
   if (!src.includes(`'/*CONFIG*/'`)) throw new Error('src/server/groups-api.php has lost its /*CONFIG*/ marker');
   if (!src.includes('/*MAILER*/')) throw new Error('src/server/groups-api.php has lost its /*MAILER*/ marker');
@@ -5317,6 +5334,12 @@ const READ_BACK = {
   readBackDays: Number.isInteger(cfg.groups?.readBackDays) && cfg.groups.readBackDays >= 1 && cfg.groups.readBackDays <= 30 ? cfg.groups.readBackDays : 3,
   queueRunTimes: Array.isArray(cfg.groups?.queueRunTimes) && cfg.groups.queueRunTimes.every(t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t)) ? cfg.groups.queueRunTimes : ['14:35'],
   signupHosts: (readJson('scripts/gate.config.json').signupHosts || []).filter(h => typeof h === 'string').map(h => h.toLowerCase()),
+};
+// Step M2's settings: the switch ("moreFields", on /edit/switches/), and the District's weekdays off this school year
+// (data/days-off.json, each break as its days), which a manager picks a listing's day-off camp dates from.
+const MORE_FIELDS = {
+  moreFields: cfg.groups?.moreFields === true,
+  districtOff: (daysOff?.days || []).flatMap(d => { const out = []; for (let x = d.date; x <= (d.end || d.date); x = isoAdd(x, 1)) if (weekday(x) >= 1 && weekday(x) <= 5) out.push([x, d.name]); return out; }),
 };
 // Reviews and what program managers add, without the owner in the loop (src/server/content.php, scaling plan Phase 6):
 // pasted into the API, the Needs-you page and the queue page at their /*CONTENT*/ marker, after the mailbox's code.

@@ -87,7 +87,9 @@ a complaint, a new website) is left out, and the run answers the item "held" wit
     is live" once it is.
   - **"That's right" from any other claim** (by code, or given by hand): it waits for Josh.
   - **"Not quite":** the reading is closed (`fixed`), nothing changes, and the update form opens with the manager's own
-    lines in it to fix and send again.
+    lines in it to fix and send again. With step M2's fields on (`moreFields`, below), what the run read goes back into
+    those fields too (`values` in the answer), each part with its own Save; a value no box can hold as it is (a weekend
+    term, a camp's hours) shows under its field as "What we read from your update".
   - **No answer in `readBackDays`** (3, under `"groups"` in `site.config.json`): it waits for Josh.
 - **What waits for Josh**, on Updates to approve and as a block on Needs you: a reading not confirmed in time, one
   confirmed from a claim not at the program's own domain, one with a part the run couldn't place, one the site's checks
@@ -110,6 +112,68 @@ a complaint, a new website) is left out, and the run answers the item "held" wit
 June 6, with no class Easter Sunday (March 28) or Mother's Day (May 9)." Its winter dates, its $600 and its Sunday
 hours already match the listing, so the reading leaves them. The manager taps "That's right", and it publishes at the
 next hourly merge.
+
+### More of the listing in its own fields (step M2)
+
+With the switch "More of the listing in the manager's own tools" on (`"moreFields"` in `data/switches.json`, off when
+built; turned from `/edit/switches/`), the Update tab on `/managers/` gains a small form for each part below, each
+with its own Save, so one save is one change (`listing_more` in `src/server/groups-api.php`, at most 8 a day an
+account). Each shows what the listing says now, or "Not posted yet". The site writes every value in the data's own
+shape and words; the manager never types a sentence the data keeps except a class summary, a price line, the care
+line and a date's few words.
+
+- **Weekend classes** (a program): the days (Saturday, Sunday), each class's start and end with its ages when a day has
+  more than one (`weekend.times`: `{ "sun": "10 am to noon (ages 6 to 10), 2 to 4 pm (ages 11 and up)" }`), what the
+  classes are (`weekend.summary`), the sessions, each a name, a first and last day and the days off inside it (written
+  as `weekend.term`: "Spring 2027: March 21 to June 6, with no class March 28 or May 9.", the sessions one after
+  another; a session over is refused), and the price for a session (`weekend.cost`). A day taken off takes its times
+  with it. A listing without weekend classes has the same form folded under "Run classes on Saturdays or Sundays? Add
+  them"; adding them always waits for a person (`adds`), and Apply makes the block with what the build needs of one,
+  `url` and `sources` set to the listing's own website.
+- **No weekday boxes for weekend-only listings.** A listing with weekend classes and no weekday program (`schools`
+  empty and not a thin listing: `campOnly()` in `build.mjs`) doesn't see the days, the hours with "Pick up by" or the
+  pickup schools in "Days, hours and price", which becomes "Price and grades". So a Sunday class is never written as a
+  weekday one again, as Made Institute's was on Dec 10.
+- **Sign-up dates** (`register.dates`, or a camp's `dates`): each a day, one of the four kinds and a few words (the
+  kind's own words when left empty: "The lower price ends"). Only today's and later ones are in the form; the ones gone
+  by stay as the listing has them. A day gone by, or more than two years away, is refused. The form says followers are
+  emailed the morning after a date goes on, the day before it and the morning of it, and that taking off a date they
+  may already have been told about is checked by a person first (the gate holds it).
+- **The sign-up link** (`register.url`), for a listing families sign up for online (another way: send an update). It
+  must be https, on the listing's own website or a host in `signupHosts` (`scripts/gate.config.json`), and open for
+  anyone: the site asks for it once (`lf_link_opens()`, eight seconds, five redirects). No page there (404, 410) or a
+  sign-in page (401, or a page at `/login`, `/sign-in` and the like) is refused; an answer the site can't read (a
+  site that refuses scripts, an error) goes to a person (`link`).
+- **When next term's sign-ups open** (`register.nextTerm`), from a term's name and a day: "Sign-ups for Fall 2027 open
+  March 1, 2027." It is a sentence on the listing, not a date anyone is emailed about; the form says to add it under
+  Sign-up dates too for that.
+- **Camps on days off** (`daysOff.dates`, a listing that already runs them): a box for each of the District's weekdays
+  off still ahead this school year (`districtOff`, from `data/days-off.json`, in the API's settings). Any other day the
+  listing has stays as it is. A listing with no camps on days off adds them by an update.
+- **A claimed camp's own tools** (`c:`), which say they are what families planning summer see: the first and last day
+  and the weeks off (a box for each week between), written as `weeks` led by one range ("June 14 to August 20, 2027, no
+  camp the week of July 5"), with `runs` (`[[first, last]]`) and `skips` (the Mondays of the weeks off) when there are
+  weeks off or the camp already had `runs`, which would otherwise outrank the line; `season`, the year of those weeks;
+  the hours from two times ("9 am to 3 pm"); early drop-off and late pick-up (`extended`); the price of a full week
+  (`weekly`) and the price line (`cost`); and its sign-up dates.
+- **The checks,** as for the listing tools and a reading: each value's shape (`rb_value()`), and the site's text rules
+  on every word (`content_text_holds`): a link, an email address or a phone number is refused; anything else they
+  catch sends the change to a person (`words`).
+- **Where it goes: step M1's path.** From a claim made with an address at the program's own website, the save opens a
+  `manager-edit-` pull request through `lf_publish()` with a told entry ("from its listing tools"); the gate confirms
+  it with `told_check` (whose sum covers every value) and needs no quote; the gate's usual holds still apply (a price
+  moving more than 40%, a closing time moving more than an hour, a date a year out or one parents may already have been
+  emailed about). The listing as the page showed it travels with the edit (`was`): if a run or another update changed
+  it since the page was built, nothing is written and it goes to a person (`changed`). From any other claim (by code,
+  or given by hand), or with `adds`, `words`, `link`, `changed` or no key, it waits for the owner as a reading the
+  manager has already confirmed (`edit_readings`, state `confirmed`, run `listing-tools`, the why in `RB_WHY`): on
+  Updates to approve and Needs you with Apply, Edit then apply and Decline, as any reading. Its queue item is held from
+  the start, so the queue run never reads it again. The owner's note says "What the manager set in the listing's
+  tools". The manager sees "Confirmed: a person checks it next", and "Your update is live" once it is.
+- **No word leaves `notPosted`** through these: its words (days, hours, cost, grades, pickup) are the listing tools'.
+- **Switched off,** the tools are as before (a camp has "Send an update" only), the API leaves `more` out of each
+  claim, and `listing_more` refuses. The tests turn it on for their own requests (`test_more`, or the
+  `X-PAS-Test-More` header), never on a real host.
 
 ## Is there space
 

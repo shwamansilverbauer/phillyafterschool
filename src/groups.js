@@ -1815,7 +1815,7 @@
       call('readback_answer', body).then(function (r) {
         if (!r.ok) { done(r.message || 'That didn’t go through. Try again.', true); return; }
         pushStep(r.fixed ? 'readback_no' : r.confirmed ? 'readback_yes' : 'readback_seen');
-        if (r.fixed) { sset('pas-rb-fix', JSON.stringify({ listing: r.listing, body: r.body })); tabOf[r.listing] = 'update'; }
+        if (r.fixed) { sset('pas-rb-fix', JSON.stringify({ listing: r.listing, body: r.body, values: r.values || null })); tabOf[r.listing] = 'update'; }
         done(r.said || '', false);
       });
     };
@@ -1840,30 +1840,37 @@
     var LF_GRADES = ['PK', 'K', '1', '2', '3', '4', '5', '6', '7', '8'];
     var fieldsForm = function (c) {
       var f = c.fields, now = f.now || {}, form = el('form', 'g-form claim-fields');
-      form.appendChild(el('h4', null, 'Days, hours and price'));
+      // With step M2's fields on, a listing with weekend classes and no weekday program doesn't see the weekday boxes
+      // (the days, the hours that end in "Pick up by", the pickup schools), so a Sunday class is never written as a
+      // weekday one again. Its weekend classes have their own fields below.
+      var wkOnly = !!(f.more && f.more.wd === 0 && f.more.wk);
+      form.appendChild(el('h4', null, wkOnly ? 'Price and grades' : 'Days, hours and price'));
       form.appendChild(el('p', 'hint', f.np && f.np.length ? 'Families see “Not posted yet” for what’s missing. Fill in what you can.' : 'Change what’s different. Leave the rest as it is.'));
-      var days = el('fieldset', 'lf-days'); days.appendChild(el('legend', null, 'Days it runs'));
-      var boxes = LF_DAYS.map(function (d) {
-        var lab = el('label', 'lf-day'), b = el('input'); b.type = 'checkbox'; b.value = d[0];
-        b.checked = !!(now.days && now.days.indexOf(d[0]) > -1);
-        lab.appendChild(b); lab.appendChild(document.createTextNode(' ' + d[1])); days.appendChild(lab); return b;
-      });
-      form.appendChild(days);
-      var dis = el('label', 'lf-dis'), disB = el('input'); disB.type = 'checkbox'; disB.checked = /^dismissal/i.test(now.hours || '');
-      dis.appendChild(disB); dis.appendChild(document.createTextNode(' Starts at school dismissal'));
-      var from = field(form, 'lf-from-' + c.listing, 'Starts at', 'input', { type: 'time' });
-      form.appendChild(dis);
-      var to = field(form, 'lf-to-' + c.listing, 'Ends at (pick up by)', 'input', { type: 'time' });
-      var tm = /^(\d{1,2}):(\d{2}) ?(am|pm)$/i.exec(now.pickupBy || '');   // "6:00 pm" back into the time box
-      if (tm) to.value = ('0' + ((+tm[1] % 12) + (/pm/i.test(tm[3]) ? 12 : 0))).slice(-2) + ':' + tm[2];
-      var hoursTouched = false; [from, to, disB].forEach(function (x) { x.addEventListener('change', function () { hoursTouched = true; }); });
+      var boxes = [], from = null, to = null, disB = null, hoursTouched = false;
+      if (!wkOnly) {
+        var days = el('fieldset', 'lf-days'); days.appendChild(el('legend', null, 'Days it runs'));
+        boxes = LF_DAYS.map(function (d) {
+          var lab = el('label', 'lf-day'), b = el('input'); b.type = 'checkbox'; b.value = d[0];
+          b.checked = !!(now.days && now.days.indexOf(d[0]) > -1);
+          lab.appendChild(b); lab.appendChild(document.createTextNode(' ' + d[1])); days.appendChild(lab); return b;
+        });
+        form.appendChild(days);
+        var dis = el('label', 'lf-dis'); disB = el('input'); disB.type = 'checkbox'; disB.checked = /^dismissal/i.test(now.hours || '');
+        dis.appendChild(disB); dis.appendChild(document.createTextNode(' Starts at school dismissal'));
+        from = field(form, 'lf-from-' + c.listing, 'Starts at', 'input', { type: 'time' });
+        form.appendChild(dis);
+        to = field(form, 'lf-to-' + c.listing, 'Ends at (pick up by)', 'input', { type: 'time' });
+        var tm = /^(\d{1,2}):(\d{2}) ?(am|pm)$/i.exec(now.pickupBy || '');   // "6:00 pm" back into the time box
+        if (tm) to.value = ('0' + ((+tm[1] % 12) + (/pm/i.test(tm[3]) ? 12 : 0))).slice(-2) + ':' + tm[2];
+        [from, to, disB].forEach(function (x) { x.addEventListener('change', function () { hoursTouched = true; }); });
+      }
       var cost = field(form, 'lf-cost-' + c.listing, 'Price', 'input', { type: 'text', maxLength: 200, placeholder: '$75 a week', value: now.cost || '' });
       var gRow = el('div', 'lf-grades');
       var gSel = function (id, label) { var s = field(gRow, id, label, 'select'); s.appendChild(el('option', null, '')); LF_GRADES.forEach(function (g) { var o = el('option', null, g); o.value = g; s.appendChild(o); }); return s; };
       var gFrom = gSel('lf-gf-' + c.listing, 'Youngest grade'), gTo = gSel('lf-gt-' + c.listing, 'Oldest grade');
       var gm = /^(PK|K|\d)(?:-(K|\d))?$/.exec(now.grades || ''); if (gm) { gFrom.value = gm[1]; gTo.value = gm[2] || gm[1]; }
       form.appendChild(gRow);
-      var had = now.schools || {}, choices = Object.keys(f.schools || {}).filter(function (id) { return had[id] !== 'pickup' && had[id] !== 'onsite'; });
+      var had = now.schools || {}, choices = wkOnly ? [] : Object.keys(f.schools || {}).filter(function (id) { return had[id] !== 'pickup' && had[id] !== 'onsite'; });
       var pick = null;
       if (choices.length) {
         pick = field(form, 'lf-pick-' + c.listing, 'Schools you pick up from (hold Ctrl or ⌘ to pick more than one)', 'select', { multiple: true, size: 6 });
@@ -1892,6 +1899,276 @@
         });
       });
       return form;
+    };
+
+    // ----- step M2: more of the listing in the manager's own fields (listing_more in the API) -----
+    // While its switch is on, c.fields.more is what the listing has now, c.fields.today the site's day, and for a listing
+    // with camps on days off c.fields.district the District's days off ahead. Each part is a form of its own with its
+    // own Save, so one save is one change on the listing. A camp's tools are these alone (c.fields.camp). After "Not
+    // quite" on a reading, what the run read goes back into these fields (the values kept with pas-rb-fix).
+    var MORE_KINDS = [['open', 'Sign-ups open'], ['early', 'The lower price ends'], ['aid', 'Aid applications due'], ['last', 'Last day to enroll']];
+    var MORE_WDAY = { sat: 'Saturday', sun: 'Sunday' };
+    var MORE_HOW = { phone: 'by phone', school: 'at the school', contact: 'by getting in touch', none: 'with no sign-up' };
+    // "Mon, Jan 18" (week), "June 14" ('md'), or "January 18, 2027"
+    var dayWords = function (iso, week) { var d = new Date(iso + 'T12:00:00Z'); return isNaN(d) ? iso : d.toLocaleDateString('en-US', week === 'md' ? { month: 'long', day: 'numeric', timeZone: 'UTC' } : week ? { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' } : { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
+    var isoPlus = function (iso, n) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    var mondayOf = function (iso) { var d = new Date(iso + 'T12:00:00Z'); return isoPlus(iso, -((d.getUTCDay() + 6) % 7)); };
+    var moreFix = function (c) { var x = rbFix(c.listing); return x && x.values && typeof x.values === 'object' ? x.values : {}; };
+    var moreSlug = function (c) { return c.listing.replace(/[^a-z0-9]+/gi, '-'); };
+    // A line under a field: what the listing says now, or that it isn't posted; and what the run read, after "Not quite".
+    var moreNow = function (box, text, from) {
+      box.appendChild(el('p', 'lf-now', text ? 'Your listing says now: ' + text : 'Not posted yet.'));
+      if (from) box.appendChild(el('p', 'lf-now lf-from', 'What we read from your update: ' + from));
+    };
+    var moreLabel = function (box, id, text, tag, attrs) { var l = el('label', null, text); l.htmlFor = id; var i = el(tag || 'input'); i.id = id; Object.keys(attrs || {}).forEach(function (k) { i[k] = attrs[k]; }); box.appendChild(l); box.appendChild(i); return i; };
+    // Under each form: what happens to it, a line for the answer, and Save. build(st) gives the request's body, or null
+    // (having said why in st).
+    var moreAct = function (form, c, part, build) {
+      form.appendChild(el('p', 'hint', c.fields.live ? 'Goes on your listing within the hour, once our checks pass.' : 'A person checks it first, usually within a day.'));
+      var st = el('p', 'g-status'); st.setAttribute('aria-live', 'polite'); form.appendChild(st);
+      var sb = el('button', 'btn primary', 'Save'); sb.type = 'submit';
+      var acts = el('div', 'actions'); acts.appendChild(sb); form.appendChild(acts);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        st.textContent = ''; st.className = 'g-status';
+        var body = build(st);
+        if (!body) { st.className = 'g-status bad'; return; }
+        body.listing = c.listing; body.part = part;
+        sb.disabled = true; st.textContent = 'Saving…';
+        call('listing_more', body).then(function (r) {
+          sb.disabled = false;
+          if (!r.ok) { st.textContent = r.message; st.className = 'g-status bad'; return; }
+          said = r.live ? 'Saved. It goes on ' + c.name + '’s listing once our checks pass, within the hour. We’ll email you when it’s live.' : 'Saved. A person checks it and puts it on ' + c.name + '’s listing, usually within a day. We’ll email you when it’s live.'; saidBad = false;
+          if (rbFix(c.listing)) sset('pas-rb-fix', null);
+          pushStep(r.live ? 'more_live' : 'more_sent');
+          cClaims = r.claims || []; render();
+        });
+      });
+    };
+    // A list of rows with "Add" and a remove button on each; make(row, values) fills a row and gives what it reads.
+    var moreRows = function (box, addText, make, start) {
+      var rows = el('div', 'more-rows'), got = [];
+      var add = function (v) {
+        var row = el('div', 'more-row'), read = make(row, v || {}, got.length);
+        var rm = btn('btn more-rm', 'Take off'); rm.setAttribute('aria-label', 'Take this one off');
+        rm.addEventListener('click', function () { rows.removeChild(row); got = got.filter(function (x) { return x !== read; }); });
+        row.appendChild(rm); rows.appendChild(row); got.push(read);
+      };
+      (start && start.length ? start : [{}]).forEach(add);
+      var more = btn('btn more-add', addText); more.addEventListener('click', function () { add({}); });
+      box.appendChild(rows); box.appendChild(more);
+      return function () { return got.map(function (r) { return r(); }); };
+    };
+
+    // Weekend classes: the days, each class's start and end (with its ages when a day has more than one), what they
+    // are, the sessions with their days off, and the price. For a listing without weekend classes, a folded "Add".
+    var weekendForm = function (c) {
+      var m = c.fields.more, wk = m.wk, fix = moreFix(c), s = moreSlug(c), form = el('form', 'g-form claim-more more-weekend');
+      form.appendChild(el('h4', null, wk ? 'Weekend classes' : 'Add weekend classes'));
+      form.appendChild(el('p', 'hint', wk ? 'Change what’s different. Leave the rest as it is.' : 'For classes on Saturdays or Sundays. Weekend classes added to a listing for the first time are checked by a person, usually within a day.'));
+      var daysFs = el('fieldset', 'lf-days'); daysFs.appendChild(el('legend', null, 'Days the classes meet'));
+      var dayBox = {};
+      ['sat', 'sun'].forEach(function (d) {
+        var lab = el('label', 'lf-day'), b = el('input'); b.type = 'checkbox'; b.value = d;
+        b.checked = (fix['weekend.days'] || (wk && wk.days) || []).indexOf(d) > -1;
+        lab.appendChild(b); lab.appendChild(document.createTextNode(' ' + MORE_WDAY[d])); daysFs.appendChild(lab); dayBox[d] = b;
+      });
+      form.appendChild(daysFs);
+      var timesText = function (t) { return t ? Object.keys(t).map(function (d) { return MORE_WDAY[d] + ' ' + t[d]; }).join('; ') : ''; };
+      var tFs = el('fieldset', 'more-times'); tFs.appendChild(el('legend', null, 'Class times'));
+      moreNow(tFs, timesText(wk && wk.times), timesText(fix['weekend.times']));
+      tFs.appendChild(el('p', 'hint', 'Leave these empty to keep the times as they are. With more than one class on a day, give each one’s ages.'));
+      var perDay = {};
+      ['sat', 'sun'].forEach(function (d) {
+        var box = el('div', 'more-day'); box.appendChild(el('h5', null, MORE_WDAY[d]));
+        perDay[d] = moreRows(box, 'Add another class on ' + MORE_WDAY[d], function (row, v, i) {
+          var id = 'wk-' + s + '-' + d + '-' + i + '-' + Date.now().toString(36);
+          var a = moreLabel(row, id + '-f', 'Starts', 'input', { type: 'time' }), b = moreLabel(row, id + '-t', 'Ends', 'input', { type: 'time' });
+          var g = moreLabel(row, id + '-a', 'Ages', 'input', { type: 'text', maxLength: 40, placeholder: '6 to 10' });
+          return function () { return { from: a.value, to: b.value, ages: g.value.trim() }; };
+        });
+        box.hidden = !dayBox[d].checked;
+        dayBox[d].addEventListener('change', function () { box.hidden = !dayBox[d].checked; });
+        tFs.appendChild(box);
+      });
+      form.appendChild(tFs);
+      var sum = moreLabel(form, 'wk-sum-' + s, 'What the classes are, and for what ages', 'textarea', { rows: 2, maxLength: 400, placeholder: 'Sewing for ages 6 to 10 in the morning, and for 11 and up in the afternoon.' });
+      sum.value = fix['weekend.summary'] || (wk && wk.summary) || '';
+      var sFs = el('fieldset', 'more-sessions'); sFs.appendChild(el('legend', null, 'Sessions'));
+      moreNow(sFs, wk && wk.term, fix['weekend.term']);
+      sFs.appendChild(el('p', 'hint', 'List each session families are in now or can still sign up for: what you list here takes the place of what the listing says now. Leave them empty to keep it.'));
+      var sessions = moreRows(sFs, 'Add another session', function (row, v, i) {
+        var id = 'ws-' + s + '-' + i + '-' + Date.now().toString(36);
+        var n = moreLabel(row, id + '-n', 'Name', 'input', { type: 'text', maxLength: 40, placeholder: 'Spring 2027' });
+        var a = moreLabel(row, id + '-a', 'First day', 'input', { type: 'date' }), b = moreLabel(row, id + '-b', 'Last day', 'input', { type: 'date' });
+        var off = [], chips = el('ul', 'more-chips');
+        var o = moreLabel(row, id + '-o', 'A day off inside it', 'input', { type: 'date' });
+        var oAdd = btn('btn', 'Add the day off');
+        var draw = function () {
+          chips.textContent = '';
+          off.forEach(function (d) { var li = el('li', null, dayWords(d, true) + ' '), x = btn('btn more-rm', '×'); x.setAttribute('aria-label', 'Take off ' + dayWords(d)); x.addEventListener('click', function () { off = off.filter(function (y) { return y !== d; }); draw(); }); li.appendChild(x); chips.appendChild(li); });
+        };
+        oAdd.addEventListener('click', function () { if (o.value && off.indexOf(o.value) < 0) { off.push(o.value); off.sort(); draw(); } o.value = ''; });
+        row.appendChild(oAdd); row.appendChild(chips);
+        return function () { return { name: n.value.trim(), first: a.value, last: b.value, off: off.slice() }; };
+      });
+      form.appendChild(sFs);
+      var cost = moreLabel(form, 'wk-cost-' + s, 'Price for a session', 'input', { type: 'text', maxLength: 200, placeholder: '$600 for the 11-week session' });
+      cost.value = fix['weekend.cost'] || (wk && wk.cost) || '';
+      moreAct(form, c, 'weekend', function (st) {
+        var days = ['sat', 'sun'].filter(function (d) { return dayBox[d].checked; });
+        if (!days.length) { st.textContent = 'Tick the day or days the classes meet.'; return null; }
+        var classes = {}; days.forEach(function (d) { classes[d] = perDay[d]().filter(function (x) { return x.from || x.to; }); });
+        var body = { days: days, classes: classes, sessions: sessions().filter(function (x) { return x.name || x.first || x.last; }) };
+        if (sum.value.trim()) body.summary = sum.value.trim();
+        if (cost.value.trim()) body.cost = cost.value.trim();
+        return body;
+      });
+      if (wk) return form;
+      var fold = el('details', 'more-fold'); fold.appendChild(el('summary', null, 'Run classes on Saturdays or Sundays? Add them'));
+      if (fix['weekend.days'] || fix['weekend.summary']) fold.open = true;
+      fold.appendChild(form);
+      return fold;
+    };
+
+    // Sign-up dates, each with what it is: a program's register.dates, a camp's dates. Today's and later ones only; the
+    // server keeps the ones gone by.
+    var datesForm = function (c) {
+      var f = c.fields, m = f.more, fix = moreFix(c), s = moreSlug(c), path = f.camp ? 'dates' : 'register.dates';
+      var ahead = function (l) { return (l || []).filter(function (d) { return d && d.date >= f.today; }); };
+      var form = el('form', 'g-form claim-more more-dates');
+      form.appendChild(el('h4', null, 'Sign-up dates'));
+      if (!ahead(m.dates).length) moreNow(form, '', '');
+      if (fix[path]) form.appendChild(el('p', 'lf-now lf-from', 'The dates below are what we read from your update.'));
+      form.appendChild(el('p', 'hint', 'Families who follow your listing are emailed about each one: the morning after it goes on, the day before it and the morning of it. Taking off a date they may already have been told about is checked by a person first.'));
+      var rows = moreRows(form, 'Add a date', function (row, v, i) {
+        var id = 'sd-' + s + '-' + i + '-' + Date.now().toString(36);
+        var d = moreLabel(row, id + '-d', 'Date', 'input', { type: 'date', min: f.today }); d.value = v.date || '';
+        var k = moreLabel(row, id + '-k', 'What it is', 'select');
+        MORE_KINDS.forEach(function (x) { var o = el('option', null, x[1]); o.value = x[0]; k.appendChild(o); });
+        k.value = v.kind || 'open';
+        var l = moreLabel(row, id + '-l', 'In a few words', 'input', { type: 'text', maxLength: 120 }); l.value = v.label || '';
+        var hold = function () { l.placeholder = MORE_KINDS.filter(function (x) { return x[0] === k.value; })[0][1] + ' for spring'; };
+        hold(); k.addEventListener('change', hold);
+        return function () { return { date: d.value, kind: k.value, label: l.value.trim() }; };
+      }, ahead(fix[path] || m.dates));
+      moreAct(form, c, 'dates', function () { return { dates: rows().filter(function (x) { return x.date || x.label; }) }; });
+      return form;
+    };
+
+    // The sign-up link (register.url), for a listing families sign up for online.
+    var linkForm = function (c) {
+      var m = c.fields.more, fix = moreFix(c), form = el('form', 'g-form claim-more more-link');
+      form.appendChild(el('h4', null, 'Sign-up link'));
+      if (m.how !== 'online') { form.appendChild(el('p', 'hint', 'Your listing says families sign up ' + (MORE_HOW[m.how] || 'another way') + '. To sign them up online instead, send an update below.')); return form; }
+      moreNow(form, m.url, fix['register.url']);
+      var u = moreLabel(form, 'sl-' + moreSlug(c), 'The page families use to sign up', 'input', { type: 'url', maxLength: 500, placeholder: 'https://' });
+      u.value = fix['register.url'] || m.url || '';
+      form.appendChild(el('p', 'hint', 'It has to be on your own website or a sign-up service we know, and open for anyone without signing in.'));
+      moreAct(form, c, 'link', function (st) { if (!/^https:\/\//i.test(u.value.trim())) { st.textContent = 'Paste the link families use to sign up. It starts with https://'; return null; } return { url: u.value.trim() }; });
+      return form;
+    };
+
+    // When next term's sign-ups open (register.nextTerm), from a term's name and a day.
+    var nextForm = function (c) {
+      var f = c.fields, m = f.more, fix = moreFix(c), s = moreSlug(c), form = el('form', 'g-form claim-more more-next');
+      form.appendChild(el('h4', null, 'When next term’s sign-ups open'));
+      moreNow(form, m.next, fix['register.nextTerm']);
+      var t = moreLabel(form, 'nt-' + s, 'The term', 'input', { type: 'text', maxLength: 40, placeholder: 'Fall 2027' });
+      var d = moreLabel(form, 'nd-' + s, 'The day sign-ups open', 'input', { type: 'date', min: f.today });
+      form.appendChild(el('p', 'hint', 'Your listing then says “Sign-ups for Fall 2027 open March 1, 2027.” To have families emailed about the day, add it under Sign-up dates too.'));
+      moreAct(form, c, 'next', function (st) { if (!t.value.trim() || !d.value) { st.textContent = 'Give the term and the day its sign-ups open.'; return null; } return { term: t.value.trim(), date: d.value }; });
+      return form;
+    };
+
+    // The days a listing's camp runs when schools are closed (daysOff.dates), ticked from the District's days off.
+    var offForm = function (c) {
+      var f = c.fields, m = f.more, fix = moreFix(c), form = el('form', 'g-form claim-more more-off');
+      form.appendChild(el('h4', null, 'Camps on days off'));
+      var on = fix['daysOff.dates'] || m.off || [];
+      if (fix['daysOff.dates']) form.appendChild(el('p', 'lf-now lf-from', 'The days ticked are what we read from your update.'));
+      form.appendChild(el('p', 'hint', 'Tick the days your camp runs when Philadelphia’s public schools are closed. Families planning their days off see these.'));
+      if (!f.district || !f.district.length) { form.appendChild(el('p', 'hint', 'There are no District days off left this school year.')); return form; }
+      var fs = el('fieldset', 'more-off-days'); fs.appendChild(el('legend', null, 'The District’s days off'));
+      var boxes = f.district.map(function (x) {
+        var lab = el('label', 'lf-day'), b = el('input'); b.type = 'checkbox'; b.value = x[0]; b.checked = on.indexOf(x[0]) > -1;
+        lab.appendChild(b); lab.appendChild(document.createTextNode(' ' + dayWords(x[0], true) + ': ' + x[1])); fs.appendChild(lab); return b;
+      });
+      form.appendChild(fs);
+      moreAct(form, c, 'off', function () { return { dates: boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }) }; });
+      return form;
+    };
+
+    // A summer camp's own fields: its weeks and weeks off, hours, early and late care, and price. Sign-up dates follow.
+    var campForm = function (c) {
+      var m = c.fields.more, fix = moreFix(c), s = moreSlug(c), form = el('form', 'g-form claim-more more-camp');
+      form.appendChild(el('h4', null, 'Your camp’s summer'));
+      form.appendChild(el('p', 'hint', 'This is what families planning their summer see: the weeks your camp runs, its hours and its price. Change what’s different and leave the rest.'));
+      if (Object.keys(fix).length) form.appendChild(el('p', 'lf-now lf-from', 'What we read from your update is in these fields: fix what’s wrong and save.'));
+      // The weeks: the first and last day as runs give them, or as the weeks line's first range for that summer.
+      var runs = fix.runs || m.runs, first = '', last = '';
+      if (runs && runs.length && runs[runs.length - 1][1] >= c.fields.today) { first = runs[0][0]; last = runs[runs.length - 1][1]; }
+      else if (m.weeks && m.season) {
+        var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        var r = new RegExp('(' + MN.join('|') + ') (\\d{1,2}) to (?:(' + MN.join('|') + ') )?(\\d{1,2})(?:, (\\d{4}))?').exec(m.weeks);
+        var iso = function (mo, d) { return m.season + '-' + ('0' + (MN.indexOf(mo) + 1)).slice(-2) + '-' + ('0' + d).slice(-2); };
+        if (r && (!r[5] || +r[5] === m.season) && iso(r[3] || r[1], r[4]) >= c.fields.today) { first = iso(r[1], r[2]); last = iso(r[3] || r[1], r[4]); }
+      }
+      var wFs = el('fieldset', 'more-weeks'); wFs.appendChild(el('legend', null, 'The weeks camp runs'));
+      moreNow(wFs, m.weeks ? m.weeks + (m.season ? ' (summer ' + m.season + ')' : '') : '', fix.weeks || '');
+      var a = moreLabel(wFs, 'cf-' + s, 'First day of camp', 'input', { type: 'date', min: c.fields.today }), b = moreLabel(wFs, 'cl-' + s, 'Last day of camp', 'input', { type: 'date', min: c.fields.today });
+      a.value = first; b.value = last;
+      // Weeks off: the Mondays between, ticked where the camp doesn't run that week.
+      // (runs from another summer say nothing about this one's weeks)
+      var skip = (fix.skips || m.skips || []).map(mondayOf), covered = function (w) { return !runs || !runs.length || runs[0][0].slice(0, 4) !== w.slice(0, 4) || runs.some(function (x) { return x[1] >= w && x[0] <= isoPlus(w, 4); }); };
+      var offBox = el('div', 'more-weeks-off'), weekBoxes = [], weeksTouched = false;
+      var drawWeeks = function () {
+        var was = {}; weekBoxes.forEach(function (x) { was[x.value] = x.checked; });
+        offBox.textContent = ''; weekBoxes = [];
+        if (!a.value || !b.value || a.value > b.value) return;
+        offBox.appendChild(el('p', 'hint', 'Tick a week camp doesn’t run.'));
+        for (var w = mondayOf(a.value); w <= b.value; w = isoPlus(w, 7)) {
+          var lab = el('label', 'lf-day'), x = el('input'); x.type = 'checkbox'; x.value = w;
+          x.checked = w in was ? was[w] : (skip.indexOf(w) > -1 || !covered(w));
+          x.addEventListener('change', function () { weeksTouched = true; });
+          lab.appendChild(x); lab.appendChild(document.createTextNode(' Week of ' + dayWords(w, 'md'))); offBox.appendChild(lab); weekBoxes.push(x);
+        }
+      };
+      drawWeeks();
+      [a, b].forEach(function (x) { x.addEventListener('change', function () { weeksTouched = true; drawWeeks(); }); });
+      if (fix.runs || fix.weeks || fix.skips) weeksTouched = true;
+      wFs.appendChild(offBox); form.appendChild(wFs);
+      var hFs = el('fieldset', 'more-hours'); hFs.appendChild(el('legend', null, 'Hours'));
+      moreNow(hFs, m.hours, fix.hours);
+      var hf = moreLabel(hFs, 'chf-' + s, 'Starts', 'input', { type: 'time' }), ht = moreLabel(hFs, 'cht-' + s, 'Ends', 'input', { type: 'time' });
+      hFs.appendChild(el('p', 'hint', 'Leave these empty to keep the hours as they are.'));
+      form.appendChild(hFs);
+      var ext = moreLabel(form, 'ce-' + s, 'Early drop-off and late pick-up', 'input', { type: 'text', maxLength: 300, placeholder: 'Early drop-off at 8 am, $50 a week. Late pick-up to 5:30 pm, $100 a week.' });
+      ext.value = fix.extended || m.extended || '';
+      var wk = moreLabel(form, 'cw-' + s, 'Price of a full week, in dollars', 'input', { type: 'number', min: 0, max: 5000, step: 'any', inputMode: 'decimal' });
+      wk.value = fix.weekly != null ? fix.weekly : (m.weekly != null ? m.weekly : '');
+      var cost = moreLabel(form, 'cc2-' + s, 'The price, in a line', 'input', { type: 'text', maxLength: 200, placeholder: '$425 a week' });
+      cost.value = fix.cost || m.cost || '';
+      form.appendChild(el('p', 'hint', 'If the line names the price, change it too.'));
+      moreAct(form, c, 'camp', function (st) {
+        var body = {};
+        if (weeksTouched) {
+          if (!a.value || !b.value) { st.textContent = 'Give camp’s first and last day.'; return null; }
+          body.first = a.value; body.last = b.value; body.off = weekBoxes.filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+        }
+        if (hf.value || ht.value) { body.from = hf.value; body.to = ht.value; }
+        if (ext.value.trim()) body.extended = ext.value.trim();
+        if (String(wk.value).trim() !== '') body.weekly = String(wk.value).trim();
+        if (cost.value.trim()) body.cost = cost.value.trim();
+        return body;
+      });
+      return form;
+    };
+    // Everything step M2 adds to a listing's Update tab, in order.
+    var moreForms = function (c) {
+      var m = c.fields.more;
+      if (c.fields.camp) return [campForm(c), datesForm(c)];
+      return [weekendForm(c), datesForm(c), linkForm(c), nextForm(c)].concat(m.off ? [offForm(c)] : []);
     };
 
     // Shrinks a chosen picture in the browser and hands back a JPEG, so the original file (and whatever is tucked
@@ -2105,7 +2382,10 @@
         }
         // the listing's own fields: days, hours, cost, grades and pickup schools, set by the manager (listing_fields).
         // From a claim made with an address at the program's own website they publish without a person reading them.
-        if (c.fields) T.update.appendChild(fieldsForm(c));
+        if (c.fields && !c.fields.camp) T.update.appendChild(fieldsForm(c));
+        // step M2's fields while that switch is on: weekend classes, sign-up dates, the sign-up link, next term and the
+        // day-off camp dates on a program; a camp's own weeks, hours, care, price and sign-up dates (moreForms)
+        if (c.fields && c.fields.more) moreForms(c).forEach(function (x) { T.update.appendChild(x); });
         // a change: dates, cost, hours, anything else
         var form = el('form', 'g-form claim-edit');
         form.appendChild(el('h4', null, 'Send an update'));
