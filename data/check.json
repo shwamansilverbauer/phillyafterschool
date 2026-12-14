@@ -8949,7 +8949,7 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 64,
+      "camps": 65,
       "showingNextSummer": 27,
       "needingABrowser": 31,
       "needingAPerson": 1,
@@ -9287,6 +9287,17 @@
         "how": "browser",
         "look": "Dates, hours and add-on fees are in the camp policies page. Camp weeks and tuition sit in the booking listing at public.theclaystudio.org/public/3/camps, which needs a browser.",
         "signup": "The 2026 early-bird discount ran January 2 to February 15."
+      },
+      {
+        "camp": "germantown-academy-summer-camps",
+        "name": "Germantown Academy Summer Camps",
+        "season": 2026,
+        "checked": "2026-12-14",
+        "url": "https://www.gacamp.org/dates-rates",
+        "how": "fetch",
+        "look": "“Dates & Rates” lists the weeks and Extended Day. The Adventurers page gives its fee and hours; the Day Camp page’s groups are in tabs.",
+        "notes": "Read in a browser and with a plain fetch on 2026-12-14. Day camp prices for grades 1 to 9 aren’t on the pages; they may be in the ACTIVE registration.",
+        "signup": "The camp’s pages still describe summer 2026; next summer’s weeks and prices aren’t posted yet."
       },
       {
         "camp": "kids-on-12th-summer-camp",
