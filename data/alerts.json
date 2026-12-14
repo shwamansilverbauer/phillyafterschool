@@ -3174,6 +3174,10 @@
     {
       "id": "riverbend-gladwyne-camp",
       "name": "Riverbend summer camp at the Gladwyne Preserve"
+    },
+    {
+      "id": "friends-central-summer-programs",
+      "name": "Friends’ Central Summer Programs"
     }
   ],
   "added": {
@@ -13239,6 +13243,42 @@
       "sendOn": "2027-01-04",
       "when": "Today, Monday, January 4 · Opens",
       "text": "Registration opens to the public."
+    },
+    {
+      "id": "campreg-friends-central-summer-programs-2027-01-04",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "friends-central-summer-programs"
+      ],
+      "title": "Friends’ Central Summer Programs",
+      "url": "https://phillyafterschool.org/summer-camps/friends-central-summer-programs/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Friends’ Central Summer Programs",
+      "kind": "register",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-03",
+      "when": "Monday, January 4 · Opens",
+      "text": "Summer 2027 enrollment opens."
+    },
+    {
+      "id": "campreg-friends-central-summer-programs-2027-01-04-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "friends-central-summer-programs"
+      ],
+      "title": "Friends’ Central Summer Programs",
+      "url": "https://phillyafterschool.org/summer-camps/friends-central-summer-programs/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Friends’ Central Summer Programs",
+      "kind": "today",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-04",
+      "when": "Today, Monday, January 4 · Opens",
+      "text": "Summer 2027 enrollment opens."
     },
     {
       "id": "campreg-miquon-day-camp-2027-01-04",

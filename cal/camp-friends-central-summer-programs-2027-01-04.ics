@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-friends-central-summer-programs-2027-01-04@phillyaf
+ terschool.org
+DTSTAMP:20261214T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Friends’ Central Summer Programs: Summer 2027 enroll
+ ment opens
+DESCRIPTION:https://friendscentral.campintouch.com/ui/forms/
+ application/camper/App?utm_source=phillyafterschool.org&utm_
+ medium=referral&utm_campaign=directory&utm_content=calendar\
+ n\nFrom Philly After School: https://phillyafterschool.org/
+URL:https://friendscentral.campintouch.com/ui/forms/applicat
+ ion/camper/App
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Friends’ Central Summer Programs: Summer 2027 en
+ rollment opens
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
