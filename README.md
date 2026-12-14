@@ -20,6 +20,7 @@ agents: the commands, the standing rules and which file to open for a task.
 | [`docs/planners.md`](docs/planners.md) | **The planners.** Build your week, the days-off and summer plans, the calendar, rosters, and why planners need an account. |
 | [`docs/accounts.md`](docs/accounts.md) | **Accounts, profiles and sharing.** Sign-in, accounts, co-parents, share groups, claiming a listing, follows and favorites, the profile and account pages. |
 | [`docs/kids-playground.md`](docs/kids-playground.md) | **Kids' Playground.** The kids' section: lightbulbs, pins, the map, the showdown, bingo and Plan my week. |
+| [`docs/closures.md`](docs/closures.md) | **School closings, late openings and early dismissals.** The watch on the District's site, the owner's notification and taking one back, the closings page and the school strip, the programs' roll call and usual answers, and families asking to be told. |
 | [`docs/requests.md`](docs/requests.md) | **Asks.** A family asking a program for pickup from its school: the button, what is kept, what managers see and answer, who is told, and the owner's page of asks at unclaimed listings. |
 | [`docs/program-managers.md`](docs/program-managers.md) | **Program managers, premium listings and reviews.** What managers can do, premium listings, the monthly numbers, space, granting a claim by hand, and reviews. |
 | [`docs/emails.md`](docs/emails.md) | **Editing the wording, and emails to parents.** The /edit/ wording and email editor, date emails, push notifications, this week at your school, the owner notes, the morning summary, and the mailbox script with the outreach sender. |
@@ -100,6 +101,16 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [The way in for program managers](docs/program-managers.md#the-way-in-for-program-managers)
   - [Emails to program managers about their listing](docs/program-managers.md#emails-to-program-managers-about-their-listing)
   - [Giving a listing by hand](docs/program-managers.md#giving-a-listing-by-hand)
+- [`docs/closures.md`](docs/closures.md)
+  - [Closings at a glance](docs/closures.md#closings-at-a-glance)
+  - [What the watch reads](docs/closures.md#what-the-watch-reads)
+  - [An event](docs/closures.md#an-event)
+  - [The roll call](docs/closures.md#the-roll-call)
+  - [Families](docs/closures.md#families)
+  - [Taking it back](docs/closures.md#taking-it-back)
+  - [The emails](docs/closures.md#the-emails)
+  - [Planned early dismissals](docs/closures.md#planned-early-dismissals)
+  - [The tests](docs/closures.md#the-tests)
 - [`docs/requests.md`](docs/requests.md)
   - [Asks for pickup](docs/requests.md#asks-for-pickup)
 - [`docs/emails.md`](docs/emails.md)

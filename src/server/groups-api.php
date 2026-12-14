@@ -261,6 +261,19 @@ function db(): PDO {
     // nothing about who).
     $db->exec("CREATE TABLE IF NOT EXISTS sponsored (listing TEXT NOT NULL, season TEXT NOT NULL, status TEXT NOT NULL, paid INTEGER NOT NULL, until INTEGER NOT NULL, event TEXT NOT NULL DEFAULT '', PRIMARY KEY (listing, season))");
     $db->exec('CREATE TABLE IF NOT EXISTS sponsored_hits (listing TEXT NOT NULL, season TEXT NOT NULL, k TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (listing, season, k, day))');
+    // School closings (step P8; docs/closures.md). closure_events: each closing, late opening or early dismissal the
+    // watch found on the District's site (its day, kind, the schools, the District's own words and link, when it was
+    // first seen and made, and whether the owner took it back). closure_seen: a reading waiting for its second look.
+    // closure_answers: a program's answer to the roll call, by its listing (no account: the signed link is the proof).
+    // closure_policy: a program's standing answers, set by its manager. closure_optins: the schools an account asked to
+    // be told about. closure_sent: who was told of each event (so nobody is told twice, and a take-back reaches each
+    // one). The three with an account go with it.
+    $db->exec("CREATE TABLE IF NOT EXISTS closure_events (id INTEGER PRIMARY KEY, k TEXT NOT NULL UNIQUE, day TEXT NOT NULL, kind TEXT NOT NULL, schools TEXT NOT NULL, named INTEGER NOT NULL DEFAULT 0, sentence TEXT NOT NULL, link TEXT NOT NULL, post INTEGER NOT NULL DEFAULT 0, seen INTEGER NOT NULL, made INTEGER NOT NULL, state TEXT NOT NULL DEFAULT 'live', recalled INTEGER NOT NULL DEFAULT 0, recalled_by TEXT NOT NULL DEFAULT '', families INTEGER NOT NULL DEFAULT 0)");
+    $db->exec("CREATE TABLE IF NOT EXISTS closure_seen (k TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL, hit TEXT NOT NULL DEFAULT '')");
+    $db->exec('CREATE TABLE IF NOT EXISTS closure_answers (event_id INTEGER NOT NULL REFERENCES closure_events(id) ON DELETE CASCADE, listing TEXT NOT NULL, answer TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (event_id, listing))');
+    $db->exec("CREATE TABLE IF NOT EXISTS closure_policy (listing TEXT PRIMARY KEY, closed TEXT NOT NULL DEFAULT '', early TEXT NOT NULL DEFAULT '', user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, updated INTEGER NOT NULL)");
+    $db->exec('CREATE TABLE IF NOT EXISTS closure_optins (user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, school TEXT NOT NULL, made INTEGER NOT NULL, PRIMARY KEY (user_id, school))');
+    $db->exec("CREATE TABLE IF NOT EXISTS closure_sent (event_id INTEGER NOT NULL REFERENCES closure_events(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, role TEXT NOT NULL, how TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL, fixed INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (event_id, user_id, role))");
     if (!$hadTally) {   // start the daily counts from what is already here
       $day = "strftime('%Y-%m-%d', created, 'unixepoch', '-4 hours')";
       $db->exec("INSERT OR IGNORE INTO tally (k, day, n) SELECT 'account', $day, COUNT(*) FROM users GROUP BY 2");
@@ -1187,8 +1200,10 @@ function profile_out(array $u): array {
   $h = home_id($u); $hh = household($u);
   $weeks = array();
   foreach (q('SELECT * FROM weeks WHERE user_id = ? ORDER BY id', array($h)) as $w) $weeks[] = week_out($w) + array('shares' => week_shares((int) $w['id'], $hh));
-  return array('school' => $u['school'], 'hood' => isset($u['hood']) ? (string) $u['hood'] : '', 'grades' => grade_list(isset($u['grades']) ? (string) $u['grades'] : ''), 'ages' => grade_list(isset($u['ages']) ? (string) $u['ages'] : ''), 'kids' => kids_list(home_user($u)), 'weeks' => $weeks, 'summer' => summer_out($h), 'daysoff' => daysoff_out($h), 'favorites' => passport_favs($h)) + (request_on() ? array('requests' => requests_out($u)) : array()) + marks_out((int) $u['id']);
+  return array('school' => $u['school'], 'hood' => isset($u['hood']) ? (string) $u['hood'] : '', 'grades' => grade_list(isset($u['grades']) ? (string) $u['grades'] : ''), 'ages' => grade_list(isset($u['ages']) ? (string) $u['ages'] : ''), 'kids' => kids_list(home_user($u)), 'weeks' => $weeks, 'summer' => summer_out($h), 'daysoff' => daysoff_out($h), 'favorites' => passport_favs($h)) + (request_on() ? array('requests' => requests_out($u)) : array()) + (closures_families_on() ? array('closures' => closures_mine((int) $u['id'])) : array()) + marks_out((int) $u['id']);
 }
+// The schools this account asked to be told about when they close (step P8).
+function closures_mine(int $uid): array { $out = array(); foreach (q('SELECT school FROM closure_optins WHERE user_id = ? ORDER BY school', array($uid)) as $r) $out[] = (string) $r['school']; return $out; }
 function kid_out(array $k, bool $mine): array {
   return array('id' => (int) $k['id'], 'name' => unseal($k['name']), 'now' => json_decode(unseal($k['now_json']), true), 'next' => json_decode(unseal($k['next_json']), true), 'mine' => $mine);
 }
@@ -1776,6 +1791,8 @@ function claim_out(array $c): array {
   $asked = premium_mode() !== 'off' ? row('SELECT plan, created FROM premium_asks WHERE claim_id = ?', array($c['id'])) : null;
   return array('fields' => $fields, 'listing' => $c['listing'], 'asked' => $asked ? array('plan' => $asked['plan'], 't' => (int) $asked['created']) : null, 'name' => isset($l[$c['listing']]) ? $l[$c['listing']]['n'] : 'A listing no longer on the site', 'status' => $c['status'], 'via' => isset($c['via']) ? (string) $c['via'] : '', 'gone' => !isset($l[$c['listing']]), 'edits' => $edits, 'readings' => $readings, 'readBack' => readback_on(),
     'photo' => $ph ? array('status' => $ph['status'], 'alt' => $ph['alt']) : null, 'photoLive' => $live ? (int) $live['id'] : 0, 'space' => space_of($c['listing']),
+    // its standing answers about school closings (step P8), for a program, while families' side is on
+    'closure' => $c['status'] === 'ok' && $c['listing'][0] === 'p' && closures_families_on() ? (closures_policy_of($c['listing']) ?: array('c' => '', 'e' => '', 't' => 0)) : null,
     'stats' => $c['status'] === 'ok' && isset($l[$c['listing']]) ? stats_of($c['listing']) : null,
     // "Families asking" (Phase 14): the open asks by school, and the answer given; null while asks are off
     'requests' => $c['status'] === 'ok' && isset($l[$c['listing']]) && request_on() && $c['listing'][0] === 'p' ? requests_for_listing($c['listing']) : null,
@@ -2622,6 +2639,292 @@ function requests_run(string $today, array $over = array()): array {
   }
   return $out;
 }
+// ---------- school closings and surprise early dismissals (step P8; docs/closures.md) ----------
+// The watch (closures_watch) reads the District's newest posts on each call of the site's ten-minute job (push_run,
+// which the mailbox script makes every ten minutes) while a window is open, and on a reading seen twice at least
+// confirmMinutes apart makes an event and pushes it to the owners with a way to take it back. With families' side on,
+// the event is public at once (the closings page, the strip on each school's page), every claimed program that serves
+// an affected school gets the roll call ("Are you open?", three signed links), and every account that asked to be
+// told about an affected school gets one email or notification. What it reads and how is src/server/closures.php.
+// Two switches, both off when built: "closures" lists "watch" (the watch runs and tells only the owners) and
+// "families" (everything above; it needs the watch, so it runs the watch too).
+/*CLOSURES*/
+function closures_cfg(): array {
+  global $CFG;
+  $c = isset($CFG['closures']) && is_array($CFG['closures']) ? $CFG['closures'] : array();
+  if (isset($GLOBALS['PAS_CLOSURES']) && is_string($GLOBALS['PAS_CLOSURES'])) { $t = $GLOBALS['PAS_CLOSURES']; $c['watch'] = $t !== 'off'; $c['families'] = $t === 'families'; }   // the tests only
+  return $c + array('watch' => false, 'families' => false, 'source' => '', 'page' => '', 'windows' => array(), 'confirm' => 5, 'schools' => array(), 'off' => array());
+}
+// The closings' clock: now, or under the tests' server the moment a test names (test_clock), so the tests hold on any
+// day of the year, a winter break included.
+function closures_now(): int { return isset($GLOBALS['PAS_CL_NOW']) && is_int($GLOBALS['PAS_CL_NOW']) ? $GLOBALS['PAS_CL_NOW'] : now(); }
+function closures_watch_on(): bool { $c = closures_cfg(); return !empty($c['watch']) || !empty($c['families']); }
+function closures_families_on(): bool { $c = closures_cfg(); return !empty($c['families']); }
+// A school an account can ask about: one on the site that goes by the District's calendar (a charter announces its own).
+function closures_school_ok(string $id): bool {
+  foreach (closures_cfg()['schools'] as $s) if (is_array($s) && (string) $s[0] === $id) return !empty($s[3]);
+  return false;
+}
+function closures_event_out(array $e): array {
+  return array('id' => (int) $e['id'], 'day' => (string) $e['day'], 'kind' => (string) $e['kind'], 'schools' => json_decode((string) $e['schools'], true) ?: array(), 'named' => (int) $e['named'],
+    'sentence' => (string) $e['sentence'], 'link' => (string) $e['link'], 'at' => (int) $e['seen'], 'words' => cl_kind_words((string) $e['kind']));
+}
+// Events still to come or today, live (not taken back), oldest first.
+function closures_live(string $today): array { return q("SELECT * FROM closure_events WHERE state = 'live' AND day >= ? ORDER BY day, id", array($today))->fetchAll(); }
+// A program's standing answers as its manager set them, while someone holds the claim.
+function closures_policy_of(string $key): ?array {
+  $r = row("SELECT p.closed, p.early, p.updated FROM closure_policy p WHERE p.listing = ? AND EXISTS (SELECT 1 FROM claims c WHERE c.listing = p.listing AND c.status = 'ok')", array($key));
+  return $r ? array('c' => (string) $r['closed'], 'e' => (string) $r['early'], 't' => (int) $r['updated']) : null;
+}
+// The claimed programs that serve any school an event covers (onsite, pickup or nearby, as the listing names them).
+function closures_programs(array $ids): array {
+  $cf = closures_cfg(); $out = array(); $l = listings();
+  foreach (q("SELECT DISTINCT listing FROM claims WHERE status = 'ok' AND listing LIKE 'p:%' ORDER BY listing") as $r) {
+    $k = (string) $r['listing'];
+    $served = isset($l[$k]['f']['schools']) && is_array($l[$k]['f']['schools']) ? array_keys($l[$k]['f']['schools']) : array();
+    foreach ($served as $sid) if (cl_covers($ids, (string) $sid, $cf['schools'])) { $out[] = $k; break; }
+  }
+  return $out;
+}
+// A roll-call link: the event, the listing and when it runs out (the day after the event), signed.
+function closures_token(int $eid, string $listing, int $exp): string { return $eid . '.' . $exp . '.' . substr(hash_hmac('sha256', 'cl|' . $eid . '|' . $listing . '|' . $exp, secret()), 0, 40); }
+function closures_check(string $t, string $listing, int $clock = 0): array {
+  if (!preg_match('/^([0-9]{1,9})\.([0-9]{9,11})\.([0-9a-f]{40})$/', $t, $m) || !preg_match('~^p:[a-z0-9-]{1,80}$~', $listing)) return array(null, 'That link isn’t one the site made.');
+  if (!hash_equals(closures_token((int) $m[1], $listing, (int) $m[2]), $t)) return array(null, 'That link isn’t one the site made.');
+  $e = row('SELECT * FROM closure_events WHERE id = ?', array((int) $m[1]));
+  if (!$e) return array(null, 'That link isn’t one the site made.');
+  if ((int) $m[2] < ($clock ?: closures_now())) return array(null, 'That link has run out: the day it asked about is over.');
+  if ($e['state'] !== 'live') return array(null, 'We took that alert back: it was a mistake, so there’s nothing to answer.');
+  return array($e, '');
+}
+// How an account is told: by notification only when it chose that and has a device, otherwise by email (and by
+// notification as well when it has a device). An account that stopped every email gets the notification only.
+function closures_how(int $uid, bool $pushOnly): array {
+  $devices = (int) val('SELECT COUNT(*) FROM push_subs WHERE user_id = ?', array($uid));
+  $stoppedAll = (bool) row('SELECT 1 AS x FROM stops WHERE h = ?', array(stop_hash(stop_code($uid), '*')));
+  return array('push' => $devices > 0, 'mail' => !($pushOnly && $devices > 0) && !$stoppedAll);
+}
+// A reading seen twice becomes an event. One the District reworded (the same day, the same kind of change, the same
+// schools) keeps its first alert and takes the newest words.
+function closures_publish(array $hit, int $first, int $now): array {
+  $cf = closures_cfg();
+  $sorted = $hit['schools']; sort($sorted);
+  foreach (q("SELECT * FROM closure_events WHERE state = 'live' AND day = ?", array($hit['day']))->fetchAll() as $e) {
+    $had = json_decode((string) $e['schools'], true) ?: array(); sort($had);
+    if (cl_family((string) $e['kind']) === cl_family($hit['kind']) && $had === $sorted) {
+      q('UPDATE closure_events SET sentence = ?, link = ?, post = ?, kind = ? WHERE id = ?', array($hit['title'], $hit['link'], (int) $hit['post'], $hit['kind'], (int) $e['id']));
+      return array('state' => 'reworded', 'id' => (int) $e['id']);
+    }
+  }
+  q('INSERT OR IGNORE INTO closure_events (k, day, kind, schools, named, sentence, link, post, seen, made, families) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    array($hit['k'], $hit['day'], $hit['kind'], json_encode($hit['schools']), (int) $hit['named'], $hit['title'], $hit['link'], (int) $hit['post'], $first, $now, closures_families_on() ? 1 : 0));
+  $id = (int) val('SELECT id FROM closure_events WHERE k = ?', array($hit['k']));
+  bump('closure_event');
+  $where = cl_school_words($hit['schools'], $cf['schools']);
+  $who = '';
+  if (closures_families_on()) {
+    $parents = 0; foreach (q('SELECT DISTINCT user_id, school FROM closure_optins')->fetchAll() as $o) if (cl_covers($hit['schools'], (string) $o['school'], $cf['schools'])) $parents++;
+    $who = ' Alerts go to ' . $parents . ' ' . ($parents === 1 ? 'family' : 'families') . (cl_rolls($hit['kind']) ? ' and the roll call to ' . count(closures_programs($hit['schools'])) . ' claimed programs' : '') . ' now.';
+  } else $who = ' Nothing goes to families: their switch is off.';
+  owner_push(cl_kind_words($hit['kind']) . ' ' . cl_day_words($hit['day'], cl_day_ny($now)) . ', ' . ($hit['schools'] === array('*') ? 'District-wide' : $where),
+    '“' . $hit['title'] . '”' . $who . ' Tap to see it or take it back.', $GLOBALS['CFG']['siteUrl'] . '/edit/closures/?e=' . $id, 'closure-' . $id);
+  return array('state' => 'made', 'id' => $id);
+}
+// One look: read the District while a window is open (at most every four minutes, whoever asks), make events from
+// readings seen twice, tell the owners once about a page it can't read or a post it can't place, then send what is
+// due. $now and $force are for the tests and the owner's dry run.
+function closures_watch(bool $force = false, int $now = 0): array {
+  if (!closures_watch_on()) return array('state' => 'off');
+  $cf = closures_cfg();
+  $now = $now ?: closures_now();
+  $out = array('state' => 'closed');
+  if ($force || cl_in_window($cf['windows'], $now)) {
+    if (!$force && (int) meta_get('closures_read') > $now - 240) $out = array('state' => 'waiting');
+    else {
+      meta_set('closures_read', (string) $now);
+      $r = cl_read($cf, $now);
+      $out = array('state' => $r['state'], 'looked' => $r['looked'], 'hits' => count($r['hits']), 'unplaced' => count($r['unplaced']), 'made' => 0);
+      $short = function ($xs) { return array_map(function ($x) { return array('title' => $x['title'], 'link' => $x['link'], 'day' => isset($x['day']) ? $x['day'] : '', 'why' => isset($x['why']) ? $x['why'] : ''); }, array_slice($xs, 0, 6)); };
+      meta_set('closures_last', (string) json_encode(array('at' => $now, 'state' => $r['state'], 'why' => $r['why'], 'looked' => $r['looked'], 'hits' => $short($r['hits']), 'unplaced' => $short($r['unplaced']), 'other' => $short($r['other'])), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+      $site = $GLOBALS['CFG']['siteUrl'] . '/edit/closures/';
+      // A page it can't read: one notification for the whole stretch, and another once it can read again.
+      if ($r['state'] === 'blind') {
+        if (meta_get('closures_blind') === '') { meta_set('closures_blind', (string) $now); owner_push('The closings watch can’t read the District’s site', 'It answered, but not in the shape the watch reads (' . $r['why'] . '). No alert goes out until it can. Tap for what it saw.', $site, 'closures-blind'); }
+        return $out + array('sent' => closures_send(time() + 15, $now));
+      }
+      if ($r['state'] === 'down') {
+        if (meta_get('closures_down') === '') meta_set('closures_down', (string) $now);
+        elseif ((int) meta_get('closures_down') < $now - 3 * 3600 && meta_get('closures_down_told') !== meta_get('closures_down')) { meta_set('closures_down_told', meta_get('closures_down')); owner_push('The District’s site hasn’t answered for three hours', 'The closings watch keeps trying every ten minutes. Nothing is wrong on this site.', $site, 'closures-down'); }
+        return $out + array('sent' => closures_send(time() + 15, $now));
+      }
+      if (meta_get('closures_blind') !== '') { meta_set('closures_blind', ''); owner_push('The closings watch can read the District’s site again', 'It’s back to watching. Nothing was missed that it could have read.', $site, 'closures-blind'); }
+      meta_set('closures_down', '');
+      // A post that looks like a closing but can't be placed: the owner is told once for each version of it.
+      foreach ($r['unplaced'] as $u) {
+        $k = 'u:' . $u['post'] . ':' . $u['mod'];
+        if (row('SELECT 1 AS x FROM closure_seen WHERE k = ?', array($k))) continue;
+        q('INSERT OR IGNORE INTO closure_seen (k, first, last, hit) VALUES (?, ?, ?, ?)', array($k, $now, $now, ''));
+        owner_push('A District post the closings watch couldn’t place', '“' . $u['title'] . '” looks like ' . strtolower(cl_kind_words($u['kind'])) . ', but ' . $u['why'] . ', so nothing went out. Tap to see it.', $site, 'closures-unplaced');
+      }
+      foreach ($r['hits'] as $h) {
+        $seen = row('SELECT first FROM closure_seen WHERE k = ?', array($h['k']));
+        if (!$seen) { q('INSERT OR IGNORE INTO closure_seen (k, first, last, hit) VALUES (?, ?, ?, ?)', array($h['k'], $now, $now, json_encode($h))); continue; }
+        q('UPDATE closure_seen SET last = ? WHERE k = ?', array($now, $h['k']));
+        if ((int) $seen['first'] > $now - max(1, (int) $cf['confirm']) * 60) continue;   // the second read must be at least that long after the first
+        if (row('SELECT 1 AS x FROM closure_events WHERE k = ?', array($h['k']))) continue;
+        $p = closures_publish($h, (int) $seen['first'], $now);
+        if ($p['state'] === 'made') $out['made']++;
+      }
+      // A live event whose post now says something else (the District changed its mind): the owner is told once.
+      foreach (closures_live(cl_day_ny($now)) as $e) {
+        $pid = (int) $e['post'];
+        if (!$pid || !isset($r['titles'][$pid]) || $r['titles'][$pid] === (string) $e['sentence']) continue;
+        $t = $r['titles'][$pid];
+        if (cl_kind($t) !== '' && !cl_negated($t) && cl_family(cl_kind($t)) === cl_family((string) $e['kind'])) continue;   // reworded, same news: the next reading takes it
+        if (meta_get('closures_changed_' . $e['id']) === sha1($t)) continue;
+        meta_set('closures_changed_' . $e['id'], sha1($t));
+        owner_push('The District changed a post the site alerted families about', 'It now reads “' . $t . '”. If the alert is wrong now, take it back. Tap to see both.', $site . '?e=' . (int) $e['id'], 'closure-' . (int) $e['id']);
+      }
+      q('DELETE FROM closure_seen WHERE last < ?', array($now - 3 * 86400));
+    }
+  }
+  return $out + array('sent' => closures_send(time() + 15, $now));
+}
+// Everything due, for at most until $deadline (a request's share; the rest goes with the next call): the parents who
+// asked, the roll call, and corrections for an event taken back. Each person is written down before they are told,
+// so two calls at once never tell anyone twice; a message nobody received is crossed off again, to be tried next time.
+function closures_send(int $deadline, int $now): array {
+  $n = array('parents' => 0, 'programs' => 0, 'fixes' => 0);
+  if (!closures_families_on()) return $n;
+  $cf = closures_cfg(); $today = cl_day_ny($now);
+  $claim = function (int $eid, int $uid, string $role) use ($now) { return q('INSERT OR IGNORE INTO closure_sent (event_id, user_id, role, at) VALUES (?, ?, ?, ?)', array($eid, $uid, $role, $now))->rowCount() === 1; };
+  // what reached them; 'none' when they have no way to be told (every email stopped, no device), so they aren't tried
+  // again; a send that failed is crossed off, to be tried with the next call
+  $done = function (int $eid, int $uid, string $role, array $how, bool $tried) { if ($how || !$tried) q('UPDATE closure_sent SET how = ? WHERE event_id = ? AND user_id = ? AND role = ?', array($how ? implode(',', $how) : 'none', $eid, $uid, $role)); else q('DELETE FROM closure_sent WHERE event_id = ? AND user_id = ? AND role = ?', array($eid, $uid, $role)); };
+  foreach (closures_live($today) as $e) {
+    if (!(int) $e['families']) continue;   // made while families' side was off: never sent later
+    $ev = closures_event_out($e);
+    // the parents who asked about a school it covers, each once
+    $want = array();
+    foreach (q("SELECT o.user_id, o.school, u.email, u.first, u.push_only FROM closure_optins o JOIN users u ON u.id = o.user_id WHERE NOT EXISTS (SELECT 1 FROM closure_sent s WHERE s.event_id = ? AND s.user_id = o.user_id AND s.role = 'parent') ORDER BY o.user_id, o.school", array($ev['id']))->fetchAll() as $o)
+      if (!isset($want[(int) $o['user_id']]) && cl_covers($ev['schools'], (string) $o['school'], $cf['schools'])) $want[(int) $o['user_id']] = $o;
+    foreach ($want as $uid => $o) {
+      if (time() > $deadline) return $n;
+      if (!$claim($ev['id'], $uid, 'parent')) continue;
+      $how = array(); $by = closures_how($uid, (bool) $o['push_only']);
+      $school = school_names(); $sname = isset($school[$o['school']]) ? $school[$o['school']] : 'your school';
+      if ($by['mail'] && closures_mail_parent($o, $ev, (string) $o['school'], $sname, $today)) $how[] = 'mail';
+      if ($by['push'] && push_to_user($uid, array('title' => mb_substr(cl_kind_words($ev['kind']) . ' ' . cl_day_words($ev['day'], $today) . ': ' . $sname, 0, 90, 'UTF-8'), 'body' => mb_substr('“' . $ev['sentence'] . '” Tap to see which programs say they’re open.', 0, 300, 'UTF-8'), 'url' => $GLOBALS['CFG']['siteUrl'] . '/closures/?s=' . rawurlencode((string) $o['school']), 'tag' => 'closure-' . $ev['id']), 12 * 3600)) $how[] = 'push';
+      $done($ev['id'], $uid, 'parent', $how, $by['mail'] || $by['push']);
+      if ($how) $n['parents']++;
+    }
+    // the roll call: each manager of a claimed program that serves a school it covers, once, with a set of links for
+    // each such program they hold
+    if (cl_rolls($ev['kind'])) {
+      $keys = closures_programs($ev['schools']);
+      if ($keys) foreach (mgr_holders() as $uid => $h) {
+        $mine = array_values(array_intersect(array_keys($h['keys']), $keys));
+        if (!$mine) continue;
+        if (row("SELECT 1 AS x FROM closure_sent WHERE event_id = ? AND user_id = ? AND role = 'manager'", array($ev['id'], $uid))) continue;
+        if (time() > $deadline) return $n;
+        if (!$claim($ev['id'], $uid, 'manager')) continue;
+        $how = array(); $pushOnly = (bool) val('SELECT push_only FROM users WHERE id = ?', array($uid)); $by = closures_how($uid, $pushOnly);
+        $exp = strtotime(cl_iso_add($ev['day'], 1) . ' 12:00:00 UTC');
+        if ($by['mail'] && closures_mail_roll($uid, $h, $ev, $mine, $exp, $today)) $how[] = 'mail';
+        if ($by['push'] && push_to_user($uid, array('title' => mb_substr(cl_kind_words($ev['kind']) . ' ' . cl_day_words($ev['day'], $today) . '. Are you open?', 0, 90, 'UTF-8'), 'body' => 'Tap to tell families: ' . strtolower(implode(', ', cl_answers($ev['kind']))) . '.',
+          'url' => $GLOBALS['CFG']['siteUrl'] . '/closures/answer/?t=' . closures_token($ev['id'], $mine[0], $exp) . '&l=' . rawurlencode($mine[0]), 'tag' => 'closure-roll-' . $ev['id']), 12 * 3600)) $how[] = 'push';
+        $done($ev['id'], $uid, 'manager', $how, $by['mail'] || $by['push']);
+        if ($how) $n['programs']++;
+      }
+    }
+  }
+  // corrections: everyone an event taken back reached, once each
+  foreach (q("SELECT s.event_id, s.user_id, s.role, s.at, u.email, u.first, u.push_only FROM closure_sent s JOIN closure_events e ON e.id = s.event_id JOIN users u ON u.id = s.user_id WHERE e.state = 'recalled' AND s.fixed = 0 AND s.how NOT IN ('', 'none') ORDER BY s.event_id, s.user_id LIMIT 400")->fetchAll() as $s) {
+    if (time() > $deadline) return $n;
+    if (q('UPDATE closure_sent SET fixed = 1 WHERE event_id = ? AND user_id = ? AND role = ? AND fixed = 0', array((int) $s['event_id'], (int) $s['user_id'], $s['role']))->rowCount() !== 1) continue;
+    $ev = closures_event_out(row('SELECT * FROM closure_events WHERE id = ?', array((int) $s['event_id'])));
+    $by = closures_how((int) $s['user_id'], (bool) $s['push_only']);
+    if ($by['mail']) closures_mail_fix($s, $ev, (int) $s['at'], $today);
+    if ($by['push']) push_to_user((int) $s['user_id'], array('title' => 'Correction: ignore our earlier alert', 'body' => 'The alert about ' . cl_day_words($ev['day'], $today) . ' was a mistake. Go by what the District and your school say.', 'url' => $GLOBALS['CFG']['siteUrl'] . '/closures/', 'tag' => 'closure-' . $ev['id']), 12 * 3600);
+    $n['fixes']++;
+  }
+  return $n;
+}
+// What each kind of change is called in the emails (the pages and notifications use cl_kind_words()).
+/*EMAIL School closings: what each kind of change is called in the emails below*/
+function closures_words(string $kind): string {
+  $words = array('closed' => __T("Schools closed"), 'remote' => __T("School buildings closed, classes online"), 'delay' => __T("Schools open late"), 'early' => __T("Early dismissal"));
+  return isset($words[$kind]) && $words[$kind] !== '' ? $words[$kind] : cl_kind_words($kind);
+}
+// The alert to a parent who asked about a school.
+/*EMAIL School closings: the alert to a family that asked for it*/
+function closures_mail_parent(array $u, array $ev, string $school, string $sname, string $today): bool {
+  global $CFG;
+  $v = array('school' => $sname, 'what' => closures_words($ev['kind']), 'day' => cl_day_words($ev['day'], $today), 'time' => cl_time_words((int) $ev['at']), 'sentence' => $ev['sentence'], 'site' => $CFG['siteName']);
+  $subject = t(__T("{what} {day}: {school}"), $v);
+  $lines = array(t(__T("The School District of Philadelphia posted this on its website at {time}:"), $v), '“' . $ev['sentence'] . '”',
+    $ev['kind'] === 'delay' ? t(__T("Programs’ afternoons usually stay as they are on a late opening. Check with yours if it runs before school."), $v) : t(__T("See which programs that serve {school} have told us they’re open, and what each usually does:"), $v),
+    t(__T("Check the District’s own page before you count on anything. It has the latest."), $v));
+  $url = $CFG['siteUrl'] . '/closures/?s=' . rawurlencode($school);
+  $button = t(__T("See who’s open"), $v);
+  $why = t(__T("You get this because you asked {site} to tell you when {school} closes, opens late or dismisses early. To stop, untick it on your account page."), $v);
+  $text = implode("\n\n", array_filter($lines)) . "\n\n" . $button . ': ' . $url . "\n\n" . $ev['link'] . "\n\n" . $why . ' ' . $CFG['siteUrl'] . '/account/#emails';
+  $html = paras($lines) . '<p style="margin:12px 0 0"><a href="' . htmlspecialchars($ev['link'], ENT_QUOTES, 'UTF-8') . '" style="color:#0B2140">' . htmlspecialchars($ev['link'], ENT_QUOTES, 'UTF-8') . '</a></p>';
+  return send_mail((string) $u['email'], $subject, $text, email_html(t(__T("{what} {day}"), $v), $html, $button, $url, $why, ' <a href="' . htmlspecialchars($CFG['siteUrl'] . '/account/#emails', ENT_QUOTES, 'UTF-8') . '" style="color:#4D607A">' . htmlspecialchars(t(__T("Your account page"), $v), ENT_QUOTES, 'UTF-8') . '</a>'));
+}
+// The roll call: one email to a manager, with three signed links for each program they hold that serves an affected school.
+/*EMAIL School closings: the roll call to the people who run a program*/
+function closures_mail_roll(int $uid, array $h, array $ev, array $keys, int $exp, string $today): bool {
+  global $CFG;
+  $v = array('what' => closures_words($ev['kind']), 'day' => cl_day_words($ev['day'], $today), 'time' => cl_time_words((int) $ev['at']), 'site' => $CFG['siteName'], 'listing' => listing_plain($keys[0]));
+  $subject = count($keys) === 1 ? t(__T("{what} {day}. Is {listing} open?"), $v) : t(__T("{what} {day}. Are your programs open?"), $v);
+  $text = array(t(__T("The School District of Philadelphia posted this on its website at {time}:"), $v), '“' . $ev['sentence'] . '”',
+    t(__T("Families are checking which programs are open. Tap your answer and it shows on your listing and on our closings page straight away. Each link works once."), $v));
+  $html = paras($text);
+  $plain = implode("\n\n", $text);
+  foreach ($keys as $k) {
+    $pol = closures_policy_of($k);
+    $usual = $pol && $pol[$ev['kind'] === 'early' ? 'e' : 'c'] !== '' ? (cl_early_words() + cl_policy_words())[$pol[$ev['kind'] === 'early' ? 'e' : 'c']] : '';
+    $v['listing'] = listing_plain($k); $v['usual'] = $usual;
+    $links = array();
+    foreach (cl_answers($ev['kind']) as $a => $label) $links[] = array($label, $CFG['siteUrl'] . '/closures/answer/?t=' . closures_token($ev['id'], $k, $exp) . '&l=' . rawurlencode($k) . '&a=' . $a);
+    $until = $usual !== '' ? t(__T("Until you answer, families see your usual answer: {usual}."), $v) : t(__T("Until you answer, families see that you haven’t said."), $v);
+    $plain .= "\n\n" . $v['listing'] . ':' . "\n" . implode("\n", array_map(function ($x) { return $x[0] . ': ' . $x[1]; }, $links)) . "\n" . $until;
+    $html .= '<p style="margin:18px 0 6px;font-weight:bold">' . htmlspecialchars($v['listing'], ENT_QUOTES, 'UTF-8') . '</p><p style="margin:0 0 8px">'
+      . implode(' ', array_map(function ($x) { return '<a href="' . htmlspecialchars($x[1], ENT_QUOTES, 'UTF-8') . '" style="display:inline-block;margin:0 6px 6px 0;background:#0B2140;color:#FFFFFF;text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:bold">' . htmlspecialchars($x[0], ENT_QUOTES, 'UTF-8') . '</a>'; }, $links))
+      . '</p><p style="margin:0;font-size:14px;color:#4D607A">' . htmlspecialchars($until, ENT_QUOTES, 'UTF-8') . '</p>';
+  }
+  $more = t(__T("Check the District’s own page for the latest: {link}"), $v + array('link' => $ev['link']));
+  $plain .= "\n\n" . $more; $html .= paras(array($more), 'margin:18px 0 0');
+  return mgr_send($uid, (string) $h['email'], $subject, $plain, $html, t(__T("Set your usual answer"), $v), $CFG['siteUrl'] . '/managers/');
+}
+// The correction, to everyone an event that was taken back reached.
+/*EMAIL School closings: the correction when an alert is taken back*/
+function closures_mail_fix(array $u, array $ev, int $at, string $today): bool {
+  global $CFG;
+  $v = array('time' => cl_time_words($at), 'sentence' => $ev['sentence'], 'day' => cl_day_words($ev['day'], $today), 'site' => $CFG['siteName']);
+  $subject = t(__T("Correction: ignore our alert about {day}"), $v);
+  $lines = array(t(__T("At {time} we sent you an alert about {day}. It was a mistake, and we’ve taken it back."), $v),
+    t(__T("Go by what the District and your school say. Their pages have the latest."), $v), t(__T("Sorry for the scare."), $v));
+  $why = t(__T("You get this because {site} sent you an alert it shouldn’t have."), $v);
+  return send_mail((string) $u['email'], $subject, implode("\n\n", $lines) . "\n\n" . $ev['link'] . "\n\n" . $why, email_html($subject, paras($lines), t(__T("The District’s page"), $v), $ev['link'], $why));
+}
+// What the public pages read: the events today and ahead, each program's answer to them, and the standing answers
+// managers set. Nothing about who.
+function closures_out(): array {
+  $today = cl_day_ny(closures_now());
+  $events = array(); $answers = array();
+  foreach (closures_live($today) as $e) {
+    if (!(int) $e['families']) continue;
+    $ev = closures_event_out($e); $events[] = $ev;
+    $a = array(); foreach (q('SELECT listing, answer, at FROM closure_answers WHERE event_id = ?', array($ev['id'])) as $r) $a[$r['listing']] = array($r['answer'], (int) $r['at']);
+    $answers[(string) $ev['id']] = (object) $a;
+  }
+  $policy = array();
+  foreach (q("SELECT p.listing, p.closed, p.early, p.updated FROM closure_policy p WHERE EXISTS (SELECT 1 FROM claims c WHERE c.listing = p.listing AND c.status = 'ok')") as $r) $policy[$r['listing']] = array((string) $r['closed'], (string) $r['early'], (int) $r['updated']);
+  return array('today' => $today, 'events' => $events, 'answers' => (object) $answers, 'policy' => (object) $policy);
+}
+
 // ---------- emails to the people who run a listing ----------
 // Three kinds, each to every account that holds a standing claim and hasn't turned them off (users.mgr_mail):
 //   the listing's numbers, once a month; a note when a review of the listing is published; and, at most once a week,
@@ -4297,6 +4600,11 @@ function year_end(): int {
 if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') {
   $tm = isset($in['test_more']) && is_string($in['test_more']) ? $in['test_more'] : (isset($_GET['test_more']) && is_string($_GET['test_more']) ? $_GET['test_more'] : (isset($_SERVER['HTTP_X_PAS_TEST_MORE']) ? (string) $_SERVER['HTTP_X_PAS_TEST_MORE'] : ''));
   if ($tm === 'on' || $tm === 'off') $GLOBALS['PAS_MORE'] = $tm === 'on';
+  // school closings (step P8): off, the watch alone, or families' side too, for one request
+  $tc = isset($in['test_closures']) && is_string($in['test_closures']) ? $in['test_closures'] : (isset($_GET['test_closures']) && is_string($_GET['test_closures']) ? $_GET['test_closures'] : (isset($_SERVER['HTTP_X_PAS_TEST_CLOSURES']) ? (string) $_SERVER['HTTP_X_PAS_TEST_CLOSURES'] : ''));
+  if (in_array($tc, array('off', 'watch', 'families'), true)) $GLOBALS['PAS_CLOSURES'] = $tc;
+  $tk = isset($in['test_clock']) && is_int($in['test_clock']) ? $in['test_clock'] : (isset($_GET['test_clock']) && ctype_digit((string) $_GET['test_clock']) ? (int) $_GET['test_clock'] : (isset($_SERVER['HTTP_X_PAS_TEST_CLOCK']) && ctype_digit((string) $_SERVER['HTTP_X_PAS_TEST_CLOCK']) ? (int) $_SERVER['HTTP_X_PAS_TEST_CLOCK'] : 0));
+  if ($tk > 0) $GLOBALS['PAS_CL_NOW'] = $tk;
 }
 
 tidy();
@@ -4867,7 +5175,10 @@ switch ($method . ' ' . $action) {
       $prem[] = $k;
       $of = extra_live($k, 'offer'); if ($of) $offers[$k] = $of['body'];
     }
-    out(array('ok' => true, 'claimed' => $keys, 'photos' => (object) $photos, 'space' => (object) $space, 'premium' => $prem, 'offers' => (object) $offers));
+    // a program's standing answers about school closings, as its manager set them (step P8), while families' side is on
+    $closure = array();
+    if (closures_families_on()) foreach ($keys as $k) { $cp = closures_policy_of($k); if ($cp) $closure[$k] = $cp; }
+    out(array('ok' => true, 'claimed' => $keys, 'photos' => (object) $photos, 'space' => (object) $space, 'premium' => $prem, 'offers' => (object) $offers, 'closure' => (object) $closure));
   }
 
   // The approved photo for a listing. Public: it is what the listing page shows.
@@ -4991,6 +5302,7 @@ switch ($method . ' ' . $action) {
       'publish' => $test && empty($in['watch_go']) ? array('state' => 'test') : publish_watch($test),
       'code' => $test && empty($in['code_go']) ? array('state' => 'test') : code_watch(),   // step W1
       'review' => $test && empty($in['review_go']) ? array('state' => 'test') : code_review_run($test && !empty($in['review_force'])),   // step W2
+      'closures' => $test && empty($in['closures_go']) ? array('state' => 'test') : closures_watch(),   // step P8
       'offsite' => offsite_run($test && !empty($in['offsite_force'])));
     if (!$dry && !$open) out(array('ok' => true, 'ran' => false, 'why' => 'outside the morning', 'told' => $told) + $off);
     if (!$dry) {
@@ -5626,6 +5938,92 @@ switch ($method . ' ' . $action) {
       bump('space_set');
     }
     out(array('ok' => true, 'claims' => my_claims($u['id'])));
+  }
+
+  // ----- school closings (step P8; docs/closures.md) -----
+  // What the closings page, each school's strip and each program's page read: the closings today and ahead, each
+  // program's answer to them, and the standing answers managers set. Public, and nothing about who.
+  case 'GET closures': {
+    if (!closures_families_on()) out(array('ok' => true, 'on' => false));
+    header('Cache-Control: public, max-age=60');
+    out(array('ok' => true, 'on' => true) + closures_out());
+  }
+  // The watch's call: anyone may make it (the mailbox script does, every ten minutes, through push_run too), because it
+  // only does what the watch would do anyway, at most every four minutes, and sends only what is due. Counts back.
+  case 'POST closures_watch': {
+    $test = (string) getenv('PAS_TEST_PUSH') !== '';
+    if (!$test && too_many('clwatch:' . who(), 30, 3600)) out(array('ok' => true, 'state' => 'asked too often'));
+    if (!$test) note('clwatch:' . who());
+    if (!empty($in['send'])) out(array('ok' => true, 'state' => 'sent', 'sent' => closures_send(time() + 15, closures_now())));
+    out(array('ok' => true) + closures_watch($test && !empty($in['force'])));
+  }
+  // A program's standing answers, from its manager: what it does when schools close, and on an early dismissal. Fixed
+  // choices, so they show on the listing at once, as "Is there space?" does; '' takes one down.
+  case 'POST closure_policy': {
+    $u = need_user();
+    if (!closures_families_on()) fail('off', 'School closings aren’t on the site yet.', 403);
+    $key = str($in, 'listing', 90);
+    if (!row("SELECT id FROM claims WHERE user_id = ? AND listing = ? AND status = 'ok'", array($u['id'], $key)) || $key[0] !== 'p') fail('claim', 'You can set this once your claim on this program stands.', 403);
+    $c = str($in, 'closed', 10); $e = str($in, 'early', 10);
+    if ($c !== '' && !isset(cl_policy_words()[$c])) fail('closed', 'Pick one of the answers for when schools close.');
+    if ($e !== '' && !isset(cl_early_words()[$e])) fail('early', 'Pick one of the answers for early-dismissal days.');
+    if (too_many('clpol:' . $u['id'], 20, 86400)) fail('slow', 'That’s a lot of changes for one day. Try again tomorrow.', 429);
+    note('clpol:' . $u['id']);
+    if ($c === '' && $e === '') q('DELETE FROM closure_policy WHERE listing = ?', array($key));
+    else q('INSERT INTO closure_policy (listing, closed, early, user_id, updated) VALUES (?, ?, ?, ?, ?) ON CONFLICT(listing) DO UPDATE SET closed = excluded.closed, early = excluded.early, user_id = excluded.user_id, updated = excluded.updated', array($key, $c, $e, $u['id'], closures_now()));
+    bump('closure_policy');
+    out(array('ok' => true, 'claims' => my_claims($u['id'])));
+  }
+  // A roll-call link, opened: the question and the three answers, so the page can ask once more (opening the link
+  // changes nothing by itself: mail scanners open links).
+  case 'GET closure_answer': {
+    $key = isset($_GET['l']) && is_string($_GET['l']) ? substr($_GET['l'], 0, 90) : '';
+    list($e, $why) = closures_check(isset($_GET['t']) && is_string($_GET['t']) ? $_GET['t'] : '', $key, closures_now());
+    if (!$e) fail('link', $why, 404);
+    $had = row('SELECT answer, at FROM closure_answers WHERE event_id = ? AND listing = ?', array((int) $e['id'], $key));
+    $ev = closures_event_out($e); $today = cl_day_ny(closures_now());
+    $choices = array(); foreach (cl_answers($ev['kind']) as $a => $w) $choices[] = array($a, $w);
+    out(array('ok' => true, 'listing' => listing_plain($key), 'what' => cl_kind_words($ev['kind']) . ' ' . cl_day_words($ev['day'], $today), 'sentence' => $ev['sentence'], 'link' => $ev['link'], 'choices' => $choices,
+      'said' => $had ? array(cl_answers($ev['kind'])[$had['answer']] ?? $had['answer'], (int) $had['at']) : null));
+  }
+  // The answer. Each listing answers each event once: the first answer stands, and shows at once with its time.
+  case 'POST closure_answer': {
+    $key = str($in, 'listing', 90);
+    list($e, $why) = closures_check(str($in, 't', 80), $key, closures_now());
+    if (!$e) fail('link', $why, 404);
+    $a = str($in, 'answer', 10);
+    $choices = cl_answers((string) $e['kind']);
+    if (!isset($choices[$a])) fail('answer', 'Pick one of the three answers.');
+    if (too_many('clans:' . who(), 60, 3600)) fail('slow', 'That’s a lot of answers. Try again in a while.', 429);
+    note('clans:' . who());
+    $had = row('SELECT answer, at FROM closure_answers WHERE event_id = ? AND listing = ?', array((int) $e['id'], $key));
+    if ($had) fail('done', 'This was answered already: ' . (isset($choices[$had['answer']]) ? $choices[$had['answer']] : $had['answer']) . ', at ' . cl_time_words((int) $had['at']) . '. To change it, write to us.', 409);
+    q('INSERT OR IGNORE INTO closure_answers (event_id, listing, answer, at) VALUES (?, ?, ?, ?)', array((int) $e['id'], $key, $a, closures_now()));
+    bump('closure_answer');
+    out(array('ok' => true, 'said' => array($choices[$a], closures_now())));
+  }
+  // An account asks to be told when a school closes, opens late or dismisses early (or stops). Only a school that goes
+  // by the District's calendar: a charter announces its own closings.
+  case 'POST closure_optin': {
+    $u = need_user();
+    if (!closures_families_on()) fail('off', 'School closings aren’t on the site yet.', 403);
+    $sid = str($in, 'school', 80);
+    if (!closures_school_ok($sid)) fail('school', 'We can tell you about the schools that go by the District’s calendar. Charter schools announce their own closings: check with the school.');
+    if (too_many('clopt:' . $u['id'], 30, 86400)) fail('slow', 'That’s a lot of changes for one day. Try again tomorrow.', 429);
+    note('clopt:' . $u['id']);
+    if (!empty($in['on'])) { q('INSERT OR IGNORE INTO closure_optins (user_id, school, made) VALUES (?, ?, ?)', array($u['id'], $sid, now())); stop_mark($u['id'], '*', false); bump('closure_optin'); }
+    else q('DELETE FROM closure_optins WHERE user_id = ? AND school = ?', array($u['id'], $sid));
+    out(array('ok' => true, 'closures' => closures_mine((int) $u['id'])));
+  }
+  // "Send me a test": one sample closing notification to this account's own devices only (the owner's dry run on
+  // /edit/closures/ uses it), so a phone can be seen to take one.
+  case 'POST closure_test': {
+    $u = need_user();
+    if (too_many('cltest:' . $u['id'], 6, 3600)) fail('slow', 'That’s a lot of tests. Wait a while and try again.', 429);
+    note('cltest:' . $u['id']);
+    $n = push_to_user($u['id'], array('title' => 'Test: Schools closed tomorrow', 'body' => 'This is a test from the closings watch. A real one quotes the District and opens the closings page.', 'url' => $CFG['siteUrl'] . '/closures/', 'tag' => 'closure-test'), 600);
+    if (!$n) fail('none', 'The test couldn’t be delivered to any of your devices. Turn notifications on for this device on your account page first.', 502);
+    out(array('ok' => true, 'sent' => $n));
   }
 
   // A director proposes a change to a listing they have claimed. Nothing on the site changes: the owner reads it.

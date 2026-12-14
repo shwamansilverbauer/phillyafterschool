@@ -1,0 +1,451 @@
+{
+  "run": "camps-2026-12-14",
+  "items": [
+    {
+      "item": "camp:awbury-adventures",
+      "kind": "update",
+      "listing": "c:awbury-adventures",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://awbury.org/summer-camp/",
+          "quote": "Camp registration for Summer 2027 opens Monday, Feb. 1, 2027 at 9am.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": "June 15 to August 14, 2026",
+          "new": "June 14 to August 20, 2027",
+          "source": "https://awbury.org/summer-camp/",
+          "quote": "Awbury Adventures runs from June 14-August 20, 2027",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am. The page gives the 2027 season as June 14 to August 20, 2027, but its session list and prices are still 2026’s.",
+          "new": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am.",
+          "source": "https://awbury.org/summer-camp/",
+          "quote": "Camp registration for Summer 2027 opens Monday, Feb. 1, 2027 at 9am.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am. The page gives the 2027 season as June 14 to August 20, 2027, but its session list and prices are still 2026’s.",
+          "new": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am.",
+          "source": "https://awbury.org/summer-camp/",
+          "quote": "the opportunity to sign up for camp a week before registration opens to the public (Monday, Jan. 25, 2027 at 9am)",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The weeks are for summer 2027, but the page’s session list and prices are still summer 2026’s.",
+          "source": "https://awbury.org/summer-camp/",
+          "quote": "2026 Camp Season (now closed)",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The weeks are for summer 2027, but the page’s session list and prices are still summer 2026’s.",
+          "source": "https://awbury.org/summer-camp/",
+          "quote": "Camp registration for Summer 2027 opens Monday, Feb. 1, 2027 at 9am.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The weeks are for summer 2027, but the page’s session list and prices are still summer 2026’s.",
+          "source": "https://awbury.org/summer-camp/",
+          "quote": "Awbury Adventures runs from June 14-August 20, 2027",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "check.notes",
+          "old": "The page is mid-changeover: the header says 2027 while the session list and prices are still 2026.",
+          "new": "The FAQ gives next summer’s season and hours, while the session list and prices sit under the last season’s heading until the page is updated.",
+          "source": "https://awbury.org/summer-camp/",
+          "quote": "What are the dates and times of camp? Awbury Adventures runs from June 14-August 20, 2027",
+          "read": "2026-12-14",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:friends-central-summer-programs",
+      "kind": "new-listing",
+      "listing": "c:friends-central-summer-programs",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Friends’ Central Summer Programs",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Friends' Central Summer Programs",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Traditional day camps on Friends’ Central School’s two Wynnewood campuses, with themed weeks, instructional swim, and indoor and outdoor activities: Tenderfoot for younger children and Trailblazer for older ones.",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Description: Traditional Day Camp with themed weeks, instructional swim, indoor and outdoor activities",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp"
+          ],
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Traditional Day Camp with themed weeks, instructional swim, indoor and outdoor activities",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Tenderfoot ages 3–6; Trailblazer ages 7–12",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Ages: 3 to 6 year olds",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Tenderfoot ages 3–6; Trailblazer ages 7–12",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Ages: 7 to 12 year olds entering 2nd through 6th grades",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 3,
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Ages: 3 to 6 year olds",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 12,
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Ages: 7 to 12 year olds entering 2nd through 6th grades",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.fcsprograms.org/enrollment/dates-and-schedules",
+          "quote": "Mark your calendars with the 2027 Summer Programs dates!",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 28 to August 13, 2027, with a three-week minimum",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Dates: June 28-August 13, 2027",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 28 to August 13, 2027, with a three-week minimum",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Price: $2,604-$5,320 Varies depending on the number of weeks enrolled, 3-week enrollment minimum",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3 pm; Tenderfoot has a half day to noon for 3-year-olds",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Full day camp runs 9 am-3 pm with a half day option for 3 year old campers that runs 9 am-12:00 noon",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Before and after care are offered at extra cost.",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Description: Traditional Day Camp with themed weeks, instructional swim, indoor and outdoor activities; before and after-care options available",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Tenderfoot $1,569 to $5,320 and Trailblazer $2,604 to $5,320, depending on the number of weeks; three-week minimum.",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Price: $1,569-$5,320 Varies depending on the number of weeks enrolled, 3-week enrollment minimum",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Tenderfoot $1,569 to $5,320 and Trailblazer $2,604 to $5,320, depending on the number of weeks; three-week minimum.",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Price: $2,604-$5,320 Varies depending on the number of weeks enrolled, 3-week enrollment minimum",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Price: $2,604-$5,320 Varies depending on the number of weeks enrolled",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1101 City Ave, Wynnewood, PA 19096",
+          "source": "https://www.fcsprograms.org/about-us/campus-overview",
+          "quote": "Address: 1101 City Avenue, Wynnewood, PA 19096",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Wynnewood, PA",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Location: FCS Upper School campus (1101 City Ave, Wynnewood, PA)",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-645-5132",
+          "source": "https://www.fcsprograms.org/enrollment/how-to-apply",
+          "quote": "Please contact Summer Programs at summerprograms@friendscentral.org or 610-645-5132 with any questions you may have!",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.fcsprograms.org/",
+          "source": "https://www.fcsprograms.org/",
+          "quote": "Friends' Central Summer Programs",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://friendscentral.campintouch.com/ui/forms/application/camper/App",
+          "source": "https://www.fcsprograms.org/",
+          "quote": "New Camp Families Login",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Enrollment for summer 2027 opens January 4, 2027, through CampMinder.",
+          "source": "https://www.fcsprograms.org/programs/additional-options",
+          "quote": "Registration for our Additional Options will open with regular enrollment on January 4, 2027.",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Enrollment for summer 2027 opens January 4, 2027, through CampMinder.",
+          "source": "https://www.fcsprograms.org/enrollment/dates-and-schedules",
+          "quote": "Mark your calendars with the 2027 Summer Programs dates!",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Enrollment for summer 2027 opens January 4, 2027, through CampMinder.",
+          "source": "https://www.fcsprograms.org/enrollment/how-to-apply",
+          "quote": "navigate to our camp registration software, CampMinder",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04]",
+          "old": null,
+          "new": {
+            "date": "2027-01-04",
+            "label": "Summer 2027 enrollment opens",
+            "kind": "open"
+          },
+          "source": "https://www.fcsprograms.org/programs/additional-options",
+          "quote": "Registration for our Additional Options will open with regular enrollment on January 4, 2027.",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04]",
+          "old": null,
+          "new": {
+            "date": "2027-01-04",
+            "label": "Summer 2027 enrollment opens",
+            "kind": "open"
+          },
+          "source": "https://www.fcsprograms.org/enrollment/dates-and-schedules",
+          "quote": "Mark your calendars with the 2027 Summer Programs dates!",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Trailblazer is on the Upper School campus on City Avenue and Tenderfoot on the Lower School campus at 228 Old Gulph Road. A four-day Early Start Camp for ages 3 to 9 runs June 21 to 24, 2027.",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Location: FCS Upper School campus (1101 City Ave, Wynnewood, PA)",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Trailblazer is on the Upper School campus on City Avenue and Tenderfoot on the Lower School campus at 228 Old Gulph Road. A four-day Early Start Camp for ages 3 to 9 runs June 21 to 24, 2027.",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Location: FCS Lower School campus (228 Old Gulph Road, Wynnewood, PA)",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Trailblazer is on the Upper School campus on City Avenue and Tenderfoot on the Lower School campus at 228 Old Gulph Road. A four-day Early Start Camp for ages 3 to 9 runs June 21 to 24, 2027.",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Ages: 3 to 9 year olds Dates: June 21-24, 2027 Duration: 4-day camp running 9 am-3 pm the week before our regular camp season",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.fcsprograms.org/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231352636",
+          "source": "https://www.fcsprograms.org/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.fcsprograms.org/about-us/programs-overview]",
+          "old": null,
+          "new": null,
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.fcsprograms.org/programs/additional-options]",
+          "old": null,
+          "new": null,
+          "source": "https://www.fcsprograms.org/programs/additional-options",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:ymca-day-camps",
+      "kind": "update",
+      "listing": "c:ymca-day-camps",
+      "outcome": "no-change"
+    },
+    {
+      "item": "camp:clay-studio-camp",
+      "kind": "update",
+      "listing": "c:clay-studio-camp",
+      "outcome": "no-change"
+    },
+    {
+      "item": "camp:kids-on-12th-summer-camp",
+      "kind": "update",
+      "listing": "c:kids-on-12th-summer-camp",
+      "outcome": "no-change"
+    },
+    {
+      "item": "camp:legacy-tennis-camp",
+      "kind": "update",
+      "listing": "c:legacy-tennis-camp",
+      "outcome": "no-change"
+    },
+    {
+      "item": "camp:parks-and-rec-camps",
+      "kind": "update",
+      "listing": "c:parks-and-rec-camps",
+      "outcome": "no-change"
+    },
+    {
+      "item": "camp:philly-art-center",
+      "kind": "update",
+      "listing": "c:philly-art-center",
+      "outcome": "no-change"
+    },
+    {
+      "item": "camp:makom-community-camp",
+      "kind": "update",
+      "listing": "c:makom-community-camp",
+      "outcome": "no-change"
+    },
+    {
+      "item": "camp:moore-young-artists",
+      "kind": "update",
+      "listing": "c:moore-young-artists",
+      "outcome": "no-change"
+    },
+    {
+      "item": "camp:movemakers-camp",
+      "kind": "update",
+      "listing": "c:movemakers-camp",
+      "outcome": "no-change"
+    },
+    {
+      "item": "camp:school-of-rock-philadelphia",
+      "kind": "update",
+      "listing": "c:school-of-rock-philadelphia",
+      "outcome": "no-change"
+    }
+  ]
+}

@@ -443,6 +443,129 @@ document.addEventListener('click', function (e) {
     }).catch(function () { say('The sponsored listings couldn’t be loaded. Everything is on the site’s own lists.'); });
   })();
 
+  // ----- School closings (step P8; docs/closures.md): the strip on a school's page, the closings page, and the page a
+  // manager's one-tap answer lands on. Each asks the public "closures" request (the answer page asks for its link). -----
+  (function () {
+    var strips = all(document, '[data-closure-strip]'), page = document.querySelector('[data-closures-page]'), ans = document.querySelector('[data-closure-answer]');
+    var first = strips[0] || page || ans;
+    if (!first || !window.fetch) return;
+    var api = first.getAttribute('data-api');
+    var dayWords = function (day, today) {
+      var t = Date.parse(today + 'T12:00:00Z'), d = Date.parse(day + 'T12:00:00Z');
+      if (d === t) return 'today';
+      if (d - t === 864e5) return 'tomorrow';
+      return 'on ' + new Date(d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+    };
+    var timeWords = function (ts) { return new Date(ts * 1000).toLocaleString('en-US', { hour: 'numeric', minute: '2-digit', weekday: 'short', month: 'short', day: 'numeric' }); };
+    var covers = function (ev, school, district) { return ev.schools.indexOf(school) > -1 || (ev.schools.indexOf('*') > -1 && district); };
+    var query = function () { var o = {}; location.search.replace(/^\?/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) o[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); }); return o; };
+    var said = function (ev, box) {   // the District's words, its link and when it was seen
+      var q = el('span', 'cl-said'); q.appendChild(el('span', null, '“' + ev.sentence + '” '));
+      var a = el('a', null, 'The District, ' + timeWords(ev.at)); a.href = ev.link; a.rel = 'noopener'; q.appendChild(a);
+      box.appendChild(q);
+    };
+    // The answer page: the question again, and the three answers (the one tapped in the email first), so opening the
+    // link changes nothing by itself.
+    if (ans) {
+      var Q = query(), tok = /^[0-9]{1,9}\.[0-9]{9,11}\.[0-9a-f]{40}$/.test(Q.t || '') ? Q.t : '', key = /^p:[a-z0-9-]{1,80}$/.test(Q.l || '') ? Q.l : '';
+      var say = function (text, bad) { ans.textContent = ''; ans.appendChild(el('p', bad ? 'g-status bad' : 'g-status', text)); };
+      if (!tok || !key) { say('That link isn’t complete. Open it from the email again.', true); return; }
+      window.fetch(api + '?action=closure_answer&t=' + encodeURIComponent(tok) + '&l=' + encodeURIComponent(key), { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.ok) { say(d.message || 'That link didn’t work.', true); return; }
+        ans.textContent = '';
+        ans.appendChild(el('h2', null, d.what + ': ' + d.listing));
+        var q = el('p', 'cl-said', '“' + d.sentence + '” '); var a = el('a', null, 'The District’s post'); a.href = d.link; a.rel = 'noopener'; q.appendChild(a); ans.appendChild(q);
+        if (d.said) { ans.appendChild(el('p', 'g-status', 'Answered: ' + d.said[0] + ', ' + timeWords(d.said[1]) + '. Families see it now.')); return; }
+        var row = el('div', 'actions cl-choices'), st = el('p', 'g-status'); st.setAttribute('aria-live', 'polite');
+        d.choices.forEach(function (c) {
+          var b = el('button', c[0] === Q.a ? 'btn primary' : 'btn', c[1]); b.type = 'button';
+          b.addEventListener('click', function () {
+            all(row, 'button').forEach(function (x) { x.disabled = true; });
+            window.fetch(api + '?action=closure_answer', { method: 'POST', credentials: 'omit', headers: { 'X-PAS': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ t: tok, listing: key, answer: c[0] }) }).then(function (r) { return r.json(); }).then(function (r) {
+              if (!r.ok) { st.textContent = r.message || 'That didn’t go through. Try again.'; st.className = 'g-status bad'; all(row, 'button').forEach(function (x) { x.disabled = false; }); return; }
+              row.remove(); st.className = 'g-status'; st.textContent = 'Thanks. “' + r.said[0] + '” shows on your listing and on the closings page now.';
+            }, function () { st.textContent = 'That didn’t go through. Try again.'; all(row, 'button').forEach(function (x) { x.disabled = false; }); });
+          });
+          row.appendChild(b);
+        });
+        ans.appendChild(el('p', null, 'Tap your answer. It shows straight away, with the time you gave it.'));
+        ans.appendChild(row); ans.appendChild(st);
+      }, function () { say('The site couldn’t be reached. Try again in a minute.', true); });
+      return;
+    }
+    window.fetch(api + '?action=closures', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.ok || !d.on) { if (page) { var now0 = page.querySelector('[data-cl-now]'); if (now0) now0.textContent = ''; } return; }
+      // the strip at the top of a school's page
+      strips.forEach(function (strip) {
+        var sid = strip.getAttribute('data-closure-strip'), name = strip.getAttribute('data-name'), district = strip.getAttribute('data-district') === '1';
+        var mine = d.events.filter(function (ev) { return covers(ev, sid, district); });
+        var wide = !district && d.events.filter(function (ev) { return ev.schools.indexOf('*') > -1; })[0];
+        if (!mine.length && !wide) return;
+        strip.textContent = '';
+        mine.forEach(function (ev) {
+          var p = el('span', 'cl-line'); p.appendChild(el('b', null, ev.words + ' ' + dayWords(ev.day, d.today) + '. '));
+          said(ev, p);
+          if (ev.kind !== 'delay') { var go = el('a', 'cl-go', 'See which programs are open'); go.href = strip.getAttribute('data-page') + '?s=' + encodeURIComponent(sid); p.appendChild(go); }
+          strip.appendChild(p);
+        });
+        if (!mine.length && wide) strip.appendChild(el('span', 'cl-line', 'The District announced: ' + wide.words.toLowerCase() + ' ' + dayWords(wide.day, d.today) + '. ' + name + ' keeps its own calendar, so check with the school.'));
+        strip.hidden = false;
+      });
+      if (!page) return;
+      // the closings page: the school picked, its announcements, then the programs that serve it by their answer
+      var data = {}; try { data = JSON.parse(document.getElementById('closures-data').textContent); } catch (e) { data = { schools: [], programs: [], words: { c: {}, e: {} } }; }
+      var pick = page.querySelector('#cl-school'), now = page.querySelector('[data-cl-now]');
+      var Q2 = query(), saved = null;
+      try { saved = JSON.parse(window.localStorage.getItem('pas-my-school') || 'null'); } catch (e) { saved = null; }
+      pick.value = Q2.s || (saved && saved.id) || '';
+      var draw = function () {
+        now.textContent = '';
+        var sid = pick.value, sc = data.schools.filter(function (x) { return x[0] === sid; })[0];
+        var serving = data.programs.filter(function (p) { return sid ? p[3].indexOf(sid) > -1 : false; });
+        var usual = function (p, early) { var pol = d.policy[p[0]]; var w = early ? (pol && pol[1] ? pol[1] : p[5]) : (pol && pol[0] ? pol[0] : p[4]); return w ? (early ? data.words.e[w] : data.words.c[w]) : ''; };
+        var row = function (p, text) { var li = el('li'); var a = el('a', null, p[1]); a.href = p[2]; li.appendChild(a); if (text) li.appendChild(el('span', 'hint', ' ' + text)); return li; };
+        if (!sid) {
+          if (d.events.length) d.events.forEach(function (ev) { var box = el('div', 'panel cl-event'); box.appendChild(el('h2', null, ev.words + ' ' + dayWords(ev.day, d.today))); said(ev, box); box.appendChild(el('p', 'hint', 'Pick your school above to see which programs that serve it are open.')); now.appendChild(box); });
+          else now.appendChild(el('p', null, 'Nothing is announced right now. Pick your school to see what its programs usually do when schools close.'));
+          return;
+        }
+        var evs = d.events.filter(function (ev) { return covers(ev, sid, sc && sc[2] === 1); });
+        if (!evs.length) {
+          var wide = sc && sc[2] !== 1 && d.events.filter(function (ev) { return ev.schools.indexOf('*') > -1; })[0];
+          now.appendChild(el('p', null, wide ? 'The District announced: ' + wide.words.toLowerCase() + ' ' + dayWords(wide.day, d.today) + '. ' + sc[1] + ' keeps its own calendar, so check with the school.' : 'Nothing is announced for ' + (sc ? sc[1] : 'this school') + ' right now.'));
+          var known = serving.filter(function (p) { return usual(p, false) || usual(p, true); });
+          if (known.length) {
+            now.appendChild(el('h2', null, 'What its programs usually do'));
+            var ul = el('ul', 'cl-list'); known.forEach(function (p) { ul.appendChild(row(p, [usual(p, false), usual(p, true)].filter(Boolean).join('. '))); }); now.appendChild(ul);
+          }
+          return;
+        }
+        evs.forEach(function (ev) {
+          var box = el('div', 'panel cl-event'); box.appendChild(el('h2', null, ev.words + ' ' + dayWords(ev.day, d.today)));
+          said(ev, box);
+          if (ev.kind === 'delay') { box.appendChild(el('p', null, 'Programs’ afternoons usually stay as they are on a late opening. Check with yours if it runs before school.')); now.appendChild(box); return; }
+          var A = d.answers[String(ev.id)] || {}, early = ev.kind === 'early';
+          var groups = early ? [['early', 'Picking up at the early time'], ['usual', 'Open at the usual time'], ['closed', 'Closed']] : [['allday', 'Open all day'], ['normal', 'Open normal hours'], ['closed', 'Closed']];
+          groups.forEach(function (g) {
+            var these = serving.filter(function (p) { return A[p[0]] && A[p[0]][0] === g[0]; });
+            if (!these.length) return;
+            box.appendChild(el('h3', null, g[1]));
+            var ul = el('ul', 'cl-list'); these.forEach(function (p) { ul.appendChild(row(p, 'said so at ' + new Date(A[p[0]][1] * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))); }); box.appendChild(ul);
+          });
+          var quiet = serving.filter(function (p) { return !A[p[0]]; });
+          if (quiet.length) {
+            box.appendChild(el('h3', null, 'Haven’t said yet'));
+            var ul2 = el('ul', 'cl-list'); quiet.forEach(function (p) { var u = usual(p, early); ul2.appendChild(row(p, u ? 'Usually: ' + u.charAt(0).toLowerCase() + u.slice(1) : '')); }); box.appendChild(ul2);
+          }
+          box.appendChild(el('p', 'hint', 'Check with a program before you count on it, and go by the District’s page for the latest.'));
+          now.appendChild(box);
+        });
+      };
+      pick.addEventListener('change', draw);
+      draw();
+    }).catch(function () { /* the page still says how it works */ });
+  })();
+
   // ----- "Claimed": listings whose own director has claimed them. One small request, and only on pages that list any. -----
   var marks = all(document, '[data-claimed],[data-space]');
   if (marks.length && window.fetch && marks[0].getAttribute('data-api')) {
@@ -460,6 +583,16 @@ document.addEventListener('click', function (e) {
         m.appendChild(el('b', null, SPACE[sp.s]));
         m.appendChild(el('span', null, ' as of ' + when));
         m.title = 'What the program told us on ' + when + '. Check with the program before you count on it.';
+        m.hidden = false;
+      });
+      // A program's standing answers about school closings (step P8), as its manager set them: they take the place of
+      // what its website says.
+      all(document, '[data-closure]').forEach(function (m) {
+        var cp = d.closure && d.closure[m.getAttribute('data-closure')], W = null;
+        try { W = JSON.parse(m.getAttribute('data-words')); } catch (e) { W = null; }
+        if (!cp || !W || (!W.c[cp.c] && !W.e[cp.e])) return;
+        m.textContent = [W.c[cp.c], W.e[cp.e]].filter(Boolean).join('. ') + ' ';
+        m.appendChild(el('span', 'hint', '(from the program, ' + new Date(cp.t * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ')'));
         m.hidden = false;
       });
       // A photo the director sent and the site's owner approved.

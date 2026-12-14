@@ -35,7 +35,7 @@
      "url": "https://phillyartcenter.com/camps/summer-camps/"
     }
    ],
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "check": {
     "url": "https://phillyartcenter.com/camps/summer-camps/",
     "how": "fetch",
@@ -242,7 +242,7 @@
      "url": "https://www.movemakersphilly.com/summer-camp.html"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-14",
    "check": {
     "url": "https://www.movemakersphilly.com/summer-camp.html",
     "how": "fetch",
@@ -321,7 +321,7 @@
      "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/"
     }
    ],
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "check": {
     "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
     "how": "fetch",
@@ -434,7 +434,7 @@
      "url": "https://www.theclaystudio.org/camp-policies"
     }
    ],
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "check": {
     "url": "https://www.theclaystudio.org/camp-policies",
     "how": "browser",
@@ -519,7 +519,7 @@
      "url": "https://moore.edu/academics/youth-education/youth-programs-academic-calendar/"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-14",
    "check": {
     "url": "https://moore.edu/academics/youth-education/",
     "how": "fetch",
@@ -563,7 +563,7 @@
      "url": "https://www.schoolofrock.com/locations/philadelphia/music-camps"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-14",
    "check": {
     "url": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
     "how": "fetch",
@@ -966,7 +966,7 @@
      "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/"
     }
    ],
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "check": {
     "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
     "how": "fetch",
@@ -1023,8 +1023,8 @@
    "ages": "Ages 5–8, 8–12, and 11 and up",
    "ageMin": 5,
    "ageMax": 13,
-   "season": 2026,
-   "weeks": "June 15 to August 14, 2026",
+   "season": 2027,
+   "weeks": "June 14 to August 20, 2027",
    "hours": "8:30 am to 3:30 pm",
    "extended": "After-camp 3:30 to 6 pm, $18 a day.",
    "cost": "$375 for one week ($356 for members); two-week sessions $675 to $770",
@@ -1037,7 +1037,7 @@
    "phone": "215-849-2855",
    "website": "https://awbury.org/summer-camp/",
    "price": "paid",
-   "signup": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am. The page gives the 2027 season as June 14 to August 20, 2027, but its session list and prices are still 2026’s.",
+   "signup": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am.",
    "program": "awbury-arboretum",
    "sources": [
     {
@@ -1045,12 +1045,12 @@
      "url": "https://awbury.org/summer-camp/"
     }
    ],
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "check": {
     "url": "https://awbury.org/summer-camp/",
     "how": "fetch",
     "look": "A session list grouped by age band gives each session’s dates and price. Hours, after-camp and financial aid are in the text around it.",
-    "notes": "The page is mid-changeover: the header says 2027 while the session list and prices are still 2026."
+    "notes": "The FAQ gives next summer’s season and hours, while the session list and prices sit under the last season’s heading until the page is updated."
    },
    "dates": [
     {
@@ -1063,7 +1063,8 @@
      "label": "Registration for summer 2027 opens at 9 am",
      "kind": "open"
     }
-   ]
+   ],
+   "note": "The weeks are for summer 2027, but the page’s session list and prices are still summer 2026’s."
   },
   {
    "id": "camp-schuylkill",
@@ -1420,7 +1421,7 @@
      "url": "https://www.philaymca.org/camps/summer-day-camp/roxborough-ymca-summer-camp/"
     }
    ],
-   "checked": "2026-12-08",
+   "checked": "2026-12-14",
    "check": {
     "url": "https://www.philaymca.org/camps/summer-day-camp/",
     "how": "browser",
@@ -2237,7 +2238,7 @@
      "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates"
     }
    ],
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "check": {
     "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
     "how": "browser",
@@ -2355,7 +2356,7 @@
      "url": "https://makomcommunity.org/schools-out-camp/"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-14",
    "check": {
     "url": "https://makomcommunity.org/schools-out-camp/",
     "how": "fetch",
@@ -2850,6 +2851,58 @@
    }
   },
   {
+   "id": "friends-central-summer-programs",
+   "name": "Friends’ Central Summer Programs",
+   "what": "Traditional day camps on Friends’ Central School’s two Wynnewood campuses, with themed weeks, instructional swim, and indoor and outdoor activities: Tenderfoot for younger children and Trailblazer for older ones.",
+   "types": [
+    "daycamp"
+   ],
+   "ages": "Tenderfoot ages 3–6; Trailblazer ages 7–12",
+   "ageMin": 3,
+   "ageMax": 12,
+   "season": 2027,
+   "weeks": "June 28 to August 13, 2027, with a three-week minimum",
+   "hours": "9 am to 3 pm; Tenderfoot has a half day to noon for 3-year-olds",
+   "extended": "Before and after care are offered at extra cost.",
+   "cost": "Tenderfoot $1,569 to $5,320 and Trailblazer $2,604 to $5,320, depending on the number of weeks; three-week minimum.",
+   "price": "paid",
+   "address": "1101 City Ave, Wynnewood, PA 19096",
+   "town": "Wynnewood, PA",
+   "phone": "610-645-5132",
+   "website": "https://www.fcsprograms.org/",
+   "registerUrl": "https://friendscentral.campintouch.com/ui/forms/application/camper/App",
+   "signup": "Enrollment for summer 2027 opens January 4, 2027, through CampMinder.",
+   "dates": [
+    {
+     "date": "2027-01-04",
+     "label": "Summer 2027 enrollment opens",
+     "kind": "open"
+    }
+   ],
+   "note": "Trailblazer is on the Upper School campus on City Avenue and Tenderfoot on the Lower School campus at 228 Old Gulph Road. A four-day Early Start Camp for ages 3 to 9 runs June 21 to 24, 2027.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "231352636"
+   },
+   "sources": [
+    {
+     "label": "Friends’ Central Summer Programs",
+     "url": "https://www.fcsprograms.org/about-us/programs-overview"
+    },
+    {
+     "label": "Friends’ Central Summer Programs: additional options",
+     "url": "https://www.fcsprograms.org/programs/additional-options"
+    }
+   ],
+   "checked": "2026-12-14",
+   "check": {
+    "url": "https://www.fcsprograms.org/about-us/programs-overview",
+    "how": "browser",
+    "look": "The programs overview lists each camp’s location, ages, dates, hours and price range in plain text. Week packages (/enrollment/pricing), daily schedules (/enrollment/dates-and-schedules) and before and after care (/programs/additional-options) sit in tabs a browser shows only on a click.",
+    "notes": "A plain fetch got HTTP 403 on 2026-12-14; a browser reads it. Prices are packages of three to seven weeks, not a weekly rate."
+   }
+  },
+  {
    "id": "germantown-academy-summer-camps",
    "name": "Germantown Academy Summer Camps",
    "what": "A traditional day camp on Germantown Academy’s 126-acre Fort Washington campus, with swimming, ropes courses, zip lining, archery, athletics, arts and crafts and STEM, plus a PreK–K Adventurers camp and field-trip groups for older campers.",
@@ -2904,37 +2957,37 @@
   {
    "name": "University City Arts League art day camps",
    "url": "http://www.ucartsleague.org/",
-   "why": "Not read yet: the site could not be opened on 2026-10-07 or 2026-11-09 (the browser got an error page), and a search turned up no other site for it. The site’s address did not resolve on 2026-12-07 either."
+   "why": "Not read yet: the site could not be opened on 2026-10-07 or 2026-11-09 (the browser got an error page), and a search turned up no other site for it. The site’s address did not resolve on 2026-12-07 either. Still the same on 2026-12-14."
   },
   {
    "name": "PlayArts summer camp",
    "url": "https://www.playartsphilly.com/",
-   "why": "Still no summer camp on 2026-11-01: the site’s Day Camps page lists only 2026–27 school-year day camps at the Maas Building, 1320 N 5th St. Still no summer camp on its home page on 2026-12-07."
+   "why": "Still no summer camp on 2026-11-01: the site’s Day Camps page lists only 2026–27 school-year day camps at the Maas Building, 1320 N 5th St. Still no summer camp on its home page on 2026-12-07. Still the same on 2026-12-14."
   },
   {
    "name": "Philadelphia Girls Choir choral camp",
    "url": "https://www.phillygirlschoir.org/choral-camp/",
-   "why": "The camp address still leads to the Philadelphia Youth Choral Ensembles home page (pycemusic.org), with no camp on it (2026-11-01). The camp address returned an error (502) on 2026-12-07."
+   "why": "The camp address still leads to the Philadelphia Youth Choral Ensembles home page (pycemusic.org), with no camp on it (2026-11-01). The camp address returned an error (502) on 2026-12-07. Still the same on 2026-12-14."
   },
   {
    "name": "Girls Rock Philly",
    "url": "https://www.girlsrockphilly.org/",
-   "why": "Its Summer Camp link still points to a 2022 camp page on 2026-11-01; the home page gives no camp dates. Still no camp dates on its home page on 2026-12-07."
+   "why": "Its Summer Camp link still points to a 2022 camp page on 2026-11-01; the home page gives no camp dates. Still no camp dates on its home page on 2026-12-07. Still the same on 2026-12-14."
   },
   {
    "name": "Move It Kidz 4 Fitness",
    "url": "https://moveitkidz4fitness.com/k4f-summer-camp",
-   "why": "Its camp page still returned “page not found” on 2026-11-01. The camp page still returned 404 on 2026-12-07."
+   "why": "Its camp page still returned “page not found” on 2026-11-01. The camp page still returned 404 on 2026-12-07. Still the same on 2026-12-14."
   },
   {
    "name": "Ed Snider Youth Hockey & Education camps",
    "url": "https://sniderhockey.org/hockey/",
-   "why": "Read in a browser on 2026-11-01: the hockey page has a Summer Camps tab, but its dates, ages, cost and rinks are still not in the page text. Still no summer camp dates on the hockey page on 2026-12-07."
+   "why": "Read in a browser on 2026-11-01: the hockey page has a Summer Camps tab, but its dates, ages, cost and rinks are still not in the page text. Still no summer camp dates on the hockey page on 2026-12-07. Still the same on 2026-12-14."
   },
   {
    "name": "Wissahickon Skating Club hockey camp",
    "url": "https://www.wissskating.com/camps/",
-   "why": "The camps page returned a 404 on 2026-11-01. Still 404 on 2026-12-07."
+   "why": "The camps page returned a 404 on 2026-11-01. Still 404 on 2026-12-07. Still the same on 2026-12-14."
   },
   {
    "name": "CORA Early Years at Huntingdon Mills",
@@ -2962,7 +3015,7 @@
   {
    "name": "Kroctastic Day Camp at the Salvation Army Kroc Center",
    "url": "https://easternusa.salvationarmy.org/philadelphia-kroc/camp",
-   "why": "Found on 2026-12-07 as a day camp at the Kroc Center in North Philadelphia; its camp page returned 404 to a browser that day, so it could not be read."
+   "why": "Found on 2026-12-07 as a day camp at the Kroc Center in North Philadelphia; its camp page returned 404 to a browser that day, so it could not be read. Still the same on 2026-12-14."
   },
   {
    "name": "Miquon Day Camp",
@@ -3018,6 +3071,11 @@
    "name": "Briar Bush Nature Center summer camps",
    "url": "https://www.briarbush.org/summer-camp-guide",
    "why": "Read on 2026-12-13: summer 2027 is posted (nature camps for ages 4–12 in Abington, members’ registration January 28, 2027 and general registration January 29), but the camp is run by Abington Township’s Parks and Recreation Department, and none of the kinds of vouch covers a township, so it waits for Josh."
+  },
+  {
+   "name": "Abington Friends School Summer Camp",
+   "url": "https://www.abingtonfriends.net/our-community/summer-camp",
+   "why": "Read in a browser on 2026-12-14: a day camp for ages 3 to 12 at the school in Jenkintown, but the page still gives summer 2026 (June 22 to July 31, 2026) and no hours or price."
   }
  ],
  "dropped": [
@@ -3331,9 +3389,9 @@
    "kind": "school",
    "website": "https://www.friendscentral.org/",
    "town": "Wynnewood, PA",
-   "camp": null,
-   "checked": null,
-   "note": "A Quaker school whose home page links to its summer programs (fcsprograms.org), including day camps; not yet read."
+   "camp": "friends-central-summer-programs",
+   "checked": "2026-12-14",
+   "note": "Runs day camps on its two Wynnewood campuses, at fcsprograms.org."
   },
   {
    "name": "Abington Friends School",
@@ -3341,8 +3399,8 @@
    "website": "https://www.abingtonfriends.net/",
    "town": "Jenkintown, PA",
    "camp": null,
-   "checked": null,
-   "note": "A Quaker school that has run a Summer Enrichment Program for decades; not yet read."
+   "checked": "2026-12-14",
+   "note": "Runs a day camp for ages 3 to 12; in todo until its page gives hours and a price."
   },
   {
    "name": "Germantown Academy",
@@ -3352,6 +3410,42 @@
    "camp": "germantown-academy-summer-camps",
    "checked": "2026-12-14",
    "note": "Runs a day camp at its Fort Washington campus, at gacamp.org."
+  },
+  {
+   "name": "Kaiserman JCC",
+   "kind": "community",
+   "website": "https://www.kaisermanjcc.org/",
+   "town": "Wynnewood, PA",
+   "camp": null,
+   "checked": null,
+   "note": "Runs Camp Kef, a day camp, according to a search; not read yet."
+  },
+  {
+   "name": "Cheltenham Township Parks and Recreation",
+   "kind": "community",
+   "website": "https://www.cheltenhamtownship.org/",
+   "town": "Elkins Park, PA",
+   "camp": null,
+   "checked": null,
+   "note": "Runs a township summer day camp, according to a search; not read yet."
+  },
+  {
+   "name": "Springfield Township Parks and Recreation",
+   "kind": "community",
+   "website": "https://www.springfieldmontco.org/",
+   "town": "Oreland, PA",
+   "camp": null,
+   "checked": null,
+   "note": "Its summer recreation guide lists children’s camps, according to a search; not read yet."
+  },
+  {
+   "name": "Lower Moreland Township Parks and Recreation",
+   "kind": "community",
+   "website": "https://lowermoreland.org/",
+   "town": "Huntingdon Valley, PA",
+   "camp": null,
+   "checked": null,
+   "note": "Posts a summer recreation page, according to a search; not read yet."
   }
  ],
  "sweeps": [
@@ -3403,7 +3497,7 @@
   {
    "kind": "community",
    "area": "Montgomery County, PA",
-   "done": null
+   "done": "2026-12-14"
   },
   {
    "kind": "arts",

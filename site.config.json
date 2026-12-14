@@ -36,6 +36,13 @@
   "termsOperator": "Schools Out Now What LLC",
   "termsUpdated": "2026-11-12",
   "reviewPolicyLive": true,
+  "closures": {
+    "about": "School closings (step P8; docs/closures.md). The watch reads \"source\", the District's own news feed, newest change first, while a window is open (months, and times in Philadelphia), and takes a closing only when two reads at least \"confirmMinutes\" apart say the same thing. \"page\" is the District's protocol page, linked from the closings page. Whether it runs at all is the \"closures\" switch on /edit/switches/.",
+    "source": "https://www.philasd.org/wp-json/wp/v2/posts",
+    "page": "https://www.philasd.org/inclement-weather-policy/",
+    "windows": [{ "months": [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12], "times": [["04:30", "22:30"]] }],
+    "confirmMinutes": 5
+  },
   "alerts": {
     "klaviyoKey": "RJsBTu",
     "listId": "QQ848w",

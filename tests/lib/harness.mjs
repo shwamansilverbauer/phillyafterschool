@@ -256,14 +256,15 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + '\n');
   // The switches (data/switches.json, turned from /edit/switches/): the tests run every one on, whatever the live site
   // has: asks for pickup and the new account's dates screen (Phase 14, Part 1), the sign-up calendar (Part 2), the
-  // Sponsored page (step P7), reading a manager's update back to them (step M1), sign-up dates needing an account, and
-  // more of the listing in the manager's own fields (step M2).
+  // Sponsored page (step P7), reading a manager's update back to them (step M1), sign-up dates needing an account,
+  // more of the listing in the manager's own fields (step M2), and school closings, the watch and families' side (P8).
   // The builds with them off are tested on their own (34-build-requests.mjs, 37-build-signup-dates.mjs,
   // 43-api-stripe.mjs, 50-build-dates-gate.mjs; read-back off in 48-api-read-back.mjs; more fields off in
-  // 59-api-more-fields.mjs and 61-web-more-fields.mjs).
+  // 59-api-more-fields.mjs and 61-web-more-fields.mjs; closings off and the watch alone in 62-api-closures.mjs and
+  // 63-build-closures.mjs).
   const swFile = path.join(copy, 'data/switches.json');
   const sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
-  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true, moreFields: true }, null, 2) + '\n');
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true, moreFields: true, closures: ['watch', 'families'] }, null, 2) + '\n');
   log(`building for ${TODAY} …`);
   const out = execFileSync('node', ['build.mjs'], { cwd: copy, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
   fs.renameSync(path.join(copy, 'dist'), pub);

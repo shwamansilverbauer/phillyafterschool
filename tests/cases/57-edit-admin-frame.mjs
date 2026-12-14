@@ -46,7 +46,7 @@ const OWNER = [
   ['Listings', ['Premium listings', 'Families asking']],
   ['Words and emails', ['Edit the site’s wording', 'The site’s emails']],
   ['Numbers', ['Site numbers']],
-  ['Running the site', ['What the autopilot merged', 'Switches']],
+  ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']],   // School closings: step P8
   ['People', ['People']],
 ];
 const ADDRESSES = ['home/', 'needs/', 'claims/', 'updates/', 'queue/', 'premium/', 'requests/', '', 'emails/', 'stats/', 'autopilot/', 'switches/', 'people/'];
@@ -99,7 +99,7 @@ test('the side menu, from the server: an owner gets every page in the seven grou
   const want = {
     marketing: [['', ['Admin home']], ['To do', ['Claims', 'Updates to approve']], ['Listings', ['Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording']], ['Numbers', ['Site numbers']], ['Running the site', ['Switches']]],
     creative: [['', ['Admin home']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails']], ['Running the site', ['Switches']]],
-    editor: [['', ['Admin home']], ['To do', ['Needs you', 'Claims', 'Updates to approve', 'The queue']], ['Listings', ['Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails']], ['Numbers', ['Site numbers']], ['Running the site', ['What the autopilot merged', 'Switches']]],
+    editor: [['', ['Admin home']], ['To do', ['Needs you', 'Claims', 'Updates to approve', 'The queue']], ['Listings', ['Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails']], ['Numbers', ['Site numbers']], ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']]],   // Decide opens School closings (step P8)
   };
   for (const x of people) {
     const cookie = 'pas_s=' + site.seed(x.email, x.name).sid;

@@ -580,11 +580,20 @@
       var wk = el('label', 'follow-check'), wb = el('input'); wb.type = 'checkbox'; wb.id = 'ff-week'; wb.checked = false;
       wk.appendChild(wb); wk.appendChild(el('span', null, 'Also the Sunday email: what’s on at ' + sname + ' in the week ahead, once a week.'));
       box.appendChild(wk);
+      // School closings (step P8): asked here too, with nothing ticked, for a school that goes by the District's calendar
+      var clSchool = ainfo.closures ? (ainfo.schools || []).filter(function (x) { return x.id === sid && x.d; })[0] : null, cb = null;
+      if (clSchool) {
+        var cl = el('label', 'follow-check'); cb = el('input'); cb.type = 'checkbox'; cb.id = 'ff-closures'; cb.checked = false;
+        cl.appendChild(cb); cl.appendChild(el('span', null, 'And tell me when ' + sname + ' closes, opens late or dismisses early: one email (or a notification) each time the District announces one.'));
+        box.appendChild(cl);
+      }
       var st = el('p', 'g-status'); st.setAttribute('aria-live', 'polite'); box.appendChild(st);
       var go = function (want) {
         yes.disabled = true; no.disabled = true;
         var keys = []; if (want) keys.push('s:' + sid); if (wb.checked) keys.push('w:' + sid);
         keys.reduce(function (p, k) { return p.then(function (r) { return r && r.ok === false ? r : MKf.follow(k, true); }); }, Promise.resolve(null)).then(function (r) {
+          return r && r.ok === false || !(cb && cb.checked) ? r : call('closure_optin', { school: sid, on: true });
+        }).then(function (r) {
           if (r && r.ok === false) { st.textContent = r.message || 'That didn’t save. Try again.'; st.className = 'g-status bad'; yes.disabled = false; no.disabled = false; return; }
           done();
         });
@@ -1067,6 +1076,40 @@
       });
       var devNote = el('p', 'hint'); sch.appendChild(devNote);
       mail.appendChild(wkRow); mail.appendChild(wkNote);
+      // School closings (step P8): an email (or a notification, for an account that takes its dates that way) when a
+      // school it keeps or follows closes, opens late or dismisses early. Off until ticked, one school at a time, and
+      // only schools that go by the District's calendar: a charter announces its own.
+      var clBox = el('div', 'g-closures'); clBox.id = 'closings'; clBox.hidden = true;
+      var clList = el('div'), clNote = el('p', 'hint'); clNote.setAttribute('aria-live', 'polite');
+      clBox.appendChild(el('h3', null, 'School closings'));
+      clBox.appendChild(el('p', 'hint', 'When the District closes your school, opens it late or dismisses early: one email the moment it announces, with which programs say they’re open. Charter schools announce their own closings, so they aren’t here.'));
+      clBox.appendChild(clList); clBox.appendChild(clNote);
+      mail.appendChild(clBox);
+      var clMine = [];
+      var paintClosures = function (list) {
+        if (!ainfo.closures) return;
+        if (list) clMine = list.slice();
+        var ids = [], add = function (id) { if (id && ids.indexOf(id) < 0) ids.push(id); };
+        add(me.school);
+        if (MK && MK.state && MK.state.follows) MK.state.follows.forEach(function (k) { if (k.indexOf('s:') === 0) add(k.slice(2)); });
+        clMine.forEach(add);
+        var ok = (ainfo.schools || []).filter(function (x) { return x.d && ids.indexOf(x.id) > -1; });
+        clList.textContent = ''; clBox.hidden = false;
+        if (!ok.length) { clList.appendChild(el('p', null, 'Keep or follow a school that goes by the District’s calendar to turn this on.')); return; }
+        ok.forEach(function (x) {
+          var lab = el('label', 'g-check'), cb = el('input'); cb.type = 'checkbox'; cb.checked = clMine.indexOf(x.id) > -1; cb.setAttribute('data-cl-school', x.id);
+          lab.appendChild(cb); lab.appendChild(el('span', null, 'Tell me when ' + x.name + ' closes, opens late or dismisses early'));
+          cb.addEventListener('change', function () {
+            cb.disabled = true; clNote.textContent = 'Saving…';
+            call('closure_optin', { school: x.id, on: cb.checked }).then(function (r) {
+              cb.disabled = false;
+              if (!r.ok) { cb.checked = !cb.checked; clNote.textContent = r.message || 'That didn’t save. Try again.'; return; }
+              clMine = r.closures || clMine; clNote.textContent = cb.checked ? 'On. You’ll hear the moment the District announces one.' : 'Off.';
+            });
+          });
+          clList.appendChild(lab);
+        });
+      };
       // ----- notifications on this phone or computer: the same dates as the emails, with no app to install -----
       var pushBox = el('div', 'g-push'); pushBox.id = 'push';
       pushBox.appendChild(el('h3', null, 'Notifications on this device'));
@@ -1667,6 +1710,7 @@
           seedKids(p.kids, null);
           if (strip.pasTodo) strip.pasTodo(todoLeft(p.daysoff));
           lastP = p; paintCard(); paintOverview(); paintKidFavs();
+          paintClosures(p.closures || []);
         });
       };
       paintSchool(me.school || ''); paintGrades(me.grades || []); paintAges(me.ages || []); paintWeek(); loadProfile();
@@ -2338,6 +2382,36 @@
         });
         spBox.appendChild(spRow); spBox.appendChild(spSay);
         T.over.appendChild(spBox);
+        // School closings (step P8): what the program usually does when schools close and on an early dismissal. Fixed
+        // answers, on the listing at once; when the District closes, families see them until the program answers the
+        // day's roll call.
+        if (c.closure && claimsBox.getAttribute('data-closures') === '1') {
+          var clBox = el('div', 'claim-space claim-closure');
+          clBox.appendChild(el('h4', null, 'When schools close'));
+          clBox.appendChild(el('p', 'hint', 'When the District closes schools, opens late or dismisses early, families check which programs are open. Say what you usually do and it shows on your listing now. On the day, we email you to ask, with three one-tap answers.'));
+          var clSay = el('p', 'hint'); clSay.setAttribute('aria-live', 'polite');
+          var clSet = function (which, value) {
+            var body = { listing: c.listing, closed: which === 'closed' ? value : c.closure.c, early: which === 'early' ? value : c.closure.e };
+            call('closure_policy', body).then(function (r) {
+              if (!r.ok) { clSay.textContent = r.message || 'That didn’t save. Try again.'; return; }
+              pushStep('closure_' + which); cClaims = r.claims || cClaims; said = ''; render();
+            });
+          };
+          [['closed', 'When schools close', [['closed', 'Closed'], ['allday', 'Open all day'], ['normal', 'Open normal hours'], ['varies', 'Decided each time']], c.closure.c],
+           ['early', 'On an early dismissal', [['early', 'We pick up at the early time'], ['usual', 'We open at the usual time'], ['ask', 'Ask us']], c.closure.e]].forEach(function (q) {
+            clBox.appendChild(el('p', 'claim-closure-q', q[1]));
+            var row = el('div', 'actions');
+            q[2].concat([['', 'Don’t show']]).forEach(function (o) {
+              var b = btn('kid', o[1]); b.setAttribute('aria-pressed', String(q[3] === o[0]));
+              b.addEventListener('click', function () { clSet(q[0], o[0]); });
+              row.appendChild(b);
+            });
+            clBox.appendChild(row);
+          });
+          if (c.closure.t) clSay.textContent = 'Showing on your listing since ' + shortDate(c.closure.t) + '.';
+          clBox.appendChild(clSay);
+          T.over.appendChild(clBox);
+        }
         // asking their own families for a review: a link that opens the form with the program already chosen
         if (c.listing.charAt(0) === 'p') {
           var askBox = el('div', 'claim-ask');
