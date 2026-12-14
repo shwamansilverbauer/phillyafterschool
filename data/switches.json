@@ -5,6 +5,6 @@
   "signupDates": true,
   "sponsored": true,
   "readBack": true,
-  "moreFields": false,
+  "moreFields": true,
   "datesNeedAccount": true
 }
