@@ -1,0 +1,164 @@
+{
+  "run": "weekly-2026-12-14-1459-held",
+  "items": [
+    {
+      "item": "news:2026-12-14",
+      "kind": "news",
+      "listing": "n:2026-12-14|School closings, late openings and early dismissals",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "date",
+          "old": null,
+          "new": "2026-12-14",
+          "source": "https://phillyafterschool.org/closures/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "title",
+          "old": null,
+          "new": "School closings, late openings and early dismissals",
+          "source": "https://phillyafterschool.org/closures/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "text",
+          "old": null,
+          "new": "When the School District of Philadelphia announces a closing, a late opening or an early dismissal on its website, the new closings page shows it with the District’s own words and link, then which programs that serve your school say they are open. Your school’s page shows it in a strip at the top. From your account you can ask to be told about a school, by email or a notification, once each time the District announces one. Always check the District’s own post before counting on it.",
+          "source": "https://phillyafterschool.org/closures/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "href",
+          "old": null,
+          "new": "closures/",
+          "source": "https://phillyafterschool.org/closures/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "link",
+          "old": null,
+          "new": "See school closings",
+          "source": "https://phillyafterschool.org/closures/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "news:2026-12-14",
+      "kind": "news",
+      "listing": "n:2026-12-14|Find camps and classes by name from the home page",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "date",
+          "old": null,
+          "new": "2026-12-14",
+          "source": "https://phillyafterschool.org/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "title",
+          "old": null,
+          "new": "Find camps and classes by name from the home page",
+          "source": "https://phillyafterschool.org/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "text",
+          "old": null,
+          "new": "The Days Off, Summer Camps and Weekends boxes on the home page now take a camp’s or class’s name as well as a ZIP code or a neighborhood. Start typing and the matching names are offered under the neighborhoods, each opening its own page.",
+          "source": "https://phillyafterschool.org/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "href",
+          "old": null,
+          "new": "#hs",
+          "source": "https://phillyafterschool.org/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "link",
+          "old": null,
+          "new": "Try it on the home page",
+          "source": "https://phillyafterschool.org/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "news:2026-12-13",
+      "kind": "news",
+      "listing": "n:2026-12-13|Some sign-up dates now need a free account",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "date",
+          "old": null,
+          "new": "2026-12-13",
+          "source": "https://phillyafterschool.org/sign-up-dates/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "title",
+          "old": null,
+          "new": "Some sign-up dates now need a free account",
+          "source": "https://phillyafterschool.org/sign-up-dates/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "text",
+          "old": null,
+          "new": "The day sign-ups open is still shown to everyone. When an early price ends, when aid applications are due and the last day to enroll now show once you sign in to a free account, on program and camp pages, your school’s page and the sign-up calendar.",
+          "source": "https://phillyafterschool.org/sign-up-dates/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "href",
+          "old": null,
+          "new": "sign-up-dates/",
+          "source": "https://phillyafterschool.org/sign-up-dates/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "link",
+          "old": null,
+          "new": "See the sign-up calendar",
+          "source": "https://phillyafterschool.org/sign-up-dates/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
