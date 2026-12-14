@@ -1973,12 +1973,16 @@ document.addEventListener('click', function (e) {
   function keepPlace(p) { store('pas-my-near', p.key); if (p.kind === 'zip') store('pas-my-zip', p.text); }
   function forgetPlace() { try { window.localStorage.removeItem('pas-my-near'); window.localStorage.removeItem('pas-my-zip'); } catch (e) { /* nothing saved */ } }
   // The suggestions under the box: neighborhoods that match what's typed. Picking one (a tap, or Enter on a highlighted
-  // one) fills the box and calls picked(place).
-  function placePicker(input, lists, picked) {
+  // one) fills the box and calls picked(place). With opts.names (the home page's Days Off, Summer Camps and Weekends
+  // tabs), camps or classes whose names match come under the neighborhoods: names(text) gives { rows, note }, each row
+  // { href, name, meta, pillText, event }, and picking one opens its page. render() draws the list again, for when the
+  // names arrive after the box was typed in.
+  function placePicker(input, lists, picked, opts) {
+    var names = opts && opts.names;
     var list = document.getElementById(input.getAttribute('aria-controls')), shown = [], active = -1;
     var close = function () { if (!list) return; list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
     var mark = function () {
-      all(list, 'li').forEach(function (li, i) { li.setAttribute('aria-selected', String(i === active)); });
+      all(list, 'li[role="option"]').forEach(function (li, i) { li.setAttribute('aria-selected', String(i === active)); });
       if (active > -1) input.setAttribute('aria-activedescendant', list.id + '-' + active); else input.removeAttribute('aria-activedescendant');
     };
     var choose = function (r) {
@@ -1988,15 +1992,32 @@ document.addEventListener('click', function (e) {
     var render = function () {
       if (!list) return;
       list.textContent = ''; active = -1;
-      var q = input.value.trim();
-      shown = /^[\d\s-]*$/.test(q) ? [] : hoodsLike(lists.hoods, q).slice(0, 6);
+      var q = input.value.trim(), word = !/^[\d\s-]*$/.test(q);
+      var hoods = word ? hoodsLike(lists.hoods, q) : [];
+      var found = word && names ? names(q, hoods.length > 0) : { rows: [] };
+      // neighborhoods first: finding what's close is the tab's first job. With names too, three of them at most.
+      shown = hoods.slice(0, found.rows.length ? 3 : 6).map(function (r) { return { hood: r }; });
+      shown = shown.concat(found.rows.slice(0, 8 - shown.length).map(function (r) { return { row: r }; }));
       if (!shown.length) { close(); return; }
-      shown.forEach(function (r, i) {
+      var at = 0;
+      shown.forEach(function (x, i) {
+        if (x.row && !at++ && found.note) list.appendChild(el('li', 'finder-note', found.note));
         var li = el('li'); li.id = list.id + '-' + i; li.setAttribute('role', 'option');
-        var b = el('button'); b.type = 'button'; b.tabIndex = -1;
-        b.appendChild(el('b', null, r[1]));
+        var b;
+        if (x.hood) {
+          b = el('button', names ? 'place-hood' : null); b.type = 'button';
+          b.appendChild(el('b', null, x.hood[1]));
+          if (names) b.appendChild(el('span', 'finder-meta', 'Neighborhood: closest first'));
+          b.addEventListener('click', function () { choose(x.hood); });
+        } else {
+          b = el('a', 'place-name'); b.href = x.row.href;
+          b.appendChild(el('b', null, x.row.name));
+          if (x.row.meta) b.appendChild(el('span', 'finder-meta', x.row.meta));
+          b.appendChild(el('span', 'pill pickup', x.row.pillText));
+          b.addEventListener('click', function () { track(x.row.event); });
+        }
+        b.tabIndex = -1;
         b.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the box focused until the tap lands
-        b.addEventListener('click', function () { choose(r); });
         li.appendChild(b); list.appendChild(li);
       });
       list.hidden = false; input.setAttribute('aria-expanded', 'true');
@@ -2008,11 +2029,15 @@ document.addEventListener('click', function (e) {
         e.preventDefault();
         active = e.key === 'ArrowDown' ? (active + 1) % shown.length : (active <= 0 ? shown.length - 1 : active - 1);
         mark();
-      } else if (e.key === 'Enter' && active > -1 && shown[active]) { e.preventDefault(); choose(shown[active]); }
+      } else if (e.key === 'Enter' && active > -1 && shown[active]) {
+        e.preventDefault();
+        var x = shown[active];
+        if (x.hood) choose(x.hood); else { close(); track(x.row.event); location.href = x.row.href; }
+      }
       else if (e.key === 'Escape') close();
     });
     input.addEventListener('blur', function () { setTimeout(close, 150); });
-    return { close: close };
+    return { close: close, render: function () { if (document.activeElement === input && input.value.trim()) render(); } };
   }
 
   // ----- the home page's search: a tab for each part of the year (heroSearch in build.mjs) -----
@@ -2050,8 +2075,50 @@ document.addEventListener('click', function (e) {
       (next || day.querySelector('option[data-all]')).selected = true;
     }
     var mine = savedPlace(lists);
+    // Names: each tab's own camps or classes ("kinds" in data/school-finder.json, made by heroNames in build.mjs), fetched
+    // with the After-School tab's finder the first time one of these boxes is used. A name matches when each word typed
+    // starts a word of it. When nothing of the tab's kind matches and no neighborhood does either, any program whose name
+    // matches is offered instead, under a line saying so, so a name typed on the wrong tab still finds its page.
+    var finder = hs.querySelector('[data-finder]'), kinds = null, progs = [], waiting = [], loading = false;
+    var root = finder ? finder.getAttribute('data-root') || '' : '', index = finder ? finder.getAttribute('data-index') || '' : '';
+    var loadNames = function (then) {
+      if (kinds || !finder) { kinds = kinds || {}; if (then) then(); return; }
+      if (then && waiting.indexOf(then) < 0) waiting.push(then);
+      if (loading) return;
+      loading = true;
+      loadFinder(finder, function (d) {
+        kinds = (d && d.kinds) || {}; progs = (d && d.programs) || [];
+        var w = waiting; waiting = [];
+        w.forEach(function (f) { f(); });
+      });
+    };
+    var cut = function (s) { return plain(s).split(/[^a-z0-9]+/).filter(Boolean); };
+    var PILL = { off: 'Day-off camp', summer: 'Summer camp', weekend: 'Weekend class' };
+    var kindRow = function (tab, r) {   // [key, name, what it is, where it leads]
+      var at = r[3].indexOf('#'), to = at > -1 ? r[3].slice(0, at) : r[3], hash = at > -1 ? r[3].slice(at) : '';
+      var camp = r[0].slice(0, 2) === 'c:';
+      return { href: root + to + index + hash, name: r[1], meta: r[2], pillText: PILL[tab],
+        event: { event: 'pas_program_pick', program_id: camp ? '' : r[0].slice(2), camp_id: camp ? r[0].slice(2) : '', method: 'home_search', hero_tab: tab } };
+    };
+    var namesFor = function (tab, noun, again) {
+      return function (text, hoodsToo) {
+        if (!kinds) { loadNames(again); return { rows: [] }; }
+        var words = cut(text), q = words.join(' ');
+        if (!words.length) return { rows: [] };
+        var ok = function (name) { var hay = cut(name); return words.every(function (w) { return hay.some(function (x) { return x.indexOf(w) === 0; }); }); };
+        var first = function (a, b) { return (cut(b[1]).join(' ').indexOf(q) === 0 ? 1 : 0) - (cut(a[1]).join(' ').indexOf(q) === 0 ? 1 : 0); };
+        var own = (kinds[tab] || []).filter(function (r) { return ok(r[1]); }).sort(first);
+        if (own.length || hoodsToo) return { rows: own.map(function (r) { return kindRow(tab, r); }) };
+        var other = progs.filter(function (r) { return ok(r[1]); }).sort(first);
+        return { note: 'No ' + noun + ' by that name. Other programs that match:', rows: other.map(function (r) {
+          return { href: root + 'programs/' + r[0] + '/' + index, name: r[1], meta: r[2] + (r[3] ? ' · ' + r[3] : ''), pillText: 'Program', event: { event: 'pas_program_pick', program_id: r[0], camp_id: '', method: 'home_search', hero_tab: tab } };
+        }) };
+      };
+    };
     all(hs, 'form[data-panel]').forEach(function (form) {
       var input = form.querySelector('.place-q'), say = form.querySelector('.hs-say'), tab = form.getAttribute('data-panel');
+      var noun = form.getAttribute('data-noun') || 'camp', picker = null;
+      var names = namesFor(tab, noun, function () { if (picker) picker.render(); });
       if (mine && !input.value) input.value = mine.text;
       var go = function (p) {
         var to = day && tab === 'off' ? day.value : form.getAttribute('action');
@@ -2061,15 +2128,23 @@ document.addEventListener('click', function (e) {
         track({ event: 'pas_hero_search', hero_tab: tab, place: p ? (p.kind === 'zip' ? 'zip' : 'neighborhood') : 'none', day_off: when });
         location.href = to;
       };
-      placePicker(input, lists, go);
+      picker = placePicker(input, lists, go, { names: names });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (!input.value.trim()) { forgetPlace(); go(null); return; }   // nothing typed: the whole list, in its own order
-        var p = placeFrom(lists, input.value);
-        if (p.error) { say.textContent = p.error; input.focus(); return; }
-        say.textContent = '';
-        go(p);
+        var text = input.value.trim();
+        if (!text) { forgetPlace(); go(null); return; }   // nothing typed: the whole list, in its own order
+        var p = placeFrom(lists, text);
+        if (!p.error) { say.textContent = ''; go(p); return; }
+        if (/^[\d\s-]+$/.test(text)) { say.textContent = p.error; input.focus(); return; }   // a ZIP code the site doesn't know
+        // Not a place: a name, then. The first one the list under the box would show opens.
+        loadNames(function () {
+          var hit = names(text, false).rows[0];
+          if (hit) { say.textContent = ''; picker.close(); track(hit.event); location.href = hit.href; return; }
+          say.textContent = 'That isn’t a Philadelphia neighborhood or a ' + noun + ' this site knows. Try your ZIP code, or another name.';
+          input.focus();
+        });
       });
+      input.addEventListener('focus', function () { loadNames(); });
       input.addEventListener('input', function () { if (say.textContent) say.textContent = ''; });
     });
   })();

@@ -511,8 +511,10 @@ button.btn{cursor:pointer;font-family:inherit}
 .find .hint a{color:var(--hero-ink)}
 .prose .find .hint{color:var(--muted)}
 .prose .find input{border:1.5px solid var(--line)}
-.finder-list a{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#0B2140}
-.finder-list li[aria-selected="true"] a,.finder-list a:hover{background:#DAEDFE}
+.finder-list a,.place-list a{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#0B2140}
+.finder-list li[aria-selected="true"] a,.finder-list a:hover,.place-list li[aria-selected="true"] a,.place-list a:hover{background:#DAEDFE}
+.place-list .finder-note{padding:8px 12px 2px}
+.place-list .finder-note:not(:first-child){border-top:1px solid #E3ECF6;margin-top:2px}
 .finder-meta{font-size:.88rem;color:#4D607A}
 .finder-note{padding:10px 12px;font-size:.93rem;color:#4D607A}
 .finder-note a{color:#1763B8}

@@ -120,7 +120,7 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   that search sends them to a list. Never which ZIP code or neighborhood. `pas_school_pick` (school,
   covered) when someone picks a school in the finder, `pas_school_request` (school) when they ask for one that isn't
   covered, `pas_school_save` (school) when they save a school as theirs, `pas_school_notify` (school).
-  `pas_program_pick` (program_id, method): method is `home_search`, `roster_search`, `program_page`, or `plan_my_week` (from Kids' Playground's "Plan my week" classes, with the day picked).
+  `pas_program_pick` (program_id, method): method is `home_search`, `roster_search`, `program_page`, or `plan_my_week` (from Kids' Playground's "Plan my week" classes, with the day picked). A name picked on the home page search's Days Off, Summer Camps or Weekends tab adds hero_tab (off, summer or weekend) and camp_id: a summer camp's own id, with program_id empty (even for a camp on its program's page). The tag manager's `pas_program_pick` tag doesn't send hero_tab or camp_id to GA4 until they're added to it.
 - **Moving around a page.** `pas_page_view` (view) fires when someone switches a page's view by hand: the roster's
   `week`, `cost`, `card` and `keep`, or the day-camps page's `who` and `days`. It doesn't fire for the view a page opens
   on. (The planners' List, Month, Who's open and Make it a calendar switches report through `pas_summer` and

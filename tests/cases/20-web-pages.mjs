@@ -1,7 +1,7 @@
 // The pages in a browser: they load clean, the sign-up notice sits where it should, quiet pages call nobody,
 // and signing in through the page works end to end.
 import { test, ok, eq, includes, excludes, matches, someone, codeIn, TODAY } from '../lib/harness.mjs';
-import { schools, programs, daysOff } from '../lib/data.mjs';
+import { schools, programs, daysOff, camps, weekendProgram, dayOffProgram } from '../lib/data.mjs';
 const flat = s => s.replace(/\s+/g, ' ').trim();
 
 const ANALYTICS = /googletagmanager|google-analytics|clarity\.ms|klaviyo/;
@@ -243,9 +243,9 @@ test('the home page search: a tab for each part of the year, and a ZIP code or a
   ok(await page.evaluate(() => (window.dataLayer || []).some(x => x.event === 'pas_hero_tab' && x.hero_tab === 'summer')), 'analytics hears which tab');
   await page.fill('#hs-q-summer', 'fish');
   await page.waitForSelector('#hs-q-summer-list:not([hidden])');
-  const picks = trim(await page.locator('#hs-q-summer-list b').allInnerTexts());
+  const picks = trim(await page.locator('#hs-q-summer-list .place-hood b').allInnerTexts());
   eq(picks.filter(x => /fishtown/i.test(x)).length, 1, 'Fishtown is offered once: ' + picks.join(', '));
-  await Promise.all([page.waitForURL(/\/summer-camps\/$/), page.locator('#hs-q-summer-list button').first().click()]);
+  await Promise.all([page.waitForURL(/\/summer-camps\/$/), page.locator('#hs-q-summer-list .place-hood').first().click()]);
   await page.waitForSelector('.focus .focus-on:not([hidden])');
   includes(await page.locator('.focus-name').innerText(), 'Fishtown', 'the summer list starts from the neighborhood');
   ok(await page.locator('[data-item] .mi-pill').count() > 2, 'with distances on the camps');
@@ -258,7 +258,8 @@ test('the home page search: a tab for each part of the year, and a ZIP code or a
   await page.fill('#hs-q-weekend', '00000'); await page.click('#hs-p-weekend .hs-go');
   matches(await page.locator('#hs-p-weekend .hs-say').innerText(), /isn’t one this site knows/, 'an unknown ZIP code');
   await page.fill('#hs-q-weekend', 'qqqq'); await page.click('#hs-p-weekend .hs-go');
-  matches(await page.locator('#hs-p-weekend .hs-say').innerText(), /neighborhood this site knows/, 'an unknown neighborhood');
+  await page.waitForFunction(() => document.querySelector('#hs-p-weekend .hs-say').textContent.length > 0);
+  matches(await page.locator('#hs-p-weekend .hs-say').innerText(), /neighborhood or a weekend class this site knows/, 'neither a neighborhood nor a name');
   await page.fill('#hs-q-weekend', '19147');
   await Promise.all([page.waitForURL(/\/weekends\/$/), page.click('#hs-p-weekend .hs-go')]);
   await page.waitForSelector('.focus .focus-on:not([hidden])');
@@ -282,6 +283,72 @@ test('the home page search: a tab for each part of the year, and a ZIP code or a
   await page.locator('#focus-zip-list button').first().click();
   includes(await page.locator('.focus-name').innerText(), 'Passyunk Square', 'picked from the list on the page');
   ok(!t.outside.some(u => /19147|fishtown|passyunk|philly/i.test(u)), 'where someone lives went nowhere');
+  eq(t.errors.length, 0, 'no page errors: ' + t.errors.join(' | '));
+  await t.close();
+});
+
+test('the home page search finds names on every tab: a camp or class opens its own page, and a name from another part of the year is still found', async (ctx) => {
+  const b = await ctx.browser();
+  const t = await b.context(ctx.site, { width: 390, height: 844, mobile: true });
+  const words = s => s.toLowerCase().replace(/[’'.]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const holds = (name, typed) => words(typed).every(w => words(name).some(x => x.startsWith(w)));   // how the box matches a name
+  // What analytics heard last, kept across the page change a pick makes.
+  const listen = pg => pg.evaluate(() => { const d = window.dataLayer = window.dataLayer || []; const push = d.push; d.push = function (x) { try { if (x && x.event === 'pas_program_pick') sessionStorage.setItem('pick', JSON.stringify(x)); } catch (e) { /* no storage */ } return push.apply(d, arguments); }; });
+  const heard = async pg => JSON.parse(await pg.evaluate(() => sessionStorage.getItem('pick') || 'null'));
+  const C = camps().camps, own = C.find(c => !c.program), tied = C.find(c => c.program);
+  // Summer Camps: a camp's name, picked from the list under the box, opens the camp's own page.
+  let page = await t.open('/');
+  await page.click('#hs-t-summer');
+  includes(await page.getAttribute('#hs-q-summer', 'placeholder'), 'camp name', 'the box says names work');
+  await listen(page);
+  await page.fill('#hs-q-summer', own.name);
+  const row = page.locator('#hs-q-summer-list a.place-name', { hasText: own.name }).first();
+  await row.waitFor();
+  includes(flat(await row.innerText()), 'Summer camp', 'labeled as a summer camp');
+  await Promise.all([page.waitForURL(new RegExp(`/summer-camps/${own.id}/$`)), row.click()]);
+  const pick = await heard(page);
+  eq(pick && pick.camp_id, own.id, 'analytics hears which camp');
+  eq(pick.hero_tab, 'summer'); eq(pick.method, 'home_search');
+  // A camp that lives on its program's page leads there, to its Summer part.
+  page = await t.open('/');
+  await page.click('#hs-t-summer');
+  await page.fill('#hs-q-summer', tied.name);
+  const tiedRow = page.locator('#hs-q-summer-list a.place-name', { hasText: tied.name }).first();
+  await tiedRow.waitFor();
+  await Promise.all([page.waitForURL(new RegExp(`/programs/${tied.program}/#summer$`)), tiedRow.click()]);
+  // Weekends: the name typed and sent (the keyboard's Go), with nothing picked, opens the first match: the class's
+  // page, at Weekends.
+  const wk = weekendProgram().program;
+  page = await t.open('/');
+  await page.click('#hs-t-weekend');
+  await page.fill('#hs-q-weekend', wk.name);
+  await Promise.all([page.waitForURL(new RegExp(`/programs/${wk.id}/#weekend$`)), page.press('#hs-q-weekend', 'Enter')]);
+  // Days Off: the arrow keys reach a name, and Enter opens it, at Days off.
+  const off = dayOffProgram();
+  page = await t.open('/');
+  await page.click('#hs-t-off');
+  await page.fill('#hs-q-off', off.name);
+  await page.locator('#hs-q-off-list a.place-name').first().waitFor();
+  const offRows = (await page.locator('#hs-q-off-list li[role=option]').allInnerTexts()).map(flat);
+  const at = offRows.findIndex(x => x.startsWith(off.name));
+  ok(at > -1, 'the day-off camp is offered: ' + offRows.join(' | '));
+  for (let i = 0; i <= at; i++) await page.keyboard.press('ArrowDown');
+  await Promise.all([page.waitForURL(new RegExp(`/programs/${off.id}/#days-off$`)), page.keyboard.press('Enter')]);
+  // A program with no weekend classes, typed on Weekends: no dead end. It's offered under a line saying so.
+  const weekend = programs().filter(p => p.weekend);
+  const other = programs().find(p => !p.weekend && !weekend.some(w => holds(w.name, p.name)) && words(p.name).length > 1);
+  page = await t.open('/');
+  await page.click('#hs-t-weekend');
+  await page.fill('#hs-q-weekend', other.name);
+  await page.locator('#hs-q-weekend-list .finder-note').waitFor();
+  includes(await page.locator('#hs-q-weekend-list .finder-note').innerText(), 'No weekend class by that name');
+  const otherRow = page.locator('#hs-q-weekend-list a.place-name', { hasText: other.name }).first();
+  includes(flat(await otherRow.innerText()), 'Program', 'labeled as a program');
+  eq(await otherRow.getAttribute('href'), `programs/${other.id}/`, 'and leads to its page');
+  // A neighborhood still comes first, and nothing else is offered under it from another part of the year.
+  await page.fill('#hs-q-weekend', 'fishtown');
+  await page.locator('#hs-q-weekend-list .place-hood').first().waitFor();
+  eq(await page.locator('#hs-q-weekend-list .finder-note').count(), 0, 'no "other programs" under a neighborhood');
   eq(t.errors.length, 0, 'no page errors: ' + t.errors.join(' | '));
   await t.close();
 });
