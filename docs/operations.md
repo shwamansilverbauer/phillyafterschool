@@ -126,6 +126,14 @@ in. What it costs: the Claude plan's usage for up to nine short sessions a day, 
 and end within a minute; GitHub Actions, nothing more than before. To stop the review alone, set `"review": false`
 under `code` in `scripts/gate.config.json` (a pull request, which waits for Josh) and pause the task.
 
+**The closings watch** (step P8; `docs/closures.md`). While either closings switch is on, the site reads the District's
+news feed every ten minutes from 4:30 am to 10:30 pm (it rides the ten-minute `push_run` the mailbox script makes, so
+it stops if that script stops). It notifies the owners once when the District's site answers in a shape it can't read
+(and again when it can), once when the site hasn't answered for three hours, and once for each post that looks like a
+closing but can't be placed. `/edit/closures/` shows its last read and has a dry run. Nothing is kept on the host but
+the events, who was told, programs' answers and families' requests, in the accounts database (and so in the daily
+copies).
+
 ## Sending email
 
 The site's own emails (sign-in codes, invitations, notices to managers and to you, and what the forms send to the

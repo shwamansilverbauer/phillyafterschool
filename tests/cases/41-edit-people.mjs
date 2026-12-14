@@ -151,7 +151,7 @@ test('each preset opens only its pages: Marketing edits wording, sees numbers an
   eq((await team(sam)).join(' '), 'edit/home/ edit/stats/ edit/switches/ edit/claims/ edit/premium/ edit/updates/ edit/requests/ edit/');
   eq((await team(rae)).join(' '), 'edit/home/ edit/switches/ edit/ edit/emails/');
   const own = await teamOf(ctx, site.admins[0]);
-  ok(own.admin === true); ok(own.team.includes('edit/people/') && own.team.includes('edit/needs/') && own.team.length === 13, own.team.join(' '));
+  ok(own.admin === true); ok(own.team.includes('edit/people/') && own.team.includes('edit/needs/') && own.team.length === 14, own.team.join(' '));   // 14 since step P8's School closings
   ok(!('team' in (await teamOf(ctx, other))), 'a parent is told nothing');
   // site.js draws its one door, "Admin", while the account opens any admin page, and forgets it on signing out; the
   // server writes each person's side menu itself (step A10).
@@ -210,7 +210,7 @@ test('today’s editors keep what they could do (the Editor preset), Needs you s
   for (const rel of ['home/', '', 'emails/', 'stats/', 'claims/', 'requests/', 'queue/', 'needs/', 'autopilot/', 'switches/']) eq((await E.get(rel)).status, 200, rel || 'edit/');
   eq((await E.get('people/')).to, '../home/', 'People is for owners');
   includes((await E.get('claims/')).html, 'Give a listing to an account by hand');
-  eq((await teamOf(ctx, ed)).team.join(' '), 'edit/home/ edit/needs/ edit/stats/ edit/switches/ edit/claims/ edit/premium/ edit/updates/ edit/requests/ edit/queue/ edit/autopilot/ edit/ edit/emails/');
+  eq((await teamOf(ctx, ed)).team.join(' '), 'edit/home/ edit/needs/ edit/stats/ edit/switches/ edit/claims/ edit/premium/ edit/updates/ edit/requests/ edit/queue/ edit/autopilot/ edit/closures/ edit/ edit/emails/');   // School closings opens with Decide (step P8)
   // Needs you: claims and the rest are theirs; the switch, Approve and Decline, publishing a review and the mail are not.
   const n = await E.get('needs/');
   excludes(n.html, 'value="approve"'); excludes(n.html, 'name="to" value="on"'); excludes(n.html, 'value="review_ok"');

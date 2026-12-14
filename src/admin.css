@@ -66,3 +66,9 @@ html.adm body{background:var(--bg)}
   .adm-acct{margin-left:0;width:100%;gap:2px 16px}
   .adm-brand{font-size:1.15rem}
 }
+
+/* School closings (step P8) */
+.closings .cl-bad{color:#8A1C1C;font-weight:600}
+.closings .cl-event{border-top:1px solid #D5E2F2;padding:12px 0}
+.closings .cl-event.is-focus{background:#FFF8DD;padding:12px}
+.closings .cl-dry{border:2px dashed #96C9FF}

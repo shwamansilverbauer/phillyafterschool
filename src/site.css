@@ -369,7 +369,7 @@ button.btn{cursor:pointer;font-family:inherit}
 .spot-item dd .hint{display:block;font-size:.9rem}
 .spot-item dd .served{padding-left:15px}
 .spot-item dd .served + .served{margin-top:4px}
-.spot-live:not(:has(.space-mark:not([hidden]),.claimed-mark:not([hidden]))){display:none}
+.spot-live:not(:has(.space-mark:not([hidden]),.claimed-mark:not([hidden]),.closure-mark:not([hidden]))){display:none}
 @media (max-width:560px){.spot{padding:18px 18px 6px}.spot-grid{gap:0}}
 /* which schools it works for: one row a school, how it serves it and when */
 .serve-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -1330,6 +1330,18 @@ ul.cols li{break-inside:avoid;padding:3px 0}
 .pm-cta .actions{margin:0;align-items:center}
 .space-mark{display:inline-flex;align-items:baseline;gap:4px;font-size:.84rem;border-radius:999px;padding:3px 12px;white-space:nowrap;background:var(--cell-off);color:var(--ink)}
 .space-mark[hidden]{display:none}
+/* School closings (step P8): the strip on a school's page, the closings page and the answer page */
+.closure-strip{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#FFF4CC;border:1px solid #F3C613;color:var(--ink);line-height:1.45}
+.closure-strip[hidden],.closure-mark[hidden]{display:none}
+.closure-strip .cl-line{display:block}
+.closure-strip .cl-line + .cl-line{margin-top:6px}
+.cl-said{display:block;margin:4px 0}
+.cl-go{display:inline-block;margin-top:4px;font-weight:700}
+.cl-page .cl-pick{max-width:360px;margin:0 0 16px}
+.cl-page .cl-event{margin:0 0 16px}
+.cl-list{margin:6px 0 12px;padding-left:20px}
+.cl-list li{margin:3px 0}
+.cl-answer .cl-choices{margin:14px 0}
 .space-mark b{font-weight:700}
 .space-mark.open{background:var(--green-bg);color:var(--green-ink)}
 .space-mark.waitlist{background:var(--warn);color:var(--warn-ink)}

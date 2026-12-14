@@ -159,6 +159,7 @@ below).
 | The queue, `/edit/queue/` | `decide` | |
 | Needs you, `/edit/needs/` | `decide`, `publish` or `mail` | Claims, photos, words, premium and queue items, and declining a review: `decide`. Approve, Decline, Undo and publishing a review: `publish`. Mail: `mail` (anyone else sees a count). The autopilot's mode and "Code merges by itself": `switches`. Code waiting for you, with Approve and Decline: `publish-code` (owners) |
 | What the autopilot merged, `/edit/autopilot/` | `decide` or `publish` | Undo on a run's merge: `publish`. Undo on a code merge: `publish-code` (owners) |
+| School closings, `/edit/closures/` (step P8) | `decide` or `publish` | Take it back and the dry run: `publish` |
 | Switches, `/edit/switches/` | Anyone on the team, to read | Turning one: `switches` |
 | People, `/edit/people/` | Owners | |
 
@@ -230,7 +231,7 @@ address changed, and no permission did.
   | Listings | Premium listings, Families asking |
   | Words and emails | Edit the site's wording, The site's emails |
   | Numbers | Site numbers |
-  | Running the site | What the autopilot merged, Switches |
+  | Running the site | What the autopilot merged, School closings, Switches |
   | People | People |
 
 - **A new admin page** gets its row in `TEAM_PAGES` and a place in `TEAM_GROUPS`. That is all it takes to be in the
@@ -277,7 +278,10 @@ from the admin's side menu and the admin home.
   back to them" (`"readBack"`, built off; see "A written update, read back to the manager" in
   `docs/program-managers.md`); step M2's "More of the listing in the manager's own tools" (`"moreFields"`, built off;
   see "More of the listing in its own fields" in `docs/program-managers.md`); and "Sign-up dates need an account"
-  (`"datesNeedAccount"`, built off; see the section of that name in `docs/pages.md`). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
+  (`"datesNeedAccount"`, built off; see the section of that name in `docs/pages.md`); and step P8's two closings
+  switches, one setting that is a list, `"closures"`: "The closings watch, for you only" (`watch`) and "School closings
+  for families and programs" (`families`), both built off (see `docs/closures.md`; where and when the watch reads is
+  `"closures"` in `site.config.json`, not a switch). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
   reading waits for the manager's yes before it goes to Josh, 3) and `"queueRunTimes"` (when the queue run reads the
   queue, Philadelphia time, for "next at 2:35 pm"). Prices, payment links, premium, the mail settings
   and the admins list stay in `site.config.json`, changed by a pull request, so a signed-in browser can't change who
