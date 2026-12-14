@@ -30984,5 +30984,89 @@
         ]
       }
     ]
+  },
+  {
+    "id": "phillys-got-dance",
+    "name": "Philly’s Got Dance",
+    "what": "A West Philadelphia dance studio on Locust Street with Saturday classes for kids: hip-hop, tumbling, ballet, jazz and majorette",
+    "types": [
+      "movement"
+    ],
+    "offers": [
+      "Hip-Hop and Tumbling",
+      "Beginner Ballet",
+      "Hip-Hop and Majorette",
+      "Ballet and Jazz"
+    ],
+    "keywords": [
+      "dance",
+      "hip-hop",
+      "hip hop",
+      "ballet",
+      "jazz",
+      "majorette",
+      "tumbling",
+      "Saturday",
+      "Locust Street",
+      "University City",
+      "West Philly"
+    ],
+    "address": "4305 Locust St",
+    "neighborhoods": [
+      "University City"
+    ],
+    "grades": null,
+    "gradeNote": "Ages 3–6 and ages 7 and up on Saturdays",
+    "hours": "Saturdays, 10 am to 2 pm: ages 3–6 from 10 to noon, ages 7 and up from noon to 2.",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "cost"
+    ],
+    "phone": "267-304-0860",
+    "website": "https://www.phillysgotdance.com/",
+    "register": {
+      "how": "online",
+      "url": "https://www.phillysgotdance.com/registration",
+      "label": "Register",
+      "note": "Sign up on its registration page."
+    },
+    "note": "Its classes page asks families to contact the studio for current tuition and to confirm openings and holiday dates before the first visit.",
+    "sources": [
+      {
+        "label": "Philly’s Got Dance: classes",
+        "url": "https://www.phillysgotdance.com/classes"
+      },
+      {
+        "label": "Philly’s Got Dance: registration",
+        "url": "https://www.phillysgotdance.com/registration"
+      }
+    ],
+    "lastVerified": "2026-12-13",
+    "scope": "weekend",
+    "schools": {},
+    "weekend": {
+      "summary": "Saturday classes at the Locust Street studio. Ages 3–6: Hip-Hop and Tumbling at 10, Beginner Ballet at 11. Ages 7 and up: Hip-Hop and Majorette at noon, Ballet and Jazz at 1.",
+      "days": [
+        "sat"
+      ],
+      "times": {
+        "sat": "10 am to 2 pm"
+      },
+      "cost": "Not posted yet",
+      "url": "https://www.phillysgotdance.com/classes",
+      "check": {
+        "url": "https://www.phillysgotdance.com/classes",
+        "how": "fetch",
+        "look": "The classes page lists the Philadelphia Saturday Studio schedule by age group with each class’s hour.",
+        "notes": "Tuition isn’t posted there; the page says to contact the studio."
+      },
+      "sources": [
+        {
+          "label": "Philly’s Got Dance: classes",
+          "url": "https://www.phillysgotdance.com/classes"
+        }
+      ],
+      "checked": "2026-12-13"
+    }
   }
 ]

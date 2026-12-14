@@ -1,0 +1,308 @@
+{
+  "run": "queue-2026-12-13-1435",
+  "items": [
+    {
+      "item": "sfc95d48da5",
+      "kind": "new-listing",
+      "listing": "p:phillys-got-dance",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Philly’s Got Dance",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Contact Philly’s Got Dance to learn which programs are currently available near you.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A West Philadelphia dance studio on Locust Street with Saturday classes for kids: hip-hop, tumbling, ballet, jazz and majorette",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Philadelphia Saturday Studio 4305 Locust Street, Philadelphia, PA 19104 Ages 3–6 10–11 AM: Hip-Hop & Tumbling 11 AM–noon: Beginner Ballet Ages 7+ Noon–1 PM: Hip-Hop & Majorette 1–2 PM: Ballet & Jazz",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Philadelphia Saturday Studio 4305 Locust Street, Philadelphia, PA 19104 Ages 3–6 10–11 AM: Hip-Hop & Tumbling 11 AM–noon: Beginner Ballet Ages 7+ Noon–1 PM: Hip-Hop & Majorette 1–2 PM: Ballet & Jazz",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "offers",
+          "old": null,
+          "new": [
+            "Hip-Hop and Tumbling",
+            "Beginner Ballet",
+            "Hip-Hop and Majorette",
+            "Ballet and Jazz"
+          ],
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Philadelphia Saturday Studio 4305 Locust Street, Philadelphia, PA 19104 Ages 3–6 10–11 AM: Hip-Hop & Tumbling 11 AM–noon: Beginner Ballet Ages 7+ Noon–1 PM: Hip-Hop & Majorette 1–2 PM: Ballet & Jazz",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "dance",
+            "hip-hop",
+            "hip hop",
+            "ballet",
+            "jazz",
+            "majorette",
+            "tumbling",
+            "Saturday",
+            "Locust Street",
+            "University City",
+            "West Philly"
+          ],
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Philadelphia Saturday Studio 4305 Locust Street, Philadelphia, PA 19104 Ages 3–6 10–11 AM: Hip-Hop & Tumbling 11 AM–noon: Beginner Ballet Ages 7+ Noon–1 PM: Hip-Hop & Majorette 1–2 PM: Ballet & Jazz",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "4305 Locust St",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Philadelphia Saturday Studio 4305 Locust Street, Philadelphia, PA 19104",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "University City"
+          ],
+          "source": "https://www.phillysgotdance.com/",
+          "quote": "Serving children and families in West Philadelphia, University City",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "Ages 3–6 and ages 7 and up on Saturdays",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Philadelphia Saturday Studio 4305 Locust Street, Philadelphia, PA 19104 Ages 3–6 10–11 AM: Hip-Hop & Tumbling 11 AM–noon: Beginner Ballet Ages 7+ Noon–1 PM: Hip-Hop & Majorette 1–2 PM: Ballet & Jazz",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Saturdays, 10 am to 2 pm: ages 3–6 from 10 to noon, ages 7 and up from noon to 2.",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Philadelphia Saturday Studio 4305 Locust Street, Philadelphia, PA 19104 Ages 3–6 10–11 AM: Hip-Hop & Tumbling 11 AM–noon: Beginner Ballet Ages 7+ Noon–1 PM: Hip-Hop & Majorette 1–2 PM: Ballet & Jazz",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not posted yet",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "notPosted",
+          "old": null,
+          "new": [
+            "cost"
+          ],
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-304-0860",
+          "source": "https://www.phillysgotdance.com/registration",
+          "quote": "Phone: 267-304-0860",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.phillysgotdance.com/",
+          "source": "https://www.phillysgotdance.com/",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "online",
+          "source": "https://www.phillysgotdance.com/registration",
+          "quote": "Submit Registration",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "register.url",
+          "old": null,
+          "new": "https://www.phillysgotdance.com/registration",
+          "source": "https://www.phillysgotdance.com/registration",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "register.label",
+          "old": null,
+          "new": "Register",
+          "source": "https://www.phillysgotdance.com/registration",
+          "quote": "Submit Registration",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Sign up on its registration page.",
+          "source": "https://www.phillysgotdance.com/registration",
+          "quote": "Submit Registration",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Its classes page asks families to contact the studio for current tuition and to confirm openings and holiday dates before the first visit.",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Contact PGD for current tuition and registration fees. First class: Wear comfortable clothes you can move in and bring water. Confirm openings and holiday dates with PGD before your first visit.",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.phillysgotdance.com/classes].label",
+          "old": null,
+          "new": "Philly’s Got Dance: classes",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.phillysgotdance.com/classes].url",
+          "old": null,
+          "new": "https://www.phillysgotdance.com/classes",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.phillysgotdance.com/registration].label",
+          "old": null,
+          "new": "Philly’s Got Dance: registration",
+          "source": "https://www.phillysgotdance.com/registration",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.phillysgotdance.com/registration].url",
+          "old": null,
+          "new": "https://www.phillysgotdance.com/registration",
+          "source": "https://www.phillysgotdance.com/registration",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "scope",
+          "old": null,
+          "new": "weekend",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Philadelphia Saturday Studio 4305 Locust Street, Philadelphia, PA 19104 Ages 3–6 10–11 AM: Hip-Hop & Tumbling 11 AM–noon: Beginner Ballet Ages 7+ Noon–1 PM: Hip-Hop & Majorette 1–2 PM: Ballet & Jazz",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.summary",
+          "old": null,
+          "new": "Saturday classes at the Locust Street studio. Ages 3–6: Hip-Hop and Tumbling at 10, Beginner Ballet at 11. Ages 7 and up: Hip-Hop and Majorette at noon, Ballet and Jazz at 1.",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Philadelphia Saturday Studio 4305 Locust Street, Philadelphia, PA 19104 Ages 3–6 10–11 AM: Hip-Hop & Tumbling 11 AM–noon: Beginner Ballet Ages 7+ Noon–1 PM: Hip-Hop & Majorette 1–2 PM: Ballet & Jazz",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.days",
+          "old": null,
+          "new": [
+            "sat"
+          ],
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Philadelphia Saturday Studio 4305 Locust Street, Philadelphia, PA 19104 Ages 3–6 10–11 AM: Hip-Hop & Tumbling 11 AM–noon: Beginner Ballet Ages 7+ Noon–1 PM: Hip-Hop & Majorette 1–2 PM: Ballet & Jazz",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.times.sat",
+          "old": null,
+          "new": "10 am to 2 pm",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "Philadelphia Saturday Studio 4305 Locust Street, Philadelphia, PA 19104 Ages 3–6 10–11 AM: Hip-Hop & Tumbling 11 AM–noon: Beginner Ballet Ages 7+ Noon–1 PM: Hip-Hop & Majorette 1–2 PM: Ballet & Jazz",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.cost",
+          "old": null,
+          "new": "Not posted yet",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.url",
+          "old": null,
+          "new": "https://www.phillysgotdance.com/classes",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://www.phillysgotdance.com/classes].label",
+          "old": null,
+          "new": "Philly’s Got Dance: classes",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://www.phillysgotdance.com/classes].url",
+          "old": null,
+          "new": "https://www.phillysgotdance.com/classes",
+          "source": "https://www.phillysgotdance.com/classes",
+          "quote": "",
+          "read": "2026-12-13",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
