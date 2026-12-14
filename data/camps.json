@@ -2901,6 +2901,56 @@
     "look": "The programs overview lists each camp’s location, ages, dates, hours and price range in plain text. Week packages (/enrollment/pricing), daily schedules (/enrollment/dates-and-schedules) and before and after care (/programs/additional-options) sit in tabs a browser shows only on a click.",
     "notes": "A plain fetch got HTTP 403 on 2026-12-14; a browser reads it. Prices are packages of three to seven weeks, not a weekly rate."
    }
+  },
+  {
+   "id": "germantown-academy-summer-camps",
+   "name": "Germantown Academy Summer Camps",
+   "what": "A traditional day camp on Germantown Academy’s 126-acre Fort Washington campus, with swimming, ropes courses, zip lining, archery, athletics, arts and crafts and STEM, plus a PreK–K Adventurers camp and field-trip groups for older campers.",
+   "types": [
+    "daycamp"
+   ],
+   "ages": "Ages 4 to 15, grouped by the grade entering in the fall (PreK to grade 9)",
+   "ageMin": 4,
+   "ageMax": 15,
+   "season": 2026,
+   "weeks": "June 22 to August 14, 2026, booked by the week",
+   "hours": "9 am to 3:30 pm",
+   "extended": "Extended Day 8 to 9 am, $75 a week, and 3:30 to 4:30 or 5:30 pm, $75 or $100 a week.",
+   "cost": "Adventurers (PreK–K) is $535 a week; the other camps’ prices are in the registration system.",
+   "weekly": 535,
+   "price": "paid",
+   "address": "340 Morris Rd, Fort Washington, PA 19034",
+   "town": "Fort Washington, PA",
+   "phone": "267-405-7321",
+   "website": "https://www.gacamp.org/",
+   "registerUrl": "https://campscui.active.com/orgs/GermantownAcademy?season=3738740",
+   "signup": "The camp’s pages still describe summer 2026; next summer’s weeks and prices aren’t posted yet.",
+   "note": "These are summer 2026 details. The 9 am to 3:30 pm day and the $535 price are stated for the Adventurers camp.",
+   "vouch": {
+    "kind": "school",
+    "url": "https://www.germantownacademy.org/"
+   },
+   "sources": [
+    {
+     "label": "Germantown Academy Summer Camps: dates and rates",
+     "url": "https://www.gacamp.org/dates-rates"
+    },
+    {
+     "label": "Germantown Academy Summer Camps: Adventurers",
+     "url": "https://www.gacamp.org/adventurers"
+    },
+    {
+     "label": "Germantown Academy Summer Camps: day camp",
+     "url": "https://www.gacamp.org/day-camp"
+    }
+   ],
+   "checked": "2026-12-14",
+   "check": {
+    "url": "https://www.gacamp.org/dates-rates",
+    "how": "fetch",
+    "look": "“Dates & Rates” lists the weeks and Extended Day. The Adventurers page gives its fee and hours; the Day Camp page’s groups are in tabs.",
+    "notes": "Read in a browser and with a plain fetch on 2026-12-14. Day camp prices for grades 1 to 9 aren’t on the pages; they may be in the ACTIVE registration."
+   }
   }
  ],
  "todo": [
@@ -3357,9 +3407,9 @@
    "kind": "school",
    "website": "https://www.germantownacademy.net/",
    "town": "Fort Washington, PA",
-   "camp": null,
+   "camp": "germantown-academy-summer-camps",
    "checked": "2026-12-14",
-   "note": "Runs a day camp at its Fort Washington campus, at gacamp.org; proposed for Josh in its own pull request, since the gate can’t check a vouch from a school the site doesn’t list."
+   "note": "Runs a day camp at its Fort Washington campus, at gacamp.org."
   },
   {
    "name": "Kaiserman JCC",

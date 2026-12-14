@@ -1,0 +1,285 @@
+{
+  "run": "camps-2026-12-14-held",
+  "items": [
+    {
+      "item": "camp:germantown-academy-summer-camps",
+      "kind": "new-listing",
+      "listing": "c:germantown-academy-summer-camps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Germantown Academy Summer Camps",
+          "source": "https://www.gacamp.org/our-camp",
+          "quote": "Germantown Academy offers children ages 4 to 15 a diverse and fun, engaging day camp experience",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A traditional day camp on Germantown Academy’s 126-acre Fort Washington campus, with swimming, ropes courses, zip lining, archery, athletics, arts and crafts and STEM, plus a PreK–K Adventurers camp and field-trip groups for older campers.",
+          "source": "https://www.gacamp.org/our-camp",
+          "quote": "at the school’s beautiful 126-acre campus in Fort Washington",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A traditional day camp on Germantown Academy’s 126-acre Fort Washington campus, with swimming, ropes courses, zip lining, archery, athletics, arts and crafts and STEM, plus a PreK–K Adventurers camp and field-trip groups for older campers.",
+          "source": "https://www.gacamp.org/day-camp",
+          "quote": "Campers will enjoy activities such as swimming, ropes courses, zip lining, archery, athletics, arts and crafts, STEM, and more.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp"
+          ],
+          "source": "https://www.gacamp.org/day-camp",
+          "quote": "This traditional Day Camp experience is for campers entering Grades 1-5.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 4 to 15, grouped by the grade entering in the fall (PreK to grade 9)",
+          "source": "https://www.gacamp.org/our-camp",
+          "quote": "Germantown Academy offers children ages 4 to 15 a diverse and fun, engaging day camp experience",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 4 to 15, grouped by the grade entering in the fall (PreK to grade 9)",
+          "source": "https://www.gacamp.org/day-camp",
+          "quote": "All programs are based on the grade your camper(s) will enter in the fall.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 4 to 15, grouped by the grade entering in the fall (PreK to grade 9)",
+          "source": "https://www.gacamp.org/day-camp",
+          "quote": "counselors in training (grades 9)",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 4,
+          "source": "https://www.gacamp.org/our-camp",
+          "quote": "children ages 4 to 15",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 15,
+          "source": "https://www.gacamp.org/our-camp",
+          "quote": "children ages 4 to 15",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "SUMMER 2026 Week 1: June 22 - 26",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 22 to August 14, 2026, booked by the week",
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "REFUND POLICY 2026",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 22 to August 14, 2026, booked by the week",
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "SUMMER 2026 Week 1: June 22 - 26 Week 2: June 29 - July 3 Week 3: July 6 - 10 Week 4: July 13 - 17 Week 5: July 20 - 24 Week 6: July 27 - 31 Week 7: August 3 - 7 Week 8: August 10 - 14",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3:30 pm",
+          "source": "https://www.gacamp.org/adventurers",
+          "quote": "Fees: $535/week Time: 9am - 3:30pm",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Extended Day 8 to 9 am, $75 a week, and 3:30 to 4:30 or 5:30 pm, $75 or $100 a week.",
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "AM Extended Day: 8:00 - 9:00am $75/week PM Extended Day: 3:30 – 5:30pm 4:30 Carline - $75/week 5:30 Carline - $100/week",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Adventurers (PreK–K) is $535 a week; the other camps’ prices are in the registration system.",
+          "source": "https://www.gacamp.org/adventurers",
+          "quote": "Fees: $535/week",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 535,
+          "source": "https://www.gacamp.org/adventurers",
+          "quote": "Fees: $535/week",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.gacamp.org/adventurers",
+          "quote": "Fees: $535/week",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "340 Morris Rd, Fort Washington, PA 19034",
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "Germantown Academy • 340 Morris Road • Fort Washington, PA 19034 • 267-405-7321",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Fort Washington, PA",
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "Germantown Academy • 340 Morris Road • Fort Washington, PA 19034",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-405-7321",
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "Germantown Academy • 340 Morris Road • Fort Washington, PA 19034 • 267-405-7321",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.gacamp.org/",
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "GA SUMMER CAMPS",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://campscui.active.com/orgs/GermantownAcademy?season=3738740",
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "REGISTER NOW",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The camp’s pages still describe summer 2026; next summer’s weeks and prices aren’t posted yet.",
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "SUMMER 2026 Week 1: June 22 - 26",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "These are summer 2026 details. The 9 am to 3:30 pm day and the $535 price are stated for the Adventurers camp.",
+          "source": "https://www.gacamp.org/adventurers",
+          "quote": "Fees: $535/week Time: 9am - 3:30pm",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "These are summer 2026 details. The 9 am to 3:30 pm day and the $535 price are stated for the Adventurers camp.",
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "SUMMER 2026 Week 1: June 22 - 26",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "school",
+          "source": "https://www.germantownacademy.org/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.url",
+          "old": null,
+          "new": "https://www.germantownacademy.org/",
+          "source": "https://www.germantownacademy.org/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.gacamp.org/dates-rates]",
+          "old": null,
+          "new": null,
+          "source": "https://www.gacamp.org/dates-rates",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.gacamp.org/adventurers]",
+          "old": null,
+          "new": null,
+          "source": "https://www.gacamp.org/adventurers",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.gacamp.org/day-camp]",
+          "old": null,
+          "new": null,
+          "source": "https://www.gacamp.org/day-camp",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
