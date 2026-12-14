@@ -7,5 +7,5 @@
   "readBack": true,
   "moreFields": true,
   "datesNeedAccount": true,
-  "closures": []
+  "closures": ["families"]
 }
