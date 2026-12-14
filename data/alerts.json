@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-13",
+  "generated": "2026-12-14",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -484,6 +484,10 @@
     {
       "id": "ad-prima-overbrook",
       "name": "Ad Prima Overbrook"
+    },
+    {
+      "id": "wissahickon-charter-awbury",
+      "name": "Wissahickon Charter (Awbury)"
     }
   ],
   "programs": [
@@ -2894,6 +2898,20 @@
       "parts": [
         "after"
       ]
+    },
+    {
+      "id": "wcs-after-school",
+      "name": "Wissahickon Charter After School Program at Wissahickon Charter (Awbury)",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "wcs-sports-clubs",
+      "name": "School sports and extracurricular activities at Wissahickon Charter (Awbury)",
+      "parts": [
+        "after"
+      ]
     }
   ],
   "camps": [
@@ -3157,21 +3175,21 @@
   },
   "alerts": [
     {
-      "id": "campnews-zazz-summer-camp-2026-12-10",
-      "kind": "update",
-      "date": "2026-12-10",
-      "sendOn": "2026-12-11",
-      "expires": "2026-12-13",
+      "id": "added-wissahickon-charter-awbury",
+      "kind": "added",
+      "date": "2026-12-13",
+      "sendOn": "2026-12-13",
+      "expires": "2026-12-15",
       "schools": [],
       "programs": [],
-      "camps": [
-        "zazz-summer-camp"
+      "waiting": [
+        "wissahickon-charter-school"
       ],
-      "when": "Update",
-      "title": "ZAZZ Dance & Drama",
-      "text": "Summer 2027 is posted: 10 weeks from June 14, $375 a week.",
-      "url": "https://phillyafterschool.org/programs/zazz-dance/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp"
+      "when": "New",
+      "title": "Wissahickon Charter (Awbury) now has a page",
+      "text": "You asked to be told. 2 programs are listed for Wissahickon Charter (Awbury) so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
     },
     {
       "id": "campnews-allens-lane-art-camp-2026-12-13",
@@ -3647,6 +3665,21 @@
       "button": "See Independence Charter’s week"
     },
     {
+      "id": "off-wissahickon-charter-awbury-2026-12-21",
+      "kind": "dayoff",
+      "date": "2026-12-21",
+      "sendOn": "2026-12-06",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Monday, December 21 to Friday, January 1",
+      "title": "No school at Wissahickon Charter (Awbury): Winter recess",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
+    },
+    {
       "id": "off-byers-2026-12-22",
       "kind": "dayoff",
       "date": "2026-12-22",
@@ -3930,7 +3963,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Wednesday, December 23 to Friday, January 1",
       "title": "No school: Winter recess",
@@ -8029,6 +8063,46 @@
       "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
       "url": "https://phillyafterschool.org/willard/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Willard’s week"
+    },
+    {
+      "id": "week-wissahickon-charter-awbury-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "wissahickon-charter-awbury"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Wissahickon Charter (Awbury)",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
     },
     {
       "id": "week-wright-2026-12-21",
@@ -13043,6 +13117,46 @@
       "button": "See Willard’s week"
     },
     {
+      "id": "week-wissahickon-charter-awbury-2026-12-28",
+      "kind": "week",
+      "date": "2027-01-01",
+      "sendOn": "2026-12-27",
+      "expires": "2026-12-30",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "wissahickon-charter-awbury"
+      ],
+      "when": "Week of December 28",
+      "title": "This week at Wissahickon Charter (Awbury)",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
+    },
+    {
       "id": "week-wright-2026-12-28",
       "kind": "week",
       "date": "2027-01-01",
@@ -13228,6 +13342,21 @@
       "text": "From Tacony Academy’s own calendar. One listed program has posted a camp: The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/tacony/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Tacony Academy’s week"
+    },
+    {
+      "id": "off-wissahickon-charter-awbury-2027-01-04",
+      "kind": "dayoff",
+      "date": "2027-01-04",
+      "sendOn": "2026-12-20",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Monday, January 4",
+      "title": "No school at Wissahickon Charter (Awbury): Professional development, school closed",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. One listed program has posted a camp: The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
     },
     {
       "id": "campreg-philly-art-center-2027-01-06",
@@ -13612,7 +13741,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Friday, January 15",
       "title": "No school: Staff professional development",
@@ -13840,7 +13970,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Monday, January 18",
       "title": "No school: Dr. Martin Luther King Jr. Day",
@@ -14177,6 +14308,21 @@
       "text": "From Tacony Academy’s own calendar. 7 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/tacony/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Tacony Academy’s week"
+    },
+    {
+      "id": "off-wissahickon-charter-awbury-2027-01-18",
+      "kind": "dayoff",
+      "date": "2027-01-18",
+      "sendOn": "2027-01-03",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Monday, January 18",
+      "title": "No school at Wissahickon Charter (Awbury): Martin Luther King Day",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. 7 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
     },
     {
       "id": "campreg-ymca-day-camps-2027-01-20",
@@ -14757,7 +14903,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Friday, January 29",
       "title": "No school: Report card conferences",
@@ -15048,6 +15195,21 @@
       "button": "See Belmont Charter’s week"
     },
     {
+      "id": "off-wissahickon-charter-awbury-2027-02-05",
+      "kind": "dayoff",
+      "date": "2027-02-05",
+      "sendOn": "2027-01-24",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Friday, February 5",
+      "title": "No school at Wissahickon Charter (Awbury): Professional development, school closed",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. No listed program has posted a camp for it yet.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
+    },
+    {
       "id": "off-hostos-2027-02-08",
       "kind": "dayoff",
       "date": "2027-02-08",
@@ -15229,7 +15391,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Friday, February 12",
       "title": "No school: Staff professional development",
@@ -15515,7 +15678,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Monday, February 15",
       "title": "No school: Presidents’ Day",
@@ -15854,6 +16018,21 @@
       "button": "See Tacony Academy’s week"
     },
     {
+      "id": "off-wissahickon-charter-awbury-2027-02-15",
+      "kind": "dayoff",
+      "date": "2027-02-15",
+      "sendOn": "2027-01-31",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Monday, February 15",
+      "title": "No school at Wissahickon Charter (Awbury): Presidents’ Day",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. 11 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village, PlayArts day camps, The Schuylkill Center for Environmental Education and Walnut Street Theatre School.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
+    },
+    {
       "id": "reg-philadelphia-dance-academy-2027-02-15",
       "schools": [
         "mccall"
@@ -15892,6 +16071,21 @@
       "sendOn": "2027-02-15",
       "when": "Today, Monday, February 15 · Last day",
       "text": "Last day to enroll in most classes for 2026–27 (tuition prorated)."
+    },
+    {
+      "id": "off-wissahickon-charter-awbury-2027-02-16",
+      "kind": "dayoff",
+      "date": "2027-02-16",
+      "sendOn": "2027-01-31",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Tuesday, February 16",
+      "title": "No school at Wissahickon Charter (Awbury): Flex day, school closed unless there have been two or more snow days",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. No listed program has posted a camp for it yet.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
     },
     {
       "id": "off-mastery-cleveland-2027-02-26",
@@ -16120,6 +16314,21 @@
       "button": "See Green Woods’s week"
     },
     {
+      "id": "off-wissahickon-charter-awbury-2027-03-05",
+      "kind": "dayoff",
+      "date": "2027-03-05",
+      "sendOn": "2027-02-21",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Friday, March 5",
+      "title": "No school at Wissahickon Charter (Awbury): Report card writing day, staff only",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. One listed program has posted a camp: The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
+    },
+    {
       "id": "camp-arden-drama-school-2027-03-10",
       "kind": "camp",
       "part": "off",
@@ -16320,7 +16529,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Wednesday, March 10",
       "title": "No school: Eid al-Fitr",
@@ -16599,6 +16809,21 @@
       "button": "See Tacony Academy’s week"
     },
     {
+      "id": "off-wissahickon-charter-awbury-2027-03-10",
+      "kind": "dayoff",
+      "date": "2027-03-10",
+      "sendOn": "2027-02-28",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Wednesday, March 10",
+      "title": "No school at Wissahickon Charter (Awbury): Eid al-Fitr",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. 10 listed programs have posted a camp: Arden Drama School, Awbury Arboretum, Butcher’s Sew Shop Junior, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
+    },
+    {
       "id": "reg-blue-chip-flag-south-philadelphia-2027-03-15",
       "schools": [],
       "programs": [
@@ -16708,6 +16933,21 @@
       "text": "From Independence Charter’s own calendar. No listed program has posted a camp for it yet.",
       "url": "https://phillyafterschool.org/independence-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Independence Charter’s week"
+    },
+    {
+      "id": "off-wissahickon-charter-awbury-2027-03-19",
+      "kind": "dayoff",
+      "date": "2027-03-19",
+      "sendOn": "2027-03-07",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Friday, March 19",
+      "title": "No school at Wissahickon Charter (Awbury): Report card conferences, school closed",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. No listed program has posted a camp for it yet.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
     },
     {
       "id": "camp-butchers-sew-shop-2027-03-22",
@@ -16927,7 +17167,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Monday, March 22 to Friday, March 26",
       "title": "No school: Spring recess and Good Friday",
@@ -17236,6 +17477,21 @@
       "button": "See Tacony Academy’s week"
     },
     {
+      "id": "off-wissahickon-charter-awbury-2027-03-22",
+      "kind": "dayoff",
+      "date": "2027-03-22",
+      "sendOn": "2027-03-07",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Monday, March 22 to Friday, March 26",
+      "title": "No school at Wissahickon Charter (Awbury): Spring break",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. 11 listed programs have posted a camp: Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Movement Callowhill, Philadelphia Youth Basketball, Philly Art Center, Queen Village, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
+    },
+    {
       "id": "off-community-academy-2027-03-24",
       "kind": "dayoff",
       "date": "2027-03-24",
@@ -17415,7 +17671,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Monday, March 29",
       "title": "No school: Staff professional development",
@@ -17482,6 +17739,21 @@
       "text": "From Northwood’s own calendar. 7 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/northwood/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Northwood’s week"
+    },
+    {
+      "id": "off-wissahickon-charter-awbury-2027-03-29",
+      "kind": "dayoff",
+      "date": "2027-03-29",
+      "sendOn": "2027-03-14",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Monday, March 29",
+      "title": "No school at Wissahickon Charter (Awbury): Professional development, school closed",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. 7 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
     },
     {
       "id": "campreg-waldorf-school-summer-camps-2027-03-31",
@@ -17915,7 +18187,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Friday, April 16",
       "title": "No school: Report card conferences",
@@ -18245,7 +18518,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Monday, May 17",
       "title": "No school: Eid al-Adha",
@@ -18432,6 +18706,21 @@
       "text": "From Tacony Academy’s own calendar. 10 listed programs have posted a camp: Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://phillyafterschool.org/tacony/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Tacony Academy’s week"
+    },
+    {
+      "id": "off-wissahickon-charter-awbury-2027-05-17",
+      "kind": "dayoff",
+      "date": "2027-05-17",
+      "sendOn": "2027-05-02",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Monday, May 17",
+      "title": "No school at Wissahickon Charter (Awbury): Eid al-Adha",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. 10 listed programs have posted a camp: Awbury Arboretum, Butcher’s Sew Shop Junior, Elite Sports Factory, Fleisher Art Memorial, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
     },
     {
       "id": "camp-awbury-arboretum-2027-05-18",
@@ -18634,7 +18923,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Tuesday, May 18",
       "title": "No school: Election Day",
@@ -18855,7 +19145,8 @@
         "new-foundations",
         "hostos",
         "tacony",
-        "ad-prima-overbrook"
+        "ad-prima-overbrook",
+        "wissahickon-charter-awbury"
       ],
       "when": "Monday, May 31",
       "title": "No school: Memorial Day",
@@ -19162,6 +19453,21 @@
       "text": "From Tacony Academy’s own calendar. One listed program has posted a camp: Elite Sports Factory.",
       "url": "https://phillyafterschool.org/tacony/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Tacony Academy’s week"
+    },
+    {
+      "id": "off-wissahickon-charter-awbury-2027-05-31",
+      "kind": "dayoff",
+      "date": "2027-05-31",
+      "sendOn": "2027-05-16",
+      "schools": [
+        "wissahickon-charter-awbury"
+      ],
+      "programs": [],
+      "when": "Monday, May 31",
+      "title": "No school at Wissahickon Charter (Awbury): Memorial Day",
+      "text": "From Wissahickon Charter (Awbury)’s own calendar. One listed program has posted a camp: Elite Sports Factory.",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
     },
     {
       "id": "off-gla-southwest-2027-06-11",
