@@ -473,8 +473,15 @@ function rb_set($o, $path, $v) {
 function rb_write($p, $set, $pick, $says, $today, $how, $was = null) {
   $copy = function ($v) { return $v === null ? null : json_decode(json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); };
   if (is_array($was)) foreach ($was as $path => $old) if (!rb_same(rb_get($p, $path), $old)) return null;
+  // An edit that gives a listing weekend classes it didn't have (a manager adding them, step M2) makes the block with
+  // what the build needs of one: a link and a source, the listing's own website. Those two aren't the program's word,
+  // so the told entry doesn't name them, but the evidence carries them like any change.
+  $site = isset($p->website) && is_string($p->website) ? $p->website : '';
+  $newWeekend = false;
+  foreach (array_keys($set) as $k) if (strpos($k, 'weekend.') === 0 && !is_object(rb_get($p, 'weekend'))) $newWeekend = $site !== '';
   $keys = array('days', 'hours', 'pickupBy', 'cost', 'grades', 'gradeNote', 'schools');
   foreach (array_keys($set) as $k) if (!in_array($k, $keys, true)) $keys[] = $k;
+  if ($newWeekend) { $keys[] = 'weekend.url'; $keys[] = 'weekend.sources'; }
   $keys[] = 'told'; $keys[] = 'notPosted';
   $old = array(); foreach ($keys as $k) $old[$k] = $copy(rb_get($p, $k));
   $fields = array(); $drop = array();
@@ -495,6 +502,7 @@ function rb_write($p, $set, $pick, $says, $today, $how, $was = null) {
     $fields[] = $path;
     if (in_array($path, array('days', 'hours', 'cost', 'grades'), true)) $drop[] = $path;
   }
+  if ($newWeekend) { $p->weekend->url = $site; $p->weekend->sources = array((object) array('label' => (isset($p->name) ? (string) $p->name : 'The program') . ', from the program', 'url' => $site)); }
   if ($pick) {
     if (!isset($p->schools) || !is_object($p->schools)) $p->schools = new stdClass();
     foreach ($pick as $sid) {
@@ -595,7 +603,10 @@ const RB_WHY = array('late' => 'the manager didn’t confirm it in %d days', 'cl
   'unplaced' => 'part of it is something the listing has no field for', 'held' => 'the queue run held it', 'checks' => 'part of the reading didn’t pass the site’s checks',
   'contact' => 'it changes the website, phone or email', 'changed' => 'the listing changed after it was read', 'nokey' => 'it couldn’t be sent to GitHub from here',
   'off' => 'reading updates back to managers is switched off', 'gate' => 'its pull request was closed without a merge', 'noclaim' => 'nobody holds the claim now',
-  'answering' => 'the manager’s answer didn’t finish going through');
+  'answering' => 'the manager’s answer didn’t finish going through',
+  // a manager's own fields that wait for the owner (step M2: listing_more in the API)
+  'words' => 'the site’s text rules caught a word in it', 'adds' => 'it adds weekend classes to a listing that had none',
+  'link' => 'the site couldn’t open the sign-up link to check it');
 // A day, and a clock time, in Philadelphia.
 function rb_ny($t, $fmt) { $d = new DateTime('@' . (int) $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format($fmt); }
 // When the queue run next reads the queue: the next of its times (Philadelphia, "14:35") after $now.
@@ -1473,7 +1484,7 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '6 of 6', '6 of 6 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '6 of 7', '6 of 7 on.', false);
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
   if (isset($open['edit/premium/'])) { $n = $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')'); $put('edit/premium/', (string) $n, $n . ' ' . ($n === 1 ? 'listing has' : 'listings have') . ' premium on.', false); }
   // what managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins
@@ -1523,7 +1534,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=d5d77e51">
+<link rel="stylesheet" href="../../assets/site.css?v=0e3300ee">
 <link rel="stylesheet" href="../../assets/admin.css?v=af744023">
 </head>
 <body>
