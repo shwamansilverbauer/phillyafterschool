@@ -1,0 +1,363 @@
+{
+  "run": "new-schools-2026-12-14",
+  "items": [
+    {
+      "item": "school:vare-washington",
+      "kind": "new-listing",
+      "listing": "p:action-karate-south-philly",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Action Karate South Philadelphia",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "ACTION KARATE · South Philadelphia",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Kenpo karate classes for kids from age 3, and for teens and adults, at a martial arts studio on 6th Street in South Philly",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "At Action Karate South Philly, students train in Kenpo Karate",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Kenpo karate classes for kids from age 3, and for teens and adults, at a martial arts studio on 6th Street in South Philly",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "South Philly runs programmes from age 3 through to adults",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "South Philly's Martial Arts School Where Kids Show Up Shy and Leave Unstoppable",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "karate",
+            "martial arts",
+            "Kenpo",
+            "self-defense",
+            "Ninja Sharks",
+            "6th Street",
+            "South Philly"
+          ],
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "Ninja Sharks Ages 3 to 6 Classes",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1731-33 S 6th St",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Pennsport / Dickinson Narrows"
+          ],
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "From age 3; Ninja Sharks is for ages 3–6",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "South Philly runs programmes from age 3 through to adults",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "From age 3; Ninja Sharks is for ages 3–6",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "Ninja Sharks Ages 3 to 6 Classes",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Not posted yet; ask the program",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not posted yet",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "notPosted",
+          "old": null,
+          "new": [
+            "days",
+            "hours",
+            "cost",
+            "pickup"
+          ],
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-458-9767",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "Phone: 267-458-9767",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://actionkarate.net/locations/south-philadelphia/",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "contact",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "Use the form on this page to get the current schedule sent straight to you.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Its page has a form to have the current class schedule sent by email, and offers new families a trial of three classes for $49.",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "Try 3 Classes — $49 1-on-1 intro session · 2 group classes · Free uniform",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Its page has a form to have the current class schedule sent by email, and offers new families a trial of three classes for $49.",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "Use the form on this page to get the current schedule sent straight to you.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Its page says classes run throughout the week and sends the schedule by email on request. It names Vare-Washington, Christopher Columbus Charter, Meredith, Kirkbride and Key among the schools its families come from. It doesn’t say it picks children up from any school. Vare-Washington’s own after-school page lists it for winter and spring break camps, but Action Karate’s page posts no camp dates; ask the studio.",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "South Philly runs programmes from age 3 through to adults, serving families from Vare Washington Elementary, Christopher Columbus Charter School, Meredith Elementary, Kirkbride Elementary, and Francis Scott Key Elementary.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Its page says classes run throughout the week and sends the schedule by email on request. It names Vare-Washington, Christopher Columbus Charter, Meredith, Kirkbride and Key among the schools its families come from. It doesn’t say it picks children up from any school. Vare-Washington’s own after-school page lists it for winter and spring break camps, but Action Karate’s page posts no camp dates; ask the studio.",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "We run classes throughout the week for South Philly families.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://actionkarate.net/locations/south-philadelphia/].label",
+          "old": null,
+          "new": "Action Karate: South Philadelphia",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://actionkarate.net/locations/south-philadelphia/].url",
+          "old": null,
+          "new": "https://actionkarate.net/locations/south-philadelphia/",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://actionkarate.net/programs/kids-martial-arts/].label",
+          "old": null,
+          "new": "Action Karate: kids’ martial arts",
+          "source": "https://actionkarate.net/programs/kids-martial-arts/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://actionkarate.net/programs/kids-martial-arts/].url",
+          "old": null,
+          "new": "https://actionkarate.net/programs/kids-martial-arts/",
+          "source": "https://actionkarate.net/programs/kids-martial-arts/",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.vare-washington.relation",
+          "old": null,
+          "new": "nearby",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.vare-washington.distance",
+          "old": null,
+          "new": "about half a mile south, on 6th Street",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.vare-washington.note",
+          "old": null,
+          "new": "Doesn’t say it picks up. Vare-Washington’s after-school page lists it among other options in South Philly, for winter and spring break camps, and Action Karate’s page names Vare-Washington among its partner schools.",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "serving families from Vare Washington Elementary",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.kirkbride.relation",
+          "old": null,
+          "new": "nearby",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.kirkbride.distance",
+          "old": null,
+          "new": "about a quarter mile south, on 6th Street",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.kirkbride.note",
+          "old": null,
+          "new": "Doesn’t say it picks up.",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.southwark.relation",
+          "old": null,
+          "new": "nearby",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.southwark.distance",
+          "old": null,
+          "new": "about a quarter mile east, on 6th Street",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.southwark.note",
+          "old": null,
+          "new": "Doesn’t say it picks up.",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.key.relation",
+          "old": null,
+          "new": "nearby",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.key.distance",
+          "old": null,
+          "new": "under half a mile northeast, on 6th Street",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.key.note",
+          "old": null,
+          "new": "Doesn’t say it picks up.",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.vare-washington.note",
+          "old": null,
+          "new": "Doesn’t say it picks up. Vare-Washington’s after-school page lists it among other options in South Philly, for winter and spring break camps, and Action Karate’s page names Vare-Washington among its partner schools.",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Kenpo karate classes for kids from age 3, and for teens and adults, at a martial arts studio on 6th Street in South Philly",
+          "source": "https://actionkarate.net/locations/south-philadelphia/",
+          "quote": "1731-33 S 6th St, Philadelphia, PA, 19148, USA",
+          "read": "2026-12-14",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
