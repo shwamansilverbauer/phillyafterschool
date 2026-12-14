@@ -1,7 +1,8 @@
 <?php
 // The admin home (/edit/home/): every page the owner keeps the site with, on one page, with what's waiting on each up
 // top. Counts only: no name, address or anything about a child is shown here. Opens for anyone on the team, and shows
-// each person only the cards of the pages their permissions open (edit_pages(), step A1).
+// each person only the cards of the pages their permissions open (edit_pages(), step A1), under the side menu's
+// headings (step A10). The "Admin" link on the public site opens it.
 // Generated into edit/home/index.php by build.mjs, which fills in the marked lines (the config with the switches as the
 // published site has them, the sign-in check, the GitHub helpers and the autopilot's shared code, which counts what
 // waits on the Needs-you page) and lays out the page from the parts after /*HERO*/ and /*BODY*/; edit this file, not
@@ -28,32 +29,35 @@ $code = $db !== null && isset($open['edit/needs/']) && edit_can('publish-code') 
 $waiting = needs_count($held, $prs) + $code;
 $parts = array();
 foreach (array(array($code, 'code pull request', 'code pull requests'), array(count($prs), 'run pull request', 'run pull requests'), array(count($held['claims']), 'claim', 'claims'), array(count($held['reviews']), 'review', 'reviews'), array(count($held['photos']) + count($held['extras']), 'photo, word or offer', 'photos, words or offers'), array(count($held['premium']), 'premium sign-up', 'premium sign-ups'), array(count($held['payments']), 'payment', 'payments'), array(count($held['updates']), 'manager’s update', 'managers’ updates'), array(count($held['queue']), 'queue item', 'queue items'), array(count($held['mail']), 'email', 'emails')) as $p) if ($p[0] > 0) $parts[] = $p[0] . ' ' . ($p[0] === 1 ? $p[1] : $p[2]);
-$num = function ($sql) use ($db) { if ($db === null) return 0; try { return (int) $db->query($sql)->fetchColumn(); } catch (Exception $e) { return 0; } };
-$accounts = isset($open['edit/stats/']) ? $num('SELECT COUNT(*) FROM users') : 0;
-$asks = $ASKS_ON && isset($open['edit/requests/']) ? $num("SELECT COUNT(*) FROM requests r WHERE r.state = 'open' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')") : 0;
-$on = 0; foreach ($SWITCHES as $s) if ($s['live']) $on++;
-// What managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins.
-$updates = isset($open['edit/updates/']) ? $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')") : 0;
-// Listings with premium on now (a row past its end, or unpaid for a week, no longer counts), for Premium listings.
-$premiumN = isset($open['edit/premium/']) ? $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')') : 0;
-// The pages, in the order they're needed: what waits, then the numbers, the switches, and the tools.
-$team = 0; if ($owner && $db !== null) { try { $team = (int) $db->query('SELECT COUNT(*) FROM editors')->fetchColumn(); } catch (Exception $e) { $team = 0; } }
+// The other cards' counts are the side menu's (admin_counts(), in the frame adminLayout() writes into every admin
+// page), so the two never disagree.
+$counts = admin_counts();
+$say = function ($to) use ($counts) { return isset($counts[$to]) ? $counts[$to]['say'] : ''; };
+// Each page's card: the line with its count, where it has one, and what the page is for. They are drawn under the side
+// menu's headings, in its order (admin_groups()).
 $PAGES = array(
-  array('needs/', 'Needs you', $waiting ? ($waiting . ' waiting: ' . implode(', ', $parts) . '.') : 'Nothing is waiting for you.', 'Run pull requests the gate held, claims, reviews, managers’ photos and words, premium sign-ups, held queue items and mail, and the autopilot switch.'),
-  array('stats/', 'Site numbers', number_format($accounts) . ' ' . ($accounts === 1 ? 'account' : 'accounts') . '.', 'Accounts, plans, follows, asks and the share of accounts that follow something. Counts only.'),
-  array('switches/', 'Switches', $on . ' of ' . count($SWITCHES) . ' on.', 'Turn features on and off. Each change publishes the site again.'),
-  array('claims/', 'Claims', '', 'The claims waiting for a yes, every claimed listing ten at a time with its premium, giving a listing by hand, and the hidden test listings.'),
-  array('premium/', 'Premium listings', $premiumN . ' ' . ($premiumN === 1 ? 'listing has' : 'listings have') . ' premium on.', 'Every premium listing ten at a time: who runs it, how it’s paid for, and its tile on the Sponsored page this season, with Take the tile off.'),
-  array('updates/', 'Updates to approve', $updates ? $updates . ' waiting.' : 'Nothing waiting.', 'What managers sent for their listings: proposed changes with Push it live, photos and logos, words, offer lines and pins.'),
-  array('requests/', 'Families asking', $ASKS_ON ? ($asks ? $asks . ' open ' . ($asks === 1 ? 'ask' : 'asks') . ' at listings nobody has claimed.' : 'No ask waiting at an unclaimed listing.') : 'Asks are switched off.', 'Asks for pickup at every listing, with a line to copy into the outreach sheet for the ones nobody has claimed.'),
-  array('queue/', 'The queue', '', 'What came in through the site for the runs to read, with Rush and notes.'),
-  array('autopilot/', 'What the autopilot merged', '', 'Every merge the autopilot made, with what it changed and Undo.'),
-  array('', 'Edit the site’s wording', '', 'Turn on editing and change any sentence on the site, with notes and who can edit.'),
-  array('emails/', 'The site’s emails', '', 'Every email the site sends, to edit like a page.'),
-  array('people/', 'People', $team . ' on the team, besides the owners.', 'Who is on the team and what each person can open and do. Add, change or remove anyone.'),
+  'edit/needs/' => array($waiting ? ($waiting . ' waiting: ' . implode(', ', $parts) . '.') : 'Nothing is waiting for you.', 'Run pull requests the gate held, claims, reviews, managers’ photos and words, premium sign-ups, held queue items and mail, and the autopilot switch.'),
+  'edit/stats/' => array($say('edit/stats/'), 'Accounts, plans, follows, asks and the share of accounts that follow something. Counts only.'),
+  'edit/switches/' => array($say('edit/switches/'), 'Turn features on and off. Each change publishes the site again.'),
+  'edit/claims/' => array('', 'The claims waiting for a yes, every claimed listing ten at a time with its premium, giving a listing by hand, and the hidden test listings.'),
+  'edit/premium/' => array($say('edit/premium/'), 'Every premium listing ten at a time: who runs it, how it’s paid for, and its tile on the Sponsored page this season, with Take the tile off.'),
+  'edit/updates/' => array($say('edit/updates/'), 'What managers sent for their listings: proposed changes with Push it live, photos and logos, words, offer lines and pins.'),
+  'edit/requests/' => array($say('edit/requests/'), 'Asks for pickup at every listing, with a line to copy into the outreach sheet for the ones nobody has claimed.'),
+  'edit/queue/' => array('', 'What came in through the site for the runs to read, with Rush and notes.'),
+  'edit/autopilot/' => array('', 'Every merge the autopilot made, with what it changed and Undo.'),
+  'edit/' => array('', 'Turn on editing and change any sentence on the site, with notes and who can edit.'),
+  'edit/emails/' => array('', 'Every email the site sends, to edit like a page.'),
+  'edit/people/' => array($say('edit/people/'), 'Who is on the team and what each person can open and do. Add, change or remove anyone.'),
 );
-// Only the cards for pages this person can open: a door that wouldn't open isn't drawn.
-$PAGES = array_values(array_filter($PAGES, function ($p) use ($open) { return isset($open['edit/' . $p[0]]); }));
+// Only the cards for pages this person can open, in the side menu's groups: a door that wouldn't open isn't drawn, and a
+// heading with none of their pages under it isn't either. A page added to TEAM_PAGES and TEAM_GROUPS gets a card with its
+// name even before it has a line here.
+$GROUPS = array();
+foreach (admin_groups() as $g) {
+  $cards = array();
+  foreach ($g[1] as $p) if (isset($open[$p[0]]) && $p[0] !== 'edit/home/') $cards[] = array('../' . substr($p[0], 5), $p[1], isset($PAGES[$p[0]]) ? $PAGES[$p[0]][0] : '', isset($PAGES[$p[0]]) ? $PAGES[$p[0]][1] : '');
+  if ($cards) $GROUPS[] = array($g[0], $cards);
+}
 ?>
 /*HERO*/
     <h1>Admin home</h1>
@@ -72,14 +76,19 @@ $PAGES = array_values(array_filter($PAGES, function ($p) use ($open) { return is
     </ul>
     <p><a class="btn" href="../switches/"><?php echo edit_can('switches') ? 'Turn them on or off' : 'See what each one does'; ?></a></p>
   </section>
-  <div class="ah-pages">
-  <?php foreach ($PAGES as $p) { ?>
-    <a class="panel ah-page" href="../<?php echo he($p[0]); ?>">
-      <h2><?php echo he($p[1]); ?></h2>
-      <?php if ($p[2] !== '') { ?><p class="ah-count"><?php echo he($p[2]); ?></p><?php } ?>
-      <p class="hint"><?php echo he($p[3]); ?></p>
-    </a>
+  <?php foreach ($GROUPS as $g) { ?>
+  <section class="ah-group">
+    <?php if ($g[0] !== '') { ?><h2><?php echo he($g[0]); ?></h2><?php } ?>
+    <div class="ah-pages">
+    <?php foreach ($g[1] as $p) { ?>
+      <a class="panel ah-page" href="<?php echo he($p[0]); ?>">
+        <h3><?php echo he($p[1]); ?></h3>
+        <?php if ($p[2] !== '') { ?><p class="ah-count"><?php echo he($p[2]); ?></p><?php } ?>
+        <?php if ($p[3] !== '') { ?><p class="hint"><?php echo he($p[3]); ?></p><?php } ?>
+      </a>
+    <?php } ?>
+    </div>
+  </section>
   <?php } ?>
-  </div>
   <?php if (!$owner) { ?><p class="hint">These are the pages your account opens. An owner can change what you can do, on People.</p><?php } ?>
 </div>

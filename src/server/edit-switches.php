@@ -140,5 +140,4 @@ foreach ($SWITCHES as $s) {
   </details>
 <?php } ?>
   <p class="hint">Prices, payment links, premium, the mail settings and who is an admin stay in <code>site.config.json</code>, changed by a pull request, so a signed-in browser can’t change them.</p>
-  <p><a class="btn" href="../home/">Admin home</a></p>
 </div>

@@ -143,7 +143,8 @@ An owner picks a **preset** when adding someone, then can tick or untick anythin
 | Editor | `wording`, `emails`, `numbers`, `decide` | What an editor could do before permissions. Every row from before step A1 comes across as Editor (no preset and nothing listed reads as Editor, and People writes it in), so nobody lost anything |
 
 **Which permission opens what.** `TEAM_PAGES` in `build.mjs` is the one table; the pages, the admin home, the API and
-the menu all read it.
+the side menu all read it. Where each page's door is drawn is `TEAM_GROUPS`, beside it (see "The admin's own frame"
+below).
 
 | Page | Opens with | Its buttons need |
 |---|---|---|
@@ -166,11 +167,13 @@ the menu all read it.
   the sign-in and someone on the team without the permission to the admin home; every button asks `edit_can()` again,
   whatever the page showed. The row is read on every request, so a person taken off the team loses every page on their
   next click.
-- **The menu only draws the doors.** `groups/api.php` (`team_pages()`) tells a signed-in account on the team, and
-  nobody else, `team`: the addresses of the pages it can open (an owner gets every one, and `admin: true` as before).
-  `groups.js` keeps the list in the browser (`pas-team`, cleared on signing out) and `site.js` builds the Admin group
-  from it (`adminNav()`), with only those pages. The group is built in the browser and never written into a page, so no
-  other visitor's page carries those addresses. A stale note shows a door that doesn't open.
+- **The menus only draw the doors.** The side menu inside the admin is written by the server from `edit_pages()` (see
+  "The admin's own frame" below). On the public site, `groups/api.php` (`team_pages()`) tells a signed-in account on the
+  team, and nobody else, `team`: the addresses of the pages it can open (an owner gets every one, and `admin: true` as
+  before). `groups.js` keeps the list in the browser (`pas-team`, cleared on signing out) and `site.js` draws one link,
+  **Admin**, to the admin home, while that list isn't empty (`adminNav()`). The link is drawn in the browser and never
+  written into a page, so no other visitor's page carries an admin page's address. A stale note shows a door that
+  doesn't open.
 - **People.** An owner adds a person by the address they sign in to the site with (they need no account yet), a name
   and a preset, then can tick or untick any permission, switch presets, or take them off. Owners are listed first, with
   no buttons and the line that they are changed in `site.config.json`. Each person shows their preset, the pages they
@@ -181,12 +184,12 @@ the menu all read it.
   address can't be added or changed there.
 - **The admin home** (`/edit/home/`, `src/server/edit-home.php`) is every page the person can open on one page: what
   waits on Needs you that is theirs to do, by kind, each switch on or off, and a card for each of their pages with a line
-  about it and its count where there is one. Counts only. Each page links back to it.
+  about it and its count where there is one, under the side menu's headings in its order. Counts only. The "Admin"
+  link opens it, and the frame's top bar links back to it from every admin page.
 - `/edit/claims/` also links to the hidden test listings.
-- **Every admin page brings the menu up to date.** Before `site.js` draws the Admin group, each page under `/edit/`
-  writes the pages this account opens into `pas-team` (`teamNote` in `layout()`, from `edit_pages()`), so a page added
-  later (Premium listings, say) is in the menu the moment any admin page is opened, without a visit to the account
-  pages. The sign-in page writes nothing.
+- **Every admin page brings the note up to date.** Each page in the frame writes the pages this account opens into
+  `pas-team` (`teamNote` in `adminLayout()`, from `edit_pages()`), so the public site's "Admin" link follows a change on
+  People the moment any admin page is opened, without a visit to the account pages. The sign-in page writes nothing.
 - The old Editors box on `/edit/` is now a link to People. `editor_add` and `editor_drop` in `edit/send.php` still work
   for owners and give the Editor preset, so nothing that called them breaks.
 - To add or remove an owner, change `admins` and publish. Removing an address closes the pages for it at once.
@@ -197,12 +200,61 @@ the menu all read it.
 - Team accounts are ordinary accounts in every other way, so they are counted in the site numbers like any other. The
   account and profile pages say nothing about the team: those are the person's own.
 - No switch turns this on or off: these pages are for the team, and a part that misbehaves is reverted.
-- The preview has no sign-in and no way into these pages.
+- The preview has no sign-in and no way into these pages. Its two that are built anyway (the edit page and The site's
+  emails) are in the frame, with a menu of just those two written in.
+
+### The admin's own frame
+
+Step A10 of the master plan. The public site is one place and the admin is another, as in WordPress: someone on the team
+sees one link on the public site, **Admin**, and behind it every page under `/edit/` sits in the same frame. No page's
+address changed, and no permission did.
+
+- **The frame** is `adminLayout()` in `build.mjs`; every admin page is built with it except the sign-in page, which
+  keeps the public layout. It has a top bar (the site's mark and "Admin", to the admin home; "View the site"; My Profile;
+  Sign out, which goes through `/edit/?out=1` to the account's sign-out as before), the side menu down the left, and
+  the page beside it with all the width that is left. Each page keeps its own heading and body; its own "Admin home"
+  button went, since the top bar has one. No public menu, no footer, and nothing from another site (no Tag Manager,
+  analytics or Klaviyo): every admin page is quiet and `noindex`, the edit page included.
+- **The side menu** is written by the server on each request (`admin_side()`, from `edit_pages()`), so it lists only the
+  pages that person can open, is right the moment the page loads, and needs no script. Each group has a heading, and a
+  group with none of their pages is left out. The open page is marked (`aria-current="page"`).
+- **The groups** are `TEAM_GROUPS`, beside `TEAM_PAGES` in `build.mjs`: each group's heading and its pages, in order. It
+  is a table of its own because `TEAM_PAGES` says who gets in and `TEAM_GROUPS` only where the door is drawn, so moving
+  a page to another group changes nobody's access. The side menu and the admin home both read it. **The build stops** if
+  a page in `TEAM_PAGES` is in no group, or in two.
+
+  | Group | Pages |
+  |---|---|
+  | (no heading, first) | Admin home |
+  | To do | Needs you, Claims, Updates to approve, The queue |
+  | Listings | Premium listings, Families asking |
+  | Words and emails | Edit the site's wording, The site's emails |
+  | Numbers | Site numbers |
+  | Running the site | What the autopilot merged, Switches |
+  | People | People |
+
+- **A new admin page** gets its row in `TEAM_PAGES` and a place in `TEAM_GROUPS`. That is all it takes to be in the
+  side menu and on the admin home (with a card in `src/server/edit-home.php`).
+- **Counts** beside a page's name, wherever the admin home shows a count on that page's card: Site numbers (accounts),
+  Switches (how many are on), Premium listings, Updates to approve, Families asking (asks at unclaimed listings) and
+  People. One helper, `admin_counts()`, works them out for both, so the two never disagree; something waiting is yellow,
+  a plain number grey. Needs you's count needs GitHub, so it is on the admin home only: the frame never waits on
+  another service. Counts only.
+- **On a phone** the side menu folds behind "Menu" in the top bar. It is a `<details>`, as the public menu's groups are,
+  so it opens without scripts.
+- **The look.** The site's own colours, type and mark, plainer and tighter than a public page. The frame's styles are in
+  `src/admin.css` (built to `assets/admin.css`), which only admin pages load, so no public page gets heavier. A skip
+  link to the page, visible focus, and every control reachable by keyboard.
+- **The wording editor** still edits on the public pages, where the words are, and its bar there is unchanged. Its own
+  page, `/edit/`, is in the frame, and the bar's link back lands there.
+- **How the helpers reach each page.** The PHP the frame needs (`admin_groups()`, `admin_counts()`, `admin_side()`,
+  from `adminFramePhp()`) is written at the top of each admin page's layout. PHP binds a file's top-level functions
+  before it runs it, so the admin home's own code, which comes first in its file, calls `admin_counts()` as well.
 
 ## Switches
 
 The features Josh turns on and off without a pull request: `/edit/switches/` (`src/server/edit-switches.php`), linked
-from the Admin menu and the admin home.
+from the admin's side menu and the admin home.
 
 - **Where they live.** `data/switches.json`, one setting a line under its `about` line. The build lays each one over
   `"groups"` in `site.config.json`, so the code reads them where it always has; a setting that isn't in the file falls

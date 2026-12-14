@@ -83,7 +83,7 @@ test('Claims has the claims and every claimed listing, 10 to a page; Updates to 
   eq((await post(site, 'updates/', { csrf: csrf(u.html), id: String(eid), do: 'edit_no', why: 'other', why_text: 'Test' })).slice(0, 8), './?said=');
   // The admin home has a card for each.
   const home = (await page(site, 'home/')).html;
-  includes(home, 'href="../claims/"'); includes(home, 'href="../updates/"'); includes(home, '<h2>Updates to approve</h2>');
+  includes(home, 'href="../claims/"'); includes(home, 'href="../updates/"'); includes(home, '<h3>Updates to approve</h3>');
 });
 
 test('Premium listings: only the premium ones, 10 to a page, newest first, with how each is paid for and its Sponsored tile; Turn premium off and the tile buttons come back to it', async (ctx) => {
@@ -169,5 +169,5 @@ test('Premium listings: only the premium ones, 10 to a page, newest first, with 
 
   // The admin home has its card, with the count.
   const home = (await page(site, 'home/')).html;
-  includes(home, 'href="../premium/"'); includes(home, '<h2>Premium listings</h2>'); includes(home, `${live().length} listings have premium on.`);
+  includes(home, 'href="../premium/"'); includes(home, '<h3>Premium listings</h3>'); includes(home, `${live().length} listings have premium on.`);
 });

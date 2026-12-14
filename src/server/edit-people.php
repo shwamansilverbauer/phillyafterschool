@@ -247,5 +247,4 @@ foreach ($PERMS as $p) if (!in_array($p['id'], $EDIT_TEAM['offered'], true)) { i
     <?php foreach ($ownersOnly as $p) { ?><p class="hint"><b><?php echo pe($p['name']); ?></b>: <?php echo pe($p['about']); ?></p><?php } ?>
     <p class="hint">A person taken off the team loses every admin page on their next click. Nobody’s name or address goes into the site’s public code: they stay in the accounts database on the server.</p>
   </section>
-  <p><a class="btn" href="../home/">Admin home</a></p>
 </div>

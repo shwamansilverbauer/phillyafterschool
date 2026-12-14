@@ -447,7 +447,7 @@ original idea: the site says its listings are not endorsements, so a paid place 
 - **Counts.** A tile seen (once per tab) and a tile opened are counted on the site's own server (`sponsored_hits`:
   the listing, the season, the kind, the day, a number; nothing about who, and not a manager's own visits). The
   manager's tab shows both for the season, or the last one out of season. A script driving a browser isn't counted.
-- **Taking a tile off.** Premium listings (`/edit/premium/`, in the Admin menu) lists every listing with premium on,
+- **Taking a tile off.** Premium listings (`/edit/premium/`, in the admin's side menu) lists every listing with premium on,
   newest first, 10 to a page: who holds its claim, since when and how it is paid for, and its tile this season: on the
   page or taken off, with how often it was seen and opened, or why it has none (a test listing, a free program's
   no-charge premium, not its season, nobody holding the claim). "Take the tile off" (Decide; Listings sees the list

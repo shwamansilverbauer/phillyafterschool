@@ -119,7 +119,7 @@ reads it, all of it, before it starts.
 | Sign-up dates for signed-in visitors only (the lock, the calendar's preview, `"datesNeedAccount"`) | [`docs/pages.md`](docs/pages.md): "Sign-up dates need an account" |
 | How mail is sent (Postmark), backups, monitoring | [`docs/operations.md`](docs/operations.md) |
 | Settings, building, site admins, the domain | [`docs/setup.md`](docs/setup.md) |
-| The switches page (`/edit/switches/`, `data/switches.json`), the admin home, the Admin menu, adding a new feature's switch | [`docs/setup.md`](docs/setup.md): "Switches" and "Site admins" |
+| The switches page (`/edit/switches/`, `data/switches.json`), the admin home, the admin's frame and side menu (`adminLayout()`, `TEAM_GROUPS`), the public "Admin" link, adding a new feature's switch | [`docs/setup.md`](docs/setup.md): "Switches", "Site admins" and "The admin's own frame" |
 | Owners, people on the team and their permissions (`/edit/people/`, `edit_can()`, which permission opens which page) | [`docs/setup.md`](docs/setup.md): "Site admins" |
 | Tests | [`docs/tests.md`](docs/tests.md) and [`tests/README.md`](tests/README.md) |
 | Search engines, analytics | [`docs/search-and-analytics.md`](docs/search-and-analytics.md) |
@@ -183,8 +183,9 @@ every session and every scheduled run.
   request opens. Tests never reach a real inbox or service.
 - Every new email the site sends is editable on `/edit/emails/`, like the existing ones.
 - Every admin page, block and button names the permission it needs and checks it on the server with `edit_can()` (a
-  new page also gets its row in `TEAM_PAGES` in `build.mjs` and in the Admin menu's list in `src/site.js`). Owners are
-  the addresses on `admins`; everyone else is added on `/edit/people/` (see "Site admins" in `docs/setup.md`).
+  new page also gets its row in `TEAM_PAGES` and its place in `TEAM_GROUPS`, both in `build.mjs`, which puts it in the
+  admin's side menu and on the admin home, and is built with `adminLayout()`). Owners are the addresses on `admins`;
+  everyone else is added on `/edit/people/` (see "Site admins" in `docs/setup.md`).
 - A feature built to be switched on and off gets its switch in `data/switches.json` (off) and a row in `SWITCHES` at
   the top of `build.mjs`, so Josh turns it from `/edit/switches/`, even where a plan says to put it in
   `site.config.json` (see "Switches" in `docs/setup.md`).
