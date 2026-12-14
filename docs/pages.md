@@ -237,12 +237,26 @@ or a neighborhood (below), and open that kind's list (`/summer-camps/`, `/weeken
 the same question each list starts with. Days Off also asks which day off: the days still ahead, the next one picked
 (it opens that day's page), and "All days off (plan the whole year)" first in the list (it opens `/day-camps/`). Under
 each box, "Or browse every…" opens the list as it is. Sending the box empty opens the list in its own order and
-forgets the place. The tab someone last picked is the one that opens next time (`pas-hero-tab`): a few lines of
+forgets the place.
+
+The same three boxes find names too ("ZIP code, neighborhood or camp name"): under the neighborhoods that match what's
+typed (three at most once names match, each marked "Neighborhood: closest first"), the tab's own camps or classes whose
+names match, each word typed starting a word of the name, names that start with what's typed first. Each says what it
+is (Day-off camp, Summer camp, Weekend class) and opens its page: a program's page at its Days off or Weekend part
+(`#days-off`, `#weekend`), a summer camp's own page, or its program's page at `#summer` for a camp tied to one. When
+nothing of the tab's kind matches and no neighborhood does either, any program whose name matches is offered instead,
+under "No weekend class by that name. Other programs that match:", so a name typed on the wrong tab still finds its
+page. Sending the box: a ZIP code or a neighborhood goes to the list as before; anything else opens the first name the
+list would show, or says it isn't a neighborhood or a name the site knows. The names are `kinds` in
+`data/school-finder.json` (`heroNames()` in `build.mjs`: `[key, name, what it is, where it leads]`, the key `p:` or
+`c:`), which the home page fetches the first time one of the boxes is used, with the After-School finder's schools and
+programs; `placePicker()` in `site.js` takes them through its `names` option. The tab someone last picked is the one that opens next time (`pas-hero-tab`): a few lines of
 script right under the tabs set it before the page is drawn, so it doesn't flicker. Without scripts the tabs are
 links to the four lists and only the finder shows. The tabs are a proper tab list for screen readers, and the arrow
 keys move between them. On a phone they sit two by two. Analytics gets `pas_hero_tab` (hero_tab) when a tab is picked
 by hand and `pas_hero_search` (hero_tab; place: zip, neighborhood or none; day_off: next, later or all) when the
-search sends someone to a list; never which ZIP code or neighborhood. The words are on `/edit/` like any other
+search sends someone to a list; never which ZIP code or neighborhood. A name picked is `pas_program_pick` (method
+`home_search`, with hero_tab, and camp_id for a summer camp). The words are on `/edit/` like any other
 sentence.
 
 **A ZIP code or a neighborhood.** The box (`placeInput()` in `build.mjs`, `placePicker()` in `site.js`) takes five

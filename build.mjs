@@ -2529,7 +2529,8 @@ ${groups}
 
 // The home page's search: four tabs above one box, one for each part of a family's year. After-School is the school
 // or program finder; the other three ask where you live (a ZIP code or a neighborhood) and open that list with the
-// closest first (Days Off also asks which day off, or all of them). Without scripts the tabs are links to the four
+// closest first (Days Off also asks which day off, or all of them), or find a camp or class of their kind by its name
+// and open its page (heroNames, below). Without scripts the tabs are links to the four
 // lists and only the finder shows. The tab last used on this device is the one that opens (pas-hero-tab), set by the
 // little script under the tabs before the page is drawn, so it doesn't flicker. site.js (heroSearch) does the rest.
 const HERO_ICONS = {
@@ -2541,16 +2542,33 @@ const HERO_ICONS = {
 // A box for where someone lives: a ZIP code, or a neighborhood picked from what they type (NEAR_HOODS). The home
 // page's search and the question at the top of each closest-first list both use it; site.js (placePicker) wires it.
 const placeData = () => ` data-zips="${esc(JSON.stringify(ZIPS))}" data-hoods="${esc(JSON.stringify(NEAR_HOODS))}"`;
-const placeInput = (id, cls = '') => `<span class="place-in"><input class="place-q${cls ? ' ' + cls : ''}" id="${id}" type="text" role="combobox" aria-expanded="false" aria-controls="${id}-list" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="${esc(copyNow(`ZIP code or neighborhood`))}"><ul class="place-list" id="${id}-list" role="listbox" aria-label="Neighborhoods" hidden></ul></span>`;
+const placeInput = (id, cls = '', { placeholder = `ZIP code or neighborhood`, listLabel = 'Neighborhoods' } = {}) => `<span class="place-in"><input class="place-q${cls ? ' ' + cls : ''}" id="${id}" type="text" role="combobox" aria-expanded="false" aria-controls="${id}-list" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="${esc(copyNow(placeholder))}"><ul class="place-list" id="${id}-list" role="listbox" aria-label="${esc(listLabel)}" hidden></ul></span>`;
+// The names the Days Off, Summer Camps and Weekends tabs find, beside a ZIP code or a neighborhood: each tab's own kind
+// of listing, as [key, name, what it is, where it leads]. The key is "p:<program>" or "c:<camp>"; where it leads is
+// from the site's root, with the part of the page after the #. They go in data/school-finder.json as "kinds" (added
+// just before the pages are written, once everything here is defined), which the home page already fetches for the
+// After-School tab's school-or-program finder.
+function heroNames() {
+  const area = hoods => hoods.length > 2 ? `${hoods.slice(0, 2).join(', ')} and more` : hoods.join(' and ');
+  const what = (...bits) => bits.filter(Boolean).join(' · ');
+  const byName = (a, b) => a[1].localeCompare(b[1]);
+  const off = programs.filter(p => p.daysOff).map(p => ['p:' + p.id, fullName(p), what(TYPE[p.types[0]].label, area(programHoods(p))), programPath(p) + '#days-off']);
+  const summer = summerCamps.map(c => {
+    const p = c.program && programs.find(x => x.id === c.program);
+    return ['c:' + c.id, c.name, what(campAges(c), campPrice(c), c.town || area(c.neighborhoods || [])), p ? programPath(p) + '#summer' : campPath(c)];
+  });
+  const weekend = programs.filter(p => p.weekend).map(p => ['p:' + p.id, fullName(p), what(TYPE[p.types[0]].label, listNames(p.weekend.days.map(d => WK_DAY[d])), area(programHoods(p))), programPath(p) + '#weekend']);
+  return { off: off.sort(byName), summer: summer.sort(byName), weekend: weekend.sort(byName) };
+}
 // "Nov 26 to 27 · Thanksgiving break", "Tue, Nov 3 · Election Day": a day off as the Days Off tab's list names it, the
 // date first so a narrow screen cuts the end of the name rather than the date
 const offOption = d => `${d.end && d.end !== d.date ? (d.end.slice(0, 7) === d.date.slice(0, 7) ? `${shortDate(d.date)} to ${+d.end.slice(8, 10)}` : `${shortDate(d.date)} to ${shortDate(d.end)}`) : dayDate(d.date)} · ${dayLabel(d)}`;
 function heroSearch() {
   const tabs = [
     { id: 'after', href: link('programs/', 0), name: T(`After-School`) },
-    daysOff && offDays.length ? { id: 'off', href: link(dayCampsPath, 0), name: T(`Days Off`), label: T(`Find day-off camps near you`), go: T(`Find camps`), all: T(`Or browse every day-off camp`) } : null,
-    summerCamps.length ? { id: 'summer', href: link(campsPath, 0), name: T(`Summer Camps`), label: T(`Find summer camps near you`), go: T(`Find camps`), all: T(`Or browse every summer camp`) } : null,
-    weekendPrograms.length ? { id: 'weekend', href: link(weekendPath, 0), name: T(`Weekends`), label: T(`Find weekend classes near you`), go: T(`Find classes`), all: T(`Or browse every weekend class`) } : null,
+    daysOff && offDays.length ? { id: 'off', href: link(dayCampsPath, 0), name: T(`Days Off`), label: T(`Find camps near you, or by name`), ph: `ZIP code, neighborhood or camp name`, noun: 'day-off camp', go: T(`Find camps`), all: T(`Or browse every day-off camp`) } : null,
+    summerCamps.length ? { id: 'summer', href: link(campsPath, 0), name: T(`Summer Camps`), label: T(`Find summer camps near you, or by name`), ph: `ZIP code, neighborhood or camp name`, noun: 'summer camp', go: T(`Find camps`), all: T(`Or browse every summer camp`) } : null,
+    weekendPrograms.length ? { id: 'weekend', href: link(weekendPath, 0), name: T(`Weekends`), label: T(`Find weekend classes near you, or by name`), ph: `ZIP code, neighborhood or class name`, noun: 'weekend class', go: T(`Find classes`), all: T(`Or browse every weekend class`) } : null,
   ].filter(Boolean);
   const tab = (x, i) => `<a class="hs-tab" id="hs-t-${x.id}" href="${x.href}" data-tab="${x.id}" aria-controls="hs-p-${x.id}"${i ? '' : ' aria-current="true"'}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="${HERO_ICONS[x.id]}"/></svg><span>${x.name}</span></a>`;
   const daySelect = () => `<div class="hs-field hs-day"><label for="hs-day">${T(`Which day off?`)}</label><select id="hs-day" class="hs-day-pick"><option value="${esc(link(dayCampsPath, 0))}" data-all>${esc(copyNow(`All days off (plan the whole year)`))}</option>${offDays.map((d, i) => `<option value="${esc(link(dayPath(d), 0))}" data-until="${d.until}"${i ? '' : ' selected'}>${esc(offOption(d))}</option>`).join('')}</select></div>`;
@@ -2558,8 +2576,8 @@ function heroSearch() {
     ? `<div class="hs-panel" id="hs-p-after" data-panel="after" role="tabpanel" aria-labelledby="hs-t-after">
       ${finderBox(0, `Find your school or a program`, true, { hint: false, mine: false })}
     </div>`
-    : `<form class="hs-panel hs-place" id="hs-p-${x.id}" data-panel="${x.id}" role="tabpanel" aria-labelledby="hs-t-${x.id}" action="${x.href}" novalidate hidden>
-      <div class="hs-fields">${x.id === 'off' ? daySelect() : ''}<div class="hs-field hs-where"><label for="hs-q-${x.id}">${x.label}</label>${placeInput('hs-q-' + x.id)}</div><button type="submit" class="btn primary hs-go">${x.go}</button></div>
+    : `<form class="hs-panel hs-place" id="hs-p-${x.id}" data-panel="${x.id}" data-noun="${esc(x.noun)}" role="tabpanel" aria-labelledby="hs-t-${x.id}" action="${x.href}" novalidate hidden>
+      <div class="hs-fields">${x.id === 'off' ? daySelect() : ''}<div class="hs-field hs-where"><label for="hs-q-${x.id}">${x.label}</label>${placeInput('hs-q-' + x.id, '', { placeholder: x.ph, listLabel: 'Neighborhoods and names' })}</div><button type="submit" class="btn primary hs-go">${x.go}</button></div>
       <p class="hint hs-say" aria-live="polite"></p>
       <p class="hs-all"><a href="${x.href}">${x.all}</a></p>
     </form>`;
@@ -8389,6 +8407,9 @@ function notFoundPage() {
     <p class="lede">${T(`The link may be old, or the page moved.`)} <a href="/">${T(`Start from the list of schools.`)}</a></p>`;
   return layout({ title: 'Page not found', description: 'Page not found.', pathName: '404.html', depth: -1, current: null, hero, body: '', showStreet: 'parked', noindex: true });
 }
+
+// the home page's Days Off, Summer Camps and Weekends tabs find names too (heroNames, beside heroSearch)
+finderData.kinds = heroNames();
 
 // ---------- write ----------
 fs.rmSync(OUT, { recursive: true, force: true });
