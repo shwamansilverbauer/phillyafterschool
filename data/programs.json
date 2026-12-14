@@ -10550,7 +10550,7 @@
     "website": "https://fitnessalivephilly.com/",
     "register": {
       "how": "online",
-      "url": "https://fitnessalivephilly.com/spring-session",
+      "url": "https://fitnessalivephilly.com/current-session",
       "label": "See the spring session",
       "note": "Fall 2026 registration is closed, with a waitlist. Spring 2027 sign-up opens December 1 to 3 on the spring session page. Drop-in lessons can be booked one at a time.",
       "nextTerm": "Spring 2027 session (January 11 to May 23): registration opens December 1 for returning fall swimmers, December 2 for the waitlist and December 3 for everyone.",
@@ -10603,7 +10603,7 @@
         "sun": "9 am to 2 pm"
       },
       "cost": "Spring 2027 (18 weeks): $810 to $1,080 a swimmer, paid monthly; a Swim Skills class is $720. Fall (13 weeks) was $585 to $780, Swim Skills $520.",
-      "url": "https://fitnessalivephilly.com/spring-session",
+      "url": "https://fitnessalivephilly.com/current-session",
       "check": {
         "url": "https://fitnessalivephilly.com/locations",
         "how": "fetch",
@@ -10617,7 +10617,7 @@
         },
         {
           "label": "Fitness Alive spring session",
-          "url": "https://fitnessalivephilly.com/spring-session"
+          "url": "https://fitnessalivephilly.com/current-session"
         }
       ],
       "checked": "2026-12-01"

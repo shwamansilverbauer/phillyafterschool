@@ -1,0 +1,102 @@
+{
+  "run": "weekly-2026-12-14-1459",
+  "items": [
+    {
+      "item": "link:fitness-alive-south-philly",
+      "kind": "link",
+      "listing": "p:fitness-alive-south-philly",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "register.url",
+          "old": "https://fitnessalivephilly.com/spring-session",
+          "new": "https://fitnessalivephilly.com/current-session",
+          "source": "https://fitnessalivephilly.com/current-session",
+          "quote": "Fitness Alive’s Spring Swim Session will run from January 11 - May 23, 2027.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.url",
+          "old": "https://fitnessalivephilly.com/spring-session",
+          "new": "https://fitnessalivephilly.com/current-session",
+          "source": "https://fitnessalivephilly.com/current-session",
+          "quote": "Fitness Alive’s Spring Swim Session will run from January 11 - May 23, 2027.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://fitnessalivephilly.com/spring-session].label",
+          "old": "Fitness Alive spring session",
+          "new": null,
+          "source": "https://fitnessalivephilly.com/current-session",
+          "quote": "Fitness Alive’s Spring Swim Session will run from January 11 - May 23, 2027.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://fitnessalivephilly.com/spring-session].url",
+          "old": "https://fitnessalivephilly.com/spring-session",
+          "new": null,
+          "source": "https://fitnessalivephilly.com/current-session",
+          "quote": "Fitness Alive’s Spring Swim Session will run from January 11 - May 23, 2027.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://fitnessalivephilly.com/current-session].label",
+          "old": null,
+          "new": "Fitness Alive spring session",
+          "source": "https://fitnessalivephilly.com/current-session",
+          "quote": "Fitness Alive’s Spring Swim Session will run from January 11 - May 23, 2027.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://fitnessalivephilly.com/current-session].url",
+          "old": null,
+          "new": "https://fitnessalivephilly.com/current-session",
+          "source": "https://fitnessalivephilly.com/current-session",
+          "quote": "Fitness Alive’s Spring Swim Session will run from January 11 - May 23, 2027.",
+          "read": "2026-12-14",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "link:www.ensembleartsphilly.org",
+      "kind": "link",
+      "listing": "reading:www.ensembleartsphilly.org",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "match",
+          "old": null,
+          "new": "www.ensembleartsphilly.org",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "how",
+          "old": null,
+          "new": "browser",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "browser"
+        },
+        {
+          "path": "why",
+          "old": null,
+          "new": "A plain fetch got HTTP 403 on 2026-12-14 (the weekly link sweep); a browser reads the summer camps page.",
+          "source": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+          "quote": "",
+          "read": "2026-12-14",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
