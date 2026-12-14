@@ -10916,7 +10916,7 @@
     "website": "https://fitnessalivephilly.com/",
     "register": {
       "how": "online",
-      "url": "https://fitnessalivephilly.com/spring-session",
+      "url": "https://fitnessalivephilly.com/current-session",
       "label": "See the spring session",
       "note": "Fall 2026 registration is closed, with a waitlist. Spring 2027 sign-up opens December 1 to 3 on the spring session page. Drop-in lessons can be booked one at a time.",
       "nextTerm": "Spring 2027 session (January 11 to May 23): registration opens December 1 for returning fall swimmers, December 2 for the waitlist and December 3 for everyone.",
@@ -10969,7 +10969,7 @@
         "sun": "9 am to 2 pm"
       },
       "cost": "Spring 2027 (18 weeks): $810 to $1,080 a swimmer, paid monthly; a Swim Skills class is $720. Fall (13 weeks) was $585 to $780, Swim Skills $520.",
-      "url": "https://fitnessalivephilly.com/spring-session",
+      "url": "https://fitnessalivephilly.com/current-session",
       "check": {
         "url": "https://fitnessalivephilly.com/locations",
         "how": "fetch",
@@ -10983,7 +10983,7 @@
         },
         {
           "label": "Fitness Alive spring session",
-          "url": "https://fitnessalivephilly.com/spring-session"
+          "url": "https://fitnessalivephilly.com/current-session"
         }
       ],
       "checked": "2026-12-01"
@@ -32538,6 +32538,81 @@
         }
       ],
       "checked": "2026-12-13"
+    }
+  },
+  {
+    "id": "action-karate-south-philly",
+    "name": "Action Karate South Philadelphia",
+    "what": "Kenpo karate classes for kids from age 3, and for teens and adults, at a martial arts studio on 6th Street in South Philly",
+    "types": [
+      "movement"
+    ],
+    "keywords": [
+      "karate",
+      "martial arts",
+      "Kenpo",
+      "self-defense",
+      "Ninja Sharks",
+      "6th Street",
+      "South Philly"
+    ],
+    "address": "1731-33 S 6th St",
+    "neighborhoods": [
+      "Pennsport / Dickinson Narrows"
+    ],
+    "grades": null,
+    "gradeNote": "From age 3; Ninja Sharks is for ages 3–6",
+    "hours": "Not posted yet; ask the program",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "pickup"
+    ],
+    "phone": "267-458-9767",
+    "website": "https://actionkarate.net/locations/south-philadelphia/",
+    "register": {
+      "how": "contact",
+      "note": "Its page has a form to have the current class schedule sent by email, and offers new families a trial of three classes for $49."
+    },
+    "note": "Its page says classes run throughout the week and sends the schedule by email on request. It names Vare-Washington, Christopher Columbus Charter, Meredith, Kirkbride and Key among the schools its families come from. It doesn’t say it picks children up from any school. Vare-Washington’s own after-school page lists it for winter and spring break camps, but Action Karate’s page posts no camp dates; ask the studio.",
+    "sources": [
+      {
+        "label": "Action Karate: South Philadelphia",
+        "url": "https://actionkarate.net/locations/south-philadelphia/"
+      },
+      {
+        "label": "Action Karate: kids’ martial arts",
+        "url": "https://actionkarate.net/programs/kids-martial-arts/"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "schools": {
+      "vare-washington": {
+        "relation": "nearby",
+        "distance": "about half a mile south, on 6th Street",
+        "note": "Doesn’t say it picks up. Vare-Washington’s after-school page lists it among other options in South Philly, for winter and spring break camps, and Action Karate’s page names Vare-Washington among its partner schools.",
+        "checked": "2026-12-14"
+      },
+      "kirkbride": {
+        "relation": "nearby",
+        "distance": "about a quarter mile south, on 6th Street",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-14"
+      },
+      "southwark": {
+        "relation": "nearby",
+        "distance": "about a quarter mile east, on 6th Street",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-14"
+      },
+      "key": {
+        "relation": "nearby",
+        "distance": "under half a mile northeast, on 6th Street",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-14"
+      }
     }
   }
 ]

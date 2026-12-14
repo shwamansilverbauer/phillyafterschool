@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 502,
+    "pages": 504,
     "pagesNeedingABrowser": 102,
     "pagesNeedingAPerson": 30,
-    "links": 496,
+    "links": 500,
     "pickupLinks": 137,
     "pickupOnAStoredList": 115,
     "pickupFromAThirdPartyList": 0,
@@ -3773,6 +3773,30 @@
       "school": "wissahickon-charter-awbury",
       "relation": "onsite",
       "checked": "2026-12-13"
+    },
+    {
+      "program": "action-karate-south-philly",
+      "school": "key",
+      "relation": "nearby",
+      "checked": "2026-12-14"
+    },
+    {
+      "program": "action-karate-south-philly",
+      "school": "kirkbride",
+      "relation": "nearby",
+      "checked": "2026-12-14"
+    },
+    {
+      "program": "action-karate-south-philly",
+      "school": "southwark",
+      "relation": "nearby",
+      "checked": "2026-12-14"
+    },
+    {
+      "program": "action-karate-south-philly",
+      "school": "vare-washington",
+      "relation": "nearby",
+      "checked": "2026-12-14"
     }
   ],
   "pages": [
@@ -4961,6 +4985,22 @@
       "how": "fetch",
       "programs": [
         "community-academy-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://actionkarate.net/locations/south-philadelphia/",
+      "how": "fetch",
+      "programs": [
+        "action-karate-south-philly"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://actionkarate.net/programs/kids-martial-arts/",
+      "how": "fetch",
+      "programs": [
+        "action-karate-south-philly"
       ],
       "lists": []
     },

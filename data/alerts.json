@@ -2920,6 +2920,13 @@
         "after",
         "weekend"
       ]
+    },
+    {
+      "id": "action-karate-south-philly",
+      "name": "Action Karate South Philadelphia",
+      "parts": [
+        "after"
+      ]
     }
   ],
   "camps": [
