@@ -173,7 +173,8 @@ went up. Nothing is pushed to a phone: a staging build that fails changes nothin
 1. **The website.** In hPanel, add `staging.phillyafterschool.org` as a website of its own, not as a folder inside the
    live site's `public_html`, so its key files and database sit next to its own public folder. If the hosting plan has
    no room for another website, staging stops here. Then, in that website's Git section, deploy this repository's
-   `staging-live` branch into its `public_html`, with automatic deployment on, as the live site does with `live`.
+   `staging-live` branch into its `public_html`, with automatic deployment on, as the live site does with `live`. (Hostinger
+   deploys only into an empty folder: delete the default page a new website starts with first.)
 2. **The password file**, next to staging's public folder, never inside it. The simplest way: in hPanel, Advanced >
    Password Protect Directories, protect staging's `public_html` with a name and password. hPanel makes the password
    file and writes its own lines into `public_html/.htaccess`: open that `.htaccess` in the File Manager and copy the
