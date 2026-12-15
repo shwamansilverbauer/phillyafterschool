@@ -1976,7 +1976,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0f18b27c">
+<link rel="stylesheet" href="../../assets/site.css?v=42c70cd5">
 <link rel="stylesheet" href="../../assets/admin.css?v=fddd5c7e">
 </head>
 <body>
@@ -2182,6 +2182,6 @@ function admin_side($here, $up) {
 
   </main>
 </div>
-<script src="../../assets/site.js?v=d0476f93" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=b835bd12" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 </body>
 </html>

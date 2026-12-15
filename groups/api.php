@@ -1004,7 +1004,8 @@ function kids_list(array $u): array {
   return $out;
 }
 // A summer for the profile: the year, and for each child a first name and the camps picked for each week (the week's
-// Monday). Only camps the site lists, only dates in that year. No ages, no titles, no photos: those stay on the device.
+// Monday), with the ones the parent ticked "signed up" as "ok", by week too, because a week can hold more than one camp.
+// Only camps the site lists, only dates in that year. No ages, no titles, no photos: those stay on the device.
 // A day off or a summer week with no listed camp: at home, away, or a plan of the parent's own (its words stay on their device).
 const OWN_PLANS = array('home', 'away', 'other');
 function clean_summer($s): ?array {
@@ -1023,7 +1024,15 @@ function clean_summer($s): ?array {
       foreach (array_slice($ids, 0, 6) as $id) { if (is_string($id) && (in_array($id, $known, true) || in_array($id, OWN_PLANS, true)) && !in_array($id, $keep, true)) $keep[] = $id; }
       if ($keep) $w[$d] = $keep;
     }
-    $kids[] = array('name' => first_name(str($k, 'name', 40)), 'w' => (object) $w);
+    // the camp weeks the parent ticked "signed up": only a camp that is on that week, in the order the week has them
+    $ok = array();
+    foreach ($w as $d => $ids) {
+      $tick = isset($k['ok']) && is_array($k['ok']) && isset($k['ok'][$d]) && is_array($k['ok'][$d]) ? $k['ok'][$d] : array();
+      $yes = array();
+      foreach ($ids as $id) if (!in_array($id, OWN_PLANS, true) && in_array($id, $tick, true)) $yes[] = $id;
+      if ($yes) $ok[$d] = $yes;
+    }
+    $kids[] = array('name' => first_name(str($k, 'name', 40)), 'w' => (object) $w, 'ok' => (object) $ok);
   }
   return $kids ? array($year, json_encode(array('kids' => $kids))) : null;
 }
@@ -1033,7 +1042,8 @@ function summer_out(int $uid): ?array {
   $d = json_decode(unseal($s['json']), true);
   $kids = array();
   foreach (is_array($d) && isset($d['kids']) && is_array($d['kids']) ? $d['kids'] : array() as $k) {
-    $kids[] = array('name' => isset($k['name']) ? (string) $k['name'] : '', 'w' => (object) (isset($k['w']) && is_array($k['w']) ? $k['w'] : array()));   // an empty set of weeks stays an object, not a list
+    $kids[] = array('name' => isset($k['name']) ? (string) $k['name'] : '', 'w' => (object) (isset($k['w']) && is_array($k['w']) ? $k['w'] : array()),   // an empty set of weeks stays an object, not a list
+      'ok' => (object) (isset($k['ok']) && is_array($k['ok']) ? $k['ok'] : array()));   // a summer kept before there were ticks has none
   }
   return array('y' => (int) $s['year'], 'kids' => $kids, 'updated' => (int) $s['updated']);
 }
