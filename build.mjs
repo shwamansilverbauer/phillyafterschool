@@ -2643,7 +2643,7 @@ function homePage() {
         ${go(link(schedulesPath, 0), T(`Build a schedule`), T(`The school week, days off and the summer`), 'week')}
         ${SIGNUP_DATES ? (DATES_GATE ? '<span class="when-in" style="display:contents">' : '') + go(link(datesPath, 0), T(`Sign-up dates`), T(`When camps and classes open registration, and when prices go up`), 'clock') + (DATES_GATE ? '</span>' : '') : ''}
         ${GROUPS ? `<span class="when-out" style="display:contents">${go(link('register/', 0), T(`Create a free account`), T(`Keep every plan, and get the whole year in one calendar`), 'person')}</span>` : ''}
-        ${GROUPS && daysOff ? `<span class="when-in" style="display:contents">${go(link('to-do/', 0), T(`To-do list`), T(`The camp days you’ve planned and haven’t signed up for yet`), 'tick')}</span>` : ''}
+        ${GROUPS && daysOff ? `<span class="when-in" style="display:contents">${go(link('to-do/', 0), T(`To-do list`), T(`The camps you’ve planned and haven’t signed up for yet`), 'tick')}</span>` : ''}
       </div>
     </div>
     <div class="start managers">
@@ -2925,7 +2925,7 @@ function privacyPage() {
     <li>${T(`You can sign in with Google instead of an emailed code. Google’s button is loaded on the pages where you sign in, so Google can see that someone opened that page. If you use it, Google tells us your name and email address. We ask for nothing else and never see your Google password.`)}</li>
     <li>${T(`If you ask a program to pick up from your school, the ask is kept with your account: which program, which school, the weekdays you ticked and the day you asked. Nothing about your child is in it. A co-parent you share plans with shares the ask. The program, if someone there has claimed its listing, sees how many families asked about each school, never who. When it answers, or adds your school, we email you once. You can stop an ask from your profile at any time, and deleting your account deletes it.`)}</li>` : ''}
     <li>${T(`If you keep your school in your profile, we store which school. If you keep your children’s grades or ages, we store the grades and ages and nothing about which child is which. An age you give a child on the summer planner is kept with your profile’s ages the same way. For a week in your profile, we store the child’s first name, the programs on their current and upcoming weeks, and the school each program was picked under, so the week can be put back on another device. Notes you type are not stored.`)}</li>
-    <li>${T(`For a summer schedule in your profile, we store each child’s first name as you typed it and the camps picked for each week, so the summer is there on your other devices. The calendar’s title and photos are not stored. A summer in your profile can’t be shared with anyone except a co-parent you’ve linked (below), and it is deleted when you take it out of your profile or delete your account. The summer schedule section is hidden in session recordings, and analytics is told only that a summer was kept, never what is in it.`)}</li>
+    <li>${T(`For a summer schedule in your profile, we store each child’s first name as you typed it, the camps picked for each week, and which of those you ticked as signed up, so the summer is there on your other devices. The calendar’s title and photos are not stored. A summer in your profile can’t be shared with anyone except a co-parent you’ve linked (below), and it is deleted when you take it out of your profile or delete your account. The summer schedule section is hidden in session recordings, and analytics is told only that a summer was kept, never what is in it.`)}</li>
     <li>${T(`For a days-off plan in your profile, we store each child’s first name as you typed it, the place picked for each day school is closed, and which of those days you ticked as signed up. The calendar’s title and photos are not stored. The plan can’t be shared with anyone except a co-parent you’ve linked (below), and it is deleted when you take it out of your profile or delete your account. The planner is hidden in session recordings, and analytics is never told what is in a plan.`)}</li>
     <li>${T(`“My kids’ calendar” is drawn in your browser, for you alone, from the plans on your device and the ones in your profile. Opening it stores nothing new and sends nothing about your plans. It has no link of its own, so nobody else can open it. A picture or calendar file you save is a copy on your device that we never receive. So it can tell you when a date changes, the page remembers what your last file held, on your device only. Google Analytics and Microsoft Clarity are not loaded on it.`)}</li>
     <li>${T(`Kids’ Playground is a page for each child, drawn from what you confirm they have been to. We store, encrypted like the plans, the child’s first name as you typed it, the listings you confirmed with the kind, the year and how many times, the suggestions you waved away, the favorites the child ranked, the lightbulb, color and dress-up items the child picked, and which pins and level the page has already celebrated. Nothing else: no notes, no photos, nothing typed by a child. Pins, levels and the map are worked out in your browser, and the map is drawn there too, from this site, with no outside map service. The page loads no analytics or recordings, sends nothing to the email list, and has no link to share; the picture you can save shows the pins and the level, with no name and no map.`)}</li>
@@ -4076,7 +4076,7 @@ function showExample(kind, o = {}) {
         <li><span class="ex-todo-name"><b>Day camp at the art studio</b><small>for Sam · 2 days</small></span><span class="ex-box">${esc(d[0] || 'Tue, Nov 3')}</span><span class="ex-box">${esc(d[1] || 'Wed, Nov 11')}</span><span class="ex-go">${T(`Go to its sign-up page`)}</span></li>
         <li><span class="ex-todo-name"><b>Soccer day camp</b><small>for Rae · 1 day</small></span><span class="ex-box on">${esc(d[2] || 'Mon, Nov 16')}</span><span class="ex-done">${T(`Signed up`)}</span></li>
       </ul>
-      <p class="ex-foot">${T(`Putting a camp on your plan doesn’t sign your child up. Each camp day waits here until you tick it.`)}</p>
+      <p class="ex-foot">${T(`Putting a camp on your plan doesn’t sign your child up. Each camp waits here until you tick it.`)}</p>
     </figure>`;
 }
 function planShow(kind, depth) {
@@ -4114,10 +4114,10 @@ function planShow(kind, depth) {
         ['lock', T(`Yours, and only yours`), T(`It lives in your account, with no public link. Share a week, or everything with a co-parent, only when you choose to.`)]],
       steps: [T(`Build a week, plan the days off, plan the summer: any or all.`), T(`Open one calendar and see the whole year.`)] },
     todo: { next: 'todo', eye: 'To do', h: T(`What’s left to sign up for, in one list`),
-      views: [['todo', 'To do', showExample('todo'), T(`Plan the days school is closed, and each camp day you pick lands here with a link to that camp’s own sign-up page. Tick it off once you’ve signed up.`)]],
-      feats: [['tick', T(`Tick it off`), T(`A day leaves the list when you tick it, and turns green on your plan.`)],
+      views: [['todo', 'To do', showExample('todo'), T(`Plan the days school is closed and the weeks of summer, and each camp you pick lands here with a link to that camp’s own sign-up page. Tick it off once you’ve signed up.`)]],
+      feats: [['tick', T(`Tick it off`), T(`A camp leaves the list when you tick it, and turns green on your plan.`)],
         ['out', T(`Straight to the sign-up page`), T(`Each camp has a link to the page where it takes sign-ups.`)], device],
-      steps: [T(`Plan the days off: pick a camp for each day you need one.`), T(`Sign up at each camp, and tick it off here.`)] },
+      steps: [T(`Plan the days off and the summer: pick a camp for each day or week you need one.`), T(`Sign up at each camp, and tick it off here.`)] },
   }[kind];
   const go = where => `<a class="btn big ${where === 'end' ? 'pshow-go' : 'primary'}" href="${link('register/', depth)}?next=${S.next}" data-plan-cta="${where}">${T(`Create a free account`)}</a>`;
   const views = S.views.filter(v => v[2]);
@@ -7565,7 +7565,7 @@ function featPage(id) {
     ${group(T(`Your family’s home base`), [
       artRow(A.portal, T(`Your Parent Portal.`), T(`See where you’re at: your kids’ week, days off, summer, calendar and a to-do list of camps to sign up for.`)),
       artRow(A.profile, T(`Your school and your kids.`), T(`Save your school, and each child’s first name, grade and age. The lists and planners start from these, so you see what fits.`)),
-      daysOff ? artRow(A.todo, T(`A to-do list of sign-ups.`), T(`The camp days you’ve planned and haven’t signed up for yet. Tick each one off as you sign up.`)) : '',
+      daysOff ? artRow(A.todo, T(`A to-do list of sign-ups.`), T(`The camps you’ve planned and haven’t signed up for yet. Tick each one off as you sign up.`)) : '',
     ])}
     ${group(T(`Never miss a thing`), [
       ALERTS ? artRow(A.remind, T(`Follow and save.`), T(`Follow a program, a camp or your school and its sign-up dates come by email. Save favorites to find them again.`)) : '',
@@ -7656,45 +7656,59 @@ function schedulesPage() {
 }
 
 // "To do": what a signed-in parent still has to sign up for. A shell with the days off and the listings' names in it
-// and nothing about anyone; site.js fills it from the days-off plan in the profile, or the one on this device. Like
-// the calendar it is kept out of search and loads no analytics or recordings.
+// and nothing about anyone; site.js fills it from the days-off plan and the summer in the profile, or the ones on this
+// device. Like the calendar it is kept out of search and loads no analytics or recordings.
 function todoPage() {
-  const D = 1;
+  const D = 1, P = summerCamps.length ? summerPlan : null;
   const data = {
-    year: +String(daysOff.schoolYear).slice(0, 4), offPage: link(offPath, D), calPage: link(yearPath, D),
+    year: +String(daysOff.schoolYear).slice(0, 4), offPage: link(offPath, D), sumPage: link(summerPath, D), calPage: link(yearPath, D),
     offDays: offDays.flatMap(d => d.dates.filter(x => x >= TODAY).map(x => ({ d: x, name: d.name }))),
     programs: Object.fromEntries(programs.filter(p => p.daysOff).map(p => [p.id, { n: p.name, href: link(programPath(p), D), go: outUrl(p.daysOff.url, { type: 'camp', program: p }), off: p.daysOff.dates.filter(x => x >= TODAY) }])),
+    summer: P ? {
+      year: summerYear, weeks: P.weeks.map(w => ({ d: w, label: P.label(w) })),
+      camps: Object.fromEntries(P.camps.map(({ c, on, exact }) => [c.id, { n: c.name, w: on, x: exact ? 1 : 0, y: c.season || 0, href: campLink(c, D), go: outUrl(c.registerUrl || c.website, { type: 'camp' }) }])),
+    } : null,
   };
   const hero = `    <h1><span class="when-out">${T(`A to-do list for camp sign-ups`)}</span><span class="when-in">${T(`To do`)}</span></h1>
-    <p class="lede when-out">${T(`The camp days you’ve planned and haven’t signed up for yet, in one list. It’s part of a free account.`)}</p>${heroCta(D, 'todo')}
+    <p class="lede when-out">${T(`The camps you’ve planned and haven’t signed up for yet, in one list. It’s part of a free account.`)}</p>${heroCta(D, 'todo')}
     <p class="lede when-in">${T(`What’s left to sign up for. Putting a camp on your plan doesn’t sign your child up, so every camp day you’ve planned waits here until you tick it off.`)}</p>`;
   const body = `<div ${groupsAttrs(D)} data-clarity-mask="true" style="display:contents">
   <noscript><p class="ask">${T(`The to-do list needs JavaScript turned on.`)}</p></noscript>
   <section class="section when-out" id="todo-out">
     ${GATE ? planShow('todo', D) : `<h2>${T(`A list of what’s left to sign up for`)}</h2>
-    <p>${T(`Plan the days school is closed, and each camp day you pick lands on a to-do list with a link to that camp’s own sign-up page. Tick it off once you’ve signed up.`)}</p>
+    <p>${T(`Plan the days school is closed and the weeks of summer, and each camp you pick lands on a to-do list with a link to that camp’s own sign-up page. Tick it off once you’ve signed up.`)}</p>
     <div class="actions"><a class="btn primary big" href="${link('register/', D)}?next=todo">${T(`Create a free account`)}</a></div>`}
   </section>
   <p class="hint when-in" id="todo-wait">${T(`Getting your list…`)}</p>
   <section class="section sum todo-sec needs-js-block" id="todo-page" hidden>
     <h2>${T(`Camps to sign up for`)}</h2>
-    <p class="hint" id="todo-src"></p>
-    <div id="todo-list"></div>
+    <p class="hint" id="todo-none" hidden>${T(`Nothing to sign up for yet. Put a camp on a day off or on a week of summer, and it lands here until you tick it off.`)}</p>
+    <div class="todo-part" id="todo-off" hidden>
+      <h3>${T(`Days off`)}</h3>
+      <p class="hint" id="todo-src"></p>
+      <div id="todo-list"></div>
+    </div>${P ? `
+    <div class="todo-part" id="todo-sum" hidden>
+      <h3>${T(`Summer`)}</h3>
+      <p class="hint" id="todo-sum-src"></p>
+      <div id="todo-sum-list"></div>
+    </div>` : ''}
     <p class="hint" id="todo-status" aria-live="polite"></p>
-    <div class="actions todo-more"><a class="btn" href="${link(offPath, D)}#plan">${T(`Plan the days off`)}</a><a class="btn" href="${link(yearPath, D)}">My kids’ calendar</a></div>
+    <div class="actions todo-more"><a class="btn" href="${link(offPath, D)}#plan">${T(`Plan the days off`)}</a>${P ? `<a class="btn" href="${link(summerPath, D)}#plan">${T(`Plan the summer`)}</a>` : ''}<a class="btn" href="${link(yearPath, D)}">My kids’ calendar</a></div>
   </section>
   <section class="notes when-in">
     <h2>${T(`How this list works`)}</h2>
     <ul>
-      <li>${T(`It’s made from your days-off plan: every day you’ve put a camp on, for every child. A day at home needs no sign-up, so it isn’t here.`)}</li>
+      <li>${T(`It’s made from your days-off plan: every day you’ve put a camp on, for every child. A day at home needs no sign-up, so it isn’t here.`)}</li>${P ? `
+      <li>${T(`Your summer is here too: every camp you’ve put on a week, for every child.`)}</li>` : ''}
       <li>${T(`A tick is your own note. We can’t see whether you registered, and the camp isn’t told anything.`)}</li>
       <li>${T(`Ticks are kept with the plan, on this device and in your profile, so they follow you to another phone or computer.`)}</li>
-      <li>${T(`Change the camp on a day and its tick is cleared, because it’s a new sign-up.`)}</li>
+      <li>${T(`Change the camp on a day or a week and its tick is cleared, because it’s a new sign-up.`)}</li>
     </ul>
   </section>
   <script type="application/json" id="todo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 </div>`;
-  return layout({ title: 'To do: camps to sign up for', description: `Your ${cfg.siteName} to-do list: the camp days you’ve planned and haven’t signed up for yet.`, pathName: 'to-do/', depth: D, current: null, hero, body, next: 'todo', noindex: true, quiet: true, scripts: groupsScript(D) });
+  return layout({ title: 'To do: camps to sign up for', description: `Your ${cfg.siteName} to-do list: the camps you’ve planned and haven’t signed up for yet.`, pathName: 'to-do/', depth: D, current: null, hero, body, next: 'todo', noindex: true, quiet: true, scripts: groupsScript(D) });
 }
 
 function calendarPage() {
@@ -7842,7 +7856,7 @@ function summerSchedulePage() {
   ${P.weeks.map((w, i) => on.includes(i) ? `<td class="on${exact ? ' exact' : ''}" data-w="${i}"><span class="vh">${exact ? 'Runs' : 'Ran in ' + c.season}</span></td>` : `<td data-w="${i}"></td>`).join('')}
 </tr>`).join('\n');
   const data = {
-    year, base, page: `${cfg.siteUrl}/${summerPath}`, campsPage: link(campsPath, D), campUrl: link(`${campsPath}CAMP-ID/`, D),
+    year, base, page: `${cfg.siteUrl}/${summerPath}`, todo: YEAR_PAGE ? link('to-do/', D) : '', campsPage: link(campsPath, D), campUrl: link(`${campsPath}CAMP-ID/`, D),
     weeks: P.weeks.map((w, i) => ({ d: w, label: P.label(w), note: schoolNote(i) })),
     camps: Object.fromEntries(P.camps.map(({ c, on, exact }) => [c.id, { n: c.name, w: on, y: c.season || 0, x: exact ? 1 : 0, p: typeof c.weekly === 'number' ? c.weekly : null, h: shortHours(c), a: [c.ageMin || 0, c.ageMax || 99], hood: c.town || (c.neighborhoods || []).join(', '), ...(c.program ? { u: campLink(c, D) } : {}) }])),   // u: a camp tied to a program is read about on the program's page
   };
@@ -7878,7 +7892,7 @@ ${jumpNav()}
       <button type="button" class="tab vs" data-view="list" aria-pressed="true">${T(`List`)}</button><button type="button" class="tab vs" data-view="cal" aria-pressed="false">${T(`Calendar`)}</button><button type="button" class="tab vs" data-view="chart" aria-pressed="false">${T(`Grid`)}</button><button type="button" class="tab vs" data-view="card" aria-pressed="false"><span class="vs-long">${T(`Share/Save`)}</span><span class="vs-short" aria-hidden="true">${T(`Share`)}</span></button>
     </div>
   </div>
-  <div class="sum-tally main-tally"><div class="sum-strip" id="sum-strip" aria-hidden="true"></div><p id="sum-count" aria-live="polite"></p><p class="hint" id="sum-cost"></p></div>
+  <div class="sum-tally main-tally"><div class="sum-strip" id="sum-strip" aria-hidden="true"></div><p id="sum-count" aria-live="polite"></p><p class="hint" id="sum-cost"></p><p class="off-todo-line" id="sum-todo-line" aria-live="polite"></p></div>
   <div class="year-cal off-month" id="sum-month" hidden></div>
   <div class="off-chart-slot" id="sum-chart-slot" hidden></div>
   <ol class="sum-weeks" id="sum-weeks"></ol>

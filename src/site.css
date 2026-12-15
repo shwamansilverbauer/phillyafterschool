@@ -1947,7 +1947,7 @@ html:not(.js) .pshow-panel + .pshow-panel{border-top:1px solid var(--line)}
 .cal-m.m-ask{border-left-style:dotted}
 .cal-m.m-ok{background:#D6F3D2;color:#14401F}
 .cal-m.m-need{background:#FFF4C2;color:#3D2F00;box-shadow:inset 0 0 0 1.5px #B88A00}
-#off-todo,#year-todo-list{display:flex;flex-direction:column;gap:12px;min-width:0}
+#off-todo,#year-todo-list,#todo-list,#todo-sum-list{display:flex;flex-direction:column;gap:12px;min-width:0}
 .cal-sw i.k-ok{background:#D6F3D2;border-left:5px solid #2C8444}
 .cal-sw i.k-need{background:#FFF4C2;border-left:5px solid #B88A00}
 /* signed up, or still to: a tick box beside each camp day in a plan, and the to-do list made of the ones not ticked */
@@ -1955,9 +1955,10 @@ html:not(.js) .pshow-panel + .pshow-panel{border-top:1px solid var(--line)}
 .sum-ok input{width:20px;height:20px;margin:0;accent-color:#2C8444;flex:none}
 .sum-ok.on{background:var(--green-bg);color:var(--green-ink);border-color:transparent}
 .sum-ok .hint{font-weight:400}
-.off-days .sum-chip.need{background:var(--warn);color:var(--warn-ink)}
+.sum-weeks .sum-chip.need{background:var(--warn);color:var(--warn-ink)}
 .off-days .sum-chip.home,.sum-weeks .sum-chip.home{background:var(--sky-bg);color:var(--sky-ink)}
-.off-days .sum-chip.ok{background:var(--green-bg);color:var(--green-ink)}
+.sum-weeks .sum-chip.ok{background:var(--green-bg);color:var(--green-ink)}
+.sum-pair{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
 .off-todo-line{margin:0;font-weight:700}
 .off-todo-line:empty{display:none}
 .todo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -1972,6 +1973,10 @@ html:not(.js) .pshow-panel + .pshow-panel{border-top:1px solid var(--line)}
 .todo-done summary{cursor:pointer;font-weight:700;padding:6px 0}
 .todo-done .todo-days{margin-top:8px}
 .todo-open{margin:0}
+.todo-part{display:flex;flex-direction:column;gap:12px;min-width:0}
+.todo-part[hidden]{display:none}
+.todo-part h3,.todo-part > p{margin:0}
+.todo-part + .todo-part{margin-top:14px}
 .todo-sec .actions,.year-step .todo-item .actions{align-self:flex-start;align-items:center}
 .year-chip.ok{background:var(--green-bg);color:var(--green-ink)}
 .year-chip.need{background:var(--warn);color:var(--warn-ink)}

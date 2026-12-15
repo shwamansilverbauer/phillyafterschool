@@ -137,7 +137,7 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   board): methods include `image_save`, `image_share` and `print`; `cta_click` is the "Share this schedule" button
   under the week, which leads to the card, a click rather than a share. `pas_theme_week` (theme, school, method).
   `pas_dayoff_pick` (program_id, day, method), `pas_dayoff` (action, days_planned, children), `pas_summer` (action,
-  weeks_covered, children), `pas_todo` (action, days: a camp day ticked as signed up on the To do page),
+  weeks_covered, children), `pas_todo` (action, and days or weeks: how many camp days or camp weeks were ticked as signed up on the To do page),
   `pas_group_share` (method), `pas_cheer` (what: a milestone celebrated once).
 - **Accounts and asking.** `pas_signup` (step, method, role, account), `pas_plan_tour` (planner, view: a signed-out
   visitor flipping through a planner's tour), `pas_plan_cta` (place, next; with sign-up dates needing an account the

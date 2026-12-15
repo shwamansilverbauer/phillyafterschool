@@ -38,36 +38,49 @@ analytics or recordings.
   flags off; the choice is kept on the device (`pas-year-pic-own`). Title (`yearTitle`) and
   photo work as on the other cards, and stay on the device.
 
-## Signed up, or still to: ticks on the days-off plan and the to-do list
+## Signed up, or still to: ticks on the days-off and summer plans, and the to-do list
 
-Putting a camp on a day off is a plan, not a registration, so each camp day in a plan carries a tick box.
+Putting a camp on a day off or on a week of the summer is a plan, not a registration, so each camp day and each camp
+week in a plan carries a tick box.
 
 - **The tick is the parent's own mark.** The site can't know whether anyone registered. It is kept with the plan: on
   the device as `offOk` beside `off` in each child of `pas-rosters` (`{ "2026-11-03": 1 }`, cleaned by `cleanOk()`
   so only a day with a program on it can hold one), and, when the plan is kept in a profile, as `ok` (a sorted list of
   days) beside `d` in each child of the `daysoffs` row. `clean_daysoff()` drops a tick for a day that is at home, not
   in the plan, or repeated. Changing or removing a day's pick removes its tick.
+- **A summer week can hold more than one camp,** so there a tick belongs to one camp on one week. On the device it is
+  `ok` beside `w` in the child's `sum` (`{ "2027-06-21": ["camp-id"] }`, the same shape as `w`; `cleanSumOk()` keeps
+  only a camp that is on that week), and in a profile `ok` beside `w` in each child of the `summers` row, cleaned the
+  same way by `clean_summer()` and encrypted with the rest of the plan. A summer kept before there were ticks reads
+  back with an empty `ok`. Taking a camp off a week, clearing the plan or copying a sibling's weeks removes the ticks;
+  adding another camp to the week leaves the first one's alone.
 - **On the days-off planner** (`site.js`, the `[data-off-plan]` block): each camp day in the list has a "Signed up?"
   box (`#ok-DATE`); the chip is yellow until it is ticked and green after, and a day at home is blue with no box. In
   the Month view a signed-up day is green with a check mark and one still to sign up for is pale yellow with an
   outline; the day's spoken label says "signed up" or "still to sign up", so colour is never the only signal.
-- **The planner doesn't hold the list itself.** A line in its tally (`#off-todo-line`) says how many camp days are
-  still to sign up for and links to the To do page. (For a day the days-off page had the list as a section of its
+- **On the summer planner** (`[data-summer]`): the same, with the box (`#ok-MONDAY-CAMP`) beside its own camp
+  (`.sum-pair`), and the same colours in the list and the month. A week at home, away or written in has no box.
+- **The planners don't hold the list themselves.** A line in each one's tally (`#off-todo-line`, `#sum-todo-line`) says
+  how many camp days or camp weeks are still to sign up for, for every child, and links to the To do page. (For a day the days-off page had the list as a section of its
   own; it went once the menu had "To do"; the menu link went in turn when the list became part of the profile.)
 - **The To do page** (`/to-do/`, `todoPage()`) is the list by itself. The ways to it: a "To do" row on the profile
-  card (`todoLeft()` in `groups.js` counts the camp days from today on that are a program and not ticked), and, for
+  card (`todoLeft()` in `groups.js` counts the camp days from today on that are a program and not ticked, and the camp
+  weeks the same way, each until its Friday), the count on the To do tab, and, for
   anyone signed in, the second row of the home page's Parents box. Like the calendar it is a shell with nothing about anyone in it,
   kept out of search, with no analytics or recordings; `groups.js` hands the profile to `window.pasTodo.show()`. It
-  reads the days-off plan from the profile when one is kept there and from the device otherwise, counts the days with
-  no plan, and signing in from it (`?next=todo`) comes back to it.
+  has a part for the days off (`#todo-off`) and one for the summer (`#todo-sum`), each shown once that plan has
+  something on it. Each reads its plan from the profile when one is kept there and from the device otherwise, and
+  counts the days or weeks with no plan. A camp's link goes to `registerUrl`, or its website; a week it didn't list,
+  or lists only from last summer, says to check with the camp. Signing in from the page (`?next=todo`) comes back to it.
 - **My kids' calendar** has no list of its own (the To do page is a row of the profile, and a second copy only cluttered the
-  calendar), but shows the check marks on its calendar and list. The To do page draws the list with `signupTodo()`
-  and saves a tick with `tickSignup()`: wherever the days-off plan lives, onto the device or to the profile through
-  `daysoff_save`.
+  calendar), but shows the check marks on its calendar and list, for days off and camp weeks alike. The To do page
+  draws both parts with `signupTodo()` and saves a tick with `tickSignup()` or `tickWeek()`: wherever that plan lives,
+  onto the device or to the profile through `daysoff_save` or `summer_save`.
 - **Analytics** hears `pas_dayoff` with action `signed_up` or `signed_up_undo`, how (`day_list`, `todo`, `todo_all`)
-  and how many days: never the child, the camp or the date. The copied text and the calendar file say "signed up" or
-  "still to sign up" for each camp day.
-- The summer planner doesn't have ticks yet.
+  and how many days: never the child, the camp or the date. A camp week is the same: `pas_summer` with those two
+  actions, how (`week_list`) and `weeks`, and `pas_todo` with `weeks` in place of `days`. The copied text and each
+  planner's own calendar file say "signed up" or "still to sign up" for each camp day and camp week.
+- **Nobody but the family sees a tick.** Managers get no count of them: that is step C4 of the plan.
 
 ### Plans keep themselves
 

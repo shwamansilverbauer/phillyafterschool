@@ -2396,13 +2396,24 @@ document.addEventListener('click', function (e) {
   }
   // A roster kept in the signed-in person's profile remembers which one: { id: its id there, u: when the two last matched }.
   function cleanProf(p) { return p && typeof p.id === 'number' && p.id > 0 ? { id: p.id, u: typeof p.u === 'number' ? p.u : 0 } : null; }
-  // A child's summer is { y: 2027, w: { "2027-06-07": [camp ids] }, age: "7" }: camps by the Monday of each week.
   // The days off a parent has marked "signed up": only days that have a program on them.
   function cleanOk(o, off) {
     var out = {};
     if (o && typeof o === 'object') Object.keys(o).slice(0, 120).forEach(function (d) { if (o[d] && off[d] && !isOwn(off[d])) out[d] = 1; });
     return out;
   }
+  // The same for the summer, where a week can hold more than one camp: { "2027-06-07": [the camps ticked that week] }.
+  // Only a camp that is on that week can be ticked, and never a week at home, away or of the parent's own.
+  function cleanSumOk(o, w) {
+    var out = {};
+    if (o && typeof o === 'object') Object.keys(w).forEach(function (d) {
+      var a = Array.isArray(o[d]) ? w[d].filter(function (id) { return !isOwn(id) && o[d].indexOf(id) > -1; }) : [];
+      if (a.length) out[d] = a;
+    });
+    return out;
+  }
+  // A child's summer is { y: 2027, w: { "2027-06-07": [camp ids] }, ok: { "2027-06-07": [camp ids] }, age: "7" }: the
+  // camps by the Monday of each week, and which of them are ticked "signed up".
   function cleanSum(s) {
     if (!s || typeof s !== 'object' || typeof s.y !== 'number') return null;
     var w = {};
@@ -2410,7 +2421,7 @@ document.addEventListener('click', function (e) {
       var a = Array.isArray(s.w[d]) ? s.w[d].filter(function (x, i, l) { return typeof x === 'string' && /^[a-z0-9-]{1,60}$/.test(x) && l.indexOf(x) === i; }).slice(0, 6) : [];
       if (/^\d{4}-\d{2}-\d{2}$/.test(d) && a.length) w[d] = a;
     });
-    return { y: s.y, w: w, age: cleanAge(s.age) };
+    return { y: s.y, w: w, ok: cleanSumOk(s.ok, w), age: cleanAge(s.age) };
   }
   // Dates a parent adds themselves (picture day, pretzel day, a form that's due). Kept on this device only:
   // { id, t: what, d: the day (or the first one), r: 'w' when it repeats every week, w: the children it is for (none = everyone) }.
@@ -2570,63 +2581,63 @@ document.addEventListener('click', function (e) {
     tbody.appendChild(tr); table.appendChild(tbody); box.appendChild(table);
   }
 
-  // ----- the to-do list of camp sign-ups, as My kids' calendar and the To do page draw it. o: kids ([{ label, off,
-  // ok }]), days ([{ d, name }]), day(iso) for its words, program(id) -> { name, href, go }, posted(id, iso), can(kid),
-  // tick(kid, [iso], on, focusId), id (a prefix for the boxes), plan (where days are planned), open/onToggle for the
-  // "Signed up" list, and openLine to count the days with no plan. Returns the counts. -----
+  // ----- the to-do list of camp sign-ups, as the To do page draws it: once for the days off and once for the summer.
+  // A "day" here is a day off or a week of the summer. o: kids ([{ label }]), days ([{ d, name }]), picks(kid, iso) -> the
+  // ids on it, isOk(kid, iso, id), unit (['day', 'days']), day(iso) for its words, program(id) -> { name, href, go },
+  // note(id, iso) for what to check with the camp, can(kid), tick(kid, id, [iso], on, focusId), id (a prefix for the
+  // boxes), plan (where it is planned), clear (said when everything is ticked), openWords(n) to count what has no plan
+  // yet, and open/onToggle for the "Signed up" list. Returns the counts. -----
   function signupTodo(box, o) {
     var many = o.kids.length > 1, groups = [], by = {}, done = [], open = 0;
     o.kids.forEach(function (k, i) {
-      var any = Object.keys(k.off).length > 0;
       o.days.forEach(function (d) {
-        var v = k.off[d.d];
-        if (!v) { if (any) open++; return; }
-        if (isOwn(v)) return;
-        if (k.ok[d.d]) { done.push({ k: k, i: i, d: d, v: v }); return; }
-        var key = i + ':' + v; if (!by[key]) { by[key] = { k: k, i: i, v: v, days: [] }; groups.push(by[key]); }
-        by[key].days.push(d);
+        var ids = o.picks(k, d.d);
+        if (!ids.length) { open++; return; }
+        ids.forEach(function (v) {
+          if (isOwn(v)) return;
+          if (o.isOk(k, d.d, v)) { done.push({ k: k, i: i, d: d, v: v }); return; }
+          var key = i + ':' + v; if (!by[key]) { by[key] = { k: k, i: i, v: v, days: [] }; groups.push(by[key]); }
+          by[key].days.push(d);
+        });
       });
     });
     var left = groups.reduce(function (n, g) { return n + g.days.length; }, 0), out = { left: left, done: done.length, open: open };
+    var units = function (n) { return n + ' ' + o.unit[n === 1 ? 0 : 1]; };
     box.textContent = '';
-    if (!left && !done.length) {
-      var none = el('p', 'hint', 'Nothing to sign up for yet. Put a camp on a day off in '), nl = el('a', null, 'your days-off plan'); nl.href = o.plan;
-      none.appendChild(nl); none.appendChild(document.createTextNode(' and it lands here until you tick it off.')); box.appendChild(none);
-    }
-    var dayBox = function (k, i, d, checked) {
-      var id = o.id + i + '-' + d.d, lab = el('label', 'sum-ok' + (checked ? ' on' : '')), cb = el('input'); cb.type = 'checkbox'; cb.checked = checked; cb.id = id; cb.disabled = !o.can(k);
-      lab.appendChild(cb); lab.appendChild(document.createTextNode(' ')); lab.appendChild(el('b', null, o.day(d.d))); lab.appendChild(el('span', 'hint', ' ' + d.name));
-      cb.addEventListener('change', function () { o.tick(k, [d.d], cb.checked, id); });
+    var dayBox = function (k, i, d, v, checked) {
+      var id = o.id + i + '-' + d.d + '-' + v, lab = el('label', 'sum-ok' + (checked ? ' on' : '')), cb = el('input'); cb.type = 'checkbox'; cb.checked = checked; cb.id = id; cb.disabled = !o.can(k);
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(' ')); lab.appendChild(el('b', null, o.day(d.d))); if (d.name) lab.appendChild(el('span', 'hint', ' ' + d.name));
+      cb.addEventListener('change', function () { o.tick(k, v, [d.d], cb.checked, id); });
       return lab;
     };
-    if (!left && done.length) box.appendChild(el('p', 'todo-clear', 'You’re signed up for every camp day in your plan.'));
+    if (!left && done.length) box.appendChild(el('p', 'todo-clear', o.clear));
     if (left) {
       var ul = el('ul', 'todo-list');
       groups.forEach(function (g) {
         var p = o.program(g.v), li = el('li', 'todo-item'), head = el('div', 'todo-head'), a = el('a', null, p.name), hb = el('b'); a.href = p.href; hb.appendChild(a); head.appendChild(hb);
         if (many && g.k.label) head.appendChild(el('span', 'todo-who', 'for ' + g.k.label));
-        head.appendChild(el('span', 'hint', g.days.length === 1 ? '1 day' : g.days.length + ' days'));
+        head.appendChild(el('span', 'hint', units(g.days.length)));
         li.appendChild(head);
         var dl = el('ul', 'todo-days');
-        g.days.forEach(function (d) { var row = el('li'); row.appendChild(dayBox(g.k, g.i, d, false)); if (!o.posted(g.v, d.d)) row.appendChild(el('span', 'todo-ask', 'It hasn’t posted this date. Ask if it’s open.')); dl.appendChild(row); });
+        g.days.forEach(function (d) { var row = el('li'), nt = o.note(g.v, d.d); row.appendChild(dayBox(g.k, g.i, d, g.v, false)); if (nt) row.appendChild(el('span', 'todo-ask', nt)); dl.appendChild(row); });
         li.appendChild(dl);
         var acts = el('div', 'actions');
         if (p.go) { var go = el('a', 'btn primary', 'Go to its sign-up page'); go.href = p.go; go.target = '_blank'; go.rel = 'noopener'; go.setAttribute('data-track', 'camp'); acts.appendChild(go); }
-        if (g.days.length > 1 && o.can(g.k)) { var allB = el('button', 'clear', 'Tick all ' + g.days.length); allB.type = 'button'; allB.addEventListener('click', function () { o.tick(g.k, g.days.map(function (d) { return d.d; }), true, o.id + 'none'); }); acts.appendChild(allB); }
+        if (g.days.length > 1 && o.can(g.k)) { var allB = el('button', 'clear', 'Tick all ' + g.days.length); allB.type = 'button'; allB.addEventListener('click', function () { o.tick(g.k, g.v, g.days.map(function (d) { return d.d; }), true, o.id + 'none'); }); acts.appendChild(allB); }
         if (acts.childNodes.length) li.appendChild(acts);
         ul.appendChild(li);
       });
       box.appendChild(ul);
     }
-    if (o.openLine && open) {
-      var op = el('p', 'hint todo-open', open + (open === 1 ? ' day off has' : ' days off have') + ' no plan yet. '), ol = el('a', null, 'Choose a plan for ' + (open === 1 ? 'it' : 'them')); ol.href = o.plan;
+    if (open) {
+      var op = el('p', 'hint todo-open', o.openWords(open) + ' no plan yet. '), ol = el('a', null, 'Choose a plan for ' + (open === 1 ? 'it' : 'them')); ol.href = o.plan;
       op.appendChild(ol); op.appendChild(document.createTextNode('.')); box.appendChild(op);
     }
     if (done.length) {
       var dd = el('details', 'todo-done'), dul = el('ul', 'todo-days');
       dd.open = !!o.open; dd.addEventListener('toggle', function () { o.onToggle(dd.open); });
-      dd.appendChild(el('summary', null, 'Signed up: ' + done.length + (done.length === 1 ? ' day' : ' days')));
-      done.forEach(function (it) { var row = el('li'); row.appendChild(dayBox(it.k, it.i, it.d, true)); row.appendChild(el('span', 'hint', o.program(it.v).name + (many && it.k.label ? ', for ' + it.k.label : ''))); dul.appendChild(row); });
+      dd.appendChild(el('summary', null, 'Signed up: ' + units(done.length)));
+      done.forEach(function (it) { var row = el('li'); row.appendChild(dayBox(it.k, it.i, it.d, it.v, true)); row.appendChild(el('span', 'hint', o.program(it.v).name + (many && it.k.label ? ', for ' + it.k.label : ''))); dul.appendChild(row); });
       dd.appendChild(dul); box.appendChild(dd);
     }
     return out;
@@ -2648,53 +2659,104 @@ document.addEventListener('click', function (e) {
     list.forEach(function (d) { if (on) k.dev.offOk[d] = 1; else delete k.dev.offOk[d]; });
     saveRosters(); then(null, '');
   }
+  // The same for a camp on weeks of the summer: id, ticked or not on each week in list (Mondays).
+  function tickWeek(k, id, list, on, summer, keep, then) {
+    var put = function (ok, w) {   // what is ticked after this tap, as a new set
+      var next = {}; Object.keys(ok || {}).forEach(function (d) { next[d] = ok[d].filter(function (x) { return x !== id || list.indexOf(d) < 0; }); });
+      if (on) list.forEach(function (d) { next[d] = (next[d] || []).concat(id); });
+      return cleanSumOk(next, w);
+    };
+    if (summer && k.pk && keep) {
+      var was = k.pk.ok;
+      k.pk.ok = put(was, k.pk.w);
+      keep({ y: summer.y, kids: summer.kids.map(function (x) { return { name: x.name, w: x.w, ok: x.ok || {} }; }) }, function (r) {
+        if (r && r.ok && r.summer) then(r.summer, ''); else { k.pk.ok = was; then(null, (r && r.message) || 'That didn’t save. Try again.'); }
+      });
+      return;
+    }
+    if (!k.dev || !k.dev.sum) { then(null, ''); return; }
+    k.dev.sum.ok = put(k.dev.sum.ok, k.dev.sum.w);
+    saveRosters(); then(null, '');
+  }
 
-  // ----- the To do page: what is left to sign up for, from the days-off plan in the profile or on this device -----
+  // ----- the To do page: what is left to sign up for, from the days-off plan and the summer, each from the profile when
+  // it is kept there and otherwise from this device -----
   var todoPage = document.getElementById('todo-page');
   if (todoPage) (function () {
-    var td = JSON.parse(document.getElementById('todo-data').textContent);
-    var listEl = document.getElementById('todo-list'), srcEl = document.getElementById('todo-src'), statusEl = document.getElementById('todo-status');
+    var td = JSON.parse(document.getElementById('todo-data').textContent), S = td.summer;
+    var $t = function (id) { return document.getElementById(id); }, statusEl = $t('todo-status');
     var n0 = new Date(), today0 = n0.getFullYear() + '-' + ('0' + (n0.getMonth() + 1)).slice(-2) + '-' + ('0' + n0.getDate()).slice(-2);
-    var days = td.offDays.filter(function (d) { return d.d >= today0; }), profile = null, shut = true, keep = null;
+    var friday = function (iso) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 4); return d.toISOString().slice(0, 10); };
+    var days = td.offDays.filter(function (d) { return d.d >= today0; }), profile = null, keep = {};
+    var weeks = S ? S.weeks.filter(function (w) { return friday(w.d) >= today0; }) : [], weekAt = {};   // a camp week counts until its Friday
+    if (S) S.weeks.forEach(function (w, i) { weekAt[w.d] = { i: i, label: w.label }; });
+    var shut = { off: true, sum: true };   // the two "Signed up" lists, closed until they're opened
     var dayWords = function (iso) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); };
-    var build = function () {
+    var named = function (kids) { kids.forEach(function (k, i) { k.label = k.name || (kids.length > 1 ? 'Child ' + (i + 1) : ''); }); return kids; };
+    var offModel = function () {
       var po = profile && profile.daysoff && profile.daysoff.y === td.year ? profile.daysoff : null;
       var offOf = function (o) { var out = {}; days.forEach(function (d) { var v = o && o[d.d]; if (isOwn(v) || (typeof v === 'string' && td.programs[v])) out[d.d] = v; }); return out; };
       var okOf = function (off, ticked) { var out = {}; Object.keys(off).forEach(function (d) { if (!isOwn(off[d]) && ticked(d)) out[d] = 1; }); return out; };
       var kids = po
         ? po.kids.map(function (pk) { var off = offOf(pk.d); return { name: cleanName(pk.name).split(' ')[0], off: off, ok: okOf(off, function (d) { return Array.isArray(pk.ok) && pk.ok.indexOf(d) > -1; }), pk: pk }; })
         : loadRosters().kids.map(function (k) { var off = offOf(k.off); return { name: cleanName(k.name).split(' ')[0], off: off, ok: okOf(off, function (d) { return !!(k.offOk && k.offOk[d]); }), dev: k }; });
-      kids = kids.filter(function (k) { return Object.keys(k.off).length > 0; });
-      kids.forEach(function (k, i) { k.label = k.name || (kids.length > 1 ? 'Child ' + (i + 1) : ''); });
-      return { kids: kids, daysoff: po };
+      return { kids: named(kids.filter(function (k) { return Object.keys(k.off).length > 0; })), kept: po };
+    };
+    var sumModel = function () {
+      var ps = S && profile && profile.summer && profile.summer.y === S.year ? profile.summer : null;
+      var weeksOf = function (w) { var out = {}; weeks.forEach(function (wk) { var a = (w && Array.isArray(w[wk.d]) ? w[wk.d] : []).filter(function (id) { return isOwn(id) || (typeof id === 'string' && S.camps[id]); }); if (a.length) out[wk.d] = a; }); return out; };
+      var kids = !S ? [] : ps
+        ? ps.kids.map(function (pk) { var w = weeksOf(pk.w); return { name: cleanName(pk.name).split(' ')[0], w: w, ok: cleanSumOk(pk.ok, w), pk: pk }; })
+        : loadRosters().kids.map(function (k) { var mine = k.sum && k.sum.y === S.year ? k.sum : null, w = weeksOf(mine && mine.w); return { name: cleanName(k.name).split(' ')[0], w: w, ok: cleanSumOk(mine && mine.ok, w), dev: k }; });
+      return { kids: named(kids.filter(function (k) { return Object.keys(k.w).length > 0; })), kept: ps };
+    };
+    // "From the summer plan kept in your profile. Open the plan."
+    var source = function (box, words, kept, href) {
+      box.textContent = 'From ' + words + (kept ? ' kept in your profile. ' : ' on this device. ');
+      var pl = el('a', null, 'Open the plan'); pl.href = href; box.appendChild(pl); box.appendChild(document.createTextNode('.'));
     };
     var draw = function (focusId) {
-      var m = build();
-      srcEl.textContent = '';
-      if (m.kids.length) {
-        srcEl.appendChild(document.createTextNode(m.daysoff ? 'From the days-off plan kept in your profile. ' : 'From the days-off plan on this device. '));
-        var pl = el('a', null, 'Open the plan'); pl.href = td.offPage + '#plan'; srcEl.appendChild(pl); srcEl.appendChild(document.createTextNode('.'));
-      }
-      var n = signupTodo(listEl, {
-        kids: m.kids, days: days, day: dayWords, id: 'todo-', plan: td.offPage + '#plan', openLine: true, open: !shut, onToggle: function (o) { shut = !o; },
+      var off = offModel(), sum = sumModel(), left = 0, any = false;
+      var ticked = function (kept, on, n, unit, id) { return function (saved, problem) {
+        if (saved) profile[unit === 'days' ? 'daysoff' : 'summer'] = saved;
+        statusEl.textContent = problem || (kept ? 'Saved.' : '');
+        var e = { event: 'pas_todo', action: on ? 'signed_up' : 'signed_up_undo' }; e[unit] = n; track(e);
+        draw(id);
+      }; };
+      var n = signupTodo($t('todo-list'), {
+        kids: off.kids, days: days, unit: ['day', 'days'], day: dayWords, id: 'todo-', plan: td.offPage + '#plan', open: !shut.off, onToggle: function (o) { shut.off = !o; },
+        picks: function (k, d) { return k.off[d] ? [k.off[d]] : []; },
+        isOk: function (k, d) { return !!k.ok[d]; },
+        clear: 'You’re signed up for every camp day in your plan.',
+        openWords: function (x) { return x + (x === 1 ? ' day off has' : ' days off have'); },
         program: function (v) { var p = td.programs[v]; return { name: p.n, href: p.href, go: p.go }; },
-        posted: function (v, d) { return td.programs[v].off.indexOf(d) > -1; },
-        can: function (k) { return m.daysoff ? !!(k.pk && keep) : !!k.dev; },
-        tick: function (k, list, on, id) {
-          if (m.daysoff) statusEl.textContent = 'Saving…';
-          tickSignup(k, list, on, m.daysoff, keep, function (saved, problem) {
-            if (saved) profile.daysoff = saved;
-            statusEl.textContent = problem || (m.daysoff ? 'Saved.' : '');
-            track({ event: 'pas_todo', action: on ? 'signed_up' : 'signed_up_undo', days: list.length });
-            draw(id);
-          });
-        }
+        note: function (v, d) { return td.programs[v].off.indexOf(d) > -1 ? '' : 'It hasn’t posted this date. Ask if it’s open.'; },
+        can: function (k) { return off.kept ? !!(k.pk && keep.daysoff) : !!k.dev; },
+        tick: function (k, v, list, on, id) { if (off.kept) statusEl.textContent = 'Saving…'; tickSignup(k, list, on, off.kept, keep.daysoff, ticked(off.kept, on, list.length, 'days', id)); }
       });
-      todoPage.setAttribute('data-left', String(n.left));
-      var f = focusId && (document.getElementById(focusId) || listEl.querySelector('input[type=checkbox], a, summary'));
+      $t('todo-off').hidden = !off.kids.length; left += n.left; any = any || !!(n.left || n.done);
+      if (off.kids.length) source($t('todo-src'), 'the days-off plan', off.kept, td.offPage + '#plan');
+      if (S) {
+        n = signupTodo($t('todo-sum-list'), {
+          kids: sum.kids, days: weeks.map(function (w) { return { d: w.d, name: '' }; }), unit: ['week', 'weeks'], day: function (d) { return weekAt[d].label; }, id: 'todo-w', plan: td.sumPage + '#plan', open: !shut.sum, onToggle: function (o) { shut.sum = !o; },
+          picks: function (k, d) { return k.w[d] || []; },
+          isOk: function (k, d, v) { return !!k.ok[d] && k.ok[d].indexOf(v) > -1; },
+          clear: 'You’re signed up for every camp week in your plan.',
+          openWords: function (x) { return x + (x === 1 ? ' week of summer' : ' weeks of summer') + (sum.kids.length > 1 ? ', counting each child,' : '') + (x === 1 ? ' has' : ' have'); },   // there are only so many weeks in a summer
+          program: function (v) { var c = S.camps[v]; return { name: c.n, href: c.href, go: c.go }; },
+          note: function (v, d) { var c = S.camps[v]; return !c.w.length ? 'It hasn’t listed dates. Check with the camp.' : c.w.indexOf(weekAt[d].i) < 0 ? 'It didn’t list this week. Check with the camp.' : c.x ? '' : 'The week it ran in ' + c.y + '. Check the ' + S.year + ' dates.'; },
+          can: function (k) { return sum.kept ? !!(k.pk && keep.summer) : !!k.dev; },
+          tick: function (k, v, list, on, id) { if (sum.kept) statusEl.textContent = 'Saving…'; tickWeek(k, v, list, on, sum.kept, keep.summer, ticked(sum.kept, on, list.length, 'weeks', id)); }
+        });
+        $t('todo-sum').hidden = !sum.kids.length; left += n.left; any = any || !!(n.left || n.done);
+        if (sum.kids.length) source($t('todo-sum-src'), 'the summer plan', sum.kept, td.sumPage + '#plan');
+      }
+      $t('todo-none').hidden = any;
+      todoPage.setAttribute('data-left', String(left));
+      var f = focusId && (document.getElementById(focusId) || $t(/^todo-w/.test(focusId) ? 'todo-sum-list' : 'todo-list').querySelector('input[type=checkbox], a, summary'));
       if (f && f.focus) f.focus();
     };
-    window.pasTodo = { show: function (p, send) { profile = p; keep = send || null; draw(); } };
+    window.pasTodo = { show: function (p, send) { profile = p; keep = send || {}; draw(); } };
   })();
 
   // ----- days off: for each day school is closed, where each child will be. Kept with the rosters, on this device. -----
@@ -4531,15 +4593,16 @@ document.addEventListener('click', function (e) {
     var r = loadRosters();
     var weekWhat = function (k, i) { return (k && k.sumWhat && k.sumWhat[sd.weeks[i].d]) || ''; };
     var nameOf = function (id, i, k) { var c = sd.camps[id]; return c.own ? weekWhat(k || kid(), i) || c.n : c.n; };
-    // Each child's summer is { y: the summer, w: { "2027-06-07": [camp ids] }, age: "7" }. One made for another summer starts over.
+    // Each child's summer is { y: the summer, w: { "2027-06-07": [camp ids] }, ok: the ones ticked, age: "7" }. One made for another summer starts over.
     var sumOf = function (k) {
-      if (!k.sum || k.sum.y !== sd.year) k.sum = { y: sd.year, w: {}, age: (k.sum && k.sum.age) || '' };
+      if (!k.sum || k.sum.y !== sd.year) k.sum = { y: sd.year, w: {}, ok: {}, age: (k.sum && k.sum.age) || '' };
+      if (!k.sum.ok) k.sum.ok = {};
       return k.sum;
     };
     r.kids.forEach(function (k) {
       var s = sumOf(k), w = {};
       sd.weeks.forEach(function (wk) { var got = (s.w[wk.d] || []).filter(function (id, i, a) { return sd.camps[id] && a.indexOf(id) === i; }); if (got.length) w[wk.d] = got; });
-      s.w = w;
+      s.w = w; s.ok = cleanSumOk(s.ok, w);
     });
     // A plan made before children could be named was kept on its own: it becomes the first child's.
     try {
@@ -4566,6 +4629,32 @@ document.addEventListener('click', function (e) {
     var costOf = function (k) { var t = 0; sd.weeks.forEach(function (w, i) { picksOf(k, i).forEach(function (id) { t += sd.camps[id].p || 0; }); }); return t; };
     var ev = function (action, more) { var o = { event: 'pas_summer', action: action, weeks_covered: covered(), children: r.kids.length }; if (more) Object.keys(more).forEach(function (x) { o[x] = more[x]; }); track(o); };
     var openWeek = -1;
+    // Putting a camp on a week isn't signing up for it. As on the days-off plan, a parent ticks each camp week once they
+    // have: a mark of their own, kept with the plan, that the site has no way to check. What is left is on the To do page.
+    var okOf = function (k, i, id) { var t = sumOf(k).ok[sd.weeks[i].d]; return !!t && t.indexOf(id) > -1; };
+    var todoLine = $s('#sum-todo-line');
+    var untick = function (k, i, id) { var o = sumOf(k).ok, d = sd.weeks[i].d; if (!o[d]) return; o[d] = o[d].filter(function (x) { return x !== id; }); if (!o[d].length) delete o[d]; };
+    var setOk = function (k, i, id, on, how, focusId) {
+      var o = sumOf(k).ok, d = sd.weeks[i].d;
+      untick(k, i, id);
+      if (on) o[d] = picksOf(k, i).filter(function (x) { return x === id || (o[d] || []).indexOf(x) > -1; });   // in the order the week has them
+      saveRosters();
+      ev(on ? 'signed_up' : 'signed_up_undo', { method: how, weeks: 1 });
+      say(on ? 'Marked: signed up for ' + sd.camps[id].n + ', ' + sd.weeks[i].label + '.' : sd.camps[id].n + ', ' + sd.weeks[i].label + ', is back on your to-do list.');
+      draw();
+      var f = focusId && document.getElementById(focusId);   // the page was redrawn: put the keyboard back where it was
+      if (f && f.focus) f.focus();
+    };
+    // what is left to sign up for, as one line in the tally, for every child; a week counts until its Friday
+    var drawTodo = function () {
+      if (!todoLine) return;
+      var left = 0, done = 0;
+      planners().forEach(function (x) { sd.weeks.forEach(function (wk, i) { if (isoDay(wk.d, 4) < today0) return; picksOf(x.k, i).forEach(function (id) { if (sd.camps[id].own) return; if (okOf(x.k, i, id)) done++; else left++; }); }); });
+      todoLine.textContent = '';
+      if (!left && !done) return;
+      todoLine.appendChild(document.createTextNode(left ? left + (left === 1 ? ' camp week' : ' camp weeks') + ' still to sign up for. ' : 'Signed up for every camp week in the plan. '));
+      if (sd.todo) { var tl = el('a', null, left ? 'See your to-do list' : 'See the list'); tl.href = sd.todo; todoLine.appendChild(tl); }
+    };
     // The weeks as a list (how the page opens), on a calendar a month at a time, or as the chart of when each camp runs.
     // Signed in, that chart is moved here from its own section further down, which then goes, so nobody has to scroll
     // for it (signed out, that section is where it stays). The choice is kept on this device.
@@ -4604,7 +4693,7 @@ document.addEventListener('click', function (e) {
     var toggle = function (id, i, how, what) {
       var s = plan(), d = sd.weeks[i].d, list = s.w[d] || [], at = list.indexOf(id), c = sd.camps[id], full0 = sd.weeks.length > 0 && covered() === sd.weeks.length;
       var me = kid(); if (!me.sumWhat) me.sumWhat = {};
-      if (at > -1 && !(c.own && what !== undefined)) list.splice(at, 1);
+      if (at > -1 && !(c.own && what !== undefined)) { list.splice(at, 1); untick(me, i, id); }   // off the week: whatever was signed up for is no longer the plan
       else if (at < 0) {
         if (list.length >= 6) { say('That week already has six camps. Take one off first.'); return; }
         list.push(id);
@@ -4654,7 +4743,7 @@ document.addEventListener('click', function (e) {
           same = el('p', 'sum-same'); same.appendChild(el('span', 'hint', 'Going to the same camps? '));
           others.forEach(function (k) {
             var b = el('button', 'clear', 'Copy ' + possessive(kidLabel(k, r.kids.indexOf(k))) + ' weeks'); b.type = 'button';
-            b.addEventListener('click', function () { var w = {}, what = {}; Object.keys(sumOf(k).w).forEach(function (d) { w[d] = sumOf(k).w[d].slice(); if (k.sumWhat && k.sumWhat[d]) what[d] = k.sumWhat[d]; }); plan().w = w; me.sumWhat = what; saveRosters(); ev('copy_sibling'); say('Copied. Change any week that’s different.'); draw(); });
+            b.addEventListener('click', function () { var w = {}, what = {}; Object.keys(sumOf(k).w).forEach(function (d) { w[d] = sumOf(k).w[d].slice(); if (k.sumWhat && k.sumWhat[d]) what[d] = k.sumWhat[d]; }); plan().w = w; plan().ok = {}; me.sumWhat = what; saveRosters(); ev('copy_sibling'); say('Copied. Change any week that’s different.'); draw(); });
             same.appendChild(b);
           });
           weeksEl.parentNode.insertBefore(same, weeksEl);
@@ -4686,7 +4775,11 @@ document.addEventListener('click', function (e) {
             marks: function (iso) {
               var i = weekOfDay[iso]; if (i === undefined) return [];
               var got = picks(i);
-              return got.length ? got.map(function (id) { var c = sd.camps[id]; return { cls: 'm-kid' + (!c.own && c.w.indexOf(i) < 0 ? ' m-ask' : ''), text: nameOf(id, i, me), ink: ink }; }) : [{ cls: 'm-kid m-todo', text: 'Not planned', ink: ink }];
+              return got.length ? got.map(function (id) {
+                var c = sd.camps[id], nm = nameOf(id, i, me); if (c.own) return { cls: 'm-kid', text: nm, ink: ink };
+                var ok = okOf(me, i, id);
+                return { cls: 'm-kid' + (c.w.indexOf(i) < 0 ? ' m-ask' : '') + (ok ? ' m-ok' : ' m-need'), text: (ok ? '✓ ' : '') + nm, say: nm + (ok ? ', signed up' : ', still to sign up'), ink: ok ? ['#D6F3D2', '#2C8444'] : ['#FFEFA2', '#B88A00'] };
+              }) : [{ cls: 'm-kid m-todo', text: 'Not planned', ink: ink }];
             },
             onMonth: function (mk) { calMonth = mk; calWeek = firstIn(mk); openWeek = -1; draw(); },
             onDay: function (iso) {
@@ -4697,7 +4790,7 @@ document.addEventListener('click', function (e) {
           });
           all(monthBox, '.cal-day').forEach(function (b) { b.setAttribute('aria-pressed', String(weekOfDay[b.getAttribute('data-d')] === calWeek)); });   // the whole week is the pick
           var key = el('p', 'cal-key');
-          [['k-kid', 'Camp picked'], ['k-todo', 'Not planned yet']].forEach(function (x) { var sw = el('span', 'cal-sw'); sw.appendChild(el('i', x[0])); sw.appendChild(document.createTextNode(x[1])); key.appendChild(sw); });
+          [['k-ok', '✓ Signed up'], ['k-need', 'Still to sign up'], ['k-kid', 'At home or away'], ['k-todo', 'Not planned yet']].forEach(function (x) { var sw = el('span', 'cal-sw'); sw.appendChild(el('i', x[0])); sw.appendChild(document.createTextNode(x[1])); key.appendChild(sw); });
           monthBox.appendChild(key);
           monthBox.appendChild(el('p', 'hint', 'Tap a week to choose a camp for ' + (me.name || 'your child') + '.'));
         }
@@ -4711,15 +4804,22 @@ document.addEventListener('click', function (e) {
         li.appendChild(when);
         var box = el('div', 'sum-picks');
         mine.forEach(function (id) {
-          var c = sd.camps[id], chip = el('span', 'sum-chip' + (c.own ? ' home' : c.w.indexOf(i) < 0 ? ' ask' : ''));
+          var c = sd.camps[id], isOk = !c.own && okOf(me, i, id), chip = el('span', 'sum-chip' + (c.own ? ' home' : (c.w.indexOf(i) < 0 ? ' ask' : '') + (isOk ? ' ok' : ' need')));
           if (c.own) chip.appendChild(el('b', null, nameOf(id, i, me)));
           else { var a = el('a', null, c.n); a.href = campHref(id); chip.appendChild(a); }
           var bits = c.own ? (id === 'other' && weekWhat(me, i) ? 'written in' : '') : [c.h, price(c), c.w.indexOf(i) < 0 ? (c.w.length ? 'not a week it listed' : 'no dates listed') : c.x ? '' : 'ran this week in ' + c.y].filter(Boolean).join(' · ');
           if (bits) chip.appendChild(el('small', null, bits));
           var x = el('button', 'sum-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Take ' + nameOf(id, i, me) + ' off ' + wk.label);
           x.addEventListener('click', function () { toggle(id, i, 'week_list'); });
-          chip.appendChild(x); box.appendChild(chip);
-          if (!c.own) { booked++; if (c.p === null) unpriced++; else total += c.p; }
+          chip.appendChild(x);
+          if (c.own) { box.appendChild(chip); return; }
+          // signed up yet? Beside its own camp, because a week can hold more than one
+          var pair = el('span', 'sum-pair'), okId = 'ok-' + wk.d + '-' + id, okL = el('label', 'sum-ok' + (isOk ? ' on' : '')), okB = el('input');
+          okB.type = 'checkbox'; okB.checked = isOk; okB.id = okId; okB.setAttribute('aria-label', 'Signed up for ' + c.n + ', ' + wk.label);
+          okL.appendChild(okB); okL.appendChild(document.createTextNode(isOk ? ' Signed up' : ' Signed up?'));
+          okB.addEventListener('change', function () { setOk(me, i, id, okB.checked, 'week_list', okId); });
+          pair.appendChild(chip); pair.appendChild(okL); box.appendChild(pair);
+          booked++; if (c.p === null) unpriced++; else total += c.p;
         });
         if (!mine.length) box.appendChild(el('span', 'sum-none', 'Nothing yet'));
         li.appendChild(box);
@@ -4782,6 +4882,7 @@ document.addEventListener('click', function (e) {
       var everyone = 0; r.kids.forEach(function (k) { everyone += costOf(k); });
       costEl.textContent = booked ? (total ? 'About $' + total.toLocaleString('en-US') + ' at the weekly prices the camps posted' : booked - unpriced ? 'Free, by the prices the camps posted' : '') + (unpriced ? (total || booked - unpriced ? ', not counting ' : '') + (unpriced === 1 ? '1 camp-week' : unpriced + ' camp-weeks') + ' with no weekly price posted' : '') + '.' + (many && everyone > total ? ' All children: about $' + everyone.toLocaleString('en-US') + '.' : '') + ' Before-care, after-care and sibling prices aren’t counted.' : '';
       toolsEl.hidden = !planners().length || view !== 'card';   // the tools live on Share/Save
+      drawTodo();
       // the chart: which boxes are in this child's summer, and which camps suit their age
       if (chart) all(chart, 'tbody tr').forEach(function (tr) {
         var id = tr.getAttribute('data-camp'), c = sd.camps[id];
@@ -4825,7 +4926,7 @@ document.addEventListener('click', function (e) {
         if (n) lines.push('');
         lines.push((x.name ? possessive(x.name) + ' summer ' : 'Summer ') + sd.year);
         sd.weeks.forEach(function (wk, i) {
-          var mine = picksOf(x.k, i).map(function (id) { var c = sd.camps[id]; if (c.p) total += c.p; return nameOf(id, i, x.k) + ([c.h, price(c)].filter(Boolean).length ? ' (' + [c.h, price(c)].filter(Boolean).join(', ') + ')' : ''); });
+          var mine = picksOf(x.k, i).map(function (id) { var c = sd.camps[id], bits = [c.h, price(c), c.own ? '' : okOf(x.k, i, id) ? 'signed up' : 'still to sign up'].filter(Boolean); if (c.p) total += c.p; return nameOf(id, i, x.k) + (bits.length ? ' (' + bits.join(', ') + ')' : ''); });
           lines.push(wk.label + ': ' + (mine.length ? mine.join(' + ') : 'nothing yet'));
         });
       });
@@ -4852,7 +4953,7 @@ document.addEventListener('click', function (e) {
           picksOf(x.k, i).forEach(function (id) {
             var c = sd.camps[id];
             events.push({ uid: 'summer-' + sd.year + '-' + x.i + '-' + wk.d + '-' + id, start: wk.d, days: 5, title: (x.name ? x.name + ': ' : '') + nameOf(id, i, x.k),
-              text: c.own ? '' : [c.h, price(c), c.hood, c.w.indexOf(i) < 0 ? 'The camp hasn’t listed this week. Check with the camp.' : c.x ? '' : 'This is the week it ran in ' + c.y + '. Check the ' + sd.year + ' dates with the camp.'].filter(Boolean).join('\n'), url: c.own ? sd.page : new URL(campHref(id), location.href).href });
+              text: c.own ? '' : [c.h, price(c), c.hood, c.w.indexOf(i) < 0 ? 'The camp hasn’t listed this week. Check with the camp.' : c.x ? '' : 'This is the week it ran in ' + c.y + '. Check the ' + sd.year + ' dates with the camp.', okOf(x.k, i, id) ? 'Signed up.' : 'Still to sign up.'].filter(Boolean).join('\n'), url: c.own ? sd.page : new URL(campHref(id), location.href).href });
           });
         });
       });
@@ -4873,7 +4974,7 @@ document.addEventListener('click', function (e) {
     clearBtn.addEventListener('click', function () {
       if (!sure) { sure = true; clearBtn.textContent = 'Clear every week' + (r.kids.length > 1 ? ' for ' + kidLabel(kid(), r.kid) : '') + '? Tap again'; window.setTimeout(function () { sure = false; clearBtn.textContent = 'Clear the plan'; }, 5000); return; }
       sure = false; clearBtn.textContent = 'Clear the plan';
-      plan().w = {}; kid().sumWhat = {}; saveRosters(); openWeek = -1; draw(); say('Cleared.'); ev('clear');
+      plan().w = {}; plan().ok = {}; kid().sumWhat = {}; saveRosters(); openWeek = -1; draw(); say('Cleared.'); ev('clear');
     });
 
     // ----- the calendar picture: the whole summer on one card, or a card for each month, with every child on it -----
@@ -5078,6 +5179,7 @@ document.addEventListener('click', function (e) {
       rosters: function () { return r; },
       save: function () { store('pas-rosters', JSON.stringify(r)); },
       redraw: function () { openWeek = -1; draw(); },
+      cleanOk: cleanSumOk,   // the ticks that still have their camp on their week
       favorites: function (list) { setFavs(list); draw(); }   // from Kids' Playground, by first name
     };
     draw();
@@ -5144,7 +5246,7 @@ document.addEventListener('click', function (e) {
       var at = function (name, nth) {   // the child with this first name, or the nth one nobody has named; made if new
         var w = first(name), hit = null, blanks = 0;
         kids.forEach(function (k) { if (hit) return; if (w) { if (k.name.toLowerCase() === w.toLowerCase()) hit = k; } else if (!k.name && blanks++ === nth) hit = k; });
-        if (!hit) { hit = { name: w, week: null, off: {}, ok: {}, sum: {} }; kids.push(hit); }
+        if (!hit) { hit = { name: w, week: null, off: {}, ok: {}, sum: {}, sumOk: {} }; kids.push(hit); }
         return hit;
       };
       var offOf = function (o) { var out = {}; offDays.forEach(function (d) { var v = o && o[d.d]; if (typeof v === 'string' && offLabel(v)) out[d.d] = v; }); return out; };
@@ -5153,14 +5255,14 @@ document.addEventListener('click', function (e) {
         var pick = function (b) { b = cleanBoard(b); return countPicks(b) ? b : null; }, a = pick(k.now), z = pick(k.next);
         return a ? { b: a, which: 'now' } : z ? { b: z, which: 'next' } : null;
       };
-      r.kids.forEach(function (k) { kids.push({ name: first(k.name), week: null, off: {}, ok: {}, sum: {}, dev: k }); });
+      r.kids.forEach(function (k) { kids.push({ name: first(k.name), week: null, off: {}, ok: {}, sum: {}, sumOk: {}, dev: k }); });
       var okFor = function (off, ticked) { var out = {}; Object.keys(off).forEach(function (d) { if (!isOwn(off[d]) && ticked(d)) out[d] = 1; }); return out; };   // the days ticked "signed up"
       var po = profile && profile.daysoff && profile.daysoff.y === yd.year ? profile.daysoff : null;
       if (po) { src.off = 'profile'; blank = 0; po.kids.forEach(function (pk) { var k = at(pk.name, pk.name ? 0 : blank++); k.off = offOf(pk.d); k.ok = okFor(k.off, function (d) { return Array.isArray(pk.ok) && pk.ok.indexOf(d) > -1; }); k.pk = pk; }); }
       else kids.forEach(function (k) { k.off = offOf(k.dev.off); k.ok = okFor(k.off, function (d) { return !!(k.dev.offOk && k.dev.offOk[d]); }); if (has(k.off)) src.off = 'device'; });
       var ps = S && profile && profile.summer && profile.summer.y === S.year ? profile.summer : null;
-      if (ps) { src.sum = 'profile'; blank = 0; ps.kids.forEach(function (pk) { at(pk.name, pk.name ? 0 : blank++).sum = sumOf(pk.w); }); }
-      else if (S) kids.forEach(function (k) { if (!k.dev) return; k.sum = sumOf(k.dev.sum && k.dev.sum.y === S.year ? k.dev.sum.w : null); if (has(k.sum)) src.sum = 'device'; });
+      if (ps) { src.sum = 'profile'; blank = 0; ps.kids.forEach(function (pk) { var k = at(pk.name, pk.name ? 0 : blank++); k.sum = sumOf(pk.w); k.sumOk = cleanSumOk(pk.ok, k.sum); }); }
+      else if (S) kids.forEach(function (k) { if (!k.dev) return; var mine = k.dev.sum && k.dev.sum.y === S.year ? k.dev.sum : null; k.sum = sumOf(mine && mine.w); k.sumOk = cleanSumOk(mine && mine.ok, k.sum); if (has(k.sum)) src.sum = 'device'; });
       blank = 0;
       ((profile && profile.weeks) || []).forEach(function (w) { var b = boardOf(w); if (!b) return; var k = at(w.name, w.name ? 0 : blank++); k.week = b; k.weekSrc = 'profile'; });
       kids.forEach(function (k) { if (k.week || !k.dev) return; var b = boardOf(k.dev); if (b) { k.week = b; k.weekSrc = 'device'; } });
@@ -5208,6 +5310,7 @@ document.addEventListener('click', function (e) {
       });
       return out.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.name.localeCompare(b.name); });
     };
+    var sumTicked = function (k, d, id) { return !!k.sumOk[d] && k.sumOk[d].indexOf(id) > -1; };   // a camp week ticked "signed up"
     // everything with a date, in order
     var agenda = function () {
       var out = [];
@@ -5453,7 +5556,12 @@ document.addEventListener('click', function (e) {
         if (open) { var plan = el('a', 'year-todo', open === m.kids.length ? 'Nothing planned. Plan this day' : 'Plan it for the ' + (open === 1 ? 'other child' : 'others')); plan.href = yd.offPage + '#d-' + it.d; what.appendChild(plan); }
       } else if (it.t === 'week') {
         when.appendChild(el('b', null, it.wk.label)); when.appendChild(el('span', 'hint', 'Summer'));
-        m.kids.forEach(function (k) { (k.sum[it.d] || []).forEach(function (id) { var c = S.camps[id], note = c.own ? '' : c.w.indexOf(it.i) < 0 ? ' (not a week it listed, ask)' : c.x ? '' : ' (' + c.y + ' dates, as a guide)'; what.appendChild(chip(k, sumName(id, k, it.d) + note, note ? 'ask' : '', c.href)); }); });
+        m.kids.forEach(function (k) { (k.sum[it.d] || []).forEach(function (id) {
+          var c = S.camps[id], note = c.own ? '' : c.w.indexOf(it.i) < 0 ? ' (not a week it listed, ask)' : c.x ? '' : ' (' + c.y + ' dates, as a guide)';
+          var ok = sumTicked(k, it.d, id), ch = chip(k, (ok ? '✓ ' : '') + sumName(id, k, it.d) + note, ok ? 'ok' : note ? 'ask' : c.own ? '' : 'need', c.href);
+          if (!c.own) ch.appendChild(el('small', 'year-need', ok ? ' signed up' : ' still to sign up'));
+          what.appendChild(ch);
+        }); });
       } else if (it.t === 'reg') {
         when.appendChild(el('b', null, longDay(it.d))); when.appendChild(el('span', 'hint', regWord(it.s)));
         var a = el('a', null, it.s.name); a.href = it.s.href; what.appendChild(a); what.appendChild(document.createTextNode(': ' + it.s.label + '.'));
@@ -5494,7 +5602,7 @@ document.addEventListener('click', function (e) {
           out.push({ cls: 'm-off', text: 'No school' });
           model.kids.forEach(function (k) { var v = k.off[iso]; if (v) kidMark(k, (k.ok[iso] ? '✓ ' : '') + shortOff(v, k, iso), (postedOff(v, iso) ? '' : 'm-ask') + (isOwn(v) ? '' : k.ok[iso] ? ' m-ok' : ' m-need')); else kidMark(k, 'Not planned', 'm-todo'); });
         } else if (it.t === 'week') {
-          model.kids.forEach(function (k) { (k.sum[it.d] || []).forEach(function (id) { kidMark(k, sumName(id, k, it.d), ''); }); });
+          model.kids.forEach(function (k) { (k.sum[it.d] || []).forEach(function (id) { var ok = sumTicked(k, it.d, id); kidMark(k, (ok ? '✓ ' : '') + sumName(id, k, it.d), S.camps[id].own ? '' : ok ? 'm-ok' : 'm-need'); }); });
         } else if (it.t === 'reg') out.push({ cls: 'm-reg', text: regWord(it.s) + ': ' + it.s.name });
         else if (it.t === 'own') out.push({ cls: 'm-own', text: (ownWho(it.o) && many ? ownWho(it.o) + ': ' : '') + it.o.t });
         else out.push({ cls: 'm-mark', text: it.title });
@@ -5554,7 +5662,7 @@ document.addEventListener('click', function (e) {
       if (!calDay || calDay.slice(0, 7) !== calMonth || !calBy[calDay]) calDay = firstDayIn(calMonth);
       drawCalMonth();
     };
-    // The camp days still to sign up for are the To do page's; a tick made there shows here as a check mark.
+    // The camp days and weeks still to sign up for are the To do page's; a tick made there shows here as a check mark.
     var draw = function () {
       var m = model, srcEl = $y('year-src');
       srcEl.textContent = '';
