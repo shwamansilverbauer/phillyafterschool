@@ -1,5 +1,6 @@
 // Builds the static site into dist/ from the data files. No dependencies: `node build.mjs`.
 // PREVIEW=1 writes to preview/ with explicit index.html links, for viewing without a web server.
+// STAGING=1 writes the staging copy to staging/ (step S1 of the master plan; docs/staging.md).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,9 +11,26 @@ import { TITLE_MAX, DESC_MAX, withSiteName, firstFit, fitDescription } from './s
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PREVIEW = process.env.PREVIEW === '1';
-const OUT = path.join(ROOT, PREVIEW ? 'preview' : 'dist');
+// A staging copy (step S1 of the master plan; docs/staging.md): the site as main has it, built for a private address
+// with made-up people. site.config.staging.json is laid over site.config.json, every switch is on, no page loads
+// anything from another site, and on the server every email, notification and commit goes to an outbox
+// (src/server/staging.php). It is written to staging/, never dist/, so it can't be published to the live site.
+const STAGING = process.env.STAGING === '1';
+const OUT = path.join(ROOT, PREVIEW ? 'preview' : STAGING ? 'staging' : 'dist');
 const readJson = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const cfg = readJson('site.config.json');
+if (STAGING) {
+  if (PREVIEW) { console.error('\nPREVIEW=1 and STAGING=1 are two different builds: set one of them.\n'); process.exit(1); }
+  // An object in the staging file is merged into the same object here; anything else (a word, a list) replaces it.
+  const lay = (to, from) => { for (const [k, v] of Object.entries(from)) { if (k === 'about') continue; if (v && typeof v === 'object' && !Array.isArray(v) && to[k] && typeof to[k] === 'object' && !Array.isArray(to[k])) lay(to[k], v); else to[k] = v; } };
+  lay(cfg, readJson('site.config.staging.json'));
+}
+// Where the staging copy's password file is on its host (next to its own public folder, never in it): from the
+// STAGING_PASSWORD_FILE variable the build is run with (an Actions variable, step S2), so neither the password nor the
+// path is in the repository. Without it a staging copy's .htaccess turns everyone away.
+const STAGING_PASSWORD_FILE = STAGING ? (process.env.STAGING_PASSWORD_FILE || '') : '';
+if (STAGING_PASSWORD_FILE && !/^\/[A-Za-z0-9._\/-]*[A-Za-z0-9._-]$/.test(STAGING_PASSWORD_FILE)) { console.error('\nSTAGING_PASSWORD_FILE must be the full path of the password file on the host (letters, numbers, dots, dashes and slashes), such as /home/you/domains/staging.example.org/.htpasswd\n'); process.exit(1); }
+if (STAGING && !STAGING_PASSWORD_FILE) console.log('Note: STAGING_PASSWORD_FILE isn\'t set, so this staging copy\'s .htaccess turns everyone away (docs/staging.md).');
 // ---------- switches: the features Josh turns on and off from /edit/switches/ ----------
 // data/switches.json holds them, and the page changes it by one commit to main (the site then publishes again). Each
 // key is laid over "groups" in site.config.json, so the code that reads cfg.groups reads the switch; a key that isn't
@@ -72,6 +90,9 @@ const SWITCH_FILE = fs.existsSync(path.join(ROOT, 'data/switches.json')) ? readJ
   }
   if (bad.length) { console.error(`\ndata/switches.json: ${bad.join('; ')}\n`); process.exit(1); }
 }
+// A staging copy turns every switch on, whatever data/switches.json says, and a switch that is a list gets every kind a
+// row of SWITCHES names: staging is where a step is tried before its switch is turned on for families (rule 3).
+if (STAGING && cfg.groups) for (const s of SWITCHES) cfg.groups[s.key] = s.item ? [...new Set(SWITCHES.filter(x => x.key === s.key).map(x => x.item))] : true;
 // Each switch as the build sees it now (what the published site does), for the switches page.
 const switchOn = s => { const v = cfg.groups ? cfg.groups[s.key] : undefined; return s.item ? Array.isArray(v) && v.includes(s.item) : v === true; };
 const schools = readJson('data/schools.json');
@@ -1515,7 +1536,9 @@ const listNames = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', '
 // Sign-ups go from the visitor's browser straight to Klaviyo, using the public key in site.config.json.
 // Once a day scripts/send-alerts.mjs reads data/alerts.json (written below) and tells Klaviyo who is due an email.
 // The private key lives only in the repository's secrets. Nothing in this file or on the site ever holds it.
-const ALERTS = cfg.alerts?.klaviyoKey && cfg.alerts?.listId ? cfg.alerts : null;
+// A staging copy has no Klaviyo key at all (site.config.staging.json) and keeps the dates by email and the follow boxes,
+// so they can be tried there: with no key, the pages tell Klaviyo nothing and the sign-up form sends nothing.
+const ALERTS = (cfg.alerts?.klaviyoKey || STAGING) && cfg.alerts?.listId ? cfg.alerts : null;
 const alertsPath = 'alerts/';
 const SEND_DAY = ALERTS?.sendDay ?? 0;   // 0 is Sunday
 const SEND_DAY_NAME = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][SEND_DAY];
@@ -1722,7 +1745,7 @@ const alertsFeed = () => ({
 const alertsBox = (depth, { school = null, program = null, camp = null, place, title, lede }) => !ALERTS ? '' : `<section class="panel alerts" id="by-email">
   <h2>${title}</h2>
   <p>${lede}</p>
-  <form class="alerts-form" data-alerts data-place="${place}" data-key="${esc(ALERTS.klaviyoKey)}" data-list="${esc(ALERTS.listId)}"${ALERTS.doubleOptIn ? ' data-confirm="1"' : ''}${PREVIEW ? ' data-preview="1"' : ''} data-clarity-mask="true" novalidate>
+  <form class="alerts-form" data-alerts data-place="${place}" data-key="${esc(ALERTS.klaviyoKey)}" data-list="${esc(ALERTS.listId)}"${ALERTS.doubleOptIn ? ' data-confirm="1"' : ''}${PREVIEW || STAGING ? ' data-preview="1"' : ''} data-clarity-mask="true" novalidate>
     <div class="alerts-row">
       ${camp ? `<input type="hidden" name="camp" value="${esc(camp.id)}" data-name="${esc(camp.name)}">` : program ? `<input type="hidden" name="program" value="${esc(program.id)}" data-name="${esc(fullName(program))}">` : school ? `<input type="hidden" name="school" value="${esc(school.id)}" data-name="${esc(school.shortName)}">` : `<div class="field">
         <label for="al-school-${place}">${T(`Your school`)}</label>
@@ -3793,7 +3816,7 @@ const clDistrict = s => !s.calendar && !/\bcharter\b/i.test(s.name);
 const clSchools = () => schools.map(s => [s.id, s.shortName, [...new Set([s.name, s.shortName, ...(s.aliases || [])])], clDistrict(s) ? 1 : 0]);
 const clOff = () => (daysOff?.days || []).flatMap(d => { const out = []; for (let x = d.date; x <= (d.end || d.date); x = isoAdd(x, 1)) out.push(x); return out; });
 const closuresConf = () => ({ ...CLOSURES, schools: clSchools(), off: clOff() });
-const closuresPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/closures.php'), 'utf8');
+const closuresPhp = () => { const src = fs.readFileSync(path.join(ROOT, 'src/server/closures.php'), 'utf8'); return STAGING ? stagingSwap(src, ['cl_fetch'], 'src/server/closures.php') + '\n' + stagingPart('closures') : src; };   // a staging copy never reads the District's site
 // A program's standing answers (closurePolicy, earlyPolicy in data/programs.json, from its own site, or set by its
 // manager on /managers/), in the words the pages use. The API's cl_policy_words() and cl_early_words() say the same.
 const CL_POLICY = { closed: 'Closed when schools close', allday: 'Open all day when schools close', normal: 'Open normal after-school hours when schools close', varies: 'Decides each time schools close' };
@@ -5387,7 +5410,10 @@ function groupPage() {
 function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
   const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, ...READ_BACK, ...MORE_FIELDS });
-  const src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
+  let src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
+  // A staging copy (step S1): the database starts with four made-up accounts, and a notification, a commit, Google and a
+  // manager's sign-up link never leave the site (src/server/staging.php, its "api" part, added at the end of the file).
+  if (STAGING) src = stagingSwap(src, ['db', 'offsite_gh', 'push_send', 'owner_push', 'http_get', 'lf_link_opens'], 'src/server/groups-api.php') + '\n' + stagingPart('api');
   if (!src.includes(`'/*CONFIG*/'`)) throw new Error('src/server/groups-api.php has lost its /*CONFIG*/ marker');
   if (!src.includes('/*MAILER*/')) throw new Error('src/server/groups-api.php has lost its /*MAILER*/ marker');
   if (!src.includes('/*QUEUE*/')) throw new Error('src/server/groups-api.php has lost its /*QUEUE*/ marker');
@@ -6047,7 +6073,60 @@ function pas_mail_week() { return -1; }
 function pas_mail_kind($kind) { return is_string($kind) && preg_match('/^[a-z][a-z-]{1,23}$/', $kind) ? $kind : ''; }
 function pas_postmark($fromName, $from, $to, $subject, $text, $html = '', $replyTo = '', $kind = '') { return -1; }
 `;
-const mailerPhp = () => (POSTMARK ? MAILER_ON : MAILER_OFF);
+const mailerPhp = () => (STAGING ? stagingPart('mailer') : POSTMARK ? MAILER_ON : MAILER_OFF);   // a staging copy's mailer puts every email in its outbox
+
+// ---------- a staging copy's server code (step S1 of the master plan; src/server/staging.php, docs/staging.md) ----------
+// src/server/staging.php is in parts, each headed "// ===== name =====": the prelude, pasted at the top of every PHP file
+// of a staging build (the host check and the outbox); the mailer; the stand-ins for gh() on the edit pages, cl_fetch()
+// in the closings code and the API's own functions; and the outbox page. A build without STAGING=1 reads none of it.
+const STAGING_PARTS = (() => {
+  if (!STAGING) return {};
+  const out = {};
+  for (const part of fs.readFileSync(path.join(ROOT, 'src/server/staging.php'), 'utf8').split(/^\/\/ ===== /m).slice(1)) {
+    const name = part.slice(0, part.indexOf(' ====='));
+    out[name] = part.slice(part.indexOf('\n') + 1);
+  }
+  for (const n of ['prelude', 'mailer', 'gh', 'closures', 'api', 'outbox']) if (!out[n]) throw new Error(`src/server/staging.php has lost its "${n}" part`);
+  const host = new URL(cfg.siteUrl).hostname.toLowerCase(), owner = ADMINS[0] || '';
+  if (!/^[a-z0-9.-]+$/.test(host)) throw new Error(`site.config.staging.json: siteUrl must be the staging copy's own address (it gave ${cfg.siteUrl})`);
+  if (!/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(owner)) throw new Error('site.config.staging.json: "admins" must name a made-up owner, such as owner@example.com');
+  out.prelude = out.prelude.replace("'/*HOST*/'", `'${host}'`).replace("'/*OWNER*/'", `'${owner}'`);
+  return out;
+})();
+const stagingPart = name => STAGING_PARTS[name];
+// In a staging build, each of these functions is renamed NAME_real and staging's own takes its place, so the live
+// build's code is never touched. The build stops if one isn't there exactly once: a renamed function can't slip past.
+function stagingSwap(src, names, file) {
+  for (const n of names) {
+    const re = new RegExp(String.raw`\bfunction ${n}\(`, 'g');
+    const found = (src.match(re) || []).length;
+    if (found !== 1) throw new Error(`${file}: a staging build swaps ${n}() for the outbox's, and found it ${found} times`);
+    src = src.replace(re, `function ${n}_real(`);
+  }
+  return src;
+}
+// The bar across the top of every page of a staging copy. No apostrophe and no backslash: it is also put inside PHP's
+// own quoted strings (a form's "That did not send" page).
+const STAGING_BAR = '<div class="staging-bar" role="note" style="background:#F3C613;color:#0B2140;font-weight:700;font-size:15px;line-height:1.35;text-align:center;padding:8px 14px;border-bottom:3px solid #0B2140">Staging: not the real site. Emails, notifications and changes go to <a href="/outbox/" style="color:inherit;text-decoration:underline">the outbox</a>.</div>';
+if (/['\\]/.test(STAGING_BAR)) throw new Error('STAGING_BAR must have no apostrophe and no backslash: it goes inside PHP strings too');
+// A staging copy's pages may load nothing from another site, and the browser holds them to it: everything from the
+// site's own address, inline scripts and styles (the pages have them), and pictures drawn in the page. A map shows no
+// streets there, and Instagram, Klaviyo and Google can't be reached even if a page asked.
+const STAGING_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'";
+// What a staging build does to each page and PHP file as it is written: the prelude at the top of every PHP file (after
+// "declare(strict_types=1);" where a file starts with one), and in every document "Staging:" before its title, noindex
+// where it doesn't say so already, and the bar after its <body>. A redirect stub with no <body> shows nothing, so it has
+// no bar.
+function stagingFile(rel, s) {
+  if (rel.endsWith('.php')) {
+    if (!s.startsWith('<?php')) throw new Error(`${rel}: a staging build puts its guard at the top of every PHP file, and this one doesn't start with <?php`);
+    const d = s.indexOf('declare(strict_types=1);');
+    const at = d >= 0 && /^(\s|\/\/[^\n]*)*$/.test(s.slice(5, d)) ? d + 'declare(strict_types=1);'.length : 5;
+    s = s.slice(0, at) + '\n' + stagingPart('prelude') + '\n' + s.slice(at);
+  }
+  return s.replace(/<head>([\s\S]*?)<\/head>/g, (m, inner) => `<head>${inner.replace('<title>', '<title>Staging: ')}${/name="robots"/.test(inner) ? '' : '<meta name="robots" content="noindex">\n'}</head>`)
+    .split('<body>').join('<body>\n' + STAGING_BAR);
+}
 
 // ---------- edit mode: the page that turns it on, and the handler that receives the edits ----------
 // /edit/ and the owner's pages open only for a site admin's account (an address in "admins") or an editor's account
@@ -6738,7 +6817,7 @@ $ORIGINAL = ${nowdoc(original)};
 $OVERRIDES = ${nowdoc(overrides)};`;
   return src.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => (GATED ? editAuthPhp() : '')).replace('/*GH*/', () => ghPhp());
 }
-const ghPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/gh.php'), 'utf8');
+const ghPhp = () => { const src = fs.readFileSync(path.join(ROOT, 'src/server/gh.php'), 'utf8'); return STAGING ? stagingSwap(src, ['gh'], 'src/server/gh.php') + '\n' + stagingPart('gh') : src; };   // a staging copy's writes to GitHub go to its outbox
 
 // ---------- the research runs' queue: the owner's view of the private queue the site writes every hour ----------
 function editQueuePhp() {
@@ -8413,7 +8492,7 @@ finderData.kinds = heroNames();
 
 // ---------- write ----------
 fs.rmSync(OUT, { recursive: true, force: true });
-const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, /\.(html|php)$/.test(rel) && typeof content === 'string' ? dropEmpty(content) : content); };
+const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); if (STAGING && /\.(html|php)$/.test(rel) && typeof content === 'string') content = stagingFile(rel, content); fs.writeFileSync(f, /\.(html|php)$/.test(rel) && typeof content === 'string' ? dropEmpty(content) : content); };
 write('index.html', homePage());
 for (const s of schools) write(`${s.id}/index.html`, schoolPage(s));
 write('schools/index.html', schoolsPage());
@@ -8507,6 +8586,10 @@ define('PAS_STRIPE_HOOK', 1);
 $_GET = array('action' => 'stripe_hook');
 require dirname(__DIR__) . '/groups/api.php';
 `);
+  if (STAGING) write('outbox/index.php', '<?php\n' + stagingPart('outbox'));   // every email, notification and commit, on a staging copy only
+  // A staging copy asks for its password at every address but Stripe's webhook, which checks Stripe's signature itself
+  // and can't give a password (docs/staging.md): the folder's own rule lets it through.
+  if (STAGING) write('stripe/.htaccess', `# Stripe's webhook, on a staging copy: Stripe can't give the staging password, and the webhook checks Stripe's\n# signature itself. Written by build.mjs (STAGING=1); docs/staging.md.\nRequire all granted\n`);
   if (SPONSORED) write(sponsoredPath + 'index.html', sponsoredPage());
   else phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));   // the preview still lists the emails
   if (GATED) write('edit/emails/index.php', editEmailsPhp()); else write('edit/emails/index.html', editEmailsPage());
@@ -8562,10 +8645,11 @@ if (!PREVIEW) {
     ['privacy/', newest(cfg.privacyUpdated)],
     ...(CLOSURES.families ? [[closuresPath, newest(programs.map(p => p.lastVerified))]] : []),
     ...[...(ALERTS ? [alertsPath] : []), schedulesPath, 'board/', 'suggest/', ...(GROUPS ? ['managers/'] : []), ...(PM_LISTED ? ['premium/'] : []), 'ideas/', 'review/', ...(REVIEW_POLICY_LIVE ? ['review-policy/'] : []), 'about/', ...(GROUPS ? [featPath, ...FEATS().map(([f]) => featPath + f + '/')] : []), 'contact/', ...(cfg.termsLive === true ? ['terms/'] : []), 'support/'].map(u => [u, ''])];
-  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url><loc>${cfg.siteUrl}/${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+  if (!STAGING) write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url><loc>${cfg.siteUrl}/${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
   // IndexNow: the key file a search engine reads to check that a "these pages changed" note really came from this site.
-  if (/^[a-f0-9]{32}$/.test(cfg.indexNowKey || '')) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey);
-  write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`);
+  if (!STAGING && /^[a-f0-9]{32}$/.test(cfg.indexNowKey || '')) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey);
+  if (!STAGING) write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`);
+  else write('robots.txt', 'User-agent: *\nDisallow: /\n');   // a staging copy: no search engine, and no sitemap
   const bare = cfg.siteUrl.replace(/^https?:\/\//, '');
   // Other addresses that should land on this one (see "Changing the site's address" in docs/setup.md).
   const formerHosts = (cfg.formerHosts || []).filter(h => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h) && h !== bare && h !== 'www.' + bare);
@@ -8583,7 +8667,7 @@ Header always set X-Frame-Options "SAMEORIGIN"
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), payment=(), usb=(), serial=(), bluetooth=(), geolocation=(self)"
-<FilesMatch "\\.woff2$">
+${STAGING ? `Header always set X-Robots-Tag "noindex, nofollow"\nHeader always set Content-Security-Policy "${STAGING_CSP}"\n` : ''}<FilesMatch "\\.woff2$">
 Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>
 <FilesMatch "\\.(html|ics)$">
@@ -8592,7 +8676,15 @@ Header set Cache-Control "no-cache"
 </IfModule>
 AddType font/woff2 .woff2
 `;
-  write('.htaccess', `ErrorDocument 404 /404.html\nAddType text/calendar .ics\nDirectoryIndex index.html index.php\n\n${headers}\n# One address for the site: www goes to the bare domain.\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{HTTP_HOST} ^www\\.${bare.replace(/\./g, '\\.')}$ [NC]\nRewriteRule ^ https://${bare}%{REQUEST_URI} [R=301,L]\n${KIDS ? `# Kids' Playground was called the Passport at first.\nRewriteRule ^passport/?$ /${kidsPath} [R=301,L]\nRewriteRule ^kids-corner/?$ /${kidsPath} [R=301,L]\nRewriteRule ^features/kids-corner/?$ /features/kids-playground/ [R=301,L]\n` : ''}${formerHosts.length ? `# The site's other addresses all lead here, page for page (the certificate check on each is left alone).\nRewriteCond %{HTTP_HOST} ^(www\\.)?(${formerHosts.map(h => h.replace(/\./g, '\\.')).join('|')})$ [NC]\nRewriteCond %{REQUEST_URI} !^/\\.well-known/\nRewriteRule ^ https://${bare}%{REQUEST_URI} [R=301,L]\n` : ''}${cardQr ? `# The short addresses in the QR codes on the week card and the day-camp card.\nRewriteRule ^w/?$ ${cardQr.goesTo} [NC,R=302,L]\n${cardQr.dayoff ? `RewriteRule ^d/?$ ${cardQr.dayoff.goesTo} [NC,R=302,L]\n` : ''}` : ''}${movedSchools.length ? `# A school that has been added: its old "not covered yet" address goes to its page.\n${movedSchools.map(([from, to]) => `RewriteRule ^schools/${from}/?$ /${to}/ [R=301,L]\n`).join('')}` : ''}${goneDays.length ? `# A day off that has passed: its own page leads to the list of days still to come.\n${goneDays.map(x => `RewriteRule ^${offPath}${x}/?$ /${offPath} [R=301,L]\n`).join('')}` : ''}${summerCamps.some(c => c.program) ? `# A summer camp tied to a program is on the program's page, under Summer (a query string, such as an email's tags, stays ahead of the #).\n${summerCamps.filter(c => c.program).map(c => { const to = '/' + programPath(programs.find(p => p.id === c.program)); return `RewriteCond %{QUERY_STRING} ^(.+)$\nRewriteRule ^${campsPath}${c.id}/?$ ${to}?%1#summer [NE,QSD,R=301,L]\nRewriteRule ^${campsPath}${c.id}/?$ ${to}#summer [NE,R=301,L]\n`; }).join('')}` : ''}</IfModule>\n`);
+  // A staging copy (docs/staging.md): a name and password at every address but Stripe's webhook (stripe/.htaccess), and
+  // a request for any other host name turned away, so it never answers in the live site's place.
+  const stagingAuth = !STAGING ? '' : STAGING_PASSWORD_FILE
+    ? `# A staging copy: a name and password at every address but Stripe's webhook (its folder's own .htaccess).\nAuthType Basic\nAuthName "Philly After School staging"\nAuthUserFile "${STAGING_PASSWORD_FILE}"\nRequire valid-user\n\n`
+    : `# A staging copy built without STAGING_PASSWORD_FILE: nobody gets in (docs/staging.md).\nRequire all denied\n\n`;
+  const hostRule = STAGING
+    ? `# A staging copy answers only at its own address.\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{HTTP_HOST} !^${bare.replace(/\./g, '\\.')}$ [NC]\nRewriteRule ^ - [F,L]\n`
+    : `# One address for the site: www goes to the bare domain.\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{HTTP_HOST} ^www\\.${bare.replace(/\./g, '\\.')}$ [NC]\nRewriteRule ^ https://${bare}%{REQUEST_URI} [R=301,L]\n`;
+  write('.htaccess', `${stagingAuth}ErrorDocument 404 /404.html\nAddType text/calendar .ics\nDirectoryIndex index.html index.php\n\n${headers}\n${hostRule}${KIDS ? `# Kids' Playground was called the Passport at first.\nRewriteRule ^passport/?$ /${kidsPath} [R=301,L]\nRewriteRule ^kids-corner/?$ /${kidsPath} [R=301,L]\nRewriteRule ^features/kids-corner/?$ /features/kids-playground/ [R=301,L]\n` : ''}${formerHosts.length ? `# The site's other addresses all lead here, page for page (the certificate check on each is left alone).\nRewriteCond %{HTTP_HOST} ^(www\\.)?(${formerHosts.map(h => h.replace(/\./g, '\\.')).join('|')})$ [NC]\nRewriteCond %{REQUEST_URI} !^/\\.well-known/\nRewriteRule ^ https://${bare}%{REQUEST_URI} [R=301,L]\n` : ''}${cardQr ? `# The short addresses in the QR codes on the week card and the day-camp card.\nRewriteRule ^w/?$ ${cardQr.goesTo} [NC,R=302,L]\n${cardQr.dayoff ? `RewriteRule ^d/?$ ${cardQr.dayoff.goesTo} [NC,R=302,L]\n` : ''}` : ''}${movedSchools.length ? `# A school that has been added: its old "not covered yet" address goes to its page.\n${movedSchools.map(([from, to]) => `RewriteRule ^schools/${from}/?$ /${to}/ [R=301,L]\n`).join('')}` : ''}${goneDays.length ? `# A day off that has passed: its own page leads to the list of days still to come.\n${goneDays.map(x => `RewriteRule ^${offPath}${x}/?$ /${offPath} [R=301,L]\n`).join('')}` : ''}${summerCamps.some(c => c.program) ? `# A summer camp tied to a program is on the program's page, under Summer (a query string, such as an email's tags, stays ahead of the #).\n${summerCamps.filter(c => c.program).map(c => { const to = '/' + programPath(programs.find(p => p.id === c.program)); return `RewriteCond %{QUERY_STRING} ^(.+)$\nRewriteRule ^${campsPath}${c.id}/?$ ${to}?%1#summer [NE,QSD,R=301,L]\nRewriteRule ^${campsPath}${c.id}/?$ ${to}#summer [NE,R=301,L]\n`; }).join('')}` : ''}</IfModule>\n`);
 }
 // Edits in data/copy.json are matched to sentences by a fingerprint of the original wording.
 // If the original was reworded or removed in this file, the edit no longer applies: say so, but still build.

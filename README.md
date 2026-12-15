@@ -12,6 +12,7 @@ agents: the commands, the standing rules and which file to open for a task.
 |---|---|
 | [`docs/setup.md`](docs/setup.md) | **Setup, building and publishing.** What is in the repository, the settings file, the build, and how a change reaches the live site. |
 | [`docs/tests.md`](docs/tests.md) | **Tests.** Running the tests, and building the site for a fixed day. |
+| [`docs/staging.md`](docs/staging.md) | **Staging.** A private copy of the site with made-up people and every switch on: the staging build, the outbox in place of every email, notification and commit, the test accounts and the password. |
 | [`docs/operations.md`](docs/operations.md) | **Backups, monitoring and sending email.** The accounts database backups, the restore drill, monitoring, and how the site sends email. |
 | [`docs/listings.md`](docs/listings.md) | **Schools and listings: adding, editing, keeping current.** Adding a school, editing a listing, the scheduled research runs, the monthly check, the autopilot gate, code pull requests, the hourly merge and the Needs-you page. |
 | [`docs/runs/`](docs/runs/) | **The scheduled runs' prompts.** The queue run, five schools a day, the weekly run and the monthly check: each task's prompt, schedule, model and connectors, to paste into the Claude app. |
@@ -42,6 +43,16 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
 - [`docs/tests.md`](docs/tests.md)
   - [Tests](docs/tests.md#tests)
   - [Building for another day (tests only)](docs/tests.md#building-for-another-day-tests-only)
+- [`docs/staging.md`](docs/staging.md)
+  - [Staging at a glance](docs/staging.md#staging-at-a-glance)
+  - [What the staging settings change](docs/staging.md#what-the-staging-settings-change)
+  - [The pages](docs/staging.md#the-pages)
+  - [On the server](docs/staging.md#on-the-server)
+  - [The outbox](docs/staging.md#the-outbox)
+  - [The test accounts](docs/staging.md#the-test-accounts)
+  - [The password](docs/staging.md#the-password)
+  - [What staging doesn't show](docs/staging.md#what-staging-doesnt-show)
+  - [The tests](docs/staging.md#the-tests)
 - [`docs/operations.md`](docs/operations.md)
   - [Backups, and knowing when something breaks](docs/operations.md#backups-and-knowing-when-something-breaks)
   - [Sending email](docs/operations.md#sending-email)

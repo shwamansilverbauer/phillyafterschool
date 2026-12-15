@@ -19,7 +19,7 @@ accounts, plans, claims and the edit pages. This repository is **public**.
 | Command | What it does |
 |---|---|
 | `node build.mjs` | Builds `dist/`. Stops with a plain-English list if the data has a problem. Prints `Note:` lines for things to look at |
-| `PREVIEW=1 node build.mjs` | A copy to open without a server: `preview/index.html` |
+| `PREVIEW=1 node build.mjs` | A copy to open without a server: `preview/index.html`. `STAGING=1`: the staging copy, in `staging/` (`docs/staging.md`) |
 | `PAS_TODAY=2026-10-12 node build.mjs` | Builds as if today were that day. Tests only, never publish it |
 | `node tests/run.mjs` | All tests, about half a minute. `node tests/run.mjs api` runs files matching "api"; `--list` lists them |
 | `node scripts/code-map.mjs --out /tmp/code-map.md` | Fresh line numbers for your branch. Never commit `docs/code-map.md`: the publishing job writes it |
@@ -52,7 +52,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | `data/autopilot.json` | The autopilot switch: `mode` (`off`, `shadow` or `on`) for the runs, and `code` (`off` or `on`, "Code merges by itself") for code pull requests. Only Josh changes it, from Needs you; any pull request that touches it is held |
 | `evidence/<branch>.json` | A run's evidence: for each changed value, the provider's page and a quote from it. Provider quotes only |
 | `data/reviews.json`, `data/news.json`, `data/school-dates.json`, `data/days-off.json` | Reviews (each with the site's own id since Phase 6), What's new, dates for a school, the District's days off |
-| `site.config.json` | Site settings. Keys and secrets never go here |
+| `site.config.json` | Site settings (`site.config.staging.json`: what a staging copy changes). Keys and secrets never go here |
 | `data/switches.json` | The feature switches Josh turns at `/edit/switches/` (one commit each). They override `"groups"` in `site.config.json` |
 | `build.mjs` | The whole build: validation, every page, the data files the pages read |
 | `src/site.js`, `src/groups.js`, `src/kids-corner.js`, `src/edit.js` | The pages' scripts: lists and planners, accounts, Kids' Playground, the edit pages |
@@ -118,7 +118,7 @@ reads it, all of it, before it starts.
 | The sign-up calendar (`/sign-up-dates/`) and a date's kind (open, early, aid, last) | [`docs/pages.md`](docs/pages.md): "The sign-up calendar"; the field in [`docs/listings.md`](docs/listings.md): "Edit a listing" |
 | Sign-up dates for signed-in visitors only (the lock, the calendar's preview, `"datesNeedAccount"`) | [`docs/pages.md`](docs/pages.md): "Sign-up dates need an account" |
 | How mail is sent (Postmark), backups, monitoring | [`docs/operations.md`](docs/operations.md) |
-| Settings, building, site admins, the domain | [`docs/setup.md`](docs/setup.md) |
+| Settings, building, site admins, the domain; the staging copy (`STAGING=1`, `src/server/staging.php`, the outbox, its test accounts) | [`docs/setup.md`](docs/setup.md); staging: [`docs/staging.md`](docs/staging.md) |
 | The switches page (`/edit/switches/`, `data/switches.json`), the admin home, the admin's frame and side menu (`adminLayout()`, `TEAM_GROUPS`), the public "Admin" link, adding a new feature's switch | [`docs/setup.md`](docs/setup.md): "Switches", "Site admins" and "The admin's own frame" |
 | Owners, people on the team and their permissions (`/edit/people/`, `edit_can()`, which permission opens which page) | [`docs/setup.md`](docs/setup.md): "Site admins" |
 | Tests | [`docs/tests.md`](docs/tests.md) and [`tests/README.md`](tests/README.md) |
@@ -178,7 +178,7 @@ every session and every scheduled run.
 **Building**
 
 - The build stays plain Node with no installed packages. The host stays PHP 8 with SQLite. A new service needs a
-  line in the pull request saying what it costs.
+  line in the pull request saying what it costs, and a stand-in in `src/server/staging.php` (staging never calls it).
 - Every feature ships with tests in `tests/cases/`. `node build.mjs` and `node tests/run.mjs` pass before the pull
   request opens. Tests never reach a real inbox or service.
 - Every new email the site sends is editable on `/edit/emails/`, like the existing ones.

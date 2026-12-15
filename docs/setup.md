@@ -9,6 +9,7 @@
 | `data/reviews.json` | Approved reviews. |
 | `data/copy.json` | Edits to the site's wording, made in edit mode. Starts empty. |
 | `site.config.json` | Site name, domain, contact email, support link, optional GTM ID. |
+| `site.config.staging.json` | What a staging copy changes, laid over `site.config.json` (see `docs/staging.md`). |
 | `build.mjs` | Builds the site into `dist/`. Needs Node 18+, no installs. |
 | `src/` | The stylesheet, the script for search, filtering and boards, and the edit-mode script. |
 | `src/static/` | The site icon, the touch icon, the logo and the image shown when a link is shared. Copied to the top level as they are. |
@@ -17,6 +18,7 @@
 | `analytics/` | A Google Tag Manager import with GA4 and Microsoft Clarity set up for the site's events. Not published with the site. |
 | `mail/Code.gs` | The mailbox script, pasted into script.google.com inside the contact@ Google account (see "The mailbox script" in `docs/emails.md`). Not published with the site. |
 | `dist/` | The finished site, created by the build. Not stored in `main`; the `live` branch holds it. |
+| `staging/` | A staging copy, created by `STAGING=1 node build.mjs`. Not stored in `main`. |
 
 ## Before launch
 
@@ -49,6 +51,11 @@ The build stops with a plain-English list if the data has a problem (a missing f
 a bad link, a program tied to a school that doesn't exist), so mistakes don't reach the site.
 
 To look at the site without a server: `PREVIEW=1 node build.mjs`, then open `preview/index.html`.
+
+A staging copy, for a private address with made-up people: `STAGING=1 node build.mjs` writes `staging/`, with
+`site.config.staging.json` laid over `site.config.json`, every switch on, nothing loaded from another site, and on the
+server an outbox in place of every email, notification and commit. `STAGING_PASSWORD_FILE` names its password file on the
+host; without it the copy turns everyone away. `docs/staging.md` says the rest. A build without `STAGING=1` has none of it.
 
 ## How changes reach the site
 

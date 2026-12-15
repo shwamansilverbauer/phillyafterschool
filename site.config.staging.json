@@ -1,0 +1,21 @@
+{
+  "about": "Laid over site.config.json by a staging build (STAGING=1 node build.mjs; step S1 of the master plan, docs/staging.md). An object here is merged into the same object there; anything else replaces it. Nothing in this file is a secret. The payment links stay empty until Stripe's sandbox is set up, and the staging build turns every switch on whatever data/switches.json says.",
+  "siteUrl": "https://staging.phillyafterschool.org",
+  "formerHosts": [],
+  "admins": ["owner@example.com"],
+  "gtmId": "",
+  "indexNowKey": "",
+  "backupRepo": "",
+  "opsRepo": "",
+  "supportUrl": "",
+  "supportMonthlyUrl": "",
+  "mail": { "postmark": false, "people": "inbox", "outreach": "off" },
+  "alerts": { "klaviyoKey": "" },
+  "groups": {
+    "googleClientId": "",
+    "klaviyoList": "",
+    "premiumPay": { "month": "", "year": "" },
+    "premiumBilling": "",
+    "stripeLinkIds": { "premium": [] }
+  }
+}
