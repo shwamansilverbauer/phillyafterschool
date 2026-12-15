@@ -7822,7 +7822,7 @@
     "scope": "weekend",
     "schools": {},
     "weekend": {
-      "summary": "Kids Sunday Sewing for ages 6–10 meets in the morning, and T(w)een Sunday Sewing for ages 11 and up in the afternoon, at the West Philly studio.",
+      "summary": "Kids Sunday Sewing for ages 6–10 meets in the morning, and T(w)een Sunday Sewing for ages 11 and up meets in the afternoon, at the West Philly studio.",
       "days": [
         "sun"
       ],
@@ -7831,7 +7831,7 @@
       "times": {
         "sun": "10 am to noon (ages 6–10), 2 to 4 pm (ages 11 and up)"
       },
-      "cost": "$600 for the 11-session term.",
+      "cost": "$600 for the 11-session term",
       "url": "https://made-institute.com/weekend-sewing",
       "check": {
         "url": "https://made-institute.com/weekend-sewing",
@@ -7875,6 +7875,16 @@
           "cost"
         ],
         "says": "Dates: Sign-ups are open! The winter session runs January 3rd to March 14th; the spring session runs March 21st to June 6th (closed on Easter Sunday & Mother's Day) Cost: $600 Days and hours: Sundays 10am to 12pm for kids age 6-10; Sundays 2pm to 4pm for t(w)eens age 11 and up Other: Register on our website!"
+      },
+      {
+        "on": "2026-12-15",
+        "by": "program manager",
+        "how": "from its listing tools",
+        "fields": [
+          "weekend.summary",
+          "weekend.cost"
+        ],
+        "says": "Weekend classes: Kids Sunday Sewing for ages 6–10 meets in the morning, and T(w)een Sunday Sewing for ages 11 and up meets in the afternoon, at the West Philly studio. Weekend cost: $600 for the 11-session term."
       }
     ]
   },
