@@ -62,6 +62,10 @@ host; without it the copy turns everyone away. `docs/staging.md` says the rest. 
 1. A change is merged into the `main` branch (edit a file on GitHub, or approve a proposed change).
 2. GitHub builds the site automatically (`.github/workflows/publish.yml`), runs the tests (below) against a local copy, and puts the finished files on the `live` branch.
 3. The web host is connected to the `live` branch and deploys it.
+4. Then the same commit is built again as the staging copy, with every switch on, and put on the `staging-live` branch,
+   which `staging.phillyafterschool.org` deploys (`.github/workflows/staging.yml`, started by the publish's last step;
+   see "Putting staging up" in `docs/staging.md`). It stops nothing: if it fails, staging keeps the copy it had, the
+   admin home shows it in red, and the live site is as step 3 left it.
 
 If the data has a problem, or a test fails, step 2 stops and the live site stays as it was. The "Actions" tab on GitHub shows what went wrong.
 
@@ -85,7 +89,7 @@ To put the site on a different host, run `node build.mjs` and upload the content
 `.github/workflows/publish.yml` also runs once a night. Nothing in the data changes, but the pages do: a day off that
 has gone by comes off the day-camp page, and the summer schedule moves to the next summer on September 1. Pages hide
 past days in the browser as well, so nothing stale shows in between. If the built site is unchanged, nothing is
-published.
+published. Staging is rebuilt after it as well.
 
 ## Changing the site's address
 
@@ -193,7 +197,9 @@ below).
 - **The admin home** (`/edit/home/`, `src/server/edit-home.php`) is every page the person can open on one page: what
   waits on Needs you that is theirs to do, by kind, each switch on or off, and a card for each of their pages with a line
   about it and its count where there is one, under the side menu's headings in its order. Counts only. The "Admin"
-  link opens it, and the frame's top bar links back to it from every admin page.
+  link opens it, and the frame's top bar links back to it from every admin page. Since step S2 it also has a line on
+  staging's last build, green or red, with "Open staging", for everyone on the team ("Putting staging up" in
+  `docs/staging.md`).
 - `/edit/claims/` also links to the hidden test listings.
 - **Every admin page brings the note up to date.** Each page in the frame writes the pages this account opens into
   `pas-team` (`teamNote` in `adminLayout()`, from `edit_pages()`), so the public site's "Admin" link follows a change on

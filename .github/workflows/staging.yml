@@ -1,0 +1,83 @@
+# The staging copy (step S2 of the master plan; docs/staging.md). After each publish, the same commit is built a second
+# time with STAGING=1 (every switch on, an outbox in place of every email, notification and commit), the staging tests
+# run, and the files go onto the "staging-live" branch, which staging.phillyafterschool.org deploys, the way dist/ goes
+# onto "live". publish.yml starts this as its last step, so it follows every publish: a merge, the hourly merge's and
+# the nightly rebuild. It stops nothing: a failure here leaves the live site as it is, and staging as it was, and the
+# admin home shows it in red. It tells no search engine anything. Run it by hand from the Actions tab to build main as
+# it is now.
+name: Staging copy
+run-name: Staging copy of ${{ inputs.sha || github.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: The commit on main to build. publish.yml gives the one it published. Leave it empty for main as it is now.
+        required: false
+        default: ''
+
+permissions:
+  contents: write   # pushing the staging-live branch, and nothing else
+
+# One at a time: a newer publish's copy replaces an older one still being built.
+concurrency:
+  group: staging
+  cancel-in-progress: true
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+
+      # Only a commit that is on main. The commit comes as an input, so it is checked here, read from the environment,
+      # never pasted into the script.
+      - name: The commit to build
+        env:
+          WANT: ${{ inputs.sha }}
+        run: |
+          if [ -n "$WANT" ]; then
+            if ! printf '%s' "$WANT" | grep -Eq '^[0-9a-f]{40}$'; then echo "::error::The commit to build must be a whole commit id (40 letters and numbers)."; exit 1; fi
+            if ! git merge-base --is-ancestor "$WANT" HEAD 2>/dev/null; then echo "::error::$WANT isn't among main's last 50 commits, so it isn't built. Run this again with the box empty to build main as it is now."; exit 1; fi
+            git checkout --quiet --detach "$WANT"
+          fi
+          echo "Building the staging copy of $(git rev-parse --short HEAD)."
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # The staging tests (tests/cases/*staging*): the staging build, its server and its outbox, the job's own script,
+      # and the admin home's staging line. The whole run already passed on this commit in publish.yml.
+      - name: The staging tests
+        run: |
+          php --version | head -1
+          node tests/run.mjs staging
+
+      - name: Put the copy on the staging-live branch
+        env:
+          REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          STAGING_PASSWORD_FILE: ${{ vars.STAGING_PASSWORD_FILE }}
+        run: |
+          if [ -z "$STAGING_PASSWORD_FILE" ]; then echo "::warning::The Actions variable STAGING_PASSWORD_FILE isn't set, so staging turns everyone away. docs/staging.md, \"Putting staging up\", says how to set it."; fi
+          if git ls-remote --exit-code --heads "$REMOTE" staging-live >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch staging-live "$REMOTE" "$RUNNER_TEMP/out"
+          else
+            mkdir "$RUNNER_TEMP/out" && git -C "$RUNNER_TEMP/out" init --quiet -b staging-live && git -C "$RUNNER_TEMP/out" remote add origin "$REMOTE"
+          fi
+          node scripts/staging-copy.mjs "$RUNNER_TEMP/out"
+          sha=$(git rev-parse --short HEAD)
+          cd "$RUNNER_TEMP/out"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The staging copy is unchanged. Nothing to put up."
+          else
+            git commit --quiet -m "Staging copy of $sha"
+            git push --quiet origin staging-live
+          fi

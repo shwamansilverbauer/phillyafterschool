@@ -4448,6 +4448,9 @@
     var PRICE = { month: pmBox.getAttribute('data-month'), year: pmBox.getAttribute('data-year') };
     var PAY = { month: pmBox.getAttribute('data-pay-month') || '', year: pmBox.getAttribute('data-pay-year') || '' };
     var TESTPAY = /\/test_/.test(PAY.month + ' ' + PAY.year);   // links from Stripe's sandbox: the page says so, so nobody thinks they have paid
+    // A staging copy without Stripe's sandbox links (step S2; docs/staging.md): no pay button, and the page says why.
+    var NOPAY = !PAY.year && pmBox.getAttribute('data-nopay') === 'staging';
+    var NOPAY_SAY = 'This is the staging copy, and payments can’t be tried here: Stripe’s sandbox links aren’t set up for it yet. Signing up still works, and what it would email goes to the outbox.';
     var PLAN = { month: 'Monthly', year: 'Yearly' }, COST = { month: '$' + PRICE.month + ' a month', year: '$' + PRICE.year + ' a year' };
     var pmMe = null, pmClaims = [], pmState = 'checking', pmSaid = '', pmBad = false, pmChange = {};
     var pmDay = function (t) { try { return new Date(t * 1000).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }); } catch (e) { return ''; } };
@@ -4503,7 +4506,7 @@
       var row = el('div', 'actions'); row.appendChild(go);
       if (now) { var no = el('button', 'btn', 'Keep ' + PLAN[now].toLowerCase()); no.type = 'button'; no.addEventListener('click', function () { delete pmChange[c.listing]; pmDraw(); }); row.appendChild(no); }
       form.appendChild(row);
-      if (!now) form.appendChild(el('p', 'hint', PAY.year ? (TESTPAY ? 'Payments are being tested: the next step is Stripe’s practice checkout, and no real payment is taken.' : 'Next you pay on Stripe’s secure page. Your listing becomes premium once the payment is in, usually within a day.') : 'Nothing is charged today. We’ll email you before premium starts and before anything is charged.'));
+      if (!now) form.appendChild(el('p', 'hint', PAY.year ? (TESTPAY ? 'Payments are being tested: the next step is Stripe’s practice checkout, and no real payment is taken.' : 'Next you pay on Stripe’s secure page. Your listing becomes premium once the payment is in, usually within a day.') : NOPAY ? NOPAY_SAY : 'Nothing is charged today. We’ll email you before premium starts and before anything is charged.'));
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var plan = (form.querySelector('input:checked') || {}).value || 'year';
@@ -4561,7 +4564,7 @@
             pay.addEventListener('click', function () { pmStep('to_payment', plan); pmSale('begin_checkout', plan, '', /\/test_/.test(PAY[plan])); });
             row2.appendChild(pay);
             item.appendChild(el('p', 'hint', TESTPAY ? 'Payments are being tested: this goes to Stripe’s practice checkout, and no real payment is taken.' : pmPaid ? 'If you’ve just paid, there’s nothing more to do.' : 'Paid already? Your listing becomes premium once we see the payment, usually within a day. We’ll email you.'));
-          } else item.appendChild(el('p', 'hint', 'Nothing is charged yet. We’ll email you before premium starts and before anything is charged.'));
+          } else item.appendChild(el('p', 'hint', NOPAY ? NOPAY_SAY : 'Nothing is charged yet. We’ll email you before premium starts and before anything is charged.'));
           var ch = el('button', 'btn', 'Change the plan'); ch.type = 'button'; ch.addEventListener('click', function () { pmChange[c.listing] = true; pmSaid = ''; pmDraw(); }); row2.appendChild(ch);
           item.appendChild(row2);
         } else pmPicker(item, c, c.asked ? (c.asked.plan === 'month' ? 'month' : 'year') : '');

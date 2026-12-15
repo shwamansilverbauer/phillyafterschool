@@ -83,10 +83,11 @@ export async function startStandin() {
   // closes it. Files on a branch or at a commit: github.repo.put(path, text, ref = 'main'), and PUT /contents writes one
   // (github.repo.commits has each write). POST /graphql makes GitHub's revert of a merged pull request (a new pull
   // request), or answers github.repo.revertFails as an error. github.repo.runs: the publish workflow's runs;
-  // github.repo.issues: the open issues. github.repo.merges records each merge.
+  // github.repo.stagingRuns: the staging copy's (step S2); github.repo.issues: the open issues. github.repo.merges
+  // records each merge.
   // As GitHub does, a file over 1 MB (repo.big, which a test can lower) comes back from GET /contents with no content
   // ("encoding": "none"), and GET /git/blobs/<sha> gives it.
-  const repo = { files: new Map(), branches: new Set(), commits: [], merges: [], prFiles: {}, comments: {}, runs: [], issues: [], revertFails: '', big: 1048576,
+  const repo = { files: new Map(), branches: new Set(), commits: [], merges: [], prFiles: {}, comments: {}, runs: [], stagingRuns: [], issues: [], revertFails: '', big: 1048576,
     put(p, text, ref = 'main') { const sha = gid(); this.files.set(ref + ':' + p, { text: Buffer.from(text), sha }); return sha; },
     read(p, ref = 'main') { const f = this.files.get(ref + ':' + p); return f ? f.text.toString() : null; } };
   github.repo = repo;
@@ -201,6 +202,7 @@ export async function startStandin() {
           if ((m = /^issues\/(\d+)\/comments$/.exec(rest)) && req.method === 'GET') return json(200, repo.comments[m[1]] || []);
           if (rest === 'issues' && req.method === 'GET') return json(200, repo.issues);
           if (rest === 'actions/workflows/publish.yml/runs' && req.method === 'GET') return json(200, { total_count: repo.runs.length, workflow_runs: repo.runs });
+          if (rest === 'actions/workflows/staging.yml/runs' && req.method === 'GET') return json(200, { total_count: repo.stagingRuns.length, workflow_runs: repo.stagingRuns });
           // The history of a file on main, newest first, as GET /commits?path= gives it (the switches page lists it).
           if (rest === 'commits' && req.method === 'GET') { const p = u.searchParams.get('path'); return json(200, repo.commits.filter(c => (!p || c.path === p) && (c.branch || 'main') === 'main').slice().reverse().slice(0, +(u.searchParams.get('per_page') || 30)).map(c => ({ sha: gid(), html_url: 'https://github.test/commit', commit: { message: c.message, committer: { date: c.at || stamp() } } }))); }
           if ((m = /^git\/blobs\/([0-9a-f]+)$/.exec(rest)) && req.method === 'GET') {
@@ -243,7 +245,7 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   for (const f of ['phillyafterschool-suggestions.log', 'phillyafterschool-queue.json', 'phillyafterschool-school-requests.log', 'phillyafterschool-queue-rush.json', 'phillyafterschool-needs-write.json', 'phillyafterschool-needs-sync.json', 'phillyafterschool-mailin.key', 'phillyafterschool-contact-times.json']) fs.rmSync(path.join(dir, f), { force: true });   // the queue starts empty, and the owner's pages' hourly caps with it
   fs.mkdirSync(copy, { recursive: true });
   // A copy of what the build reads, so the repository's own dist/ is left alone.
-  for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(copy, f), { recursive: true });
+  for (const f of ['build.mjs', 'site.config.json', 'site.config.staging.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(copy, f), { recursive: true });   // the staging file: the admin home links to staging (step S2)
   // /edit/ opens for the accounts in "admins" (and the editors they add): no shared password to make up.
   const cfgFile = path.join(copy, 'site.config.json'), cfg = JSON.parse(fs.readFileSync(cfgFile, 'utf8'));
   // The live site leaves people's mail in the inbox and has outreach and answer copies off; the tests run the whole

@@ -401,7 +401,8 @@ in `site.config.json` turns it on (it is); `"off"` stops it, and the sign-up dig
 - **Health:** each run's last pull request, the last answer to the queue, any run that couldn't finish since
   yesterday morning and the step it stopped at (from its outcome file's `"failed"`), the mailbox script's last check-in (and,
   when it says so, that it can't send from the site's address or what went wrong in its last run), the hourly site
-  check (an open "Site check:" issue means failing), the last publish, and the copy of the database off the host.
+  check (an open "Site check:" issue means failing), the last publish, staging's last build when it failed (step S2;
+  nothing when it went up), and the copy of the database off the host.
 - **Cost this week:** run pull requests (not code), answers to the queue, the model tokens the runs reported in their outcome
   files, the emails sent through Postmark (the mailer counts them day by day in `phillyafterschool-mail.json`), and
   the emails the mailbox sent (replies and outreach, inside the Google account's own sending limits).
