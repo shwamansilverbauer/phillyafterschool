@@ -6,7 +6,7 @@ Don't edit it or commit it from a branch: that copy would conflict. For a branch
 
 Use it to open only the lines you need: find the function here, then read from its line.
 
-## build.mjs (8695 lines)
+## build.mjs (8709 lines)
 
 Run as `node build.mjs`. Reads `data/` and `src/`, writes the finished site to `dist/`.
 
@@ -59,15 +59,15 @@ Run as `node build.mjs`. Reads `data/` and `src/`, writes the finished site to `
 | 7049–7054 | my kids' calendar | — |
 | 7055–7471 | Kids' Playground | `mapHood` 7077, `HOOD_AREA` 7137, `mapArea` 7149, `mapAreas` 7150, `surpriseHoods` 7167, `kidsStar` 7204, `kidsDot` 7205, `kidsIcon` 7296, `bingoCard` 7305, `actHits` 7362, `kidsData` 7376, `kidsDataV` 7409, `kidsShowcase` 7414, `kidsHow` 7442, `kidsPage` 7453 |
 | 7472–7590 | Account Features | `FEATS` 7476, `featArt` 7479, `featPage` 7511 |
-| 7591–8003 | the planners in one place | `schedulesPage` 7593, `todoPage` 7661, `calendarPage` 7700, `summerSchedulePage` 7832, `summerWeeksPage` 7952 |
-| 8004–8245 | a page per summer camp | `campPath` 8006, `campLink` 8008, `campAsListing` 8010, `campAges` 8011, `campPrice` 8012, `campHoursShort` 8013, `campWeeksShort` 8014, `summerBlock` 8018, `campPage` 8058, `campMovedPage` 8119, `summerCampsPage` 8133, `sponsoredPage` 8184, `freeCampsPage` 8213 |
-| 8246–8284 | school closings (step P8 of the master plan; docs/closures.md) | `closuresPage` 8253, `closuresAnswerPage` 8277 |
-| 8285–8363 | the sign-up calendar (Phase 14, Part 2; docs/pages.md "The sign-up calendar") | `signupDateRows` 8292, `followMini` 8298, `datesPage` 8304 |
-| 8364–8399 | weekend classes | `weekendAreas` 8369, `weekendByArea` 8370, `weekendRow` 8371, `weekendPage` 8376 |
-| 8400–8492 | all programs | `allProgramsPage` 8405, `notFoundPage` 8483 |
-| 8493–8695 | write | `write` 8495 |
+| 7591–8017 | the planners in one place | `schedulesPage` 7593, `todoPage` 7661, `calendarPage` 7714, `summerSchedulePage` 7846, `summerWeeksPage` 7966 |
+| 8018–8259 | a page per summer camp | `campPath` 8020, `campLink` 8022, `campAsListing` 8024, `campAges` 8025, `campPrice` 8026, `campHoursShort` 8027, `campWeeksShort` 8028, `summerBlock` 8032, `campPage` 8072, `campMovedPage` 8133, `summerCampsPage` 8147, `sponsoredPage` 8198, `freeCampsPage` 8227 |
+| 8260–8298 | school closings (step P8 of the master plan; docs/closures.md) | `closuresPage` 8267, `closuresAnswerPage` 8291 |
+| 8299–8377 | the sign-up calendar (Phase 14, Part 2; docs/pages.md "The sign-up calendar") | `signupDateRows` 8306, `followMini` 8312, `datesPage` 8318 |
+| 8378–8413 | weekend classes | `weekendAreas` 8383, `weekendByArea` 8384, `weekendRow` 8385, `weekendPage` 8390 |
+| 8414–8506 | all programs | `allProgramsPage` 8419, `notFoundPage` 8497 |
+| 8507–8709 | write | `write` 8509 |
 
-## src/server/groups-api.php (6671 lines)
+## src/server/groups-api.php (6681 lines)
 
 The accounts API. `build.mjs` writes it into the site as `groups/api.php`, with its settings filled in. Functions
 first, then the 111 routes, which live in one `switch` on the method and action.
@@ -86,48 +86,48 @@ first, then the 111 routes, which live in one `switch` on the method and action.
 | 676–701 | what is kept about a child is encrypted in the file | `seal_key` 684, `seal` 685, `unseal` 692, `by_name` 700 |
 | 702–730 | a child's week | `programs` 703, `schools` 716, `school_names` 717, `hoods` 726 |
 | 731–754 | a phone number for texts | `phone_clean` 735, `phone_show` 740, `phone_set` 744 |
-| 755–1008 | following and favorites | `mark_name` 759, `stop_code` 770, `stop_hash` 775, `stop_mark` 776, `muted` 782, `follow_kinds` 785, `only_mark` 792, `follow_on` 796, `follow_off` 810, `follow_off_all` 816, `fav_on` 820, `marks_out` 828, `clean_week` 843, `week_from_full` 863, `week_kid` 877, `week_count` 882, `week_follow` 884, `week_shares` 892, `clean_week_full` 903, `week_out` 928, `grade_list` 931, `kids_list` 933, `clean_summer` 943, `summer_out` 963, `clean_daysoff` 975, `daysoff_out` 998 |
-| 1009–1293 | the passport | `school_year` 1031, `passport_key` 1036, `passport_clean` 1037, `passport_kid` 1095, `passport_row` 1101, `passport_data` 1107, `passport_suggest` 1113, `passport_out` 1167, `program_pins` 1179, `passport_favs` 1193, `profile_out` 1199, `closures_mine` 1206, `kid_out` 1207, `membership` 1211, `invited` 1217, `not_invited` 1220, `invite_out` 1223, `send_invite` 1230, `invite_one` 1263, `need_owner` 1275, `my_groups` 1280, `ready` 1292 |
-| 1294–1414 | co-parents | `home_id` 1303, `household` 1304, `in_list` 1310, `home_user` 1311, `named` 1316, `coparent_out` 1318, `send_coparent_invite` 1337, `me_out` 1355, `has_family` 1370, `is_admin` 1378, `team_pages` 1387, `role_of` 1411 |
-| 1415–1448 | directors | `listings` 1419, `base_domain` 1424, `email_domain` 1429, `stats_of` 1434 |
-| 1449–1638 | notifications on a phone or computer (web push) | `meta_get` 1454, `meta_set` 1455, `b64u_dec` 1456, `ec_point` 1460, `vapid` 1464, `push_endpoint_ok` 1484, `push_state` 1494, `push_send` 1500, `push_to_user` 1542, `push_feed` 1553, `push_due` 1561, `push_note` 1594, `push_run` 1611 |
-| 1639–1814 | premium listings | `premium_mode` 1643, `is_premium` 1648, `holds` 1655, `premium_shows` 1659, `photos_public` 1664, `photos_of` 1669, `social_url` 1678, `post_url` 1693, `extra_live` 1698, `extras_out` 1705, `stats_more` 1718, `premium_out` 1736, `claim_out` 1756, `space_of` 1806, `photo_live` 1811, `photo_file` 1814 |
-| 1815–1931 | a manager's own fields | `manager_fields_mode` 1830, `claim_by_domain` 1832, `lf_time` 1837, `lf_day_names` 1842, `told_sum` 1851, `lf_apply` 1858, `repo_json` 1865, `lf_publish` 1872, `my_claims` 1927 |
-| 1932–2224 | more of the listing in the manager's own tools (step M2) | `more_fields_on` 1943, `lf_mins` 1947, `lf_clock` 1949, `lf_span` 1957, `lf_md` 1965, `lf_join` 1966, `lf_monday` 1967, `lf_session` 1970, `lf_weeks_line` 1977, `more_district_days` 1982, `lf_link_opens` 1994, `more_old` 2014, `more_part` 2027, `more_send` 2195 |
-| 2225–2417 | a manager's written update, read back to them (step M1) | `readback_on` 2234, `readback_days` 2235, `readback_runs` 2236, `readback_ctx` 2238, `readback_state` 2243, `readback_says` 2256, `readback_files` 2261, `readback_take` 2287, `readback_tell_owner` 2315, `readback_token` 2327, `readback_check` 2329, `readback_mail` 2336, `readback_sweep` 2369, `readback_confirm` 2383, `readback_fix` 2405, `readback_out` 2413 |
-| 2418–2454 | asking for a school that isn't covered yet | `school_ask_on` 2422, `tell_owner` 2449 |
-| 2455–2641 | asks | `request_on` 2471, `request_rule` 2479, `request_serves` 2487, `request_home` 2493, `request_days` 2498, `request_answer_of` 2503, `request_view` 2509, `request_make` 2523, `requests_out` 2548, `requests_for_listing` 2557, `requests_tell` 2581, `requests_run` 2617 |
-| 2642–2927 | school closings and surprise early dismissals (step P8; docs/closures.md) | `closures_cfg` 2652, `closures_now` 2660, `closures_watch_on` 2661, `closures_families_on` 2662, `closures_school_ok` 2664, `closures_event_out` 2668, `closures_live` 2673, `closures_policy_of` 2675, `closures_programs` 2680, `closures_token` 2690, `closures_check` 2691, `closures_how` 2702, `closures_publish` 2709, `closures_watch` 2736, `closures_send` 2796, `closures_words` 2855, `closures_mail_parent` 2861, `closures_mail_roll` 2877, `closures_mail_fix` 2903, `closures_out` 2914 |
-| 2928–3132 | emails to the people who run a listing | `listing_url` 2935, `listing_plain` 2936, `mgr_holders` 2938, `mgr_send` 2948, `mgr_prompt` 2961, `mgr_plural` 2982, `mgr_numbers` 2984, `mgr_run` 2998 |
-| 3133–3194 | a new account | `owner_note_mode` 3140, `signup_note` 3147, `signup_named` 3159, `signup_catchup` 3166, `signup_digest` 3175 |
-| 3195–3522 | the private queue (scaling plan, Phase 2) | `ops_repo` 3223, `queue_ctx` 3224, `queue_run` 3233, `queue_outcomes` 3251, `queue_apply` 3284, `review_after_outcome` 3326, `queue_settle_proposal` 3332, `queue_merges` 3341, `queue_tell` 3369, `queue_reply` 3389, `answer_copies_on` 3402, `answer_copy` 3403, `queue_missing_words` 3422, `queue_reply_parts` 3431 |
-| 3523–3791 | the mailbox (scaling plan, Phase 5) | `people_mail` 3537, `outreach_mode` 3544, `mail_key` 3552, `mail_shared_key` 3554, `mail_auth` 3563, `mail_id_str` 3571, `mail_text_in` 3573, `mail_first_name` 3579, `mail_store` 3582, `mail_draft` 3636, `mail_after_outcome` 3653, `mail_answer` 3664, `mail_answer_text` 3673, `mail_beat` 3717, `mail_state` 3733, `outreach_copy` 3747 |
-| 3792–3903 | reviews and what managers add (scaling plan, Phase 6) | `mod_cfg` 3798, `mod_private` 3799, `review_fresh_mode` 3802, `listing_names` 3807, `content_mode` 3810, `claim_code_on` 3817, `mask_email` 3823, `content_decisions` 3828, `content_apply` 3858, `content_publish` 3883 |
-| 3904–4155 | payments through Stripe, and the Sponsored page (step P7) | `stripe_secret` 3918, `stripe_verify` 3925, `stripe_link_kind` 3941, `stripe_listing` 3948, `stripe_period_end` 3950, `stripe_invoice_sub` 3956, `premium_by_stripe` 3962, `premium_sweep` 3971, `claim_holders` 3981, `premium_billing` 3982, `stripe_tell` 3989, `stripe_apply` 4021, `stripe_hook` 4071, `sponsor_on` 4095, `day_text` 4097, `sponsor_season` 4100, `sponsor_test_kind` 4109, `sponsor_own_season` 4116, `sponsor_paid` 4124, `sponsor_taken_off` 4127, `sponsor_keys` 4130, `sponsor_out` 4144 |
-| 4156–4612 | the morning summary, and the pushes that can't wait (scaling plan, Phase 3) | `ap_ctx` 4164, `ap_github_ready` 4171, `summary_on` 4172, `owner_push` 4179, `publish_watch` 4192, `code_watch` 4217, `code_review_run` 4238, `code_review_files` 4246, `code_review_queue` 4271, `sum_plural` 4296, `sum_when` 4297, `owner_summary` 4299, `sign_in` 4481, `http_get` 4514, `google_email` 4527, `edit_key_state` 4552, `edit_key_out` 4587, `year_end` 4592 |
-| 4613–6671 | the routes: one `case` per request (listed under Routes) | — |
+| 755–1018 | following and favorites | `mark_name` 759, `stop_code` 770, `stop_hash` 775, `stop_mark` 776, `muted` 782, `follow_kinds` 785, `only_mark` 792, `follow_on` 796, `follow_off` 810, `follow_off_all` 816, `fav_on` 820, `marks_out` 828, `clean_week` 843, `week_from_full` 863, `week_kid` 877, `week_count` 882, `week_follow` 884, `week_shares` 892, `clean_week_full` 903, `week_out` 928, `grade_list` 931, `kids_list` 933, `clean_summer` 944, `summer_out` 972, `clean_daysoff` 985, `daysoff_out` 1008 |
+| 1019–1303 | the passport | `school_year` 1041, `passport_key` 1046, `passport_clean` 1047, `passport_kid` 1105, `passport_row` 1111, `passport_data` 1117, `passport_suggest` 1123, `passport_out` 1177, `program_pins` 1189, `passport_favs` 1203, `profile_out` 1209, `closures_mine` 1216, `kid_out` 1217, `membership` 1221, `invited` 1227, `not_invited` 1230, `invite_out` 1233, `send_invite` 1240, `invite_one` 1273, `need_owner` 1285, `my_groups` 1290, `ready` 1302 |
+| 1304–1424 | co-parents | `home_id` 1313, `household` 1314, `in_list` 1320, `home_user` 1321, `named` 1326, `coparent_out` 1328, `send_coparent_invite` 1347, `me_out` 1365, `has_family` 1380, `is_admin` 1388, `team_pages` 1397, `role_of` 1421 |
+| 1425–1458 | directors | `listings` 1429, `base_domain` 1434, `email_domain` 1439, `stats_of` 1444 |
+| 1459–1648 | notifications on a phone or computer (web push) | `meta_get` 1464, `meta_set` 1465, `b64u_dec` 1466, `ec_point` 1470, `vapid` 1474, `push_endpoint_ok` 1494, `push_state` 1504, `push_send` 1510, `push_to_user` 1552, `push_feed` 1563, `push_due` 1571, `push_note` 1604, `push_run` 1621 |
+| 1649–1824 | premium listings | `premium_mode` 1653, `is_premium` 1658, `holds` 1665, `premium_shows` 1669, `photos_public` 1674, `photos_of` 1679, `social_url` 1688, `post_url` 1703, `extra_live` 1708, `extras_out` 1715, `stats_more` 1728, `premium_out` 1746, `claim_out` 1766, `space_of` 1816, `photo_live` 1821, `photo_file` 1824 |
+| 1825–1941 | a manager's own fields | `manager_fields_mode` 1840, `claim_by_domain` 1842, `lf_time` 1847, `lf_day_names` 1852, `told_sum` 1861, `lf_apply` 1868, `repo_json` 1875, `lf_publish` 1882, `my_claims` 1937 |
+| 1942–2234 | more of the listing in the manager's own tools (step M2) | `more_fields_on` 1953, `lf_mins` 1957, `lf_clock` 1959, `lf_span` 1967, `lf_md` 1975, `lf_join` 1976, `lf_monday` 1977, `lf_session` 1980, `lf_weeks_line` 1987, `more_district_days` 1992, `lf_link_opens` 2004, `more_old` 2024, `more_part` 2037, `more_send` 2205 |
+| 2235–2427 | a manager's written update, read back to them (step M1) | `readback_on` 2244, `readback_days` 2245, `readback_runs` 2246, `readback_ctx` 2248, `readback_state` 2253, `readback_says` 2266, `readback_files` 2271, `readback_take` 2297, `readback_tell_owner` 2325, `readback_token` 2337, `readback_check` 2339, `readback_mail` 2346, `readback_sweep` 2379, `readback_confirm` 2393, `readback_fix` 2415, `readback_out` 2423 |
+| 2428–2464 | asking for a school that isn't covered yet | `school_ask_on` 2432, `tell_owner` 2459 |
+| 2465–2651 | asks | `request_on` 2481, `request_rule` 2489, `request_serves` 2497, `request_home` 2503, `request_days` 2508, `request_answer_of` 2513, `request_view` 2519, `request_make` 2533, `requests_out` 2558, `requests_for_listing` 2567, `requests_tell` 2591, `requests_run` 2627 |
+| 2652–2937 | school closings and surprise early dismissals (step P8; docs/closures.md) | `closures_cfg` 2662, `closures_now` 2670, `closures_watch_on` 2671, `closures_families_on` 2672, `closures_school_ok` 2674, `closures_event_out` 2678, `closures_live` 2683, `closures_policy_of` 2685, `closures_programs` 2690, `closures_token` 2700, `closures_check` 2701, `closures_how` 2712, `closures_publish` 2719, `closures_watch` 2746, `closures_send` 2806, `closures_words` 2865, `closures_mail_parent` 2871, `closures_mail_roll` 2887, `closures_mail_fix` 2913, `closures_out` 2924 |
+| 2938–3142 | emails to the people who run a listing | `listing_url` 2945, `listing_plain` 2946, `mgr_holders` 2948, `mgr_send` 2958, `mgr_prompt` 2971, `mgr_plural` 2992, `mgr_numbers` 2994, `mgr_run` 3008 |
+| 3143–3204 | a new account | `owner_note_mode` 3150, `signup_note` 3157, `signup_named` 3169, `signup_catchup` 3176, `signup_digest` 3185 |
+| 3205–3532 | the private queue (scaling plan, Phase 2) | `ops_repo` 3233, `queue_ctx` 3234, `queue_run` 3243, `queue_outcomes` 3261, `queue_apply` 3294, `review_after_outcome` 3336, `queue_settle_proposal` 3342, `queue_merges` 3351, `queue_tell` 3379, `queue_reply` 3399, `answer_copies_on` 3412, `answer_copy` 3413, `queue_missing_words` 3432, `queue_reply_parts` 3441 |
+| 3533–3801 | the mailbox (scaling plan, Phase 5) | `people_mail` 3547, `outreach_mode` 3554, `mail_key` 3562, `mail_shared_key` 3564, `mail_auth` 3573, `mail_id_str` 3581, `mail_text_in` 3583, `mail_first_name` 3589, `mail_store` 3592, `mail_draft` 3646, `mail_after_outcome` 3663, `mail_answer` 3674, `mail_answer_text` 3683, `mail_beat` 3727, `mail_state` 3743, `outreach_copy` 3757 |
+| 3802–3913 | reviews and what managers add (scaling plan, Phase 6) | `mod_cfg` 3808, `mod_private` 3809, `review_fresh_mode` 3812, `listing_names` 3817, `content_mode` 3820, `claim_code_on` 3827, `mask_email` 3833, `content_decisions` 3838, `content_apply` 3868, `content_publish` 3893 |
+| 3914–4165 | payments through Stripe, and the Sponsored page (step P7) | `stripe_secret` 3928, `stripe_verify` 3935, `stripe_link_kind` 3951, `stripe_listing` 3958, `stripe_period_end` 3960, `stripe_invoice_sub` 3966, `premium_by_stripe` 3972, `premium_sweep` 3981, `claim_holders` 3991, `premium_billing` 3992, `stripe_tell` 3999, `stripe_apply` 4031, `stripe_hook` 4081, `sponsor_on` 4105, `day_text` 4107, `sponsor_season` 4110, `sponsor_test_kind` 4119, `sponsor_own_season` 4126, `sponsor_paid` 4134, `sponsor_taken_off` 4137, `sponsor_keys` 4140, `sponsor_out` 4154 |
+| 4166–4622 | the morning summary, and the pushes that can't wait (scaling plan, Phase 3) | `ap_ctx` 4174, `ap_github_ready` 4181, `summary_on` 4182, `owner_push` 4189, `publish_watch` 4202, `code_watch` 4227, `code_review_run` 4248, `code_review_files` 4256, `code_review_queue` 4281, `sum_plural` 4306, `sum_when` 4307, `owner_summary` 4309, `sign_in` 4491, `http_get` 4524, `google_email` 4537, `edit_key_state` 4562, `edit_key_out` 4597, `year_end` 4602 |
+| 4623–6681 | the routes: one `case` per request (listed under Routes) | — |
 
 ### Routes
 
 | Group | Routes (line) |
 |---|---|
-| one more for a listing | `POST hit` 4618 |
-| is everything working? | `GET health` 4635 |
-| signing in | `POST login_start` 4645, `POST login_finish` 4674, `POST login_google` 4698, `POST email_start` 4709, `POST email_finish` 4736, `GET me` 4771, `GET school_ask` 4779, `POST school_ask` 4785, `POST logout` 4793, `POST logout_all` 4800, `POST set_name` 4808, `POST basics` 4819, `POST phone_save` 4840, `POST hood_save` 4848 |
-| following and favorites | `GET marks` 4858, `POST follow` 4865 |
-| asks (Phase 14, Part 1) | `POST request_add` 4879, `POST request_stop` 4885, `POST request_answer` 4894 |
-| stopping from an email, with no sign-in | `GET stopped` 4913, `POST stop` 4925, `POST unmute` 4956, `POST follow_synced` 4965, `POST follow_clear` 4978, `POST fav` 4984, `POST listed` 4997 |
-| co-parents | `POST coparent_invite` 5006, `POST coparent_resend` 5020, `POST coparent_cancel` 5029, `POST coparent_accept` 5035, `POST coparent_end` 5081, `POST delete_account` 5094 |
-| payments through Stripe (step P7) | `POST stripe_hook` 5107, `GET sponsored` 5115, `POST sponsored_hit` 5129, `POST premium_free` 5148 |
-| directors | `GET claimed` 5165, `GET photo` 5185, `GET extras` 5209 |
-| notifications | `GET push_key` 5218, `POST push_on` 5225, `POST push_off` 5243, `POST push_mode` 5253, `POST push_test` 5262, `POST push_run` 5274 |
-| reviews (scaling plan, Phase 6) | `POST review_add` 5326, `GET review_check` 5372, `GET told_check` 5390, `GET code_check` 5411 |
-| a manager's update, read back to them (step M1) | `GET readback_view` 5425, `POST readback_answer` 5433, `GET photo_look` 5467 |
-| claims by code (Phase 6, call 2; off until "claimByCode" | `POST claim_code_start` 5488, `POST claim_code_finish` 5534 |
-| the mailbox script (scaling plan, Phase 5) | `POST mail_in` 5574, `POST mail_out` 5584, `POST mail_sent` 5604, `POST outreach_copy` 5621, `POST ask` 5629, `POST extra_save` 5666, `POST extra_drop` 5755, `POST photo_add` 5764, `POST photo_drop` 5811, `GET claims` 5825, `POST mgr_mail` 5831, `POST claim_add` 5841, `POST claim_drop` 5893, `POST premium_ask` 5903, `POST space_set` 5928 |
-| school closings (step P8; docs/closures.md) | `GET closures` 5946, `POST closures_watch` 5953, `POST closure_policy` 5962, `GET closure_answer` 5979, `POST closure_answer` 5990, `POST closure_optin` 6007, `POST closure_test` 6020, `POST edit_add` 6030 |
-| a manager sets its own days, hours, cost, grades and pickup schools (see "a… | `POST listing_fields` 6053 |
-| more of the listing in the manager's own tools (step M2; see "more of the… | `POST listing_more` 6126 |
-| a profile | `GET profile` 6142, `GET plan_keys` 6150 |
-| the passport | `GET passport` 6177, `POST passport_save` 6181, `POST passport_reset` 6208, `POST school_save` 6227, `POST grades_save` 6237, `POST ages_save` 6250, `POST kids_save` 6264, `POST week_save` 6291, `POST week_delete` 6310, `POST summer_save` 6325, `POST summer_delete` 6335, `POST daysoff_save` 6342, `POST daysoff_delete` 6352, `POST share_one` 6360 |
-| groups | `POST group_create` 6405, `POST group_peek` 6423, `POST group_join` 6436, `POST invite_add` 6482, `POST invite_remove` 6505, `POST kid_save` 6516, `POST sync` 6546, `POST kid_delete` 6574, `GET group` 6582, `POST member_decide` 6608, `POST group_leave` 6631, `POST group_code` 6642, `POST group_rename` 6651, `POST group_delete` 6661 |
+| one more for a listing | `POST hit` 4628 |
+| is everything working? | `GET health` 4645 |
+| signing in | `POST login_start` 4655, `POST login_finish` 4684, `POST login_google` 4708, `POST email_start` 4719, `POST email_finish` 4746, `GET me` 4781, `GET school_ask` 4789, `POST school_ask` 4795, `POST logout` 4803, `POST logout_all` 4810, `POST set_name` 4818, `POST basics` 4829, `POST phone_save` 4850, `POST hood_save` 4858 |
+| following and favorites | `GET marks` 4868, `POST follow` 4875 |
+| asks (Phase 14, Part 1) | `POST request_add` 4889, `POST request_stop` 4895, `POST request_answer` 4904 |
+| stopping from an email, with no sign-in | `GET stopped` 4923, `POST stop` 4935, `POST unmute` 4966, `POST follow_synced` 4975, `POST follow_clear` 4988, `POST fav` 4994, `POST listed` 5007 |
+| co-parents | `POST coparent_invite` 5016, `POST coparent_resend` 5030, `POST coparent_cancel` 5039, `POST coparent_accept` 5045, `POST coparent_end` 5091, `POST delete_account` 5104 |
+| payments through Stripe (step P7) | `POST stripe_hook` 5117, `GET sponsored` 5125, `POST sponsored_hit` 5139, `POST premium_free` 5158 |
+| directors | `GET claimed` 5175, `GET photo` 5195, `GET extras` 5219 |
+| notifications | `GET push_key` 5228, `POST push_on` 5235, `POST push_off` 5253, `POST push_mode` 5263, `POST push_test` 5272, `POST push_run` 5284 |
+| reviews (scaling plan, Phase 6) | `POST review_add` 5336, `GET review_check` 5382, `GET told_check` 5400, `GET code_check` 5421 |
+| a manager's update, read back to them (step M1) | `GET readback_view` 5435, `POST readback_answer` 5443, `GET photo_look` 5477 |
+| claims by code (Phase 6, call 2; off until "claimByCode" | `POST claim_code_start` 5498, `POST claim_code_finish` 5544 |
+| the mailbox script (scaling plan, Phase 5) | `POST mail_in` 5584, `POST mail_out` 5594, `POST mail_sent` 5614, `POST outreach_copy` 5631, `POST ask` 5639, `POST extra_save` 5676, `POST extra_drop` 5765, `POST photo_add` 5774, `POST photo_drop` 5821, `GET claims` 5835, `POST mgr_mail` 5841, `POST claim_add` 5851, `POST claim_drop` 5903, `POST premium_ask` 5913, `POST space_set` 5938 |
+| school closings (step P8; docs/closures.md) | `GET closures` 5956, `POST closures_watch` 5963, `POST closure_policy` 5972, `GET closure_answer` 5989, `POST closure_answer` 6000, `POST closure_optin` 6017, `POST closure_test` 6030, `POST edit_add` 6040 |
+| a manager sets its own days, hours, cost, grades and pickup schools (see "a… | `POST listing_fields` 6063 |
+| more of the listing in the manager's own tools (step M2; see "more of the… | `POST listing_more` 6136 |
+| a profile | `GET profile` 6152, `GET plan_keys` 6160 |
+| the passport | `GET passport` 6187, `POST passport_save` 6191, `POST passport_reset` 6218, `POST school_save` 6237, `POST grades_save` 6247, `POST ages_save` 6260, `POST kids_save` 6274, `POST week_save` 6301, `POST week_delete` 6320, `POST summer_save` 6335, `POST summer_delete` 6345, `POST daysoff_save` 6352, `POST daysoff_delete` 6362, `POST share_one` 6370 |
+| groups | `POST group_create` 6415, `POST group_peek` 6433, `POST group_join` 6446, `POST invite_add` 6492, `POST invite_remove` 6515, `POST kid_save` 6526, `POST sync` 6556, `POST kid_delete` 6584, `GET group` 6592, `POST member_decide` 6618, `POST group_leave` 6641, `POST group_code` 6652, `POST group_rename` 6661, `POST group_delete` 6671 |
