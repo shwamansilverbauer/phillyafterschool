@@ -343,8 +343,8 @@ None of the three signed-in pages is a long scroll. The code is in `groups.js`.
 
 - **One strip across all four** (`acctStrip()`, `nav.jump.acct-tabs`): Overview · To do · Profile · Account ·
   Kids' Playground · Favorites · Plans & sharing, and Listings for an account that holds a listing. To do wears the
-  call-to-action color (`a.tab-cta`) only while camp days wait on it, with their count, once the profile is read
-  (`nav.pasTodo(n)`, from `todoLeft()`); otherwise it looks like the other tabs. It is a link to `/to-do/`, which
+  call-to-action color (`a.tab-cta`) only while camp days or camp weeks wait on it, with their count, once the profile is read
+  (`nav.pasTodo(left)`, from `todoLeft()`); otherwise it looks like the other tabs. It is a link to `/to-do/`, which
   draws the same strip above its list. A tab whose part is on the page in view switches in place; the others are
   links to the page that has them (`/profile/`, `/managers/`), so the pages read as one place. It stays under the menu bar, and scrolls sideways on a phone
   with the open tab brought into view (`window.pasRail()` in `site.js`, shared with the jump links).

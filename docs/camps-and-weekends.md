@@ -173,7 +173,7 @@ Labor Day, and works out which of those weeks each camp runs:
   image".
 - The one analytics event is `pas_summer` with an `action` (add, remove, age, sibling_add, copy_sibling, copy, share,
   calendar, card_save, card_share, card_copy, card_print, print, clear, profile_keep, profile_put, profile_stop, suggest_camp), the camp id, the week number and how many
-  children there are. Names, titles and photos are never in it, and the whole section is masked in recordings.
+  children there are. A tick (signed_up, signed_up_undo) sends neither the camp nor the week. Names, titles and photos are never in it, and the whole section is masked in recordings.
 - The schedule switches to the next summer on September 1.
 
 ## Weekend classes

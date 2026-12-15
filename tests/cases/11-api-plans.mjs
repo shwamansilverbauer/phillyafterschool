@@ -72,6 +72,34 @@ test('the summer: camps the site lists, by week, for each child; other camps and
   eq((await pat.okay('GET', 'profile')).summer, null, 'gone');
 });
 
+test('the summer’s camp weeks ticked as signed up: only a camp that is on that week, each camp on its own, shared with a co-parent, unreadable on disk', async (ctx) => {
+  const pat = person(ctx);
+  const { season, ids: [a, b] } = twoCamps();
+  const w1 = `${season}-06-22`, w2 = `${season}-06-29`, w3 = `${season}-07-06`;
+  const w = { [w1]: [a, b, 'home'], [w2]: [b], [w3]: ['away'] };
+  const save = ok => pat.okay('POST', 'summer_save', { summer: { y: season, kids: [{ name: 'Thaddeus', w, ...(ok === undefined ? {} : { ok }) }] } });
+  // Two camps in one week: only the ticked one is. A week at home, a camp that isn't on the week, a week that isn't in
+  // the plan, a repeat and things that aren't lists are all dropped.
+  const r = await save({ [w1]: [b, b, 'home', 'not-a-camp'], [w2]: [a], [w3]: ['away'], [`${season}-07-13`]: [a], junk: [a] });
+  deepEq(r.summer.kids[0].w, w); deepEq(r.summer.kids[0].ok, { [w1]: [b] });
+  deepEq((await pat.okay('GET', 'profile')).summer.kids[0].ok, { [w1]: [b] }, 'and in the profile');
+  deepEq((await save({ [w1]: [b, a], [w2]: [b] })).summer.kids[0].ok, { [w1]: [a, b], [w2]: [b] }, 'in the order the week has them');
+  for (const odd of ['yes', 5, null, [a], { [w1]: a }]) deepEq((await save(odd)).summer.kids[0].ok, {}, 'nothing ticked: ' + JSON.stringify(odd));
+  deepEq((await save()).summer.kids[0].ok, {}, 'a plan sent with no ticks has an empty set');
+  // A co-parent sees the ticks and can change them.
+  await save({ [w2]: [b] });
+  const dana = person(ctx, 'Dana', 'Reyes', 'dana');
+  await dana.okay('GET', 'me');
+  await pat.okay('POST', 'coparent_invite', { email: dana.email });
+  await dana.okay('POST', 'coparent_accept', { keep: 'theirs' });
+  const theirs = (await dana.okay('GET', 'profile')).summer;
+  deepEq(theirs.kids[0].ok, { [w2]: [b] });
+  await dana.okay('POST', 'summer_save', { summer: { y: season, kids: [{ name: 'Thaddeus', w, ok: { [w1]: [a] } }] } });
+  deepEq((await pat.okay('GET', 'profile')).summer.kids[0].ok, { [w1]: [a] }, 'Dana’s tick is Pat’s too');
+  // Kept encrypted with the rest of the plan.
+  ok(ctx.site.sql(`SELECT json FROM summers WHERE user_id = ${pat.id}`)[0].json.startsWith('e1.'), 'sealed');
+});
+
 test('the days off: one listed program or "home" per closed day, and the days ticked as signed up', async (ctx) => {
   const pat = person(ctx);
   const { program } = pickupPair();

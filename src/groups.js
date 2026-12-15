@@ -91,12 +91,12 @@
       if (nav.pasEnds) { nav.pasEnds(); window.setTimeout(nav.pasEnds, 400); }
     };
     nav.pasMark(active);
-    // how many camp days wait on the to-do list, on its tab: yellow only while there are some
-    nav.pasTodo = function (n) {
-      var a = links.todo; if (!a) return;
+    // how many camp days and weeks wait on the to-do list, on its tab: yellow only while there are some
+    nav.pasTodo = function (left) {
+      var a = links.todo, n = left.n; if (!a) return;
       a.classList.toggle('tab-cta', n > 0);
       var old = a.querySelector('.tab-n'); if (old) a.removeChild(old);
-      if (n > 0) { var b = el('span', 'tab-n', String(n)); b.setAttribute('aria-label', n + (n === 1 ? ' camp day' : ' camp days') + ' to sign up for'); a.appendChild(b); }
+      if (n > 0) { var b = el('span', 'tab-n', String(n)); b.setAttribute('aria-label', todoWords(left) + ' to sign up for'); a.appendChild(b); }
     };
     return nav;
   }
@@ -711,7 +711,7 @@
         ['week', 'Build your kids’ week', 'After-school programs, day by day, for each child.', 'board/', ''],
         ['daysoff', 'Plan your days off', 'A camp for every day school is closed.', 'days-off/', '#plan', hasYearPage],
         ['profile', 'Update your profile', 'Your school, and your kids’ names, grades and ages. The lists start from these.', 'profile/', ''],
-        ['todo', 'Manage your to-do list', 'The camp days you’ve planned and haven’t signed up for yet.', 'to-do/', '', hasYearPage],
+        ['todo', 'Manage your to-do list', 'The camps you’ve planned and haven’t signed up for yet.', 'to-do/', '', hasYearPage],
         ['year', 'Build your year calendar', 'Every plan you make, together, month by month.', 'calendar/', '', hasYearPage],
         ['kids', 'Have your kids play', 'Kids’ Playground: pins to earn, a map of Philly to explore, a bulb to dress up, and picking favorites.', 'kids-playground/', '', !!host.getAttribute('data-kids')],
         ['summer', 'Plan your summer', 'Camps, week by week, for each child.', 'summer-schedule/', '#plan'],
@@ -732,12 +732,12 @@
       // how far each has got, from the plans kept in the profile (filled in again once they arrive)
       var paintOverview = function () {
         var p = lastP || {}, kidsN = (p.kids || me.kids || []).length, count = function (list, key) { var n = 0; (list || []).forEach(function (k) { Object.keys(k[key] || {}).forEach(function (d) { if (k[key][d]) n++; }); }); return n; };
-        var weeksN = (p.weeks || []).length, offN = count(p.daysoff && p.daysoff.kids, 'd'), sumN = count(p.summer && p.summer.kids, 'w'), left = lastP ? todoLeft(p.daysoff) : 0;
+        var weeksN = (p.weeks || []).length, offN = count(p.daysoff && p.daysoff.kids, 'd'), sumN = count(p.summer && p.summer.kids, 'w'), left = lastP ? todoLeft(p).n : 0;
         var st = {
           week: weeksN ? [1, weeksN === 1 ? '1 week kept' : weeksN + ' weeks kept'] : [0, 'Not started'],
           daysoff: offN ? [1, offN === 1 ? '1 day planned' : offN + ' days planned'] : [0, 'Not started'],
           profile: (p.school || me.school) && kidsN ? [1, 'Done'] : [0, kidsN ? 'Add your school' : 'Add your kids'],
-          todo: left ? [0, left === 1 ? '1 to sign up for' : left + ' to sign up for'] : offN ? [1, 'All signed up'] : [0, 'Nothing yet'],
+          todo: left ? [0, left === 1 ? '1 to sign up for' : left + ' to sign up for'] : offN || sumN ? [1, 'All signed up'] : [0, 'Nothing yet'],
           year: weeksN || offN || sumN ? [1, 'Has your plans'] : [0, 'Fills in as you plan'],
           summer: sumN ? [1, sumN === 1 ? '1 week planned' : sumN + ' weeks planned'] : [0, 'Not started']
         };
@@ -1663,9 +1663,9 @@
             var a = el('a', null, 'My kids’ calendar'); a.href = page('calendar/'); dd.appendChild(a);
             dd.appendChild(el('span', 'hint', ownN ? ownN + (ownN === 1 ? ' date' : ' dates') + ' of your own on this device' : 'No dates of your own on this device yet'));
           }, 'Open', page('calendar/'));
-          // the to-do list: camp days planned and not yet signed up for
-          var left = todoLeft(p.daysoff);
-          row('To do', left ? say(left + (left === 1 ? ' camp day' : ' camp days') + ' to sign up for') : say('Nothing waiting. A camp day you plan sits on the list until you tick it off.', true), 'Open', page('to-do/'));
+          // the to-do list: camp days and weeks planned and not yet signed up for
+          var left = todoLeft(p);
+          row('To do', left.n ? say(todoWords(left) + ' to sign up for') : say('Nothing waiting. A camp you plan sits on the list until you tick it off.', true), 'Open', page('to-do/'));
         }
         // emails and texts
         var bits = [follows.length ? 'Sign-up dates for the ' + (follows.length === 1 ? 'one thing' : follows.length + ' things') + ' you follow' : 'No date emails yet'];
@@ -1708,7 +1708,7 @@
           adoptSchool(p.school, schoolName(p.school)); adoptGrades(p.grades); adoptAges(p.ages);
           paintSchool(p.school); paintGrades(p.grades || []); paintAges(p.ages || []); paintWeeks(p.weeks || []); paintSummer(p.summer || null); paintDaysOff(p.daysoff || null);
           seedKids(p.kids, null);
-          if (strip.pasTodo) strip.pasTodo(todoLeft(p.daysoff));
+          if (strip.pasTodo) strip.pasTodo(todoLeft(p));
           lastP = p; paintCard(); paintOverview(); paintKidFavs();
           paintClosures(p.closures || []);
         });
@@ -3774,14 +3774,25 @@
     if (plan) { plan.save(); plan.redraw(); } else { try { window.localStorage.setItem('pas-rosters', JSON.stringify(r)); } catch (e) { /* no storage: the planners will seed it */ } }
     return true;
   }
-  // Camp days still to sign up for: the days-off plan's picks from today on that are a program (not a place) and not
-  // ticked. From the profile's plan when one is kept there, like the To do page, and otherwise from this device's.
+  // What is still to sign up for, as { days, weeks, n }: the days-off plan's picks from today on, and the summer's from
+  // this week on (a camp week counts until its Friday), that are a program or a camp (not a place) and not ticked. Each
+  // from the profile's plan when one is kept there, like the To do page, and otherwise from this device's.
   function todoLeft(p) {
-    var n0 = new Date(), today = n0.getFullYear() + '-' + ('0' + (n0.getMonth() + 1)).slice(-2) + '-' + ('0' + n0.getDate()).slice(-2), n = 0;
-    var count = function (picks, ticked) { Object.keys(picks || {}).forEach(function (day) { var v = picks[day]; if (day >= today && typeof v === 'string' && v && !/^(home|away|other)$/.test(v) && !ticked(day)) n++; }); };
-    if (p && p.kids) p.kids.forEach(function (k) { count(k.d, function (day) { return (k.ok || []).indexOf(day) > -1; }); });
-    else ((readRosters() || {}).kids || []).forEach(function (k) { count(k.off, function (day) { return !!(k.offOk && k.offOk[day]); }); });
-    return n;
+    var isoAt = function (back) { var d = new Date(); d.setDate(d.getDate() - back); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+    var today = isoAt(0), monday = isoAt(4), out = { days: 0, weeks: 0, n: 0 }, here = (readRosters() || {}).kids || [];
+    var real = function (v) { return typeof v === 'string' && !!v && !/^(home|away|other)$/.test(v); };
+    var offs = function (picks, ticked) { Object.keys(picks || {}).forEach(function (day) { if (day >= today && real(picks[day]) && !ticked(day)) out.days++; }); };
+    var sums = function (w, ok) { Object.keys(w || {}).forEach(function (d) { if (d >= monday) (w[d] || []).forEach(function (id) { if (real(id) && ((ok || {})[d] || []).indexOf(id) < 0) out.weeks++; }); }); };
+    if (p && p.daysoff) p.daysoff.kids.forEach(function (k) { offs(k.d, function (day) { return (k.ok || []).indexOf(day) > -1; }); });
+    else here.forEach(function (k) { offs(k.off, function (day) { return !!(k.offOk && k.offOk[day]); }); });
+    if (p && p.summer) p.summer.kids.forEach(function (k) { sums(k.w, k.ok); });
+    else here.forEach(function (k) { if (k.sum) sums(k.sum.w, k.sum.ok); });
+    out.n = out.days + out.weeks;
+    return out;
+  }
+  // "2 camp days and 1 camp week"
+  function todoWords(left) {
+    return [left.days ? left.days + (left.days === 1 ? ' camp day' : ' camp days') : '', left.weeks ? left.weeks + (left.weeks === 1 ? ' camp week' : ' camp weeks') : ''].filter(Boolean).join(' and ');
   }
   function daysOffLine(p) {
     var bits = (p.kids || []).map(function (k, i) { var n = Object.keys(k.d || {}).length; return (k.name || 'Child ' + (i + 1)) + ': ' + n + (n === 1 ? ' day' : ' days'); });
@@ -3949,14 +3960,15 @@
     box: sumBox, plan: summer, field: 'summer', flag: 'sumProf', next: 'summer', event: 'pas_summer', more: hasYear ? yearLink : null,
     n: { it: 'this summer', It: 'This summer', a: 'a summer', the: 'the summer', your: 'your summer', word: 'summer' },
     has: function () { return summer.rosters().kids.some(function (k) { return k.sum && k.sum.y === summer.year && Object.keys(k.sum.w || {}).length > 0; }); },
-    body: function () { return { y: summer.year, kids: summer.rosters().kids.map(function (k) { return { name: firstWord(k.name), w: (k.sum && k.sum.y === summer.year && k.sum.w) || {} }; }) }; },
+    // ok: the camp weeks ticked "signed up", only where the camp is on that week
+    body: function () { return { y: summer.year, kids: summer.rosters().kids.map(function (k) { var s = k.sum && k.sum.y === summer.year ? k.sum : {}, w = s.w || {}; return { name: firstWord(k.name), w: w, ok: summer.cleanOk(s.ok, w) }; }) }; },
     apply: function (sm) {
       matchKids(summer, sm, function (k, sk) {
         var w = {};
         summer.weeks.forEach(function (d) { var ids = ((sk.w && sk.w[d]) || []).filter(function (id) { return typeof id === 'string' && summer.camps[id]; }).slice(0, 6); if (ids.length) w[d] = ids; });
-        k.sum = { y: summer.year, w: w, age: (k.sum && k.sum.age) || '' };
+        k.sum = { y: summer.year, w: w, ok: summer.cleanOk(sk.ok, w), age: (k.sum && k.sum.age) || '' };
         if (k.sumWhat) Object.keys(k.sumWhat).forEach(function (d) { if (!(w[d] || []).some(function (id) { return /^(home|away|other)$/.test(id); })) delete k.sumWhat[d]; });   // words written in for a week that no longer has a plan of their own
-      }, function (k) { if (k.sum && k.sum.y === summer.year) k.sum.w = {}; });
+      }, function (k) { if (k.sum && k.sum.y === summer.year) { k.sum.w = {}; k.sum.ok = {}; } });
     },
     line: summerLine,
     // the ages given here go to the profile's ages (not which child), so the lists of classes and camps can start there
@@ -3968,7 +3980,7 @@
       call('ages_save', { ages: ages, add: 1 }).then(function (r) { if (r.ok) adoptAges(r.ages); });
     },
     empty: 'Add a camp to a week and your summer is kept in your profile, so it’s there on your other devices.',
-    gets: 'Your profile gets each child’s first name, their camps by week and their ages. Anything you write in for a week, the calendar’s title and photos stay on this device.'
+    gets: 'Your profile gets each child’s first name, their camps by week, which of those you’ve ticked as signed up, and their ages. Anything you write in for a week, the calendar’s title and photos stay on this device.'
   });
 
   var offBox = document.getElementById('off-profile');
@@ -4027,7 +4039,7 @@
 
   // =====================================================================================================
   // The To do page: filled in only for someone who is signed in. Like the calendar, it gets the profile and hands it to
-  // site.js, with the way to save a tick when the days-off plan is the one kept in the profile.
+  // site.js, with the way to save a tick for each plan that is kept in the profile.
   // =====================================================================================================
   var todoBox = document.getElementById('todo-page');
   if (todoBox && window.pasTodo && API && signedInHint()) {
@@ -4040,8 +4052,11 @@
       call('profile').then(function (p) {
         if (tWait) tWait.hidden = true;
         todoBox.hidden = false;
-        if (p.ok) tStrip.pasTodo(todoLeft(p.daysoff));
-        window.pasTodo.show(p.ok ? p : null, function (daysoff, then) { call('daysoff_save', { daysoff: daysoff }).then(then); });
+        if (p.ok) tStrip.pasTodo(todoLeft(p));
+        window.pasTodo.show(p.ok ? p : null, {
+          daysoff: function (daysoff, then) { call('daysoff_save', { daysoff: daysoff }).then(then); },
+          summer: function (sm, then) { call('summer_save', { summer: sm }).then(then); }
+        });
         if (!p.ok) todoBox.insertBefore(el('p', 'g-status bad', 'Couldn’t reach your profile just now, so this shows only what’s on this device. Reload to try again.'), todoBox.firstChild.nextSibling);
       });
     });

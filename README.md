@@ -86,7 +86,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [Weekend classes](docs/camps-and-weekends.md#weekend-classes)
 - [`docs/planners.md`](docs/planners.md)
   - [My kids' calendar](docs/planners.md#my-kids-calendar)
-  - [Signed up, or still to: ticks on the days-off plan and the to-do list](docs/planners.md#signed-up-or-still-to-ticks-on-the-days-off-plan-and-the-to-do-list)
+  - [Signed up, or still to: ticks on the days-off and summer plans, and the to-do list](docs/planners.md#signed-up-or-still-to-ticks-on-the-days-off-and-summer-plans-and-the-to-do-list)
   - [Days of the week, days off, and a saved school](docs/planners.md#days-of-the-week-days-off-and-a-saved-school)
   - [Rosters](docs/planners.md#rosters)
   - [The planners need an account](docs/planners.md#the-planners-need-an-account)
