@@ -412,5 +412,11 @@
     "how": "browser",
     "why": "A plain fetch got HTTP 403 on 2026-12-14; a browser reads the home page.",
     "seen": "2026-12-14"
+  },
+  {
+    "match": "abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+    "how": "browser",
+    "why": "A plain fetch got a Cloudflare “Just a moment” page on 2026-12-15, while a headless browser read the summer camp pages.",
+    "seen": "2026-12-15"
   }
 ]
