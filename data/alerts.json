@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3247,21 +3247,6 @@
       "text": "Summer 2027 is posted: 8 weeks from June 21, $450 a week.",
       "url": "https://phillyafterschool.org/summer-camps/greene-street-friends-summerfriends/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp"
-    },
-    {
-      "id": "off-gla-southwest-2026-12-14",
-      "kind": "dayoff",
-      "date": "2026-12-14",
-      "sendOn": "2026-11-29",
-      "schools": [
-        "gla-southwest"
-      ],
-      "programs": [],
-      "when": "Monday, December 14 to Friday, December 18",
-      "title": "No school at GLA Southwest: Intersession 1, school closed",
-      "text": "From GLA Southwest’s own calendar. No listed program has posted a camp for it yet.",
-      "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See GLA Southwest’s week"
     },
     {
       "id": "campreg-lavner-tech-camp-upenn-2026-12-15",
