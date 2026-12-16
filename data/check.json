@@ -8983,15 +8983,28 @@
       "says": "Dates: Sign-ups are open! The winter session runs January 3rd to March 14th; the spring session runs March 21st to June 6th (closed on Easter Sunday & Mother's Day) Cost: $600 Days and hours: Sundays 10am to 12pm for kids age 6-10; Sundays 2pm to 4pm for t(w)eens age 11 and up Other: Register on our website!",
       "daysAgo": 6,
       "stale": false
+    },
+    {
+      "program": "made-institute-sunday-sewing",
+      "name": "MADE Institute: Sunday Sewing",
+      "on": "2026-12-15",
+      "by": "program manager",
+      "how": "from its listing tools",
+      "fields": [
+        "grades"
+      ],
+      "says": "Grades: 2 to 8.",
+      "daysAgo": 1,
+      "stale": false
     }
   ],
   "asks": [],
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 65,
-      "showingNextSummer": 27,
-      "needingABrowser": 31,
+      "camps": 67,
+      "showingNextSummer": 28,
+      "needingABrowser": 33,
       "needingAPerson": 1,
       "notReadYet": 25
     },
@@ -9047,16 +9060,6 @@
         "url": "https://www.sawubonacreativityproject.org/campinformationandschedules",
         "how": "browser",
         "look": "The page lists each summer week by its theme and dates. Price, hours and ages for summer are on the page each week links to.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
-      },
-      {
-        "camp": "zoomdance-camp",
-        "name": "ZoomDance camp",
-        "season": 2026,
-        "checked": "2026-12-10",
-        "url": "https://zoomdance.com/camps/",
-        "how": "browser",
-        "look": "Dates, ages, hours and location are at the top. Pricing is under the “Sliding Scale Pricing” heading, whose text is in the page for a headless browser.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
@@ -9331,6 +9334,17 @@
         "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. The 2027 handbook and prices were not posted yet."
       },
       {
+        "camp": "abington-art-center-camps",
+        "name": "Abington Art Center summer camps",
+        "season": 2026,
+        "checked": "2026-12-15",
+        "url": "https://abingtonartcenter.org/studio-school/camps/",
+        "how": "browser",
+        "look": "The Camps page gives the season’s dates under “Summer Camp”, the age groups under “Important Information”, and the noon and 4 pm pick-up times in the Camp Checklist.",
+        "notes": "Read with a plain fetch and a headless browser on 2026-12-15; read it in a browser, as the footer naming Abington Art Center is drawn by script. Prices are only on the registration site (canvas.abingtonartcenter.org), which showed a Vercel bot check that day.",
+        "signup": "For 2026, camp details came out the first week of February and registration opened February 10, 2026. The page doesn’t give next summer’s dates yet."
+      },
+      {
         "camp": "college-settlement-day-camp",
         "name": "Day Camp at the Summer Camps at College Settlement",
         "season": 2026,
@@ -9392,6 +9406,16 @@
         "look": "The summer camps page links to a page per camp (Imagination Camp, Theater Camp). Each has a “Dates” block and a “Tuition and Fees” section.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work.",
         "signup": "For 2026, dates came out January 15 and sign-ups opened January 27 for returning families and February 1 for new ones."
+      },
+      {
+        "camp": "zoomdance-camp",
+        "name": "ZoomDance camp",
+        "season": 2026,
+        "checked": "2026-12-15",
+        "url": "https://zoomdance.com/camps/",
+        "how": "browser",
+        "look": "Dates, ages, hours and location are at the top. Pricing is under the “Sliding Scale Pricing” heading, whose text is in the page for a headless browser.",
+        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
         "camp": "camp-tps",
@@ -9678,6 +9702,16 @@
         "look": "The location page lists the 2027 dates, hours, add-on prices and each camp’s weekly price under “Sign Up For Weekly Camps!”.",
         "notes": "Read in a browser on 2026-12-01; the prices are next to each camp name in the weekly list.",
         "signup": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that."
+      },
+      {
+        "camp": "penn-state-abington-summer-camps",
+        "name": "Kids and Teen College Summer Camps at Penn State Abington",
+        "season": 2027,
+        "checked": "2026-12-15",
+        "url": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+        "how": "browser",
+        "look": "“Summer Schedule 2027” lists each week’s days and the camp for each age group. Hours (most camps 9 am to 4 pm) and before and after care (none) are under “Program Hours” and “Program Pick-Up and Drop-Off” on General Summer Camp Information; the multi-week discount is on its own page.",
+        "notes": "A plain fetch got a Cloudflare “Just a moment” page on 2026-12-15; a headless browser read it. The answers on General Summer Camp Information sit in closed accordions, so a browser’s visible text leaves them out: hours are not listed here until they can be quoted from visible text."
       }
     ],
     "todo": [

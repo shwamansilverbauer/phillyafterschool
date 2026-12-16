@@ -1709,8 +1709,8 @@
       "weeks": "June 29 to August 21, 2026",
       "hours": "9 am to 3 pm",
       "extended": "Early drop-off from 8:30 am, $7 a day. After care to 5 pm, $20 a day.",
-      "cost": "Sliding scale from $200 to $650 a week; the camp’s own cost is $450",
-      "aid": "Sliding-scale tiers from $200 to $650 a week, in place of the old scholarship program.",
+      "cost": "Sliding scale from $300 to $650 a week; the camp’s own cost is $450",
+      "aid": "Sliding-scale tiers from $300 to $650 a week, in place of the old scholarship program.",
       "address": "1415 S 9th St (at The Dandelion Project)",
       "neighborhoods": [
         "Passyunk Square"
@@ -1724,7 +1724,7 @@
           "url": "https://zoomdance.com/camps/"
         }
       ],
-      "checked": "2026-12-10",
+      "checked": "2026-12-15",
       "check": {
         "url": "https://zoomdance.com/camps/",
         "how": "browser",
@@ -2950,6 +2950,88 @@
         "how": "fetch",
         "look": "“Dates & Rates” lists the weeks and Extended Day. The Adventurers page gives its fee and hours; the Day Camp page’s groups are in tabs.",
         "notes": "Read in a browser and with a plain fetch on 2026-12-14. Day camp prices for grades 1 to 9 aren’t on the pages; they may be in the ACTIVE registration."
+      }
+    },
+    {
+      "id": "abington-art-center-camps",
+      "name": "Abington Art Center summer camps",
+      "what": "Weekly half-day art camps at Abington Art Center in Jenkintown: general visual arts, jewelry, ceramics, comics and illustration, printmaking, painting and theater, with morning and afternoon camps by age.",
+      "types": [
+        "art",
+        "theater"
+      ],
+      "ages": "Ages 4 to 16: morning camps for ages 4–6, 7–9 and 9–12; afternoon camps for ages 7–9, 9–12 and 13–16",
+      "ageMin": 4,
+      "ageMax": 16,
+      "season": 2026,
+      "weeks": "June 22 to August 28, 2026, booked by the week; some ceramics camps run two weeks",
+      "hours": "Half days: morning camps end at noon and afternoon camps at 4 pm. Campers in both can bring a packed lunch and eat between camps.",
+      "price": "paid",
+      "address": "515 Meetinghouse Rd, Jenkintown, PA 19046",
+      "town": "Jenkintown, PA",
+      "website": "https://abingtonartcenter.org/studio-school/camps/",
+      "registerUrl": "https://canvas.abingtonartcenter.org/classes?semester=Camp26",
+      "signup": "For 2026, camp details came out the first week of February and registration opened February 10, 2026. The page doesn’t give next summer’s dates yet.",
+      "note": "The camp page still describes summer 2026 and gives no prices; the camps and their prices are on its separate registration site. The 2026 camp scholarship application is closed.",
+      "vouch": {
+        "kind": "nonprofit",
+        "ein": "231633530"
+      },
+      "sources": [
+        {
+          "label": "Abington Art Center: Camps",
+          "url": "https://abingtonartcenter.org/studio-school/camps/"
+        }
+      ],
+      "checked": "2026-12-15",
+      "check": {
+        "url": "https://abingtonartcenter.org/studio-school/camps/",
+        "how": "browser",
+        "look": "The Camps page gives the season’s dates under “Summer Camp”, the age groups under “Important Information”, and the noon and 4 pm pick-up times in the Camp Checklist.",
+        "notes": "Read with a plain fetch and a headless browser on 2026-12-15; read it in a browser, as the footer naming Abington Art Center is drawn by script. Prices are only on the registration site (canvas.abingtonartcenter.org), which showed a Vercel bot check that day."
+      }
+    },
+    {
+      "id": "penn-state-abington-summer-camps",
+      "name": "Kids and Teen College Summer Camps at Penn State Abington",
+      "what": "Themed four-day camps on Penn State Abington’s campus, a different topic each week for each age group (animals, detectives, art, Broadway, podcasting, Spanish and more), with lunch included.",
+      "types": [
+        "academics",
+        "stem",
+        "art"
+      ],
+      "ages": "Ages 5 to 17, in groups for ages 5–7, 8–11, 12–14 and 15–17",
+      "ageMin": 5,
+      "ageMax": 17,
+      "season": 2027,
+      "weeks": "June 28 to August 12, 2027, in seven four-day weeks, Monday to Thursday (week 2, July 6 to 9, runs Tuesday to Friday)",
+      "cost": "Lunch is included in the camp fees. Two or more weeks get a discount, from $30 off for two weeks to $140 off for six.",
+      "price": "paid",
+      "address": "1600 Woodland Rd, Abington, PA 19001",
+      "town": "Abington, PA",
+      "phone": "215-881-7400",
+      "website": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+      "note": "Some weeks have no camp for every age group, and a few camps (SAT Prep, Forensic Institute) are for teens only. Run by Penn State.",
+      "vouch": {
+        "kind": "nonprofit",
+        "ein": "246000376"
+      },
+      "sources": [
+        {
+          "label": "Penn State Abington: Kids and Teen College Summer Camps",
+          "url": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps"
+        },
+        {
+          "label": "Penn State Abington: Summer Camps Multi-Week Discount",
+          "url": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps/discount"
+        }
+      ],
+      "checked": "2026-12-15",
+      "check": {
+        "url": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+        "how": "browser",
+        "look": "“Summer Schedule 2027” lists each week’s days and the camp for each age group. Hours (most camps 9 am to 4 pm) and before and after care (none) are under “Program Hours” and “Program Pick-Up and Drop-Off” on General Summer Camp Information; the multi-week discount is on its own page.",
+        "notes": "A plain fetch got a Cloudflare “Just a moment” page on 2026-12-15; a headless browser read it. The answers on General Summer Camp Information sit in closed accordions, so a browser’s visible text leaves them out: hours are not listed here until they can be quoted from visible text."
       }
     }
   ],
