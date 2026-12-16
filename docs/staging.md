@@ -176,9 +176,13 @@ went up. Nothing is pushed to a phone: a staging build that fails changes nothin
    `staging-live` branch into its `public_html`, with automatic deployment on, as the live site does with `live`. (Hostinger
    deploys only into an empty folder: delete the default page a new website starts with first.)
 2. **The password file**, next to staging's public folder, never inside it. The simplest way: in hPanel, Advanced >
-   Password Protect Directories, protect staging's `public_html` with a name and password. hPanel makes the password
-   file and writes its own lines into `public_html/.htaccess`: open that `.htaccess` in the File Manager and copy the
-   path after `AuthUserFile`. (The next deploy replaces that `.htaccess` with the build's, which uses the same file.)
+   Password Protect Directories, protect staging's `public_html` with a name and password. hPanel makes the file
+   **inside** `public_html` (`public_html/.htpasswd`), so move it up one folder in the File Manager (turn on hidden
+   files to see it), into `staging.phillyafterschool.org/` beside `public_html`. Left inside, it goes the first time
+   `public_html` is emptied for the Git deploy, and staging then refuses every name and password (Dec 15, 2026). Its
+   path is then `/home/<account>/domains/staging.phillyafterschool.org/.htpasswd`, with the account folder (`u…`) from
+   the `AuthUserFile` line hPanel wrote into `public_html/.htaccess`. hPanel's lines in that `.htaccess` go with the
+   next deploy, which brings the build's own; if a deploy fails on them, delete that `.htaccess` and redeploy.
 3. **The Actions variable.** On GitHub: Settings > Secrets and variables > Actions > Variables > New repository
    variable, named `STAGING_PASSWORD_FILE`, with that full path. It is a variable, not a secret: it says where the file
    is, not what is in it, and the built `.htaccess` on `staging-live` names it anyway. Until it is set, staging turns
