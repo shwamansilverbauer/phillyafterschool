@@ -126,6 +126,16 @@ in. What it costs: the Claude plan's usage for up to nine short sessions a day, 
 and end within a minute; GitHub Actions, nothing more than before. To stop the review alone, set `"review": false`
 under `code` in `scripts/gate.config.json` (a pull request, which waits for Josh) and pause the task.
 
+**Staging** (step S2; "Putting staging up" in `docs/staging.md`). After each publish, `.github/workflows/staging.yml`
+builds the same commit as the staging copy, runs the staging tests and puts it on the `staging-live` branch, which
+staging's own website on the host deploys. It is started by the publish's last step and runs on its own, so it never
+holds up or stops a publish. A failed one leaves staging as it was: the run is red in the Actions tab, the admin home's
+staging line is red with a link to why, and the morning summary says so. Nothing goes to a phone. Staging holds nothing
+real: its own database, made from four test accounts; no Postmark, push, ops or backup key; a GitHub key that can only
+read; and Stripe's sandbox only. It costs nothing on GitHub while the repository is public (a few minutes of Actions a
+publish), and one more website on the Hostinger plan. To stop it, take the last step out of `publish.yml` (a pull
+request, which waits for Josh); `staging-live` and the subdomain can sit unused.
+
 **The closings watch** (step P8; `docs/closures.md`). While either closings switch is on, the site reads the District's
 news feed every ten minutes from 4:30 am to 10:30 pm (it rides the ten-minute `push_run` the mailbox script makes, so
 it stops if that script stops). It notifies the owners once when the District's site answers in a shape it can't read

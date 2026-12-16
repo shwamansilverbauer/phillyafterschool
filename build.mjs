@@ -31,6 +31,9 @@ if (STAGING) {
 const STAGING_PASSWORD_FILE = STAGING ? (process.env.STAGING_PASSWORD_FILE || '') : '';
 if (STAGING_PASSWORD_FILE && !/^\/[A-Za-z0-9._\/-]*[A-Za-z0-9._-]$/.test(STAGING_PASSWORD_FILE)) { console.error('\nSTAGING_PASSWORD_FILE must be the full path of the password file on the host (letters, numbers, dots, dashes and slashes), such as /home/you/domains/staging.example.org/.htpasswd\n'); process.exit(1); }
 if (STAGING && !STAGING_PASSWORD_FILE) console.log('Note: STAGING_PASSWORD_FILE isn\'t set, so this staging copy\'s .htaccess turns everyone away (docs/staging.md).');
+// Staging's own address (step S2), from site.config.staging.json in every build: the admin home links to it beside its
+// line on how staging's last build went. Empty when the file gives no https address of its own.
+const STAGING_URL = (() => { try { const u = String(readJson('site.config.staging.json').siteUrl || '').replace(/\/+$/, ''); return /^https:\/\/[a-z0-9.-]+$/.test(u) ? u : ''; } catch { return ''; } })();
 // ---------- switches: the features Josh turns on and off from /edit/switches/ ----------
 // data/switches.json holds them, and the page changes it by one commit to main (the site then publishes again). Each
 // key is laid over "groups" in site.config.json, so the code that reads cfg.groups reads the switch; a key that isn't
@@ -3051,7 +3054,9 @@ function supportPage() {
   const give = cfg.supportUrl
     ? `<p class="actions"><a class="btn primary big" data-track="support" href="${esc(cfg.supportUrl)}" target="_blank" rel="noopener">${esc(cfg.supportLabel || 'Chip in')}</a>${cfg.supportMonthlyUrl ? `<a class="btn big" data-track="support" data-support="monthly" href="${esc(cfg.supportMonthlyUrl)}" target="_blank" rel="noopener">${esc(cfg.supportMonthlyLabel || 'Chip in monthly')}</a>` : ''}</p>
   <p class="hint">${T(`Any amount. It opens a Stripe checkout page, which takes cards, Apple Pay and Google Pay, and sends you a receipt.`)}</p>`
-    : `<div class="panel"><h3>${T(`The link for chipping in is being set up`)}</h3><p>${T(`Check back soon.`)}</p></div>`;
+    : STAGING   // a staging copy with no sandbox link for chipping in (site.config.staging.json; docs/staging.md)
+      ? `<div class="panel staging-nopay"><h3>Payments can’t be tried on staging</h3><p>Chipping in needs a Payment Link from Stripe’s sandbox in site.config.staging.json, and there isn’t one yet. On the live site this is where the buttons are.</p></div>`
+      : `<div class="panel"><h3>${T(`The link for chipping in is being set up`)}</h3><p>${T(`Check back soon.`)}</p></div>`;
   const hero = `    <h1>${T(`Help the site keep going`)}</h1>
     <p class="lede">${T(`{site} is free for families, and it will stay that way. It isn’t free to run. If it saved you an evening of open tabs, you can chip in toward what it costs to keep it going and growing.`, { site: cfg.siteName })}</p>`;
   const body = `<div class="prose">
@@ -4785,7 +4790,7 @@ ${gets.map(([k, h, p], i) => `      <div class="pm-get"><span class="pm-get-ic" 
     ${plans(true)}
     <p class="hint" id="premium-terms">${T(`Premium renews each month or each year until you cancel. To cancel, email {email}: it stays on until the end of the time you’ve paid for, and that time isn’t refunded.`, { email: cfg.contactEmail || '' })}${cfg.termsLive === true ? ` <a href="${link('terms/', D)}#premium">${T(`The full terms for premium.`)}</a>` : ''}</p>
     <noscript><p class="ask">${T(`Signing up needs JavaScript turned on.`)}</p></noscript>
-    <div class="g-page" id="premium-signup" data-clarity-mask="true" data-month="${P.month}" data-year="${P.year}"${PM_PAY ? ` data-pay-month="${esc(PM_PAY.month)}" data-pay-year="${esc(PM_PAY.year)}"` : ''}></div>
+    <div class="g-page" id="premium-signup" data-clarity-mask="true" data-month="${P.month}" data-year="${P.year}"${PM_PAY ? ` data-pay-month="${esc(PM_PAY.month)}" data-pay-year="${esc(PM_PAY.year)}"` : STAGING ? ' data-nopay="staging"' : ''}></div>
   </section>
 </div>`;
   return layout({ title: 'Premium listings for programs and camps', description: `Add photos, your own words, offers and fuller numbers to your ${cfg.siteName} listing.`, pathName: 'premium/', depth: D, current: null, hero, body, noindex: !PM_LISTED, scripts: groupsScript(D) });
@@ -6943,7 +6948,7 @@ const SW_FILE = 'data/switches.json';
 const SW_ABOUT = '${about.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}';`;
 };
 const editSwitchesPhp = () => editAutopilotPage('src/server/edit-switches.php', { title: 'Switches', description: 'Turn the site’s features on and off.', pathName: 'edit/switches/', extra: switchesConfig(), need: [] });
-const editHomePhp = () => editAutopilotPage('src/server/edit-home.php', { title: 'Admin home', description: 'Every page the owner keeps the site with, and what’s waiting.', pathName: 'edit/home/', extra: switchesConfig() });
+const editHomePhp = () => editAutopilotPage('src/server/edit-home.php', { title: 'Admin home', description: 'Every page the owner keeps the site with, and what’s waiting.', pathName: 'edit/home/', extra: switchesConfig() + `\n$STAGING_URL = ${JSON.stringify(STAGING_URL)};` });
 // People (step A1): everyone on the team and what each can do, for owners. The permissions in plain words, and the
 // presets, from TEAM_PERMS and TEAM_PRESETS at the top of the edit pages' section.
 const editPeoplePhp = () => {

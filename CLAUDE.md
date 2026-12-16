@@ -73,7 +73,7 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | `scripts/queue-work.mjs` | What the queue run has left to work, from a clone of the ops repository |
 | `scripts/review-work.mjs` | What the review run has left to read (step W2), from a clone of the ops repository |
 | `docs/runs/` | The six scheduled tasks' prompts (queue, camps, schools, weekly, monthly, and the review run that reads code pull requests), schedules, models and connectors. The Claude app holds the live copy; change the file by pull request, then paste |
-| `.github/workflows/` | `publish.yml` (build, test, publish to `live`), `test.yml` (every pull request), `autopilot.yml` (the gate on run and code pull requests, and the hourly merge), `gate-kick.yml` (starts the gate for each pull request from this repository), `alerts.yml`, `monitor.yml`, `precheck.yml` |
+| `.github/workflows/` | `publish.yml` (build, test, publish to `live`, then start `staging.yml`: the staging copy to `staging-live`, by `scripts/staging-copy.mjs`), `test.yml` (every pull request), `autopilot.yml` (the gate on run and code pull requests, and the hourly merge), `gate-kick.yml` (starts the gate for each pull request from this repository), `alerts.yml`, `monitor.yml`, `precheck.yml` |
 
 **How a change goes live.** A merge to `main` runs `publish.yml`: build, tests, then the finished files go to the
 `live` branch, which the host deploys. A failed build or test stops it and the live site stays as it was. Who merges

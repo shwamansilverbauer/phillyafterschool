@@ -4222,6 +4222,14 @@ function publish_watch(bool $force = false): array {
   }
   return array('state' => 'none');
 }
+// Staging's last build (step S2; docs/staging.md), looked at on the ten-minute job so the morning summary can say when
+// one failed: ap_staging() keeps it in meta, reading GitHub at most every five minutes, and the admin home reads the
+// same. Nothing goes to a phone: a staging build that fails changes nothing on the live site.
+function staging_watch(bool $force = false): array {
+  if (!ap_github_ready()) return array('state' => 'off');
+  $s = ap_staging(ap_ctx(), $force);
+  return array('state' => $s === null ? 'none' : ($s['conclusion'] === '' ? 'building' : (string) $s['conclusion']));
+}
 // Code pull requests the gate held (step W1): one notification to the owners for each, the first time the hourly job
 // sees it held, from the copy the pages keep (it looks at GitHub at most every five minutes). Gives how many were told.
 function code_watch(): array {
@@ -4451,6 +4459,8 @@ function owner_summary(string $today, string $clock, bool $force = false): array
   }
   $pub = json_decode(meta_get('publish_last'), true);
   if (is_array($pub) && isset($pub['conclusion'])) $lines[] = array($pub['conclusion'] === 'success' ? t(__T("The last publish went through, {when}."), $v + array('when' => sum_when(ap_time($pub['at'])))) : t(__T("The last publish failed, {when}: the live site didn’t change."), $v + array('when' => sum_when(ap_time($pub['at'])))), $pub['conclusion'] === 'success' ? '' : (string) $pub['url']);
+  $stg = $gh ? ap_staging($ctx, true) : null;   // step S2: staging's last build, said only when it failed
+  if (is_array($stg) && $stg['conclusion'] !== '' && $stg['conclusion'] !== 'success') $lines[] = array(t(__T("Staging’s last build failed, {when}: staging still shows the copy before it, and the live site didn’t change."), $v + array('when' => sum_when(ap_time($stg['at'])))), (string) $stg['url']);
   if ($sync['state'] === 'failed') $lines[] = array(t(__T("GitHub couldn’t be read for this summary ({why}), so the pull requests above may be out of date."), $v + array('why' => isset($sync['why']) ? (string) $sync['why'] : '')), '');
   $off = offsite_state();
   if ($off['on']) $lines[] = array($off['ok'] ? t(__T("The copy of the accounts database off the host: {day}, checked."), $v + array('day' => (string) $off['day'])) : t(__T("The copy of the accounts database off the host is failing ({why})."), $v + array('why' => (string) $off['why'])), '');
@@ -5312,6 +5322,7 @@ switch ($method . ' ' . $action) {
       'publish' => $test && empty($in['watch_go']) ? array('state' => 'test') : publish_watch($test),
       'code' => $test && empty($in['code_go']) ? array('state' => 'test') : code_watch(),   // step W1
       'review' => $test && empty($in['review_go']) ? array('state' => 'test') : code_review_run($test && !empty($in['review_force'])),   // step W2
+      'staging' => $test && empty($in['staging_go']) ? array('state' => 'test') : staging_watch($test),   // step S2
       'closures' => $test && empty($in['closures_go']) ? array('state' => 'test') : closures_watch(),   // step P8
       'offsite' => offsite_run($test && !empty($in['offsite_force'])));
     if (!$dry && !$open) out(array('ok' => true, 'ran' => false, 'why' => 'outside the morning', 'told' => $told) + $off);

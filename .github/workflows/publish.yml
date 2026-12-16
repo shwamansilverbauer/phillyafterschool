@@ -1,5 +1,6 @@
 # Builds the site whenever main changes, and once a night, and publishes the finished files to the "live" branch.
-# The web host deploys the "live" branch, so merging a change to main is all it takes to update the site.
+# The web host deploys the "live" branch, so merging a change to main is all it takes to update the site. Its last step
+# starts the staging copy of the same commit (staging.yml), which runs on its own and stops nothing here.
 name: Build and publish
 
 on:
@@ -11,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # only to start the staging copy (staging.yml) at the end
 
 concurrency:
   group: publish
@@ -105,3 +107,12 @@ jobs:
           git add docs/code-map.md
           git commit --quiet -m "Code map: line numbers as of ${GITHUB_SHA::7}"
           git push --quiet origin HEAD:main || echo "The code map could not be pushed to main (main moved on, or a rule on main refused it). The next publish tries again."
+
+      # The staging copy (step S2; docs/staging.md): the same commit, built again with every switch on, goes onto the
+      # staging-live branch by .github/workflows/staging.yml. It is started here, after the publish, and runs on its
+      # own, so it never holds up or stops a publish, and a failure there changes nothing on the live site. Never fails
+      # this job: the next publish (the nightly one at the latest) starts it again.
+      - name: Start the staging copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run staging.yml --repo "$GITHUB_REPOSITORY" --ref main -f sha="$GITHUB_SHA" || echo "The staging copy could not be started this time. The next publish starts it again."
