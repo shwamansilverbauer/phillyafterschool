@@ -3189,6 +3189,14 @@
     {
       "id": "germantown-academy-summer-camps",
       "name": "Germantown Academy Summer Camps"
+    },
+    {
+      "id": "abington-art-center-camps",
+      "name": "Abington Art Center summer camps"
+    },
+    {
+      "id": "penn-state-abington-summer-camps",
+      "name": "Kids and Teen College Summer Camps at Penn State Abington"
     }
   ],
   "added": {
