@@ -1,0 +1,486 @@
+{
+  "run": "camps-2026-12-15-held",
+  "items": [
+    {
+      "item": "camp:zoomdance-camp",
+      "kind": "update",
+      "listing": "c:zoomdance-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "cost",
+          "old": "Sliding scale from $200 to $650 a week; the camp’s own cost is $450",
+          "new": "Sliding scale from $300 to $650 a week; the camp’s own cost is $450",
+          "source": "https://zoomdance.com/camps/",
+          "quote": "Sliding Scale Pricing $300-650 Base Price: $450",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": "Sliding-scale tiers from $200 to $650 a week, in place of the old scholarship program.",
+          "new": "Sliding-scale tiers from $300 to $650 a week, in place of the old scholarship program.",
+          "source": "https://zoomdance.com/camps/",
+          "quote": "Sliding Scale Pricing $300-650 Base Price: $450",
+          "read": "2026-12-15",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:abington-art-center-camps",
+      "kind": "new-listing",
+      "listing": "c:abington-art-center-camps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Abington Art Center summer camps",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "Each summer we welcome area youth from age 4 to 16 for summer camp classes!",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Weekly half-day art camps at Abington Art Center in Jenkintown: general visual arts, jewelry, ceramics, comics and illustration, printmaking, painting and theater, with morning and afternoon camps by age.",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "This summer we will offer general visual arts camps, jewelry, ceramics, comics & Illustration, printmaking, painting and theater.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "art",
+            "theater"
+          ],
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "This summer we will offer general visual arts camps, jewelry, ceramics, comics & Illustration, printmaking, painting and theater.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 4 to 16: morning camps for ages 4–6, 7–9 and 9–12; afternoon camps for ages 7–9, 9–12 and 13–16",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "This summer we will offer morning camps for ages 4-6, 7-9 and 9-12 as well as afternoon camps for ages 7-9, 9-12 and 13-16.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 4,
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "This summer we will offer morning camps for ages 4-6, 7-9 and 9-12 as well as afternoon camps for ages 7-9, 9-12 and 13-16.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 16,
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "This summer we will offer morning camps for ages 4-6, 7-9 and 9-12 as well as afternoon camps for ages 7-9, 9-12 and 13-16.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "Summer Camp 2026 June 22nd through August 28th, 2026",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 22 to August 28, 2026, booked by the week; some ceramics camps run two weeks",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "Summer Camp 2026 June 22nd through August 28th, 2026",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 22 to August 28, 2026, booked by the week; some ceramics camps run two weeks",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "Camps are booked weekly with some Ceramics Camps running for 2 weeks!",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Half days: morning camps end at noon and afternoon camps at 4 pm. Campers in both can bring a packed lunch and eat between camps.",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "Camp pick-up for our 4-12 year olds is in their assigned studio at noon or 4pm sharp.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Half days: morning camps end at noon and afternoon camps at 4 pm. Campers in both can bring a packed lunch and eat between camps.",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "Campers enrolled in morning and afternoon camps may bring a packed lunch and a towel or mat to eat a supervised lunch between camps.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "Registrations for AAC camps are accepted with full payment only.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "515 Meetinghouse Rd, Jenkintown, PA 19046",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "515 Meetinghouse Road Jenkintown, PA 19046",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Jenkintown, PA",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "515 Meetinghouse Road Jenkintown, PA 19046",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://abingtonartcenter.org/studio-school/camps/",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://canvas.abingtonartcenter.org/classes?semester=Camp26",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "For 2026, camp details came out the first week of February and registration opened February 10, 2026. The page doesn’t give next summer’s dates yet.",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "Information for our Summer 2026 Camp Season will be available the first week of February, with Registration opening on February 10, 2026.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page still describes summer 2026 and gives no prices; the camps and their prices are on its separate registration site. The 2026 camp scholarship application is closed.",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "Our 2026 Camp Scholarship application is now closed.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231633530",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://abingtonartcenter.org/studio-school/camps/].label",
+          "old": null,
+          "new": "Abington Art Center: Camps",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://abingtonartcenter.org/studio-school/camps/].url",
+          "old": null,
+          "new": "https://abingtonartcenter.org/studio-school/camps/",
+          "source": "https://abingtonartcenter.org/studio-school/camps/",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:penn-state-abington-summer-camps",
+      "kind": "new-listing",
+      "listing": "c:penn-state-abington-summer-camps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Kids and Teen College Summer Camps at Penn State Abington",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Kids and Teen College Summer Camps",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Themed four-day camps on Penn State Abington’s campus, a different topic each week for each age group (animals, detectives, art, Broadway, podcasting, Spanish and more), with lunch included.",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Summer Schedule 2027 Week 1 Monday-Thursday June 28-July 1 Ages 5-7 Ages 8-11 Ages 12-14 Ages 12-17 Ages 15-17 Animal Camp Jr. Detective Tech Crafters Sport Camp",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Themed four-day camps on Penn State Abington’s campus, a different topic each week for each age group (animals, detectives, art, Broadway, podcasting, Spanish and more), with lunch included.",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Free Lunch Included: No daily packing, no added cost—it’s included in the camp fees.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "academics",
+            "stem",
+            "art"
+          ],
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Summer Schedule 2027 Week 1 Monday-Thursday June 28-July 1 Ages 5-7 Ages 8-11 Ages 12-14 Ages 12-17 Ages 15-17 Animal Camp Jr. Detective Tech Crafters Sport Camp",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 5 to 17, in groups for ages 5–7, 8–11, 12–14 and 15–17",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Summer Schedule 2027 Week 1 Monday-Thursday June 28-July 1 Ages 5-7 Ages 8-11 Ages 12-14 Ages 12-17 Ages 15-17 Animal Camp Jr. Detective Tech Crafters Sport Camp",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 5,
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Summer Schedule 2027 Week 1 Monday-Thursday June 28-July 1 Ages 5-7 Ages 8-11 Ages 12-14 Ages 12-17 Ages 15-17 Animal Camp Jr. Detective Tech Crafters Sport Camp",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 17,
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Summer Schedule 2027 Week 1 Monday-Thursday June 28-July 1 Ages 5-7 Ages 8-11 Ages 12-14 Ages 12-17 Ages 15-17 Animal Camp Jr. Detective Tech Crafters Sport Camp",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Summer Schedule 2027 Week 1 Monday-Thursday June 28-July 1 Ages 5-7 Ages 8-11 Ages 12-14 Ages 12-17 Ages 15-17 Animal Camp Jr. Detective Tech Crafters Sport Camp",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 28 to August 12, 2027, in seven four-day weeks, Monday to Thursday (week 2, July 6 to 9, runs Tuesday to Friday)",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Summer Schedule 2027 Week 1 Monday-Thursday June 28-July 1 Ages 5-7 Ages 8-11 Ages 12-14 Ages 12-17 Ages 15-17 Animal Camp Jr. Detective Tech Crafters Sport Camp",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 28 to August 12, 2027, in seven four-day weeks, Monday to Thursday (week 2, July 6 to 9, runs Tuesday to Friday)",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Week 2 Tuesday-Friday July 6-9",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 28 to August 12, 2027, in seven four-day weeks, Monday to Thursday (week 2, July 6 to 9, runs Tuesday to Friday)",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Week 7 Monday-Thursday August 9-12",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Lunch is included in the camp fees. Two or more weeks get a discount, from $30 off for two weeks to $140 off for six.",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Free Lunch Included: No daily packing, no added cost—it’s included in the camp fees.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Lunch is included in the camp fees. Two or more weeks get a discount, from $30 off for two weeks to $140 off for six.",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps/discount",
+          "quote": "2 weeks -$30 3 weeks -$50 4 weeks -$70 5 weeks -$110 6 weeks -$140",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Free Lunch Included: No daily packing, no added cost—it’s included in the camp fees.",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1600 Woodland Rd, Abington, PA 19001",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "1600 Woodland Road, Abington, Pennsylvania 19001",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Abington, PA",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "1600 Woodland Road, Abington, Pennsylvania 19001",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-881-7400",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps/summer-camp-registration-procedures",
+          "quote": "If you have any questions about the summer programs, please contact the Office of Continuing Education at 215-881-7400",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Some weeks have no camp for every age group, and a few camps (SAT Prep, Forensic Institute) are for teens only. Run by Penn State.",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Fiesta Spanish Camp Broadway Camp SAT Prep",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Some weeks have no camp for every age group, and a few camps (SAT Prep, Forensic Institute) are for teens only. Run by Penn State.",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "Bugs & Butterflies Kids Behind The Mic Emergency Services Forensic Institute",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "246000376",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps].label",
+          "old": null,
+          "new": "Penn State Abington: Kids and Teen College Summer Camps",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps].url",
+          "old": null,
+          "new": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps/discount].label",
+          "old": null,
+          "new": "Penn State Abington: Summer Camps Multi-Week Discount",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps/discount",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps/discount].url",
+          "old": null,
+          "new": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps/discount",
+          "source": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps/discount",
+          "quote": "",
+          "read": "2026-12-15",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
