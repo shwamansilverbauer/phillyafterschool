@@ -1,0 +1,1347 @@
+{
+  "run": "new-schools-2026-12-16",
+  "items": [
+    {
+      "item": "school:powel",
+      "kind": "link",
+      "listing": "p:parent-infant-center",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "note",
+          "old": "Listed for Lea, Penn Alexander and Powel. Powel doesn’t have a page here yet. Teachers walk children over from Lea and Penn Alexander; the Powel van has very limited space and isn’t guaranteed.",
+          "new": "Listed for Lea, Penn Alexander and Powel. Teachers walk children over from Lea and Penn Alexander; the Powel van has very limited space and isn’t guaranteed.",
+          "source": "https://parentinfantcenter.org/programs/after-school-center",
+          "quote": "We currently provide transportation by van from the Samuel Powel School. Van space is very limited and cannot be guaranteed. Teachers meet and walk with children from Lea School and Penn Alexander School.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.powel.relation",
+          "old": null,
+          "new": "pickup",
+          "source": "https://parentinfantcenter.org/programs/after-school-center",
+          "quote": "We currently provide transportation by van from the Samuel Powel School. Van space is very limited and cannot be guaranteed. Teachers meet and walk with children from Lea School and Penn Alexander School.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.powel.note",
+          "old": null,
+          "new": "PIC’s own page says it brings children from the Samuel Powel School by van, and that van space is very limited and can’t be guaranteed. It takes kindergarten to 4th grade.",
+          "source": "https://parentinfantcenter.org/programs/after-school-center",
+          "quote": "We currently provide transportation by van from the Samuel Powel School. Van space is very limited and cannot be guaranteed. Teachers meet and walk with children from Lea School and Penn Alexander School.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.powel.note",
+          "old": null,
+          "new": "PIC’s own page says it brings children from the Samuel Powel School by van, and that van space is very limited and can’t be guaranteed. It takes kindergarten to 4th grade.",
+          "source": "https://parentinfantcenter.org/programs/after-school-center",
+          "quote": "The After School Center at PIC serves children entering grades K-4.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.powel.sources[https://parentinfantcenter.org/programs/after-school-center].label",
+          "old": null,
+          "new": "PIC After School Center",
+          "source": "https://parentinfantcenter.org/programs/after-school-center",
+          "quote": "We currently provide transportation by van from the Samuel Powel School. Van space is very limited and cannot be guaranteed. Teachers meet and walk with children from Lea School and Penn Alexander School.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.powel.sources[https://parentinfantcenter.org/programs/after-school-center].url",
+          "old": null,
+          "new": "https://parentinfantcenter.org/programs/after-school-center",
+          "source": "https://parentinfantcenter.org/programs/after-school-center",
+          "quote": "We currently provide transportation by van from the Samuel Powel School. Van space is very limited and cannot be guaranteed. Teachers meet and walk with children from Lea School and Penn Alexander School.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:wissahickon-charter-fernhill",
+      "kind": "link",
+      "listing": "p:wcs-after-school",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "schools.wissahickon-charter-fernhill.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "After School Registration Forms - Awbury After School Registration Form - Fernhill",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.wissahickon-charter-fernhill.note",
+          "old": null,
+          "new": "The school’s Family Resources page has an After School registration form for the Fernhill campus.",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "After School Registration Forms - Awbury After School Registration Form - Fernhill",
+          "read": "2026-12-16",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:wissahickon-charter-fernhill",
+      "kind": "link",
+      "listing": "p:wcs-sports-clubs",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "schools.wissahickon-charter-fernhill.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.wissahickon-charter-fernhill.note",
+          "old": null,
+          "new": "The school’s handbook says most of its extracurricular activities and sports take place after school, at the Fernhill or the Awbury campus. Ask the office which ones run at Fernhill.",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.wissahickon-charter-fernhill.sources[https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf].label",
+          "old": null,
+          "new": "Wissahickon Charter Student and Family Handbook 2026–27",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.wissahickon-charter-fernhill.sources[https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf].url",
+          "old": null,
+          "new": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:powel",
+      "kind": "new-listing",
+      "listing": "p:sunrise-powel",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Sunrise of Philadelphia at Powel",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Free after-school program inside Powel, with small-group academic help, a snack, STEM and social-emotional activities",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Our school year program offers students the opportunity to receive small-group academic support, daily snacks, and the opportunity to participate in STEM and social emotional learning activities.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "aftercare"
+          ],
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Our school year program offers students the opportunity to receive small-group academic support, daily snacks, and the opportunity to participate in STEM and social emotional learning activities.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "aftercare",
+            "after school",
+            "free",
+            "Sunrise",
+            "homework help",
+            "Powel",
+            "Powelton",
+            "University City",
+            "West Philadelphia",
+            "childcare"
+          ],
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Our school year program offers students the opportunity to receive small-group academic support, daily snacks, and the opportunity to participate in STEM and social emotional learning activities.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "aftercare",
+            "after school",
+            "free",
+            "Sunrise",
+            "homework help",
+            "Powel",
+            "Powelton",
+            "University City",
+            "West Philadelphia",
+            "childcare"
+          ],
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "aftercare",
+            "after school",
+            "free",
+            "Sunrise",
+            "homework help",
+            "Powel",
+            "Powelton",
+            "University City",
+            "West Philadelphia",
+            "childcare"
+          ],
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "3610 Warren St",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Science Leadership Academy Middle School: 3610 Warren Street Philadelphia, PA 19104 215-833-4817",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "3610 Warren St",
+          "source": "https://powel.philasd.org/",
+          "quote": "© Samuel Powel School 3610 Warren Street Philadelphia, PA 19104 call us at 215-400-7740 Grades: K-4",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-4",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-4",
+          "source": "https://powel.philasd.org/",
+          "quote": "© Samuel Powel School 3610 Warren Street Philadelphia, PA 19104 call us at 215-400-7740 Grades: K-4",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "For Powel students",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "For Powel students",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Students must attend a school where we offer programming",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "After school on every open school day; Sunrise says the last day of programming is June 8. Its typical day ends with pickup between 5:00 and 5:30 pm, and it says start and end times differ by school.",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Sunrise of Philadelphia is offered on all open school days unless otherwise noted. Programs will begin either Aug 31st or Sept. 1st depending on the school. The last day of programming is June 8th.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "After school on every open school day; Sunrise says the last day of programming is June 8. Its typical day ends with pickup between 5:00 and 5:30 pm, and it says start and end times differ by school.",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "5:00 - 5:30 | Board games + Pick up",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "After school on every open school day; Sunrise says the last day of programming is June 8. Its typical day ends with pickup between 5:00 and 5:30 pm, and it says start and end times differ by school.",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Please note that not all sites have the same start time/dismissal and this is just an example of what a typical day of programming looks like",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "days",
+          "old": null,
+          "new": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Sunrise of Philadelphia is offered on all open school days unless otherwise noted. Programs will begin either Aug 31st or Sept. 1st depending on the school. The last day of programming is June 8th.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Free",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "free",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-833-4817",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Science Leadership Academy Middle School: 3610 Warren Street Philadelphia, PA 19104 215-833-4817",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.sunriseofphila.org/school-year",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "contact",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Phone: 215-952-2730",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Sunrise’s page has a contact form and its main number, 215-952-2730. It says students in K–5 must come at least 4 days a week, and that students must attend a school where it runs a program.",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Phone: 215-952-2730",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Sunrise’s page has a contact form and its main number, 215-952-2730. It says students in K–5 must come at least 4 days a week, and that students must attend a school where it runs a program.",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Students K-5 must attend at least 4 days per week",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Sunrise’s page has a contact form and its main number, 215-952-2730. It says students in K–5 must come at least 4 days a week, and that students must attend a school where it runs a program.",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Students must attend a school where we offer programming",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Sunrise’s own page lists Samuel Powel School among its sites, at the school’s address, with its own phone number, and says its after-school programs are free at every site. The City’s program locator doesn’t list Sunrise at Powel this year, so ask Sunrise for this site’s hours.",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Sunrise’s own page lists Samuel Powel School among its sites, at the school’s address, with its own phone number, and says its after-school programs are free at every site. The City’s program locator doesn’t list Sunrise at Powel this year, so ask Sunrise for this site’s hours.",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Sunrise of Philadelphia afterschool programs are 100% free at all of our sites.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.sunriseofphila.org/school-year].label",
+          "old": null,
+          "new": "Sunrise of Philadelphia: school-year program and sites",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.sunriseofphila.org/school-year].url",
+          "old": null,
+          "new": "https://www.sunriseofphila.org/school-year",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.powel.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.powel.note",
+          "old": null,
+          "new": "Sunrise’s own list of sites names Samuel Powel School, at 3610 Warren St.",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.powel.note",
+          "old": null,
+          "new": "Sunrise’s own list of sites names Samuel Powel School, at 3610 Warren St.",
+          "source": "https://powel.philasd.org/",
+          "quote": "© Samuel Powel School 3610 Warren Street Philadelphia, PA 19104 call us at 215-400-7740 Grades: K-4",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.powel.sources[https://www.sunriseofphila.org/school-year].label",
+          "old": null,
+          "new": "Sunrise of Philadelphia: school-year program and sites",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.powel.sources[https://www.sunriseofphila.org/school-year].url",
+          "old": null,
+          "new": "https://www.sunriseofphila.org/school-year",
+          "source": "https://www.sunriseofphila.org/school-year",
+          "quote": "Marian Anderson Neighborhood Academy* Morton McMichael Elementary School Samuel Powel School SLAMS",
+          "read": "2026-12-16",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:powel",
+      "kind": "new-school",
+      "listing": "s:powel",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Samuel Powel School",
+          "source": "https://powel.philasd.org/",
+          "quote": "© Samuel Powel School 3610 Warren Street Philadelphia, PA 19104 call us at 215-400-7740 Grades: K-4",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "shortName",
+          "old": null,
+          "new": "Powel",
+          "source": "https://powel.philasd.org/",
+          "quote": "© Samuel Powel School 3610 Warren Street Philadelphia, PA 19104 call us at 215-400-7740 Grades: K-4",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "aliases",
+          "old": null,
+          "new": [
+            "Samuel Powel",
+            "Samuel Powel School",
+            "Powel Elementary",
+            "Powel School",
+            "Samuel Powel Elementary",
+            "Powell Elementary"
+          ],
+          "source": "https://powel.philasd.org/",
+          "quote": "© Samuel Powel School 3610 Warren Street Philadelphia, PA 19104 call us at 215-400-7740 Grades: K-4",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "aliases",
+          "old": null,
+          "new": [
+            "Samuel Powel",
+            "Samuel Powel School",
+            "Powel Elementary",
+            "Powel School",
+            "Samuel Powel Elementary",
+            "Powell Elementary"
+          ],
+          "source": "https://powel.philasd.org/",
+          "quote": "Samuel Powel is a wonderful Kindergarten to Fourth Grade school in Powelton Village, the heart of University City. We are one of many West Philadelphia’s public elementary schools.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "3610 Warren St, Philadelphia, PA 19104",
+          "source": "https://powel.philasd.org/",
+          "quote": "© Samuel Powel School 3610 Warren Street Philadelphia, PA 19104 call us at 215-400-7740 Grades: K-4",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhood",
+          "old": null,
+          "new": "West Philadelphia",
+          "source": "https://powel.philasd.org/",
+          "quote": "Samuel Powel is a wonderful Kindergarten to Fourth Grade school in Powelton Village, the heart of University City. We are one of many West Philadelphia’s public elementary schools.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-4",
+          "source": "https://powel.philasd.org/",
+          "quote": "Samuel Powel is a wonderful Kindergarten to Fourth Grade school in Powelton Village, the heart of University City. We are one of many West Philadelphia’s public elementary schools.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-4",
+          "source": "https://powel.philasd.org/",
+          "quote": "© Samuel Powel School 3610 Warren Street Philadelphia, PA 19104 call us at 215-400-7740 Grades: K-4",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-400-7740",
+          "source": "https://powel.philasd.org/",
+          "quote": "© Samuel Powel School 3610 Warren Street Philadelphia, PA 19104 call us at 215-400-7740 Grades: K-4",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://powel.philasd.org/",
+          "source": "https://powel.philasd.org/",
+          "quote": "© Samuel Powel School 3610 Warren Street Philadelphia, PA 19104 call us at 215-400-7740 Grades: K-4",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Powel is a District school for kindergarten to 4th grade in Powelton Village. Its own site doesn’t have an after-school page, and its daily schedule is a Google Drive file, so ask the office for the dismissal time.",
+            "Sunrise of Philadelphia lists Samuel Powel School among its free after-school sites, at the school’s address. The Parent Infant Center on Spruce Street says it takes children from Powel by van, with very limited space. Both have listings here.",
+            "Powel follows the District calendar. Ask Sunrise and the Parent Infant Center how they handle early-dismissal days.",
+            "If you know a program that serves Powel and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://powel.philasd.org/",
+          "quote": "Samuel Powel is a wonderful Kindergarten to Fourth Grade school in Powelton Village, the heart of University City. We are one of many West Philadelphia’s public elementary schools.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Powel is a District school for kindergarten to 4th grade in Powelton Village. Its own site doesn’t have an after-school page, and its daily schedule is a Google Drive file, so ask the office for the dismissal time.",
+            "Sunrise of Philadelphia lists Samuel Powel School among its free after-school sites, at the school’s address. The Parent Infant Center on Spruce Street says it takes children from Powel by van, with very limited space. Both have listings here.",
+            "Powel follows the District calendar. Ask Sunrise and the Parent Infant Center how they handle early-dismissal days.",
+            "If you know a program that serves Powel and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://powel.philasd.org/",
+          "quote": "© Samuel Powel School 3610 Warren Street Philadelphia, PA 19104 call us at 215-400-7740 Grades: K-4",
+          "read": "2026-12-16",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:wissahickon-charter-fernhill",
+      "kind": "new-school",
+      "listing": "s:wissahickon-charter-fernhill",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Wissahickon Charter School, Fernhill campus",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144 Phone: 267.338.1020",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "name",
+          "old": null,
+          "new": "Wissahickon Charter School, Fernhill campus",
+          "source": "https://www.wissahickoncharter.org/life-at-wcs/take-a-tour-fernhill",
+          "quote": "Welcome to Fernhill The outside of the school building features student art, like our mosaic mural. Students gather here during arrival and dismissal. The Fernhill site was Wissahickon's original campus.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "shortName",
+          "old": null,
+          "new": "Wissahickon Charter (Fernhill)",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144 Phone: 267.338.1020",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "aliases",
+          "old": null,
+          "new": [
+            "Wissahickon Charter School Fernhill",
+            "Wissahickon Charter Fernhill",
+            "WCS Fernhill",
+            "Wissahickon Charter School (Wissahickon Ave)",
+            "Fernhill"
+          ],
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144 Phone: 267.338.1020",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "4700 Wissahickon Ave, Philadelphia, PA 19144",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144 Phone: 267.338.1020",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhood",
+          "old": null,
+          "new": "Germantown",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144 Phone: 267.338.1020",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-8",
+          "source": "https://www.wissahickoncharter.org/",
+          "quote": "Wissahickon Charter School is a K-8 tuition-free public charter school",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "the school’s handbook says late pickup for K–6 starts at 3:45 pm (1:00 pm on early-dismissal days); on the calendar’s early-dismissal days school ends at 12:45 pm",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "Late pick up for K-6 students begins at 3:45pm on normal school days and 1pm on early dismissal days.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "the school’s handbook says late pickup for K–6 starts at 3:45 pm (1:00 pm on early-dismissal days); on the calendar’s early-dismissal days school ends at 12:45 pm",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 18, 2026 12:45 pm Dismissal for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-338-1020",
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144 Phone: 267.338.1020",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-338-1020",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "Please contact the school nurse at 267-338-1020 (Fernhill) or 267-774-4370 (Awbury)",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.wissahickoncharter.org/",
+          "source": "https://www.wissahickoncharter.org/",
+          "quote": "Wissahickon Charter School is a K-8 tuition-free public charter school",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.source.label",
+          "old": null,
+          "new": "Wissahickon Charter 2026–27 calendar",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "Wissahickon Charter School 2026-2027 Calendar Keep this posted for your convenience as our schedule can differ from the School District of Philadelphia",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.source.url",
+          "old": null,
+          "new": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "Wissahickon Charter School 2026-2027 Calendar Keep this posted for your convenience as our schedule can differ from the School District of Philadelphia",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.lastDay",
+          "old": null,
+          "new": "2027-06-10",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "June 10, 2027 Last Day for Students, 12:45 pm Dismissal for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-07].date",
+          "old": null,
+          "new": "2026-09-07",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 7, 2026 Labor Day - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-07].name",
+          "old": null,
+          "new": "Labor Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 7, 2026 Labor Day - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-21].date",
+          "old": null,
+          "new": "2026-09-21",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 21, 2026 Yom Kippur - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-09-21].name",
+          "old": null,
+          "new": "Yom Kippur",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 21, 2026 Yom Kippur - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-02].date",
+          "old": null,
+          "new": "2026-10-02",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "October 2, 2026 School Closed for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-02].name",
+          "old": null,
+          "new": "Professional development, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "October 2, 2026 School Closed for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-12].date",
+          "old": null,
+          "new": "2026-10-12",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "October 12, 2026 Indigenous Peoples’ Day- Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-10-12].name",
+          "old": null,
+          "new": "Indigenous Peoples’ Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "October 12, 2026 Indigenous Peoples’ Day- Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-06].date",
+          "old": null,
+          "new": "2026-11-06",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 6, 2026 School Closed for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-06].name",
+          "old": null,
+          "new": "Professional development, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 6, 2026 School Closed for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-11].date",
+          "old": null,
+          "new": "2026-11-11",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 11, 2026 Veterans Day - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-11].name",
+          "old": null,
+          "new": "Veterans Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 11, 2026 Veterans Day - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-24].date",
+          "old": null,
+          "new": "2026-11-24",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 24, 2026 Staff Only for Professional Development - Report Card Writing Day",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-24].name",
+          "old": null,
+          "new": "Report card writing day, staff only",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 24, 2026 Staff Only for Professional Development - Report Card Writing Day",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-25].date",
+          "old": null,
+          "new": "2026-11-25",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 25-27, 2026 Thanksgiving Holiday - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-25].end",
+          "old": null,
+          "new": "2026-11-27",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 25-27, 2026 Thanksgiving Holiday - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-11-25].name",
+          "old": null,
+          "new": "Thanksgiving holiday",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "November 25-27, 2026 Thanksgiving Holiday - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-11].date",
+          "old": null,
+          "new": "2026-12-11",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "December 11, 2026 School Closed for Report Card Conferences",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-11].name",
+          "old": null,
+          "new": "Report card conferences, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "December 11, 2026 School Closed for Report Card Conferences",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-21].date",
+          "old": null,
+          "new": "2026-12-21",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "December 21, 2026 - January 1, 2027 Winter Recess - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-21].end",
+          "old": null,
+          "new": "2027-01-01",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "December 21, 2026 - January 1, 2027 Winter Recess - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2026-12-21].name",
+          "old": null,
+          "new": "Winter recess",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "December 21, 2026 - January 1, 2027 Winter Recess - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-04].date",
+          "old": null,
+          "new": "2027-01-04",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "January 4, 2027 School Closed for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-04].name",
+          "old": null,
+          "new": "Professional development, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "January 4, 2027 School Closed for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-18].date",
+          "old": null,
+          "new": "2027-01-18",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "January 18, 2027 Martin Luther King Day - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-01-18].name",
+          "old": null,
+          "new": "Martin Luther King Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "January 18, 2027 Martin Luther King Day - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-05].date",
+          "old": null,
+          "new": "2027-02-05",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 5, 2027 School Closed for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-05].name",
+          "old": null,
+          "new": "Professional development, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 5, 2027 School Closed for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-15].date",
+          "old": null,
+          "new": "2027-02-15",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 15, 2027 Presidents’ Day - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-15].name",
+          "old": null,
+          "new": "Presidents’ Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 15, 2027 Presidents’ Day - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-16].date",
+          "old": null,
+          "new": "2027-02-16",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 16, 2027 Flex Day - School Closed (unless 2 or more snow days before 2/13/26)",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-02-16].name",
+          "old": null,
+          "new": "Flex day, school closed unless there have been two or more snow days",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "February 16, 2027 Flex Day - School Closed (unless 2 or more snow days before 2/13/26)",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-05].date",
+          "old": null,
+          "new": "2027-03-05",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 5, 2027 Staff Only for Professional Development - Report Card Writing Day",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-05].name",
+          "old": null,
+          "new": "Report card writing day, staff only",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 5, 2027 Staff Only for Professional Development - Report Card Writing Day",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-10].date",
+          "old": null,
+          "new": "2027-03-10",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 10, 2027 Eid Al-Fitr - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-10].name",
+          "old": null,
+          "new": "Eid al-Fitr",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 10, 2027 Eid Al-Fitr - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-19].date",
+          "old": null,
+          "new": "2027-03-19",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 19, 2027 School Closed for Report Card Conferences",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-19].name",
+          "old": null,
+          "new": "Report card conferences, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 19, 2027 School Closed for Report Card Conferences",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-22].date",
+          "old": null,
+          "new": "2027-03-22",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 22-26, 2027 Spring Break - School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-22].end",
+          "old": null,
+          "new": "2027-03-26",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 22-26, 2027 Spring Break - School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-22].name",
+          "old": null,
+          "new": "Spring break",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 22-26, 2027 Spring Break - School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-29].date",
+          "old": null,
+          "new": "2027-03-29",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 29, 2027 School Closed for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-03-29].name",
+          "old": null,
+          "new": "Professional development, school closed",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "March 29, 2027 School Closed for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-17].date",
+          "old": null,
+          "new": "2027-05-17",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "May 17, 2027 Eid Al-Adha- Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-17].name",
+          "old": null,
+          "new": "Eid al-Adha",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "May 17, 2027 Eid Al-Adha- Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-31].date",
+          "old": null,
+          "new": "2027-05-31",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "May 31, 2027 Memorial Day - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "calendar.days[2027-05-31].name",
+          "old": null,
+          "new": "Memorial Day",
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "May 31, 2027 Memorial Day - Administrative Offices and School Closed",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served, and its Family Resources page has a registration form for Fernhill. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The handbook also says the school offers extracurricular activities and sports, most of them after school, at the Fernhill or the Awbury campus. Ask the office which ones run at Fernhill.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Zhang Sah’s Mt. Airy after-school list names Wissahickon Charter without saying which campus. Ask Zhang Sah whether it collects children from Fernhill.",
+            "Wissahickon Charter has a second campus, Awbury, at 815 E Washington Ln. This page is for the Fernhill campus on Wissahickon Avenue.",
+            "If you know a program that serves Wissahickon Charter (Fernhill) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "After School Registration Forms - Awbury After School Registration Form - Fernhill",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served, and its Family Resources page has a registration form for Fernhill. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The handbook also says the school offers extracurricular activities and sports, most of them after school, at the Fernhill or the Awbury campus. Ask the office which ones run at Fernhill.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Zhang Sah’s Mt. Airy after-school list names Wissahickon Charter without saying which campus. Ask Zhang Sah whether it collects children from Fernhill.",
+            "Wissahickon Charter has a second campus, Awbury, at 815 E Washington Ln. This page is for the Fernhill campus on Wissahickon Avenue.",
+            "If you know a program that serves Wissahickon Charter (Fernhill) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "An after school program will be offered for students for grades Kindergarten through 5th grade on a first come, first served basis pending availability, a completed registration form, and an on-time fee payment.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served, and its Family Resources page has a registration form for Fernhill. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The handbook also says the school offers extracurricular activities and sports, most of them after school, at the Fernhill or the Awbury campus. Ask the office which ones run at Fernhill.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Zhang Sah’s Mt. Airy after-school list names Wissahickon Charter without saying which campus. Ask Zhang Sah whether it collects children from Fernhill.",
+            "Wissahickon Charter has a second campus, Awbury, at 815 E Washington Ln. This page is for the Fernhill campus on Wissahickon Avenue.",
+            "If you know a program that serves Wissahickon Charter (Fernhill) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "A completed registration form, a registration fee of $25 and the one-time Activities Fee of $100 for every child you wish to register is due in order to hold a spot for that child.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served, and its Family Resources page has a registration form for Fernhill. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The handbook also says the school offers extracurricular activities and sports, most of them after school, at the Fernhill or the Awbury campus. Ask the office which ones run at Fernhill.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Zhang Sah’s Mt. Airy after-school list names Wissahickon Charter without saying which campus. Ask Zhang Sah whether it collects children from Fernhill.",
+            "Wissahickon Charter has a second campus, Awbury, at 815 E Washington Ln. This page is for the Fernhill campus on Wissahickon Avenue.",
+            "If you know a program that serves Wissahickon Charter (Fernhill) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf",
+          "quote": "We offer a variety of extracurricular activities and sports. Most of these activities take place after school, either at the Fernhill or Awbury campus.",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served, and its Family Resources page has a registration form for Fernhill. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The handbook also says the school offers extracurricular activities and sports, most of them after school, at the Fernhill or the Awbury campus. Ask the office which ones run at Fernhill.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Zhang Sah’s Mt. Airy after-school list names Wissahickon Charter without saying which campus. Ask Zhang Sah whether it collects children from Fernhill.",
+            "Wissahickon Charter has a second campus, Awbury, at 815 E Washington Ln. This page is for the Fernhill campus on Wissahickon Avenue.",
+            "If you know a program that serves Wissahickon Charter (Fernhill) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "Wissahickon Charter School 2026-2027 Calendar Keep this posted for your convenience as our schedule can differ from the School District of Philadelphia",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served, and its Family Resources page has a registration form for Fernhill. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The handbook also says the school offers extracurricular activities and sports, most of them after school, at the Fernhill or the Awbury campus. Ask the office which ones run at Fernhill.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Zhang Sah’s Mt. Airy after-school list names Wissahickon Charter without saying which campus. Ask Zhang Sah whether it collects children from Fernhill.",
+            "Wissahickon Charter has a second campus, Awbury, at 815 E Washington Ln. This page is for the Fernhill campus on Wissahickon Avenue.",
+            "If you know a program that serves Wissahickon Charter (Fernhill) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/yo87o9fhuhpsubtx3l3xula2-2026-2027-calendar.pdf",
+          "quote": "September 18, 2026 12:45 pm Dismissal for Professional Development",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served, and its Family Resources page has a registration form for Fernhill. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The handbook also says the school offers extracurricular activities and sports, most of them after school, at the Fernhill or the Awbury campus. Ask the office which ones run at Fernhill.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Zhang Sah’s Mt. Airy after-school list names Wissahickon Charter without saying which campus. Ask Zhang Sah whether it collects children from Fernhill.",
+            "Wissahickon Charter has a second campus, Awbury, at 815 E Washington Ln. This page is for the Fernhill campus on Wissahickon Avenue.",
+            "If you know a program that serves Wissahickon Charter (Fernhill) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Fernhill Campus 4700 G Wissahickon Avenue Philadelphia, PA 19144 Phone: 267.338.1020",
+          "read": "2026-12-16",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Wissahickon Charter runs its own After School Program for kindergarten to 5th grade at each campus, first come, first served, and its Family Resources page has a registration form for Fernhill. Its handbook gives a $25 registration fee and a $100 activities fee per child; ask the school for the rest of the cost.",
+            "The handbook also says the school offers extracurricular activities and sports, most of them after school, at the Fernhill or the Awbury campus. Ask the office which ones run at Fernhill.",
+            "The school keeps its own calendar, and its days off aren’t the District’s: it closes for Yom Kippur, Eid al-Fitr and Eid al-Adha, for several professional development days and for report card conferences. The days off on this page come from the school’s calendar; the days-off planner and the list of who’s open go by the District’s, so check a camp’s dates against the school’s.",
+            "School ends at 12:45 pm on several days in the calendar (professional development days, report card conferences, PSSA testing days in April and May, and the last days in June). Ask the After School Program and any other program how they handle those days.",
+            "Zhang Sah’s Mt. Airy after-school list names Wissahickon Charter without saying which campus. Ask Zhang Sah whether it collects children from Fernhill.",
+            "Wissahickon Charter has a second campus, Awbury, at 815 E Washington Ln. This page is for the Fernhill campus on Wissahickon Avenue.",
+            "If you know a program that serves Wissahickon Charter (Fernhill) and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://www.wissahickoncharter.org/family-resources",
+          "quote": "Awbury Campus 815 E Washington Lane Philadelphia, PA 19138",
+          "read": "2026-12-16",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:powel",
+      "kind": "news",
+      "listing": "n:2026-12-16|Two more schools: Powel and Wissahickon Charter (Fernhill)",
+      "outcome": "published",
+      "fields": []
+    }
+  ]
+}
