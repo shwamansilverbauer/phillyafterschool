@@ -7,5 +7,6 @@
   "readBack": true,
   "moreFields": true,
   "datesNeedAccount": true,
-  "closures": ["families","watch"]
+  "closures": ["families","watch"],
+  "events": false
 }

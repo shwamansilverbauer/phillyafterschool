@@ -57,6 +57,7 @@ const MAX_CLAIMANTS = 5;    // accounts that can hold a claim on one listing
 const CLAIM_CODE_HOURS = 2;   // how long a code sent to a listing's own address works
 const SPACE_DAYS = 30;      // how long "spots open", "waitlist" or "full" stays up before the manager has to say it again
 const HIT_KINDS = array('view', 'site', 'signup', 'email', 'plan', 'ask', 'request');   // what is counted for a listing, a number a day ("ask" and "request" only by the server, when a question is sent or a family asks for pickup)
+const EVENT_HIT_KINDS = array('view', 'file', 'signup');   // what is counted for an event (step B1): its page opened, saved to a phone, its sign-up link followed
 const PUSH_SUBS = 8;         // devices one account can get notifications on
 const PUSH_WINDOW = array('07:50', '11:50');   // Philadelphia time: when the day's notifications go out, the same hours as the emails
 const PUSH_A_RUN = 400;     // notifications sent in one go before the rest wait for the next
@@ -252,6 +253,11 @@ function db(): PDO {
     foreach (array("via TEXT NOT NULL DEFAULT 'hand'", "plan TEXT NOT NULL DEFAULT ''", "customer TEXT NOT NULL DEFAULT ''", "sub TEXT NOT NULL DEFAULT ''", 'ends INTEGER NOT NULL DEFAULT 0', 'unpaid INTEGER NOT NULL DEFAULT 0') as $col) {
       if (!in_array(strtok($col, ' '), $mcols, true)) $db->exec('ALTER TABLE premium ADD COLUMN ' . $col);
     }
+    // Events (step B1; docs/events.md): "events" is 1 when this premium is paid for, which lets the listing have several
+    // events up at once. A payment through Stripe sets it (here, for the ones from before), and the owner does on
+    // /edit/claims/ for the rest; a free program's no-charge premium never has it. Then the events themselves.
+    if (!in_array('events', $mcols, true)) { $db->exec('ALTER TABLE premium ADD COLUMN events INTEGER NOT NULL DEFAULT 0'); $db->exec("UPDATE premium SET events = 1 WHERE via = 'stripe'"); }
+    ev_schema($db);
     // Each Stripe event once, by its id: its type, the listing it named, what it paid for (premium), and what the site
     // did: done, held for the owner (with why), set aside, ignored or waiting. Stripe's ids,
     // never a name or an address.
@@ -325,6 +331,7 @@ function tidy(): void {
   q('DELETE FROM throttle WHERE t < ?', array($t - 2 * 86400));
   q('DELETE FROM grp WHERE expires < ?', array($t));
   q('DELETE FROM hits WHERE day < ?', array((new DateTime('-400 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));
+  q('DELETE FROM event_hits WHERE day < ?', array((new DateTime('-400 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));
   q('DELETE FROM push_sent WHERE day < ?', array((new DateTime('-45 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));
   q('DELETE FROM hits_school WHERE month < ?', array((new DateTime('-400 days', new DateTimeZone('America/New_York')))->format('Y-m')));
   q("DELETE FROM extras WHERE kind = 'offer' AND until != '' AND until < ?", array((new DateTime('-30 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));   // offers long past their last day
@@ -1662,6 +1669,24 @@ function is_premium(string $key): bool {
   // A row that is cancelled stops at the end of what was paid for; a renewal that failed, UNPAID_DAYS after it failed.
   return (bool) val('SELECT 1 FROM premium WHERE listing = ? AND (ends = 0 OR ends > ?) AND (unpaid = 0 OR unpaid > ?)', array($key, now(), now() - UNPAID_DAYS * 86400));
 }
+// How many events a listing can have up at once (step B1): "max" (10) with premium that is paid for (premium.events),
+// otherwise "free" (1) for any listing someone has claimed, none without a claim. A free program's no-charge premium
+// counts as one. The test listing that is always premium has the ten.
+function events_on(): bool { global $CFG; if (isset($GLOBALS['PAS_EVENTS'])) return (bool) $GLOBALS['PAS_EVENTS']; return !empty($CFG['eventsOn']); }   // the tests can turn it off for one request
+function events_rules(): array { global $CFG; return (isset($CFG['eventsRules']) && is_array($CFG['eventsRules']) ? $CFG['eventsRules'] : array()) + array('free' => 1, 'max' => 10, 'daysAhead' => 120); }
+function events_limit(string $key): int {
+  global $CFG;
+  $r = events_rules();
+  if (!val("SELECT 1 FROM claims WHERE listing = ? AND status = 'ok'", array($key))) return 0;
+  if (is_premium($key) && ((!empty($CFG['premiumAlways']) && in_array($key, (array) $CFG['premiumAlways'], true)) || val('SELECT 1 FROM premium WHERE listing = ? AND events = 1', array($key)))) return (int) $r['max'];
+  return (int) $r['free'];
+}
+// The ones that count toward it: to come, not cancelled, and live or on their way.
+function events_used(string $key): int {
+  $n = 0; $today = today_ny();
+  foreach (q("SELECT entry FROM events WHERE listing = ? AND state IN ('sent', 'held', 'ready', 'live', 'test')", array($key))->fetchAll() as $r) { $e = ev_open($r['entry']); if ($e && (string) ($e['date'] ?? '') >= $today && ($e['status'] ?? '') === 'live') $n++; }
+  return $n;
+}
 function holds(?array $u, string $key): bool {
   return $u !== null && (bool) val("SELECT 1 FROM claims WHERE user_id = ? AND listing = ? AND status = 'ok'", array($u['id'], $key));
 }
@@ -1810,7 +1835,9 @@ function claim_out(array $c): array {
     // a program free for families can turn premium on at no charge (step P7)
     'free' => !empty($l[$c['listing']]['fr']),
     // a premium listing's tile on the Sponsored page, while the page is on (step P7)
-    'sponsor' => $c['status'] === 'ok' && isset($l[$c['listing']]['t']) && empty($l[$c['listing']]['h']) && sponsor_on() && is_premium($c['listing']) ? sponsor_out($c['listing']) : null);
+    'sponsor' => $c['status'] === 'ok' && isset($l[$c['listing']]['t']) && empty($l[$c['listing']]['h']) && sponsor_on() && is_premium($c['listing']) ? sponsor_out($c['listing']) : null,
+    // its events and how many it can have up (step B1), while events are on
+    'events' => $c['status'] === 'ok' ? events_out($c['listing']) : null);
 }
 // What a listing's manager last said about space, while it is fresh and someone still holds the claim.
 function space_of(string $key): ?array {
@@ -3236,7 +3263,7 @@ function queue_ctx(): array {
   $names = array(); foreach (listings() as $k => $l) $names[$k] = isset($l['n']) ? (string) $l['n'] : (string) $k;
   return array('root' => dirname((string) $_SERVER['DOCUMENT_ROOT']), 'db' => db(), 'names' => $names,
     'city' => isset($CFG['citySchools']) && is_array($CFG['citySchools']) ? $CFG['citySchools'] : array(),
-    'secret' => secret(), 'gh' => 'offsite_gh', 'ops' => ops_repo(), 'site' => (string) $CFG['siteUrl'], 'fresh' => review_fresh_mode(), 'mail' => people_mail());
+    'secret' => secret(), 'gh' => 'offsite_gh', 'ops' => ops_repo(), 'site' => (string) $CFG['siteUrl'], 'fresh' => review_fresh_mode(), 'mail' => people_mail(), 'events' => events_on());
 }
 // The hourly work: read the runs' answers, see which worked items have gone live, answer their senders, then write the
 // queue if it changed. At most once in 50 minutes, whoever asks (the tests can ask for it now).
@@ -3252,9 +3279,10 @@ function queue_run(bool $force = false): array {
   $readings = readback_files($ctx);     // managers' updates read into their listings' fields (step M1)
   $back = readback_sweep();             // readings to email, and the ones nobody confirmed in time
   $merged = queue_merges();
+  $events = events_run();               // events whose words passed, and changes, on their way to main (step B1)
   $told = queue_tell();
   $w = queue_write($ctx);
-  return $w + array('outcomes' => $read, 'decisions' => $decided, 'readings' => $readings, 'readback' => $back, 'merged' => $merged, 'told' => $told);
+  return $w + array('outcomes' => $read, 'decisions' => $decided, 'readings' => $readings, 'readback' => $back, 'merged' => $merged, 'events' => $events, 'told' => $told);
 }
 // New or changed files in outcomes/, each read once (a file whose contents change is read again; an item already
 // answered is never answered twice).
@@ -3366,11 +3394,15 @@ function queue_merges(): array {
         if (substr((string) $x['id'], 0, 1) === 'v') q("UPDATE reviews SET status = 'published', decided = ? WHERE id = ? AND status != 'published'", array(now(), $x['id']));
         $res['published']++;
       }
+      event_pull_merged($pr);   // an event's pull request (step B1): what it carried is what the site has
     } elseif (isset($r['state']) && $r['state'] === 'closed' && empty($r['merged'])) {
       q("UPDATE reviews SET status = 'held', hold = 'pr-closed', decided = ? WHERE status = 'new' AND id IN (SELECT id FROM queue_items WHERE state = 'waiting' AND pr = ?)", array(now(), $pr));
       // A confirmed reading's pull request closed without a merge: it waits for the owner.
       foreach (q("SELECT edit_id FROM edit_readings WHERE state = 'confirmed' AND why = '' AND pr = ?", array($pr))->fetchAll() as $rd) { readback_state((int) $rd['edit_id'], 'confirmed', 'gate'); q("UPDATE edits SET status = 'new' WHERE id = ? AND status = 'pr'", array((int) $rd['edit_id'])); }
+      event_pull_closed($pr);
       $res['held'] += q("UPDATE queue_items SET state = 'held', reason = 'pr-closed', decided = ? WHERE state = 'waiting' AND pr = ?", array(now(), $pr))->rowCount();
+    } elseif (isset($r['mergeable_state']) && $r['mergeable_state'] === 'dirty' && val("SELECT 1 FROM events WHERE pr = ? AND out != ''", array($pr))) {
+      event_pull_drop($pr);   // another listing's event merged beside it and it no longer merges: events_run makes it again from today's main
     }
   }
   return $res;
@@ -3457,6 +3489,31 @@ function queue_reply_parts(array $x): array {
       t(__T("If you want it changed or taken down, reply to this email."), $v));
     $button = t(__T("See your review"), $v);
     return array($subject, $head, array_values(array_filter($lines, function ($s) { return $s !== ''; })), $button, preg_replace('/#.*$/', '', $listingUrl) . '#reviews', $why);
+  }
+  if ($x['kind'] === 'event') {   // an event its manager posted (step B1): on the site, or not posted, with the rule's sentence
+    $v['event'] = queue_one((string) $x['what'], 80); $built = event_built((string) $x['id']);
+    $er = row('SELECT live, entry FROM events WHERE id = ?', array($x['id'])); $ee = $er ? ev_open($er['live'] !== '' ? $er['live'] : $er['entry']) : null;
+    $v['when'] = $ee ? ev_when(ev_entry($ee)) : '';
+    if ($x['outcome'] === 'published') {
+      /*EMAIL Your event is live (to a program manager)*/
+      $subject = t(__T("Your event is live on {site}: {event}"), $v);
+      $head = t(__T("Your event is live"), $v);
+      $lines = array(t(__T("{event} ({when}) is on {site} now, on a page of its own and on your listing."), $v),
+        t(__T("If anything changes, edit it or cancel it from the Events tab in your listing tools. A new date, time, place or price shows on its page right away."), $v),
+        t(__T("The page has a link you can send to families or post anywhere."), $v));
+      $button = t(__T("See your event"), $v);
+      $url = $built ? $CFG['siteUrl'] . '/bulletin/' . $built['s'] . '/' : ($ee && isset($ee['slug']) && preg_match('/^[a-z0-9-]{1,120}$/', (string) $ee['slug']) ? $CFG['siteUrl'] . '/bulletin/' . $ee['slug'] . '/' : $listingUrl);
+    } else {
+      $v['why'] = event_rule_words((string) $x['reason']);
+      /*EMAIL We couldn’t post this event yet (to a program manager)*/
+      $subject = t(__T("We couldn’t post this one yet: {event}"), $v);
+      $head = t(__T("We couldn’t post this one yet"), $v);
+      $lines = array(t(__T("Thanks so much for sending {event}! It isn’t on {site} yet. {why}"), $v),
+        $er && $er['live'] !== '' ? t(__T("Your event is still up, with the words it had before."), $v) : '',
+        t(__T("Change it on the Events tab in your listing tools and send it again, and we’ll take another look. If you think we got this wrong, just reply to this email or write to {contact}."), $v));
+      $button = t(__T("Open your listing tools"), $v); $url = $CFG['siteUrl'] . '/managers/';
+    }
+    return array($subject, $head, array_values(array_filter($lines, function ($s) { return $s !== ''; })), $button, $url, $why);
   }
   // "Send it again" opens the form the way the site's own buttons do: on the listing for an update, as a camp for a camp.
   $again = $x['kind'] === 'proposal' ? $CFG['siteUrl'] . '/managers/' : $CFG['siteUrl'] . '/suggest/' . ($x['kind'] === 'update' && $known ? '?kind=correction&fix=' . rawurlencode($key) : ($x['kind'] === 'camp' ? '?kind=camp' : ''));
@@ -3872,6 +3929,11 @@ function content_apply(array $doc, string $mode, array &$res): int {
     $id = is_array($x) && isset($x['item']) && is_string($x['item']) ? $x['item'] : '';
     $dec = is_array($x) && isset($x['decision']) && is_string($x['decision']) ? $x['decision'] : '';
     $rule = is_array($x) && isset($x['rule']) && is_string($x['rule']) && isset(CONTENT_RULES[$x['rule']]) ? $x['rule'] : '';
+    if (preg_match(EVENT_ITEM, $id, $m) && in_array($dec, array('ok', 'hold'), true)) {   // an event (step B1), by its version
+      $said = events_on() ? event_apply($m[1], (int) $m[2], $dec, $rule, $mode) : 'skipped';
+      $res[$said]++; if ($said !== 'skipped') $did++;
+      continue;
+    }
     if (!preg_match('/^[xf][0-9]{1,9}$/', $id) || !in_array($dec, array('ok', 'hold'), true)) { $res['skipped']++; continue; }
     $photo = $id[0] === 'f'; $n = (int) substr($id, 1); $table = $photo ? 'photos' : 'extras';
     $row = row('SELECT t.*, c.user_id FROM ' . $table . " t JOIN claims c ON c.id = t.claim_id WHERE t.id = ? AND t.status = 'new' AND t.rated = 0 AND c.status = 'ok'", array($n));
@@ -3909,6 +3971,367 @@ function content_publish(bool $photo, array $row): void {
     bump('extra_auto');
   }
   // No email: the manager sees it on the listing, and in their listing tools as “On your listing”.
+}
+
+// ---------- events from listings (step B1 of the master plan; docs/events.md) ----------
+// The shared half (the events table, an entry's shape and its sum, the data file, the plain words) is pasted in here
+// from src/server/events.php. Below: what a manager sends from the Events tab, the queue run's word on it, the pull
+// requests that carry events to data/events.json (manager-event-<listing>-<batch>, confirmed with event_check), and
+// what the hourly job does for them. Nothing here happens while the "events" switch is off.
+/*EVENTS*/
+const EVENT_SAVES_A_DAY = 30;   // events an account can send or change in a day
+// The sentence a rule puts in front of a manager: on the Events tab, and in "We couldn't post this one yet".
+function event_rule_words(string $rule): string {
+  global $CFG;
+  $v = array('site' => $CFG['siteName']);
+  /*EMAIL We couldn’t post this event yet (to a program manager): why, one of these*/
+  $w = array(
+    'not-family' => t(__T("The bulletin is for kids and families, and this one reads as if it’s for adults."), $v),
+    'not-event' => t(__T("It reads like a class, a camp or a sign-up date. Those go in your listing’s own fields, free and with no limit."), $v),
+    'not-on-page' => t(__T("The page you linked doesn’t show this event yet, or it shows different details."), $v),
+    'private-place' => t(__T("The place looks like someone’s home, so we can’t show its address. “Address sent on sign-up” works well for that."), $v),
+    'claim' => t(__T("It has a guarantee or a “best” claim in it, which we have no way to check."), $v),
+    'licensing' => t(__T("It mentions a license or an accreditation, which we have no way to check."), $v),
+    'child-named' => t(__T("It seems to name a child or another person, and we keep names off the bulletin."), $v),
+    'other-program' => t(__T("It names another program, and each event is posted by the program that runs it."), $v),
+    'unsuitable' => t(__T("Something in its words isn’t right for a page that families read with their kids."), $v),
+    'other' => t(__T("It didn’t fit the bulletin as it is now."), $v));
+  if ($rule === 'words' || $rule === 'instructions') $rule = 'unsuitable';
+  return isset($w[$rule]) ? $w[$rule] : $w['other'];
+}
+// Why an event that waits for a person waits, for its manager.
+function event_hold_words(string $hold): string {
+  if ($hold === 'new-claim') return 'Your claim is less than a day old, so a person looks at your first event.';
+  if ($hold === 'limit') return 'Your listing is past how many events it can have up at once.';
+  if (in_array($hold, array('pr-closed', 'taken-down', 'other', ''), true)) return 'It needs a look from a person.';
+  return event_rule_words($hold);
+}
+function event_built(string $id): ?array { global $CFG; return isset($CFG['events'][$id]) && is_array($CFG['events'][$id]) ? $CFG['events'][$id] : null; }   // an event as the site's pages have it now
+// Where an event stands, for its manager: array(a word for the look of it, the sentence).
+function event_state_words(array $r, int $now): array {
+  $e = ev_entry(ev_open($r['entry']) ?: array()); $live = ev_open($r['live']); $st = (string) $r['state'];
+  $gone = $e['status'] === 'cancelled';
+  if ($st === 'off') return $r['hold'] !== '' ? array('declined', 'Not posted: ' . event_rule_words((string) $r['hold'])) : array('declined', 'Taken back');
+  if ($gone) return array('declined', 'Cancelled' . ($live ? ', and marked that way on the site' : ''));
+  if ($st === 'test') return array('ok', 'Checked. This is a test listing, so it stops here and isn’t published.');
+  $was = $live ? 'Live, with its earlier words. Your new words: ' : '';
+  if ($st === 'held') return array('pending', $was . ($was === '' ? 'Held: ' : 'held. ') . event_hold_words((string) $r['hold']) . ($r['hold'] === '' || $r['hold'] === 'other' ? '' : ' A person looks at it next.'));
+  if ($st === 'sent') {
+    if ((string) $r['say'] === 'ok') return array('pending', $was . ($was === '' ? 'Checked' : 'checked') . '. It goes live once a person has looked at it.');
+    return array('pending', $was . ($was === '' ? 'Being checked: ' : 'being checked, ') . event_live_by((int) $r['changed'], $now));
+  }
+  if ($st === 'ready') return event_built((string) $r['id']) ? array('ok', 'Live') : array('pending', 'Passed: it goes live within a couple of hours');
+  if (!event_built((string) $r['id'])) return array('ok', 'Going live now: the site is being rebuilt');
+  $n = ev_next($r);
+  if ($r['hold'] !== '' && $r['say'] === 'no') return array('ok', 'Live, with its earlier words. The new ones weren’t posted: ' . event_rule_words((string) $r['hold']));
+  return array('ok', $n && $live && !ev_same($n, $live) ? 'Live, and your change shows on it now' : 'Live');
+}
+// "live by about 5 pm today": the queue is written every hour, the queue run reads it at its time, and the hourly merge
+// and a publish follow. Only said while the autopilot is on (as the site last read its switch).
+function event_live_by(int $sent, int $now): string {
+  global $CFG;
+  if (queue_meta(db(), 'ap_mode') !== 'on') return 'usually live within a day';
+  $tz = new DateTimeZone('America/New_York'); $best = 0;
+  foreach (isset($CFG['queueRunTimes']) && is_array($CFG['queueRunTimes']) && $CFG['queueRunTimes'] ? $CFG['queueRunTimes'] : array('14:35') as $hm) {
+    $d = new DateTime('@' . $sent); $d->setTimezone($tz); $d->setTime((int) substr((string) $hm, 0, 2), (int) substr((string) $hm, 3, 2));
+    if ($d->getTimestamp() < $sent + 3600) $d->modify('+1 day');
+    if (!$best || $d->getTimestamp() < $best) $best = $d->getTimestamp();
+  }
+  $by = $best + 2 * 3600 + 1500;
+  if ($by < $now) return 'usually live within a day';
+  $d = new DateTime('@' . $by); $d->setTimezone($tz); $today = new DateTime('@' . $now); $today->setTimezone($tz);
+  return 'live by about ' . $d->format('g') . ' ' . $d->format('a') . ' ' . ($d->format('Y-m-d') === $today->format('Y-m-d') ? 'today' : ($d->format('Y-m-d') === $today->modify('+1 day')->format('Y-m-d') ? 'tomorrow' : $d->format('l')));
+}
+// What the Events tab shows: how many this listing can have up at once and has, where "At our place" is, and each event
+// with where it stands. null while events are off, or for a listing no longer on the site.
+function events_out(string $key): ?array {
+  global $CFG;
+  $l = listings();
+  if (!events_on() || !isset($l[$key]['ev'])) return null;
+  $now = now(); $today = today_ny(); $r = events_rules(); $list = array();
+  foreach (q("SELECT * FROM events WHERE listing = ? AND state != 'found' ORDER BY created DESC LIMIT 60", array($key))->fetchAll() as $x) {
+    $e = ev_open($x['entry']); if (!$e) continue;
+    $e = ev_entry($e); $past = ev_past($e, $today);
+    if ($past && $e['date'] < (new DateTime($today . ' -60 days'))->format('Y-m-d')) continue;
+    if ($x['state'] === 'off' && (int) $x['changed'] < $now - 14 * 86400) continue;
+    list($look, $say) = event_state_words($x, $now);
+    $list[] = array('id' => $x['id'], 'entry' => $e, 'when' => ev_when($e), 'where' => ev_where($e), 'price' => ev_price($e), 'kind' => ev_kind($e), 'look' => $past ? 'past' : $look, 'state' => $past ? 'Over' : $say,
+      'on' => (bool) event_built((string) $x['id']), 'edit' => !$past && $e['status'] === 'live' && $x['state'] !== 'off', 'cancel' => !$past && $e['status'] === 'live' && $x['state'] !== 'off');
+  }
+  usort($list, function ($a, $b) { $rank = function ($x) { return $x['look'] === 'past' ? 2 : ($x['look'] === 'declined' ? 1 : 0); }; $pa = $rank($a); $pb = $rank($b); return $pa - $pb ?: ($pa === 2 ? strcmp($b['entry']['date'], $a['entry']['date']) : strcmp($a['entry']['date'] . $a['entry']['start'], $b['entry']['date'] . $b['entry']['start'])); });
+  return array('limit' => events_limit($key), 'used' => events_used($key), 'free' => $r['free'], 'max' => $r['max'], 'more' => events_limit($key) >= $r['max'], 'today' => $today, 'until' => (new DateTime($today . ' +' . $r['daysAhead'] . ' days'))->format('Y-m-d'),
+    'at' => $l[$key]['ev']['at'], 'topics' => $l[$key]['ev']['ty'], 'kinds' => array_map(null, array_keys(EVENT_KINDS), array_values(EVENT_KINDS)), 'types' => isset($CFG['eventTypes']) ? $CFG['eventTypes'] : array(), 'test' => !empty($l[$key]['h']), 'list' => $list);
+}
+// Where a street address is, from the U.S. Census Bureau's free lookup (as scripts/geocode.mjs asks it), in
+// Philadelphia unless the address names its own town: array(latitude, longitude), or null when it can't be placed or
+// the lookup didn't answer. Under the tests' server it is stood in by a file under census/ in the stand-in GitHub.
+function event_geocode(string $address): ?array {
+  if (!function_exists('curl_init')) return null;
+  $town = preg_match('/,\s*([A-Za-z][A-Za-z .\'-]{1,40}?)\s*,\s*(PA|NJ|Pennsylvania|New Jersey)\b/i', $address, $m) ? strtoupper(trim($m[1])) : '';
+  $test = PHP_SAPI === 'cli-server' && getenv('PAS_TEST_GITHUB');   // the local test server only
+  $url = $test ? rtrim((string) getenv('PAS_TEST_GITHUB'), '/') . '/repos/links/links/contents/census/' . trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($address)), '-')
+    : 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=' . rawurlencode(str_replace('’', "'", $address) . ($town !== '' ? '' : ', Philadelphia, PA'));
+  $c = curl_init($url);
+  curl_setopt_array($c, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 7, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_USERAGENT => 'PhillyAfterSchool address lookup'));
+  $raw = curl_exec($c); $code = (int) curl_getinfo($c, CURLINFO_RESPONSE_CODE); curl_close($c);
+  if ($code !== 200 || !is_string($raw)) return null;
+  $j = json_decode($raw, true);
+  if ($test && is_array($j) && isset($j['content'])) $j = json_decode((string) base64_decode(str_replace("\n", '', (string) $j['content'])), true);
+  $all = is_array($j) && isset($j['result']['addressMatches']) && is_array($j['result']['addressMatches']) ? $j['result']['addressMatches'] : array();
+  foreach ($all as $x) {
+    $city = isset($x['addressComponents']['city']) ? strtoupper((string) $x['addressComponents']['city']) : '';
+    if ($city !== ($town !== '' && $town !== 'PHILADELPHIA' ? $town : 'PHILADELPHIA') || !isset($x['coordinates']['x'], $x['coordinates']['y'])) continue;
+    return array(round((float) $x['coordinates']['y'], 5), round((float) $x['coordinates']['x'], 5));
+  }
+  return null;
+}
+// What a manager typed, as the entry the data would carry; a refusal stops here with the field and a sentence (fail).
+// $was: the row being changed, or null for a new event. Gives array(entry, codes a person looks at first).
+function event_from_form(array $in, string $key, ?array $was): array {
+  global $CFG;
+  $l = listings(); $L = $l[$key]; $rules = events_rules(); $now = now(); $today = today_ny();
+  $old = $was ? ev_entry(ev_open($was['entry']) ?: array()) : null; $onSite = $was && $was['live'] !== '';
+  $line = function ($k, $label, $max, $field = '') use ($in) {
+    $v = trim((string) preg_replace('/\s+/u', ' ', str($in, $k, $max + 1)));
+    if (mb_strlen($v, 'UTF-8') > $max) fail($field !== '' ? $field : $k, $label . ' is too long: keep it to ' . $max . ' characters.');
+    return $v;
+  };
+  $title = $line('title', 'The name', EVENT_MAX['title']);
+  if (mb_strlen($title, 'UTF-8') < 4) fail('title', 'Give the event a name, like “Holiday Singalong”.');
+  $kind = str($in, 'kind', 20);
+  if (!isset(EVENT_KINDS[$kind])) fail('kind', 'Pick what kind of event it is.');
+  $types = array(); foreach (isset($CFG['eventTypes']) && is_array($CFG['eventTypes']) ? $CFG['eventTypes'] : array() as $t) $types[] = (string) $t[0];
+  $topics = isset($in['topics']) && is_array($in['topics']) ? array_values(array_unique(array_filter($in['topics'], function ($t) use ($types) { return is_string($t) && in_array($t, $types, true); }))) : array();
+  if (!$topics || count($topics) > 2) fail('topics', 'Pick one or two things it’s about.');
+  // when
+  $date = str($in, 'date', 10); $start = str($in, 'start', 5); $end = str($in, 'end', 5);
+  if (!rb_iso($date)) fail('date', 'Pick the day of the event.');
+  if (!preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $start)) fail('start', 'Give the time it starts.');
+  if ($end !== '' && (!preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $end) || $end <= $start)) fail('end', 'The end time has to be after the start. Leave it empty if you don’t have one.');
+  $begins = (new DateTime($date . ' ' . $start, new DateTimeZone('America/New_York')))->getTimestamp();
+  $moved = !$old || $old['date'] !== $date || $old['start'] !== $start;
+  if ($onSite && $begins < $now && $moved) fail('date', 'That time has passed. Pick one that’s still to come.');
+  if (!$onSite && $moved && $begins < $now + 86400) fail('date', 'Events start at least a day from now, so there’s time to check them and families can plan.');
+  if ($date > (new DateTime($today . ' +' . $rules['daysAhead'] . ' days'))->format('Y-m-d')) fail('date', 'That’s more than ' . $rules['daysAhead'] . ' days away. Post it closer to the day.');
+  // where
+  $where = str($in, 'where', 10); $place = array(); $at = isset($L['ev']['at']) && is_array($L['ev']['at']) ? $L['ev']['at'] : array();
+  if ($where === 'online') $place = array('online' => true);
+  elseif ($where === 'signup') $place = array('onSignup' => true);
+  elseif ($where === 'ours') {
+    $i = isset($in['at']) && is_int($in['at']) ? $in['at'] : 0;
+    if (!isset($at[$i])) fail('where', 'Your listing has no street address to use. Pick “Somewhere else” and type it.');
+    $place = array('address' => (string) $at[$i][0]); if (isset($at[$i][2])) $place['ll'] = array((float) $at[$i][1], (float) $at[$i][2]);
+  } elseif ($where === 'else') {
+    $pn = $line('place', 'The place’s name', EVENT_MAX['place']); $ad = $line('address', 'The address', EVENT_MAX['address']);
+    if ($pn === '' && $ad === '') fail('place', 'Say where it is: the place’s name, its street address, or both.');
+    if ($ad !== '' && !preg_match('/^\d+[A-Za-z]?(\s?[–-]\s?\d+)?\s+\S/u', $ad)) fail('address', 'Write the street address with its number, like 1901 S 9th St. Leave it empty if the place has none.');
+    if ($pn !== '') $place['name'] = $pn;
+    if ($ad !== '') {
+      $place['address'] = $ad;
+      $ll = null;
+      foreach ($at as $a) if (strcasecmp((string) $a[0], $ad) === 0 && isset($a[2])) $ll = array((float) $a[1], (float) $a[2]);
+      if (!$ll && $old && isset($old['place']['address'], $old['place']['ll']) && $old['place']['address'] === $ad) $ll = $old['place']['ll'];
+      if (!$ll) $ll = event_geocode($ad);
+      if ($ll) {
+        $d = 2 * 3958.8 * asin(sqrt(sin(deg2rad($ll[0] - 39.9526) / 2) ** 2 + cos(deg2rad(39.9526)) * cos(deg2rad($ll[0])) * sin(deg2rad($ll[1] + 75.1636) / 2) ** 2));
+        if ($d > 16) fail('address', 'That address looks like it’s outside the Philadelphia area. Check it, or write its town after the street.');
+        $place['ll'] = $ll;
+      }
+    }
+  } else fail('where', 'Say where it is.');
+  $ages = $line('ages', 'Who it’s for', EVENT_MAX['ages']);
+  if ($ages === '') fail('ages', 'Say who it’s for, like “All ages” or “Ages 4 to 8”.');
+  $cost = str($in, 'cost', 5); $price = $cost === 'paid' ? $line('price', 'The price', EVENT_MAX['price']) : '';
+  if (!in_array($cost, array('free', 'paid'), true)) fail('cost', 'Say whether it’s free.');
+  if ($cost === 'paid' && $price === '') fail('price', 'Give the price in a line, like “$50 a child”.');
+  $signup = !empty($in['signup']) && $in['signup'] !== 'none' ? 'required' : 'none';
+  $note = $line('note', 'The note', EVENT_MAX['note']);
+  // its link: on the listing's own website or a sign-up service the site knows, and open for anyone
+  $link = str($in, 'link', EVENT_MAX['link']);
+  if ($link !== '' && !($old && $old['link'] === $link)) {
+    if (!preg_match('~^https://[^\s<>"\']+$~i', $link)) fail('link', 'Paste the whole link. It starts with https://');
+    $host = rb_host($link); $ok = $host !== '' && isset($L['d']) && (string) $L['d'] !== '' && base_domain($host) === (string) $L['d'];
+    foreach (isset($CFG['signupHosts']) && is_array($CFG['signupHosts']) ? $CFG['signupHosts'] : array() as $h) if ($host === $h || substr($host, -strlen($h) - 1) === '.' . $h) $ok = true;
+    if (!$ok) fail('link', 'The link has to be on your own website, or on a sign-up service we know (Eventbrite, Sawyer, Google Forms and others).');
+    $opens = lf_link_opens($link);
+    if ($opens === 'gone') fail('link', 'That page didn’t open. Check the link.');
+    if ($opens === 'closed') fail('link', 'That page asks for a sign-in. Link to one that anyone can open.');
+  }
+  $entry = ev_entry(array('id' => $old ? $old['id'] : '', 'slug' => $old ? $old['slug'] : '', 'host' => $key, 'title' => $title, 'kind' => $kind, 'topics' => $topics, 'date' => $date, 'start' => $start, 'end' => $end, 'place' => $place,
+    'ages' => $ages, 'cost' => $cost, 'price' => $price, 'signup' => $signup, 'link' => $link, 'note' => $note, 'from' => $old ? $old['from'] : 'form', 'status' => 'live', 'rev' => 1));
+  list($bad, $held) = event_text_check($entry, listing_names(), mod_cfg(), mod_private());
+  if ($bad) {
+    $say = array('link' => 'no web addresses here. The link has a box of its own', 'contact' => 'no email addresses or phone numbers here', 'instructions' => 'say it plainly, for parents', 'unsuitable' => 'that isn’t right for a page families read',
+      'claim' => 'no “best” or guarantees here', 'licensing' => 'we can’t check a license or an accreditation, so leave it out here', 'child-named' => 'leave people’s names out here', 'words' => 'word it another way');
+    $label = array('title' => 'The name', 'note' => 'The note', 'ages' => 'Who it’s for', 'price' => 'The price', 'place' => 'The place’s name', 'address' => 'The address');
+    fail($bad[0], $label[$bad[0]] . ': ' . (isset($say[$bad[1]]) ? $say[$bad[1]] : $say['words']) . '.');
+  }
+  return array($entry, $held);
+}
+// The event's address on the site, made once: its name, the listing's, and the end of its id.
+function event_slug(string $title, string $listing, string $id): string {
+  $s = function ($v, $max) { $v = strtolower((string) preg_replace('/[’\']/u', '', $v)); $v = trim((string) preg_replace('/[^a-z0-9]+/', '-', $v), '-'); return trim(substr($v, 0, $max), '-'); };
+  return trim($s($title, 60) . '-' . $s((string) preg_replace('/\s*\(summer camp\)$/', '', $listing), 40), '-') . '-' . substr($id, -4);
+}
+// Its words passed: a run said so with the autopilot on, or the owner published it. A new event past the listing's limit
+// (its premium ended while it waited) goes to the owner instead.
+function event_pass(array $r): bool {
+  $entry = ev_open($r['entry']); if (!$entry) return false;
+  if ($r['live'] === '' && events_used((string) $r['listing']) > events_limit((string) $r['listing'])) { q("UPDATE events SET state = 'held', hold = 'limit', decided = ? WHERE id = ?", array(now(), $r['id'])); return false; }
+  q('UPDATE events SET good = ?, state = ?, hold = ?, decided = ? WHERE id = ?', array(ev_json(ev_part($entry, EVENT_WORDS)), $r['live'] === '' ? 'ready' : 'live', '', now(), $r['id']));
+  return true;
+}
+// A queue run's word on one event: "ok" passes it when the autopilot is on and the site's own checks agree; anything else
+// waits for the owner with the rule. Only for the version the run read. Gives 'skipped', 'held', 'waiting' or 'published'.
+function event_apply(string $id, int $ver, string $dec, string $rule, string $mode): string {
+  $r = row("SELECT e.* FROM events e JOIN claims c ON c.id = e.claim_id WHERE e.id = ? AND e.ver = ? AND e.state = 'sent' AND e.rated = 0 AND c.status = 'ok'", array($id, $ver));
+  if (!$r) return 'skipped';
+  if ($dec === 'hold') { q("UPDATE events SET rated = ?, say = 'hold', state = 'held', hold = ? WHERE id = ?", array(now(), $rule !== '' ? $rule : 'other', $id)); return 'held'; }
+  list($bad, $held) = event_text_check(ev_entry(ev_open($r['entry']) ?: array()), listing_names(), mod_cfg(), mod_private());
+  if ($bad || $held) { q("UPDATE events SET rated = ?, say = 'ok', state = 'held', hold = ? WHERE id = ?", array(now(), $bad ? $bad[1] : $held[0], $id)); return 'held'; }
+  q("UPDATE events SET rated = ?, say = 'ok', hold = '' WHERE id = ?", array(now(), $id));
+  if ($mode !== 'on') return 'waiting';
+  return event_pass($r) ? 'published' : 'held';
+}
+
+// ----- the pull requests -----
+// What GitHub says of a pull request: 'merged', 'closed', 'dirty' (it no longer merges), 'open', or '' (it can't be read).
+function event_pull_state(int $pr): string {
+  global $CFG;
+  list($c, $r) = offsite_gh('GET', '/repos/' . $CFG['repo'] . '/pulls/' . $pr, null);
+  if ($c !== 200 || !is_array($r)) return '';
+  if (!empty($r['merged'])) return 'merged';
+  if (isset($r['state']) && $r['state'] === 'closed') return 'closed';
+  return isset($r['mergeable_state']) && $r['mergeable_state'] === 'dirty' ? 'dirty' : 'open';
+}
+// Merged: what it carried is what main has now. An event that had no words waiting is live.
+function event_pull_merged(int $pr): void {
+  foreach (q("SELECT * FROM events WHERE pr = ? AND out != ''", array($pr))->fetchAll() as $r) q("UPDATE events SET live = out, out = '', pr = 0, state = CASE WHEN state = 'ready' THEN 'live' ELSE state END WHERE id = ?", array($r['id']));
+}
+// Closed without a merge: whoever closed it said no, so what it carried waits for the owner, on Needs you.
+function event_pull_closed(int $pr): void {
+  q("UPDATE events SET out = '', pr = 0, state = 'held', hold = 'pr-closed', decided = ? WHERE pr = ? AND out != ''", array(now(), $pr));
+}
+// Takes a pull request of ours back, so another can carry what its events say now.
+function event_pull_drop(int $pr): void {
+  global $CFG;
+  if ($pr < 1) return;
+  offsite_gh('PATCH', '/repos/' . $CFG['repo'] . '/pulls/' . $pr, array('state' => 'closed'));
+  q("UPDATE events SET out = '', pr = 0 WHERE pr = ?", array($pr));
+}
+// One pull request with everything a listing's events need on main now: new ones that passed, changes, cancellations. One
+// already open with an older version of any of them is closed once the new one is up. Gives its number, or 0: nothing to
+// carry, or it couldn't be made (the hourly job tries again).
+function events_publish(string $key): int {
+  global $CFG;
+  $repo = isset($CFG['repo']) ? (string) $CFG['repo'] : ''; $l = listings();
+  if ($repo === '' || offsite_token() === '' || !function_exists('curl_init') || !isset($l[$key]) || !empty($l[$key]['h'])) return 0;
+  $all = q("SELECT * FROM events WHERE listing = ? AND state IN ('sent', 'held', 'ready', 'live') ORDER BY created", array($key))->fetchAll();
+  $rows = array(); foreach ($all as $r) if (ev_wants_pull($r)) $rows[$r['id']] = $r;
+  if (!$rows) return 0;
+  // The rest of a pull request that is replaced comes along.
+  $olds = array(); foreach ($rows as $r) if ((int) $r['pr'] > 0) $olds[(int) $r['pr']] = 1;
+  foreach ($all as $r) if (!isset($rows[$r['id']]) && isset($olds[(int) $r['pr']]) && $r['out'] !== '' && ev_next($r)) $rows[$r['id']] = $r;
+  $rows = array_slice($rows, 0, EVENT_A_PULL, true);
+  $entries = array(); $published = array();
+  foreach ($rows as $r) { $entries[] = ev_next($r); if ($r['live'] !== '') $published[] = (string) $r['id']; }
+  $base = '/repos/' . $repo; $id = substr($key, 2); $file = 'data/events.json';
+  list($c, $r) = offsite_gh('GET', $base . '/git/ref/heads/main');
+  if ($c !== 200 || !is_array($r) || !isset($r['object']['sha'])) return 0;
+  $head = (string) $r['object']['sha'];
+  list($c, $f) = offsite_gh('GET', $base . '/contents/' . $file . '?ref=main');
+  if ($c !== 200 || !is_array($f) || !isset($f['content'], $f['sha'])) return 0;
+  $text = (string) $f['content'];
+  if (isset($f['encoding']) && $f['encoding'] === 'none') {   // over 1 MB: by its sha
+    list($c, $b) = offsite_gh('GET', $base . '/git/blobs/' . $f['sha']);
+    if ($c !== 200 || !is_array($b) || !isset($b['content'])) return 0;
+    $text = (string) $b['content'];
+  }
+  list($new, $wrote, $why) = ev_file_put((string) base64_decode(str_replace("\n", '', $text)), $entries, $published);
+  if ($why === 'gone') { q("UPDATE events SET state = 'held', hold = 'taken-down', out = '', pr = 0, decided = ? WHERE id = ?", array(now(), $wrote[0])); return 0; }   // the owner took it off main: it waits for them
+  if ($why === 'same') {   // main has all of it already
+    foreach ($wrote as $e) q("UPDATE events SET live = ?, out = '', pr = 0, state = CASE WHEN state = 'ready' THEN 'live' ELSE state END WHERE id = ?", array(ev_json($e), $e['id']));
+    foreach (array_keys($olds) as $o) offsite_gh('PATCH', $base . '/pulls/' . $o, array('state' => 'closed'));
+    return 0;
+  }
+  if ($why !== '') return 0;
+  $branch = 'manager-event-' . $id . '-' . base_convert((string) now(), 10, 36);
+  list($c, $r) = offsite_gh('POST', $base . '/git/refs', array('ref' => 'refs/heads/' . $branch, 'sha' => $head));
+  if ($c === 422) { $branch .= bin2hex(random_bytes(2)); list($c, $r) = offsite_gh('POST', $base . '/git/refs', array('ref' => 'refs/heads/' . $branch, 'sha' => $head)); }
+  if ($c !== 201) return 0;
+  $name = (string) $l[$key]['n']; $n = count($wrote);
+  list($c) = offsite_gh('PUT', $base . '/contents/' . $file, array('message' => 'Events from ' . $name . ': ' . implode(', ', array_map(function ($e) { return $e['title']; }, $wrote)), 'content' => base64_encode($new), 'sha' => (string) $f['sha'], 'branch' => $branch));
+  if ($c !== 200 && $c !== 201) return 0;
+  $ev = array('run' => $branch, 'items' => array_map(function ($e) { return array('item' => $e['id'], 'kind' => 'event', 'listing' => 'b:' . $e['id'], 'outcome' => 'published'); }, $wrote));
+  list($c) = offsite_gh('PUT', $base . '/contents/evidence/' . $branch . '.json', array('message' => 'Evidence: events from ' . $name, 'content' => base64_encode(repo_json($ev)), 'branch' => $branch));
+  if ($c !== 200 && $c !== 201) return 0;
+  // What each event carries is kept before the pull request opens: the gate asks about it (event_check) as soon as it does.
+  foreach ($wrote as $e) q('UPDATE events SET out = ? WHERE id = ?', array(ev_json($e), $e['id']));
+  $say = array(); foreach ($wrote as $e) $say[] = '- **' . $e['title'] . '** (' . ev_kind($e) . '): ' . ev_when($e) . '. ' . ev_where($e) . '. ' . ev_price($e) . '.' . ($e['status'] === 'cancelled' ? ' **Cancelled.**' : ($rows[$e['id']]['live'] !== '' ? ' Changed by the program.' : ''));
+  $body = 'The program manager of **' . $name . '** posted ' . ($n === 1 ? 'an event' : $n . ' events') . ' on ' . $CFG['siteName'] . ", from the listing's own tools.\n\n" . implode("\n", $say) . "\n\n"
+    . "The site checked each one, and the queue run or the owner read its words; a cancelled one, or one whose date, time, place or price changed, has no new words to read. The autopilot gate checks the entries and asks the site to confirm them (event_check) before it passes this. With the switch on, it publishes at the next hourly merge; in shadow mode, merge it by hand.\n\n"
+    . "Nothing here came from a parent, and no one's name or email address is in it.";
+  list($c, $pr) = offsite_gh('POST', $base . '/pulls', array('title' => 'Program manager’s event' . ($n === 1 ? ': ' . $wrote[0]['title'] : 's') . ' (' . $name . ')', 'head' => $branch, 'base' => 'main', 'body' => $body));
+  if ($c !== 201 || !is_array($pr) || !isset($pr['number'])) { foreach ($wrote as $e) q("UPDATE events SET out = ?, pr = ? WHERE id = ?", array($rows[$e['id']]['out'], (int) $rows[$e['id']]['pr'], $e['id'])); return 0; }
+  $num = (int) $pr['number'];
+  foreach ($wrote as $e) {
+    q('UPDATE events SET pr = ? WHERE id = ?', array($num, $e['id']));
+    event_queue_item($rows[$e['id']], $e, 'waiting', 'published', '', 'event', $num);
+  }
+  foreach (array_keys($olds) as $o) offsite_gh('PATCH', $base . '/pulls/' . $o, array('state' => 'closed'));
+  bump('event_pull');
+  return $num;
+}
+// The event as a queue item, so its manager is told once: when it is on the site, or that it wasn't posted. One told it
+// wasn't posted before is told again when a later version is.
+function event_queue_item(array $r, array $e, string $state, string $outcome, string $reason, string $run, int $pr): void {
+  $email = (string) val('SELECT u.email FROM claims c JOIN users u ON u.id = c.user_id WHERE c.id = ?', array((int) $r['claim_id']));
+  q("INSERT OR IGNORE INTO queue_items (id, kind, email, listing, what, seen, state, told) VALUES (?, 'event', ?, ?, ?, ?, 'waiting', 0)", array($r['id'], $email, $r['listing'], queue_one($e['title'], 120), now()));
+  q('UPDATE queue_items SET told = CASE WHEN outcome = \'declined\' THEN 0 ELSE told END, tries = 0, email = ?, what = ?, state = ?, outcome = ?, reason = ?, run = ?, pr = ?, decided = ? WHERE id = ?', array($email, queue_one($e['title'], 120), $state, $outcome, $reason, $run, $pr, now(), $r['id']));
+}
+// Is an event in a pull request still one the site would publish? A cancelled one always is. Otherwise: the listing is
+// claimed, a new one is inside its limit, its day hasn't passed, what it carries is what its manager has now (its words
+// the ones that passed), and nothing the form refuses is in it.
+function event_clean(array $r, array $out): bool {
+  $n = ev_next($r);
+  if (!$n || !ev_same($n, $out) || in_array($r['state'], array('off', 'found', 'test'), true)) return false;
+  if ($out['status'] === 'cancelled') return $r['live'] !== '';
+  if (!val("SELECT 1 FROM claims WHERE listing = ? AND status = 'ok'", array($r['listing']))) return false;
+  if ($r['live'] === '' && events_used((string) $r['listing']) > events_limit((string) $r['listing'])) return false;
+  list($bad) = event_text_check($out, listing_names(), mod_cfg(), mod_private());
+  return !$bad && !ev_past($out, today_ny());
+}
+// What is different from the pages now, for the events on them (the public "claimed" request): one its manager
+// cancelled, or whose date, time, place or price changed, as the words the pages show. Nothing about who.
+function events_changed(): array {
+  global $CFG; $out = array();
+  foreach (isset($CFG['events']) && is_array($CFG['events']) ? $CFG['events'] : array() as $id => $b) {
+    $r = row("SELECT entry, state, hold FROM events WHERE id = ? AND live != ''", array((string) $id)); if (!$r || $r['state'] === 'off' || in_array($r['hold'], array('pr-closed', 'taken-down'), true)) continue;
+    $e = ev_open($r['entry']); if (!$e) continue;
+    $e = ev_entry($e);
+    if (hash_equals((string) $b['f'], ev_facts_sum($e))) continue;
+    $out[$id] = array('x' => $e['status'] === 'cancelled') + array('d' => $e['date'], 'when' => ev_when($e), 'where' => ev_where($e), 'price' => ev_price($e));
+  }
+  return $out;
+}
+// Every hour, with the queue: events whose words a run passed while the autopilot was off publish once it is on, what
+// main doesn't have yet gets its pull request, and an event nobody can post any more (its claim or its account is gone)
+// goes if it was never published.
+function events_run(): array {
+  $res = array('pulls' => 0);
+  if (!events_on()) return $res;
+  foreach (q("SELECT e.* FROM events e WHERE e.live = '' AND e.state != 'found' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = e.listing AND c.status = 'ok') LIMIT 20")->fetchAll() as $r) {
+    if ((int) $r['pr'] > 0) { if (event_pull_state((int) $r['pr']) === 'merged') { event_pull_merged((int) $r['pr']); continue; } event_pull_drop((int) $r['pr']); }
+    if ($r['claim_id'] === null) q('DELETE FROM events WHERE id = ?', array($r['id'])); elseif ($r['state'] !== 'off') q("UPDATE events SET state = 'off', decided = ? WHERE id = ?", array(now(), $r['id']));
+    q("UPDATE queue_items SET state = 'closed', told = -7 WHERE id = ? AND told = 0", array($r['id']));
+  }
+  // One whose day came while it waited for someone: there is nothing left to post, or to change.
+  foreach (q("SELECT id, entry, live FROM events WHERE state IN ('sent', 'held')")->fetchAll() as $r) { $e = ev_open($r['entry']); if ($e && ev_past(ev_entry($e), today_ny())) q("UPDATE events SET state = ?, hold = '' WHERE id = ?", array($r['live'] === '' ? 'off' : 'live', $r['id'])); }
+  $waiting = q("SELECT e.* FROM events e JOIN claims c ON c.id = e.claim_id WHERE e.state = 'sent' AND e.say = 'ok' AND e.hold = '' AND c.status = 'ok' ORDER BY e.changed LIMIT 10")->fetchAll();
+  if ($waiting && content_mode() === 'on') foreach ($waiting as $r) event_pass($r);
+  $keys = array(); foreach (q("SELECT * FROM events WHERE state IN ('sent', 'held', 'ready', 'live') AND good != ''")->fetchAll() as $r) if (ev_wants_pull($r)) $keys[$r['listing']] = 1;
+  foreach (array_slice(array_keys($keys), 0, 8) as $k) if (events_publish((string) $k)) $res['pulls']++;
+  return $res;
 }
 
 // ---------- payments through Stripe, and the Sponsored page (step P7) ----------
@@ -4048,8 +4471,9 @@ function stripe_apply(string $type, array $o, string $evId, int $now): array {
     $ask = row('SELECT plan FROM premium_asks WHERE listing = ? ORDER BY created DESC LIMIT 1', array($key));
     $f['plan'] = $ask ? (string) $ask['plan'] : '';
     $was = is_premium($key);
-    q("INSERT INTO premium (listing, since, via, plan, customer, sub, ends, unpaid) VALUES (?, ?, 'stripe', ?, ?, ?, 0, 0)
-       ON CONFLICT(listing) DO UPDATE SET via = 'stripe', plan = CASE WHEN excluded.plan != '' THEN excluded.plan ELSE premium.plan END, customer = excluded.customer, sub = excluded.sub, ends = 0, unpaid = 0",
+    // Paid for, so the listing can have several events up at once (step B1).
+    q("INSERT INTO premium (listing, since, via, plan, customer, sub, ends, unpaid, events) VALUES (?, ?, 'stripe', ?, ?, ?, 0, 0, 1)
+       ON CONFLICT(listing) DO UPDATE SET events = 1, via = 'stripe', plan = CASE WHEN excluded.plan != '' THEN excluded.plan ELSE premium.plan END, customer = excluded.customer, sub = excluded.sub, ends = 0, unpaid = 0",
       array($key, $now, $f['plan'], $f['customer'], $f['sub']));
     if (!$was) { stripe_tell('on', $key); bump('stripe_on'); }
     return array('done', $was ? 'already' : '', $f);
@@ -4370,7 +4794,7 @@ function owner_summary(string $today, string $clock, bool $force = false): array
   $codeWait = ap_code_waiting($db, $codeMode);   // step W1
   $waiting = needs_count($held, $prs) + count($codeWait);
   $parts = array();
-  foreach (array(array(count($codeWait), 'code pull request'), array(count($prs), 'run pull request'), array(count($held['claims']), 'claim'), array(count($held['reviews']), 'review'), array(count($held['photos']), 'photo'), array(count($held['extras']), 'manager’s words or offer', 'managers’ words or offers'), array(count($held['premium']), 'premium sign-up'), array(count($held['payments']), 'payment that matches no listing', 'payments that match no listing'), array(count($held['updates']), 'manager’s update to apply', 'managers’ updates to apply'), array(count($held['queue']), 'item a run held', 'items a run held'), array(count($held['mail']), 'email from a person', 'emails from people')) as $x) if ($x[0]) $parts[] = sum_plural($x[0], $x[1], isset($x[2]) ? $x[2] : '');
+  foreach (array(array(count($codeWait), 'code pull request'), array(count($prs), 'run pull request'), array(count($held['claims']), 'claim'), array(count($held['reviews']), 'review'), array(count($held['photos']), 'photo'), array(count($held['extras']), 'manager’s words or offer', 'managers’ words or offers'), array(count($held['premium']), 'premium sign-up'), array(count($held['payments']), 'payment that matches no listing', 'payments that match no listing'), array(count($held['updates']), 'manager’s update to apply', 'managers’ updates to apply'), array(count($held['events']), 'event'), array(count($held['queue']), 'item a run held', 'items a run held'), array(count($held['mail']), 'email from a person', 'emails from people')) as $x) if ($x[0]) $parts[] = sum_plural($x[0], $x[1], isset($x[2]) ? $x[2] : '');
   $lines = array();
   $lines[] = array($waiting ? t(__T("{n} things wait for your say: {list}."), $v + array('n' => $waiting, 'list' => implode(', ', $parts))) : t(__T("Nothing is waiting for you."), $v), $site . '/edit/needs/');
   if ($mode !== '') $lines[] = array(t(__T("The autopilot is {mode}."), $v + array('mode' => $mode)), '');
@@ -4623,6 +5047,9 @@ if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') {
   // school closings (step P8): off, the watch alone, or families' side too, for one request
   $tc = isset($in['test_closures']) && is_string($in['test_closures']) ? $in['test_closures'] : (isset($_GET['test_closures']) && is_string($_GET['test_closures']) ? $_GET['test_closures'] : (isset($_SERVER['HTTP_X_PAS_TEST_CLOSURES']) ? (string) $_SERVER['HTTP_X_PAS_TEST_CLOSURES'] : ''));
   if (in_array($tc, array('off', 'watch', 'families'), true)) $GLOBALS['PAS_CLOSURES'] = $tc;
+  // events (step B1): off or on for one request
+  $te = isset($in['test_events']) && is_string($in['test_events']) ? $in['test_events'] : (isset($_GET['test_events']) && is_string($_GET['test_events']) ? $_GET['test_events'] : (isset($_SERVER['HTTP_X_PAS_TEST_EVENTS']) ? (string) $_SERVER['HTTP_X_PAS_TEST_EVENTS'] : ''));
+  if ($te === 'on' || $te === 'off') $GLOBALS['PAS_EVENTS'] = $te === 'on';
   $tk = isset($in['test_clock']) && is_int($in['test_clock']) ? $in['test_clock'] : (isset($_GET['test_clock']) && ctype_digit((string) $_GET['test_clock']) ? (int) $_GET['test_clock'] : (isset($_SERVER['HTTP_X_PAS_TEST_CLOCK']) && ctype_digit((string) $_SERVER['HTTP_X_PAS_TEST_CLOCK']) ? (int) $_SERVER['HTTP_X_PAS_TEST_CLOCK'] : 0));
   if ($tk > 0) $GLOBALS['PAS_CL_NOW'] = $tk;
 }
@@ -4648,6 +5075,19 @@ switch ($method . ' ' . $action) {
     // a page view from a browser with a school saved: one more for that school this month (for the listing's manager, as a number)
     $sch = str($in, 's', 60);
     if ($k === 'view' && $sch !== '' && premium_mode() !== 'off' && in_array($sch, schools(), true)) q('INSERT INTO hits_school (listing, school, month, n) VALUES (?, ?, ?, 1) ON CONFLICT(listing, school, month) DO UPDATE SET n = n + 1', array($key, $sch, substr(today_ny(), 0, 7)));
+    out(array('ok' => true));
+  }
+
+  // ----- one more for an event (step B1): its page was opened, it was saved to a phone, or its sign-up link was followed.
+  // The same leave-outs as a listing's counts: a number a day, nothing about who, and not the listing's own managers. -----
+  case 'POST event_hit': {
+    $id = str($in, 'id', 12); $k = str($in, 'k', 8); $e = events_on() ? event_built($id) : null;
+    if (!$e || !in_array($k, EVENT_HIT_KINDS, true)) out(array('ok' => true));
+    $w = 'evhit:' . who();
+    if (too_many($w, HITS_AN_HOUR, 3600)) out(array('ok' => true));
+    note($w);
+    if (holds(current_user(), (string) $e['h'])) out(array('ok' => true));
+    q('INSERT INTO event_hits (event, k, day, n) VALUES (?, ?, ?, 1) ON CONFLICT(event, k, day) DO UPDATE SET n = n + 1', array($id, $k, today_ny()));
     out(array('ok' => true));
   }
 
@@ -5116,6 +5556,8 @@ switch ($method . ' ' . $action) {
     follow_off_all($u['id']); stop_mark($u['id'], '*', true);   // the emails stop even if the email list was never told
     q('UPDATE users SET home = NULL WHERE home = ?', array($u['id']));   // a co-parent of this account goes back to plans of their own (empty)
     q('DELETE FROM coparent WHERE owner_id = ? OR partner_id = ? OR email = ?', array($u['id'], $u['id'], $u['email']));
+    q("DELETE FROM events WHERE live = '' AND out = '' AND claim_id IN (SELECT id FROM claims WHERE user_id = ?)", array($u['id']));   // events this account sent that were never published (one on the site is the program's, and stays)
+    q("UPDATE queue_items SET email = '', told = CASE WHEN told = 0 THEN -7 ELSE told END WHERE kind = 'event' AND email = ?", array($u['email']));   // and nothing is left to write to them about
     q('DELETE FROM users WHERE id = ?', array($u['id']));   // memberships, children, saved weeks, sessions and owned groups go with it
     bump('account_deleted');
     set_session_cookie('', now() - 3600);
@@ -5174,7 +5616,7 @@ switch ($method . ' ' . $action) {
     if (!holds($u, $key)) fail('claim', 'Premium is added to a listing you’ve claimed. Claim this one first.', 403);
     if (empty($l[$key]['fr'])) fail('paid', 'Premium at no charge is for programs that are free for families. This listing shows a price, so premium is paid for on the premium page.', 403);
     if (!is_premium($key)) {
-      q("INSERT INTO premium (listing, since, via, ends, unpaid) VALUES (?, ?, 'free', 0, 0) ON CONFLICT(listing) DO UPDATE SET since = excluded.since, via = 'free', ends = 0, unpaid = 0", array($key, now()));
+      q("INSERT INTO premium (listing, since, via, ends, unpaid) VALUES (?, ?, 'free', 0, 0) ON CONFLICT(listing) DO UPDATE SET since = excluded.since, via = 'free', ends = 0, unpaid = 0, events = 0", array($key, now()));   // one event at a time, like any listing (step B1)
       bump('premium_free');
     }
     out(array('ok' => true, 'claims' => my_claims($u['id'])));
@@ -5198,7 +5640,9 @@ switch ($method . ' ' . $action) {
     // a program's standing answers about school closings, as its manager set them (step P8), while families' side is on
     $closure = array();
     if (closures_families_on()) foreach ($keys as $k) { $cp = closures_policy_of($k); if ($cp) $closure[$k] = $cp; }
-    out(array('ok' => true, 'claimed' => $keys, 'photos' => (object) $photos, 'space' => (object) $space, 'premium' => $prem, 'offers' => (object) $offers, 'closure' => (object) $closure));
+    // events its manager cancelled or moved since the pages were built (step B1): what is different, at once
+    $events = events_on() ? events_changed() : array();
+    out(array('ok' => true, 'claimed' => $keys, 'photos' => (object) $photos, 'space' => (object) $space, 'premium' => $prem, 'offers' => (object) $offers, 'closure' => (object) $closure) + (events_on() ? array('events' => (object) $events) : array()));
   }
 
   // The approved photo for a listing. Public: it is what the listing page shows.
@@ -5424,6 +5868,22 @@ switch ($method . ' ' . $action) {
     }
     if (!$e || $e['kind'] !== 'fields' || $e['listing'] !== $key) out(array('ok' => true, 'known' => false, 'match' => false, 'verified' => false));
     out(array('ok' => true, 'known' => true, 'match' => (string) $e['sum'] !== '' && hash_equals((string) $e['sum'], $sum), 'verified' => isset($l[$key]) && claim_by_domain($e, $l[$key])));
+  }
+
+  // The gate's question about an event in a manager-event- pull request (askEvent in scripts/gate.mjs): does the site have
+  // it, are these the values its manager set, and is it still clean: the listing claimed and inside its limit, the site's
+  // checks passing, its words the ones a run or the owner passed? Yes or no only: never why, never who.
+  case 'GET event_check': {
+    $id = isset($_GET['id']) && is_string($_GET['id']) ? $_GET['id'] : '';
+    $sum = isset($_GET['sum']) && is_string($_GET['sum']) ? strtolower($_GET['sum']) : '';
+    if (too_many('evcheck:' . who(), 240, 3600)) fail('slow', 'Too many questions. Try again in an hour.', 429);
+    note('evcheck:' . who());
+    if (!preg_match(EVENT_ID, $id) || !preg_match('/^[0-9a-f]{64}$/', $sum)) fail('bad', 'That request was not understood.');
+    $r = events_on() ? row('SELECT * FROM events WHERE id = ?', array($id)) : null;
+    if (!$r || !isset(listings()[$r['listing']])) out(array('ok' => true, 'known' => false, 'match' => false, 'clean' => false));
+    $o = ev_open($r['out']);
+    $match = $o !== null && hash_equals(ev_sum($o), $sum);
+    out(array('ok' => true, 'known' => true, 'match' => $match, 'clean' => $match && event_clean($r, ev_entry($o))));
   }
 
   // Has a second session read this code pull request at this commit, and passed it? Asked by the autopilot gate and the
@@ -5680,6 +6140,82 @@ switch ($method . ' ' . $action) {
     if (!holds($u, $key)) q('INSERT INTO hits (listing, k, day, n) VALUES (?, ?, ?, 1) ON CONFLICT(listing, k, day) DO UPDATE SET n = n + 1', array($key, 'ask', today_ny()));
     bump('ask');
     out(array('ok' => true));
+  }
+
+  // ----- events (step B1; docs/events.md) -----
+  // A manager posts an event from the Events tab, or changes one ("id"). Checked here at once; a refusal says which field
+  // and why. New words wait for the queue run (or a person); a change to only the date, time, place or price shows right
+  // away and goes to the data without one.
+  case 'POST event_save': {
+    $u = need_user();
+    if (!events_on()) fail('off', 'Events aren’t available yet.', 403);
+    $key = str($in, 'listing', 90); $l = listings();
+    $c = row("SELECT id, via, decided FROM claims WHERE user_id = ? AND listing = ? AND status = 'ok'", array($u['id'], $key));
+    if (!$c) fail('claim', 'You can post events once your claim on this listing stands.', 403);
+    if (!isset($l[$key]['ev'])) fail('listing', 'That listing isn’t on the site any more.', 404);
+    if (too_many('evsave:' . $u['id'], EVENT_SAVES_A_DAY, 86400)) fail('slow', 'That’s a lot of events for one day. Try again tomorrow.', 429);
+    $id = str($in, 'id', 12); $was = null;
+    if ($id !== '') {
+      $was = preg_match(EVENT_ID, $id) ? row('SELECT * FROM events WHERE id = ? AND listing = ?', array($id, $key)) : null;
+      if (!$was || in_array($was['state'], array('off', 'found'), true)) fail('gone', 'That event isn’t here any more. Reload the page.', 404);
+      // A pull request of its that merged since the last hourly look: what it carried is on the site now.
+      if ((int) $was['pr'] > 0 && event_pull_state((int) $was['pr']) === 'merged') { event_pull_merged((int) $was['pr']); $was = row('SELECT * FROM events WHERE id = ?', array($id)); }
+      $e0 = ev_entry(ev_open($was['entry']) ?: array());
+      if ($e0['status'] !== 'live') fail('gone', 'That event is cancelled. Post it again as a new one if it’s back on.');
+      if (ev_past($e0, today_ny())) fail('gone', 'That event is over.');
+    } elseif (events_used($key) >= events_limit($key)) {
+      $max = events_limit($key); $r = events_rules();
+      fail('limit', $max >= $r['max'] ? 'You have ' . $max . ' events up or on their way, the most a listing can have at once. When one passes or is cancelled, you can post the next.' : 'You have your free event up. When it passes or you cancel it, you can post the next. Premium listings can have up to ' . $r['max'] . ' at once.', 403);
+    }
+    list($entry, $held) = event_from_form($in, $key, $was);
+    note('evsave:' . $u['id']);
+    $test = !empty($l[$key]['h']); $now = now();
+    $fresh = $c['via'] === 'code' && (int) $c['decided'] > $now - 86400;   // a claim by code under a day old: the first event waits for the owner
+    // New words go to the queue run, or to a person first when the text rules caught something in them.
+    $state = $test ? 'test' : ($held || $fresh ? 'held' : 'sent'); $hold = $test ? '' : ($held ? $held[0] : ($fresh ? 'new-claim' : ''));
+    if (!$was) {
+      $entry['id'] = 'b' . bin2hex(random_bytes(5)); $entry['slug'] = event_slug($entry['title'], (string) $l[$key]['n'], $entry['id']);
+      q('INSERT INTO events (id, listing, claim_id, entry, state, hold, created, changed) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', array($entry['id'], $key, $c['id'], ev_json($entry), $state, $hold, $now, $now));
+      bump('event_sent');
+    } else {
+      $good = ev_open($was['good']); $same = ev_same_part($entry, $e0, EVENT_WORDS);
+      // The words that passed stay as they are: nothing to read again, whatever else changed. The rest is read again: new
+      // words, and a held event sent back with another date (the run may have held it for what its page says).
+      if ($good && ev_same_part($entry, array_merge($entry, $good), EVENT_WORDS)) { $state = $was['live'] !== '' ? 'live' : 'ready'; $hold = ''; }
+      if ($test) $state = 'test';
+      // One not on the site yet isn't posted with its old words while the new ones are read.
+      $words0 = $was['live'] === '' && !in_array($state, array('ready'), true);
+      if ($words0 && (int) $was['pr'] > 0) event_pull_drop((int) $was['pr']);
+      $again = !($state === 'sent' && $was['state'] === 'sent' && $was['say'] === 'ok' && $same);   // a run has passed these words, and only the date, time, place or price is different
+      if ($words0) q("UPDATE events SET good = '' WHERE id = ?", array($id));
+      q("UPDATE events SET claim_id = ?, entry = ?, state = ?, hold = ?, ver = ver + 1, rated = CASE WHEN ? THEN 0 ELSE rated END, say = CASE WHEN ? THEN '' ELSE say END, changed = ? WHERE id = ?", array($c['id'], ev_json($entry), $state, $hold, $again ? 1 : 0, $again ? 1 : 0, $now, $id));
+      bump('event_changed');
+    }
+    if ($was && !$test) events_publish($key);   // what needs no reading goes to the data now
+    out(array('ok' => true, 'claims' => my_claims($u['id'])));
+  }
+  // Cancels one: marked Cancelled on the site at once when it is there, and simply taken back when it never was.
+  case 'POST event_cancel': {
+    $u = need_user();
+    if (!events_on()) fail('off', 'Events aren’t available yet.', 403);
+    $key = str($in, 'listing', 90); $id = str($in, 'id', 12);
+    if (!holds($u, $key)) fail('claim', 'You can do this once your claim on this listing stands.', 403);
+    $r = preg_match(EVENT_ID, $id) ? row('SELECT * FROM events WHERE id = ? AND listing = ?', array($id, $key)) : null;
+    if (!$r || in_array($r['state'], array('off', 'found'), true)) fail('gone', 'That event isn’t here any more. Reload the page.', 404);
+    if ((int) $r['pr'] > 0 && event_pull_state((int) $r['pr']) === 'merged') { event_pull_merged((int) $r['pr']); $r = row('SELECT * FROM events WHERE id = ?', array($id)); }
+    $e = ev_entry(ev_open($r['entry']) ?: array());
+    if ($r['live'] === '') {
+      q("UPDATE events SET state = 'off', hold = '', changed = ?, decided = ? WHERE id = ?", array(now(), now(), $id));
+      if ((int) $r['pr'] > 0) event_pull_drop((int) $r['pr']);
+    } elseif ($e['status'] === 'live') {
+      // Cancelled with the words it has on the site: anything waiting to be read isn't needed now.
+      $good = ev_open($r['good']); $e = ev_entry(array_merge($e, $good ?: array(), array('status' => 'cancelled')));
+      q("UPDATE events SET entry = ?, state = 'live', hold = '', say = '', ver = ver + 1, changed = ? WHERE id = ?", array(ev_json($e), now(), $id));
+    }
+    q('UPDATE queue_items SET told = -7 WHERE id = ? AND told = 0', array($id));   // never told it is live after it was cancelled
+    bump('event_cancelled');
+    events_publish($key);
+    out(array('ok' => true, 'claims' => my_claims($u['id'])));
   }
 
   // A manager writes a premium listing's own words, its offer line, or names its Kids' Playground pin. It waits for the

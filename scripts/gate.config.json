@@ -1,9 +1,9 @@
 {
   "about": "Settings for the autopilot gate (scripts/gate.mjs, docs/listings.md \"The autopilot gate\"). These are starting values: loosen a rule that keeps holding changes Josh approves, tighten one when a merged change has to be undone. Sender and spam thresholds are not here: the repository is public, so they live in a private file on the host (Phase 2).",
 
-  "branches": ["queue-", "new-schools-", "camps-", "weekly-", "monthly-check-", "manager-edit-"],
+  "branches": ["queue-", "new-schools-", "camps-", "weekly-", "monthly-check-", "manager-edit-", "manager-event-"],
   "authors": ["shwamansilverbauer"],
-  "allow": ["data/programs.json", "data/schools.json", "data/camps.json", "data/geo.json", "data/reading.json", "data/news.json", "data/school-dates.json", "data/reviews.json"],
+  "allow": ["data/programs.json", "data/schools.json", "data/camps.json", "data/geo.json", "data/reading.json", "data/news.json", "data/school-dates.json", "data/reviews.json", "data/events.json"],
   "evidenceDir": "evidence/",
 
   "bookkeeping": ["lastVerified", "checked", "read", "looked", "lastReviewed", "added", "seen", "check"],
@@ -14,7 +14,16 @@
     "new-schools-": { "schools": 6 },
     "camps-": { "listings": 15 },
     "monthly-check-": { "values": 40 },
-    "manager-edit-": { "listings": 1 }
+    "manager-edit-": { "listings": 1 },
+    "manager-event-": { "events": 10 }
+  },
+
+  "events": {
+    "about": "Events from listings (step B1; docs/events.md). What an entry in data/events.json may be, as the site (src/server/events.php) and the build (build.mjs) have it too; a test compares the three. Only a manager-event- pull request, which the site opens itself, may touch the file, and the gate asks the site to confirm each entry (GET event_check).",
+    "kinds": ["open-house", "trial", "show", "workshop", "night-out", "family", "info"],
+    "topics": ["aftercare", "music", "theater", "art", "movement", "stem", "academics", "games", "nature", "daycamp", "clubs", "rec-center"],
+    "max": { "title": 70, "note": 280, "price": 60, "place": 80, "address": 120, "ages": 60, "link": 500 },
+    "daysAhead": 120
   },
 
   "quoteMax": 300,

@@ -69,7 +69,7 @@ const READY = 'autopilot-ready';   // the label the hourly merger looks for (scr
 const TEST_ORIGIN = (process.env.GATE_TEST_ORIGIN || '').replace(/\/$/, '');
 const BOOK = new Set(CFG.bookkeeping);
 const ALL_SCHOOLS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/all-schools.json'), 'utf8')).schools || []; } catch { return []; } })();
-const KINDS = ['update', 'new-listing', 'new-school', 'link', 'date', 'note', 'told', 'review', 'news'];
+const KINDS = ['update', 'new-listing', 'new-school', 'link', 'date', 'note', 'told', 'review', 'event', 'news'];
 const OUTCOMES = ['published', 'held', 'declined', 'duplicate', 'needs-info', 'no-change'];
 const HOWS = ['fetch', 'browser', 'person'];
 const STRICT = { fetch: 0, browser: 1, person: 2 };
@@ -162,8 +162,8 @@ export const norm = s => ' ' + String(s).toLowerCase().normalize('NFKD').replace
 // ---------------------------------------------------------------- the data, as records
 // Each allowlisted file becomes a map of records, each with a key the evidence file uses as "listing":
 // p:<program id>, s:<school id>, c:<camp id>, d:<school id> (its dates), n:<date>|<title> (What's new),
-// r:<review>, geo:<address>, reading:<match>, and <file>:* for a file's own top-level fields.
-const FILEKEY = { 'data/programs.json': 'p', 'data/schools.json': 's', 'data/camps.json': 'c', 'data/school-dates.json': 'd', 'data/news.json': 'n', 'data/reviews.json': 'r', 'data/geo.json': 'geo', 'data/reading.json': 'reading' };
+// r:<review>, b:<event>, geo:<address>, reading:<match>, and <file>:* for a file's own top-level fields.
+const FILEKEY = { 'data/programs.json': 'p', 'data/schools.json': 's', 'data/camps.json': 'c', 'data/school-dates.json': 'd', 'data/news.json': 'n', 'data/reviews.json': 'r', 'data/events.json': 'b', 'data/geo.json': 'geo', 'data/reading.json': 'reading' };
 function recordsOf(file, data) {
   const m = new Map();
   if (data === null || data === undefined) return m;
@@ -175,6 +175,7 @@ function recordsOf(file, data) {
     case 'd': for (const [id, v] of Object.entries(data.schools || {})) add(`d:${id}`, v); rest(data, 'schools'); break;
     case 'n': for (const r of data) add(`n:${r.date}|${r.title}`, r); break;
     case 'r': for (const r of data) add(r && /^v[0-9a-f]{10}$/.test(r.id || '') ? `r:${r.id}` : `r:${r.id || r.program || r.programId || ''}|${r.date || ''}|${r.name || ''}`, r); break;   // a review the site stored has its own id (Phase 6)
+    case 'b': for (const r of Array.isArray(data.events) ? data.events : []) add(`b:${r && r.id || ''}`, r); rest(data, 'events'); break;
     case 'geo': for (const [a, v] of Object.entries(data.places || {})) add(`geo:${a}`, v); rest(data, 'places'); break;
     case 'reading': for (const r of data) add(`reading:${r.match}`, r); break;
   }
@@ -352,6 +353,9 @@ export async function judge({ before, after, changed, evidenceText, branch, test
     else whole.push(`It changes ${f}, which is not a data file the autopilot may change.`);
   }
   for (const f of CFG.allow) if (after[f] === undefined && changed.includes(f)) whole.push(`${f} is not valid JSON.`);
+  // Events (step B1): only the site's own pull requests touch them, and those touch nothing else.
+  if (changed.includes(EVENTS_FILE) && !branch.startsWith(EVENT_BRANCH)) whole.push(`It changes ${EVENTS_FILE}. Events are posted by the people who run a program, from the site’s own tools, or published by Josh: a run never adds, changes or removes one.`);
+  if (branch.startsWith(EVENT_BRANCH)) for (const f of changed) if (CFG.allow.includes(f) && f !== EVENTS_FILE) whole.push(`It changes ${f}. A program’s events go in ${EVENTS_FILE} and nowhere else.`);
 
   // 2. What changed, record by record.
   const recs = {};   // key -> { before, after }
@@ -392,6 +396,7 @@ export async function judge({ before, after, changed, evidenceText, branch, test
     const type = key.split(':')[0];
     // Files with rules of their own, where no quote is needed or none can exist.
     if (type === 'r') { it.held.push(...await reviewReasons(b, a, ev, after['data/programs.json'] || before['data/programs.json'] || [], schoolsAfter)); return; }
+    if (type === 'b') { it.held.push(...await eventReasons(b, a, ev, { programs: after['data/programs.json'] || before['data/programs.json'] || [], camps: (after['data/camps.json'] || before['data/camps.json'] || {}).camps || [], rules })); return; }
     if (type === 'n') { it.held.push('What’s new is written in the site’s own words, with no provider page to check it against, so Josh reads it first.'); return; }
     if (type === 'geo') { if (b || !Array.isArray(a) || !(reachMiles(a) <= CAMPS.reachMiles + 1)) it.held.push(b ? 'It moves or removes a place on the map that was already there.' : `The new place on the map is more than ${CAMPS.reachMiles + 1} miles from City Hall.`); return; }
     if (type === 'reading') { if (!a) it.held.push('It takes a page out of data/reading.json, so the page would be trusted to a plain fetch again.'); else if (!['browser', 'person'].includes(a.how)) it.held.push(`"how" for ${a.match} must be browser or person.`); else if (b && STRICT[a.how] < STRICT[b.how]) it.held.push(`It loosens how ${a.match} is read (${b.how} to ${a.how}).`); return; }
@@ -507,6 +512,8 @@ export async function judge({ before, after, changed, evidenceText, branch, test
     const values = [...items.values()].reduce((n, i) => n + i.changes.length, 0);
     if (lim.listings && listings > lim.listings) whole.push(`It changes ${listings} listings; a ${pre.replace(/-$/, '')} run may change ${lim.listings} at most.`);
     if (lim.schools && schools > lim.schools) whole.push(`It adds ${schools} schools; a schools run may add ${lim.schools} at most.`);
+    const events = [...items.keys()].filter(k => k.startsWith('b:')).length;
+    if (lim.events && events > lim.events) whole.push(`It changes ${events} events; one pull request may carry ${lim.events} at most.`);
     if (lim.values && values > lim.values) whole.push(`It changes ${values} values; a monthly check may change ${lim.values} at most.`);
   }
   if (buildCheck) {
@@ -869,6 +876,108 @@ async function reviewReasons(b, a, ev, programsAfter, schoolsAfter) {
   else if (!site.clean) out.push('The site’s own checks hold it (the reviewer’s account, or a word on its private list). The reason is on the Needs-you page, not here.');
   return out;
 }
+// ---------------------------------------------------------------- events from listings (step B1; docs/events.md)
+// A program manager posts an event from the site's own tools; the site checks it, a run or Josh passes its words, and the
+// site opens a manager-event- pull request with the entry. The gate checks every field against the same lists and limits
+// the site has ("events" in scripts/gate.config.json), the text rules on its words, its link, and asks the site
+// (event_check) whether it has this event, whether these are the values its manager set, and whether it is still clean.
+// The site's reasons are never asked for or posted here. A changed entry keeps its id, address, host, where it came from
+// and the day it was posted; nothing is ever taken out of the file.
+const EVENTS_FILE = 'data/events.json', EVENT_BRANCH = 'manager-event-';
+const EVENT = CFG.events || { kinds: [], topics: [], max: {}, daysAhead: 120 };
+const EVENT_FIELDS = ['id', 'slug', 'host', 'title', 'kind', 'topics', 'date', 'start', 'end', 'place', 'ages', 'cost', 'price', 'signup', 'link', 'note', 'from', 'status', 'posted', 'rev'];
+const EVENT_KEEPS = ['slug', 'host', 'from', 'posted'];   // what a change never touches (nor the id, which is its name)
+// The values of an entry, one to a line, the same as ev_sum() in src/server/events.php.
+export function eventSum(e) {
+  const p = isObj(e.place) ? e.place : {}, n = x => Number(x).toFixed(5), str = x => x === undefined || x === null ? '' : String(x);
+  return crypto.createHash('sha256').update([e.id, e.slug, e.host, e.title, e.kind, (Array.isArray(e.topics) ? e.topics : []).join(','), e.date, e.start, e.end, p.name, p.address, Array.isArray(p.ll) && p.ll.length === 2 ? `${n(p.ll[0])},${n(p.ll[1])}` : '', p.online ? '1' : '', p.onSignup ? '1' : '',
+    e.ages, e.cost, e.price, e.signup, e.link, e.note, e.from, e.status, e.posted, e.rev].map(str).join('\n')).digest('hex');
+}
+// A text with the listing's own name taken out, whole or by its first words, as ev_own_out() does: "Mister John's Music"
+// reads like a person's name.
+function ownOut(text, name) {
+  let t = String(text).replace(/’/g, "'"); const w = String(name || '').replace(/\s*\(summer camp\)$/, '').replace(/’/g, "'").trim().split(/\s+/).filter(Boolean);
+  for (let n = w.length; n >= 1; n--) if (n > 1 || w.length === 1) t = t.replace(new RegExp(w.slice(0, n).join(' ').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), ' ');
+  return t;
+}
+// The text rules on one of an event's fields, as the site applies them to a manager's words.
+export function eventTextReasons(text, name, field = 'words') {
+  const t = ownOut(text, name), out = []; let m;
+  const h = hidden(t); if (h) out.push(`Its ${field} has text that seems to talk to an AI or asks to skip a rule (“${h}”). Marked suspicious.`);
+  if ((m = modRe('link')?.exec(t))) out.push(`Its ${field} has a link in it (“${m[0]}”).`);
+  if ((m = modRe('contact')?.exec(t))) out.push(`Its ${field} has contact details in it.`);
+  if ((m = modRe('profanity')?.exec(t))) out.push(`Its ${field} uses strong language.`);
+  if (field === 'address') return out;   // "Kelly Dr Philadelphia" isn't a person
+  if ((m = modRe('licensing')?.exec(t))) out.push(`Its ${field} claims a license or an accreditation (“${m[0]}”).`);
+  if ((m = modRe('claims')?.exec(t))) out.push(`Its ${field} makes a guarantee or a “best” claim (“${m[0]}”).`);
+  for (const p of Array.isArray(MOD.personNames) ? MOD.personNames : []) if ((m = new RegExp(p).exec(t))) { out.push(`Its ${field} may name a person (“${m[0]}”).`); break; }
+  return out;
+}
+const eventsAsked = new Map();
+async function askEvent(e) {
+  const key = e.id + ' ' + eventSum(e);
+  if (!eventsAsked.has(key)) eventsAsked.set(key, (async () => {
+    if (!SITE) return null;
+    try {
+      const r = await get(`${SITE}/groups/api.php?action=event_check&id=${encodeURIComponent(e.id)}&sum=${eventSum(e)}`, { headers: { accept: 'application/json', 'user-agent': UA, 'x-pas': '1' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && j.ok === true ? { known: j.known === true, match: j.match === true, clean: j.clean === true } : null;
+    } catch { return null; }
+  })());
+  return eventsAsked.get(key);
+}
+async function eventReasons(b, a, ev, { programs, camps, rules }) {
+  if (!a) return ['It takes an event out of the file. An event is cancelled, never removed.'];
+  if (!/^b[0-9a-f]{10}$/.test(a.id || '')) return ['An event needs the id the site gave it (“b” and ten letters and numbers).'];
+  const out = [], off = a.status === 'cancelled', M = EVENT.max || {};
+  const odd = Object.keys(a).filter(k => !EVENT_FIELDS.includes(k)), none = EVENT_FIELDS.filter(k => !(k in a));
+  if (odd.length) out.push(`It has fields an event doesn’t carry (${odd.join(', ')}).`);
+  if (none.length) out.push(`It is missing ${none.join(', ')}.`);
+  if (odd.length || none.length) return out;
+  const h = /^([pc]):([a-z0-9-]+)$/.exec(a.host || ''), host = h && (h[1] === 'p' ? programs : camps).find(x => x.id === h[2]);
+  if (!host) return ['Its listing isn’t on the site.'];
+  const text = ['title', 'ages', 'price', 'note', 'link'];
+  for (const k of text) if (typeof a[k] !== 'string' || a[k].length > (M[k] || 0) || /[\r\n]/.test(a[k])) out.push(`Its ${k} isn’t one line of up to ${M[k]} characters.`);
+  if (typeof a.title === 'string' && !a.title.trim()) out.push('It has no title.');
+  if (typeof a.slug !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.slug) || a.slug.length > 120) out.push('Its address isn’t in the shape the site gives one.');
+  if (!EVENT.kinds.includes(a.kind)) out.push('Its kind isn’t one the bulletin has.');
+  if (!Array.isArray(a.topics) || !a.topics.length || a.topics.length > 2 || a.topics.some(t => !EVENT.topics.includes(t))) out.push('Its topics aren’t one or two of the site’s types.');
+  const day = /^\d{4}-\d{2}-\d{2}$/, clock = /^([01]\d|2[0-3]):[0-5]\d$/;
+  if (!day.test(a.date || '') || !day.test(a.posted || '')) out.push('Its date isn’t a date.');
+  else if (a.date < TODAY) out.push('Its day has passed.');
+  else if (daysBetween(TODAY, a.date) > EVENT.daysAhead) out.push(`It is more than ${EVENT.daysAhead} days ahead.`);
+  if (!clock.test(a.start || '') || (a.end !== '' && (!clock.test(a.end || '') || a.end <= a.start))) out.push('Its times aren’t a start and a later end.');
+  const p = isObj(a.place) ? a.place : {}, keys = Object.keys(p).sort().join(',');
+  const placeOk = (keys === 'online' && p.online === true) || (keys === 'onSignup' && p.onSignup === true)
+    || (!!(p.name || p.address) && Object.keys(p).every(k => ['name', 'address', 'll'].includes(k)) && [['name', M.place], ['address', M.address]].every(([k, n]) => p[k] === undefined || (typeof p[k] === 'string' && p[k].trim() && p[k].length <= n)));
+  if (!placeOk) out.push('Its place isn’t a name, an address, “online” or “sent on sign-up”.');
+  else if (p.ll !== undefined && (!Array.isArray(p.ll) || p.ll.length !== 2 || !p.ll.every(x => typeof x === 'number') || !(reachMiles(p.ll) <= CAMPS.reachMiles + 1))) out.push(`Its place on the map is more than ${CAMPS.reachMiles + 1} miles from City Hall.`);
+  if (!['free', 'paid'].includes(a.cost) || !['none', 'required'].includes(a.signup) || !['form', 'page', 'sheet'].includes(a.from)) out.push('Its cost, its sign-up or where it came from isn’t one of the choices.');
+  if (!['live', 'cancelled'].includes(a.status) || (!b && off)) out.push(b ? 'Its status isn’t live or cancelled.' : 'A new event is live, not cancelled.');
+  if (!Number.isInteger(a.rev) || a.rev < 1 || (b ? !(a.rev > b.rev) : a.rev !== 1)) out.push(b ? 'Its version didn’t go up with the change.' : 'A new event’s version is 1.');
+  if (b) {
+    const moved = EVENT_KEEPS.filter(k => !same(a[k], b[k]));
+    if (moved.length) out.push(`It changes the event’s ${moved.join(', ')}, which never changes.`);
+    if (b.status === 'cancelled' && !off) out.push('It brings back a cancelled event.');
+  }
+  if (!(ev.items || []).some(x => isObj(x) && x.kind === 'event' && (x.listing === `b:${a.id}` || x.item === a.id))) out.push('The evidence file has no “event” record for it.');
+  if (out.length) return out;
+  // The text rules, on words that are new: ones that stand on the site already were passed before.
+  const was = b ? { title: b.title, note: b.note, ages: b.ages, price: b.price, place: (b.place || {}).name, address: (b.place || {}).address } : {};
+  const now = { title: a.title, note: a.note, ages: a.ages, price: a.price, place: p.name, address: p.address };
+  for (const [k, t] of Object.entries(now)) if (t && t !== was[k]) out.push(...eventTextReasons(t, host.name, k));
+  if (a.link && (!b || a.link !== b.link)) {
+    if (!isUrl(a.link) || !/^https:/i.test(a.link) || !(onSite(a.link, host.website) || inHosts(hostOf(a.link), CFG.signupHosts || []))) out.push(`Its link (${hostOf(a.link) || a.link}) isn’t on the program’s own site or a sign-up service the site knows.`);
+    else { const pg = await readPage(a.link, ruleHow(a.link, rules)); if (!pg.ok && !['person', 'pdf', 'closed', 'nobrowser'].includes(pg.why)) out.push(`Its link doesn’t open (${pg.why}).`); }
+  }
+  const site = await askEvent(a);
+  if (!site) out.push('The site couldn’t be asked about this event, so it waits.');
+  else if (!site.known) out.push('The site has no event with this id: events come only from the program managers’ own tools.');
+  else if (!site.match) out.push('Its details aren’t what its manager set.');
+  else if (!site.clean) out.push('The site’s own checks hold it (the claim, how many events the listing has up, or its words). The reason is on the site, not here.');
+  return out;
+}
 function labelOf(key, b, a, after, before) {
   const r = a || b || {};
   const [t, ...rest] = key.split(':'); const id = rest.join(':');
@@ -876,6 +985,7 @@ function labelOf(key, b, a, after, before) {
   if (t === 'd') { const s = [...(after['data/schools.json'] || []), ...(before['data/schools.json'] || [])].find(x => x.id === id); return 'Dates at ' + (s ? s.shortName || s.name : id); }
   if (t === 'n') return 'What’s new: ' + (r.title || id);
   if (t === 'r') { const p = [...(after['data/programs.json'] || []), ...(before['data/programs.json'] || [])].find(x => x.id === r.programId); return 'A review' + (p ? ' of ' + p.name : ''); }
+  if (t === 'b') return 'Event: ' + (r.title || id);
   if (t === 'geo') return 'Map place ' + id;
   if (t === 'reading') return 'How ' + id + ' is read';
   return key;
@@ -1410,7 +1520,7 @@ function split(v, dir, mb, branch, evFile) {
   }
   const swap = (from, to, keys, f) => {   // "to" with the records named by keys taken from "from" (or taken out)
     const out = JSON.parse(JSON.stringify(to));
-    const fromRecs = recordsOf(f, from), coll = { 'p': null, 's': null, 'n': null, 'r': null, 'reading': null, 'c': 'camps', 'd': 'schools', 'geo': 'places' }[FILEKEY[f]];
+    const fromRecs = recordsOf(f, from), coll = { 'p': null, 's': null, 'n': null, 'r': null, 'reading': null, 'c': 'camps', 'd': 'schools', 'b': 'events', 'geo': 'places' }[FILEKEY[f]];
     const rest = path.basename(f, '.json') + ':*';
     const list = coll === null ? out : out[coll];
     if (Array.isArray(list)) {
@@ -1468,6 +1578,7 @@ function draft(v, evFile, before, after) {
   const have = new Set(ev.items.flatMap(i => (i.fields || []).map(f => `${i.listing} ${f.path}`)));
   let n = 0;
   for (const i of v.items) {
+    if (i.key.startsWith('b:')) continue;   // an event: never a run's (the pull request is held as a whole)
     if (i.key.startsWith('r:')) {   // a review: one record of kind "review", with no fields (the gate asks the site about it)
       if (/^r:v[0-9a-f]{10}$/.test(i.key) && !ev.items.some(x => x.listing === i.key)) { ev.items.push({ item: i.key.slice(2), kind: 'review', listing: i.key, outcome: 'published' }); n++; }
       continue;
@@ -1613,7 +1724,7 @@ async function report() {
   console.log(md);
 }
 
-export const _reset = () => { pages.clear(); ages.clear(); asked.clear(); toldAsked.clear(); codeAsked.clear(); };
+export const _reset = () => { pages.clear(); ages.clear(); asked.clear(); toldAsked.clear(); codeAsked.clear(); eventsAsked.clear(); };
 export { windowWith, onTemplate, readEvidence, gh, ghOk, eligible, toldLines, CFG, MARK, READY, REPO, TODAY };
 export const CODE_CFG = CODE;
 

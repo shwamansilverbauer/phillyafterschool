@@ -259,14 +259,17 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   // The switches (data/switches.json, turned from /edit/switches/): the tests run every one on, whatever the live site
   // has: asks for pickup and the new account's dates screen (Phase 14, Part 1), the sign-up calendar (Part 2), the
   // Sponsored page (step P7), reading a manager's update back to them (step M1), sign-up dates needing an account,
-  // more of the listing in the manager's own fields (step M2), and school closings, the watch and families' side (P8).
+  // more of the listing in the manager's own fields (step M2), school closings, the watch and families' side (P8),
+  // and events from listings (B1), with made-up events in place of the live file's (tests/lib/events.mjs).
   // The builds with them off are tested on their own (34-build-requests.mjs, 37-build-signup-dates.mjs,
   // 43-api-stripe.mjs, 50-build-dates-gate.mjs; read-back off in 48-api-read-back.mjs; more fields off in
   // 59-api-more-fields.mjs and 61-web-more-fields.mjs; closings off and the watch alone in 62-api-closures.mjs and
-  // 63-build-closures.mjs).
+  // 63-build-closures.mjs; events off in 70-build-events.mjs and 71-api-events.mjs).
   const swFile = path.join(copy, 'data/switches.json');
   const sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
-  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true, moreFields: true, closures: ['watch', 'families'] }, null, 2) + '\n');
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true, moreFields: true, closures: ['watch', 'families'], events: true }, null, 2) + '\n');
+  const made = await import('./events.mjs');
+  fs.writeFileSync(path.join(copy, 'data/events.json'), made.asFile(made.FIXTURES));
   log(`building for ${TODAY} …`);
   const out = execFileSync('node', ['build.mjs'], { cwd: copy, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
   fs.renameSync(path.join(copy, 'dist'), pub);
@@ -321,6 +324,8 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
     premiumUnpaid(listing, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'premium-unpaid', listing, String(days)], { encoding: 'utf8' })); },
     // A reading emailed, and its update's queue item settled, this many days back (step M1), as if that much time had passed.
     readbackAge(editId, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'readback-age', String(editId), String(days)], { encoding: 'utf8' })); },
+    // An event that is on the tests' pages (tests/lib/events.mjs), as if its listing's manager had posted it (step B1).
+    eventLive(e) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'event-live', JSON.stringify(e)], { encoding: 'utf8' })); },
     sponsoredClear() { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'sponsored-clear'], { encoding: 'utf8' })); },
     // The Sponsored page's season on the test server: 'c' (camps, January to April) or 'p' (after-school programs); null for the real date.
     sponsorSeason(k) { const f = path.join(dir, 'pas-test-season'); if (k) fs.writeFileSync(f, k); else fs.rmSync(f, { force: true }); },
