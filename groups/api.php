@@ -6225,6 +6225,42 @@ function ap_md(string $md): string {
   return $out;
 }
 
+// ----- staging's last build (step S2 of the master plan; docs/staging.md) -----
+// The last finished run of .github/workflows/staging.yml on main: the job that builds the staging copy of each published
+// commit and puts it on the staging-live branch. Looked at at most every AP_SYNC_EVERY seconds by whichever asks first,
+// the admin home's line or the API's ten-minute job (for the morning summary), and kept in meta as staging_last:
+// conclusion (success, failure, timed_out, …), at (when it finished), url (its log on GitHub), sha (the commit it built,
+// from the run's name, "Staging copy of <commit>") and building (a newer one is under way). A run that a newer one
+// replaced (cancelled) doesn't count. Gives that, or null before the first one, or when nothing was ever read.
+const AP_STAGING_JOB = 'staging.yml';
+function ap_staging(array $ctx, bool $force = false): ?array {
+  $db = $ctx['db'];
+  if ($db === null) return null;
+  $kept = json_decode(ap_meta($db, 'staging_last'), true);
+  $kept = is_array($kept) && isset($kept['conclusion']) ? $kept : null;
+  if ($ctx['repo'] === '' || (!$force && (int) ap_meta($db, 'staging_looked') > time() - AP_SYNC_EVERY)) return $kept;
+  ap_meta_set($db, 'staging_looked', (string) time());
+  $gh = $ctx['gh'];
+  list($c, $r) = $gh('GET', '/repos/' . $ctx['repo'] . '/actions/workflows/' . AP_STAGING_JOB . '/runs?branch=main&per_page=10', null);
+  if ($c !== 200 || !is_array($r) || !isset($r['workflow_runs']) || !is_array($r['workflow_runs'])) return $kept;   // not readable now: what was kept stands
+  $building = false; $last = null;
+  foreach ($r['workflow_runs'] as $run) {   // newest first
+    if (!is_array($run)) continue;
+    if ((isset($run['status']) ? (string) $run['status'] : '') !== 'completed') { $building = true; continue; }
+    $con = isset($run['conclusion']) && is_string($run['conclusion']) ? $run['conclusion'] : '';
+    if ($con === '' || $con === 'cancelled' || $con === 'skipped') continue;
+    $title = isset($run['display_title']) && is_string($run['display_title']) ? $run['display_title'] : '';
+    $last = array('conclusion' => preg_match('/^[a-z_]{1,20}$/', $con) ? $con : 'other',
+      'at' => isset($run['updated_at']) && is_string($run['updated_at']) ? $run['updated_at'] : '',
+      'url' => isset($run['html_url']) && is_string($run['html_url']) && strpos($run['html_url'], 'https://github.com/') === 0 ? $run['html_url'] : '',
+      'sha' => preg_match('/([0-9a-f]{7})[0-9a-f]*\s*$/', $title, $m) ? $m[1] : (isset($run['head_sha']) && is_string($run['head_sha']) ? substr($run['head_sha'], 0, 7) : ''));
+    break;
+  }
+  $out = $last !== null ? $last + array('building' => $building) : ($building ? array('conclusion' => '', 'at' => '', 'url' => '', 'sha' => '', 'building' => true) : null);
+  ap_meta_set($db, 'staging_last', $out === null ? '' : (string) json_encode($out));
+  return $out;
+}
+
 function ap_ctx(): array {
   global $CFG;
   $a = isset($CFG['autopilot']) && is_array($CFG['autopilot']) ? $CFG['autopilot'] : array();
@@ -6275,6 +6311,14 @@ function publish_watch(bool $force = false): array {
     return array('state' => $con === 'success' ? 'ok' : ($con !== '' ? $con : 'unknown'));
   }
   return array('state' => 'none');
+}
+// Staging's last build (step S2; docs/staging.md), looked at on the ten-minute job so the morning summary can say when
+// one failed: ap_staging() keeps it in meta, reading GitHub at most every five minutes, and the admin home reads the
+// same. Nothing goes to a phone: a staging build that fails changes nothing on the live site.
+function staging_watch(bool $force = false): array {
+  if (!ap_github_ready()) return array('state' => 'off');
+  $s = ap_staging(ap_ctx(), $force);
+  return array('state' => $s === null ? 'none' : ($s['conclusion'] === '' ? 'building' : (string) $s['conclusion']));
 }
 // Code pull requests the gate held (step W1): one notification to the owners for each, the first time the hourly job
 // sees it held, from the copy the pages keep (it looks at GitHub at most every five minutes). Gives how many were told.
@@ -6505,6 +6549,8 @@ function owner_summary(string $today, string $clock, bool $force = false): array
   }
   $pub = json_decode(meta_get('publish_last'), true);
   if (is_array($pub) && isset($pub['conclusion'])) $lines[] = array($pub['conclusion'] === 'success' ? t('The last publish went through, {when}.', $v + array('when' => sum_when(ap_time($pub['at'])))) : t('The last publish failed, {when}: the live site didn’t change.', $v + array('when' => sum_when(ap_time($pub['at'])))), $pub['conclusion'] === 'success' ? '' : (string) $pub['url']);
+  $stg = $gh ? ap_staging($ctx, true) : null;   // step S2: staging's last build, said only when it failed
+  if (is_array($stg) && $stg['conclusion'] !== '' && $stg['conclusion'] !== 'success') $lines[] = array(t('Staging’s last build failed, {when}: staging still shows the copy before it, and the live site didn’t change.', $v + array('when' => sum_when(ap_time($stg['at'])))), (string) $stg['url']);
   if ($sync['state'] === 'failed') $lines[] = array(t('GitHub couldn’t be read for this summary ({why}), so the pull requests above may be out of date.', $v + array('why' => isset($sync['why']) ? (string) $sync['why'] : '')), '');
   $off = offsite_state();
   if ($off['on']) $lines[] = array($off['ok'] ? t('The copy of the accounts database off the host: {day}, checked.', $v + array('day' => (string) $off['day'])) : t('The copy of the accounts database off the host is failing ({why}).', $v + array('why' => (string) $off['why'])), '');
@@ -7366,6 +7412,7 @@ switch ($method . ' ' . $action) {
       'publish' => $test && empty($in['watch_go']) ? array('state' => 'test') : publish_watch($test),
       'code' => $test && empty($in['code_go']) ? array('state' => 'test') : code_watch(),   // step W1
       'review' => $test && empty($in['review_go']) ? array('state' => 'test') : code_review_run($test && !empty($in['review_force'])),   // step W2
+      'staging' => $test && empty($in['staging_go']) ? array('state' => 'test') : staging_watch($test),   // step S2
       'closures' => $test && empty($in['closures_go']) ? array('state' => 'test') : closures_watch(),   // step P8
       'offsite' => offsite_run($test && !empty($in['offsite_force'])));
     if (!$dry && !$open) out(array('ok' => true, 'ran' => false, 'why' => 'outside the morning', 'told' => $told) + $off);

@@ -1209,7 +1209,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=42c70cd5">
+<link rel="stylesheet" href="../../assets/site.css?v=8f2009ff">
 <link rel="stylesheet" href="../../assets/admin.css?v=fddd5c7e">
 </head>
 <body>

@@ -3403,6 +3403,12 @@ details.sw-row[open]>summary.sw-top{padding-bottom:6px}
 .sw-more p{margin:0}
 .switches{gap:10px}
 .ah-now.has-waiting{border-left:6px solid var(--yellow)}
+.ah-staging{display:flex;flex-direction:column;gap:8px}
+.ah-staging p{margin:0}
+.ah-staging.ok{border-left:6px solid #1F7A3A}
+.ah-staging.bad{border-left:6px solid var(--red)}
+.ah-staging-go:empty{display:none}
+.sw-state.bad{background:#FFE3DA;color:#8F2200}
 .ah-switches{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
 .ah-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
 .ah-page{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}

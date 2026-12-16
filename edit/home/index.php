@@ -6,7 +6,7 @@
 // Generated into edit/home/index.php by build.mjs, which fills in the marked lines (the config with the switches as the
 // published site has them, the sign-in check, the GitHub helpers and the autopilot's shared code, which counts what
 // waits on the Needs-you page) and lays out the page from the parts after /*HERO*/ and /*BODY*/; edit this file, not
-// the copy in dist/.
+// the copy in dist/. Since step S2 it also says how staging's last build went, for everyone who opens it.
 $TO = "contact@phillyafterschool.org";
 $SITE = "Philly After School";
 $SITE_URL = "https://phillyafterschool.org";
@@ -18,6 +18,7 @@ $SWITCHES = json_decode('[{"id":"pickup","key":"requests","item":"pickup","name"
 $ASKS_ON = true;
 const SW_FILE = 'data/switches.json';
 const SW_ABOUT = 'Feature switches, turned on and off from /edit/switches/ (each change there is one commit to this file, and the site publishes again). The build reads them over "groups" in site.config.json. See docs/setup.md, "Switches".';
+$STAGING_URL = "https://staging.phillyafterschool.org";
 $EDIT_ADMINS = json_decode('["contact@phillyafterschool.org","contact@schoolsoutwhatnow.com"]', true);
 $EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/closures/","School closings",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/people/","People",null]],"limit":25}', true);
 header('Cache-Control: no-store, private');
@@ -890,6 +891,42 @@ function ap_md(string $md): string {
   return $out;
 }
 
+// ----- staging's last build (step S2 of the master plan; docs/staging.md) -----
+// The last finished run of .github/workflows/staging.yml on main: the job that builds the staging copy of each published
+// commit and puts it on the staging-live branch. Looked at at most every AP_SYNC_EVERY seconds by whichever asks first,
+// the admin home's line or the API's ten-minute job (for the morning summary), and kept in meta as staging_last:
+// conclusion (success, failure, timed_out, …), at (when it finished), url (its log on GitHub), sha (the commit it built,
+// from the run's name, "Staging copy of <commit>") and building (a newer one is under way). A run that a newer one
+// replaced (cancelled) doesn't count. Gives that, or null before the first one, or when nothing was ever read.
+const AP_STAGING_JOB = 'staging.yml';
+function ap_staging(array $ctx, bool $force = false): ?array {
+  $db = $ctx['db'];
+  if ($db === null) return null;
+  $kept = json_decode(ap_meta($db, 'staging_last'), true);
+  $kept = is_array($kept) && isset($kept['conclusion']) ? $kept : null;
+  if ($ctx['repo'] === '' || (!$force && (int) ap_meta($db, 'staging_looked') > time() - AP_SYNC_EVERY)) return $kept;
+  ap_meta_set($db, 'staging_looked', (string) time());
+  $gh = $ctx['gh'];
+  list($c, $r) = $gh('GET', '/repos/' . $ctx['repo'] . '/actions/workflows/' . AP_STAGING_JOB . '/runs?branch=main&per_page=10', null);
+  if ($c !== 200 || !is_array($r) || !isset($r['workflow_runs']) || !is_array($r['workflow_runs'])) return $kept;   // not readable now: what was kept stands
+  $building = false; $last = null;
+  foreach ($r['workflow_runs'] as $run) {   // newest first
+    if (!is_array($run)) continue;
+    if ((isset($run['status']) ? (string) $run['status'] : '') !== 'completed') { $building = true; continue; }
+    $con = isset($run['conclusion']) && is_string($run['conclusion']) ? $run['conclusion'] : '';
+    if ($con === '' || $con === 'cancelled' || $con === 'skipped') continue;
+    $title = isset($run['display_title']) && is_string($run['display_title']) ? $run['display_title'] : '';
+    $last = array('conclusion' => preg_match('/^[a-z_]{1,20}$/', $con) ? $con : 'other',
+      'at' => isset($run['updated_at']) && is_string($run['updated_at']) ? $run['updated_at'] : '',
+      'url' => isset($run['html_url']) && is_string($run['html_url']) && strpos($run['html_url'], 'https://github.com/') === 0 ? $run['html_url'] : '',
+      'sha' => preg_match('/([0-9a-f]{7})[0-9a-f]*\s*$/', $title, $m) ? $m[1] : (isset($run['head_sha']) && is_string($run['head_sha']) ? substr($run['head_sha'], 0, 7) : ''));
+    break;
+  }
+  $out = $last !== null ? $last + array('building' => $building) : ($building ? array('conclusion' => '', 'at' => '', 'url' => '', 'sha' => '', 'building' => true) : null);
+  ap_meta_set($db, 'staging_last', $out === null ? '' : (string) json_encode($out));
+  return $out;
+}
+
 edit_open(array());
 $owner = edit_owner();
 $open = array(); foreach (edit_pages() as $p) $open[$p[0]] = true;   // the pages this person can open
@@ -937,6 +974,16 @@ foreach (admin_groups() as $g) {
   foreach ($g[1] as $p) if (isset($open[$p[0]]) && $p[0] !== 'edit/home/') $cards[] = array('../' . substr($p[0], 5), $p[1], isset($PAGES[$p[0]]) ? $PAGES[$p[0]][0] : '', isset($PAGES[$p[0]]) ? $PAGES[$p[0]][1] : '');
   if ($cards) $GROUPS[] = array($g[0], $cards);
 }
+// Staging's last build (step S2; docs/staging.md), for anyone on the team: the job that builds the staging copy of each
+// published commit and puts it up, read from GitHub at most every five minutes (ap_staging(), which the morning summary
+// reads too). $STAGING_URL is staging's address, from site.config.staging.json. Green when it went up, red when it failed.
+$stagingAt = function ($iso) { $t = ap_time($iso); if ($t <= 0) return ''; $d = new DateTime('@' . $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format('D M j, g:i a'); };
+$stg = $db !== null && gh_ready() ? ap_staging($ctx) : null;
+if ($db === null || !gh_ready()) $stagingLine = array('', 'Unknown', 'Staging’s last build can’t be read from here: GitHub can’t be reached from this server.', '');
+elseif ($stg === null) $stagingLine = array('', 'Not yet', 'Staging hasn’t been built yet. A copy is built after each publish.', '');
+elseif ($stg['conclusion'] === '') $stagingLine = array('', 'Building', 'Staging: the first copy is being built now.', '');
+elseif ($stg['conclusion'] === 'success') $stagingLine = array('ok', 'Built', 'Staging: built ' . $stagingAt($stg['at']) . ($stg['sha'] !== '' ? ', from commit ' . $stg['sha'] : '') . '.' . (!empty($stg['building']) ? ' A newer copy is being built now.' : ''), '');
+else $stagingLine = array('bad', 'Failed', 'Staging: the last build failed, ' . $stagingAt($stg['at']) . ($stg['sha'] !== '' ? ' (commit ' . $stg['sha'] . ')' : '') . '. Staging still shows the copy before it, and the live site didn’t change.' . (!empty($stg['building']) ? ' A newer copy is being built now.' : ''), $stg['url']);
 ?>
 <?php
 // The side menu's groups (TEAM_GROUPS in build.mjs): each heading, and its pages as array(address, name).
@@ -1008,7 +1055,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=42c70cd5">
+<link rel="stylesheet" href="../../assets/site.css?v=8f2009ff">
 <link rel="stylesheet" href="../../assets/admin.css?v=fddd5c7e">
 </head>
 <body>
@@ -1033,6 +1080,10 @@ function admin_side($here, $up) {
     <?php if ($waiting) { ?><p><?php echo he(implode(', ', $parts)); ?>.</p><p><a class="btn primary" href="../needs/">Open Needs you</a></p><?php } ?>
     <?php if (!$ready && (edit_can('decide') || edit_can('publish'))) { ?><p class="hint">GitHub can’t be read from here, so held run pull requests aren’t counted.</p><?php } ?>
   </section><?php } ?>
+  <section class="panel ah-staging<?php echo $stagingLine[0] !== '' ? ' ' . $stagingLine[0] : ''; ?>" id="staging">
+    <p><span class="sw-state<?php echo $stagingLine[0] === 'ok' ? ' on' : ($stagingLine[0] === 'bad' ? ' bad' : ''); ?>"><?php echo he($stagingLine[1]); ?></span> <?php echo he($stagingLine[2]); ?></p>
+    <p class="ah-staging-go"><?php if ($STAGING_URL !== '') { ?><a class="btn" href="<?php echo he($STAGING_URL); ?>/" target="_blank" rel="noopener">Open staging</a><?php } ?><?php if ($stagingLine[3] !== '') { ?> <a href="<?php echo he($stagingLine[3]); ?>" target="_blank" rel="noopener">See why on GitHub</a><?php } ?></p>
+  </section>
   <section class="panel">
     <h2>Switches</h2>
     <ul class="ah-switches">
