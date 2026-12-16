@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-allens-lane-art-camp-2027-01-25@phillyafterschool.o
+ rg
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Allens Lane Art Center summer art camp: Summer 2027 
+ registration opens at 8 am
+DESCRIPTION:https://allenslane.org/summer-camp/?utm_source=s
+ taging.phillyafterschool.org&utm_medium=referral&utm_campaig
+ n=directory&utm_content=calendar\n\nFrom Philly After School
+ : https://staging.phillyafterschool.org/
+URL:https://allenslane.org/summer-camp/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Allens Lane Art Center summer art camp: Summer 2
+ 027 registration opens at 8 am
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

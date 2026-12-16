@@ -1,0 +1,3 @@
+# Stripe's webhook, on a staging copy: Stripe can't give the staging password, and the webhook checks Stripe's
+# signature itself. Written by build.mjs (STAGING=1); docs/staging.md.
+Require all granted
