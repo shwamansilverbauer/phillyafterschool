@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-15",
+  "generated": "2026-12-16",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3198,23 +3198,6 @@
   },
   "alerts": [
     {
-      "id": "added-wissahickon-charter-awbury",
-      "kind": "added",
-      "date": "2026-12-13",
-      "sendOn": "2026-12-13",
-      "expires": "2026-12-15",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "wissahickon-charter-school"
-      ],
-      "when": "New",
-      "title": "Wissahickon Charter (Awbury) now has a page",
-      "text": "You asked to be told. 2 programs are listed for Wissahickon Charter (Awbury) so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
       "id": "campnews-allens-lane-art-camp-2026-12-13",
       "kind": "update",
       "date": "2026-12-13",
@@ -3247,61 +3230,6 @@
       "text": "Summer 2027 is posted: 8 weeks from June 21, $450 a week.",
       "url": "https://phillyafterschool.org/summer-camps/greene-street-friends-summerfriends/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp"
-    },
-    {
-      "id": "campreg-lavner-tech-camp-upenn-2026-12-15",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "lavner-tech-camp-upenn"
-      ],
-      "title": "Camp Tech Revolution at UPenn (Lavner)",
-      "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
-      "kind": "register",
-      "date": "2026-12-15",
-      "sendOn": "2026-12-13",
-      "when": "Tuesday, December 15 · Price goes up",
-      "text": "Last day to save $75 on a second week and $200 on each later week."
-    },
-    {
-      "id": "campreg-lavner-tech-camp-upenn-2026-12-15-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "lavner-tech-camp-upenn"
-      ],
-      "title": "Camp Tech Revolution at UPenn (Lavner)",
-      "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
-      "kind": "today",
-      "date": "2026-12-15",
-      "sendOn": "2026-12-15",
-      "when": "Today, Tuesday, December 15 · Price goes up",
-      "text": "Last day to save $75 on a second week and $200 on each later week."
-    },
-    {
-      "id": "campreg-lavner-tech-camp-upenn-2026-12-15-eve",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "lavner-tech-camp-upenn"
-      ],
-      "title": "Camp Tech Revolution at UPenn (Lavner)",
-      "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
-      "kind": "soon",
-      "date": "2026-12-15",
-      "sendOn": "2026-12-14",
-      "expires": "2026-12-14",
-      "when": "Tomorrow, Tuesday, December 15 · Price goes up",
-      "text": "Last day to save $75 on a second week and $200 on each later week."
     },
     {
       "id": "reg-fleisher-art-memorial-2026-12-18",

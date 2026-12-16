@@ -8842,7 +8842,7 @@
         "schools.*.address"
       ],
       "says": "Old Pine Community Center and The Neighborhub are the same building after a rebrand, at 401 Lombard St; Fall II starts November 2, 2026, registration is open, and families can join whenever there is space, with the fee pro-rated.",
-      "daysAgo": 57,
+      "daysAgo": 58,
       "stale": false
     },
     {
@@ -8857,7 +8857,7 @@
         "daysNote"
       ],
       "says": "After-school care is $250 a month for full time, 4 or more days a week, or $175 a month for part time, 3 days a week, with a snack included.",
-      "daysAgo": 41,
+      "daysAgo": 42,
       "stale": false
     },
     {
@@ -8878,7 +8878,7 @@
         "schools.meredith"
       ],
       "says": "Homework Club is Everland’s Monday aftercare, run with Prep Academy Tutors, for 2nd to 4th graders at Meredith only: staff pick up from Meredith and walk the group to Everland, children do homework in small groups with certified teachers and then have organized downtime, parents pick up from Everland between 5:45 and 6:00 pm, 1:1 tutoring during the club is $65 per 40-minute session, and the 2027 semester is 17 Mondays from January 4 to June 7, ending with a showcase.",
-      "daysAgo": 36,
+      "daysAgo": 37,
       "stale": false
     },
     {
@@ -8893,7 +8893,7 @@
         "rate"
       ],
       "says": "The base cost of Homework Club for the 2027 semester is $1,190, which works out to $70 per 3-hour session over its 17 Mondays.",
-      "daysAgo": 36,
+      "daysAgo": 37,
       "stale": false
     },
     {
@@ -8915,7 +8915,7 @@
         "schools.childs"
       ],
       "says": "Makom is aftercare and a day camp, at 2401 Washington Ave, Unit C1. Aftercare runs 4 to 6 pm, five days a week, with days that differ by age group; K–5 starts at $280 a month for Fridays only and grades 6 and 7 at $746 a month for 3 days, with tuition assistance. Day camps are for ages 4 and up. It does not pick up at Nebinger or Coppin (it needs at least four children from a school to pick up there); at Independence Charter it picks up for early dismissal on Wednesdays, and at Childs it has a special early Friday pickup for pre-K children. It also picks up at The Philadelphia School, and runs summer camp.",
-      "daysAgo": 34,
+      "daysAgo": 35,
       "stale": false
     },
     {
@@ -8932,7 +8932,7 @@
         "note"
       ],
       "says": "Enrollment is open. Dandelion After School runs 3 to 6 pm and costs $165 a month for each weekday enrolled, and tuition includes certain day-off camps. It is a self-directed space with cooking, group games, park trips, arts and crafts, messy science and building projects, and each child decides how to spend their afternoon.",
-      "daysAgo": 33,
+      "daysAgo": 34,
       "stale": false
     },
     {
@@ -8951,7 +8951,7 @@
         "schools"
       ],
       "says": "Dates: After school enrollment for K-5 students at Coppin and K-2 students at Nebinger open in March for the upcoming school year.  There is a non-refundable deposit due by June 1 for newly enrolled students or July 1 for return students.  The deposit is applied to September's tuition and then renewal is on the 1st of each month after that. Cost: PT at $175/mo for 3 set days or FT at $250/mo for 4+ days Days and hours: Monday to Friday, dismissal to 5:45pm.  We operate on the SDP closure schedule. Other: We operate on-site for students who attend Fanny Jackson Coppin or George W Nebinger. In addition, we offer a 6 week summer camp at either SDP school location.",
-      "daysAgo": 20,
+      "daysAgo": 21,
       "stale": false
     },
     {
@@ -8965,7 +8965,7 @@
         "pickupBy"
       ],
       "says": "Hours: 10:00 am to 4:00 pm.",
-      "daysAgo": 5,
+      "daysAgo": 6,
       "stale": false
     },
     {
@@ -8981,7 +8981,7 @@
         "cost"
       ],
       "says": "Dates: Sign-ups are open! The winter session runs January 3rd to March 14th; the spring session runs March 21st to June 6th (closed on Easter Sunday & Mother's Day) Cost: $600 Days and hours: Sundays 10am to 12pm for kids age 6-10; Sundays 2pm to 4pm for t(w)eens age 11 and up Other: Register on our website!",
-      "daysAgo": 5,
+      "daysAgo": 6,
       "stale": false
     }
   ],
@@ -9040,28 +9040,6 @@
         "signup": "The page says 2027 summer camp information is coming soon. For 2026 the early-bird discount ran through February 28."
       },
       {
-        "camp": "college-settlement-day-camp",
-        "name": "Day Camp at the Summer Camps at College Settlement",
-        "season": 2026,
-        "checked": "2026-12-10",
-        "url": "https://collegesettlement.org/day-camp",
-        "how": "browser",
-        "look": "Session dates, ages, the daily schedule and the Philadelphia bus stops are in the Day Camp page text. Prices are a PDF on /pricing-and-discounts.",
-        "notes": "Read in a headless browser on 2026-12-10; plain curl failed with TLS errors through the proxy that day. A donation pop-up covers the page buttons, so read the text or the links in the HTML.",
-        "signup": "Summer 2026 registration is closed; the page doesn’t say yet when next summer’s opens."
-      },
-      {
-        "camp": "queen-and-rook-camp",
-        "name": "Queen & Rook Game Cafe",
-        "season": 2026,
-        "checked": "2026-12-10",
-        "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP",
-        "how": "browser",
-        "look": "Hours, price, aftercare and discounts are in the product description. The week dates are in the product’s option picker, which a plain fetch does not return.",
-        "notes": "The camp is sold on a separate store site, not the cafe’s own. The week dates sit in the product’s option picker, which a headless browser reads (2026-11-01) and a plain fetch does not.",
-        "signup": "The cafe’s youth programs page says the summer 2027 sign-up link is coming in January."
-      },
-      {
         "camp": "sawubona-summer-camp",
         "name": "Sawubona Creativity Project",
         "season": 2026,
@@ -9070,47 +9048,6 @@
         "how": "browser",
         "look": "The page lists each summer week by its theme and dates. Price, hours and ages for summer are on the page each week links to.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
-      },
-      {
-        "camp": "summer-achievers-edey",
-        "name": "Summer Achievers at Extended Day, Extended Year schools",
-        "season": 2026,
-        "checked": "2026-12-10",
-        "url": "https://www.phila.gov/programs/extended-day-extended-year/",
-        "how": "fetch",
-        "look": "The program page shows registration status and the school list. Dates, hours and grades come from a spring phila.gov post titled “Register now… Summer Achievers”.",
-        "notes": "The dated post changes each spring (May 8 in 2026)."
-      },
-      {
-        "camp": "taller-puertorriqueno-camp",
-        "name": "Taller Puertorriqueño",
-        "season": 2026,
-        "checked": "2026-12-10",
-        "url": "https://tallerpr.org/education/summer-camp/",
-        "how": "fetch",
-        "look": "The Summer Camp page now says “Enrollment is Closed” and no longer shows dates, hours, ages or the weekly rate; look there for next summer’s details. Sign-up is a linked interest form when open.",
-        "notes": "The site sits behind Cloudflare: a plain curl got HTTP 403 on 2026-11-01 while a headless browser read the page; the Camp Info section is in the page text.",
-        "signup": "For 2026 the interest form opened March 1, with a May 31 deadline."
-      },
-      {
-        "camp": "theatre-horizon-woodmere",
-        "name": "Theatre Horizon drama camp at Woodmere",
-        "season": 2026,
-        "checked": "2026-12-10",
-        "url": "https://theatrehorizon.org/summer-drama-camp/",
-        "how": "browser",
-        "look": "A week-by-week table lists “Woodmere Art Museum, Chestnut Hill”. Each site’s dates, hours, ages, address, price and sign-up link sit in a pop-up opened by its button; the pop-up text is in the page for a headless browser."
-      },
-      {
-        "camp": "yes-and-camp",
-        "name": "Yes! And… Collaborative Arts camps",
-        "season": 2026,
-        "checked": "2026-12-10",
-        "url": "https://www.yesandcamp.org/summer-camps",
-        "how": "browser",
-        "look": "The summer camps page links to a page per camp (Imagination Camp, Theater Camp). Each has a “Dates” block and a “Tuition and Fees” section.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work.",
-        "signup": "For 2026, dates came out January 15 and sign-ups opened January 27 for returning families and February 1 for new ones."
       },
       {
         "camp": "zoomdance-camp",
@@ -9394,6 +9331,69 @@
         "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. The 2027 handbook and prices were not posted yet."
       },
       {
+        "camp": "college-settlement-day-camp",
+        "name": "Day Camp at the Summer Camps at College Settlement",
+        "season": 2026,
+        "checked": "2026-12-15",
+        "url": "https://collegesettlement.org/day-camp",
+        "how": "browser",
+        "look": "Session dates, ages, the daily schedule and the Philadelphia bus stops are in the Day Camp page text. Prices are a PDF on /pricing-and-discounts.",
+        "notes": "Read in a headless browser on 2026-12-10; plain curl failed with TLS errors through the proxy that day. A donation pop-up covers the page buttons, so read the text or the links in the HTML.",
+        "signup": "Summer 2026 registration is closed; the page doesn’t say yet when next summer’s opens."
+      },
+      {
+        "camp": "queen-and-rook-camp",
+        "name": "Queen & Rook Game Cafe",
+        "season": 2026,
+        "checked": "2026-12-15",
+        "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP",
+        "how": "browser",
+        "look": "Hours, price, aftercare and discounts are in the product description. The week dates are in the product’s option picker, which a plain fetch does not return.",
+        "notes": "The camp is sold on a separate store site, not the cafe’s own. The week dates sit in the product’s option picker, which a headless browser reads (2026-11-01) and a plain fetch does not.",
+        "signup": "The cafe’s youth programs page says the summer 2027 sign-up link is coming in January."
+      },
+      {
+        "camp": "summer-achievers-edey",
+        "name": "Summer Achievers at Extended Day, Extended Year schools",
+        "season": 2026,
+        "checked": "2026-12-15",
+        "url": "https://www.phila.gov/programs/extended-day-extended-year/",
+        "how": "fetch",
+        "look": "The program page shows registration status and the school list. Dates, hours and grades come from a spring phila.gov post titled “Register now… Summer Achievers”.",
+        "notes": "The dated post changes each spring (May 8 in 2026)."
+      },
+      {
+        "camp": "taller-puertorriqueno-camp",
+        "name": "Taller Puertorriqueño",
+        "season": 2026,
+        "checked": "2026-12-15",
+        "url": "https://tallerpr.org/education/summer-camp/",
+        "how": "fetch",
+        "look": "The Summer Camp page now says “Enrollment is Closed” and no longer shows dates, hours, ages or the weekly rate; look there for next summer’s details. Sign-up is a linked interest form when open.",
+        "notes": "The site sits behind Cloudflare: a plain curl got HTTP 403 on 2026-11-01 while a headless browser read the page; the Camp Info section is in the page text.",
+        "signup": "For 2026 the interest form opened March 1, with a May 31 deadline."
+      },
+      {
+        "camp": "theatre-horizon-woodmere",
+        "name": "Theatre Horizon drama camp at Woodmere",
+        "season": 2026,
+        "checked": "2026-12-15",
+        "url": "https://theatrehorizon.org/summer-drama-camp/",
+        "how": "browser",
+        "look": "A week-by-week table lists “Woodmere Art Museum, Chestnut Hill”. Each site’s dates, hours, ages, address, price and sign-up link sit in a pop-up opened by its button; the pop-up text is in the page for a headless browser."
+      },
+      {
+        "camp": "yes-and-camp",
+        "name": "Yes! And… Collaborative Arts camps",
+        "season": 2026,
+        "checked": "2026-12-15",
+        "url": "https://www.yesandcamp.org/summer-camps",
+        "how": "browser",
+        "look": "The summer camps page links to a page per camp (Imagination Camp, Theater Camp). Each has a “Dates” block and a “Tuition and Fees” section.",
+        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work.",
+        "signup": "For 2026, dates came out January 15 and sign-ups opened January 27 for returning families and February 1 for new ones."
+      },
+      {
         "camp": "camp-tps",
         "name": "Camp TPS at The Philadelphia School",
         "season": 2027,
@@ -9426,16 +9426,6 @@
         "signup": "2027 summer camp registration is open. Save 20% when you register by December 31."
       },
       {
-        "camp": "arden-summer-camp",
-        "name": "Arden Drama School",
-        "season": 2027,
-        "checked": "2026-12-08",
-        "url": "https://ardentheatre.org/arden-drama-school",
-        "how": "browser",
-        "look": "The Summer Camp 2027 section of the Arden Drama School page lists each camp’s dates, hours and prices by grade band.",
-        "notes": "Through 2026 the details sat in a PDF brochure; for 2027 they are in the page itself (a plain fetch of the address with a trailing slash returns them)."
-      },
-      {
         "camp": "camp-walnut",
         "name": "Camp Walnut at Walnut Street Theatre",
         "season": 2027,
@@ -9445,17 +9435,6 @@
         "look": "Each division is a separate course card in the CourseStorm catalog. Dates, hours and price are on the individual course page.",
         "notes": "The category address has the year in it (camp-walnut-2027). Listing pages load by script and come back empty to a plain fetch; individual course pages give dates, hours and price.",
         "signup": "Registration for Camp Walnut 2027 is open on CourseStorm. Discovery divisions take sign-ups first come, first served; Development and Performance divisions need an audition the week of May 17 to 21, 2027."
-      },
-      {
-        "camp": "lavner-tech-camp-upenn",
-        "name": "Camp Tech Revolution at UPenn (Lavner)",
-        "season": 2027,
-        "checked": "2026-12-08",
-        "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
-        "how": "browser",
-        "look": "The location page lists the 2027 dates, hours, add-on prices and each camp’s weekly price under “Sign Up For Weekly Camps!”.",
-        "notes": "Read in a browser on 2026-12-01; the prices are next to each camp name in the weekly list.",
-        "signup": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that."
       },
       {
         "camp": "pafa-camp",
@@ -9678,6 +9657,27 @@
         "how": "fetch",
         "look": "The listing page gives camp names and dates. Each camp’s own page holds hours, ages and price.",
         "notes": "The listing page can still return last year’s line-up with no prices; open a dated camp page for the price."
+      },
+      {
+        "camp": "arden-summer-camp",
+        "name": "Arden Drama School",
+        "season": 2027,
+        "checked": "2026-12-15",
+        "url": "https://ardentheatre.org/arden-drama-school",
+        "how": "browser",
+        "look": "The Summer Camp 2027 section of the Arden Drama School page lists each camp’s dates, hours and prices by grade band.",
+        "notes": "Through 2026 the details sat in a PDF brochure; for 2027 they are in the page itself (a plain fetch of the address with a trailing slash returns them)."
+      },
+      {
+        "camp": "lavner-tech-camp-upenn",
+        "name": "Camp Tech Revolution at UPenn (Lavner)",
+        "season": 2027,
+        "checked": "2026-12-15",
+        "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+        "how": "browser",
+        "look": "The location page lists the 2027 dates, hours, add-on prices and each camp’s weekly price under “Sign Up For Weekly Camps!”.",
+        "notes": "Read in a browser on 2026-12-01; the prices are next to each camp name in the weekly list.",
+        "signup": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that."
       }
     ],
     "todo": [

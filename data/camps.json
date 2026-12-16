@@ -288,7 +288,7 @@
           "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP"
         }
       ],
-      "checked": "2026-12-10",
+      "checked": "2026-12-15",
       "check": {
         "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP",
         "how": "browser",
@@ -356,7 +356,7 @@
           "url": "https://theatrehorizon.org/summer-drama-camp/"
         }
       ],
-      "checked": "2026-12-10",
+      "checked": "2026-12-15",
       "check": {
         "url": "https://theatrehorizon.org/summer-drama-camp/",
         "how": "browser",
@@ -625,7 +625,7 @@
           "url": "https://ardentheatre.org/wp-content/uploads/2026/02/FY27_Summer-Camp-Kids-Digital-Brochure-compressed.pdf"
         }
       ],
-      "checked": "2026-12-08",
+      "checked": "2026-12-15",
       "check": {
         "url": "https://ardentheatre.org/arden-drama-school",
         "how": "browser",
@@ -1331,7 +1331,7 @@
           "url": "https://tallerpr.org/education/summer-camp/"
         }
       ],
-      "checked": "2026-12-10",
+      "checked": "2026-12-15",
       "check": {
         "url": "https://tallerpr.org/education/summer-camp/",
         "how": "fetch",
@@ -1478,7 +1478,7 @@
           "url": "https://www.phila.gov/2026-05-08-register-now-make-this-summer-unforgettable-with-summer-achievers-summer-camp-at-edey-schools-2/"
         }
       ],
-      "checked": "2026-12-10",
+      "checked": "2026-12-15",
       "check": {
         "url": "https://www.phila.gov/programs/extended-day-extended-year/",
         "how": "fetch",
@@ -1609,7 +1609,7 @@
           "url": "https://www.yesandcamp.org/summer-camps"
         }
       ],
-      "checked": "2026-12-10",
+      "checked": "2026-12-15",
       "check": {
         "url": "https://www.yesandcamp.org/summer-camps",
         "how": "browser",
@@ -1884,7 +1884,7 @@
           "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/"
         }
       ],
-      "checked": "2026-12-08",
+      "checked": "2026-12-15",
       "check": {
         "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
         "how": "browser",
@@ -2644,7 +2644,7 @@
           "url": "https://collegesettlement.org/pricing-and-discounts"
         }
       ],
-      "checked": "2026-12-10",
+      "checked": "2026-12-15",
       "check": {
         "url": "https://collegesettlement.org/day-camp",
         "how": "browser",
@@ -3417,8 +3417,8 @@
       "website": "https://www.kaisermanjcc.org/",
       "town": "Wynnewood, PA",
       "camp": null,
-      "checked": null,
-      "note": "Runs Camp Kef, a day camp, according to a search; not read yet."
+      "checked": "2026-12-15",
+      "note": "Runs Camp Kef, a day camp, according to a search; its own site answered HTTP 502 and phillyjcc.com HTTP 403 on 2026-12-15, so it could not be read."
     },
     {
       "name": "Cheltenham Township Parks and Recreation",
@@ -3426,8 +3426,8 @@
       "website": "https://www.cheltenhamtownship.org/",
       "town": "Elkins Park, PA",
       "camp": null,
-      "checked": null,
-      "note": "Runs a township summer day camp, according to a search; not read yet."
+      "checked": "2026-12-15",
+      "note": "Its own Parks & Recreation pages name no summer day camp (programs are on RecDesk) on 2026-12-15."
     },
     {
       "name": "Springfield Township Parks and Recreation",
@@ -3435,8 +3435,8 @@
       "website": "https://www.springfieldmontco.org/",
       "town": "Oreland, PA",
       "camp": null,
-      "checked": null,
-      "note": "Its summer recreation guide lists children’s camps, according to a search; not read yet."
+      "checked": "2026-12-15",
+      "note": "Its site answered HTTP 502 on 2026-12-15, so it could not be read."
     },
     {
       "name": "Lower Moreland Township Parks and Recreation",
@@ -3444,8 +3444,44 @@
       "website": "https://lowermoreland.org/",
       "town": "Huntingdon Valley, PA",
       "camp": null,
+      "checked": "2026-12-15",
+      "note": "Its half-day summer recreation program is only for Lower Moreland Township children, so it stays out (2026 page, seen 2026-12-15)."
+    },
+    {
+      "name": "Abington Art Center",
+      "kind": "arts",
+      "website": "https://abingtonartcenter.org/",
+      "town": "Jenkintown, PA",
+      "camp": null,
+      "checked": "2026-12-15",
+      "note": "Runs weekly half-day art camps for ages 4 to 16, proposed on 2026-12-15 in a separate pull request for Josh."
+    },
+    {
+      "name": "Cheltenham Center for the Arts",
+      "kind": "arts",
+      "website": "https://www.cheltenhamarts.org/",
+      "town": "Cheltenham, PA",
+      "camp": null,
       "checked": null,
-      "note": "Posts a summer recreation page, according to a search; not read yet."
+      "note": "Named as a partner on Cheltenham Township’s recreation page; its site answered HTTP 502 on 2026-12-15."
+    },
+    {
+      "name": "Penn State Abington",
+      "kind": "college",
+      "website": "https://www.abington.psu.edu/",
+      "town": "Abington, PA",
+      "camp": null,
+      "checked": "2026-12-15",
+      "note": "Runs Kids and Teen College Summer Camps for ages 5 to 17, proposed on 2026-12-15 in a separate pull request for Josh."
+    },
+    {
+      "name": "Manor College",
+      "kind": "college",
+      "website": "https://manor.edu/",
+      "town": "Jenkintown, PA",
+      "camp": null,
+      "checked": null,
+      "note": "Has run children’s summer camps, according to a search; not read yet."
     }
   ],
   "sweeps": [
@@ -3502,12 +3538,12 @@
     {
       "kind": "arts",
       "area": "Montgomery County, PA",
-      "done": null
+      "done": "2026-12-15"
     },
     {
       "kind": "college",
       "area": "Montgomery County, PA",
-      "done": null
+      "done": "2026-12-15"
     },
     {
       "kind": "sports",
