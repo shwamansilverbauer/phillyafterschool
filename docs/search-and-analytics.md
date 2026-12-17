@@ -54,6 +54,11 @@ Six things, all built by `build.mjs` unless it says otherwise.
   "The sign-up calendar") for "when does summer camp registration open philadelphia": its title is "When summer camp
   registration opens in Philadelphia (2027)", and its sitemap date is the newest check behind its dates.
 
+- **Events** (step B1, while the switch is on): each event's page carries an `Event` in its structured data (name, start
+  and end with Philadelphia's offset that day, place or online, organizer, price, and `EventCancelled` when it is), is in
+  the sitemap with its real date, and has a link-preview picture. Once its day has passed its address goes to the
+  listing's for good. `/bulletin/` is `noindex` and in no menu or sitemap until ten are coming up (`docs/events.md`).
+
 - **A page for each day off still ahead** (`dayOffPage()`), at `/days-off/<name>-<date>/`, such as
   `/days-off/election-day-2026-11-03/`. Its heading names the day once and the lede gives the date, with the
   calendar's check date in the fine print at the end. It lists the camps whose own sites name that day (each card:
@@ -110,7 +115,8 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
 
 - **Finding things.** `pas_filter` (filter_type, filter_value, school): filter_type is `kind`, `date_kind` (the
   sign-up calendar's kind of date: `open`, `early`, `aid` or `last`), `plan` (its "On my plans": `any`, `after`,
-  `weekend`, `off` or `summer`, never which listings), `program_type`, `grade`, `age`, `relation`,
+  `weekend`, `off` or `summer`, never which listings), `event_kind` and `when` (the bulletin's: the kind of event, and
+  `weekend`), `program_type`, `grade`, `age`, `relation`,
   `neighborhood`, `cost`, `day` or `school`. A Follow tapped on the sign-up calendar is `pas_alert_signup` with
   `place: dates`. `pas_filter_open` (school, from). `pas_search`
   (search_term, results, school) fires when someone pauses typing in a school page's search box; searches with zero
@@ -152,7 +158,8 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
 - **Reviews.** `pas_review_nudge` (nudge_action, program_id, nudge_place) and `pas_review_submit` (program_id, school,
   stars). `pas_suggest_submit` (suggest_kind, school).
 - **Managers only.** `pas_claim` (step; since Phase 14 also `ask_looking`, `ask_no`, `ask_answer_cleared` and
-  `ask_pickup_now`, the answers under "Families asking"), `pas_premium` (step, plan), and the sale as GA4 ecommerce: `begin_checkout`
+  `ask_pickup_now`, the answers under "Families asking", and since step B1 `event_start`, `event_sent`, `event_change`,
+  `event_changed` and `event_cancel`, never the event's words), `pas_premium` (step, plan), and the sale as GA4 ecommerce: `begin_checkout`
   and `purchase` with an `ecommerce` object; a Stripe test-mode checkout is marked `pas_test: true` and the tags skip it.
 - `pas_role` (pas_role, pas_signed_in) is a state push, not a GA4 event: it updates the two variables above the first
   time a device learns which kind of account signed in.

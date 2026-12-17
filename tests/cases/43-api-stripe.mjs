@@ -77,7 +77,7 @@ test('the webhook: a signed payment makes a listing premium with no click, once;
   let r = await hook(site, ev);
   eq(r.status, 200); eq(r.body.state, 'done');
   const row = premiumRow(site, key);
-  eq(row.via, 'stripe'); eq(row.sub, s0.subscription); eq(row.customer, s0.customer); eq(row.plan, 'year'); eq(row.ends, 0);
+  eq(row.via, 'stripe'); eq(row.sub, s0.subscription); eq(row.customer, s0.customer); eq(row.plan, 'year'); eq(row.ends, 0); eq(row.events, 1, 'up to ten events come with it (step B1)');
   const m = await mail.waitFor(mgr, /is a premium listing now/);
   includes(m.TextBody, 'Your payment came through'); includes(m.TextBody, 'Manage billing'); includes(m.TextBody, '/managers/');
   // Once: the same event again is "seen", and nobody is emailed twice.
@@ -207,7 +207,7 @@ test('a free program turns premium on at no charge with one button; a program wi
   eq(c.free, true); eq(c.premium, null);
   await ctx.api().as(fm).okay('POST', 'premium_free', { listing: fkey });
   c = await claimOf(ctx, fm, fkey);
-  ok(c.premium, 'premium now'); eq(c.premium.billing.via, 'free'); eq(c.premium.billing.link, '', 'nothing to bill');
+  ok(c.premium, 'premium now'); eq(c.premium.billing.via, 'free'); eq(premiumRow(site, fkey).events, 0, 'free premium has the one free event'); eq(c.events.limit, 1); eq(c.premium.billing.link, '', 'nothing to bill');
   const p = paidProgram(site, 0), pkey = 'p:' + p.id, pm = someone('paid-mgr');
   await grant(site, pm, pkey);
   await ctx.api().as(pm).fails('POST', 'premium_free', { listing: pkey }, 'paid', 403);

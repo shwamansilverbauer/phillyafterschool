@@ -16,7 +16,8 @@
 //
 // Words, offers and pins (rows in extras) and photos and logos (rows in photos) go to the private queue as items of
 // their own ("x<id>" and "f<id>"), each photo with a signed link the run can open for 24 hours. The run rates each and
-// writes decisions/<run>.json to the ops repository; the API applies them (content_decisions).
+// writes decisions/<run>.json to the ops repository; the API applies them (content_decisions). Events (step B1) go the
+// same way ("b…-<version>"), with the entry itself; src/server/events.php, pasted in with this file, knows their shape.
 const REVIEW_ID = '/^v[0-9a-f]{10}$/';
 // Why a review waits for the owner, in a sentence. The codes are what the reviews table keeps in "hold".
 const REVIEW_HOLDS = array(
@@ -50,6 +51,11 @@ const CONTENT_RULES = array(
   'no-look' => 'The run couldn’t open the photo, so it holds.',
   'instructions' => 'It addresses an AI or asks to skip a rule. Marked suspicious: nothing in it was followed.',
   'words' => 'It uses a word on the site’s private list.',
+  // an event's own (step B1; docs/events.md says what an event is)
+  'not-family' => 'It isn’t for kids or families.',
+  'not-event' => 'It’s a class, a camp or a sign-up date, not an event.',
+  'not-on-page' => 'Its link doesn’t show it, or shows other details.',
+  'private-place' => 'The place looks like someone’s home.',
   'other' => 'The run held it for your decision.',
 );
 const CONTENT_KINDS = array('words', 'offer', 'pin', 'sponsor');   // what a run rates among the extras ("sponsor": the line on a premium listing's tile on the Sponsored page, rated like an offer line); social links and Instagram posts publish on their own checks
@@ -239,6 +245,48 @@ function queue_content(?PDO $db, string $secret, string $site, array $names, int
     }
   } catch (Exception $e) { /* a database from before Phase 6 */ }
   return $out;
+}
+
+// Events their managers sent and no run has read yet (step B1): each with the exact entry data/events.json would carry
+// (ev_entry in src/server/events.php), and nothing about who sent it. Its id names the version ("b…-3"), so a run's word
+// counts only for the words and details it read. Not registered as a queue item here: it becomes one when its pull
+// request opens, or when the owner decides, so its manager is told then.
+function queue_events(?PDO $db, array $names): array {
+  $out = array();
+  if ($db === null) return $out;
+  try {
+    $st = $db->prepare("SELECT e.* FROM events e JOIN claims c ON c.id = e.claim_id WHERE e.state = 'sent' AND e.rated = 0 AND c.status = 'ok' ORDER BY e.changed LIMIT " . CONTENT_A_RUN);
+    $st->execute();
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $x) {
+      $entry = ev_open($x['entry']); if (!$entry) continue;
+      $entry = ev_entry($entry); $live = ev_open($x['live']);
+      if ($live) $entry['rev'] = ev_entry($live)['rev'] + 1;
+      $item = array('id' => $x['id'] . '-' . (int) $x['ver'], 'kind' => 'event', 'when' => gmdate('Y-m-d', (int) $x['changed']), 'listing' => (string) $x['listing'],
+        'program' => isset($names[$x['listing']]) ? (string) $names[$x['listing']] : (string) $x['listing'], 'entry' => $entry);
+      if ($live) $item['onSite'] = ev_part($live, EVENT_WORDS);   // new words for an event that is on the site: what it says there meanwhile
+      $out[] = $item;
+    }
+  } catch (Exception $e) { /* a database from before events */ }
+  return $out;
+}
+// An event's words against the text rules. The listing's own name is left out first ("Mister John's Music" reads like a
+// person's). Gives array(refused, held): refused is array(field, code) for what the form sends straight back (a link,
+// contact details, strong language, text that talks to an AI, and anything at all in the place or the price, which are
+// shown with no reading when only they change), or null; held is the codes a person looks at first.
+function event_text_check(array $e, array $names, array $mod, array $private): array {
+  $own = isset($names[$e['host']]) ? (string) $names[$e['host']] : '';
+  $held = array();
+  $place = isset($e['place']) && is_array($e['place']) ? $e['place'] : array();
+  foreach (array('title' => $e['title'], 'note' => $e['note'], 'ages' => $e['ages'], 'price' => $e['price'], 'place' => $place['name'] ?? '', 'address' => $place['address'] ?? '') as $k => $t) {
+    if ((string) $t === '') continue;
+    $t = ev_own_out((string) $t, $own);
+    $codes = content_text_holds($t, $mod, $private, 'content');
+    if ($k === 'address') $codes = array_values(array_intersect($codes, array('instructions', 'link', 'contact', 'unsuitable', 'words')));   // "Kelly Dr Philadelphia" isn't a person
+    foreach ($codes as $c) if (in_array($c, array('instructions', 'link', 'contact', 'unsuitable'), true) || in_array($k, array('price', 'place', 'address'), true)) return array(array($k, $c), array());
+    if (in_array($k, array('title', 'note'), true) && content_other_program($t, (string) $e['host'], $names)) $codes[] = 'other-program';
+    $held = array_merge($held, $codes);
+  }
+  return array(null, array_values(array_unique($held)));
 }
 
 // ---------- for the owner's pages ----------

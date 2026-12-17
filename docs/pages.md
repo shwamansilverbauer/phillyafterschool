@@ -43,7 +43,8 @@ unset), and `termsUpdated` sets the date shown: change it when the terms change 
   each listing with the miles. The location is used in the browser only. On a school's page the row is just the map.
 - "Show the map" loads Leaflet from `assets/leaflet/` (copied from `src/vendor/leaflet`, so no other site is asked
   for the library) and map pictures from OpenStreetMap, and only then. The map follows the filters. The preview copy
-  has no map. Events: `pas_near` with `from` (school, me, off) and `pas_map_open`; never a location.
+  has no map. Events: `pas_near` with `from` (school, me, off) and `pas_map_open`; never a location. A list kept in an
+  order of its own (the bulletin, by day: `data-keep-order` on the filter bar) sorts by distance only inside each day.
 
 ## Program pages
 
@@ -118,6 +119,13 @@ to the listing's page, and every list opens with the way into its planner (`hero
 `/closures/` and the strip at the top of each school page, while families' side of school closings is on: the
 District's announcement (its words, link and time), then which programs that serve the school are open. See
 "Families" in `docs/closures.md`.
+
+## The bulletin
+
+`/bulletin/`, and a page for each event at `/bulletin/<slug>/`, while events are on (step B1): what programs and camps
+post about their own one-off events, by day, with filters and distances. Unlisted until ten are coming up. A listing's
+page, a program's card and a neighborhood's page show the ones that belong there. Everything about it is in
+`docs/events.md`.
 
 ## The sign-up calendar
 
@@ -377,7 +385,7 @@ The groups are defined in `layout()` in `build.mjs` as a list of labels, a top l
 script opens a group on hover or keyboard focus and makes its label the link to the top page (`data-top`), so the
 "All programs" / "Build a schedule" row is hidden there (`.menu-all`); on a phone, or anything without hover, a tap
 opens the group and that row is its first. The items are After-school, Weekend Activities, Day Camps, Summer
-Camps and, with the sign-up calendar on, Sign-up Dates under Programs; After-school, Days off, Summer and Our Calendar under Schedule Builder. The school,
+Camps and, with the sign-up calendar on, Sign-up Dates, and, once the bulletin is listed, Events under Programs; After-school, Days off, Summer and Our Calendar under Schedule Builder. The school,
 neighborhood, type and day-of-week pages live in the footer. The header is the footer's navy (`.sitebar`, #0A3566,
 with the strip above it in royal blue, #0F4D90) with white type, the yellow for what is current or pressed, and the logo
 (`src/static/logo.png`, the PHILLY / AFTER SCHOOL bulb, served as `/logo.png`) on the left; from 1100px wide the menu sits on the right on the same line; below that a Menu button
@@ -388,7 +396,7 @@ rather than every link at once.
 The footer (`.foot`) is the sitemap, kept short: the wordmark (`src/static/logo-text.png`, the logo without the
 bulb; the pictures the planners make carry the same wordmark on a navy tab at their top left, `drawMark()` in
 `site.js`), one line and the "Help the site keep going" button, then
-four columns: Programs (the four kinds, Sponsored and Sign-up Dates when they are on, then By School, By Neighborhood, By Type, By Day of Week), Schedule Builder
+four columns: Programs (the four kinds, Sponsored, Sign-up Dates and Events when they are on, then By School, By Neighborhood, By Type, By Day of Week), Schedule Builder
 (the three planners, My Calendar, Reminders by Email, My Profile), Account Features (Calendar & Sharing, Parent
 Portal, Kids' Playground, and "Create a free account" for someone signed out) and About (The Story, Suggestion Box,
 Write a Review, For Program Managers, Contact, Privacy, Terms of Use), then the fine print with the two credit lines

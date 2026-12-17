@@ -22,6 +22,7 @@ agents: the commands, the standing rules and which file to open for a task.
 | [`docs/accounts.md`](docs/accounts.md) | **Accounts, profiles and sharing.** Sign-in, accounts, co-parents, share groups, claiming a listing, follows and favorites, the profile and account pages. |
 | [`docs/kids-playground.md`](docs/kids-playground.md) | **Kids' Playground.** The kids' section: lightbulbs, pins, the map, the showdown, bingo and Plan my week. |
 | [`docs/closures.md`](docs/closures.md) | **School closings, late openings and early dismissals.** The watch on the District's site, the owner's notification and taking one back, the closings page and the school strip, the programs' roll call and usual answers, and families asking to be told. |
+| [`docs/events.md`](docs/events.md) | **Events from listings, and the bulletin.** What counts as an event, how one reaches the site from a manager's form, the data file, an event's page, the bulletin, the limits and the switch. |
 | [`docs/requests.md`](docs/requests.md) | **Asks.** A family asking a program for pickup from its school: the button, what is kept, what managers see and answer, who is told, and the owner's page of asks at unclaimed listings. |
 | [`docs/program-managers.md`](docs/program-managers.md) | **Program managers, premium listings and reviews.** What managers can do, premium listings, the monthly numbers, space, granting a claim by hand, and reviews. |
 | [`docs/emails.md`](docs/emails.md) | **Editing the wording, and emails to parents.** The /edit/ wording and email editor, date emails, push notifications, this week at your school, the owner notes, the morning summary, and the mailbox script with the outreach sender. |
@@ -72,6 +73,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [Terms of use](docs/pages.md#terms-of-use)
   - [Where things are: distances and the map](docs/pages.md#where-things-are-distances-and-the-map)
   - [Program pages](docs/pages.md#program-pages)
+  - [The bulletin](docs/pages.md#the-bulletin)
   - [The sign-up calendar](docs/pages.md#the-sign-up-calendar)
   - [Sign-up dates need an account](docs/pages.md#sign-up-dates-need-an-account)
   - [Finding programs: filters, types and the school finder](docs/pages.md#finding-programs-filters-types-and-the-school-finder)
@@ -124,6 +126,13 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [The emails](docs/closures.md#the-emails)
   - [Planned early dismissals](docs/closures.md#planned-early-dismissals)
   - [The tests](docs/closures.md#the-tests)
+- [`docs/events.md`](docs/events.md)
+  - [What counts as an event](docs/events.md#what-counts-as-an-event)
+  - [How one reaches the site](docs/events.md#how-one-reaches-the-site)
+  - [The data](docs/events.md#the-data)
+  - [The pages](docs/events.md#the-pages)
+  - [Settings](docs/events.md#settings)
+  - [Turning it off](docs/events.md#turning-it-off)
 - [`docs/requests.md`](docs/requests.md)
   - [Asks for pickup](docs/requests.md#asks-for-pickup)
 - [`docs/emails.md`](docs/emails.md)

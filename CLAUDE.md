@@ -51,20 +51,20 @@ without `phillyafterschool-private.json`, which only the Actions runs have.
 | `data/copy.json` | Wording edits made on `/edit/`. Never edit by hand |
 | `data/autopilot.json` | The autopilot switch: `mode` (`off`, `shadow` or `on`) for the runs, and `code` (`off` or `on`, "Code merges by itself") for code pull requests. Only Josh changes it, from Needs you; any pull request that touches it is held |
 | `evidence/<branch>.json` | A run's evidence: for each changed value, the provider's page and a quote from it. Provider quotes only |
-| `data/reviews.json`, `data/news.json`, `data/school-dates.json`, `data/days-off.json` | Reviews (each with the site's own id since Phase 6), What's new, dates for a school, the District's days off |
+| `data/reviews.json`, `data/news.json`, `data/school-dates.json`, `data/days-off.json`, `data/events.json` | Reviews (each with the site's own id since Phase 6), What's new, dates for a school, the District's days off, and events program managers posted (step B1: only the site's own pull requests and Josh's Publish touch that file, never by hand or by a run) |
 | `site.config.json` | Site settings (`site.config.staging.json`: what a staging copy changes). Keys and secrets never go here |
 | `data/switches.json` | The feature switches Josh turns at `/edit/switches/` (one commit each). They override `"groups"` in `site.config.json` |
 | `build.mjs` | The whole build: validation, every page, the data files the pages read |
 | `src/site.js`, `src/groups.js`, `src/kids-corner.js`, `src/edit.js` | The pages' scripts: lists and planners, accounts, Kids' Playground, the edit pages |
 | `src/server/groups-api.php` | The accounts API (built into `groups/api.php`): sign-in, plans, sharing, follows, claims, premium, push, backups |
-| `src/server/edit-queue.php`, `edit-send.php`, `gh.php` | `/edit/` publishing and the queue's page, through the GitHub key on the host |
+| `src/server/edit-queue.php`, `edit-send.php`, `gh.php`, `queue.php` | `/edit/` publishing and the queue's page, through the GitHub key on the host; `queue.php` is the private queue's shared code (pasted into the API and the queue page): gathers the items, writes `queue/open.json` to the ops repository |
 | `src/server/claims-push.php` | Pushing a program manager's update live from `/edit/updates/` (Updates to approve; `/edit/claims/`, `/edit/premium/` and it are one builder, `editClaimsPhp()`): the form, the checks, one commit to `data/programs.json` on main with a `told` entry (pasted into the claims page after `gh.php`) |
 | `src/server/edit-home.php`, `edit-switches.php`, `edit-people.php` | The admin home, the switches page, and People (`/edit/people/`: who is on the team and what each can do, for owners) |
-| `src/server/queue.php` | The private queue's shared code (pasted into the API and the queue page): gathers the items, writes `queue/open.json` to the ops repository |
 | `src/server/autopilot.php`, `edit-needs.php`, `edit-autopilot.php` | The Needs-you page (`/edit/needs/`) with Code waiting for you, the autopilot log with Undo (`/edit/autopilot/`), the switch and "Code merges by itself", and what the morning summary reads (pasted into the API) |
 | `src/server/readback.php` | A manager's written update read back to them (step M1): the readings from the ops repository, the email's links, "That's right" and "Not quite", Apply (pasted into the API, Updates to approve and Needs you) |
 | `src/server/mail.php` | The mailbox's shared code (pasted into the API, the Needs-you page and the queue page): the mail tables, sealing, the hold list for mail, the signature check |
-| `src/server/content.php` | Reviews and what managers add, without the owner (pasted into the API, the Needs-you page and the queue page, after `mail.php`): the reviews table, the text and account rules, the queue's review and content items, the signed photo links |
+| `src/server/content.php` | Reviews and what managers add, without the owner (pasted into the API, the Needs-you page and the queue page, after `mail.php`): the reviews table, the text and account rules, the queue's review, content and event items, the signed photo links |
+| `src/server/events.php`; `closures.php`, `edit-closures.php` | Events from listings, the shared half (an entry's shape and sums, the data file, what waits; the rest is in the API): step B1. School closings, the watch and its admin page: step P8 |
 | `mail/Code.gs` | The mailbox script, pasted into script.google.com inside the contact@ Google account: files the inbox, posts mail people wrote to the site, sends the replies and the outreach. Runs every 10 minutes |
 | `tests/` | The tests (`tests/README.md` says how to write one) |
 | `scripts/gate.mjs`, `scripts/gate.config.json` | The autopilot gate and its thresholds and templates; for code pull requests, the hold list (`code` in the config) |
@@ -104,14 +104,15 @@ reads it, all of it, before it starts.
 | The suggestion form, the contact page | [`docs/pages.md`](docs/pages.md): "The suggestion form", "The contact page" |
 | Build your week, days off, summer plan, the calendar | [`docs/planners.md`](docs/planners.md) |
 | Accounts, sign-in, co-parents, share groups | [`docs/accounts.md`](docs/accounts.md): "Accounts, profiles and sharing" |
-| Claiming a listing (`/edit/claims/`), the premium ones (`/edit/premium/`), and pushing a manager's proposed change live from `/edit/updates/` | [`docs/accounts.md`](docs/accounts.md): "Program managers: claiming a listing" and "Pushing a proposed change live" (bullets in the first section) |
+| Claiming a listing (`/edit/claims/`), by address or by code, the premium ones (`/edit/premium/`), and pushing a manager's proposed change live from `/edit/updates/` | [`docs/accounts.md`](docs/accounts.md): "Program managers: claiming a listing" and "Pushing a proposed change live" (bullets in the first section) |
 | Follows, favorites, the profile and account pages | [`docs/accounts.md`](docs/accounts.md) |
 | Premium listings, the monthly numbers, space, reviews | [`docs/program-managers.md`](docs/program-managers.md) |
 | Payments through Stripe (the webhook, Manage billing, payments that match no listing), the Sponsored page | [`docs/program-managers.md`](docs/program-managers.md): "Paying, and what Stripe tells the site" and "The Sponsored page"; setting it up in [`docs/operations.md`](docs/operations.md): "Payments through Stripe" |
 | Asks: a family asks a program for pickup, "Families asking" for managers, `/edit/requests/`, the new account's dates screen | [`docs/requests.md`](docs/requests.md) |
 | Reviews: the form, the site's checks, the queue, the gate, the policy page | [`docs/program-managers.md`](docs/program-managers.md): "Reviews"; the gate's part in [`docs/listings.md`](docs/listings.md): "What the gate checks" |
 | Managers' words and photos rated by the runs, `decisions/<run>.json` | [`docs/listings.md`](docs/listings.md): "The private queue"; [`docs/program-managers.md`](docs/program-managers.md): "Premium listings" |
-| Claims by code | [`docs/accounts.md`](docs/accounts.md): "Program managers: claiming a listing" |
+| Events program managers post, the Events tab, the bulletin (`/bulletin/`), `data/events.json`, "Events: up to 10" | [`docs/events.md`](docs/events.md) |
+| School closings, late openings and early dismissals | [`docs/closures.md`](docs/closures.md) |
 | Kids' Playground | [`docs/kids-playground.md`](docs/kids-playground.md) |
 | The site's wording and its emails on `/edit/` | [`docs/emails.md`](docs/emails.md): "Editing the site's wording" and "The emails" |
 | Date emails (Klaviyo), push notifications, this week at your school | [`docs/emails.md`](docs/emails.md) |
@@ -121,9 +122,8 @@ reads it, all of it, before it starts.
 | Settings, building, site admins, the domain; the staging copy (`STAGING=1`, `src/server/staging.php`, the outbox, its test accounts) | [`docs/setup.md`](docs/setup.md); staging: [`docs/staging.md`](docs/staging.md) |
 | The switches page (`/edit/switches/`, `data/switches.json`), the admin home, the admin's frame and side menu (`adminLayout()`, `TEAM_GROUPS`), the public "Admin" link, adding a new feature's switch | [`docs/setup.md`](docs/setup.md): "Switches", "Site admins" and "The admin's own frame" |
 | Owners, people on the team and their permissions (`/edit/people/`, `edit_can()`, which permission opens which page) | [`docs/setup.md`](docs/setup.md): "Site admins" |
-| Tests | [`docs/tests.md`](docs/tests.md) and [`tests/README.md`](tests/README.md) |
 | Search engines, analytics | [`docs/search-and-analytics.md`](docs/search-and-analytics.md) |
-| A function in the build or the API | [`docs/code-map.md`](docs/code-map.md) |
+| Tests; a function in the build or the API | [`docs/tests.md`](docs/tests.md) and [`tests/README.md`](tests/README.md); [`docs/code-map.md`](docs/code-map.md) |
 
 ## Standing rules
 
