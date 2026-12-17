@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:b0000000003@phillyafterschool.org
+SEQUENCE:2
+DTSTAMP:20261217T120000Z
+DTSTART:20270103T210000Z
+DTEND:20270103T220000Z
+SUMMARY:Cancelled: Example: a singalong on Zoom
+DESCRIPTION:Family event from Test Listing (Free). Ages 2 to
+  8. Free.\n\nMade up\, and cancelled\, to show how that look
+ s.\n\nThe program gave no end time.\n\nhttps://staging.phill
+ yafterschool.org/bulletin/staging-example-singalong-0003/
+LOCATION:Online
+URL:https://staging.phillyafterschool.org/bulletin/staging-e
+ xample-singalong-0003/
+STATUS:CANCELLED
+END:VEVENT
+END:VCALENDAR

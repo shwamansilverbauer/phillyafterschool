@@ -164,6 +164,6 @@ if (!defined('PAS_STAGING')) {
 // Reviews are sent from the page, which confirms the reviewer's email address with a code and stores the review.
 http_response_code(400);
 header('Content-Type: text/html; charset=utf-8');
-echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Staging: Not sent</title><link rel="stylesheet" href="../assets/site.css?v=8f2009ff"></head><body>
+echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Staging: Not sent</title><link rel="stylesheet" href="../assets/site.css?v=15aaea85"></head><body>
 <div class="staging-bar" role="note" style="background:#F3C613;color:#0B2140;font-weight:700;font-size:15px;line-height:1.35;text-align:center;padding:8px 14px;border-bottom:3px solid #0B2140">Staging: not the real site. Emails, notifications and changes go to <a href="/outbox/" style="color:inherit;text-decoration:underline">the outbox</a>.</div><main class="wrap"><h1>That did not send</h1><p>Reviews are sent from the page with JavaScript on, so we can confirm your email address with a code. Please turn JavaScript on, or try another browser, and send it again.</p><p><a href="./">Back to the form</a></p></main></body></html>';
 exit;

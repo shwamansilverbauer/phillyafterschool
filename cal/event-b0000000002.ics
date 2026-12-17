@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:b0000000002@phillyafterschool.org
+SEQUENCE:1
+DTSTAMP:20261217T120000Z
+DTSTART:20270101T220000Z
+DTEND:20270102T020000Z
+SUMMARY:Example: a parents’ night out
+DESCRIPTION:Parents’ night out from Test Listing (Premium). 
+ Ages 4 and up. $50 a child. Sign-up needed.\n\nMade up. Drop
+  the kids off and have an evening.\n\nhttps://staging.philly
+ afterschool.org/bulletin/staging-example-parents-night-out-0
+ 002/
+LOCATION:The gym at the test listing
+URL:https://staging.phillyafterschool.org/bulletin/staging-e
+ xample-parents-night-out-0002/
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Example: a parents’ night out
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
