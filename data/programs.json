@@ -7887,6 +7887,117 @@
     ]
   },
   {
+    "id": "made-institute-after-school",
+    "name": "MADE Institute: After School Fashion Club",
+    "what": "After-school sewing and fashion design clubs for kids and tweens at a West Philly sewing school",
+    "types": [
+      "art"
+    ],
+    "keywords": [
+      "sewing",
+      "fashion",
+      "fashion design",
+      "making",
+      "MADE Institute",
+      "Made West",
+      "West Philadelphia"
+    ],
+    "address": "4719 Pine St",
+    "neighborhoods": [
+      "West Philadelphia"
+    ],
+    "grades": null,
+    "gradeNote": "Ages 6–10, and 11 and up",
+    "hours": "Ages 6–10: 3:30 to 6:00 pm. Ages 11 and up: 3:30 to 6:00 pm on Mondays through January 4, then 6:15 to 8:30 pm on Tuesdays from January 12.",
+    "days": [
+      "mon",
+      "tue",
+      "wed"
+    ],
+    "daysNote": "One afternoon a week. Ages 6–10 meet on Tuesdays through January 5, then choose Monday, Tuesday or Wednesday from January 11.",
+    "offers": [
+      "Kids After School Fashion Club",
+      "T(w)een After School Fashion Club"
+    ],
+    "offerDays": {
+      "Kids After School Fashion Club": [
+        "mon",
+        "tue",
+        "wed"
+      ],
+      "T(w)een After School Fashion Club": [
+        "mon",
+        "tue"
+      ]
+    },
+    "cost": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ages 11 and up: $450 (10 sessions), then $500 (11 sessions). Pay in full or by a payment plan.",
+    "rate": {
+      "per": "term",
+      "eachDay": [
+        400,
+        500
+      ],
+      "extra": "One class a week for a term of 9 to 11 sessions; the price depends on the day and the term."
+    },
+    "price": "paid",
+    "phone": "855-623-3745",
+    "email": "",
+    "website": "https://made-institute.com/after-school",
+    "register": {
+      "how": "online",
+      "url": "https://made-institute.com/courses-items/p/kids-after-school-fashion-club",
+      "label": "Sign up",
+      "note": "Ages 11 and up sign up on a separate page on the same site.",
+      "nextTerm": "Ages 6–10: January 11 to March 17 (no class January 18, February 15 and March 10), then March 30 to June 9. Ages 11 and up: January 12 to March 16, then March 30 to June 8 (no class May 18).",
+      "dates": [
+        {
+          "date": "2027-01-04",
+          "label": "Registration deadline, ages 6–10, January to March",
+          "kind": "last"
+        },
+        {
+          "date": "2027-01-05",
+          "label": "Registration deadline, ages 11 and up, January to March",
+          "kind": "last"
+        },
+        {
+          "date": "2027-03-23",
+          "label": "Registration deadline, ages 6–10, March to June",
+          "kind": "last"
+        },
+        {
+          "date": "2027-03-29",
+          "label": "Registration deadline, ages 11 and up, March to June",
+          "kind": "last"
+        }
+      ]
+    },
+    "note": "Its page doesn't mention picking children up from school. Supplies are included for ages 6–10; ages 11 and up buy their own (sold at MADE).",
+    "sources": [
+      {
+        "label": "MADE Institute after school",
+        "url": "https://made-institute.com/after-school"
+      },
+      {
+        "label": "MADE Institute T(w)een After School Fashion Club",
+        "url": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "schools": {
+      "lea": {
+        "relation": "nearby",
+        "note": "Doesn't say it picks up.",
+        "checked": "2026-12-16"
+      },
+      "penn-alexander": {
+        "relation": "nearby",
+        "note": "Doesn't say it picks up.",
+        "checked": "2026-12-16"
+      }
+    }
+  },
+  {
     "id": "rock-school-for-dance",
     "name": "The Rock School for Dance Education",
     "what": "Ballet school on South Broad Street: a weekday class that collects Vare-Washington students, and Saturday pre-ballet for ages 3 to 6",
