@@ -314,6 +314,11 @@ test('claims by code: off until it’s switched on; then a code goes to the list
   eq(fin.status, 'ok');
   c = site.sql(`SELECT status, via, domain FROM claims WHERE user_id = ${pat.id} AND listing = '${key}'`)[0];
   eq(c.status, 'ok'); eq(c.via, 'code'); eq(c.domain, 'by code');
+  // Its first event (step B1) waits for a person too, for a day.
+  const inTen = new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
+  const posted = (await pat.okay('POST', 'event_save', { listing: key, title: 'Open House', kind: 'open-house', topics: ['art'], date: inTen, start: '10:00', where: 'signup', ages: 'All ages', cost: 'free', signup: 'none' })).claims.find(x => x.listing === key).events.list[0];
+  includes(posted.state, 'less than a day old'); eq(site.sql(`SELECT state, hold FROM events WHERE id = '${posted.id}'`)[0].hold, 'new-claim');
+  await pat.okay('POST', 'event_cancel', { listing: key, id: posted.id });
   await pat.fails('POST', 'claim_code_finish', { req: start.req, code: codeIn(m), ...ON }, 'expired');
   // A change proposed within a day of a claim by code says so in the queue, for the run to hold one to the website, phone or email.
   withKey(site);

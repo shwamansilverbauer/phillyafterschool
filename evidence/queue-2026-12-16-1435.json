@@ -1,0 +1,842 @@
+{
+  "run": "queue-2026-12-16-1435",
+  "items": [
+    {
+      "item": "s6feb09c9a1",
+      "kind": "new-listing",
+      "listing": "p:made-institute-after-school",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "MADE Institute: After School Fashion Club",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "Kids After School Fashion Club from $400.00 Join friends or make new ones in Made’s after-school program for kids."
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "After-school sewing and fashion design clubs for kids and tweens at a West Philly sewing school",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "Kids After School Fashion Club from $400.00 Join friends or make new ones in Made’s after-school program for kids."
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "After-school sewing and fashion design clubs for kids and tweens at a West Philly sewing school",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "Thread, operate, and troubleshoot home machines with confidence • Illustration prompts to fill your sketchbook • Mood-board briefs to challenge your preconceptions • Learn full garment construction"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "art"
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "Thread, operate, and troubleshoot home machines with confidence • Illustration prompts to fill your sketchbook • Mood-board briefs to challenge your preconceptions • Learn full garment construction"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "sewing",
+            "fashion",
+            "fashion design",
+            "making",
+            "MADE Institute",
+            "Made West",
+            "West Philadelphia"
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "Kids After School Fashion Club from $400.00 Join friends or make new ones in Made’s after-school program for kids."
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "sewing",
+            "fashion",
+            "fashion design",
+            "making",
+            "MADE Institute",
+            "Made West",
+            "West Philadelphia"
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "MADE WEST PHILLY: 4719 Pine St, Philadelphia, PA 19143"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "4719 Pine St",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "MADE WEST PHILLY: 4719 Pine St, Philadelphia, PA 19143"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "West Philadelphia"
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "MADE WEST PHILLY: 4719 Pine St, Philadelphia, PA 19143"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "Ages 6–10, and 11 and up",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "Ages 6–10, and 11 and up",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Ages 6–10: 3:30 to 6:00 pm. Ages 11 and up: 3:30 to 6:00 pm on Mondays through January 4, then 6:15 to 8:30 pm on Tuesdays from January 12.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Ages 6–10: 3:30 to 6:00 pm. Ages 11 and up: 3:30 to 6:00 pm on Mondays through January 4, then 6:15 to 8:30 pm on Tuesdays from January 12.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "November 10, 17, 24, December 1, 8, 15, 22, January 5 3:30 - 6:00pm • Tuesdays $400 (8 sessions)"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Ages 6–10: 3:30 to 6:00 pm. Ages 11 and up: 3:30 to 6:00 pm on Mondays through January 4, then 6:15 to 8:30 pm on Tuesdays from January 12.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Ages 6–10: 3:30 to 6:00 pm. Ages 11 and up: 3:30 to 6:00 pm on Mondays through January 4, then 6:15 to 8:30 pm on Tuesdays from January 12.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "November 9, 23, 30, December 7, 14, 21, 28, January 4 3:30 - 6:00pm • Mondays $400 (8 sessions)"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Ages 6–10: 3:30 to 6:00 pm. Ages 11 and up: 3:30 to 6:00 pm on Mondays through January 4, then 6:15 to 8:30 pm on Tuesdays from January 12.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "January 12th - March 16th 6:15 - 8:30pm • Tuesdays $450 (10 sessions) REGISTRATION DEADLINE: January 5th"
+        },
+        {
+          "path": "days",
+          "old": null,
+          "new": [
+            "mon",
+            "tue",
+            "wed"
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "January 11th - March 17th (public school closures on Jan 18, Feb 15, Mar 10 - check out our day camps!) • Mondays $400 (9 sessions) • Tuesdays $450 (10 sessions) • Wednesdays $450 (10 sessions) REGISTRATION DEADLINE: January 4th"
+        },
+        {
+          "path": "daysNote",
+          "old": null,
+          "new": "One afternoon a week. Ages 6–10 meet on Tuesdays through January 5, then choose Monday, Tuesday or Wednesday from January 11.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "daysNote",
+          "old": null,
+          "new": "One afternoon a week. Ages 6–10 meet on Tuesdays through January 5, then choose Monday, Tuesday or Wednesday from January 11.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "November 10, 17, 24, December 1, 8, 15, 22, January 5 3:30 - 6:00pm • Tuesdays $400 (8 sessions)"
+        },
+        {
+          "path": "daysNote",
+          "old": null,
+          "new": "One afternoon a week. Ages 6–10 meet on Tuesdays through January 5, then choose Monday, Tuesday or Wednesday from January 11.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "January 11th - March 17th (public school closures on Jan 18, Feb 15, Mar 10 - check out our day camps!) • Mondays $400 (9 sessions) • Tuesdays $450 (10 sessions) • Wednesdays $450 (10 sessions) REGISTRATION DEADLINE: January 4th"
+        },
+        {
+          "path": "offers",
+          "old": null,
+          "new": [
+            "Kids After School Fashion Club",
+            "T(w)een After School Fashion Club"
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "Kids After School Fashion Club from $400.00 Join friends or make new ones in Made’s after-school program for kids."
+        },
+        {
+          "path": "offers",
+          "old": null,
+          "new": [
+            "Kids After School Fashion Club",
+            "T(w)een After School Fashion Club"
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "T(w)een After School Fashion Club from $450.00"
+        },
+        {
+          "path": "offerDays.Kids After School Fashion Club",
+          "old": null,
+          "new": [
+            "mon",
+            "tue",
+            "wed"
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "January 11th - March 17th (public school closures on Jan 18, Feb 15, Mar 10 - check out our day camps!) • Mondays $400 (9 sessions) • Tuesdays $450 (10 sessions) • Wednesdays $450 (10 sessions) REGISTRATION DEADLINE: January 4th"
+        },
+        {
+          "path": "offerDays.T(w)een After School Fashion Club",
+          "old": null,
+          "new": [
+            "mon",
+            "tue"
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "November 9, 23, 30, December 7, 14, 21, 28, January 4 3:30 - 6:00pm • Mondays $400 (8 sessions)"
+        },
+        {
+          "path": "offerDays.T(w)een After School Fashion Club",
+          "old": null,
+          "new": [
+            "mon",
+            "tue"
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "January 12th - March 16th 6:15 - 8:30pm • Tuesdays $450 (10 sessions) REGISTRATION DEADLINE: January 5th"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ages 11 and up: $450 (10 sessions), then $500 (11 sessions). Pay in full or by a payment plan.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ages 11 and up: $450 (10 sessions), then $500 (11 sessions). Pay in full or by a payment plan.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "January 11th - March 17th (public school closures on Jan 18, Feb 15, Mar 10 - check out our day camps!) • Mondays $400 (9 sessions) • Tuesdays $450 (10 sessions) • Wednesdays $450 (10 sessions) REGISTRATION DEADLINE: January 4th"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ages 11 and up: $450 (10 sessions), then $500 (11 sessions). Pay in full or by a payment plan.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "March 30th - June 9th (public school closures on May 17, 18, and 31 - check out our day camps!) • Tuesdays $500 (11 sessions) • Wednesdays $500 (11 sessions) REGISTRATION DEADLINE: March 23rd"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ages 11 and up: $450 (10 sessions), then $500 (11 sessions). Pay in full or by a payment plan.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ages 11 and up: $450 (10 sessions), then $500 (11 sessions). Pay in full or by a payment plan.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "January 12th - March 16th 6:15 - 8:30pm • Tuesdays $450 (10 sessions) REGISTRATION DEADLINE: January 5th"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ages 11 and up: $450 (10 sessions), then $500 (11 sessions). Pay in full or by a payment plan.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "March 30th - June 8th (no class on May 18th) • Tuesdays $500 (11 sessions) REGISTRATION DEADLINE: March 29th"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ages 11 and up: $450 (10 sessions), then $500 (11 sessions). Pay in full or by a payment plan.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "You can either pay for After School in full or sign up for a payment plan at checkout."
+        },
+        {
+          "path": "rate.per",
+          "old": null,
+          "new": "term",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "March 30th - June 9th (public school closures on May 17, 18, and 31 - check out our day camps!) • Tuesdays $500 (11 sessions) • Wednesdays $500 (11 sessions) REGISTRATION DEADLINE: March 23rd"
+        },
+        {
+          "path": "rate.eachDay",
+          "old": null,
+          "new": [
+            400,
+            500
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "January 11th - March 17th (public school closures on Jan 18, Feb 15, Mar 10 - check out our day camps!) • Mondays $400 (9 sessions) • Tuesdays $450 (10 sessions) • Wednesdays $450 (10 sessions) REGISTRATION DEADLINE: January 4th"
+        },
+        {
+          "path": "rate.eachDay",
+          "old": null,
+          "new": [
+            400,
+            500
+          ],
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "March 30th - June 9th (public school closures on May 17, 18, and 31 - check out our day camps!) • Tuesdays $500 (11 sessions) • Wednesdays $500 (11 sessions) REGISTRATION DEADLINE: March 23rd"
+        },
+        {
+          "path": "rate.extra",
+          "old": null,
+          "new": "One class a week for a term of 9 to 11 sessions; the price depends on the day and the term.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "January 11th - March 17th (public school closures on Jan 18, Feb 15, Mar 10 - check out our day camps!) • Mondays $400 (9 sessions) • Tuesdays $450 (10 sessions) • Wednesdays $450 (10 sessions) REGISTRATION DEADLINE: January 4th"
+        },
+        {
+          "path": "rate.extra",
+          "old": null,
+          "new": "One class a week for a term of 9 to 11 sessions; the price depends on the day and the term.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "March 30th - June 9th (public school closures on May 17, 18, and 31 - check out our day camps!) • Tuesdays $500 (11 sessions) • Wednesdays $500 (11 sessions) REGISTRATION DEADLINE: March 23rd"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "Kids After School Fashion Club from $400.00 Join friends or make new ones in Made’s after-school program for kids."
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "855-623-3745",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "info@made-institute.com (855) 623-3745"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "info@made-institute.com (855) 623-3745"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://made-institute.com/after-school",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "Kids After School Fashion Club from $400.00 Join friends or make new ones in Made’s after-school program for kids."
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "online",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "Kids After School Fashion Club from $400.00 Join friends or make new ones in Made’s after-school program for kids."
+        },
+        {
+          "path": "register.url",
+          "old": null,
+          "new": "https://made-institute.com/courses-items/p/kids-after-school-fashion-club",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "Kids After School Fashion Club from $400.00 Join friends or make new ones in Made’s after-school program for kids."
+        },
+        {
+          "path": "register.label",
+          "old": null,
+          "new": "Sign up",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "Kids After School Fashion Club from $400.00 Join friends or make new ones in Made’s after-school program for kids."
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Ages 11 and up sign up on a separate page on the same site.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "T(w)een After School Fashion Club from $450.00"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Ages 11 and up sign up on a separate page on the same site.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "register.nextTerm",
+          "old": null,
+          "new": "Ages 6–10: January 11 to March 17 (no class January 18, February 15 and March 10), then March 30 to June 9. Ages 11 and up: January 12 to March 16, then March 30 to June 8 (no class May 18).",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "register.nextTerm",
+          "old": null,
+          "new": "Ages 6–10: January 11 to March 17 (no class January 18, February 15 and March 10), then March 30 to June 9. Ages 11 and up: January 12 to March 16, then March 30 to June 8 (no class May 18).",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "January 11th - March 17th (public school closures on Jan 18, Feb 15, Mar 10 - check out our day camps!) • Mondays $400 (9 sessions) • Tuesdays $450 (10 sessions) • Wednesdays $450 (10 sessions) REGISTRATION DEADLINE: January 4th"
+        },
+        {
+          "path": "register.nextTerm",
+          "old": null,
+          "new": "Ages 6–10: January 11 to March 17 (no class January 18, February 15 and March 10), then March 30 to June 9. Ages 11 and up: January 12 to March 16, then March 30 to June 8 (no class May 18).",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "March 30th - June 9th (public school closures on May 17, 18, and 31 - check out our day camps!) • Tuesdays $500 (11 sessions) • Wednesdays $500 (11 sessions) REGISTRATION DEADLINE: March 23rd"
+        },
+        {
+          "path": "register.nextTerm",
+          "old": null,
+          "new": "Ages 6–10: January 11 to March 17 (no class January 18, February 15 and March 10), then March 30 to June 9. Ages 11 and up: January 12 to March 16, then March 30 to June 8 (no class May 18).",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "register.nextTerm",
+          "old": null,
+          "new": "Ages 6–10: January 11 to March 17 (no class January 18, February 15 and March 10), then March 30 to June 9. Ages 11 and up: January 12 to March 16, then March 30 to June 8 (no class May 18).",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "January 12th - March 16th 6:15 - 8:30pm • Tuesdays $450 (10 sessions) REGISTRATION DEADLINE: January 5th"
+        },
+        {
+          "path": "register.nextTerm",
+          "old": null,
+          "new": "Ages 6–10: January 11 to March 17 (no class January 18, February 15 and March 10), then March 30 to June 9. Ages 11 and up: January 12 to March 16, then March 30 to June 8 (no class May 18).",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "March 30th - June 8th (no class on May 18th) • Tuesdays $500 (11 sessions) REGISTRATION DEADLINE: March 29th"
+        },
+        {
+          "path": "register.dates[2027-01-04].date",
+          "old": null,
+          "new": "2027-01-04",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "REGISTRATION DEADLINE: January 4th"
+        },
+        {
+          "path": "register.dates[2027-01-04].date",
+          "old": null,
+          "new": "2027-01-04",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "register.dates[2027-01-04].label",
+          "old": null,
+          "new": "Registration deadline, ages 6–10, January to March",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "REGISTRATION DEADLINE: January 4th"
+        },
+        {
+          "path": "register.dates[2027-01-04].label",
+          "old": null,
+          "new": "Registration deadline, ages 6–10, January to March",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "register.dates[2027-01-04].kind",
+          "old": null,
+          "new": "last",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "REGISTRATION DEADLINE: January 4th"
+        },
+        {
+          "path": "register.dates[2027-01-04].kind",
+          "old": null,
+          "new": "last",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "register.dates[2027-01-05].date",
+          "old": null,
+          "new": "2027-01-05",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "REGISTRATION DEADLINE: January 5th"
+        },
+        {
+          "path": "register.dates[2027-01-05].date",
+          "old": null,
+          "new": "2027-01-05",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "register.dates[2027-01-05].label",
+          "old": null,
+          "new": "Registration deadline, ages 11 and up, January to March",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "REGISTRATION DEADLINE: January 5th"
+        },
+        {
+          "path": "register.dates[2027-01-05].label",
+          "old": null,
+          "new": "Registration deadline, ages 11 and up, January to March",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "register.dates[2027-01-05].kind",
+          "old": null,
+          "new": "last",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "REGISTRATION DEADLINE: January 5th"
+        },
+        {
+          "path": "register.dates[2027-01-05].kind",
+          "old": null,
+          "new": "last",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "register.dates[2027-03-23].date",
+          "old": null,
+          "new": "2027-03-23",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "REGISTRATION DEADLINE: March 23rd"
+        },
+        {
+          "path": "register.dates[2027-03-23].date",
+          "old": null,
+          "new": "2027-03-23",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "register.dates[2027-03-23].label",
+          "old": null,
+          "new": "Registration deadline, ages 6–10, March to June",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "REGISTRATION DEADLINE: March 23rd"
+        },
+        {
+          "path": "register.dates[2027-03-23].label",
+          "old": null,
+          "new": "Registration deadline, ages 6–10, March to June",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "register.dates[2027-03-23].kind",
+          "old": null,
+          "new": "last",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "REGISTRATION DEADLINE: March 23rd"
+        },
+        {
+          "path": "register.dates[2027-03-23].kind",
+          "old": null,
+          "new": "last",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "register.dates[2027-03-29].date",
+          "old": null,
+          "new": "2027-03-29",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "REGISTRATION DEADLINE: March 29th"
+        },
+        {
+          "path": "register.dates[2027-03-29].date",
+          "old": null,
+          "new": "2027-03-29",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "register.dates[2027-03-29].label",
+          "old": null,
+          "new": "Registration deadline, ages 11 and up, March to June",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "REGISTRATION DEADLINE: March 29th"
+        },
+        {
+          "path": "register.dates[2027-03-29].label",
+          "old": null,
+          "new": "Registration deadline, ages 11 and up, March to June",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "register.dates[2027-03-29].kind",
+          "old": null,
+          "new": "last",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "REGISTRATION DEADLINE: March 29th"
+        },
+        {
+          "path": "register.dates[2027-03-29].kind",
+          "old": null,
+          "new": "last",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Its page doesn't mention picking children up from school. Supplies are included for ages 6–10; ages 11 and up buy their own (sold at MADE).",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "RECOMMENDED SUPPLIES All supplies included!"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Its page doesn't mention picking children up from school. Supplies are included for ages 6–10; ages 11 and up buy their own (sold at MADE).",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For kids ages 6-10."
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Its page doesn't mention picking children up from school. Supplies are included for ages 6–10; ages 11 and up buy their own (sold at MADE).",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "For t(w)eens ages 11 and up."
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Its page doesn't mention picking children up from school. Supplies are included for ages 6–10; ages 11 and up buy their own (sold at MADE).",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "*All supplies are available for purchase at Made"
+        },
+        {
+          "path": "sources[https://made-institute.com/after-school].label",
+          "old": null,
+          "new": "MADE Institute after school",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "MADE WEST PHILLY: 4719 Pine St, Philadelphia, PA 19143"
+        },
+        {
+          "path": "sources[https://made-institute.com/after-school].url",
+          "old": null,
+          "new": "https://made-institute.com/after-school",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "MADE WEST PHILLY: 4719 Pine St, Philadelphia, PA 19143"
+        },
+        {
+          "path": "sources[https://made-institute.com/courses-items/p/teen-after-school-fashion-club].label",
+          "old": null,
+          "new": "MADE Institute T(w)een After School Fashion Club",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "T(w)een After School Fashion Club from $450.00"
+        },
+        {
+          "path": "sources[https://made-institute.com/courses-items/p/teen-after-school-fashion-club].url",
+          "old": null,
+          "new": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+          "quote": "T(w)een After School Fashion Club from $450.00"
+        },
+        {
+          "path": "schools.lea.relation",
+          "old": null,
+          "new": "nearby",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "MADE WEST PHILLY: 4719 Pine St, Philadelphia, PA 19143"
+        },
+        {
+          "path": "schools.lea.note",
+          "old": null,
+          "new": "Doesn't say it picks up.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "MADE WEST PHILLY: 4719 Pine St, Philadelphia, PA 19143"
+        },
+        {
+          "path": "schools.penn-alexander.relation",
+          "old": null,
+          "new": "nearby",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "MADE WEST PHILLY: 4719 Pine St, Philadelphia, PA 19143"
+        },
+        {
+          "path": "schools.penn-alexander.note",
+          "old": null,
+          "new": "Doesn't say it picks up.",
+          "read": "2026-12-16",
+          "how": "fetch",
+          "source": "https://made-institute.com/after-school",
+          "quote": "MADE WEST PHILLY: 4719 Pine St, Philadelphia, PA 19143"
+        }
+      ]
+    }
+  ]
+}

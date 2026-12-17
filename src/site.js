@@ -358,6 +358,9 @@ document.addEventListener('click', function (e) {
     loadEditor();   // on this page the editor also lists the published versions, whether or not editing is on
   }
 
+  // Today in Philadelphia, as YYYY-MM-DD, for the events pages.
+  function evToday() { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+
   // ----- counting for "your listing this month": one more for a listing each time its page is opened, a link on it is
   // followed, it goes on a plan or someone asks for its emails. Only the listing and the kind are sent: nothing about
   // who, no cookie, and what was picked for which child stays here. A page left open counts once. -----
@@ -375,6 +378,48 @@ document.addEventListener('click', function (e) {
     if (!Array.isArray(seen) || seen.indexOf(key) > -1) return;   // already counted while this tab has been open
     try { window.sessionStorage.setItem('pas-seen', JSON.stringify(seen.concat(key).slice(-80))); } catch (e) { /* counted anyway */ }
     hit(key, 'view');
+  })();
+
+  // ----- an event's page (step B1): one more each time it is opened (once a tab), saved to a phone or a calendar, or its
+  // program's page is followed from it. The event's id and the kind, nothing about who. Then the map, which loads only
+  // when someone asks for it, and, once the day has passed, a line saying so until the page itself comes down. -----
+  (function () {
+    var box = document.querySelector('[data-event-page]');
+    if (!box) return;
+    var id = box.getAttribute('data-event-page');
+    var count = function (kind) {
+      if (!hitApi || !window.fetch || navigator.webdriver || store('pas-edit') === '1') return;
+      try { window.fetch(hitApi + '?action=event_hit', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-PAS': '1' }, body: JSON.stringify({ id: id, k: kind }) }).catch(function () { /* counting never gets in the way */ }); } catch (e) { /* nor here */ }
+    };
+    var seen = [];
+    try { seen = JSON.parse(window.sessionStorage.getItem('pas-seen') || '[]'); } catch (e) { seen = []; }
+    if (!Array.isArray(seen)) seen = [];
+    if (seen.indexOf('b:' + id) < 0) { try { window.sessionStorage.setItem('pas-seen', JSON.stringify(seen.concat('b:' + id).slice(-80))); } catch (e) { /* counted anyway */ } count('view'); }
+    all(box, '[data-event-file]').forEach(function (a) { a.addEventListener('click', function () { count('file'); }); });
+    all(box, '[data-event-signup]').forEach(function (a) { a.addEventListener('click', function () { count('signup'); }); });
+    if (box.getAttribute('data-edate') < evToday()) all(box, '[data-ev-over]').forEach(function (x) { x.hidden = false; });
+    var m = box.querySelector('[data-ev-map]');
+    if (m) (function () {
+      var b = m.querySelector('button'), pic = m.querySelector('.mapbox'), note = m.querySelector('.hint'), base = m.getAttribute('data-leaflet'), map = null;
+      var ll = m.getAttribute('data-ev-map').split(',').map(Number);
+      var draw = function () {
+        var L = window.L;
+        map = L.map(pic, { scrollWheelZoom: false }).setView(ll, 15);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+        L.circleMarker(ll, { radius: 10, color: '#0B2140', weight: 2, fillColor: '#F3C613', fillOpacity: 1 }).bindPopup(el('b', null, m.getAttribute('data-name'))).addTo(map);
+      };
+      b.addEventListener('click', function () {
+        var open = pic.hidden;
+        pic.hidden = !open; note.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide the map' : 'Show the map';
+        if (!open || map) { if (open && map) map.invalidateSize(); return; }
+        track({ event: 'pas_map_open' });
+        if (window.L) { draw(); return; }
+        var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'leaflet.css'; document.head.appendChild(css);
+        var js = document.createElement('script'); js.src = base + 'leaflet.js'; js.onload = draw;
+        js.onerror = function () { pic.hidden = true; note.hidden = false; note.textContent = 'The map didn’t load. Check your connection and try again.'; };
+        document.head.appendChild(js);
+      });
+    })();
   })();
 
   // Clicks on register, website, calendar and review links, on school pages and program pages.
@@ -567,7 +612,7 @@ document.addEventListener('click', function (e) {
   })();
 
   // ----- "Claimed": listings whose own director has claimed them. One small request, and only on pages that list any. -----
-  var marks = all(document, '[data-claimed],[data-space]');
+  var marks = all(document, '[data-claimed],[data-space],[data-event]');
   if (marks.length && window.fetch && marks[0].getAttribute('data-api')) {
     window.fetch(marks[0].getAttribute('data-api') + '?action=claimed', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d || !d.ok || !d.claimed) return;
@@ -595,6 +640,19 @@ document.addEventListener('click', function (e) {
         m.appendChild(el('span', 'hint', '(from the program, ' + new Date(cp.t * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ')'));
         m.hidden = false;
       });
+      // Events (step B1): one its manager cancelled, or moved, since this page was made. What is different shows at once,
+      // on its own page, on its listing and on the bulletin.
+      all(document, '[data-event]').forEach(function (box) {
+        var ev = d.events && d.events[box.getAttribute('data-event')];
+        if (!ev) return;
+        if (ev.x) { box.classList.add('ev-off'); all(box, '[data-ev-gone]').forEach(function (x) { x.hidden = false; }); all(box, '[data-ev-live]').forEach(function (x) { x.hidden = true; }); return; }
+        [['when', ev.when], ['where', ev.where], ['price', ev.price]].forEach(function (p) { all(box, '[data-ev-' + p[0] + ']').forEach(function (x) { if (p[1] && x.textContent !== p[1]) x.textContent = p[1]; }); });
+        box.setAttribute('data-edate', ev.d);
+        all(box, '[data-ev-changed]').forEach(function (x) { x.hidden = false; });
+        all(box, '[data-ev-live]').forEach(function (x) { x.hidden = true; });   // the calendar file still has the old time, until the page is made again
+        var h = box.querySelector('h3'); if (h && !h.querySelector('.ev-new')) h.appendChild(el('span', 'pill ev-new', 'Changed'));
+      });
+      if (window.pasEvents) window.pasEvents();
       // A photo the director sent and the site's owner approved.
       var api = marks[0].getAttribute('data-api');
       all(document, '[data-photo]').forEach(function (slot) {
@@ -6018,11 +6076,12 @@ document.addEventListener('click', function (e) {
     };
     var count = document.querySelector('#count'), clear = document.querySelector('#clear');
     var search = document.querySelector('#prog-search'), noMatch = document.querySelector('[data-nomatch]'), searchMore = document.querySelector('#search-more');
-    var FILTERS = ['kind', 'dkind', 'plan', 'type', 'grade', 'age', 'rel', 'hood', 'cost', 'day', 'school'];   // dkind: the kind of a sign-up date, plan: what is on the family's own plans (both on the sign-up calendar)
+    var FILTERS = ['kind', 'ekind', 'when', 'dkind', 'plan', 'type', 'grade', 'age', 'rel', 'hood', 'cost', 'day', 'school'];   // dkind: the kind of a sign-up date, plan: what is on the family's own plans (both on the sign-up calendar); ekind: the kind of an event, when: this weekend (both on the bulletin)
     // Once the filters have scrolled off the top, a slim bar takes their place: a search box, and a button back to them.
     var qbar = document.getElementById('quickbar'), quick = null;
     if (qbar) quick = { bar: qbar, search: document.getElementById('quick-search'), go: document.getElementById('quick-filters'), n: document.getElementById('quick-n'), count: document.getElementById('quick-count'), clear: document.getElementById('quick-clear'), status: qbar.querySelector('.quick-status') };
     var afterFilter = null;   // the map redraws when the filters change
+    var monthPaint = null;    // and so does the bulletin's month
     // ----- the filters start folded away behind one button -----
     // They are many rows, and a lot to meet before the list itself. The button says what is inside, counts the
     // filters in use, and while it is shut each filter in use sits beside it as a chip that takes it off again, so
@@ -6092,7 +6151,7 @@ document.addEventListener('click', function (e) {
         var homes = [];
         items.forEach(function (it) { if (homes.indexOf(it.parentNode) < 0) homes.push(it.parentNode); });
         homes.forEach(function (home) { items.filter(function (it) { return it.parentNode === home; }).sort(by).forEach(function (it) { home.appendChild(it); }); });
-        if (mark) {   // lists under headings (parts of the city): the one with the nearest place comes first
+        if (mark && !fbar.hasAttribute('data-keep-order')) {   // lists under headings (parts of the city): the one with the nearest place comes first
           var gs = groups.slice().map(function (g, i) { var best = Infinity; all(g, '[data-item]').forEach(function (it) { if (it._mi < best) best = it._mi; }); return { g: g, i: i, best: best }; });
           gs.sort(ref ? function (a, b) { return (a.best - b.best) || (a.i - b.i); } : function (a, b) { return a.i - b.i; });
           gs.forEach(function (x) { groupHome.insertBefore(x.g, mark); });
@@ -6105,7 +6164,7 @@ document.addEventListener('click', function (e) {
       };
       var setRef = function (r, note, quiet) {
         ref = r; order(); press();
-        say(r ? 'Nearest to ' + r.label + ' first. Distances are in a straight line.' + (note ? ' ' + note : '') : '');
+        say(r ? (fbar.hasAttribute('data-keep-order') ? 'In order of day, and nearest to ' + r.label + ' first on each day. Distances are in a straight line.' : 'Nearest to ' + r.label + ' first. Distances are in a straight line.') + (note ? ' ' + note : '') : '');
         if (!quiet) track({ event: 'pas_near', from: r ? r.kind : 'off' });
         if (drawMap) drawMap();
         if (nearApi.onChange) nearApi.onChange(r);
@@ -6169,12 +6228,12 @@ document.addEventListener('click', function (e) {
       afterFilter = function () { if (drawMap) drawMap(); };
       if (here) order();
     })();
-    var blank = function () { return { kind: 'ALL', dkind: 'ALL', plan: 'ALL', type: 'ALL', grade: 'ALL', age: 'ALL', rel: 'ALL', hood: 'ALL', cost: 'ALL', day: 'ALL', school: 'ALL' }; };
+    var blank = function () { return { kind: 'ALL', ekind: 'ALL', when: 'ALL', dkind: 'ALL', plan: 'ALL', type: 'ALL', grade: 'ALL', age: 'ALL', rel: 'ALL', hood: 'ALL', cost: 'ALL', day: 'ALL', school: 'ALL' }; };
     var state = blank();
     var terms = [];
     var findBtn = function (f, v) { for (var i = 0; i < fbtns.length; i++) if (fbtns[i].getAttribute('data-f') === f && fbtns[i].getAttribute('data-v') === v) return fbtns[i]; return null; };
     // Start from the page address (how the home page links in), then from the grade picked last time.
-    var q0 = query();
+    var q0 = query(), nearAsked = '';   // nearAsked: the neighborhood a link asked to be closest to (?near=bella-vista, from its page)
     FILTERS.forEach(function (f) { if (q0[f] && findBtn(f, q0[f])) state[f] = q0[f]; });
     if (mineF && !q0.school) state.school = mineF.id;   // "school=all" in the address keeps the wide view
     // A list marked data-remember keeps the filters it names on this device (the sign-up calendar: kind, type, area).
@@ -6195,6 +6254,10 @@ document.addEventListener('click', function (e) {
     var ageFits = function (it) { return state.age === 'MINE' ? myAges.some(function (a) { return inList(it, 'data-ages', a); }) : inList(it, 'data-ages', state.age); };
     var ageName = function (a) { return a === 'MINE' ? (myAges.length === 1 ? 'age ' + myAges[0] : 'ages ' + myAges.join(' or ')) : a === '14' ? 'ages 14 and up' : 'age ' + a; };
     var inList = function (el, attr, v) { return (' ' + (el.getAttribute(attr) || '') + ' ').indexOf(' ' + v + ' ') > -1; };
+    var evNow = evToday(), evWeekend = (function () {   // the coming Saturday and Sunday, or what is left of this one
+      var t = new Date(evNow + 'T12:00:00Z'), w = t.getUTCDay(), sat = w === 0 ? -1 : 6 - w;
+      return [sat, sat + 1].map(function (n) { return new Date(t.getTime() + n * 864e5).toISOString().slice(0, 10); });
+    })();
     var apply = function () {
       var total = 0, hiddenHits = 0;
       items.forEach(function (it) {
@@ -6202,6 +6265,8 @@ document.addEventListener('click', function (e) {
         var ok = (byAge ? (state.age === 'ALL' || ages === '*' || ageFits(it)) : (state.grade === 'ALL' || gs === '*' || gradeFits(it)))
           && (state.kind === 'ALL' || inList(it, 'data-kinds', state.kind))
           && (state.dkind === 'ALL' || it.getAttribute('data-dkind') === state.dkind)
+          && (state.ekind === 'ALL' || it.getAttribute('data-ekind') === state.ekind)
+          && (!it.hasAttribute('data-edate') || (it.getAttribute('data-edate') >= evNow && (state.when === 'ALL' || evWeekend.indexOf(it.getAttribute('data-edate')) > -1)))   // an event: to come, and this weekend when that is picked
           && (state.plan === 'ALL' || inPlan(it, state.plan))
           && (state.type === 'ALL' || inList(it, 'data-types', state.type))
           && (state.rel === 'ALL' || it.getAttribute('data-rel') === state.rel)
@@ -6232,11 +6297,12 @@ document.addEventListener('click', function (e) {
         if (badge) badge.textContent = n;
       });
       if (afterFilter) afterFilter();
+      if (monthPaint) monthPaint();
       if (focusPaint) focusPaint();
       var bits = [];
-      ['plan', 'kind', 'dkind', 'school', 'type', 'rel', 'hood', 'cost', 'day'].forEach(function (f) {
+      ['plan', 'kind', 'ekind', 'when', 'dkind', 'school', 'type', 'rel', 'hood', 'cost', 'day'].forEach(function (f) {
         var b = state[f] !== 'ALL' ? findBtn(f, state[f]) : null;
-        if (b) bits.push(f === 'hood' ? 'in ' + b.getAttribute('data-label') : f === 'cost' || f === 'kind' || f === 'dkind' || f === 'plan' ? b.getAttribute('data-label').toLowerCase() : f === 'day' ? 'on ' + DAY_FULL[state.day] + 's' : f === 'school' ? WORKS.toLowerCase() + b.getAttribute('data-label') : b.getAttribute('data-label'));
+        if (b) bits.push(f === 'hood' ? 'in ' + b.getAttribute('data-label') : f === 'cost' || f === 'kind' || f === 'ekind' || f === 'when' || f === 'dkind' || f === 'plan' ? b.getAttribute('data-label').toLowerCase() : f === 'day' ? 'on ' + DAY_FULL[state.day] + 's' : f === 'school' ? WORKS.toLowerCase() + b.getAttribute('data-label') : b.getAttribute('data-label'));
       });
       if (terms.length) bits.push('matching “' + search.value.trim() + '”');
       var what = (state.grade === 'ALL' ? '' : ' for ' + gradeLabel(state.grade)) + (state.age === 'ALL' ? '' : (state.grade === 'ALL' ? ' for ' : ' and ') + ageName(state.age)) + (bits.length ? ' (' + bits.join(', ') + ')' : '');
@@ -6299,6 +6365,7 @@ document.addEventListener('click', function (e) {
         var parts = [];
         FILTERS.forEach(function (f) { if (state[f] !== 'ALL') parts.push(f + '=' + encodeURIComponent(state[f])); });
         if (mineF && state.school === 'ALL') parts.push('school=all');
+        if (nearAsked && nearApi && nearApi.ref() && nearApi.ref().asked) parts.push('near=' + encodeURIComponent(nearAsked));
         try { history.replaceState(null, '', location.pathname + (parts.length ? '?' + parts.join('&') : '') + location.hash); } catch (e) { /* file preview */ }
       }
       if (fitLine) paintFit();
@@ -6374,7 +6441,7 @@ document.addEventListener('click', function (e) {
         spot.hidden = false;
       });
     })();
-    var NAMES = { kind: 'kind', dkind: 'date_kind', plan: 'plan', type: 'program_type', rel: 'relation', hood: 'neighborhood', grade: 'grade', age: 'age', cost: 'cost', day: 'day', school: 'school' };
+    var NAMES = { kind: 'kind', ekind: 'event_kind', when: 'when', dkind: 'date_kind', plan: 'plan', type: 'program_type', rel: 'relation', hood: 'neighborhood', grade: 'grade', age: 'age', cost: 'cost', day: 'day', school: 'school' };
     wireBtn = function (b) {
       if (b.tagName !== 'BUTTON') return;
       b.addEventListener('click', function () {
@@ -6526,11 +6593,40 @@ document.addEventListener('click', function (e) {
         if (meGo) { if (nearApi.me && !nearApi.me.hidden) meGo.addEventListener('click', function () { nearApi.me.click(); }); else meGo.hidden = true; }
         if (schoolGo) { if (nearApi.school) { schoolGo.hidden = false; schoolGo.textContent = nearApi.school.textContent; schoolGo.addEventListener('click', function () { nearApi.school.click(); }); } else schoolGo.hidden = true; }
         wide.addEventListener('click', function () { forgetPlace(); nearApi.set(null); });
-        var saved = savedPlace(lists);
-        if (saved) { zipIn.value = saved.text; usePlace(saved, true); }
+        var saved = savedPlace(lists), hoodAsked = q0.near ? lists.hoods.filter(function (r) { return r[0] === q0.near; })[0] : null;
+        if (hoodAsked) {   // a link from a neighborhood's page: closest to it first, and what is saved on this device stays as it is
+          nearAsked = hoodAsked[0];
+          nearApi.set({ ll: [hoodAsked[2], hoodAsked[3]], label: hoodAsked[1], kind: 'hood', asked: true }, 'Measured from the middle of the neighborhood.', true);
+        } else if (saved) { zipIn.value = saved.text; usePlace(saved, true); }
       }
       focusEl.hidden = false;
     })();
+    // ----- the bulletin's month (step B1) -----
+    // The same events as the list under it, with the same filters, on the month view My kids' calendar uses. A day with
+    // events opens that day in the list. A cancelled one stays off it.
+    var monthBox = document.querySelector('[data-ev-month]');
+    if (monthBox) (function () {
+      var KIND = {}; fbtns.forEach(function (b) { if (b.getAttribute('data-f') === 'ekind') KIND[b.getAttribute('data-v')] = b.getAttribute('data-label'); });
+      var on = function () { return items.filter(function (it) { return !it.hidden && !it.classList.contains('ev-off'); }); };
+      var months = [], at = '', open = '';
+      var paint = function () {
+        var list = on(), by = {};
+        list.forEach(function (it) { var d = it.getAttribute('data-edate'); (by[d] = by[d] || []).push(it); });
+        months = []; for (var y = +evNow.slice(0, 4), m = +evNow.slice(5, 7), i = 0; i < 5; i++) { months.push(y + '-' + ('0' + m).slice(-2)); m++; if (m > 12) { m = 1; y++; } }
+        if (!at) { var first = Object.keys(by).sort()[0]; at = first && months.indexOf(first.slice(0, 7)) > -1 ? first.slice(0, 7) : months[0]; }
+        calMonthView(monthBox, { month: at, months: months, today: evNow, caption: 'events from kids’ programs', off: function () { return false; },
+          marks: function (iso) { return (by[iso] || []).map(function (it) { var h = it.querySelector('h3'), t = h && h.firstChild ? h.firstChild.textContent.trim() : ''; return { cls: 'cal-ev ek-' + it.getAttribute('data-ekind'), text: t, say: t + (KIND[it.getAttribute('data-ekind')] ? ', ' + KIND[it.getAttribute('data-ekind')].toLowerCase() : '') }; }); },
+          onMonth: function (m) { at = m; paint(); },
+          onDay: function (iso) {
+            open = iso; calPick(monthBox, iso);
+            var t = document.getElementById('day-' + iso) || (by[iso] && by[iso][0]);
+            if (t && t.scrollIntoView) t.scrollIntoView({ behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+          } });
+        if (open) calPick(monthBox, open);
+      };
+      monthPaint = paint;
+    })();
+    window.pasEvents = function () { apply(); };   // the claimed request marks what changed: count and draw again
     apply();
     var pressedGrade = document.querySelector('.gbtn[aria-pressed="true"]');
     if (pressedGrade && pressedGrade.scrollIntoView && state.grade !== 'ALL') pressedGrade.scrollIntoView({ block: 'nearest', inline: 'center' });

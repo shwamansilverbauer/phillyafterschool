@@ -1,0 +1,627 @@
+{
+  "run": "camps-2026-12-16-held",
+  "items": [
+    {
+      "item": "camp:summerside-camps-sch",
+      "kind": "new-listing",
+      "listing": "c:summerside-camps-sch",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Summerside Camps at SCH Academy",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "Summerside Camps at SCH Academy offers creative and engaging summer programs for children in Pre-K through 8th grade, with options ranging from STEM and arts to sports, outdoor adventures, and a themed day camp with special events.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A themed-week day camp, specialty camps (STEM, ceramics, textiles, theater, nature) and sports camps on Springside Chestnut Hill Academy’s 62-acre campus beside Wissahickon Valley Park, with swimming and a ropes course.",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "Summerside Camps at SCH Academy offers creative and engaging summer programs for children in Pre-K through 8th grade, with options ranging from STEM and arts to sports, outdoor adventures, and a themed day camp with special events.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A themed-week day camp, specialty camps (STEM, ceramics, textiles, theater, nature) and sports camps on Springside Chestnut Hill Academy’s 62-acre campus beside Wissahickon Valley Park, with swimming and a ropes course.",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "providing a unique outdoor experience on a 62-acre campus with extensive trails and natural surroundings.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A themed-week day camp, specialty camps (STEM, ceramics, textiles, theater, nature) and sports camps on Springside Chestnut Hill Academy’s 62-acre campus beside Wissahickon Valley Park, with swimming and a ropes course.",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "STEM, Ceramics, Textiles, Theater, Nature, Sports, Science—all offered on our urban oasis!",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A themed-week day camp, specialty camps (STEM, ceramics, textiles, theater, nature) and sports camps on Springside Chestnut Hill Academy’s 62-acre campus beside Wissahickon Valley Park, with swimming and a ropes course.",
+          "source": "https://www.sch.org/summerside-camps/day-camp",
+          "quote": "Art, Music, Sports, Swimming, and Outdoor Adventures, including our amazing ropes course",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "stem",
+            "art"
+          ],
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "Summerside Camps at SCH Academy offers creative and engaging summer programs for children in Pre-K through 8th grade, with options ranging from STEM and arts to sports, outdoor adventures, and a themed day camp with special events.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Pre-K to 8th grade; Day Camp is pre-K to 6th grade, and pre-K campers must be 4 by September 1, 2027",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "Summerside Camps at SCH Academy offers creative and engaging summer programs for children in Pre-K through 8th grade, with options ranging from STEM and arts to sports, outdoor adventures, and a themed day camp with special events.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Pre-K to 8th grade; Day Camp is pre-K to 6th grade, and pre-K campers must be 4 by September 1, 2027",
+          "source": "https://www.sch.org/summerside-camps/day-camp",
+          "quote": "Summerside Day Camp is our 10-week day camp program built especially for campers in Pre-K through 6th grade.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Pre-K to 8th grade; Day Camp is pre-K to 6th grade, and pre-K campers must be 4 by September 1, 2027",
+          "source": "https://www.sch.org/summerside-camps/day-camp",
+          "quote": "Pre-K campers must be 4 years old by September 1, 2027, and fully potty trained (no pull-ups) to enroll.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 4,
+          "source": "https://www.sch.org/summerside-camps/day-camp",
+          "quote": "Pre-K campers must be 4 years old by September 1, 2027, and fully potty trained (no pull-ups) to enroll.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "Interested in Summerside Camps for 2027? Join our mailing list!",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 7 to August 13, 2027, in one-week sessions; no camp June 18 or July 5",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "Running for 10 weeks from June 7 to August 13, 2027 (closed June 18 and July 5), the camp includes flexible before and aftercare and is located in Chestnut Hill near Wissahickon Valley Park",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 7 to August 13, 2027, in one-week sessions; no camp June 18 or July 5",
+          "source": "https://www.sch.org/summerside-camps/day-camp",
+          "quote": "Summerside Day Camp is back to offering one-week Day Camp sessions!",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3 pm; drop-off 8:30 to 9 am and dismissal 3 to 3:30 pm",
+          "source": "https://www.sch.org/summerside-camps/rates-faqs",
+          "quote": "Camper Schedule: 7:30 - 8:20 AM Early Bird Drop-off ($110/week or $30/day) 8:30 - 9:00 AM Camp Drop-off 9:00 - 3:00 PM Camp Day 3:00 - 3:30 PM Camp Dismissal 3:30 - 5:30 PM After Care ($230/week or $45/day)",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Early drop-off from 7:30 am, $110 a week or $30 a day. After Care 3:30 to 5:30 pm, $230 a week or $45 a day. Both are free for campers registered for 7 or more weeks of full-day camps.",
+          "source": "https://www.sch.org/summerside-camps/rates-faqs",
+          "quote": "Camper Schedule: 7:30 - 8:20 AM Early Bird Drop-off ($110/week or $30/day) 8:30 - 9:00 AM Camp Drop-off 9:00 - 3:00 PM Camp Day 3:00 - 3:30 PM Camp Dismissal 3:30 - 5:30 PM After Care ($230/week or $45/day)",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Early drop-off from 7:30 am, $110 a week or $30 a day. After Care 3:30 to 5:30 pm, $230 a week or $45 a day. Both are free for campers registered for 7 or more weeks of full-day camps.",
+          "source": "https://www.sch.org/summerside-camps/rates-faqs",
+          "quote": "Before Care and After Care are FREE to campers who register for 7 or more weeks of full-day camps.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Day Camp is $495 a week. Full- and half-day camps range from $315 to $615 a week. The weeks of June 14 and July 5 are prorated.",
+          "source": "https://www.sch.org/summerside-camps/rates-faqs",
+          "quote": "Our Summerside Day Camp is $495/week. Camps running on holiday-shortened weeks will be prorated (week of June 14 and week of July 5, 2027).",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Day Camp is $495 a week. Full- and half-day camps range from $315 to $615 a week. The weeks of June 14 and July 5 are prorated.",
+          "source": "https://www.sch.org/summerside-camps/rates-faqs",
+          "quote": "Summerside Camps offers full and half day programs ranging in price from $315 to $615 per week.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 495,
+          "source": "https://www.sch.org/summerside-camps/rates-faqs",
+          "quote": "Our Summerside Day Camp is $495/week. Camps running on holiday-shortened weeks will be prorated (week of June 14 and week of July 5, 2027).",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.sch.org/summerside-camps/rates-faqs",
+          "quote": "Our Summerside Day Camp is $495/week. Camps running on holiday-shortened weeks will be prorated (week of June 14 and week of July 5, 2027).",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "8000 Cherokee St",
+          "source": "https://www.sch.org/summerside-camps/rates-faqs",
+          "quote": "GPS Address: 8000 Cherokee Street, Philadelphia, PA 19118",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Chestnut Hill"
+          ],
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "Running for 10 weeks from June 7 to August 13, 2027 (closed June 18 and July 5), the camp includes flexible before and aftercare and is located in Chestnut Hill near Wissahickon Valley Park",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-247-7272",
+          "source": "https://www.sch.org/summerside-camps/rates-faqs",
+          "quote": "P: 215-247-7272",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.sch.org/summerside-camps",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "No registration date for summer 2027 is posted yet; the site offers a mailing list. Registration is through CampBrain.",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "Interested in Summerside Camps for 2027? Join our mailing list!",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "No registration date for summer 2027 is posted yet; the site offers a mailing list. Registration is through CampBrain.",
+          "source": "https://www.sch.org/summerside-camps/rates-faqs",
+          "quote": "a user-friendly Guide to getting started with Camp Registration on CampBrain.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231352681",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.sch.org/summerside-camps].label",
+          "old": null,
+          "new": "Summerside Camps at SCH Academy",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.sch.org/summerside-camps].url",
+          "old": null,
+          "new": "https://www.sch.org/summerside-camps",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.sch.org/summerside-camps/rates-faqs].label",
+          "old": null,
+          "new": "Summerside Rates and FAQs",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.sch.org/summerside-camps/rates-faqs].url",
+          "old": null,
+          "new": "https://www.sch.org/summerside-camps/rates-faqs",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.sch.org/summerside-camps/day-camp].label",
+          "old": null,
+          "new": "Summerside Day Camp",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.sch.org/summerside-camps/day-camp].url",
+          "old": null,
+          "new": "https://www.sch.org/summerside-camps/day-camp",
+          "source": "https://www.sch.org/summerside-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:germantown-friends-summer-camps",
+      "kind": "new-listing",
+      "listing": "c:germantown-friends-summer-camps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Germantown Friends School Summer Camps",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Summer Camps Located at Germantown Friends School 31 W. Coulter Street",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "EPIC Day Camp for rising preschool to 3rd grade, with swimming, outdoor play and themed weeks, plus one-week specialty and sports camps for older children on the school’s Germantown campus. Open to children from any school.",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Our 5-week Day camp is designed for children ages 3 - 9 (Rising Preschool through Grade 3).",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "EPIC Day Camp for rising preschool to 3rd grade, with swimming, outdoor play and themed weeks, plus one-week specialty and sports camps for older children on the school’s Germantown campus. Open to children from any school.",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "move outdoors--playing games and swimming, and enjoying themed activities",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "EPIC Day Camp for rising preschool to 3rd grade, with swimming, outdoor play and themed weeks, plus one-week specialty and sports camps for older children on the school’s Germantown campus. Open to children from any school.",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Our summer camps are open to everyone. Your child does not need to be a GFS student to attend!",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "EPIC Day Camp for rising preschool to 3rd grade, with swimming, outdoor play and themed weeks, plus one-week specialty and sports camps for older children on the school’s Germantown campus. Open to children from any school.",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Summer Camps Located at Germantown Friends School 31 W. Coulter Street",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "stem",
+            "art"
+          ],
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Our 5-week Day camp is designed for children ages 3 - 9 (Rising Preschool through Grade 3).",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Rising preschool to 9th grade; EPIC Day Camp is ages 3–9 (rising preschool to 3rd grade)",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "The 2026 summer camp season will run June 15-July 17 for Early Childhood campers (Rising Preschool and Rising PreK) and June 15-July 31 for campers entering Kindergarten through 9th Grade.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Rising preschool to 9th grade; EPIC Day Camp is ages 3–9 (rising preschool to 3rd grade)",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Our 5-week Day camp is designed for children ages 3 - 9 (Rising Preschool through Grade 3).",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 3,
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Our 5-week Day camp is designed for children ages 3 - 9 (Rising Preschool through Grade 3).",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "The 2026 summer camp season will run June 15-July 17 for Early Childhood campers (Rising Preschool and Rising PreK) and June 15-July 31 for campers entering Kindergarten through 9th Grade.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to July 31, 2026 for rising kindergarten to 9th grade; June 15 to July 17 for rising preschool and pre-K. No camp June 19 or July 3",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "The 2026 summer camp season will run June 15-July 17 for Early Childhood campers (Rising Preschool and Rising PreK) and June 15-July 31 for campers entering Kindergarten through 9th Grade.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to July 31, 2026 for rising kindergarten to 9th grade; June 15 to July 17 for rising preschool and pre-K. No camp June 19 or July 3",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Dates: June 15-18 *No Camp June 19*",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to July 31, 2026 for rising kindergarten to 9th grade; June 15 to July 17 for rising preschool and pre-K. No camp June 19 or July 3",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Dates: June 29-July 2 *No Camp July 3*",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "EPIC Day Camp 8:30 am to 3:30 pm; most specialty camps 8:30 am to 3 pm",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Rising Preschool - Rising 3rd Grade 8:30 Camper Arrival",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "EPIC Day Camp 8:30 am to 3:30 pm; most specialty camps 8:30 am to 3 pm",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "3:00 Pack Up 3:30 Dismissal",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "EPIC Day Camp 8:30 am to 3:30 pm; most specialty camps 8:30 am to 3 pm",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Time: 8:30 a.m.-3 p.m.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$400 to $650 per camp or session, with multi-session discounts. Weeks shortened by Juneteenth and the Fourth of July are prorated.",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "GFS Summer Camps are between $400-$650 per camp/session. We offer multi-session discounts and current or incoming GFS students are eligible for Non-Tuition Financial Aid.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$400 to $650 per camp or session, with multi-session discounts. Weeks shortened by Juneteenth and the Fourth of July are prorated.",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Camps that fall during the weeks of Juneteenth (6/15-6/18) and Fourth of July (6/29-7/2) have been prorated.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "GFS Summer Camps are between $400-$650 per camp/session. We offer multi-session discounts and current or incoming GFS students are eligible for Non-Tuition Financial Aid.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "31 W Coulter St",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Summer Camps Located at Germantown Friends School 31 W. Coulter Street",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Germantown"
+          ],
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Summer Camps Located at Germantown Friends School 31 W. Coulter Street",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-323-3474",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "Phone: (267) 323-3474",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.germantownfriends.org/community/summer-camps",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page still describes summer 2026; no registration date for next summer is posted.",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "The 2026 summer camp season will run June 15-July 17 for Early Childhood campers (Rising Preschool and Rising PreK) and June 15-July 31 for campers entering Kindergarten through 9th Grade.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page still shows summer 2026. Current and incoming GFS students can get the school’s non-tuition financial aid. A shuttle runs from the Center City campus at 601 Walnut Street through July 17 for $125 a week.",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "The 2026 summer camp season will run June 15-July 17 for Early Childhood campers (Rising Preschool and Rising PreK) and June 15-July 31 for campers entering Kindergarten through 9th Grade.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page still shows summer 2026. Current and incoming GFS students can get the school’s non-tuition financial aid. A shuttle runs from the Center City campus at 601 Walnut Street through July 17 for $125 a week.",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "GFS Summer Camps are between $400-$650 per camp/session. We offer multi-session discounts and current or incoming GFS students are eligible for Non-Tuition Financial Aid.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page still shows summer 2026. Current and incoming GFS students can get the school’s non-tuition financial aid. A shuttle runs from the Center City campus at 601 Walnut Street through July 17 for $125 a week.",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "The shuttle is offered for an additional fee of $125/week per camper.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page still shows summer 2026. Current and incoming GFS students can get the school’s non-tuition financial aid. A shuttle runs from the Center City campus at 601 Walnut Street through July 17 for $125 a week.",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "daily shuttle service from the Curtis Center, 601 Walnut Street, to GFS’ Main Campus in Germantown only through July 17.",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "050630018",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.germantownfriends.org/community/summer-camps].label",
+          "old": null,
+          "new": "Germantown Friends School: Summer Camps",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.germantownfriends.org/community/summer-camps].url",
+          "old": null,
+          "new": "https://www.germantownfriends.org/community/summer-camps",
+          "source": "https://www.germantownfriends.org/community/summer-camps",
+          "quote": "",
+          "read": "2026-12-16",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}

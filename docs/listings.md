@@ -315,7 +315,10 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   `docs/emails.md`). Feature ideas and dates for a school are not research and don't go in. Since Phase 6, also
   reviews that passed the site's checks, and what the people who run a premium listing wrote (its words, offer line
   and Kids' Playground pin) and the photos and logos they sent, until a run has rated them (see "Reviews" and
-  "Premium listings" in `docs/program-managers.md`; the shared code is `src/server/content.php`).
+  "Premium listings" in `docs/program-managers.md`; the shared code is `src/server/content.php`). Since step B1, while
+  events are on, also the events managers posted (kind `event`, id `b…-<version>`, with the exact `entry`, and `onSite`
+  when new words wait for an event that is up already): rated in `decisions/<run>.json` like a manager's words, up to 20 a
+  run on top, and a rating counts only for the version it names (`docs/events.md`).
 - **How it gets there.** The hourly `push_run` call (`.github/workflows/alerts.yml` makes it every hour, and
   `scripts/send-alerts.mjs` in the morning) writes `queue/open.json` to the ops repository through the same key file
   `/edit/` publishes with (`phillyafterschool-github.key`, whose token needs that repository: Contents, read and
@@ -510,8 +513,8 @@ and new values filled in, for the run to add the source, quote and how.
 ### What the gate checks
 
 `.github/workflows/autopilot.yml` runs these data checks on every pull request whose branch starts with `queue-`,
-`new-schools-`, `camps-`, `weekly-`, `monthly-check-` or `manager-edit-` (`branches` in `scripts/gate.config.json`), from
-this repository (never a fork) and from the account the runs use. Since step W1 every other pull request from a branch
+`new-schools-`, `camps-`, `weekly-`, `monthly-check-`, `manager-edit-` or `manager-event-` (`branches` in
+`scripts/gate.config.json`), from this repository (never a fork) and from the account the runs use. Since step W1 every other pull request from a branch
 in this repository, by that same account (the owner's), is a code pull request, and the gate judges it its own way
 (below, "Code pull requests"). A fork's, or one by anyone else, is left alone and waits for Josh on GitHub. So a code
 pull request is never named with one of the runs' starts: the gate would take it for a run's. What starts it is
@@ -523,8 +526,9 @@ fetched as git objects and only the allowlisted data files are copied out of it,
 from the pull request is run. Then `scripts/gate.mjs`:
 
 1. **Paths.** Only these files may change: `data/programs.json`, `schools.json`, `camps.json`, `geo.json`,
-   `reading.json`, `news.json`, `school-dates.json`, `reviews.json`, and the one evidence file. No `id` changes, and no
-   program, school, camp, review, `told` or `asks` entry is removed.
+   `reading.json`, `news.json`, `school-dates.json`, `reviews.json`, `events.json` (only in a `manager-event-` pull
+   request, which touches no other data file), and the one evidence file. No `id` changes, and no program, school, camp,
+   review, event, `told` or `asks` entry is removed.
 2. **Coverage.** Every changed value has a record with the same path, old value and new value.
 3. **Source.** Each record's source is allowed, as above.
 4. **Re-read.** The gate fetches the source (in a browser where `data/reading.json` says so, honoring robots.txt as the
@@ -561,6 +565,14 @@ from the pull request is run. Then `scripts/gate.mjs`:
    checks; the answer is yes or no, never why or who, and a held review's reason is on the Needs-you page, not in the
    comment. A review the site can't be asked about waits. A run never changes or removes a published review. With
    `--split`, a held review goes into no pull request at all: the run answers it `held`, and its words stay on the host.
+   **Events** (step B1; `docs/events.md`) come only from the site's own `manager-event-` pull requests, ten at most in one.
+   An entry in `data/events.json` (`b:<id>` is its key) needs the site's id, the fields an event has and no others, a host
+   on the site, a kind, topics and lengths from `events` in `scripts/gate.config.json`, a date from today to 120 days out,
+   the text rules on words that are new, a new link that opens on the host's own site or a sign-up service, and an "event"
+   record in the evidence. A change keeps the `id`, `slug`, `host`, `from` and `posted`, and its `rev` goes up. Then the
+   gate asks the site (`groups/api.php?action=event_check&id=…&sum=…`, `eventSum()`): does it have this event, are these the
+   values its manager set, and is it still clean (the listing claimed and inside its limit, the words passed)? The answer
+   is yes or no, never why or who.
 6. **Size.** No more than `limits` in `scripts/gate.config.json` for that kind of run.
 7. **Build and tests.** A second job builds and tests `main`'s code with the pull request's data, with a read-only
    token. A note from the build that the change caused, or a failed test, holds it. "`main`'s code" is every file
@@ -762,6 +774,8 @@ arrive with those phases. These rows are for the runs' data; a code pull request
 | Email addresses | A new address is at a free-mail domain (Gmail and the like), which can be a person's own |
 | Hidden instructions | A quote, a new value or a page read addresses an AI, or asks to skip a rule |
 | What's new | Always, for now: it's the site's own words, with no provider page to check |
+| Events (step B1) | A run's pull request touches `data/events.json` at all; an entry is taken out, brought back after a cancel, or changes its `id`, `slug`, `host`, `from` or `posted`; a field is off the lists or past the limits; new words break a text rule; its link doesn't open or is on another site; or the site doesn't know it, says the values aren't its manager's, or no longer passes it |
+| Events, before any pull request | On Needs you and Updates to approve: one the site's text rules caught, one a run held (`not-family`, `not-event`, `not-on-page`, `private-place` or a rule for a manager's words), the first from a claim by code under a day old, one past its listing's limit when its turn came, one whose pull request Josh closed or whose entry he took off `main`, and, while the autopilot isn't `on`, every one a run passed |
 | Reviews | It names a person, makes an accusation (safety, harm, discrimination, a crime, licensing), holds contact details or a link, uses strong language, or addresses an AI; or the site says it isn't the entry the reviewer sent or its own checks hold it. A run never changes or removes a published review |
 | Reviews | The account is at the listing's own email domain or another program's, has already reviewed that listing, or is under a day old with no saved school or plan. Checked by the site when the review comes in (`review_holds()` in `src/server/content.php`); such a review never reaches the queue. `"reviewNewAccount": "wait"` makes the last one a day's wait instead |
 | Manager words, offers and pins | A link or contact detail, a licensing or accreditation claim, a guarantee or a "best" claim, another program named, or a child named. The run rates it; the site checks the text again before it applies an "ok" |

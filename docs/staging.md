@@ -70,7 +70,7 @@ The server code that is only in a staging copy is `src/server/staging.php`, in p
 | `mailer` | Every `/*MAILER*/` marker, in place of the Postmark and host mailers | `pas_postmark()` puts the email in the outbox and answers "sent", so no page ever falls back to the host's own mail |
 | `gh` | After `src/server/gh.php` on the edit pages | `gh()`: a read goes to GitHub, anything that would write goes to the outbox |
 | `closures` | After `src/server/closures.php` | `cl_fetch()` never reads the District's site: the watch and the dry run find nothing |
-| `api` | The end of `groups/api.php` | `db()` adds the four test accounts the first time; `offsite_gh()` as `gh()`; `push_send()` and `owner_push()` put notifications in the outbox; `http_get()` never asks Google; `lf_link_opens()` never opens a manager's sign-up link and answers "can't tell", which sends the save to a person, as the live site does when it can't read a page |
+| `api` | The end of `groups/api.php` | `db()` adds the four test accounts the first time; `offsite_gh()` as `gh()`; `push_send()` and `owner_push()` put notifications in the outbox; `http_get()` never asks Google; `lf_link_opens()` never opens a manager's sign-up link and answers "can't tell", which sends the save to a person, as the live site does when it can't read a page; `event_geocode()` never asks the Census where an event's address is, so one typed there has no map |
 | `outbox` | `outbox/index.php` | The outbox page |
 
 **How the swap works.** In a staging build each function it replaces is renamed `NAME_real` and staging's own takes its
@@ -110,7 +110,7 @@ mail (`staging_seed()`, once: a `staging_seeded` mark in `meta`):
 | Address | Who |
 |---|---|
 | `parent@example.com` | A parent with a school saved (Nebinger) and a child's week planned at a program there |
-| `manager@example.com` | A manager holding three listings, the first premium: the first two programs whose claim stands by the program's own website (so their own edits go through by themselves, to the outbox), and the first summer camp, given by hand (its edits wait for an owner) |
+| `manager@example.com` | A manager holding three listings, the first premium: the first two programs whose claim stands by the program's own website (so their own edits go through by themselves, to the outbox), and the first summer camp, given by hand (its edits wait for an owner). The premium one can have 10 events up at once, the others one (step B1) |
 | `team@example.com` | Someone on the team with the Marketing preset |
 | `owner@example.com` | An owner: the address on staging's `admins` |
 
@@ -217,7 +217,10 @@ site; no Stripe key goes in the repository. A link from the sandbox has `test_` 
 - A change before it is live: staging is built after the publish.
 - The morning and Sunday emails: `alerts.yml` runs against the live site and Klaviyo sends them.
 - The runs: the queue run, the camp run and the others read the ops repository, which staging doesn't have. Something
-  sent to the queue on staging stays there.
+  sent to the queue on staging stays there. An event a manager posts (step B1) says "Being checked"; the owner publishes
+  it from Updates to approve, which puts the commit in the outbox.
+- An event posted on staging, on a page: a page is made from `data/events.json` when the site is built. Three made-up
+  events at the hidden test listings are on staging's bulletin instead (one of them cancelled).
 - Real payments: Stripe's sandbox only, once Josh sets it up.
 - The District's closings watch and the mailbox script: nothing pings staging, and it never reads the District's site.
 - The map's streets, and a premium listing's Instagram posts.

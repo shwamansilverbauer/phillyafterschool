@@ -9,6 +9,7 @@
 //   php tests/lib/db.php <groups.sqlite> unthrottle-ip                 -> forgets the sign-in emails counted against the tests' one address (127.0.0.1)
 //   php tests/lib/db.php <groups.sqlite> editor <email> <name>         -> a row of the editors table as it was before step A1 (no preset, no permissions)
 //   php tests/lib/db.php <groups.sqlite> editors-drop <prefix>         -> takes the team rows whose address starts with that off again
+//   php tests/lib/db.php <groups.sqlite> event-live <entry as JSON>    -> an event on the tests' pages, as if its listing's manager had posted it (step B1)
 //   php tests/lib/db.php <groups.sqlite> premium-unpaid <listing> <days> -> a premium renewal that first failed that many days ago (step P7)
 //   php tests/lib/db.php <groups.sqlite> sponsored-clear               -> every sponsored tile off, all the season's places free (step P7)
 //   php tests/lib/db.php <groups.sqlite> readback-age <edit id> <days>  -> a reading emailed that many days ago, and its update's queue item settled that long ago (step M1)
@@ -86,11 +87,19 @@ if ($mode === 'sponsored-clear') {   // every sponsored tile taken off, so a tes
   echo json_encode(array('changed' => $db->exec('DELETE FROM sponsored')));
   exit;
 }
+if ($mode === 'event-live') {   // an event on the tests' pages, as if its listing's manager had posted it (step B1)
+  $e = json_decode($argv[3] ?? '', true); $now = time() - 86400; $j = json_encode($e, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+  $words = array(); foreach (array('title', 'kind', 'topics', 'ages', 'signup', 'link', 'note') as $k) $words[$k] = $e[$k];
+  $db->prepare("INSERT OR REPLACE INTO events (id, listing, claim_id, entry, good, live, state, created, changed, decided) VALUES (?, ?, (SELECT id FROM claims WHERE listing = ? AND status = 'ok' ORDER BY id DESC LIMIT 1), ?, ?, ?, 'live', ?, ?, ?)")
+    ->execute(array($e['id'], $e['host'], $e['host'], $j, json_encode($words, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), $j, $now, $now, $now));
+  echo json_encode(array('ok' => true));
+  exit;
+}
 if ($mode === 'select') {
   $sql = $argv[3] ?? '';
   if (!preg_match('/^\s*select\b/i', $sql)) { fwrite(STDERR, "select only\n"); exit(2); }
   echo json_encode($db->query($sql)->fetchAll());
   exit;
 }
-fwrite(STDERR, "mode: seed, age, photo, unmeta, editor, editors-drop, premium-unpaid, sponsored-clear, readback-age or select\n");
+fwrite(STDERR, "mode: seed, age, photo, unmeta, editor, editors-drop, premium-unpaid, sponsored-clear, readback-age, event-live or select\n");
 exit(2);
