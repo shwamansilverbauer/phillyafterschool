@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-flipout-camp-2027-02-28@phillyafterschool.org
+DTSTAMP:20261217T120000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:FlipOut Productions: Last day for $25 off summer cam
+ p (register before March 1)
+DESCRIPTION:https://www.flipoutproductions.com/summer-camp?u
+ tm_source=phillyafterschool.org&utm_medium=referral&utm_camp
+ aign=directory&utm_content=calendar\n\nFrom Philly After Sch
+ ool: https://phillyafterschool.org/
+URL:https://www.flipoutproductions.com/summer-camp
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FlipOut Productions: Last day for $25 off summer
+  camp (register before March 1)
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -2,8 +2,8 @@
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
     "pages": 507,
-    "pagesNeedingABrowser": 102,
-    "pagesNeedingAPerson": 30,
+    "pagesNeedingABrowser": 105,
+    "pagesNeedingAPerson": 27,
     "links": 502,
     "pickupLinks": 137,
     "pickupOnAStoredList": 115,
@@ -8427,8 +8427,8 @@
     },
     {
       "url": "https://www.tpschool.org/tps-experience/camptps",
-      "how": "person",
-      "why": "The Philadelphia School’s Camp TPS winter and spring break pages answered HTTP 403 to the link sweep on 2026-12-07, so they are read by a person.",
+      "how": "browser",
+      "why": "The Camp TPS pages answer HTTP 403 to a plain fetch (the link sweep on 2026-12-07, the camp run on 2026-12-17), but a headless browser read the camp page on 2026-12-17.",
       "programs": [
         "the-philadelphia-school"
       ],
@@ -8436,8 +8436,8 @@
     },
     {
       "url": "https://www.tpschool.org/tps-experience/camptps/spring-break-camp",
-      "how": "person",
-      "why": "The Philadelphia School’s Camp TPS winter and spring break pages answered HTTP 403 to the link sweep on 2026-12-07, so they are read by a person.",
+      "how": "browser",
+      "why": "The Camp TPS pages answer HTTP 403 to a plain fetch (the link sweep on 2026-12-07, the camp run on 2026-12-17), but a headless browser read the camp page on 2026-12-17.",
       "programs": [
         "the-philadelphia-school"
       ],
@@ -8445,8 +8445,8 @@
     },
     {
       "url": "https://www.tpschool.org/tps-experience/camptps/winter-break-camp",
-      "how": "person",
-      "why": "The Philadelphia School’s Camp TPS winter and spring break pages answered HTTP 403 to the link sweep on 2026-12-07, so they are read by a person.",
+      "how": "browser",
+      "why": "The Camp TPS pages answer HTTP 403 to a plain fetch (the link sweep on 2026-12-07, the camp run on 2026-12-17), but a headless browser read the camp page on 2026-12-17.",
       "programs": [
         "the-philadelphia-school"
       ],
@@ -9040,7 +9040,7 @@
     "summary": {
       "camps": 69,
       "showingNextSummer": 30,
-      "needingABrowser": 35,
+      "needingABrowser": 36,
       "needingAPerson": 1,
       "notReadYet": 25
     },
@@ -9097,16 +9097,6 @@
         "how": "browser",
         "look": "The page lists each summer week by its theme and dates. Price, hours and ages for summer are on the page each week links to.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
-      },
-      {
-        "camp": "flipout-camp",
-        "name": "FlipOut Productions",
-        "season": 2026,
-        "checked": "2026-12-12",
-        "url": "https://www.flipoutproductions.com/summer-camp",
-        "how": "browser",
-        "look": "The Summer Camp page shows age groups and activities. Weeks and prices are probably inside an embedded registration widget.",
-        "signup": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings."
       },
       {
         "camp": "camp-nerd-street",
@@ -9414,6 +9404,16 @@
         "signup": "Sign-ups for 2026 opened January 12."
       },
       {
+        "camp": "flipout-camp",
+        "name": "FlipOut Productions",
+        "season": 2026,
+        "checked": "2026-12-17",
+        "url": "https://www.flipoutproductions.com/summer-camp",
+        "how": "browser",
+        "look": "The Summer Camp page shows age groups and activities. Weeks and prices are probably inside an embedded registration widget.",
+        "signup": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings."
+      },
+      {
         "camp": "la-salle-steam-summer-camp",
         "name": "La Salle University STEAM Summer Enrichment Camp",
         "season": 2026,
@@ -9452,16 +9452,6 @@
         "how": "browser",
         "look": "“Summer Camp Details” gives the price, then a week-by-week list of dates. Ages and hours are under “Additional Information”.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The page is long because it embeds reviews."
-      },
-      {
-        "camp": "camp-tps",
-        "name": "Camp TPS at The Philadelphia School",
-        "season": 2027,
-        "checked": "2026-12-07",
-        "url": "https://www.tpschool.org/tps-experience/camptps",
-        "how": "fetch",
-        "look": "Season dates are in the intro of the Camp TPS page. The price range and daily hours are on the linked Rates & Info page, and per-camp weeks are in the linked catalog.",
-        "signup": "Registration for summer 2027 opens in early December 2026."
       },
       {
         "camp": "miquon-day-camp",
@@ -9739,6 +9729,17 @@
         "look": "“Dates & Times” gives the season and the daily schedule with before and after care prices; “Pricing/Rates” gives the Day Camp week and the range for other camps. Ages and themed weeks are on the Day Camp page.",
         "notes": "A plain fetch got a Cloudflare “Just a moment” page (HTTP 403) on 2026-12-16 and a headless browser read every page; on 2026-12-08 the browser got the Cloudflare check too.",
         "signup": "No registration date for summer 2027 is posted yet; the site offers a mailing list. Registration is through CampBrain."
+      },
+      {
+        "camp": "camp-tps",
+        "name": "Camp TPS at The Philadelphia School",
+        "season": 2027,
+        "checked": "2026-12-17",
+        "url": "https://www.tpschool.org/tps-experience/camptps",
+        "how": "browser",
+        "look": "Season dates are in the intro of the Camp TPS page. The price range and daily hours are on the linked Rates & Info page, and per-camp weeks are in the linked catalog.",
+        "notes": "A plain fetch got HTTP 403 on 2026-12-17; a browser read the page.",
+        "signup": "The page says registration for each camp will open soon; families outside TPS can join its mailing list to hear the registration dates."
       },
       {
         "camp": "macguffin-camps",
