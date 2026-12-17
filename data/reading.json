@@ -367,9 +367,9 @@
   },
   {
     "match": "www.tpschool.org/tps-experience/camptps",
-    "how": "person",
-    "why": "The Philadelphia School’s Camp TPS winter and spring break pages answered HTTP 403 to the link sweep on 2026-12-07, so they are read by a person.",
-    "seen": "2026-12-07"
+    "how": "browser",
+    "why": "The Camp TPS pages answer HTTP 403 to a plain fetch (the link sweep on 2026-12-07, the camp run on 2026-12-17), but a headless browser read the camp page on 2026-12-17.",
+    "seen": "2026-12-17"
   },
   {
     "match": "miquon.org",

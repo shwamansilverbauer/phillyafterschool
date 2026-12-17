@@ -755,7 +755,7 @@
      "url": "https://www.flipoutproductions.com/summer-camp"
     }
    ],
-   "checked": "2026-12-12",
+   "checked": "2026-12-17",
    "check": {
     "url": "https://www.flipoutproductions.com/summer-camp",
     "how": "browser",
@@ -766,6 +766,11 @@
      "date": "2027-01-01",
      "label": "Summer camp registration opens",
      "kind": "open"
+    },
+    {
+     "date": "2027-02-28",
+     "label": "Last day for $25 off summer camp (register before March 1)",
+     "kind": "early"
     }
    ]
   },
@@ -1374,13 +1379,14 @@
      "url": "https://www.tpschool.org/tps-experience/camptps/summer-camp"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-17",
    "check": {
     "url": "https://www.tpschool.org/tps-experience/camptps",
-    "how": "fetch",
-    "look": "Season dates are in the intro of the Camp TPS page. The price range and daily hours are on the linked Rates & Info page, and per-camp weeks are in the linked catalog."
+    "how": "browser",
+    "look": "Season dates are in the intro of the Camp TPS page. The price range and daily hours are on the linked Rates & Info page, and per-camp weeks are in the linked catalog.",
+    "notes": "A plain fetch got HTTP 403 on 2026-12-17; a browser read the page."
    },
-   "signup": "Registration for summer 2027 opens in early December 2026.",
+   "signup": "The page says registration for each camp will open soon; families outside TPS can join its mailing list to hear the registration dates.",
    "updates": [
     {
      "date": "2026-11-01",
