@@ -3039,6 +3039,99 @@
     "look": "“Summer Schedule 2027” lists each week’s days and the camp for each age group. Hours (most camps 9 am to 4 pm) and before and after care (none) are under “Program Hours” and “Program Pick-Up and Drop-Off” on General Summer Camp Information; the multi-week discount is on its own page.",
     "notes": "A plain fetch got a Cloudflare “Just a moment” page on 2026-12-15; a headless browser read it. The answers on General Summer Camp Information sit in closed accordions, so a browser’s visible text leaves them out: hours are not listed here until they can be quoted from visible text."
    }
+  },
+  {
+   "id": "summerside-camps-sch",
+   "name": "Summerside Camps at SCH Academy",
+   "what": "A themed-week day camp, specialty camps (STEM, ceramics, textiles, theater, nature) and sports camps on Springside Chestnut Hill Academy’s 62-acre campus beside Wissahickon Valley Park, with swimming and a ropes course.",
+   "types": [
+    "daycamp",
+    "stem",
+    "art"
+   ],
+   "ages": "Pre-K to 8th grade; Day Camp is pre-K to 6th grade, and pre-K campers must be 4 by September 1, 2027",
+   "ageMin": 4,
+   "season": 2027,
+   "weeks": "June 7 to August 13, 2027, in one-week sessions; no camp June 18 or July 5",
+   "hours": "9 am to 3 pm; drop-off 8:30 to 9 am and dismissal 3 to 3:30 pm",
+   "extended": "Early drop-off from 7:30 am, $110 a week or $30 a day. After Care 3:30 to 5:30 pm, $230 a week or $45 a day. Both are free for campers registered for 7 or more weeks of full-day camps.",
+   "cost": "Day Camp is $495 a week. Full- and half-day camps range from $315 to $615 a week. The weeks of June 14 and July 5 are prorated.",
+   "weekly": 495,
+   "price": "paid",
+   "address": "8000 Cherokee St",
+   "neighborhoods": [
+    "Chestnut Hill"
+   ],
+   "phone": "215-247-7272",
+   "website": "https://www.sch.org/summerside-camps",
+   "signup": "No registration date for summer 2027 is posted yet; the site offers a mailing list. Registration is through CampBrain.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "231352681"
+   },
+   "sources": [
+    {
+     "label": "Summerside Camps at SCH Academy",
+     "url": "https://www.sch.org/summerside-camps"
+    },
+    {
+     "label": "Summerside Rates and FAQs",
+     "url": "https://www.sch.org/summerside-camps/rates-faqs"
+    },
+    {
+     "label": "Summerside Day Camp",
+     "url": "https://www.sch.org/summerside-camps/day-camp"
+    }
+   ],
+   "checked": "2026-12-16",
+   "check": {
+    "url": "https://www.sch.org/summerside-camps/rates-faqs",
+    "how": "browser",
+    "look": "“Dates & Times” gives the season and the daily schedule with before and after care prices; “Pricing/Rates” gives the Day Camp week and the range for other camps. Ages and themed weeks are on the Day Camp page.",
+    "notes": "A plain fetch got a Cloudflare “Just a moment” page (HTTP 403) on 2026-12-16 and a headless browser read every page; on 2026-12-08 the browser got the Cloudflare check too."
+   }
+  },
+  {
+   "id": "germantown-friends-summer-camps",
+   "name": "Germantown Friends School Summer Camps",
+   "what": "EPIC Day Camp for rising preschool to 3rd grade, with swimming, outdoor play and themed weeks, plus one-week specialty and sports camps for older children on the school’s Germantown campus. Open to children from any school.",
+   "types": [
+    "daycamp",
+    "stem",
+    "art"
+   ],
+   "ages": "Rising preschool to 9th grade; EPIC Day Camp is ages 3–9 (rising preschool to 3rd grade)",
+   "ageMin": 3,
+   "season": 2026,
+   "weeks": "June 15 to July 31, 2026 for rising kindergarten to 9th grade; June 15 to July 17 for rising preschool and pre-K. No camp June 19 or July 3",
+   "hours": "EPIC Day Camp 8:30 am to 3:30 pm; most specialty camps 8:30 am to 3 pm",
+   "cost": "$400 to $650 per camp or session, with multi-session discounts. Weeks shortened by Juneteenth and the Fourth of July are prorated.",
+   "price": "paid",
+   "address": "31 W Coulter St",
+   "neighborhoods": [
+    "Germantown"
+   ],
+   "phone": "267-323-3474",
+   "website": "https://www.germantownfriends.org/community/summer-camps",
+   "signup": "The page still describes summer 2026; no registration date for next summer is posted.",
+   "note": "The page still shows summer 2026. Current and incoming GFS students can get the school’s non-tuition financial aid. A shuttle runs from the Center City campus at 601 Walnut Street through July 17 for $125 a week.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "050630018"
+   },
+   "sources": [
+    {
+     "label": "Germantown Friends School: Summer Camps",
+     "url": "https://www.germantownfriends.org/community/summer-camps"
+    }
+   ],
+   "checked": "2026-12-16",
+   "check": {
+    "url": "https://www.germantownfriends.org/community/summer-camps",
+    "how": "browser",
+    "look": "The intro gives the season’s dates. “Info & Logistics” has cost, discounts, the shuttle and example daily schedules; each camp’s grades, dates, times and price are in the “Camp Offerings & Schedule” list.",
+    "notes": "A plain fetch got HTTP 403 on 2026-12-08 and 2026-12-16; a headless browser read it on 2026-12-16."
+   }
   }
  ],
  "todo": [
