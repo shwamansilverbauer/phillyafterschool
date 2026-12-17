@@ -655,6 +655,7 @@ function rb_state_line($e, $r, $q, $who, $o) {
   return ($team ? 'Waiting for the queue run' : 'Waiting to be read') . ($next !== '' ? ' (next ' . $next . ')' : '');
 }
 
+
 // ----- Pushing a program manager's update live, from /edit/updates/ (Updates to approve) -----
 // A manager's "Send an update" is free text. On the claims page, someone with Publish sees the listing's fields as main
 // has them, changes what the update asks for, and pushes it: one commit to data/programs.json on main through the GitHub
@@ -1061,6 +1062,57 @@ function cp_update_html($x, $o) {
   return $h . '</div>';
 }
 
+// ----- events waiting for someone (step B1; docs/events.md) -----
+// Publish puts the event on data/events.json on main as one commit, as a held review's does: its words have passed now,
+// with the details its manager has set since. Decline keeps it off (or keeps the words it has on the site) and its
+// manager gets "We couldn't post this one yet" with the rule's sentence. Both emails are sent by the hourly job, which
+// has their words: the event's queue item says which. The helpers are in src/server/events.php.
+function cp_event($db, $id, $ver) {
+  if (!preg_match(EVENT_ID, (string) $id)) return null;
+  try { $st = $db->prepare("SELECT e.*, u.email, u.first FROM events e LEFT JOIN claims c ON c.id = e.claim_id LEFT JOIN users u ON u.id = c.user_id WHERE e.id = ?"); $st->execute(array($id)); $r = $st->fetch(PDO::FETCH_ASSOC); } catch (Exception $e) { return null; }
+  if (!$r || !in_array($r['state'], array('sent', 'held'), true)) return null;
+  return (int) $r['ver'] === (int) $ver ? $r : false;   // false: its manager changed it since the page was opened
+}
+function cp_event_item($db, $r, $title, $outcome, $reason, $run) {
+  try {
+    $db->prepare("INSERT OR IGNORE INTO queue_items (id, kind, email, listing, what, seen, state, told) VALUES (?, 'event', ?, ?, ?, ?, 'closed', 0)")->execute(array($r['id'], (string) $r['email'], $r['listing'], mb_substr($title, 0, 120), time()));
+    $db->prepare("UPDATE queue_items SET told = CASE WHEN outcome = 'declined' OR ? = 'declined' THEN 0 ELSE told END, tries = 0, state = 'closed', email = ?, what = ?, outcome = ?, reason = ?, run = ?, pr = 0, decided = ? WHERE id = ?")->execute(array($outcome, (string) $r['email'], mb_substr($title, 0, 120), $outcome, $reason, $run, time(), $r['id']));
+  } catch (Exception $e) { /* no queue yet: nobody is told */ }
+}
+function cp_event_publish($db, $r, $name) {
+  global $REPO;
+  $entry = ev_open($r['entry']); if (!$entry) return 'That event can’t be read. Ask its manager to send it again.';
+  if (ev_past(ev_entry($entry), ev_today())) return 'That event is over, so there’s nothing to publish.';
+  $good = ev_json(ev_part($entry, EVENT_WORDS));
+  $e = ev_next(array('good' => $good) + $r);
+  $f = gh_file('data/events.json', 'main');
+  if ($f === null) return 'data/events.json couldn’t be read from GitHub. Try again in a minute.';
+  list($text, $wrote, $why) = ev_file_put($f[0], array($e), array());   // one taken off by hand goes back on: that is what Publish says here
+  if ($why === 'unread') return 'data/events.json on main isn’t in the shape expected, so nothing was changed.';
+  $put = $why === 'same' ? array(true, '', '') : gh_put('data/events.json', $text, $f[1], 'An event from ' . $name . ': ' . $e['title'] . ', approved on Updates to approve', 'main');
+  if (!$put[0]) return $put[1];
+  $live = ev_json($wrote[0]);
+  $db->prepare("UPDATE events SET good = ?, live = ?, out = '', pr = 0, state = 'live', hold = '', say = 'ok', decided = ? WHERE id = ?")->execute(array($good, $live, time(), $r['id']));
+  if ((int) $r['pr'] > 0) gh('PATCH', '/repos/' . $REPO . '/pulls/' . (int) $r['pr'], array('state' => 'closed'));   // an older version on its way: main has this one now
+  cp_event_item($db, $r, $e['title'], 'published', '', 'applied');
+  return 'Published: it’s on data/events.json on main' . ($put[1] !== '' ? ' (commit ' . $put[1] . ')' : '') . ', and the site rebuilds in about ten minutes.' . ($r['live'] === '' ? ' Its manager is emailed once it’s live.' : '');
+}
+function cp_event_decline($db, $r, $rule) {
+  $entry = ev_open($r['entry']) ?: array(); $title = isset($entry['title']) ? (string) $entry['title'] : 'The event';
+  $live = ev_open($r['live']);
+  if ($r['hold'] === 'taken-down' || !$live) $db->prepare("UPDATE events SET state = 'off', say = 'no', hold = ?, decided = ? WHERE id = ?")->execute(array($rule, time(), $r['id']));
+  else {
+    // It stays up as it is: the new words go, and after a pull request the owner closed, the new details too.
+    $good = ev_open($r['good']) ?: ev_part($live, EVENT_WORDS);
+    $keep = $r['hold'] === 'pr-closed' ? ev_entry($live) : ev_entry(array_merge($entry, $good));
+    if ($r['hold'] === 'pr-closed') $good = ev_part($live, EVENT_WORDS);
+    $db->prepare("UPDATE events SET entry = ?, good = ?, state = 'live', say = 'no', hold = ?, ver = ver + 1, decided = ? WHERE id = ?")->execute(array(ev_json($keep), ev_json($good), $rule, time(), $r['id']));
+  }
+  if ((int) $r['pr'] > 0 && !$live) { global $REPO; gh('PATCH', '/repos/' . $REPO . '/pulls/' . (int) $r['pr'], array('state' => 'closed')); $db->prepare("UPDATE events SET out = '', pr = 0 WHERE id = ?")->execute(array($r['id'])); }
+  cp_event_item($db, $r, $title, 'declined', $rule, 'declined');
+  return 'Declined. Its manager is emailed why within the hour, and can change it and send it again.' . ($live && $r['hold'] !== 'taken-down' ? ' The event stays up with the words it had.' : '');
+}
+
 $ready = gh_ready();
 // Step M1: reading a manager's update back to them (the switch), how long a reading waits for their yes, when the queue
 // run reads the queue, the sign-up services a sign-up link may be on, and whether the private queue is there to send
@@ -1112,7 +1164,7 @@ function cl_pager($at, $pages, $count, $per, $anchor, $label, $tail) {
 }
 $file = dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
 $have = is_file($file);
-$handled = array(); $forms = array(); $readings = array(); $qitems = array();
+$handled = array(); $forms = array(); $readings = array(); $qitems = array(); $eventsNew = array(); $AP_MODE = ''; $premEvents = array();
 $pending = array(); $claims = array(); $declined = array(); $edits = array(); $photosNew = array(); $photosLive = array(); $extrasNew = array(); $extrasLive = array(); $premium = array(); $asks = array(); $paid = array(); $tiles = array();
 $PREMIUM = "on";
 $ALWAYS = array("p:test-listing-premium");   // test listings that are premium without a payment
@@ -1340,6 +1392,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
           $held = null; try { $hq = $db->prepare("SELECT * FROM stripe_events WHERE state = 'held' AND what = 'premium' AND why = 'no-claim' AND listing = ? ORDER BY created DESC LIMIT 1"); $hq->execute(array($c['listing'])); $held = $hq->fetch(); } catch (Exception $e) { $held = null; }
           if ($held) {
             $db->prepare("UPDATE premium SET via = 'stripe', customer = ?, sub = ?, ends = 0, unpaid = 0 WHERE listing = ?")->execute(array($held['customer'], $held['sub'], $c['listing']));
+            try { $db->prepare('UPDATE premium SET events = 1 WHERE listing = ?')->execute(array($c['listing'])); } catch (Exception $e) { /* a database from before events (step B1) */ }
             $db->prepare("UPDATE stripe_events SET state = 'done', why = 'by-hand', decided = ? WHERE id = ?")->execute(array(time(), $held['id']));
           }
           $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first']);
@@ -1484,7 +1537,7 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '9 of 9', '9 of 9 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '9 of 10', '9 of 10 on.', false);
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
   if (isset($open['edit/premium/'])) { $n = $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')'); $put('edit/premium/', (string) $n, $n . ' ' . ($n === 1 ? 'listing has' : 'listings have') . ' premium on.', false); }
   // what managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins
@@ -1534,7 +1587,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=8f2009ff">
+<link rel="stylesheet" href="../../assets/site.css?v=15aaea85">
 <link rel="stylesheet" href="../../assets/admin.css?v=fddd5c7e">
 </head>
 <body>
@@ -1584,6 +1637,6 @@ function admin_side($here, $up) {
 </div>
   </main>
 </div>
-<script src="../../assets/site.js?v=b835bd12" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=14f45737" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 </body>
 </html>
