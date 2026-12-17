@@ -16104,6 +16104,61 @@
       "button": "See Mastery Wister’s week"
     },
     {
+      "id": "campreg-flipout-camp-2027-02-28",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "flipout-camp"
+      ],
+      "title": "FlipOut Productions",
+      "url": "https://staging.phillyafterschool.org/programs/flipout-productions/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at FlipOut Productions",
+      "kind": "register",
+      "date": "2027-02-28",
+      "sendOn": "2027-02-21",
+      "when": "Sunday, February 28 · Price goes up",
+      "text": "Last day for $25 off summer camp (register before March 1)."
+    },
+    {
+      "id": "campreg-flipout-camp-2027-02-28-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "flipout-camp"
+      ],
+      "title": "FlipOut Productions",
+      "url": "https://staging.phillyafterschool.org/programs/flipout-productions/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at FlipOut Productions",
+      "kind": "today",
+      "date": "2027-02-28",
+      "sendOn": "2027-02-28",
+      "when": "Today, Sunday, February 28 · Price goes up",
+      "text": "Last day for $25 off summer camp (register before March 1)."
+    },
+    {
+      "id": "campreg-flipout-camp-2027-02-28-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "flipout-camp"
+      ],
+      "title": "FlipOut Productions",
+      "url": "https://staging.phillyafterschool.org/programs/flipout-productions/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at FlipOut Productions",
+      "kind": "soon",
+      "date": "2027-02-28",
+      "sendOn": "2027-02-27",
+      "expires": "2027-02-27",
+      "when": "Tomorrow, Sunday, February 28 · Price goes up",
+      "text": "Last day for $25 off summer camp (register before March 1)."
+    },
+    {
       "id": "reg-philadelphia-dance-academy-2027-03-01",
       "schools": [
         "mccall"
