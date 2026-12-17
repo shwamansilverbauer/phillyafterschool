@@ -1,0 +1,96 @@
+{
+  "run": "camps-2026-12-17",
+  "items": [
+    {
+      "item": "camp:rutabaga-naturearts",
+      "kind": "update",
+      "listing": "c:rutabaga-naturearts",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:sawubona-summer-camp",
+      "kind": "update",
+      "listing": "c:sawubona-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:skate-the-foundry-camp",
+      "kind": "update",
+      "listing": "c:skate-the-foundry-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:fleisher-art-memorial-camp",
+      "kind": "update",
+      "listing": "c:fleisher-art-memorial-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:butchers-sew-shop-camp",
+      "kind": "update",
+      "listing": "c:butchers-sew-shop-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:seaport-summer-camp",
+      "kind": "update",
+      "listing": "c:seaport-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:nlarts-summer-camp",
+      "kind": "update",
+      "listing": "c:nlarts-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:dandelion-summer-camp",
+      "kind": "update",
+      "listing": "c:dandelion-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:la-salle-steam-summer-camp",
+      "kind": "update",
+      "listing": "c:la-salle-steam-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:philly-rock-gym-camps",
+      "kind": "update",
+      "listing": "c:philly-rock-gym-camps",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:macguffin-camps",
+      "kind": "update",
+      "listing": "c:macguffin-camps",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:music-theatre-philly-camp",
+      "kind": "update",
+      "listing": "c:music-theatre-philly-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:zazz-summer-camp",
+      "kind": "update",
+      "listing": "c:zazz-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    }
+  ]
+}
