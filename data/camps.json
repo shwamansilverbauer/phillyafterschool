@@ -3263,6 +3263,11 @@
       "name": "Haddonfield Friends School Summer Camp",
       "url": "https://hfsfriends.org/summer-camp/",
       "why": "Found on 2026-12-17: the school’s own page names its summer camp in Haddonfield, NJ, but the dates, ages and prices are only in a Google Drive brochure and handbook the gate can’t read. As a New Jersey camp it must also be found on the state’s list of licensed youth camps."
+    },
+    {
+      "name": "Medical Explorers Summer Camp",
+      "url": "https://www.medicalexplorers.org/summer-camp",
+      "why": "Suggested on 2026-12-17 by someone at the program as a three-day summer camp for grades 7 to 12. Nothing could be read: the whole site returns a Cloudflare block to automated reading, so a person has to read it. The place given is in Bensalem, PA, near the 15-mile line, so check the distance; it also needs someone outside it to stand behind it."
     }
   ],
   "dropped": [
