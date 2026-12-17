@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:made-institute-after-school-2027-01-04@phillyafterschool
+ .org
+DTSTAMP:20261217T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:MADE Institute: After School Fashion Club: Registrat
+ ion deadline\, ages 6–10\, January to March
+DESCRIPTION:https://made-institute.com/courses-items/p/kids-
+ after-school-fashion-club?utm_source=staging.phillyafterscho
+ ol.org&utm_medium=referral&utm_campaign=directory&utm_conten
+ t=calendar\n\nFrom Philly After School: https://staging.phil
+ lyafterschool.org/
+URL:https://made-institute.com/courses-items/p/kids-after-sc
+ hool-fashion-club
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:MADE Institute: After School Fashion Club: Regis
+ tration deadline\, ages 6–10\, January to March
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

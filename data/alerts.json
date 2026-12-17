@@ -1013,6 +1013,13 @@
       ]
     },
     {
+      "id": "made-institute-after-school",
+      "name": "MADE Institute: After School Fashion Club",
+      "parts": [
+        "after"
+      ]
+    },
+    {
       "id": "rock-school-for-dance",
       "name": "The Rock School for Dance Education",
       "parts": [
@@ -3197,6 +3204,14 @@
     {
       "id": "penn-state-abington-summer-camps",
       "name": "Kids and Teen College Summer Camps at Penn State Abington"
+    },
+    {
+      "id": "summerside-camps-sch",
+      "name": "Summerside Camps at SCH Academy"
+    },
+    {
+      "id": "germantown-friends-summer-camps",
+      "name": "Germantown Friends School Summer Camps"
     }
   ],
   "added": {
@@ -3205,6 +3220,23 @@
     "reason": "you asked to be told when this school was added"
   },
   "alerts": [
+    {
+      "id": "campnews-play-on-philly-summer-2026-12-16",
+      "kind": "update",
+      "date": "2026-12-16",
+      "sendOn": "2026-12-17",
+      "expires": "2026-12-19",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "play-on-philly-summer"
+      ],
+      "when": "Update",
+      "title": "Play On Philly Summer Program",
+      "text": "Summer 2027 is posted.",
+      "url": "https://staging.phillyafterschool.org/summer-camps/play-on-philly-summer/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp"
+    },
     {
       "id": "reg-fleisher-art-memorial-2026-12-18",
       "schools": [
@@ -13117,6 +13149,112 @@
       "button": "See Wissahickon Charter (Awbury)’s week"
     },
     {
+      "id": "reg-made-institute-after-school-2027-01-04",
+      "schools": [
+        "lea",
+        "penn-alexander"
+      ],
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "part": "after",
+      "title": "MADE Institute: After School Fashion Club",
+      "url": "https://staging.phillyafterschool.org/programs/made-institute-after-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at MADE Institute: After School Fashion Club",
+      "kind": "register",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-03",
+      "when": "Monday, January 4 · Last day",
+      "text": "Registration deadline, ages 6–10, January to March."
+    },
+    {
+      "id": "reg-made-institute-after-school-2027-01-04-day",
+      "schools": [
+        "lea",
+        "penn-alexander"
+      ],
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "part": "after",
+      "title": "MADE Institute: After School Fashion Club",
+      "url": "https://staging.phillyafterschool.org/programs/made-institute-after-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at MADE Institute: After School Fashion Club",
+      "kind": "today",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-04",
+      "when": "Today, Monday, January 4 · Last day",
+      "text": "Registration deadline, ages 6–10, January to March."
+    },
+    {
+      "id": "reg-made-institute-after-school-2027-01-05",
+      "schools": [
+        "lea",
+        "penn-alexander"
+      ],
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "part": "after",
+      "title": "MADE Institute: After School Fashion Club",
+      "url": "https://staging.phillyafterschool.org/programs/made-institute-after-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at MADE Institute: After School Fashion Club",
+      "kind": "register",
+      "date": "2027-01-05",
+      "sendOn": "2027-01-03",
+      "when": "Tuesday, January 5 · Last day",
+      "text": "Registration deadline, ages 11 and up, January to March."
+    },
+    {
+      "id": "reg-made-institute-after-school-2027-01-05-day",
+      "schools": [
+        "lea",
+        "penn-alexander"
+      ],
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "part": "after",
+      "title": "MADE Institute: After School Fashion Club",
+      "url": "https://staging.phillyafterschool.org/programs/made-institute-after-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at MADE Institute: After School Fashion Club",
+      "kind": "today",
+      "date": "2027-01-05",
+      "sendOn": "2027-01-05",
+      "when": "Today, Tuesday, January 5 · Last day",
+      "text": "Registration deadline, ages 11 and up, January to March."
+    },
+    {
+      "id": "reg-made-institute-after-school-2027-01-05-eve",
+      "schools": [
+        "lea",
+        "penn-alexander"
+      ],
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "part": "after",
+      "title": "MADE Institute: After School Fashion Club",
+      "url": "https://staging.phillyafterschool.org/programs/made-institute-after-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at MADE Institute: After School Fashion Club",
+      "kind": "soon",
+      "date": "2027-01-05",
+      "sendOn": "2027-01-04",
+      "expires": "2027-01-04",
+      "when": "Tomorrow, Tuesday, January 5 · Last day",
+      "text": "Registration deadline, ages 11 and up, January to March."
+    },
+    {
       "id": "campreg-philly-art-center-2027-01-06",
       "schools": [],
       "programs": [],
@@ -17250,6 +17388,70 @@
       "button": "See Wissahickon Charter (Awbury)’s week"
     },
     {
+      "id": "reg-made-institute-after-school-2027-03-23",
+      "schools": [
+        "lea",
+        "penn-alexander"
+      ],
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "part": "after",
+      "title": "MADE Institute: After School Fashion Club",
+      "url": "https://staging.phillyafterschool.org/programs/made-institute-after-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at MADE Institute: After School Fashion Club",
+      "kind": "register",
+      "date": "2027-03-23",
+      "sendOn": "2027-03-21",
+      "when": "Tuesday, March 23 · Last day",
+      "text": "Registration deadline, ages 6–10, March to June."
+    },
+    {
+      "id": "reg-made-institute-after-school-2027-03-23-day",
+      "schools": [
+        "lea",
+        "penn-alexander"
+      ],
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "part": "after",
+      "title": "MADE Institute: After School Fashion Club",
+      "url": "https://staging.phillyafterschool.org/programs/made-institute-after-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at MADE Institute: After School Fashion Club",
+      "kind": "today",
+      "date": "2027-03-23",
+      "sendOn": "2027-03-23",
+      "when": "Today, Tuesday, March 23 · Last day",
+      "text": "Registration deadline, ages 6–10, March to June."
+    },
+    {
+      "id": "reg-made-institute-after-school-2027-03-23-eve",
+      "schools": [
+        "lea",
+        "penn-alexander"
+      ],
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "part": "after",
+      "title": "MADE Institute: After School Fashion Club",
+      "url": "https://staging.phillyafterschool.org/programs/made-institute-after-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at MADE Institute: After School Fashion Club",
+      "kind": "soon",
+      "date": "2027-03-23",
+      "sendOn": "2027-03-22",
+      "expires": "2027-03-22",
+      "when": "Tomorrow, Tuesday, March 23 · Last day",
+      "text": "Registration deadline, ages 6–10, March to June."
+    },
+    {
       "id": "off-community-academy-2027-03-24",
       "kind": "dayoff",
       "date": "2027-03-24",
@@ -17512,6 +17714,48 @@
       "text": "From Wissahickon Charter (Awbury)’s own calendar. 7 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://staging.phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Wissahickon Charter (Awbury)’s week"
+    },
+    {
+      "id": "reg-made-institute-after-school-2027-03-29",
+      "schools": [
+        "lea",
+        "penn-alexander"
+      ],
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "part": "after",
+      "title": "MADE Institute: After School Fashion Club",
+      "url": "https://staging.phillyafterschool.org/programs/made-institute-after-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at MADE Institute: After School Fashion Club",
+      "kind": "register",
+      "date": "2027-03-29",
+      "sendOn": "2027-03-28",
+      "when": "Monday, March 29 · Last day",
+      "text": "Registration deadline, ages 11 and up, March to June."
+    },
+    {
+      "id": "reg-made-institute-after-school-2027-03-29-day",
+      "schools": [
+        "lea",
+        "penn-alexander"
+      ],
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "part": "after",
+      "title": "MADE Institute: After School Fashion Club",
+      "url": "https://staging.phillyafterschool.org/programs/made-institute-after-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the listing",
+      "dateKind": "last",
+      "say": "last day to enroll at MADE Institute: After School Fashion Club",
+      "kind": "today",
+      "date": "2027-03-29",
+      "sendOn": "2027-03-29",
+      "when": "Today, Monday, March 29 · Last day",
+      "text": "Registration deadline, ages 11 and up, March to June."
     },
     {
       "id": "campreg-waldorf-school-summer-camps-2027-03-31",
