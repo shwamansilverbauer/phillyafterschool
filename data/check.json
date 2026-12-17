@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 504,
+    "pages": 507,
     "pagesNeedingABrowser": 102,
     "pagesNeedingAPerson": 30,
-    "links": 500,
+    "links": 502,
     "pickupLinks": 137,
     "pickupOnAStoredList": 115,
     "pickupFromAThirdPartyList": 0,
@@ -3797,6 +3797,18 @@
       "school": "vare-washington",
       "relation": "nearby",
       "checked": "2026-12-14"
+    },
+    {
+      "program": "made-institute-after-school",
+      "school": "lea",
+      "relation": "nearby",
+      "checked": "2026-12-16"
+    },
+    {
+      "program": "made-institute-after-school",
+      "school": "penn-alexander",
+      "relation": "nearby",
+      "checked": "2026-12-16"
     }
   ],
   "pages": [
@@ -5809,10 +5821,34 @@
       "lists": []
     },
     {
+      "url": "https://made-institute.com/after-school",
+      "how": "fetch",
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://made-institute.com/courses-items/p/kids-after-school-fashion-club",
+      "how": "fetch",
+      "programs": [
+        "made-institute-after-school"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://made-institute.com/courses-items/p/kids-sunday-sewing",
       "how": "fetch",
       "programs": [
         "made-institute-sunday-sewing"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://made-institute.com/courses-items/p/teen-after-school-fashion-club",
+      "how": "fetch",
+      "programs": [
+        "made-institute-after-school"
       ],
       "lists": []
     },
@@ -9002,24 +9038,13 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 67,
-      "showingNextSummer": 28,
-      "needingABrowser": 33,
+      "camps": 69,
+      "showingNextSummer": 30,
+      "needingABrowser": 35,
       "needingAPerson": 1,
       "notReadYet": 25
     },
     "list": [
-      {
-        "camp": "ensemble-arts-summer-arts-sessions",
-        "name": "Ensemble Arts Philly Middle School Summer Arts Sessions",
-        "season": null,
-        "checked": "2026-12-11",
-        "url": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
-        "how": "fetch",
-        "look": "Under “Summer Arts Sessions (Middle School)”, which opens on a click in a browser; a plain fetch has the text in the HTML. “Program Dates” gives the days and hours, and the line under them says whether the application is open.",
-        "notes": "Read on 2026-12-11 with a plain fetch and a headless browser. The dates have no year. The address is on /plan-your-visit/getting-here.",
-        "signup": "By application and personal statement. The page says the application for this summer is closed and doesn’t say yet when next summer’s opens."
-      },
       {
         "camp": "neighborhub-summer-in-the-city",
         "name": "The NeighborHub: Summer in the City",
@@ -9029,6 +9054,17 @@
         "how": "fetch",
         "look": "The Summer Camp page lists ages, hours, the weekly rate and the sibling discount. The register button goes to Jumbula.",
         "notes": "Use the address with the closing slash: without it the site served a bot check on December 3, 2026. The new site, theneighborhubphilly.org/summer, still showed 2025's Discovery Camp weeks."
+      },
+      {
+        "camp": "ensemble-arts-summer-arts-sessions",
+        "name": "Ensemble Arts Philly Middle School Summer Arts Sessions",
+        "season": null,
+        "checked": "2026-12-16",
+        "url": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+        "how": "fetch",
+        "look": "Under “Summer Arts Sessions (Middle School)”, which opens on a click in a browser; a plain fetch has the text in the HTML. “Program Dates” gives the days and hours, and the line under them says whether the application is open.",
+        "notes": "Read on 2026-12-11 with a plain fetch and a headless browser. The dates have no year. The address is on /plan-your-visit/getting-here.",
+        "signup": "By application and personal statement. The page says the application for this summer is closed and doesn’t say yet when next summer’s opens."
       },
       {
         "camp": "coco-academy-summer-camp",
@@ -9063,28 +9099,6 @@
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
-        "camp": "philly-pack-summer-camp",
-        "name": "Philly PACK",
-        "season": 2026,
-        "checked": "2026-12-11",
-        "url": "https://www.phillypack.org/summer-camp/",
-        "how": "fetch",
-        "look": "Each camp has a dated heading with the grades, the tuition and a Register link; the page says when registration opens.",
-        "notes": "The address and phone are on /contact-us/. On 2026-11-05 the page still described summer 2026: it said five weeks but listed four camps, and gave no extended-day care.",
-        "signup": "Registration opens January 15. The 2026 page lists each camp with its own Register link."
-      },
-      {
-        "camp": "play-on-philly-summer",
-        "name": "Play On Philly Summer Program",
-        "season": 2026,
-        "checked": "2026-12-11",
-        "url": "https://playonphilly.org/programs/summer-program/",
-        "how": "browser",
-        "look": "Dates, times, location, eligibility, tuition and financial aid are in the page text; “Program Sessions”, “Meals” and the rest open on a click under “Important Information For Summer”.",
-        "notes": "A plain fetch got HTTP 403 on 2026-12-11; a headless browser read it. The “Location” section was empty, so the street address isn’t posted. Details are also in a summer handbook PDF.",
-        "signup": "The page still describes summer 2026 and says to complete the application to join the waitlist."
-      },
-      {
         "camp": "skate-the-foundry-camp",
         "name": "Skate The Foundry skateboard camp",
         "season": 2026,
@@ -9093,27 +9107,6 @@
         "how": "browser",
         "look": "“Summer Camp Details” gives the price, then a week-by-week list of dates. Ages and hours are under “Additional Information”.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The page is long because it embeds reviews."
-      },
-      {
-        "camp": "skateboard-academy-rizzo-rink",
-        "name": "The Skateboard Academy summer camp at Rizzo Rink",
-        "season": 2026,
-        "checked": "2026-12-11",
-        "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp",
-        "how": "browser",
-        "look": "The product page gives the two weeks, hours, ages, price and the rink. The shop front at theskateboardacademycom.bigcartel.com lists the year’s camps as products.",
-        "notes": "Read with a headless browser on 2026-11-01; a plain fetch was not tried. The product address has a typo (sumer) and may change with the year."
-      },
-      {
-        "camp": "stem-prep-summer-camp",
-        "name": "STEM Prep summer camp",
-        "season": 2026,
-        "checked": "2026-12-11",
-        "url": "https://stempreparatory.org/programs",
-        "how": "browser",
-        "look": "Open the “Programs” tab under the heading; the Summer Camp card is under “Events & Camps”. Rates are behind the “View Rates” button (a JotForm).",
-        "notes": "The old address, /stem-summer-camp, returns 404. The site also has a cookie banner (decline it).",
-        "signup": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site."
       },
       {
         "camp": "butchers-sew-shop-camp",
@@ -9418,6 +9411,49 @@
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
+        "camp": "germantown-friends-summer-camps",
+        "name": "Germantown Friends School Summer Camps",
+        "season": 2026,
+        "checked": "2026-12-16",
+        "url": "https://www.germantownfriends.org/community/summer-camps",
+        "how": "browser",
+        "look": "The intro gives the season’s dates. “Info & Logistics” has cost, discounts, the shuttle and example daily schedules; each camp’s grades, dates, times and price are in the “Camp Offerings & Schedule” list.",
+        "notes": "A plain fetch got HTTP 403 on 2026-12-08 and 2026-12-16; a headless browser read it on 2026-12-16.",
+        "signup": "The page still describes summer 2026; no registration date for next summer is posted."
+      },
+      {
+        "camp": "philly-pack-summer-camp",
+        "name": "Philly PACK",
+        "season": 2026,
+        "checked": "2026-12-16",
+        "url": "https://www.phillypack.org/summer-camp/",
+        "how": "fetch",
+        "look": "Each camp has a dated heading with the grades, the tuition and a Register link; the page says when registration opens.",
+        "notes": "The address and phone are on /contact-us/. On 2026-11-05 the page still described summer 2026: it said five weeks but listed four camps, and gave no extended-day care.",
+        "signup": "Registration opens January 15. The 2026 page lists each camp with its own Register link."
+      },
+      {
+        "camp": "skateboard-academy-rizzo-rink",
+        "name": "The Skateboard Academy summer camp at Rizzo Rink",
+        "season": 2026,
+        "checked": "2026-12-16",
+        "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp",
+        "how": "browser",
+        "look": "The product page gives the two weeks, hours, ages, price and the rink. The shop front at theskateboardacademycom.bigcartel.com lists the year’s camps as products.",
+        "notes": "Read with a headless browser on 2026-11-01; a plain fetch was not tried. The product address has a typo (sumer) and may change with the year."
+      },
+      {
+        "camp": "stem-prep-summer-camp",
+        "name": "STEM Prep summer camp",
+        "season": 2026,
+        "checked": "2026-12-16",
+        "url": "https://stempreparatory.org/programs",
+        "how": "browser",
+        "look": "Open the “Programs” tab under the heading; the Summer Camp card is under “Events & Camps”. Rates are behind the “View Rates” button (a JotForm).",
+        "notes": "The old address, /stem-summer-camp, returns 404. The site also has a cookie banner (decline it).",
+        "signup": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site."
+      },
+      {
         "camp": "camp-tps",
         "name": "Camp TPS at The Philadelphia School",
         "season": 2027,
@@ -9450,28 +9486,6 @@
         "signup": "2027 summer camp registration is open. Save 20% when you register by December 31."
       },
       {
-        "camp": "camp-walnut",
-        "name": "Camp Walnut at Walnut Street Theatre",
-        "season": 2027,
-        "checked": "2026-12-08",
-        "url": "https://walnutstreettheatre.coursestorm.com/",
-        "how": "browser",
-        "look": "Each division is a separate course card in the CourseStorm catalog. Dates, hours and price are on the individual course page.",
-        "notes": "The category address has the year in it (camp-walnut-2027). Listing pages load by script and come back empty to a plain fetch; individual course pages give dates, hours and price.",
-        "signup": "Registration for Camp Walnut 2027 is open on CourseStorm. Discovery divisions take sign-ups first come, first served; Development and Performance divisions need an audition the week of May 17 to 21, 2027."
-      },
-      {
-        "camp": "pafa-camp",
-        "name": "PAFA summer art camp",
-        "season": 2027,
-        "checked": "2026-12-08",
-        "url": "https://www.pafa.org/education/center-for-art-education/youth-and-family/summer-art-camps",
-        "how": "fetch",
-        "look": "Dates, hours, price and discounts are in the body of the family-programs summer art camp page. Sign-up is on CourseStorm.",
-        "notes": "pafa.org/camp is a stale page still showing summer 2024. Use the family-programs address.",
-        "signup": "Registration for 2027 was open on PAFA’s CourseStorm site when we checked on November 1, 2026; the page gives no opening date."
-      },
-      {
         "camp": "waldorf-school-summer-camps",
         "name": "Summer camps at the Waldorf School of Philadelphia",
         "season": 2027,
@@ -9481,17 +9495,6 @@
         "look": "The Info & Registration page lists the season dates, hours and a price table by program, with early-bird columns. The summer camps page has the week-by-week list.",
         "notes": "The two pages disagreed on the first early-bird deadline on 2026-12-08 (January 21 on the summer camps page, January 31 on Info & Registration).",
         "signup": "Registration opened November 20, 2026."
-      },
-      {
-        "camp": "esf-camps",
-        "name": "ESF Camps",
-        "season": 2027,
-        "checked": "2026-12-09",
-        "url": "https://www.esfcamps.com/friendsselect/rates/",
-        "how": "browser",
-        "look": "The season dates and grade range are on the location home page. Weekly tuition by weeks booked, the early-bird window and the holiday weeks are on the Tuition Rates & Savings page in tables that open on a click; Club OT prices are on the extended-day page.",
-        "notes": "Read with a headless browser on 2026-11-01; the rate tables come through in the page text. An earlier check found the rates page gone; it is back at /friendsselect/rates/.",
-        "signup": "Enrollment for 2027 opens in November 2026, online through Bravo Enrollment, with early-bird savings from November 16 (the program told us). Friends Select camp office 215-298-9145; Chestnut Hill 215-247-7010."
       },
       {
         "camp": "hawk-hill-day-camp",
@@ -9712,6 +9715,61 @@
         "how": "browser",
         "look": "“Summer Schedule 2027” lists each week’s days and the camp for each age group. Hours (most camps 9 am to 4 pm) and before and after care (none) are under “Program Hours” and “Program Pick-Up and Drop-Off” on General Summer Camp Information; the multi-week discount is on its own page.",
         "notes": "A plain fetch got a Cloudflare “Just a moment” page on 2026-12-15; a headless browser read it. The answers on General Summer Camp Information sit in closed accordions, so a browser’s visible text leaves them out: hours are not listed here until they can be quoted from visible text."
+      },
+      {
+        "camp": "camp-walnut",
+        "name": "Camp Walnut at Walnut Street Theatre",
+        "season": 2027,
+        "checked": "2026-12-16",
+        "url": "https://walnutstreettheatre.coursestorm.com/",
+        "how": "browser",
+        "look": "Each division is a separate course card in the CourseStorm catalog. Dates, hours and price are on the individual course page.",
+        "notes": "The category address has the year in it (camp-walnut-2027). Listing pages load by script and come back empty to a plain fetch; individual course pages give dates, hours and price.",
+        "signup": "Registration for Camp Walnut 2027 is open on CourseStorm. Discovery divisions take sign-ups first come, first served; Development and Performance divisions need an audition the week of May 17 to 21, 2027."
+      },
+      {
+        "camp": "esf-camps",
+        "name": "ESF Camps",
+        "season": 2027,
+        "checked": "2026-12-16",
+        "url": "https://www.esfcamps.com/friendsselect/rates/",
+        "how": "browser",
+        "look": "The season dates and grade range are on the location home page. Weekly tuition by weeks booked, the early-bird window and the holiday weeks are on the Tuition Rates & Savings page in tables that open on a click; Club OT prices are on the extended-day page.",
+        "notes": "Read with a headless browser on 2026-11-01; the rate tables come through in the page text. An earlier check found the rates page gone; it is back at /friendsselect/rates/.",
+        "signup": "Enrollment for 2027 opens in November 2026, online through Bravo Enrollment, with early-bird savings from November 16 (the program told us). Friends Select camp office 215-298-9145; Chestnut Hill 215-247-7010."
+      },
+      {
+        "camp": "pafa-camp",
+        "name": "PAFA summer art camp",
+        "season": 2027,
+        "checked": "2026-12-16",
+        "url": "https://www.pafa.org/education/center-for-art-education/youth-and-family/summer-art-camps",
+        "how": "fetch",
+        "look": "Dates, hours, price and discounts are in the body of the family-programs summer art camp page. Sign-up is on CourseStorm.",
+        "notes": "pafa.org/camp is a stale page still showing summer 2024. Use the family-programs address.",
+        "signup": "Registration for 2027 was open on PAFA’s CourseStorm site when we checked on November 1, 2026; the page gives no opening date."
+      },
+      {
+        "camp": "play-on-philly-summer",
+        "name": "Play On Philly Summer Program",
+        "season": 2027,
+        "checked": "2026-12-16",
+        "url": "https://playonphilly.org/programs/summer-program/",
+        "how": "browser",
+        "look": "Dates, times, location, eligibility, tuition and financial aid are in the page text; “Program Sessions”, “Meals” and the rest open on a click under “Important Information For Summer”.",
+        "notes": "A plain fetch got HTTP 403 on 2026-12-11; a headless browser read it. The “Location” section was empty, so the street address isn’t posted. Details are also in a summer handbook PDF.",
+        "signup": "The page says to complete the application to add your student to the waitlist."
+      },
+      {
+        "camp": "summerside-camps-sch",
+        "name": "Summerside Camps at SCH Academy",
+        "season": 2027,
+        "checked": "2026-12-16",
+        "url": "https://www.sch.org/summerside-camps/rates-faqs",
+        "how": "browser",
+        "look": "“Dates & Times” gives the season and the daily schedule with before and after care prices; “Pricing/Rates” gives the Day Camp week and the range for other camps. Ages and themed weeks are on the Day Camp page.",
+        "notes": "A plain fetch got a Cloudflare “Just a moment” page (HTTP 403) on 2026-12-16 and a headless browser read every page; on 2026-12-08 the browser got the Cloudflare check too.",
+        "signup": "No registration date for summer 2027 is posted yet; the site offers a mailing list. Registration is through CampBrain."
       }
     ],
     "todo": [
@@ -9758,7 +9816,7 @@
       {
         "name": "Code Ninjas South Philadelphia camps",
         "url": "https://www.codeninjas.com/pa-south-philadelphia",
-        "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading. On 2026-12-08 its camps page listed only winter break camps."
+        "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading. On 2026-12-08 its camps page listed only winter break camps. On 2026-12-16 its camps page still listed only winter break camps."
       },
       {
         "name": "Snapology of Philadelphia",
@@ -9770,7 +9828,7 @@
       },
       {
         "name": "Girl Scouts day camp at Shelly Ridge",
-        "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. Read on 2026-12-08: the page says camp 2027 registration opens December 16, 2026, and lists day camp weeks (June 28 to August 20) and hours with no year beside them, while other parts of the page are from an older summer; the 2027 camp guide is a flipbook with no readable text, so it needs a person.",
+        "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. Read on 2026-12-08: the page says camp 2027 registration opens December 16, 2026, and lists day camp weeks (June 28 to August 20) and hours with no year beside them, while other parts of the page are from an older summer; the 2027 camp guide is a flipbook with no readable text, so it needs a person. Still the same on 2026-12-16: the page says camp registration opens December 16, and the 2027 camp guide is still a flipbook.",
         "url": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html"
       },
       {
@@ -9786,27 +9844,27 @@
       {
         "name": "Summerside Camps at SCH Academy",
         "url": "https://www.sch.org/summerside-camps",
-        "why": "Found on 2026-12-08: a browser read once showed summer 2027 posted (June 7 to August 13, 2027, Pre-K to 8th grade, Chestnut Hill), but the site then answered with a Cloudflare bot check and a plain fetch got HTTP 403, so it needs a person."
+        "why": "Found on 2026-12-08: a browser read once showed summer 2027 posted (June 7 to August 13, 2027, Pre-K to 8th grade, Chestnut Hill), but the site then answered with a Cloudflare bot check and a plain fetch got HTTP 403, so it needs a person. Read in a browser on 2026-12-16 (summer 2027: June 7 to August 13, Day Camp $495 a week) and proposed in its own pull request for Josh: the rates are in collapsed panels the gate can’t see, and the site shows a Cloudflare check at times."
       },
       {
         "name": "Penn Charter summer camps",
         "url": "https://www.penncharter.com/",
-        "why": "Found on 2026-12-08: its old camp pages are gone after a 2026 redesign, and the site answered with a Cloudflare bot check to a browser and HTTP 403 to a plain fetch, so it needs a person."
+        "why": "Found on 2026-12-08: its old camp pages are gone after a 2026 redesign, and the site answered with a Cloudflare bot check to a browser and HTTP 403 to a plain fetch, so it needs a person. On 2026-12-16 a browser read the home page, but it links no summer camp page."
       },
       {
         "name": "Germantown Friends School EPIC Day Camp",
         "url": "https://www.germantownfriends.org/",
-        "why": "Found on 2026-12-08: the school’s site answered HTTP 403 to a plain fetch, so it needs a person."
+        "why": "Found on 2026-12-08: the school’s site answered HTTP 403 to a plain fetch, so it needs a person. Read in a browser on 2026-12-16 (still summer 2026, $400 to $650 a camp) and proposed in its own pull request for Josh: the cost and logistics are in collapsed panels the gate can’t see, and a plain fetch gets HTTP 403."
       },
       {
         "name": "ESF Dream Camp",
         "url": "https://www.esfdreamcamp.org/dream-camp-foundation/programs/foundation-summer-camp/",
-        "why": "Read on 2026-12-08: a free five-week summer camp for grades 1–12 from under-resourced communities, run by the ESF Dream Camp Foundation (EIN 23-3045020), but its site gives no Philadelphia location, dates or way to apply."
+        "why": "Read on 2026-12-08: a free five-week summer camp for grades 1–12 from under-resourced communities, run by the ESF Dream Camp Foundation (EIN 23-3045020), but its site gives no Philadelphia location, dates or way to apply. Still no Philadelphia location, dates or way to apply on 2026-12-16."
       },
       {
         "name": "Summers@Smith at Smith Memorial Playground",
         "url": "https://www.smithplayground.org/impact",
-        "why": "Read on 2026-12-08: a free six-week full-day camp for 30 children with breakfast and lunch, but the page gives no ages or dates and says to email camp@smithplayground.org."
+        "why": "Read on 2026-12-08: a free six-week full-day camp for 30 children with breakfast and lunch, but the page gives no ages or dates and says to email camp@smithplayground.org. Still the same on 2026-12-16."
       },
       {
         "name": "KleinLife Summer Day Camp",
