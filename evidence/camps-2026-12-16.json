@@ -1,0 +1,130 @@
+{
+  "run": "camps-2026-12-16",
+  "items": [
+    {
+      "item": "camp:play-on-philly-summer",
+      "kind": "update",
+      "listing": "c:play-on-philly-summer",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Program Dates: July 5-30, 2027",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "July 6 to 31, 2026, as one session; campers must commit to the whole session",
+          "new": "July 5 to 30, 2027, as one session; campers must commit to the whole session",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Program Dates: July 5-30, 2027",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "The page still describes summer 2026 and says to complete the application to join the waitlist.",
+          "new": "The page says to complete the application to add your student to the waitlist.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Complete the application to add your student to the waitlist!",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "No guitar or piano. Students may miss no more than 4 days.",
+          "new": "No guitar or piano. Students may miss no more than 4 days. The page gives next summer’s dates, but its tuition, fee waiver and payment deadline still describe last summer.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Tuition is waived for students who are actively enrolled in 2025-2026 POP programs",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-16].date",
+          "old": null,
+          "new": "2026-12-16",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Program Dates: July 5-30, 2027",
+          "read": "2026-12-16",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-16].text",
+          "old": null,
+          "new": "Summer 2027 is posted.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Program Dates: July 5-30, 2027",
+          "read": "2026-12-16",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:ensemble-arts-summer-arts-sessions",
+      "kind": "update",
+      "listing": "c:ensemble-arts-summer-arts-sessions",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:philly-pack-summer-camp",
+      "kind": "update",
+      "listing": "c:philly-pack-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:skateboard-academy-rizzo-rink",
+      "kind": "update",
+      "listing": "c:skateboard-academy-rizzo-rink",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:stem-prep-summer-camp",
+      "kind": "update",
+      "listing": "c:stem-prep-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:pafa-camp",
+      "kind": "update",
+      "listing": "c:pafa-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:camp-walnut",
+      "kind": "update",
+      "listing": "c:camp-walnut",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:esf-camps",
+      "kind": "update",
+      "listing": "c:esf-camps",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:rutabaga-naturearts",
+      "kind": "update",
+      "listing": "c:rutabaga-naturearts",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:sawubona-summer-camp",
+      "kind": "update",
+      "listing": "c:sawubona-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    }
+  ]
+}

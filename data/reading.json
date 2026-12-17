@@ -418,5 +418,17 @@
     "how": "browser",
     "why": "A plain fetch got a Cloudflare “Just a moment” page on 2026-12-15, while a headless browser read the summer camp pages.",
     "seen": "2026-12-15"
+  },
+  {
+    "match": "sch.org/summerside-camps",
+    "how": "browser",
+    "why": "A plain fetch got a Cloudflare “Just a moment” page (HTTP 403) on 2026-12-16, while a headless browser read the camp pages.",
+    "seen": "2026-12-16"
+  },
+  {
+    "match": "germantownfriends.org",
+    "how": "browser",
+    "why": "A plain fetch got HTTP 403 on 2026-12-16; a headless browser read the summer camps page.",
+    "seen": "2026-12-16"
   }
 ]
