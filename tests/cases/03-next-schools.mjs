@@ -13,7 +13,12 @@ test('the next schools to add: none that has a page, none without K to 5th grade
   const pages = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schools.json'), 'utf8'));
   const street = a => String(a).split(',')[0].toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
   const have = new Set(pages.map(s => street(s.address)));
-  eq(r.covered, pages.length, 'every page is matched to a school on the city list');
+  // Every page sits at a school on the city list. Two schools can share a building (Powel and Science Leadership Academy
+  // Middle School, both at 3610 Warren St), so one page can cover two schools on the list: covered can exceed pages.
+  const cityStreets = new Set(all.map(x => street(x.address)));
+  const unmatched = pages.filter(s => !cityStreets.has(street(s.address))).map(s => s.id);
+  eq(unmatched.join(' '), '', 'every page is matched to a school on the city list');
+  ok(r.covered >= pages.length, `covered (${r.covered}) counts every school with a page, and any sharing its building`);
   eq(r.next.length, Math.min(12, r.uncovered));
   eq(new Set(r.next.map(s => s.id)).size, r.next.length, 'each school once');
   for (const s of r.next) {
