@@ -570,7 +570,9 @@ if (!PREVIEW && (!cfg.groups || !cfg.contactEmail || !ADMINS.length)) errors.pus
 // Camps reach past the city line (Josh, December 2026): a day camp in Pennsylvania or New Jersey within CAMP_REACH.miles
 // of City Hall, or farther with a bus that stops in Philadelphia ("bus"). Miquon, 9.7 miles out, is the one this was
 // drawn around: 11 to 13 miles from South Philly. A camp outside the city carries its "town" ("Conshohocken, PA").
-const CAMP_REACH = { center: [39.9526, -75.1636], miles: 15 };
+// A camp that asked to be listed itself and looks reputable can go a little farther, as an option for families happy
+// to drive (Josh, December 17, 2026): "travel": true, up to CAMP_REACH.travel miles, and its page says it's a drive.
+const CAMP_REACH = { center: [39.9526, -75.1636], miles: 15, travel: 25 };
 const reachMiles = pt => { const rad = x => x * Math.PI / 180, [a, b] = [CAMP_REACH.center, pt], h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2; return 2 * 3958.8 * Math.asin(Math.sqrt(h)); };
 // Who outside the camp stands behind it ("vouch", checked by the gate when a run adds it), and the line a parent sees.
 const VOUCH = { city: 'Run or listed by the City of Philadelphia', school: 'Named on a school’s own website', provider: 'Run by a program already on the site', aca: 'Accredited by the American Camp Association', nonprofit: 'Run by a registered nonprofit', guide: 'Written up by {guide}' };
@@ -594,7 +596,14 @@ const MAKER_KINDS = { school: 'Independent and Quaker schools', nature: 'Nature 
       if ((c.neighborhoods || []).length) errors.push(`${at}: a camp outside the city has no Philadelphia neighborhoods; leave "neighborhoods" out`);
     } else if (towns.length) errors.push(`${at}: its address is in ${towns[0]}: add "town": "${towns[0]}"`);
     if (c.bus !== undefined && (typeof c.bus !== 'string' || !c.bus.trim() || c.bus.length > 300)) errors.push(`${at}: "bus" is what the camp says about its bus stops in Philadelphia (300 characters at most)`);
-    if (c.town !== undefined && !c.bus) for (const a of streets) { const pt = GEO_NOW[addressKey(a)]; if (pt && reachMiles(pt) > CAMP_REACH.miles) errors.push(`${at}: it is ${reachMiles(pt).toFixed(1)} miles from City Hall, past the ${CAMP_REACH.miles} the site reaches; a camp farther out is listed only with a bus that stops in Philadelphia ("bus")`); }
+    if (c.travel !== undefined && c.travel !== true) errors.push(`${at}: "travel" is true, for a camp past ${CAMP_REACH.miles} miles that asked to be listed; leave it out otherwise`);
+    else if (c.travel === true && c.town === undefined) errors.push(`${at}: "travel" is only for a camp outside the city, with its "town"`);
+    if (c.town !== undefined && !c.bus) for (const a of streets) {
+      const pt = GEO_NOW[addressKey(a)];
+      if (!pt) continue;
+      if (c.travel === true) { if (reachMiles(pt) > CAMP_REACH.travel) errors.push(`${at}: it is ${reachMiles(pt).toFixed(1)} miles from City Hall, past the ${CAMP_REACH.travel} a camp that asked to be listed ("travel") can be; farther out it needs a bus that stops in Philadelphia ("bus")`); }
+      else if (reachMiles(pt) > CAMP_REACH.miles) errors.push(`${at}: it is ${reachMiles(pt).toFixed(1)} miles from City Hall, past the ${CAMP_REACH.miles} the site reaches; a camp farther out is listed only with a bus that stops in Philadelphia ("bus"), or, up to ${CAMP_REACH.travel} miles, when it asked to be listed itself ("travel")`);
+    }
     if (c.vouch !== undefined) {
       const v = c.vouch;
       if (!v || typeof v !== 'object' || !VOUCH[v.kind]) errors.push(`${at}: "vouch" needs a kind: ${Object.keys(VOUCH).join(', ')}`);
@@ -7290,6 +7299,13 @@ const CAMP_AREAS = [
 const OUTSIDE_AREA = t => /, NJ$/.test(t) ? 'New Jersey' : 'Pennsylvania suburbs';
 const campAreas = c => { if (c.town) return [OUTSIDE_AREA(c.town)]; const n = c.neighborhoods || []; if (!n.length) return CAMP_AREAS.map(a => a[0]); const out = new Set(n.map(x => (CAMP_AREAS.find(a => a[1].includes(x)) || ['Elsewhere in the city'])[0])); return [...out]; };
 // Who stands behind a camp, in the words a parent sees ("vouch"; only the gate's checks put one there).
+// A camp past the usual reach that asked to be listed ("travel"): how far it is, and why it's here anyway.
+const travelLine = c => {
+  if (c.travel !== true) return '';
+  const pts = coordsOf(c.address || ''), miles = pts.length ? Math.round(Math.min(...pts.map(reachMiles))) : 0;
+  return miles ? T(`About {miles} miles from City Hall, a little past the {reach} miles the site usually covers. The camp asked to be listed, so it’s here for families happy to make the drive.`, { miles, reach: CAMP_REACH.miles })
+    : T(`A little past the {reach} miles the site usually covers. The camp asked to be listed, so it’s here for families happy to make the drive.`, { reach: CAMP_REACH.miles });
+};
 const vouchLine = c => c.vouch && VOUCH[c.vouch.kind] ? T(VOUCH[c.vouch.kind], { guide: esc((guideOf(c.vouch.url || '') || {}).name || '') }) : '';   // T() marks it up
 const seasonPill = c => c.season ? `<span class="pill season ${campsFile && c.season > campsFile.season ? 'next' : 'nearby'}">${c.season > campsFile.season ? 'Summer ' + c.season : c.season + ' details'}</span>` : `<span class="pill season none">No dates yet</span>`;
 // ---------- summer schedule: which weeks each camp runs, worked out from the dates it lists ----------
@@ -8345,7 +8361,7 @@ const campWeeksShort = c => { const m = /(January|February|March|April|May|June|
 function summerBlock(c, D, inProgram = false) {
   const year = summerYear;
   const where = [c.address, c.town ? T(`outside Philadelphia`) : (c.neighborhoods || []).join(', ')].filter(Boolean);
-  const rows = [['Ages', fold(esc(c.ages || ''))], ['Weeks', fold(esc(c.weeks || ''))], ['Hours', fold(esc(c.hours || ''))], ['Before and after', fold(esc(c.extended || ''))], ['Cost', fold(esc(c.cost || ''))], ['Help with cost', fold(esc(c.aid || ''))], ['Where', esc(where.length === 2 ? `${where[0]} (${where[1]})` : where[0] || '')], ['Bus from Philadelphia', fold(esc(c.bus || ''))], ['Signing up', fold(esc(c.signup || ''))], ['Phone', c.phone ? `<a href="tel:+1-${esc(c.phone)}">${esc(c.phone)}</a>` : '']]
+  const rows = [['Ages', fold(esc(c.ages || ''))], ['Weeks', fold(esc(c.weeks || ''))], ['Hours', fold(esc(c.hours || ''))], ['Before and after', fold(esc(c.extended || ''))], ['Cost', fold(esc(c.cost || ''))], ['Help with cost', fold(esc(c.aid || ''))], ['Where', esc(where.length === 2 ? `${where[0]} (${where[1]})` : where[0] || '')], ['Bus from Philadelphia', fold(esc(c.bus || ''))], ['Getting there', travelLine(c)], ['Signing up', fold(esc(c.signup || ''))], ['Phone', c.phone ? `<a href="tel:+1-${esc(c.phone)}">${esc(c.phone)}</a>` : '']]
     .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`);
   const campDates = (c.dates || []).filter(d => d.date >= TODAY);
   const campCal = campAsListing(c);
@@ -8394,7 +8410,7 @@ function campPage(c) {
     ${runsStrip(['summer'])}`;
   const snapshot = spotlight(T(`Camp spotlight`), [
     spotItem('type', 'Type', c.types.map(t => esc(TYPE[t].label)).join(', ')),
-    spotItem('where', 'Where', [c.address ? esc(c.address) : '', c.town ? `<span class="hint">${T(`Outside Philadelphia`)}${c.bus ? ' · ' + T(`bus from the city`) : ''}</span>` : areas.length ? `<span class="hint">${esc(listNames(areas))}</span>` : ''].filter(Boolean).join(' ')),
+    spotItem('where', 'Where', [c.address ? esc(c.address) : '', c.town ? `<span class="hint">${T(`Outside Philadelphia`)}${c.bus ? ' · ' + T(`bus from the city`) : c.travel === true ? ' · ' + T(`a drive from the city`) : ''}</span>` : areas.length ? `<span class="hint">${esc(listNames(areas))}</span>` : ''].filter(Boolean).join(' ')),
     spotItem('grades', 'Ages', campAges(c) ? esc(campAges(c)) : ''),
     spotItem('spots', 'Price', campPrice(c) ? esc(campPrice(c)) : ''),
     spotItem('checked', 'Dates', c.season ? (c.season >= year ? `Summer <b>${c.season}</b> details` : `<b>${c.season}</b> details, as a guide`) : T(`No dates yet`)),

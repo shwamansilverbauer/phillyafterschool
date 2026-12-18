@@ -98,6 +98,36 @@ test('the build refuses a camp past 15 miles with no bus, a town its address doe
   done(b);
 });
 
+test('a camp that asked to be listed ("travel") goes up a little past 15 miles, up to 25, and its page says it’s a drive; the build refuses it farther out, inside the city, or as anything but true', async () => {
+  // Bensalem, 15.9 miles out: refused as an ordinary camp, listed with "travel".
+  const bensalem = (d, places, o = {}) => { d.camps.push(camp('nearby-trip', { address: '3499 Street Rd, Bensalem, PA 19020', town: 'Bensalem, PA', ...o })); placeAt(places, '3499 Street Rd, Bensalem, PA', [40.124121, -74.962462]); };
+  let b = buildWith((d, places) => bensalem(d, places));
+  ok(!b.ok); includes(b.out, 'past the 15 the site reaches'); includes(b.out, 'when it asked to be listed itself ("travel")');
+  done(b);
+  b = buildWith((d, places) => bensalem(d, places, { travel: true }));
+  ok(b.ok, b.out.slice(-1500));
+  const page = b.read('summer-camps/nearby-trip/index.html');
+  includes(page, 'Getting there');
+  includes(page, 'About {miles} miles from City Hall', 'the line is editable wording');
+  includes(page, '&quot;miles&quot;:16');
+  includes(page, 'a drive from the city');
+  includes(page, 'Outside Philadelphia');
+  excludes(b.read('summer-camps/philly-art-center/index.html'), 'Getting there', 'an ordinary camp has no such line');
+  done(b);
+  // Lancaster, 60 miles out: too far even for a camp that asked. A city camp with "travel", or "travel": "yes": refused.
+  b = buildWith((d, places) => {
+    d.camps.push(camp('nearby-trip-far', { address: '1 Main St, Lancaster, PA 17602', town: 'Lancaster, PA', travel: true })); placeAt(places, '1 Main St, Lancaster, PA', [40.0379, -76.3055]);
+    d.camps.push(camp('nearby-trip-city', { address: '1500 Market St', town: undefined, travel: true }));
+    d.camps.push(camp('nearby-trip-yes', { travel: 'yes' }));
+  });
+  ok(!b.ok);
+  includes(b.out, 'camp "nearby-trip-far": it is');
+  includes(b.out, 'past the 25 a camp that asked to be listed ("travel") can be');
+  includes(b.out, 'camp "nearby-trip-city": "travel" is only for a camp outside the city');
+  includes(b.out, 'camp "nearby-trip-yes": "travel" is true');
+  done(b);
+});
+
 test('the camp run’s lists: places that run camps and the sweeps that find them are checked, and never shown on the site', async () => {
   let sweepAt = -1;
   let b = buildWith(d => {

@@ -56,6 +56,17 @@ more than 15 miles out with no `bus`. The lists still sort by distance from a pa
 family sees a camp in Conshohocken among the rest, by how far it is. The gate's map check takes a new place up to 16
 miles from City Hall.
 
+**A camp that asked to be listed** (`travel`, December 17, 2026). When a camp (not an after-school program) reaches out
+to be listed itself, is close enough and looks reputable, Josh is happy to add it as an option for families willing
+to drive, even a little past 15 miles. Such a camp carries `"travel": true` and may be up to 25 miles from City Hall
+(`CAMP_REACH.travel`). Its page says "a drive from the city" beside "Outside Philadelphia", and has a "Getting there"
+row: about how many miles it is from City Hall, a little past what the site usually covers, and that the camp asked
+to be listed (`travelLine()`; the wording is editable on `/edit/`). Everything else about it is as for any camp
+outside the city: its `town`, a `vouch`, and only what its own site says. The build refuses `travel` on a camp
+inside the city, any value but `true`, and a camp more than 25 miles out. The runs never add `travel` themselves: a
+camp that asks goes to Josh, and the gate holds a place past 16 miles for him anyway. The first is Medical Explorers'
+three-day camp in Bensalem, 15.9 miles out.
+
 **Who stands behind a camp** (`vouch`, December 2026). Camps aren't overseen the way schools are, so a new camp goes
 up only when someone outside it stands behind it, and the gate checks that itself (see "What the gate checks" in
 `docs/listings.md`). `vouch` is one of:
