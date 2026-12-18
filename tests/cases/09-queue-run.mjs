@@ -8,7 +8,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
-import { test, ok, eq, includes, excludes, matches, ROOT } from '../lib/harness.mjs';
+import { test, ok, eq, deepEq, includes, excludes, matches, ROOT } from '../lib/harness.mjs';
 
 const run = promisify(execFile);
 const TODAY = '2026-11-30';
@@ -31,6 +31,10 @@ test('the queue run’s worklist: items not yet answered, oldest first, as many 
     fs.mkdirSync(path.join(ops, 'decisions')); fs.writeFileSync(path.join(ops, 'decisions/queue-2026-11-29-0547.json'), JSON.stringify({ run: 'queue-2026-11-29-0547', items: [{ item: 'f34', decision: 'hold', rule: 'child-face' }] }));
     const w2 = work(ops);
     eq(w2.todo.length, 17, '15 research items, and the review and the words on top'); includes(w2.todo.map(x => x.id), 'v0a0b0c0d0e'); includes(w2.todo.map(x => x.id), 'x12'); excludes(w2.todo.map(x => x.id), 'f34');
+    // Events (step B1) come on top too, each by the version sent: one rated at an older version is back.
+    fs.writeFileSync(path.join(ops, 'queue/open.json'), JSON.stringify({ written: '2026-11-30T10:00:00Z', items: [...items, { id: 'b0a1b2c3d4e-1', kind: 'event', when: '2026-11-04' }, { id: 'b1111111111-2', kind: 'event', when: '2026-11-05' }, { id: 'x12', kind: 'words', when: '2026-11-02' }] }));
+    fs.writeFileSync(path.join(ops, 'decisions/queue-2026-11-29-0547.json'), JSON.stringify({ run: 'queue-2026-11-29-0547', items: [{ item: 'b0a1b2c3d4e-1', decision: 'ok' }, { item: 'b1111111111-1', decision: 'ok' }] }));
+    const w3 = work(ops); deepEq(w3.todo.slice(15).map(x => x.id), ['x12', 'b1111111111-2']);
     fs.rmSync(path.join(ops, 'decisions'), { recursive: true });
     fs.writeFileSync(path.join(ops, 'queue/open.json'), JSON.stringify({ written: '2026-11-30T10:00:00Z', items: [...items].reverse(), schoolsAsked: [{ school: 'Meredith', n: 3 }] }));
     matches(w.branch, /^queue-\d{4}-\d{2}-\d{2}-\d{4}$/);

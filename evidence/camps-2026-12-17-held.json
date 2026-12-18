@@ -1,0 +1,75 @@
+{
+  "run": "camps-2026-12-17-held",
+  "items": [
+    {
+      "item": "camp:flipout-camp",
+      "kind": "date",
+      "listing": "c:flipout-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "dates[2027-02-28].date",
+          "old": null,
+          "new": "2027-02-28",
+          "source": "https://www.flipoutproductions.com/summer-camp",
+          "quote": "Save $25 when you register before March 1st! Registering for siblings? Take advantage of our 10% off sibling discount.",
+          "read": "2026-12-17",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-02-28].label",
+          "old": null,
+          "new": "Last day for $25 off summer camp (register before March 1)",
+          "source": "https://www.flipoutproductions.com/summer-camp",
+          "quote": "Save $25 when you register before March 1st! Registering for siblings? Take advantage of our 10% off sibling discount.",
+          "read": "2026-12-17",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-02-28].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://www.flipoutproductions.com/summer-camp",
+          "quote": "Save $25 when you register before March 1st! Registering for siblings? Take advantage of our 10% off sibling discount.",
+          "read": "2026-12-17",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:camp-tps",
+      "kind": "update",
+      "listing": "c:camp-tps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "signup",
+          "old": "Registration for summer 2027 opens in early December 2026.",
+          "new": "The page says registration for each camp will open soon; families outside TPS can join its mailing list to hear the registration dates.",
+          "source": "https://www.tpschool.org/tps-experience/camptps",
+          "quote": "Registration for each camp will open soon. If your child does not attend TPS, you can sign up for our mailing list to stay informed about registration dates.",
+          "read": "2026-12-17",
+          "how": "browser"
+        },
+        {
+          "path": "check.how",
+          "old": "fetch",
+          "new": "browser",
+          "source": "https://www.tpschool.org/tps-experience/camptps",
+          "quote": "",
+          "read": "2026-12-17",
+          "how": "browser"
+        },
+        {
+          "path": "check.notes",
+          "old": null,
+          "new": "A plain fetch got HTTP 403 on 2026-12-17; a browser read the page.",
+          "source": "https://www.tpschool.org/tps-experience/camptps",
+          "quote": "",
+          "read": "2026-12-17",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}

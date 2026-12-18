@@ -17,7 +17,8 @@
 // the mailbox script sends it from the site's address within ten minutes. The buttons for claims, photos, words,
 // premium and queue items need Decide and post to those pages' own handlers, which check it again, send their emails as
 // before and come back here. A manager's update waiting for the owner (step M1) shows its reading, with Apply (Publish)
-// and Decline (Decide) posting to Updates to approve, which checks them again.
+// and Decline (Decide) posting to Updates to approve, which checks them again; so does an event (step B1), with Publish
+// and Decline.
 //
 // Code waiting for you (step W1): every open code pull request, the held ones first, each with the gate's reasons or
 // "Going by itself at the next hourly merge", how much it changes, Approve, Decline and Open on GitHub. These need
@@ -31,6 +32,7 @@
 /*AUTOPILOT*/
 /*MAIL*/
 /*CONTENT*/
+/*EVENTS*/
 /*READBACK*/
 edit_open(array('decide', 'publish', 'mail'));
 $db = edit_db();
@@ -382,6 +384,10 @@ function code_review_html($p, $rv, $last) {
     <form method="post" action="../updates/" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($claimsCsrf); ?>"><input type="hidden" name="back" value="needs"><input type="hidden" name="id" value="<?php echo (int) $x['edit_id']; ?>"><?php if ($rows && $canPublish) { ?><button class="btn primary" type="submit" name="do" value="rb_apply">Apply</button><?php } ?><a class="btn" href="../updates/#upd-<?php echo (int) $x['edit_id']; ?>">Edit then apply, or more</a></form>
     <form method="post" action="../updates/" class="actions decline-why"><input type="hidden" name="csrf" value="<?php echo ne($claimsCsrf); ?>"><input type="hidden" name="back" value="needs"><input type="hidden" name="id" value="<?php echo (int) $x['edit_id']; ?>"><input type="text" name="why_text" maxlength="300" placeholder="Why, in a sentence (it goes in the email)" aria-label="Why"><button class="btn" type="submit" name="do" value="edit_no">Decline</button></form>
   </div><?php } ?></section><?php } ?>
+
+  <?php if ($held['events']) { ?><section id="events"><h2>Events waiting for you (<?php echo count($held['events']); ?>)</h2>
+  <p class="hint">What a program manager posted, and why it waits. Publish puts it on the site with one commit to <code>data/events.json</code>; Decline emails its manager the reason. Both are also on <a href="../updates/#events">Updates to approve</a>.</p>
+  <?php foreach ($held['events'] as $x) echo ev_waiting_html($x, array('name' => nlabel($x['listing']), 'why' => ev_why($x, CONTENT_RULES, $mode), 'decide' => $canDecide, 'publish' => $canPublish, 'ready' => $ready, 'csrf' => $claimsCsrf, 'action' => '../updates/', 'back' => 'needs', 'day' => nday($x['changed']))); ?></section><?php } ?>
 
   <?php if ($held['queue']) { ?><h2>Held by a run (<?php echo count($held['queue']); ?>)</h2>
   <?php foreach ($held['queue'] as $x) { ?><div class="panel needs-item">

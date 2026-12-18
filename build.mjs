@@ -31,6 +31,9 @@ if (STAGING) {
 const STAGING_PASSWORD_FILE = STAGING ? (process.env.STAGING_PASSWORD_FILE || '') : '';
 if (STAGING_PASSWORD_FILE && !/^\/[A-Za-z0-9._\/-]*[A-Za-z0-9._-]$/.test(STAGING_PASSWORD_FILE)) { console.error('\nSTAGING_PASSWORD_FILE must be the full path of the password file on the host (letters, numbers, dots, dashes and slashes), such as /home/you/domains/staging.example.org/.htpasswd\n'); process.exit(1); }
 if (STAGING && !STAGING_PASSWORD_FILE) console.log('Note: STAGING_PASSWORD_FILE isn\'t set, so this staging copy\'s .htaccess turns everyone away (docs/staging.md).');
+// Staging's own address (step S2), from site.config.staging.json in every build: the admin home links to it beside its
+// line on how staging's last build went. Empty when the file gives no https address of its own.
+const STAGING_URL = (() => { try { const u = String(readJson('site.config.staging.json').siteUrl || '').replace(/\/+$/, ''); return /^https:\/\/[a-z0-9.-]+$/.test(u) ? u : ''; } catch { return ''; } })();
 // ---------- switches: the features Josh turns on and off from /edit/switches/ ----------
 // data/switches.json holds them, and the page changes it by one commit to main (the site then publishes again). Each
 // key is laid over "groups" in site.config.json, so the code that reads cfg.groups reads the switch; a key that isn't
@@ -72,6 +75,10 @@ const SWITCHES = [
     on: 'Everything the watch finds is public at once: the /closures/ page (the District’s words, then which programs are open), a strip on each affected school’s page, and an email or notification to each family that asked about its school. Every claimed program that serves an affected school gets “Are you open?” with three one-tap answers. Managers set their usual answers on /managers/, families ask on their account page and on the new account’s dates screen. You’re notified of each one, and can take it back from /edit/closures/, which sends a correction. It runs the watch too.',
     off: 'No page, no strip, no alerts, no roll call, and nothing about closings on /managers/ or the account page. Answers and requests already given are kept.',
     cost: 'Nothing new: emails through Postmark (one to each family that asked, one to each manager) on the few days the District closes.' },
+  { id: 'events', key: 'events', name: 'Events from listings', part: 'Step B1',
+    on: 'The people who run a claimed listing can post events on /managers/: an open house, a trial class, a show, a parents’ night out. One at a time for any claimed listing, up to 10 with paid premium (the “Events: up to 10” button on Claims, or a payment through Stripe). Each is checked by the site and read by the queue run; what they hold waits for you on Needs you and Updates to approve. An event gets a page of its own, shows on its program’s listing, and goes on the bulletin at /bulletin/, which stays out of the menu and out of Google until it has 10 events coming up.',
+    off: 'No Events tab for managers, no event pages, no bulletin, and nothing about events anywhere. Events already posted are kept, and come back if you turn it on again.',
+    cost: 'Nothing new: two emails to a manager for an event at most, through Postmark. The queue run reads up to 20 events each time.' },
   { id: 'datesNeedAccount', key: 'datesNeedAccount', name: 'Sign-up dates need an account', part: 'Dec 2026',
     on: 'When sign-ups open stays open to everyone (it’s what parents search for). When an early price ends, when aid is due and the last day to enroll show only to someone signed in: on /sign-up-dates/, on every program and camp page, on a school’s list and in its “This week”. Signed out, each spot says what is posted (“When the price goes up is posted.”) with “Log in to see it” and “Create a free account”, which bring the person back to the same page. The Sign-up dates box on the home page shows only signed in. The pages stay in Google.',
     off: 'Everyone sees every date, as before, and the home page shows Sign-up dates to everyone. Date emails and update emails need an account (a follow) either way.',
@@ -98,6 +105,8 @@ const switchOn = s => { const v = cfg.groups ? cfg.groups[s.key] : undefined; re
 const schools = readJson('data/schools.json');
 const programs = readJson('data/programs.json');
 const reviews = fs.existsSync(path.join(ROOT, 'data/reviews.json')) ? readJson('data/reviews.json') : [];
+// Events from listings (step B1; docs/events.md): what program managers posted, one entry each, never removed.
+const eventsFile = fs.existsSync(path.join(ROOT, 'data/events.json')) ? readJson('data/events.json') : { events: [] };
 const cityList = fs.existsSync(path.join(ROOT, 'data/all-schools.json')) ? readJson('data/all-schools.json') : { schools: [] };
 const daysOff = fs.existsSync(path.join(ROOT, 'data/days-off.json')) ? readJson('data/days-off.json') : null;
 // Summer camps are their own list with their own file: nothing in it is tied to a school or to the after-school pages.
@@ -655,6 +664,51 @@ const MAKER_KINDS = { school: 'Independent and Quaker schools', nature: 'Nature 
     });
   }
 }
+// ---------- events from listings: the data (step B1; docs/events.md) ----------
+// data/events.json holds what program managers posted: one entry each, put there only by the site's own manager-event-
+// pull requests and the owner's Publish, and never taken out. Its kinds, fields and limits are the same three places
+// over: here, src/server/events.php (the site's checks and sums) and scripts/gate.mjs (the gate's); a test compares them.
+const EVENT_KINDS = [['open-house', 'Open house'], ['trial', 'Free trial class'], ['show', 'Show or performance'], ['workshop', 'Workshop or one-day class'], ['night-out', 'Parents’ night out'], ['family', 'Family event'], ['info', 'Info session']];
+const EVENT_KIND = Object.fromEntries(EVENT_KINDS);
+const EVENT_FIELDS = ['id', 'slug', 'host', 'title', 'kind', 'topics', 'date', 'start', 'end', 'place', 'ages', 'cost', 'price', 'signup', 'link', 'note', 'from', 'status', 'posted', 'rev'];
+const EVENT_MAX = { title: 70, note: 280, price: 60, place: 80, address: 120, ages: 60, link: 500 };
+const allEvents = Array.isArray(eventsFile.events) ? eventsFile.events : [];
+{
+  if (!Array.isArray(eventsFile.events) || Object.keys(eventsFile).some(k => !['about', 'events'].includes(k))) errors.push('data/events.json: it holds one list, "events"');
+  const seenIds = new Set(), seenSlugs = new Set(), hm = /^([01]\d|2[0-3]):[0-5]\d$/, iso = x => /^\d{4}-\d{2}-\d{2}$/.test(x || '') && new Date(x + 'T12:00:00Z').toISOString().slice(0, 10) === x;
+  allEvents.forEach((e, i) => {
+    const at = `data/events.json, event ${e && e.id ? `"${e.id}"` : i + 1}`;
+    if (!e || typeof e !== 'object' || Array.isArray(e)) { errors.push(`${at}: isn't an entry`); return; }
+    const odd = Object.keys(e).filter(k => !EVENT_FIELDS.includes(k)), none = EVENT_FIELDS.filter(k => !(k in e));
+    if (odd.length) errors.push(`${at}: an event has no ${odd.map(k => `"${k}"`).join(', ')}`);
+    if (none.length) { errors.push(`${at}: missing ${none.map(k => `"${k}"`).join(', ')}`); return; }
+    if (!/^b[0-9a-f]{10}$/.test(e.id)) errors.push(`${at}: id is the site's own, "b" and ten letters and numbers`);
+    if (seenIds.has(e.id)) errors.push(`${at}: duplicate id`); seenIds.add(e.id);
+    if (typeof e.slug !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.slug) || e.slug.length > 120) errors.push(`${at}: slug is lowercase letters, numbers and dashes`);
+    if (seenSlugs.has(e.slug)) errors.push(`${at}: another event has the same slug`); seenSlugs.add(e.slug);
+    const host = /^([pc]):([a-z0-9-]+)$/.exec(e.host || '');
+    if (!host || !(host[1] === 'p' ? programs : summerCamps).some(x => x.id === host[2])) errors.push(`${at}: host "${e.host}" isn't a listing on the site`);
+    for (const k of ['title', 'ages', 'price', 'note', 'link']) if (typeof e[k] !== 'string' || e[k].length > EVENT_MAX[k] || /[\r\n]/.test(e[k])) errors.push(`${at}: ${k} is one line of up to ${EVENT_MAX[k]} characters`);
+    if (!String(e.title).trim()) errors.push(`${at}: needs a title`);
+    if (!EVENT_KIND[e.kind]) errors.push(`${at}: kind must be one of ${EVENT_KINDS.map(k => k[0]).join(', ')}`);
+    if (!Array.isArray(e.topics) || !e.topics.length || e.topics.length > 2 || e.topics.some(t => !TYPE[t])) errors.push(`${at}: topics are one or two of ${TYPES.map(t => t.id).join(', ')}`);
+    if (!iso(e.date)) errors.push(`${at}: date must be YYYY-MM-DD`);
+    if (!iso(e.posted)) errors.push(`${at}: posted must be YYYY-MM-DD, the day it went on the site`);
+    if (!hm.test(e.start || '')) errors.push(`${at}: start must be a time like "16:00"`);
+    if (e.end !== '' && (!hm.test(e.end || '') || e.end <= e.start)) errors.push(`${at}: end must be a time after the start, or empty`);
+    const pl = e.place && typeof e.place === 'object' && !Array.isArray(e.place) ? e.place : {}, keys = Object.keys(pl).sort().join(',');
+    if (!(keys === 'online' && pl.online === true) && !(keys === 'onSignup' && pl.onSignup === true)) {
+      if ((!pl.name && !pl.address) || Object.keys(pl).some(k => !['name', 'address', 'll'].includes(k)) || ['name', 'address'].some(k => pl[k] !== undefined && (typeof pl[k] !== 'string' || !pl[k].trim() || pl[k].length > (k === 'name' ? EVENT_MAX.place : EVENT_MAX.address)))) errors.push(`${at}: place needs a name, an address, or both; or { "online": true }; or { "onSignup": true }`);
+      if (pl.ll !== undefined && (!Array.isArray(pl.ll) || pl.ll.length !== 2 || pl.ll.some(x => typeof x !== 'number') || Math.abs(pl.ll[0] - 40) > 1 || Math.abs(pl.ll[1] + 75.2) > 1.2)) errors.push(`${at}: place.ll is a latitude and longitude near Philadelphia`);
+    }
+    if (!['free', 'paid'].includes(e.cost)) errors.push(`${at}: cost must be "free" or "paid"`);
+    if (!['none', 'required'].includes(e.signup)) errors.push(`${at}: signup must be "none" or "required"`);
+    if (e.link !== '' && !isUrl(e.link)) errors.push(`${at}: link must be an https URL, or empty`);
+    if (!['form', 'page', 'sheet'].includes(e.from)) errors.push(`${at}: from must be form, page or sheet`);
+    if (!['live', 'cancelled', 'paused'].includes(e.status)) errors.push(`${at}: status must be live, cancelled or paused`);
+    if (!Number.isInteger(e.rev) || e.rev < 1) errors.push(`${at}: rev is a whole number, 1 or more`);
+  });
+}
 if (errors.length) {
   console.error('Data problems found. Nothing was built.\n- ' + errors.join('\n- '));
   process.exit(1);
@@ -847,7 +901,7 @@ function layout({ title, description, pathName, depth, current, hero, body, scri
   // the Kids' Playground button's little bulb, drawn like the bulbs on Kids' Playground
   const navHref = to => { const p = to.split(/[#?]/)[0]; return link(p, depth) + to.slice(p.length); };   // a link may carry ?kind= or #part
   const menus = [
-    ['Programs', 'all-programs/', [['all-programs/', 'All Programs'], ['programs/', 'After School'], ...(programs.some(p => p.weekend) ? [['weekends/', 'Weekend Activities']] : []), ...(daysOff ? [[dayCampsPath, 'Day Camps']] : []), ...(summerCamps.length ? [['summer-camps/', 'Summer Camps']] : []), ...(SIGNUP_DATES ? [[datesPath, 'Sign-up Dates']] : [])]],
+    ['Programs', 'all-programs/', [['all-programs/', 'All Programs'], ['programs/', 'After School'], ...(programs.some(p => p.weekend) ? [['weekends/', 'Weekend Activities']] : []), ...(daysOff ? [[dayCampsPath, 'Day Camps']] : []), ...(summerCamps.length ? [['summer-camps/', 'Summer Camps']] : []), ...(SIGNUP_DATES ? [[datesPath, 'Sign-up Dates']] : []), ...(BULLETIN_LISTED ? [[bulletinPath, 'Events']] : [])]],
     ['Schedule Builder', 'schedules/', [['schedules/', 'Build a Schedule'], ['board/', 'After School'], ...(daysOff ? [[offPath, 'Days Off']] : []), ...(summerCamps.length ? [['summer-schedule/', 'Summer']] : []), ...(GROUPS && daysOff ? [['calendar/', 'My Calendar']] : [])]],
   ];
   // Account Features: a page for each thing an account does, for someone signed out (signed in, the Parent Portal and
@@ -933,6 +987,7 @@ ${body}
         ${summerCamps.length ? `<li><a href="${link('summer-camps/', depth)}">${T(`Summer Camps`)}</a></li>` : ''}
         ${SPONSORED && !quiet ? `<li><a href="${link(sponsoredPath, depth)}">${T(`Sponsored`)}</a></li>` : ''}
         ${SIGNUP_DATES ? `<li><a href="${link(datesPath, depth)}">${T(`Sign-up Dates`)}</a></li>` : ''}
+        ${BULLETIN_LISTED ? `<li><a href="${link(bulletinPath, depth)}">${T(`Events`)}</a></li>` : ''}
         <li><a href="${link('schools/', depth)}">${T(`By School`)}</a></li>
         <li><a href="${link('neighborhoods/', depth)}">${T(`By Neighborhood`)}</a></li>
         <li><a href="${link('types/', depth)}">${T(`By Type`)}</a></li>
@@ -1063,6 +1118,9 @@ const gcalUrl = (p, d) => 'https://calendar.google.com/calendar/render?action=TE
   + '&text=' + encodeURIComponent(calTitle(p, d))
   + '&dates=' + ymd(d.date) + '/' + ymd(nextDay(d.date))
   + '&details=' + encodeURIComponent(calDetails(p));
+// A calendar file's own way of writing text, and one entry as a whole file, its long lines folded.
+const icsText = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const icsLines = entry => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + cfg.siteName + '//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', ...entry, 'END:VEVENT', 'END:VCALENDAR'].map(line => line.match(/.{1,60}/gu).join('\r\n ')).join('\r\n') + '\r\n';
 function icsFile(p, d) {
   const text = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
   const fold = line => line.match(/.{1,60}/gu).join('\r\n ');
@@ -1307,7 +1365,7 @@ const clubDays = c => { const d = c.days, i = d.map(x => WEEK.indexOf(x)); const
 const clubBrief = c => { const bits = [clubGrades(c).replace(/^G/, 'g').replace(/^A/, 'a').replace(/^K/, 'k'), c.days ? clubDays(c) : ''].filter(Boolean); return c.name + (bits.length ? ` (${bits.join(', ')})` : ''); };
 const clubsByType = p => Object.fromEntries(TYPES.map(t => [t.id, { label: t.label, clubs: clubsOfType(p, t.id).map(c => c.name) }]).filter(([, v]) => v.clubs.length));
 const citywide = programs.filter(p => !schoolRun(p) && !campOnly(p));
-const itemAttrs = (p, extra = [], school = null) => `data-item data-kinds="${p._kind || 'after'}" data-grades="${p._grades === null ? '*' : p._grades.join(' ')}" data-ages="${p._ages === undefined ? (gradesToAges(p._grades) || ['*']).join(' ') : p._ages === null ? '*' : p._ages.join(' ')}" data-types="${p.types.join(' ')}" data-hoods="${programHoods(p).map(hoodSlug).join(' ')}" data-cost="${costKinds(p, school).join(' ')}" data-days="${p.days ? p.days.join(' ') : '*'}" data-schools="${schools.filter(x => p.schools[x.id]).map(x => x.id).join(' ')}"${placesOf(p, school).length ? ` data-ll="${placesOf(p, school).map(x => x.join(',')).join(';')}"` : ''} data-search="${esc(haystack(p, extra))}"`;
+const itemAttrs = (p, extra = [], school = null) => `data-item data-kinds="${p._kind || 'after'}" data-grades="${p._grades === null ? '*' : p._grades.join(' ')}" data-ages="${p._ages === undefined ? (gradesToAges(p._grades) || ['*']).join(' ') : p._ages === null ? '*' : p._ages.join(' ')}" data-types="${p.types.join(' ')}" data-hoods="${programHoods(p).map(hoodSlug).join(' ')}" data-cost="${costKinds(p, school).join(' ')}" data-days="${p.days ? p.days.join(' ') : '*'}" data-schools="${schools.filter(x => p.schools[x.id]).map(x => x.id).join(' ')}"${(p._ll || placesOf(p, school)).length ? ` data-ll="${(p._ll || placesOf(p, school)).map(x => x.join(',')).join(';')}"` : ''} data-search="${esc(haystack(p, extra))}"`;
 const typeTags = (p, school = null) => p.types.map(t => `<span class="tag" style="--tc:${TYPE[t].color}">${esc(TYPE[t].label)}</span>`).join('')
   + (!costKinds(p, school).includes('free') ? '' : `<span class="tag free">${school ? (costKinds(p, school).includes('paid') ? 'Free option' : 'Free') : freeOnlyFor(p).length ? `Free for ${esc(listNames(freeOnlyFor(p)))}` : p.price === 'both' ? 'Free option' : 'Free'}</span>`);
 // A row's facts, as small labeled cards beside the name and the line, so the name is what the eye lands on.
@@ -1420,12 +1478,12 @@ function focusCard(mode, depth, noun = 'camps') {
     ${focusOn(T(`Showing what’s in`), T(`Everywhere`))}
   </div>`;
   if (mode === 'near') return `<div class="focus" data-focus="near"${placeData()} hidden>
-    <div class="focus-ask">${head(T(`Start from home`), T(`Type your ZIP code or neighborhood, and the {things} closest to you come first. The rest stay on the list, further down. What you type stays on this device.`, { things: noun }))}
+    <div class="focus-ask">${head(T(`Start from home`), noun === 'events' ? T(`Type your ZIP code or neighborhood to see how far away each one is. The days stay in order, and each day’s events go closest first. What you type stays on this device.`) : T(`Type your ZIP code or neighborhood, and the {things} closest to you come first. The rest stay on the list, further down. What you type stays on this device.`, { things: noun }))}
       <form class="focus-row" novalidate><label class="vh" for="focus-zip">ZIP code or neighborhood</label>${placeInput('focus-zip', 'focus-zip')}<button type="submit" class="btn primary">${T(`Closest first`)}</button></form>
       <p class="focus-alt"><button type="button" class="clear focus-me">${T(`Use where I am`)}</button><button type="button" class="clear focus-school" hidden></button></p>
       <p class="hint focus-say" aria-live="polite"></p>
     </div>
-    ${focusOn(T(`Closest first, from`), T(`Back to A to Z`))}
+    ${noun === 'events' ? focusOn(T(`Closest first each day, from`), T(`Take that off`)) : focusOn(T(`Closest first, from`), T(`Back to A to Z`))}
   </div>`;
   return '';
 }
@@ -1521,6 +1579,7 @@ function card(p, school) {
   ${gradeStrip(p)}
   <dl>${rows}</dl>
   ${flag ? `<p class="flag">${esc(flag)}</p>` : ''}
+  ${eventLine(p, 1)}
   <div class="actions">${regUrl ? `<a class="btn primary" data-track="register" href="${esc(regUrl)}" target="_blank" rel="noopener">${esc(r.label || 'Register')}</a>` : ''}<a class="btn" data-track="website" href="${esc(outUrl(p.website, { type: 'website', school, program: p }))}" target="_blank" rel="noopener">Website</a><button type="button" class="btn needs-js" data-board-toggle data-clarity-mask="true" aria-expanded="false">Add to roster</button>
     <div class="days" data-clarity-mask="true" hidden><span class="kid-row" hidden></span><span class="which" role="group" aria-label="Current or upcoming roster"><button type="button" class="wb" data-board="next" aria-pressed="true">Upcoming session</button><button type="button" class="wb" data-board="now" aria-pressed="false">Current session</button></span><span class="hint">Which days?</span>${BOARD_DAYS.map(([k, n]) => `<button type="button" class="day${p.days && !p.days.includes(k) ? ' off" title="Not listed for ' + DAY_NAME[k] + 's' : ''}" data-day="${k}" aria-pressed="false">${n}</button>`).join('')}${p.offers?.length ? `<span class="cls-row"><span class="hint">Which class? Optional.</span>${p.offers.map(o => `<button type="button" class="cl" data-class="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</span>` : ''}<a href="${link('board/', 1)}">See the roster</a></div></div>
   ${l.relation === 'nearby' ? askSlot(p, 1, school) : ''}
@@ -2046,6 +2105,7 @@ ${p.clubs.map(c => `      <article class="club">
   <section class="section follow-first" id="follow">
     ${ALERTS && GROUPS ? followBox(D, { key: 'p:' + p.id, name: fullName(p), place: 'program', fav: true, cls: 'wide', kinds, camp: tied ? 'c:' + tied.id : '', title: T(`Follow it, or save it for later`), lede: T(`One email when {program} posts a sign-up date, a deadline or a day-off camp.`, { program: fullName(p) }), hint: T(`An email the morning after it posts a date here, then reminders the day before and at about 8 on the morning sign-ups open.`) }) : alertsBox(D, { program: p, place: 'program', title: T(`Tell me when sign-ups open`), lede: T(`One email when {program} posts a sign-up date, a deadline or a day-off camp. Just this program. For every program at your school, sign up on your school’s page.`, { program: fullName(p) }) })}
   </section>
+  ${eventsSection(['p:' + p.id, ...(tied ? ['c:' + tied.id] : [])], D)}
   ${afterSection}
   ${clubsHtml}
   ${weekendSection}
@@ -2749,7 +2809,7 @@ function neighborhoodPage(h) {
 ${h.schools.map(s => schoolRow(s, D)).join('\n')}
   </div>` : `<p class="ask">${T(`No school in {name} is on the site yet.`, { name: h.name })} <a href="${link('schools/request/', D)}">${T(`Ask for yours.`)}</a></p>`}
 </section>
-${total > 3 ? filterBar({ list: shapedAll(byKind), depth: D, show: { hood: false, q: false, age: true } }).replace('data-filters', 'data-filters data-noun="listing" data-nouns="listings"') : ''}
+${hoodEvents(h, D)}${total > 3 ? filterBar({ list: shapedAll(byKind), depth: D, show: { hood: false, q: false, age: true } }).replace('data-filters', 'data-filters data-noun="listing" data-nouns="listings"') : ''}
 ${noMatch(D)}
 ${kindSections({ after: based, weekend: wkHere, off: offHere, summer: sumHere }, D, { lead: {
     after: T(`Based in {name}. Each one shows the schools it serves; open it for hours, cost and how to register.`, { name: h.name }),
@@ -3051,7 +3111,9 @@ function supportPage() {
   const give = cfg.supportUrl
     ? `<p class="actions"><a class="btn primary big" data-track="support" href="${esc(cfg.supportUrl)}" target="_blank" rel="noopener">${esc(cfg.supportLabel || 'Chip in')}</a>${cfg.supportMonthlyUrl ? `<a class="btn big" data-track="support" data-support="monthly" href="${esc(cfg.supportMonthlyUrl)}" target="_blank" rel="noopener">${esc(cfg.supportMonthlyLabel || 'Chip in monthly')}</a>` : ''}</p>
   <p class="hint">${T(`Any amount. It opens a Stripe checkout page, which takes cards, Apple Pay and Google Pay, and sends you a receipt.`)}</p>`
-    : `<div class="panel"><h3>${T(`The link for chipping in is being set up`)}</h3><p>${T(`Check back soon.`)}</p></div>`;
+    : STAGING   // a staging copy with no sandbox link for chipping in (site.config.staging.json; docs/staging.md)
+      ? `<div class="panel staging-nopay"><h3>Payments can’t be tried on staging</h3><p>Chipping in needs a Payment Link from Stripe’s sandbox in site.config.staging.json, and there isn’t one yet. On the live site this is where the buttons are.</p></div>`
+      : `<div class="panel"><h3>${T(`The link for chipping in is being set up`)}</h3><p>${T(`Check back soon.`)}</p></div>`;
   const hero = `    <h1>${T(`Help the site keep going`)}</h1>
     <p class="lede">${T(`{site} is free for families, and it will stay that way. It isn’t free to run. If it saved you an evening of open tabs, you can chip in toward what it costs to keep it going and growing.`, { site: cfg.siteName })}</p>`;
   const body = `<div class="prose">
@@ -4172,6 +4234,217 @@ const testListings = (fs.existsSync(path.join(ROOT, 'data/test-listings.json')) 
   for (const [sid, l] of Object.entries(p.schools || {})) if (!schools.some(s => s.id === sid) || !['onsite', 'pickup', 'nearby'].includes(l?.relation)) stop(`schools: "${sid}" must be a school on the site, with a relation of onsite, pickup or nearby`);
   return { ...p, hidden: true, schools: p.schools || {}, _grades: expandGrades(p.grades), _cls: {} };   // a school here only shapes the test page: the school's own page never lists it
 });
+// ---------- events from listings: the pages (step B1; docs/events.md) ----------
+// On while the "events" switch is. An event belongs to one claimed listing (its host). Each gets a page of its own at
+// /bulletin/<slug>/, a row on the bulletin at /bulletin/, an "Events" section on its listing's page, a line on its
+// program's card, and a calendar file. Its page is built until its day has passed; then the address goes to the listing
+// for good (.htaccess). One that is paused has no page, and its address goes to the listing for now.
+const EVENTS = !!GROUPS && cfg.groups.events === true;
+const EVENT_RULES = (() => {
+  const d = { free: 1, max: 10, graceDays: 14, remindDays: 3, nearMiles: 1, daysAhead: 120, bulletinMin: 10 }, r = (cfg.groups && cfg.groups.eventsRules) || {};
+  for (const [k, v] of Object.entries(r)) if (k !== 'about' && (!(k in d) || !Number.isInteger(v) || v < 1)) { console.error(`\nsite.config.json: groups.eventsRules.${k} must be one of ${Object.keys(d).join(', ')}, as a whole number of 1 or more\n`); process.exit(1); }
+  return Object.fromEntries(Object.keys(d).map(k => [k, Number.isInteger(r[k]) ? r[k] : d[k]]));
+})();
+const bulletinPath = 'bulletin/';
+const eventPath = e => `${bulletinPath}${e.slug}/`;
+// Who hosts an event: the listing's name, its page, its website, its own street addresses with their places, its types
+// and its neighborhoods. A program, a camp (its program's page when it is tied to one), or a hidden test listing.
+function eventHost(key) {
+  const id = String(key).slice(2), p = key[0] === 'p' ? programs.find(x => x.id === id) || testListings.find(x => x.id === id) : null, c = key[0] === 'c' ? summerCamps.find(x => x.id === id) : null;
+  const x = p || c; if (!x) return null;
+  return { key, name: p ? fullName(p) : c.name, camp: !!c, rec: x, to: depth => p ? link(programPath(p), depth) : campLink(c, depth), path: p ? programPath(p) : c.program ? programPath(programs.find(y => y.id === c.program)) : campPath(c),
+    website: x.website, types: x.types || [], hoods: p ? programHoods(p) : c.neighborhoods || [],
+    at: streetAddresses(x.address || '').map(a => { const ll = GEO[addressKey(a)]; return ll ? [a, ...ll] : [a]; }) };
+}
+// On a staging copy, three made-up events at the hidden test listings, so the pages can be looked at there before any
+// program has posted one. Nowhere else.
+const stagingEvents = () => {
+  if (!STAGING || !EVENTS || !testListings.length) return [];
+  const at = (n, list = [0, 1, 2, 3, 4, 5, 6]) => { let d = isoAdd(TODAY, n); while (!list.includes(weekday(d))) d = isoAdd(d, 1); return d; };
+  const one = testListings[0], two = testListings[1] || one, base = { topics: ['music'], end: '', ages: 'All ages', cost: 'free', price: '', signup: 'none', link: '', note: '', from: 'form', status: 'live', posted: TODAY, rev: 1 };
+  return [
+    { ...base, id: 'b0000000001', slug: 'staging-example-open-house-0001', host: 'p:' + one.id, title: 'Example: an open house', kind: 'open-house', topics: ['art'], date: at(5, [6]), start: '10:00', end: '12:00', place: { address: '1901 S 9th St', ll: GEO['1901 s 9th st'] || [39.92545, -75.15956] }, note: 'Made up, for trying out the pages. Look around the studio and meet the teachers.' },
+    { ...base, id: 'b0000000002', slug: 'staging-example-parents-night-out-0002', host: 'p:' + one.id, title: 'Example: a parents’ night out', kind: 'night-out', topics: ['games'], date: at(9, [5]), start: '17:00', end: '21:00', place: { name: 'The gym at the test listing' }, ages: 'Ages 4 and up', cost: 'paid', price: '$50 a child', signup: 'required', note: 'Made up. Drop the kids off and have an evening.' },
+    { ...base, id: 'b0000000003', slug: 'staging-example-singalong-0003', host: 'p:' + two.id, title: 'Example: a singalong on Zoom', kind: 'family', date: at(12, [0]), start: '16:00', place: { online: true }, ages: 'Ages 2 to 8', status: 'cancelled', rev: 2, note: 'Made up, and cancelled, to show how that looks.' },
+  ];
+};
+const eventOrder = (a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start) || a.title.localeCompare(b.title);
+// What has a page now: today's and later ones, live or cancelled, whose listing is still here.
+const shownEvents = !EVENTS ? [] : [...allEvents, ...stagingEvents()].filter(e => e.status !== 'paused' && e.date >= TODAY && eventHost(e.host)).sort(eventOrder);
+const upcomingEvents = shownEvents.filter(e => e.status === 'live');
+const eventsOf = (...keys) => shownEvents.filter(e => keys.includes(e.host));
+const BULLETIN_LISTED = upcomingEvents.length >= EVENT_RULES.bulletinMin;   // until then it is built and unlisted
+
+// "4 pm", "9:30 am", "noon"; "4 to 5:30 pm"; the day, short and long. The site's own words for an event's time are the
+// same in src/server/events.php (ev_time), which says them when a manager changes one.
+const evClock = (hm, ap = true) => { if (!hm) return ''; if (hm === '12:00') return 'noon'; const h = +hm.slice(0, 2), m = hm.slice(3); return `${h % 12 === 0 ? 12 : h % 12}${m === '00' ? '' : ':' + m}${ap ? (h >= 12 ? ' pm' : ' am') : ''}`; };
+const evTime = e => !e.end ? evClock(e.start) : `${evClock(e.start, (+e.start.slice(0, 2) >= 12) !== (+e.end.slice(0, 2) >= 12) || e.end === '12:00')} to ${evClock(e.end)}`;
+const evDay = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const evWhen = e => `${evDay(e.date)}, ${evTime(e)}`;
+const evWhere = e => e.place.online ? 'Online' : e.place.onSignup ? 'The address is sent when you sign up' : [e.place.name, e.place.address].filter(Boolean).join(', ');
+const evPrice = e => e.cost === 'free' ? 'Free' : e.price || 'There is a charge';
+// The facts a manager can change with no new words, as one short sum (ev_facts_sum in src/server/events.php writes the
+// same lines): the API compares it with what the manager has set since the pages were built.
+const evFactsSum = e => createHash('sha256').update([e.date, e.start, e.end, e.place.name || '', e.place.address || '', e.place.online ? '1' : '', e.place.onSignup ? '1' : '', e.cost, e.price, e.status].join('\n')).digest('hex').slice(0, 16);
+// The ages an event's own words name ("Ages 4 to 8", "6 and up", "Grades K to 5"), for the age filter; null when they
+// name none ("All ages"), which every age matches.
+const evAges = t => {
+  const s = String(t).toLowerCase(), g = /grades?\s+(pre-?k|k|\d)\s*(?:to|-|–|through)\s*(\d|8)/.exec(s);
+  if (g) { const at = x => /pre/.test(x) ? 4 : x === 'k' ? 5 : +x + 5; return agesBetween(at(g[1]), at(g[2]) + 1); }
+  let m = /(\d+)\s*(?:to|-|–|through)\s*(\d+)/.exec(s); if (m) return agesBetween(+m[1], +m[2]);
+  m = /(\d+)\s*(?:and up|and older|\+|or older)/.exec(s); if (m) return agesBetween(+m[1], AGE_TOP);
+  m = /(?:up to|under)\s*(?:age\s*)?(\d+)/.exec(s); return m ? agesBetween(3, +m[1]) : null;
+};
+// When it starts and ends as moments: Philadelphia's clock on that day, so a calendar anywhere shows the right time. A
+// program that gave no end gets an hour in the calendar entry, and the entry says so.
+const evOffset = (iso, hm) => { const at = new Date(`${iso}T${hm}:00Z`), p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'longOffset' }).formatToParts(at).map(x => [x.type, x.value])); return (p.timeZoneName || 'GMT-05:00').replace('GMT', '') || '-05:00'; };
+const evIso = (iso, hm) => `${iso}T${hm}:00${evOffset(iso, hm)}`;
+const evUtc = (iso, hm, plus = 0) => new Date(Date.parse(evIso(iso, hm)) + plus * 6e4).toISOString().replace(/[-:]|\.\d+/g, '');
+const evEndUtc = e => e.end ? evUtc(e.date, e.end) : evUtc(e.date, e.start, 60);
+const evDetails = e => [`${EVENT_KIND[e.kind]} from ${eventHost(e.host).name}. ${e.ages}. ${evPrice(e)}${e.signup === 'required' ? '. Sign-up needed' : ''}.`, e.note, e.end ? '' : 'The program gave no end time.', `${cfg.siteUrl}/${eventPath(e)}`].filter(Boolean).join('\n\n');
+const eventGcal = e => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.title) + '&dates=' + evUtc(e.date, e.start) + '/' + evEndUtc(e) + '&details=' + encodeURIComponent(evDetails(e)) + (evWhere(e) && !e.place.onSignup ? '&location=' + encodeURIComponent(evWhere(e)) : '');
+const eventIcsPath = e => `cal/event-${e.id}.ics`;
+function eventIcs(e) {
+  return icsLines([
+    'UID:' + e.id + '@' + (cfg.calendarIdHost || cfg.siteUrl.replace(/^https?:\/\//, '')),   // the event's own id, so a newer copy updates the old one
+    'SEQUENCE:' + e.rev, 'DTSTAMP:' + ymd(TODAY) + 'T120000Z',
+    'DTSTART:' + evUtc(e.date, e.start), 'DTEND:' + evEndUtc(e),
+    'SUMMARY:' + icsText((e.status === 'cancelled' ? 'Cancelled: ' : '') + e.title), 'DESCRIPTION:' + icsText(evDetails(e)),
+    ...(evWhere(e) ? ['LOCATION:' + icsText(evWhere(e))] : []), 'URL:' + `${cfg.siteUrl}/${eventPath(e)}`, 'STATUS:' + (e.status === 'cancelled' ? 'CANCELLED' : 'CONFIRMED'),
+    ...(e.status === 'cancelled' ? [] : ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(e.title), 'TRIGGER:-P1D', 'END:VALARM']),
+  ]);
+}
+// What an event's row carries for the script: its id (a change its manager made since is marked from the public "claimed"
+// request), and the API to ask.
+const evData = (e, depth) => `data-event="${esc(e.id)}" data-edate="${e.date}"${GROUPS && !PREVIEW ? ` data-api="${link('groups/api.php', depth)}"` : ''}`;
+const evGone = e => `<span class="pill ev-gone"${e.status === 'cancelled' ? '' : ' hidden'} data-ev-gone>${T(`Cancelled`)}</span>`;
+// One event as a row: the whole row is the link to its page.
+function eventRow(e, depth, { host = true, filters = false } = {}) {
+  const h = eventHost(e.host);
+  const tags = e.topics.map(t => `<span class="tag" style="--tc:${TYPE[t].color}">${esc(TYPE[t].label)}</span>`).join('');
+  const shaped = eventShape(e);
+  return `<a class="prow row-event${e.status === 'cancelled' ? ' ev-off' : ''}" id="${esc(e.id)}" href="${link(eventPath(e), depth)}" ${evData(e, depth)}${filters ? ` ${itemAttrs(shaped, [h.name, EVENT_KIND[e.kind], ...h.hoods])} data-ekind="${e.kind}"` : ''}>
+  <span class="prow-main"><h3>${esc(e.title)} ${evGone(e)}</h3><span class="what">${[host ? `${T(`From {program}`, { program: h.name })}. ` : '', esc(e.note)].join('')}</span></span>
+  <span class="prow-side">${mini('When', `<span data-ev-when>${esc(`${dayDate(e.date)}, ${evTime(e)}`)}</span>`)}${mini('What', `<span class="tag ev-kind">${esc(EVENT_KIND[e.kind])}</span>${tags}`)}${mini('Where', `<span data-ev-where>${esc(evWhere(e))}</span>`)}${mini('Ages', esc(e.ages))}${mini('Cost', `<span data-ev-price>${esc(evPrice(e))}</span>`)}</span>
+</a>`;
+}
+// What the filter bar sees for an event: its topics, the ages its words name, free or not, and its place on the map.
+const eventShape = e => ({ _kind: 'event', _grades: null, _ages: evAges(e.ages), _ll: e.place.ll ? [e.place.ll] : [], types: e.topics, neighborhoods: [], schools: {}, price: e.cost, cost: e.price, name: e.title, what: e.note, days: ['none'] });
+
+// The "Events" section on a listing's page, and the next event as one line on a program's card.
+const eventsSection = (keys, depth) => { const list = eventsOf(...keys); return !list.length ? '' : `<section class="section" id="events" data-jump-to="Events">
+    <h2>${T(`Events`)}</h2>
+    <p>${T(`One-off things it has coming up, open to families who aren’t enrolled. The program posts these itself.`)}</p>
+    <div class="schools ev-rows">
+${list.map(e => eventRow(e, depth, { host: false })).join('\n')}
+    </div>
+    <p><a href="${link(bulletinPath, depth)}">${T(`Events from every program`)}</a></p>
+  </section>`; };
+const eventLine = (p, depth) => { const e = upcomingEvents.find(x => x.host === 'p:' + p.id); return !e ? '' : `<p class="ev-line" ${evData(e, depth)}><b>${T(`Event`)}</b> <a href="${link(eventPath(e), depth)}">${esc(e.title)}</a>, <span data-ev-when>${esc(`${dayDate(e.date)}, ${evTime(e)}`)}</span> ${evGone(e)}</p>`; };
+// On a neighborhood's page: the next events within nearMiles of its middle, and the bulletin with the closest to it first.
+function hoodEvents(h, depth) {
+  const mid = NEAR_HOODS.find(x => x[0] === h.id || x[1] === h.name);
+  const near = !mid ? [] : upcomingEvents.filter(e => e.place.ll && milesApart([mid[2], mid[3]], e.place.ll) <= EVENT_RULES.nearMiles);
+  return !near.length ? '' : `<section class="section" id="events" data-jump-to="Events">
+  <h2>${T(`Events in and near {name}`, { name: h.name })}</h2>
+  <div class="schools ev-rows">
+${near.slice(0, 3).map(e => eventRow(e, depth)).join('\n')}
+  </div>
+  <p><a class="btn" href="${link(bulletinPath, depth)}?near=${esc(mid[0])}">${T(`Every event, with how far it is from {name}`, { name: h.name })}</a></p>
+</section>
+`;
+}
+
+// One event's page.
+function eventPage(e) {
+  const D = 2, h = eventHost(e.host), off = e.status === 'cancelled', url = `${cfg.siteUrl}/${eventPath(e)}`;
+  const goTo = e.link || h.website, out = outUrl(goTo, { type: 'event', program: { id: h.rec.id, noUtm: h.rec.noUtm } });
+  const atHost = e.place.address && h.at.some(a => addressKey(a[0]) === addressKey(e.place.address));
+  const where = e.place.online ? T(`Online. The program’s own page has how to join.`) : e.place.onSignup ? T(`The address is sent when you sign up.`) : `<span data-ev-where>${esc(evWhere(e))}</span>${atHost ? ` <span class="hint">${T(`At {program}`, { program: h.name })}</span>` : ''}`;
+  const hero = `    <p class="where"><a href="${link(bulletinPath, D)}">${T(`Events from kids’ programs`)}</a></p>
+    <h1>${esc(e.title)}</h1>
+    <p class="lede">${esc(EVENT_KIND[e.kind])}, ${T(`from {program}`, { program: h.name })}</p>
+    <div class="facts"><span data-ev-when>${esc(evWhen(e))}</span></div>`;
+  const snapshot = spotlight(T(`The event`), [
+    spotItem('checked', 'When', `<span data-ev-when>${esc(evWhen(e))}</span>`),
+    spotItem('where', 'Where', where),
+    spotItem('grades', 'Who it’s for', esc(e.ages)),
+    spotItem('spots', 'Cost', `<span data-ev-price>${esc(evPrice(e))}</span>`),
+    spotItem('listing', 'Sign-up', e.signup === 'required' ? T(`Needed. Sign up on the program’s own page.`) : T(`Not needed. Just come.`)),
+    spotItem('type', 'About', e.topics.map(t => esc(TYPE[t].label)).join(', ')),
+  ]);
+  const others = eventsOf(e.host).filter(x => x.id !== e.id && x.status === 'live');
+  const body = `<div data-event-page="${esc(e.id)}" ${evData(e, D)} style="display:contents">
+  <p class="flag ev-flag"${off ? '' : ' hidden'} data-ev-gone><b>${T(`Cancelled.`)}</b> ${T(`The program has cancelled this event. Its listing has what else it runs.`)}</p>
+  <p class="flag ev-flag" data-ev-changed hidden><b>${T(`Changed.`)}</b> ${T(`The program changed the details below in the last few hours. If you saved it to a calendar, check it against this page.`)}</p>
+  <p class="flag ev-flag" data-ev-over hidden><b>${T(`This event is over.`)}</b> ${T(`The program’s listing has what else it runs.`)}</p>
+  ${snapshot}
+  <section class="section">
+    ${e.note ? `<p class="ev-note">${esc(e.note)}</p>` : ''}
+    <div class="actions">${off ? '' : `<span class="ev-cal" data-ev-live>${PREVIEW ? '' : `<a class="btn primary" href="${link(eventIcsPath(e), D)}" data-event-file="file">${T(`Add to my calendar`)}</a>`}<a class="btn" href="${esc(eventGcal(e))}" target="_blank" rel="noopener" data-event-file="google">${T(`Google Calendar`)}</a></span>`}<a class="btn" href="${h.to(D)}">${T(`See {program}’s listing`, { program: h.name })}</a><a class="btn" href="${esc(out)}" target="_blank" rel="noopener" data-event-signup>${e.signup === 'required' && !off ? T(`Sign up on the program’s page`) : T(`The program’s own page`)}</a></div>
+    <p class="hint">${T(`Posted by the program on {day}. The program runs this event, not this site, so check with it before you go.`, { day: longDate(e.posted) })}</p>
+    ${e.place.ll && !PREVIEW ? `<div class="ev-map" data-ev-map="${e.place.ll.join(',')}" data-name="${esc(e.place.name || e.title)}" data-leaflet="${link('assets/leaflet/', D)}"><button type="button" class="btn needs-js" aria-expanded="false">${T(`Show the map`)}</button><div class="mapbox" role="region" aria-label="Map of where it is" hidden></div><p class="hint" hidden>${T(`The map’s pictures come from OpenStreetMap.`)} <a href="${link('privacy/', D)}#map">${T(`What that means for your privacy.`)}</a></p></div>` : ''}
+  </section>
+  ${others.length ? `<section class="section" id="more">
+    <h2>${T(`More events from {program}`, { program: h.name })}</h2>
+    <div class="schools ev-rows">
+${others.map(x => eventRow(x, D, { host: false })).join('\n')}
+    </div>
+  </section>` : ''}
+  <section class="section"><p><a class="btn" href="${link(bulletinPath, D)}">${T(`Every event coming up`)}</a></p></section>
+</div>`;
+  const street = e.place.address ? { '@type': 'PostalAddress', streetAddress: streetAddresses(e.place.address)[0] ? streetAddresses(e.place.address)[0].split(',')[0] : e.place.address, ...(townOf(streetAddresses(e.place.address)[0] || '') ? { addressLocality: townOf(streetAddresses(e.place.address)[0]).split(',')[0], addressRegion: townOf(streetAddresses(e.place.address)[0]).split(', ')[1] } : { addressLocality: 'Philadelphia', addressRegion: 'PA' }), addressCountry: 'US' } : { '@type': 'PostalAddress', addressLocality: 'Philadelphia', addressRegion: 'PA', addressCountry: 'US' };
+  return layout({
+    title: firstFit(`${e.title}, ${shortDate(e.date)}: ${h.name}`, `${e.title}, ${shortDate(e.date)}`, e.title),
+    description: `${EVENT_KIND[e.kind]} from ${h.name}, ${evWhen(e)}${evWhere(e) ? `, ${evWhere(e).charAt(0).toLowerCase() === 't' && e.place.onSignup ? 'address sent on sign-up' : evWhere(e)}` : ''}. ${e.ages}. ${evPrice(e)}.${e.note ? ' ' + e.note : ''}`,
+    pathName: eventPath(e), depth: D, current: null, hero, body, showStreet: 'parked',
+    shareImage: { page: true, alt: `${cfg.siteName}: ${e.title}, ${evWhen(e)}` },
+    jsonLd: { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Event', '@id': url + '#event', name: e.title, url, startDate: evIso(e.date, e.start), ...(e.end ? { endDate: evIso(e.date, e.end) } : {}),
+        eventStatus: 'https://schema.org/' + (off ? 'EventCancelled' : 'EventScheduled'), eventAttendanceMode: 'https://schema.org/' + (e.place.online ? 'OnlineEventAttendanceMode' : 'OfflineEventAttendanceMode'),
+        location: e.place.online ? { '@type': 'VirtualLocation', url: goTo } : { '@type': 'Place', name: e.place.name || (atHost ? h.name : e.place.address || 'Address sent on sign-up'), address: street, ...(e.place.ll ? { geo: { '@type': 'GeoCoordinates', latitude: e.place.ll[0], longitude: e.place.ll[1] } } : {}) },
+        organizer: { '@type': 'Organization', name: h.name, url: h.website }, description: e.note || `${EVENT_KIND[e.kind]} from ${h.name}. ${e.ages}.`, typicalAgeRange: e.ages, image: [`${cfg.siteUrl}/${sharePagePath(eventPath(e))}`], isAccessibleForFree: e.cost === 'free',
+        ...(e.cost === 'free' ? { offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', url: goTo } } : /\$\s?(\d+(?:\.\d\d)?)/.test(e.price) ? { offers: { '@type': 'Offer', price: +/\$\s?(\d+(?:\.\d\d)?)/.exec(e.price)[1], priceCurrency: 'USD', url: goTo } } : {}) },
+      { '@type': 'BreadcrumbList', itemListElement: [[cfg.siteName, cfg.siteUrl + '/'], ['Events', `${cfg.siteUrl}/${bulletinPath}`], [e.title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+    ] },
+  });
+}
+
+// The bulletin: every event coming up, a month at a time and as a list, in date order. With a place given, the events of
+// one day go closest first; nothing else moves one, and nothing paid ever does.
+function bulletinPage() {
+  const D = 1, list = shownEvents, shaped = list.map(eventShape), days = [...new Set(list.map(e => e.date))];
+  const n = k => list.filter(e => e.kind === k).length;
+  const ebtn = (f, v, label, count) => `<button type="button" class="tbtn" id="${f}-${v}" data-f="${f}" data-v="${v}" data-label="${esc(label)}" aria-pressed="${v === 'ALL'}">${esc(label)}${count === null ? '' : ` (${count})`}</button>`;
+  const kinds = EVENT_KINDS.filter(([k]) => n(k));
+  const rows = (kinds.length > 1 ? `<div class="frow" id="by-ekind"><span class="flabel">Event</span><div class="rail" role="group" aria-label="Kind of event">${ebtn('ekind', 'ALL', 'Any event', null)}${kinds.map(([k, label]) => ebtn('ekind', k, label, n(k))).join('')}</div></div>` : '')
+    + `<div class="frow" id="by-when"><span class="flabel">When</span><div class="rail" role="group" aria-label="When">${ebtn('when', 'ALL', 'Any day', null)}${ebtn('when', 'weekend', 'This weekend', null)}</div></div>`;
+  const hero = `    <h1>${T(`Events from kids’ programs`)}</h1>
+    <p class="lede">${T(`Open houses, trial classes, shows, parents’ nights out and family events in Philadelphia, posted by the programs that run them.`)}</p>`;
+  const who = `<section class="section"><p class="flag ev-who">${T(`Programs post their own events here. Any program or camp that has claimed its listing can post one at a time, and a premium listing, which is paid, can have up to {max}. It isn’t every event in the city, and being here isn’t an endorsement.`, { max: EVENT_RULES.max })} <a href="${link('managers/', D)}">${T(`Run a program? Post yours.`)}</a></p></section>
+`;
+  const body = !list.length ? `${who}<section class="section"><p class="ask">${T(`Nothing is coming up yet. Events show up here as soon as a program posts one.`)}</p></section>`
+    : `${who}<section class="section ev-cal-box needs-js-block" id="ev-month" data-ev-month></section>
+${filterBar({ list: shaped, depth: D, show: { type: true, grade: false, age: true, hood: false, cost: true, day: false }, near: true, focus: 'near', focusNoun: 'events', rows, searchLabel: `Looking for a particular event?`, placeholder: 'A name or a program, or try music, show…' }).replace('data-filters', 'data-filters data-noschool data-keep-order data-noun="event" data-nouns="events"')}
+<p class="ask" id="no-match" data-nomatch data-edit-reveal="Shown when the filters find nothing:" hidden>${bulb(D, 'ask-bulb')}<span>${T(`No event coming up matches that. Try fewer filters, or look again in a few days.`)}</span></p>
+${days.map(d => `<section class="section ev-day" id="day-${d}" data-group data-ev-day="${d}">
+  <h2>${esc(evDay(d).replace(/, \d{4}$/, ''))} <span class="n-wrap">(<span class="n">${list.filter(e => e.date === d).length}</span>)</span></h2>
+  <div class="schools ev-rows">
+${list.filter(e => e.date === d).map(e => eventRow(e, D, { filters: true })).join('\n')}
+  </div>
+</section>`).join('\n')}`;
+  return layout({
+    title: 'Kids’ events in Philadelphia from local programs',
+    description: `Open houses, trial classes, shows, parents’ nights out and family events from Philadelphia’s after-school programs, classes and camps, by date, with how far each one is from you.`,
+    pathName: bulletinPath, depth: D, current: null, hero, body, showStreet: 'weekend', noindex: !BULLETIN_LISTED,
+    jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: upcomingEvents.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.title, url: `${cfg.siteUrl}/${eventPath(e)}` })) },
+  });
+}
+// What the API knows of the events on the pages (by id: its host, address, title, day, the facts' sum, and what a later
+// step matches a follow on), and of each listing that can post one: its own street addresses and its types.
+const builtEvents = () => Object.fromEntries(shownEvents.map(e => [e.id, { h: e.host, s: e.slug, t: e.title, k: e.kind, o: e.topics, d: e.date, b: e.start, e: e.end, f: evFactsSum(e), r: e.rev, ...(e.status === 'live' ? {} : { x: e.status }), ...(e.place.ll ? { ll: e.place.ll } : {}) }]));
+const EVENTS_CONF = () => !EVENTS ? { eventsOn: false } : { eventsOn: true, eventsRules: EVENT_RULES, events: builtEvents(), eventTypes: TYPES.map(t => [t.id, t.label]) };
+
 // What a program told us itself ("told" on the listing) is its word, not its site's, and it goes stale: after TOLD_DAYS
 // the morning job asks the listing's managers, once, whether it still holds. A later told entry covering the same
 // fields counts as the answer. "asks" on a listing are questions a check raised (the site says one thing, the program
@@ -4192,7 +4465,8 @@ const programTile = p => {
   const w = on.length === 1 && !up.length ? `At ${on[0]}` : up.length === 1 && !on.length ? `Picks up from ${up[0]}` : on.length + up.length > 1 ? `${on.length + up.length} schools` : '';
   return { n: fullName(p), a: p._grades ? `Grades ${gradeText(p)}` : '', w, h: programHoods(p)[0] || '', u: programPath(p) };
 };
-const claimListings = () => Object.fromEntries([
+const claimListings = () => { const l = claimListingsBare(); if (EVENTS) for (const k of Object.keys(l)) { const h = eventHost(k); if (h) l[k].ev = { at: h.at, ty: h.types }; } return l; };   // ev: what the Events tab starts from, its own addresses and its types (step B1)
+const claimListingsBare = () => Object.fromEntries([
   ...testListings.map(p => ['p:' + p.id, { n: p.name, d: p.claimDomain, m: 'match', h: 1, f: listingFields(p), x: moreFields(p), ...(p.price === 'free' ? { fr: 1 } : {}), ...(p.notPosted ? { np: p.notPosted } : {}) }]),
   ...programs.map(p => ['p:' + p.id, { n: fullName(p), d: baseDomain(p.website), m: claimMode(baseDomain(p.website), !!p.clubs), ...(p.price === 'free' ? { fr: 1 } : {}), ...(reviewsFor(p.id).length ? { r: reviewsFor(p.id).length } : {}), ...(upcomingDates(p).length ? { u: 1 } : {}), ...(asksFor(p).length ? { a: asksFor(p) } : {}), ...(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(p.email || '') ? { e: p.email } : {}), ...(p.notPosted ? { np: p.notPosted } : {}), f: listingFields(p), x: moreFields(p), t: programTile(p) }]),   // r:published reviews, u: a sign-up date still to come (for the emails to its managers), e: the address its website publishes (for a claim by code)
   // fr: free for families (premium at no charge, step P7); t: what the listing's tile on the Sponsored page shows
@@ -4785,7 +5059,7 @@ ${gets.map(([k, h, p], i) => `      <div class="pm-get"><span class="pm-get-ic" 
     ${plans(true)}
     <p class="hint" id="premium-terms">${T(`Premium renews each month or each year until you cancel. To cancel, email {email}: it stays on until the end of the time you’ve paid for, and that time isn’t refunded.`, { email: cfg.contactEmail || '' })}${cfg.termsLive === true ? ` <a href="${link('terms/', D)}#premium">${T(`The full terms for premium.`)}</a>` : ''}</p>
     <noscript><p class="ask">${T(`Signing up needs JavaScript turned on.`)}</p></noscript>
-    <div class="g-page" id="premium-signup" data-clarity-mask="true" data-month="${P.month}" data-year="${P.year}"${PM_PAY ? ` data-pay-month="${esc(PM_PAY.month)}" data-pay-year="${esc(PM_PAY.year)}"` : ''}></div>
+    <div class="g-page" id="premium-signup" data-clarity-mask="true" data-month="${P.month}" data-year="${P.year}"${PM_PAY ? ` data-pay-month="${esc(PM_PAY.month)}" data-pay-year="${esc(PM_PAY.year)}"` : STAGING ? ' data-nopay="staging"' : ''}></div>
   </section>
 </div>`;
   return layout({ title: 'Premium listings for programs and camps', description: `Add photos, your own words, offers and fuller numbers to your ${cfg.siteName} listing.`, pathName: 'premium/', depth: D, current: null, hero, body, noindex: !PM_LISTED, scripts: groupsScript(D) });
@@ -4866,7 +5140,11 @@ ${UPD ? `
   <?php if ($handled) { ?><h2>Handled in the last 90 days (<?php echo count($handled); ?>)</h2>
   <?php foreach ($handled as $x) { $eid = (int) $x['id']; $rd = isset($readings[$eid]) ? $readings[$eid] : null; echo cp_handled_html($x, $name($x['listing']), $day($x['decided']), $decide, $rd ? rb_state_line($x, $rd, isset($qitems['e' . $eid]) ? $qitems['e' . $eid] : null, 'team', $RB) : '', $rd); } ?><?php } ?>
 
-  <h2>Photos waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($photosNew); ?>)</h2>
+${EVENTS ? `  <h2 id="events">Events waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($eventsNew); ?>)</h2>
+  <?php if (!$eventsNew) { ?><p class="hint">None waiting. An event a manager posts is checked by the site, then read by the queue run. With the autopilot on, one that passes publishes by itself, and what either of them holds waits here and on Needs you.</p><?php } ?>
+  <?php foreach ($eventsNew as $x) echo ev_waiting_html($x, array('name' => $name($x['listing']), 'why' => ev_why($x, CONTENT_RULES, $AP_MODE), 'decide' => $decide, 'publish' => $push, 'ready' => $ready, 'csrf' => $csrf, 'action' => './', 'day' => $day($x['changed']))); ?>
+
+` : ''}  <h2>Photos waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($photosNew); ?>)</h2>
   <?php if (!$photosNew) { ?><p class="hint">None waiting. A photo shows on a listing only once it’s published: here, or by the autopilot when it’s on and a run has passed it.</p><?php } ?>
   <?php foreach ($photosNew as $x) { ?><div class="panel">
     <h3>${e('$name($x["listing"])')}<?php if (isset($x["kind"]) && $x["kind"] === 'logo') { ?> <span class="hint">Logo</span><?php } ?></h3>
@@ -4934,7 +5212,7 @@ ${GROUPS.premium !== 'off' ? `  <h2>Words, offer lines, pins and social links wa
       <div class="cl-cell cl-name"><span class="cl-k">Listing</span><b>${e('$name($c["listing"])')}</b></div>
       <?php if ($decide) { ?><div class="cl-cell cl-who"><span class="cl-k">Who</span>${e('$c["first"] . " " . $c["last"]')}<span class="hint cl-mail">${e('$c["email"]')}</span></div><?php } ?>
       <div class="cl-cell cl-since"><span class="cl-k">Claimed</span>${e('$day($c["created"])')}<?php if ($byHand) { ?><span class="hint">given by hand</span><?php } ?></div>${PREM_ON ? `
-      <div class="cl-cell cl-prem"><span class="cl-k">Premium</span><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><span class="hint">since ${e('$day($premium[$c["listing"]])')}<?php if (isset($paid[$c["listing"]])) { ?> · ${e('$paid[$c["listing"]]')}<?php } ?></span><?php if ($decide) { ?>${form('$c["id"]', act('premium_off', 'Turn off'))}<?php } ?><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><span class="hint">${e('$day($asks[(int) $c["id"]]["created"])')}</span><?php } elseif (!$decide) { ?>Not premium<?php } ?><?php if ($decide) { ?>${form('$c["id"]', act('premium_on', 'Make it premium'))}<?php } ?><?php } ?></div>` : ''}
+      <div class="cl-cell cl-prem"><span class="cl-k">Premium</span><?php if (in_array($c["listing"], $ALWAYS, true)) { ?><b>Premium</b><span class="hint">always: a test listing</span><?php } elseif (isset($premium[$c["listing"]])) { ?><b>Premium</b><span class="hint">since ${e('$day($premium[$c["listing"]])')}<?php if (isset($paid[$c["listing"]])) { ?> · ${e('$paid[$c["listing"]]')}<?php } ?></span><?php if ($decide) { ?>${EVENTS ? `<?php if (isset($via[$c["listing"]]) && $via[$c["listing"]] === 'free') { ?><span class="hint">Events: one at a time</span><?php } else { ?><span class="hint">Events: <?php echo !empty($premEvents[$c["listing"]]) ? 'up to ${EVENT_RULES.max}' : 'one at a time'; ?></span><?php if (!empty($premEvents[$c["listing"]])) { ?>${form('$c["id"]', act('events_off', 'Events: back to one'))}<?php } else { ?>${form('$c["id"]', act('events_on', `Events: up to ${EVENT_RULES.max}`))}<?php } ?><?php } ?>` : ''}${form('$c["id"]', act('premium_off', 'Turn off'))}<?php } ?><?php } else { ?><?php if (isset($asks[(int) $c["id"]])) { ?><b>Signed up: <?php echo $asks[(int) $c["id"]]["plan"] === 'year' ? 'yearly' : 'monthly'; ?></b><span class="hint">${e('$day($asks[(int) $c["id"]]["created"])')}</span><?php } elseif (!$decide) { ?>Not premium<?php } ?><?php if ($decide) { ?>${form('$c["id"]', act('premium_on', 'Make it premium'))}<?php } ?><?php } ?></div>` : ''}
       <?php if ($decide) { ?><details class="cl-away"><summary>Take the claim away</summary>${declineForm('$c["id"]', 'claim_remove', 'Take the claim away')}</details><?php } ?>
     </li><?php } ?>
   </ol>
@@ -4968,6 +5246,7 @@ $push = edit_can('publish');
 $REPO = ${JSON.stringify(/^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '')};
 ${fs.readFileSync(path.join(ROOT, 'src/server/gh.php'), 'utf8')}
 ${readbackPhp()}
+${UPD && EVENTS ? contentPhp() + '\n' + eventsPhp() : ''}
 ${fs.readFileSync(path.join(ROOT, 'src/server/claims-push.php'), 'utf8')}
 $ready = gh_ready();
 // Step M1: reading a manager's update back to them (the switch), how long a reading waits for their yes, when the queue
@@ -5016,7 +5295,7 @@ function cl_pager($at, $pages, $count, $per, $anchor, $label, $tail) {
 }
 $file = dirname($_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
 $have = is_file($file);
-$handled = array(); $forms = array(); $readings = array(); $qitems = array();
+$handled = array(); $forms = array(); $readings = array(); $qitems = array(); $eventsNew = array(); $AP_MODE = ''; $premEvents = array();
 $pending = array(); $claims = array(); $declined = array(); $edits = array(); $photosNew = array(); $photosLive = array(); $extrasNew = array(); $extrasLive = array(); $premium = array(); $asks = array(); $paid = array(); $tiles = array();
 $PREMIUM = ${JSON.stringify(GROUPS.premium)};
 $ALWAYS = array(${testListings.filter(p => p.premium === true).map(p => JSON.stringify('p:' + p.id)).join(', ')});   // test listings that are premium without a payment
@@ -5193,7 +5472,20 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       }
     }
   }
-  if ($ok && in_array($do, array('photo_ok', 'photo_no'), true)) {
+${UPD && EVENTS ? `  // An event (step B1), from here or from Needs you: Publish is one commit to data/events.json on main, Decline names a
+  // rule. Only the version the page showed, and only one still waiting. Publish needs its own permission.
+  if ($ok && in_array($do, array('event_ok', 'event_no'), true)) {
+    $x = cp_event($db, isset($_POST['event']) && is_string($_POST['event']) ? $_POST['event'] : '', isset($_POST['ver']) ? (int) $_POST['ver'] : 0);
+    $rule = isset($_POST['why']) && is_string($_POST['why']) && isset(EVENT_DECLINE[$_POST['why']]) ? $_POST['why'] : '';
+    if ($x === false) $msg = 'Its manager changed that event after this page was opened. Look at it again.';
+    elseif (!$x) $msg = 'That event isn’t waiting any more.';
+    elseif ($do === 'event_no') $msg = $rule === '' ? 'Pick a reason first: it goes in the email to them.' : cp_event_decline($db, $x, $rule);
+    elseif (!$push) $msg = 'Publishing an event is a commit to the site, which needs Publish. Only an owner has it for now.';
+    elseif (!$ready) $msg = 'GitHub can’t be reached from here: the key file isn’t on the server.';
+    elseif (!gh_allowed('claims-write', 20)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
+    else $msg = cp_event_publish($db, $x, $name($x['listing']));
+  }
+` : ''}  if ($ok && in_array($do, array('photo_ok', 'photo_no'), true)) {
     try {
       $st = $db->prepare('SELECT p.*, u.email, u.first FROM photos p JOIN claims c ON c.id = p.claim_id JOIN users u ON u.id = c.user_id WHERE p.id = ?'); $st->execute(array($id)); $x = $st->fetch();
       if ($x) {
@@ -5244,6 +5536,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
           $held = null; try { $hq = $db->prepare("SELECT * FROM stripe_events WHERE state = 'held' AND what = 'premium' AND why = 'no-claim' AND listing = ? ORDER BY created DESC LIMIT 1"); $hq->execute(array($c['listing'])); $held = $hq->fetch(); } catch (Exception $e) { $held = null; }
           if ($held) {
             $db->prepare("UPDATE premium SET via = 'stripe', customer = ?, sub = ?, ends = 0, unpaid = 0 WHERE listing = ?")->execute(array($held['customer'], $held['sub'], $c['listing']));
+            try { $db->prepare('UPDATE premium SET events = 1 WHERE listing = ?')->execute(array($c['listing'])); } catch (Exception $e) { /* a database from before events (step B1) */ }
             $db->prepare("UPDATE stripe_events SET state = 'done', why = 'by-hand', decided = ? WHERE id = ?")->execute(array(time(), $held['id']));
           }
           $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first']);
@@ -5261,7 +5554,16 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       }
     } catch (Exception $e) { $msg = 'That didn’t go through: the database isn’t ready for premium yet. Open the site once and try again.'; }
   }
-  if ($ok && $PREMIUM !== 'off' && in_array($do, array('extra_ok', 'extra_no'), true)) {
+${EVENTS ? `  // "Events: up to 10" (step B1), beside Make it premium: a listing whose premium is paid for another way than through
+  // Stripe (which sets it by itself) can have several events up at once. Never a free program's no-charge premium.
+  if ($ok && $PREMIUM !== 'off' && in_array($do, array('events_on', 'events_off'), true)) {
+    try {
+      $st = $db->prepare("SELECT c.listing FROM claims c WHERE c.id = ? AND c.status = 'ok'"); $st->execute(array($id)); $c = $st->fetch();
+      $up = $db->prepare("UPDATE premium SET events = ? WHERE listing = ? AND via != 'free'"); $up->execute(array($do === 'events_on' ? 1 : 0, $c ? $c['listing'] : ''));
+      $msg = !$c || !$up->rowCount() ? 'Only a listing with paid premium can have several events up at once.' : ($do === 'events_on' ? $name($c['listing']) . ' can have up to ${EVENT_RULES.max} events up at once now. Nobody was emailed.' : $name($c['listing']) . ' is back to one event at a time. The ones it has up stay up.');
+    } catch (Exception $e) { $msg = 'That didn’t go through: the database isn’t ready for events yet. Open the site once and try again.'; }
+  }
+` : ''}  if ($ok && $PREMIUM !== 'off' && in_array($do, array('extra_ok', 'extra_no'), true)) {
     try {
       $st = $db->prepare('SELECT e.id, e.listing, e.kind, e.status, u.email, u.first FROM extras e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
       if ($x) {
@@ -5292,7 +5594,10 @@ if ($have) {
   $edits = $db->query("SELECT e.id, e.listing, e.body, e.link, e.created, e.status, e.decided, u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status IN ('new', 'pr', 'sending') ORDER BY e.id")->fetchAll();
   try { foreach ($db->query('SELECT * FROM edit_readings') as $r) $readings[(int) $r['edit_id']] = $r; } catch (Exception $e) { /* a database from before step M1 */ }
   try { foreach ($db->query("SELECT id, state, outcome, reason FROM queue_items WHERE substr(id, 1, 1) = 'e'") as $r) $qitems[$r['id']] = $r; } catch (Exception $e) { /* no queue yet */ }
-  // Updates settled in the last 90 days, newest first, so what a manager asked for stays on this page once it's done.
+${UPD && EVENTS ? `  // The events managers sent that nobody has passed yet (step B1), oldest first, each with why it waits.
+  $eventsNew = ev_waiting($db, true);
+  try { $mq = $db->query("SELECT v FROM meta WHERE k = 'ap_mode'"); $AP_MODE = (string) $mq->fetchColumn(); } catch (Exception $e) { $AP_MODE = ''; }
+` : ''}  // Updates settled in the last 90 days, newest first, so what a manager asked for stays on this page once it's done.
   try {
     $ecols = array(); foreach ($db->query('PRAGMA table_info(edits)')->fetchAll() as $col) $ecols[] = $col['name'];
     $handled = $db->query("SELECT e.id, e.listing, e.body, e.link, e.status, e.decided, " . (in_array('pushed', $ecols, true) ? 'e.pushed' : "'' AS pushed") . ", u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status IN ('done', 'declined', 'fixed') AND e.decided > " . (time() - 90 * 86400) . (in_array('kind', $ecols, true) ? " AND e.kind = ''" : '') . " ORDER BY e.decided DESC LIMIT 40")->fetchAll();
@@ -5334,7 +5639,8 @@ if ($have) {
       $paid[$x['listing']] = ($x['via'] === 'stripe' ? 'paid through Stripe' : ($x['via'] === 'free' ? 'free program, no charge' : 'made premium by hand'))
         . ((int) $x['ends'] > 0 ? ', ends ' . $day((int) $x['ends']) : '') . ((int) $x['unpaid'] > 0 ? ', a payment failed ' . $day((int) $x['unpaid']) : '');
     } } catch (Exception $e) { /* a database from before payments through Stripe */ }
-    try { foreach ($db->query('SELECT claim_id, plan, created FROM premium_asks') as $x) $asks[(int) $x['claim_id']] = $x; } catch (Exception $e) { /* a database from before sign-ups */ }
+${EVENTS ? `    try { foreach ($db->query('SELECT listing, events FROM premium') as $x) $premEvents[$x['listing']] = (int) $x['events'] === 1; } catch (Exception $e) { /* a database from before events */ }
+` : ''}    try { foreach ($db->query('SELECT claim_id, plan, created FROM premium_asks') as $x) $asks[(int) $x['claim_id']] = $x; } catch (Exception $e) { /* a database from before sign-ups */ }
     $today = (new DateTime('now', new DateTimeZone('America/New_York')))->format('Y-m-d');
     foreach ($db->query("SELECT e.id, e.listing, e.kind, e.body, e.until, e.status, e.created, u.email, u.first, u.last FROM extras e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status != 'declined' AND c.status = 'ok' ORDER BY e.id") as $x) {
       if ($x['status'] === 'new') $extrasNew[] = $x; elseif ($x['kind'] !== 'offer' || $x['until'] >= $today) $extrasLive[] = $x;
@@ -5409,11 +5715,12 @@ function groupPage() {
 // The server side: one file, copied from src/server with the few settings it needs.
 function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
-  const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, ...READ_BACK, ...MORE_FIELDS });
+  const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, ...READ_BACK, ...MORE_FIELDS, ...EVENTS_CONF() });
   let src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
   // A staging copy (step S1): the database starts with four made-up accounts, and a notification, a commit, Google and a
-  // manager's sign-up link never leave the site (src/server/staging.php, its "api" part, added at the end of the file).
-  if (STAGING) src = stagingSwap(src, ['db', 'offsite_gh', 'push_send', 'owner_push', 'http_get', 'lf_link_opens'], 'src/server/groups-api.php') + '\n' + stagingPart('api');
+  // manager's sign-up link never leave the site (src/server/staging.php, its "api" part, added at the end of the file), nor
+  // does an event's address (the Census lookup, step B1).
+  if (STAGING) src = stagingSwap(src, ['db', 'offsite_gh', 'push_send', 'owner_push', 'http_get', 'lf_link_opens', 'event_geocode'], 'src/server/groups-api.php') + '\n' + stagingPart('api');
   if (!src.includes(`'/*CONFIG*/'`)) throw new Error('src/server/groups-api.php has lost its /*CONFIG*/ marker');
   if (!src.includes('/*MAILER*/')) throw new Error('src/server/groups-api.php has lost its /*MAILER*/ marker');
   if (!src.includes('/*QUEUE*/')) throw new Error('src/server/groups-api.php has lost its /*QUEUE*/ marker');
@@ -5421,8 +5728,9 @@ function groupsApiPhp() {
   if (!src.includes('/*MAIL*/')) throw new Error('src/server/groups-api.php has lost its /*MAIL*/ marker');
   if (!src.includes('/*CONTENT*/')) throw new Error('src/server/groups-api.php has lost its /*CONTENT*/ marker');
   if (!src.includes('/*READBACK*/')) throw new Error('src/server/groups-api.php has lost its /*READBACK*/ marker');
+  if (!src.includes('/*EVENTS*/')) throw new Error('src/server/groups-api.php has lost its /*EVENTS*/ marker');
   if (!src.includes('/*CLOSURES*/')) throw new Error('src/server/groups-api.php has lost its /*CLOSURES*/ marker');
-  return src.replace('/*CLOSURES*/', () => closuresPhp()).replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace(`'/*CONFIG*/'`, () => `'` + conf.replace(/\\/g, '\\\\').replace(/'/g, `\\'`) + `'`);
+  return src.replace('/*EVENTS*/', () => eventsPhp()).replace('/*CLOSURES*/', () => closuresPhp()).replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace(`'/*CONFIG*/'`, () => `'` + conf.replace(/\\/g, '\\\\').replace(/'/g, `\\'`) + `'`);
 }
 // The private queue's shared code (src/server/queue.php), pasted into the API and the queue page at their /*QUEUE*/
 // marker. The ops repository is where the queue lives (opsRepo in site.config.json); with none, the queue is off.
@@ -5453,6 +5761,9 @@ const MORE_FIELDS = {
 // Reviews and what program managers add, without the owner in the loop (src/server/content.php, scaling plan Phase 6):
 // pasted into the API, the Needs-you page and the queue page at their /*CONTENT*/ marker, after the mailbox's code.
 const contentPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/content.php'), 'utf8');
+// Events from listings (src/server/events.php, step B1): the table, an entry's shape and its sum, the data file and the
+// plain words. Pasted into the API, Updates to approve, the Needs-you page and the queue page at their /*EVENTS*/ marker.
+const eventsPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/events.php'), 'utf8');
 // The text rules a review and a manager's words are held by: the gate's own (scripts/gate.config.json, "moderation",
 // with its "reviewWords" as the accusation list), so the site and the gate never disagree about what a rule means.
 const MODERATION = (() => { const m = { ...(readJson('scripts/gate.config.json').moderation || {}) }; delete m.about; m.accusation = readJson('scripts/gate.config.json').reviewWords; return m; })();
@@ -6384,7 +6695,7 @@ function admin_counts() {
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
   if (isset($open['edit/premium/'])) { $n = $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')'); $put('edit/premium/', (string) $n, $n . ' ' . ($n === 1 ? 'listing has' : 'listings have') . ' premium on.', false); }
   // what managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins
-  if (isset($open['edit/updates/'])) { $n = $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')"); $put('edit/updates/', $n ? (string) $n : '', $n ? $n . ' waiting.' : 'Nothing waiting.', true); }
+  if (isset($open['edit/updates/'])) { $n = $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')")${EVENTS ? ` + $num("SELECT COUNT(*) FROM events e JOIN claims c ON c.id = e.claim_id WHERE e.state IN ('sent', 'held') AND c.status = 'ok'")` : ''}; $put('edit/updates/', $n ? (string) $n : '', $n ? $n . ' waiting.' : 'Nothing waiting.', true); }
   // asks for pickup at listings nobody has claimed
   if (isset($open['edit/requests/'])) {
     if (!${PICKUP_ASKS ? 'true' : 'false'}) $put('edit/requests/', '', 'Asks are switched off.', true);
@@ -6822,7 +7133,7 @@ const ghPhp = () => { const src = fs.readFileSync(path.join(ROOT, 'src/server/gh
 // ---------- the research runs' queue: the owner's view of the private queue the site writes every hour ----------
 function editQueuePhp() {
   const src = fs.readFileSync(path.join(ROOT, 'src/server/edit-queue.php'), 'utf8');
-  for (const m of ['/*MAILER*/', '/*CONFIG*/', '/*AUTH*/', '/*GH*/', '/*QUEUE*/', '/*MAIL*/', '/*CONTENT*/']) if (!src.includes(m)) throw new Error('src/server/edit-queue.php has lost its ' + m + ' marker');
+  for (const m of ['/*MAILER*/', '/*CONFIG*/', '/*AUTH*/', '/*GH*/', '/*QUEUE*/', '/*MAIL*/', '/*CONTENT*/', '/*EVENTS*/']) if (!src.includes(m)) throw new Error('src/server/edit-queue.php has lost its ' + m + ' marker');
   const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   const names = php(Object.fromEntries(Object.entries(claimListings()).map(([k, v]) => [k, v.n])));
   const city = php(Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])));
@@ -6833,9 +7144,10 @@ $REPO = ${JSON.stringify(cfg.repo || '')};
 $OPS = ${JSON.stringify(OPS_REPO)};
 $REVIEW_FRESH = ${JSON.stringify(REVIEW_NEW_ACCOUNT)};
 $PEOPLE_MAIL = ${JSON.stringify(PEOPLE_MAIL)};
+$EVENTS_ON = ${EVENTS ? 'true' : 'false'};
 $NAMES = json_decode('${names}', true);
 $CITY = json_decode('${city}', true);`;
-  const logic = src.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp());
+  const logic = src.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace('/*EVENTS*/', () => eventsPhp());
   const e = v => `<?php echo htmlspecialchars(${v}, ENT_QUOTES, 'UTF-8'); ?>`;
   const pr = x => `<?php if ((int) ${x}["row"]["pr"] > 0 && $REPO !== '') { ?> · <a href="https://github.com/${e('$REPO')}/pull/<?php echo (int) ${x}["row"]["pr"]; ?>" rel="noopener" target="_blank">pull request #<?php echo (int) ${x}["row"]["pr"]; ?></a><?php } ?>`;
   // One item: what it is, where it came from, and (for an open one) the button that takes it off.
@@ -6917,12 +7229,13 @@ $SITE = ${JSON.stringify(cfg.siteName)};
 $SITE_URL = ${JSON.stringify(cfg.siteUrl)};
 $REPO = ${JSON.stringify(/^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '')};
 $AP = json_decode('${php(AP_CONF)}', true);
+$EVENTS_ON = ${EVENTS ? 'true' : 'false'};
 $LABELS = json_decode('${php(labels)}', true);
 $SCHOOLS = json_decode('${php(Object.fromEntries(schools.map(s => [s.id, s.shortName])))}', true);${extra ? '\n' + extra : ''}`;
   const page = adminLayout({ title, description, pathName, hero, body: body.split('<!--CLAIM-WHY-->').join(claimWhyOptions()) });
-  return logic.replace('/*CLOSURES*/', () => closuresPhp()).replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
+  return logic.replace('/*EVENTS*/', () => eventsPhp()).replace('/*CLOSURES*/', () => closuresPhp()).replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
 }
-const editNeedsPhp = () => editAutopilotPage('src/server/edit-needs.php', { title: 'Needs you', description: 'Everything waiting for the owner’s say.', pathName: 'edit/needs/', need: ['/*AUTOPILOT*/', '/*READBACK*/'],
+const editNeedsPhp = () => editAutopilotPage('src/server/edit-needs.php', { title: 'Needs you', description: 'Everything waiting for the owner’s say.', pathName: 'edit/needs/', need: ['/*AUTOPILOT*/', '/*READBACK*/', '/*EVENTS*/'],
   extra: `$RB = array('days' => ${READ_BACK.readBackDays}, 'runs' => array(${READ_BACK.queueRunTimes.map(t => `'${t}'`).join(', ')}), 'now' => time(), 'wait' => 1200);` });
 // School closings (step P8): what the watch read and found, Take it back, and the dry run. The watch's own code
 // (src/server/closures.php) goes in at /*CLOSURES*/, so the dry run reads the District exactly as the watch does.
@@ -6943,7 +7256,7 @@ const SW_FILE = 'data/switches.json';
 const SW_ABOUT = '${about.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}';`;
 };
 const editSwitchesPhp = () => editAutopilotPage('src/server/edit-switches.php', { title: 'Switches', description: 'Turn the site’s features on and off.', pathName: 'edit/switches/', extra: switchesConfig(), need: [] });
-const editHomePhp = () => editAutopilotPage('src/server/edit-home.php', { title: 'Admin home', description: 'Every page the owner keeps the site with, and what’s waiting.', pathName: 'edit/home/', extra: switchesConfig() });
+const editHomePhp = () => editAutopilotPage('src/server/edit-home.php', { title: 'Admin home', description: 'Every page the owner keeps the site with, and what’s waiting.', pathName: 'edit/home/', extra: switchesConfig() + `\n$STAGING_URL = ${JSON.stringify(STAGING_URL)};` });
 // People (step A1): everyone on the team and what each can do, for owners. The permissions in plain words, and the
 // presets, from TEAM_PERMS and TEAM_PRESETS at the top of the edit pages' section.
 const editPeoplePhp = () => {
@@ -8096,6 +8409,7 @@ function campPage(c) {
   <section class="section follow-first" id="follow">
     ${ALERTS && GROUPS ? followBox(D, { key: 'c:' + c.id, name: c.name, place: 'camp', fav: true, cls: 'wide', title: T(`Follow it, or save it for later`), lede: c.season && c.season < year ? T(`One email when {camp} posts its {year} dates and prices, and one before sign-ups open if it names a day.`, { camp: c.name, year }) : T(`One email before sign-ups open at {camp}, if it names a day, and one when its dates or prices change.`, { camp: c.name }), hint: T(`An email the morning after it posts a date, and nothing else.`) }) : ''}
   </section>
+  ${eventsSection(['c:' + c.id], D)}
   ${kindSection('summer', summerBlock(c, D))}
   <section class="section">
     ${ALERTS && GROUPS ? '' : c.season && c.season < year
@@ -8538,6 +8852,7 @@ if (daysOff) for (const d of offDays) write(dayPath(d) + 'index.html', dayOffPag
 if (summerCamps.length) write(campsPath + 'index.html', summerCampsPage());
 if (summerCamps.length) write(freeCampsPath + 'index.html', freeCampsPage());
 if (SIGNUP_DATES) write(datesPath + 'index.html', datesPage());
+if (EVENTS) { write(bulletinPath + 'index.html', bulletinPage()); for (const e of shownEvents) write(eventPath(e) + 'index.html', eventPage(e)); }
 if (CLOSURES.families && !PREVIEW) { write(closuresPath + 'index.html', closuresPage()); write(closuresPath + 'answer/index.html', closuresAnswerPage()); }
 for (const c of summerCamps) write(campPath(c) + 'index.html', c.program ? campMovedPage(c) : campPage(c));
 if (summerCamps.length) { write(summerPath + 'index.html', summerSchedulePage()); write(weeksPath + 'index.html', summerWeeksPage()); }
@@ -8622,6 +8937,7 @@ if (!PREVIEW) {
   if (cfg.contactEmail) write('edit/send.php', editPhp());   // after every page, so it knows every sentence
   for (const p of programs) for (const d of upcomingDates(p)) write(`cal/${p.id}-${d.date}.ics`, icsFile(p, d));
   for (const c of summerCamps) for (const d of (c.dates || []).filter(x => x.date >= TODAY)) write(`cal/camp-${c.id}-${d.date}.ics`, icsFile(campAsListing(c), d));
+  if (EVENTS) { for (const e of shownEvents) write(eventIcsPath(e), eventIcs(e)); write('data/events.json', JSON.stringify({ events: shownEvents }, null, 2)); }
   write('data/reviews.json', JSON.stringify(reviews, null, 2));
   // Public copy of the data, so the monthly check (or anyone) can read exactly what the site shows.
   write('data/programs.json', JSON.stringify(programs.map(({ _grades, _cls, ...p }) => { if (p.weekend) { const { _grades: wg, ...w } = p.weekend; p = { ...p, weekend: w }; } return p.clubs ? { ...p, clubs: p.clubs.map(({ _grades: g, ...c }) => c) } : p; }), null, 2));
@@ -8652,6 +8968,7 @@ if (!PREVIEW) {
     ['neighborhoods/', listDate(programs)], ...hoods.map(h => [hoodPath(h), newest(listDate(h.programs), h.schools.map(schoolDate))]),
     ...(daysOff ? [[dayCampsPath, offDate()], [offPath, offDate()], ...offDays.filter(d => campsOn(d).length).map(d => [dayPath(d), offDate(d)])] : []),
     ...(SIGNUP_DATES && signupDateRows().length ? [[datesPath, newest(signupDateRows().map(r => r.kind === 'summer' ? (summerCamps.find(c => 'c:' + c.id === r.key) || {}).checked : progDate(programs.find(p => 'p:' + p.id === r.key))))]] : []),
+    ...(BULLETIN_LISTED ? [[bulletinPath, newest(shownEvents.map(e => e.posted))]] : []), ...shownEvents.map(e => [eventPath(e), e.rev === 1 ? e.posted : '']),   // an event that changed since has no day of its own to give
     ...(summerCamps.length && lowCost().count >= 3 ? [[freeCampsPath, (lc => newest([...lc.free, ...lc.cheap, ...lc.helped].map(c => c.checked), lc.offFree.map(progDate)))(lowCost())]] : []),
     ...(summerCamps.length ? [[campsPath, campsDate], [weeksPath, campsDate], [summerPath, campsDate], ...summerCamps.filter(c => !c.program).map(c => [campPath(c), c.checked])] : []),
     ...(SCHOOL_PAGES ? uncoveredIndexed().map(x => [uncoveredPath(x), nearDate(x)]) : []),
@@ -8668,6 +8985,8 @@ if (!PREVIEW) {
   // Other addresses that should land on this one (see "Changing the site's address" in docs/setup.md).
   const formerHosts = (cfg.formerHosts || []).filter(h => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h) && h !== bare && h !== 'www.' + bare);
   const goneDays = (daysOff?.days || []).filter(d => (d.end || d.date) < TODAY).map(daySlug);
+  // An event whose day has passed leads to its listing for good; a paused one, for now (step B1).
+  const goneEvents = !EVENTS ? [] : allEvents.filter(e => !shownEvents.includes(e) && eventHost(e.host)).map(e => [e.slug, eventHost(e.host).path, e.date < TODAY ? 301 : 302]);
   // Security headers for every response (pages, files and the PHP endpoints): HTTPS only from now on (a year, this
   // host alone: the email service's link domain is a subdomain, so no includeSubDomains, and no preload list), no
   // framing by another site, no guessing at file types, the address of the page sent to other sites as the bare domain
@@ -8698,7 +9017,7 @@ AddType font/woff2 .woff2
   const hostRule = STAGING
     ? `# A staging copy answers only at its own address.\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{HTTP_HOST} !^${bare.replace(/\./g, '\\.')}$ [NC]\nRewriteRule ^ - [F,L]\n`
     : `# One address for the site: www goes to the bare domain.\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{HTTP_HOST} ^www\\.${bare.replace(/\./g, '\\.')}$ [NC]\nRewriteRule ^ https://${bare}%{REQUEST_URI} [R=301,L]\n`;
-  write('.htaccess', `${stagingAuth}ErrorDocument 404 /404.html\nAddType text/calendar .ics\nDirectoryIndex index.html index.php\n\n${headers}\n${hostRule}${KIDS ? `# Kids' Playground was called the Passport at first.\nRewriteRule ^passport/?$ /${kidsPath} [R=301,L]\nRewriteRule ^kids-corner/?$ /${kidsPath} [R=301,L]\nRewriteRule ^features/kids-corner/?$ /features/kids-playground/ [R=301,L]\n` : ''}${formerHosts.length ? `# The site's other addresses all lead here, page for page (the certificate check on each is left alone).\nRewriteCond %{HTTP_HOST} ^(www\\.)?(${formerHosts.map(h => h.replace(/\./g, '\\.')).join('|')})$ [NC]\nRewriteCond %{REQUEST_URI} !^/\\.well-known/\nRewriteRule ^ https://${bare}%{REQUEST_URI} [R=301,L]\n` : ''}${cardQr ? `# The short addresses in the QR codes on the week card and the day-camp card.\nRewriteRule ^w/?$ ${cardQr.goesTo} [NC,R=302,L]\n${cardQr.dayoff ? `RewriteRule ^d/?$ ${cardQr.dayoff.goesTo} [NC,R=302,L]\n` : ''}` : ''}${movedSchools.length ? `# A school that has been added: its old "not covered yet" address goes to its page.\n${movedSchools.map(([from, to]) => `RewriteRule ^schools/${from}/?$ /${to}/ [R=301,L]\n`).join('')}` : ''}${goneDays.length ? `# A day off that has passed: its own page leads to the list of days still to come.\n${goneDays.map(x => `RewriteRule ^${offPath}${x}/?$ /${offPath} [R=301,L]\n`).join('')}` : ''}${summerCamps.some(c => c.program) ? `# A summer camp tied to a program is on the program's page, under Summer (a query string, such as an email's tags, stays ahead of the #).\n${summerCamps.filter(c => c.program).map(c => { const to = '/' + programPath(programs.find(p => p.id === c.program)); return `RewriteCond %{QUERY_STRING} ^(.+)$\nRewriteRule ^${campsPath}${c.id}/?$ ${to}?%1#summer [NE,QSD,R=301,L]\nRewriteRule ^${campsPath}${c.id}/?$ ${to}#summer [NE,R=301,L]\n`; }).join('')}` : ''}</IfModule>\n`);
+  write('.htaccess', `${stagingAuth}ErrorDocument 404 /404.html\nAddType text/calendar .ics\nDirectoryIndex index.html index.php\n\n${headers}\n${hostRule}${KIDS ? `# Kids' Playground was called the Passport at first.\nRewriteRule ^passport/?$ /${kidsPath} [R=301,L]\nRewriteRule ^kids-corner/?$ /${kidsPath} [R=301,L]\nRewriteRule ^features/kids-corner/?$ /features/kids-playground/ [R=301,L]\n` : ''}${formerHosts.length ? `# The site's other addresses all lead here, page for page (the certificate check on each is left alone).\nRewriteCond %{HTTP_HOST} ^(www\\.)?(${formerHosts.map(h => h.replace(/\./g, '\\.')).join('|')})$ [NC]\nRewriteCond %{REQUEST_URI} !^/\\.well-known/\nRewriteRule ^ https://${bare}%{REQUEST_URI} [R=301,L]\n` : ''}${cardQr ? `# The short addresses in the QR codes on the week card and the day-camp card.\nRewriteRule ^w/?$ ${cardQr.goesTo} [NC,R=302,L]\n${cardQr.dayoff ? `RewriteRule ^d/?$ ${cardQr.dayoff.goesTo} [NC,R=302,L]\n` : ''}` : ''}${movedSchools.length ? `# A school that has been added: its old "not covered yet" address goes to its page.\n${movedSchools.map(([from, to]) => `RewriteRule ^schools/${from}/?$ /${to}/ [R=301,L]\n`).join('')}` : ''}${goneDays.length ? `# A day off that has passed: its own page leads to the list of days still to come.\n${goneDays.map(x => `RewriteRule ^${offPath}${x}/?$ /${offPath} [R=301,L]\n`).join('')}` : ''}${goneEvents.length ? `# An event that is over, or paused: its page leads to its program's listing.\n${goneEvents.map(([x, to, code]) => `RewriteRule ^${bulletinPath}${x}/?$ /${to} [R=${code},L]\n`).join('')}` : ''}${summerCamps.some(c => c.program) ? `# A summer camp tied to a program is on the program's page, under Summer (a query string, such as an email's tags, stays ahead of the #).\n${summerCamps.filter(c => c.program).map(c => { const to = '/' + programPath(programs.find(p => p.id === c.program)); return `RewriteCond %{QUERY_STRING} ^(.+)$\nRewriteRule ^${campsPath}${c.id}/?$ ${to}?%1#summer [NE,QSD,R=301,L]\nRewriteRule ^${campsPath}${c.id}/?$ ${to}#summer [NE,R=301,L]\n`; }).join('')}` : ''}</IfModule>\n`);
 }
 // Edits in data/copy.json are matched to sentences by a fingerprint of the original wording.
 // If the original was reworded or removed in this file, the edit no longer applies: say so, but still build.

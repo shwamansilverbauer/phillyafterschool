@@ -6,7 +6,7 @@
 // Generated into edit/home/index.php by build.mjs, which fills in the marked lines (the config with the switches as the
 // published site has them, the sign-in check, the GitHub helpers and the autopilot's shared code, which counts what
 // waits on the Needs-you page) and lays out the page from the parts after /*HERO*/ and /*BODY*/; edit this file, not
-// the copy in dist/.
+// the copy in dist/. Since step S2 it also says how staging's last build went, for everyone who opens it.
 /*CONFIG*/
 /*AUTH*/
 /*GH*/
@@ -28,7 +28,7 @@ list($held, $prs) = needs_for($held, $prs, edit_can('decide'), edit_can('publish
 $code = $db !== null && isset($open['edit/needs/']) && edit_can('publish-code') ? count(ap_code_waiting($db, isset($modeInfo['code']) ? (string) $modeInfo['code'] : '')) : 0;   // step W1: owners only
 $waiting = needs_count($held, $prs) + $code;
 $parts = array();
-foreach (array(array($code, 'code pull request', 'code pull requests'), array(count($prs), 'run pull request', 'run pull requests'), array(count($held['claims']), 'claim', 'claims'), array(count($held['reviews']), 'review', 'reviews'), array(count($held['photos']) + count($held['extras']), 'photo, word or offer', 'photos, words or offers'), array(count($held['premium']), 'premium sign-up', 'premium sign-ups'), array(count($held['payments']), 'payment', 'payments'), array(count($held['updates']), 'manager’s update', 'managers’ updates'), array(count($held['queue']), 'queue item', 'queue items'), array(count($held['mail']), 'email', 'emails')) as $p) if ($p[0] > 0) $parts[] = $p[0] . ' ' . ($p[0] === 1 ? $p[1] : $p[2]);
+foreach (array(array($code, 'code pull request', 'code pull requests'), array(count($prs), 'run pull request', 'run pull requests'), array(count($held['claims']), 'claim', 'claims'), array(count($held['reviews']), 'review', 'reviews'), array(count($held['photos']) + count($held['extras']), 'photo, word or offer', 'photos, words or offers'), array(count($held['premium']), 'premium sign-up', 'premium sign-ups'), array(count($held['payments']), 'payment', 'payments'), array(count($held['updates']), 'manager’s update', 'managers’ updates'), array(count($held['events']), 'event', 'events'), array(count($held['queue']), 'queue item', 'queue items'), array(count($held['mail']), 'email', 'emails')) as $p) if ($p[0] > 0) $parts[] = $p[0] . ' ' . ($p[0] === 1 ? $p[1] : $p[2]);
 // The other cards' counts are the side menu's (admin_counts(), in the frame adminLayout() writes into every admin
 // page), so the two never disagree.
 $counts = admin_counts();
@@ -58,6 +58,16 @@ foreach (admin_groups() as $g) {
   foreach ($g[1] as $p) if (isset($open[$p[0]]) && $p[0] !== 'edit/home/') $cards[] = array('../' . substr($p[0], 5), $p[1], isset($PAGES[$p[0]]) ? $PAGES[$p[0]][0] : '', isset($PAGES[$p[0]]) ? $PAGES[$p[0]][1] : '');
   if ($cards) $GROUPS[] = array($g[0], $cards);
 }
+// Staging's last build (step S2; docs/staging.md), for anyone on the team: the job that builds the staging copy of each
+// published commit and puts it up, read from GitHub at most every five minutes (ap_staging(), which the morning summary
+// reads too). $STAGING_URL is staging's address, from site.config.staging.json. Green when it went up, red when it failed.
+$stagingAt = function ($iso) { $t = ap_time($iso); if ($t <= 0) return ''; $d = new DateTime('@' . $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format('D M j, g:i a'); };
+$stg = $db !== null && gh_ready() ? ap_staging($ctx) : null;
+if ($db === null || !gh_ready()) $stagingLine = array('', 'Unknown', 'Staging’s last build can’t be read from here: GitHub can’t be reached from this server.', '');
+elseif ($stg === null) $stagingLine = array('', 'Not yet', 'Staging hasn’t been built yet. A copy is built after each publish.', '');
+elseif ($stg['conclusion'] === '') $stagingLine = array('', 'Building', 'Staging: the first copy is being built now.', '');
+elseif ($stg['conclusion'] === 'success') $stagingLine = array('ok', 'Built', 'Staging: built ' . $stagingAt($stg['at']) . ($stg['sha'] !== '' ? ', from commit ' . $stg['sha'] : '') . '.' . (!empty($stg['building']) ? ' A newer copy is being built now.' : ''), '');
+else $stagingLine = array('bad', 'Failed', 'Staging: the last build failed, ' . $stagingAt($stg['at']) . ($stg['sha'] !== '' ? ' (commit ' . $stg['sha'] . ')' : '') . '. Staging still shows the copy before it, and the live site didn’t change.' . (!empty($stg['building']) ? ' A newer copy is being built now.' : ''), $stg['url']);
 ?>
 /*HERO*/
     <h1>Admin home</h1>
@@ -69,6 +79,10 @@ foreach (admin_groups() as $g) {
     <?php if ($waiting) { ?><p><?php echo he(implode(', ', $parts)); ?>.</p><p><a class="btn primary" href="../needs/">Open Needs you</a></p><?php } ?>
     <?php if (!$ready && (edit_can('decide') || edit_can('publish'))) { ?><p class="hint">GitHub can’t be read from here, so held run pull requests aren’t counted.</p><?php } ?>
   </section><?php } ?>
+  <section class="panel ah-staging<?php echo $stagingLine[0] !== '' ? ' ' . $stagingLine[0] : ''; ?>" id="staging">
+    <p><span class="sw-state<?php echo $stagingLine[0] === 'ok' ? ' on' : ($stagingLine[0] === 'bad' ? ' bad' : ''); ?>"><?php echo he($stagingLine[1]); ?></span> <?php echo he($stagingLine[2]); ?></p>
+    <p class="ah-staging-go"><?php if ($STAGING_URL !== '') { ?><a class="btn" href="<?php echo he($STAGING_URL); ?>/" target="_blank" rel="noopener">Open staging</a><?php } ?><?php if ($stagingLine[3] !== '') { ?> <a href="<?php echo he($stagingLine[3]); ?>" target="_blank" rel="noopener">See why on GitHub</a><?php } ?></p>
+  </section>
   <section class="panel">
     <h2>Switches</h2>
     <ul class="ah-switches">

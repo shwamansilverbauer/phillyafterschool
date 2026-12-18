@@ -577,7 +577,7 @@ function ap_emailed(PDO $db, array $row): array {
 // $mode: the autopilot's switch. While it is "on", a manager's item no run has held is with the runs (it publishes when
 // one passes it), so only held ones are here; a claim whose code was sent and is still good waits for the claimant.
 function needs_held(?PDO $db, string $mode = ''): array {
-  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'payments' => array(), 'updates' => array(), 'queue' => array(), 'mail' => array());
+  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'payments' => array(), 'updates' => array(), 'events' => array(), 'queue' => array(), 'mail' => array());
   if ($db === null) return $out;
   $rows = function ($sql) use ($db) { try { return $db->query($sql)->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { return array(); } };
   try {
@@ -603,18 +603,21 @@ function needs_held(?PDO $db, string $mode = ''): array {
   // time, a claim not at the program's own domain, a part the run couldn't place, something the site's checks caught.
   // Shown with its reading and Apply, not with the run's other held items.
   $out['updates'] = $rows("SELECT r.*, e.body, e.link, e.created, u.email, u.first, u.last FROM edit_readings r JOIN edits e ON e.id = r.edit_id JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE r.why != '' AND r.state IN ('waiting', 'confirmed') AND e.status = 'new' ORDER BY r.edit_id DESC LIMIT 60");
-  $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v') AND NOT EXISTS (SELECT 1 FROM edit_readings r WHERE 'e' || r.edit_id = queue_items.id) ORDER BY decided DESC");
-  if (!$out['queue'] && !$out['updates']) $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v') ORDER BY decided DESC");   // a database from before step M1
+  // Events managers posted (step B1), while events are on: the ones the site's checks, a run or a closed pull request held,
+  // and, while the autopilot isn't on, the ones a run passed. Shown with the event itself, not with the queue's items.
+  if (function_exists('events_on') ? events_on() : !empty($GLOBALS['EVENTS_ON'])) $out['events'] = $rows("SELECT e.*, u.email, u.first, u.last FROM events e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE c.status = 'ok' AND (e.state = 'held'" . ($mode === 'on' ? '' : " OR (e.state = 'sent' AND e.say = 'ok')") . ") ORDER BY e.changed LIMIT 60");
+  $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v', 'b') AND NOT EXISTS (SELECT 1 FROM edit_readings r WHERE 'e' || r.edit_id = queue_items.id) ORDER BY decided DESC");
+  if (!$out['queue'] && !$out['updates']) $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v', 'b') ORDER BY decided DESC");   // a database from before step M1
   // Mail from people the hold list (or a run) kept for the owner (the mailbox, Phase 5). Sealed: the page opens it.
   $out['mail'] = $rows("SELECT id, gid, thread, via, sealed, draft, subject, domain, dkim, listings, shared, account, outreach, attachments, hold, created FROM mail_in WHERE state = 'held' ORDER BY created DESC LIMIT 60");
   return $out;
 }
 function needs_count(array $held, array $prs): int { $n = count($prs); foreach ($held as $list) $n += count($list); return $n; }
 // What one person on the team is shown of that (step A1): only the blocks their permissions cover. Claims, photos,
-// words, premium sign-ups, held payments, managers' updates waiting (step M1) and held queue items are for Decide; reviews, run pull requests, the shadow report and the
+// words, premium sign-ups, held payments, managers' updates waiting (step M1), events (step B1) and held queue items are for Decide; reviews, run pull requests, the shadow report and the
 // spot-check for Decide or Publish; mail for Mail. Gives array($held, $prs) with the rest left empty.
 function needs_for(array $held, array $prs, bool $decide, bool $publish, bool $mail): array {
-  if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'payments', 'updates', 'queue') as $k) $held[$k] = array();
+  if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'payments', 'updates', 'events', 'queue') as $k) $held[$k] = array();
   if (!$decide && !$publish) { $held['reviews'] = array(); $prs = array(); }
   if (!$mail) $held['mail'] = array();
   return array($held, $prs);
@@ -646,5 +649,41 @@ function ap_md(string $md): string {
     else $out .= '<p>' . $inline($line) . '</p>';
   }
   while ($depth > 0) { $out .= '</ul>'; $depth--; }
+  return $out;
+}
+
+// ----- staging's last build (step S2 of the master plan; docs/staging.md) -----
+// The last finished run of .github/workflows/staging.yml on main: the job that builds the staging copy of each published
+// commit and puts it on the staging-live branch. Looked at at most every AP_SYNC_EVERY seconds by whichever asks first,
+// the admin home's line or the API's ten-minute job (for the morning summary), and kept in meta as staging_last:
+// conclusion (success, failure, timed_out, …), at (when it finished), url (its log on GitHub), sha (the commit it built,
+// from the run's name, "Staging copy of <commit>") and building (a newer one is under way). A run that a newer one
+// replaced (cancelled) doesn't count. Gives that, or null before the first one, or when nothing was ever read.
+const AP_STAGING_JOB = 'staging.yml';
+function ap_staging(array $ctx, bool $force = false): ?array {
+  $db = $ctx['db'];
+  if ($db === null) return null;
+  $kept = json_decode(ap_meta($db, 'staging_last'), true);
+  $kept = is_array($kept) && isset($kept['conclusion']) ? $kept : null;
+  if ($ctx['repo'] === '' || (!$force && (int) ap_meta($db, 'staging_looked') > time() - AP_SYNC_EVERY)) return $kept;
+  ap_meta_set($db, 'staging_looked', (string) time());
+  $gh = $ctx['gh'];
+  list($c, $r) = $gh('GET', '/repos/' . $ctx['repo'] . '/actions/workflows/' . AP_STAGING_JOB . '/runs?branch=main&per_page=10', null);
+  if ($c !== 200 || !is_array($r) || !isset($r['workflow_runs']) || !is_array($r['workflow_runs'])) return $kept;   // not readable now: what was kept stands
+  $building = false; $last = null;
+  foreach ($r['workflow_runs'] as $run) {   // newest first
+    if (!is_array($run)) continue;
+    if ((isset($run['status']) ? (string) $run['status'] : '') !== 'completed') { $building = true; continue; }
+    $con = isset($run['conclusion']) && is_string($run['conclusion']) ? $run['conclusion'] : '';
+    if ($con === '' || $con === 'cancelled' || $con === 'skipped') continue;
+    $title = isset($run['display_title']) && is_string($run['display_title']) ? $run['display_title'] : '';
+    $last = array('conclusion' => preg_match('/^[a-z_]{1,20}$/', $con) ? $con : 'other',
+      'at' => isset($run['updated_at']) && is_string($run['updated_at']) ? $run['updated_at'] : '',
+      'url' => isset($run['html_url']) && is_string($run['html_url']) && strpos($run['html_url'], 'https://github.com/') === 0 ? $run['html_url'] : '',
+      'sha' => preg_match('/([0-9a-f]{7})[0-9a-f]*\s*$/', $title, $m) ? $m[1] : (isset($run['head_sha']) && is_string($run['head_sha']) ? substr($run['head_sha'], 0, 7) : ''));
+    break;
+  }
+  $out = $last !== null ? $last + array('building' => $building) : ($building ? array('conclusion' => '', 'at' => '', 'url' => '', 'sha' => '', 'building' => true) : null);
+  ap_meta_set($db, 'staging_last', $out === null ? '' : (string) json_encode($out));
   return $out;
 }

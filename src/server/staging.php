@@ -183,8 +183,8 @@ function cl_fetch(string $url): array { return array(0, ''); }
 // ===== api =====
 // ---------- a staging copy (step S1 of the master plan; docs/staging.md) ----------
 // build.mjs renames these functions *_real in a staging build and puts these in their place, so nothing leaves the site:
-// an email (the staging mailer), a notification and a commit go to the outbox, Google and a manager's sign-up link are
-// never asked, and the database starts with four made-up accounts.
+// an email (the staging mailer), a notification and a commit go to the outbox, Google, the Census and a manager's
+// sign-up link are never asked, and the database starts with four made-up accounts.
 function db(): PDO {
   static $d = null;
   if ($d !== null) return $d;
@@ -213,6 +213,8 @@ function owner_push(string $title, string $body, string $url, string $tag): int 
 // is "can't tell", which sends the save to a person, as the live site does when it can't read a page.
 function http_get(string $url): string { return ''; }
 function lf_link_opens(string $url): string { return ''; }
+// Nor is the Census asked where an event's address is (step B1): the event is saved without its place on the map.
+function event_geocode(string $address): ?array { return null; }
 // The first time the empty staging database is opened, it gets the four made-up accounts (pas_staging_people()): a
 // parent with a school saved and a child's week planned; a manager holding three listings, the first premium (two
 // claimed with an address at the program's own website, which publishes by itself, and a summer camp given by hand,
@@ -249,7 +251,7 @@ function staging_seed(PDO $db): void {
       $claim = $db->prepare("INSERT INTO claims (user_id, listing, status, domain, created, decided) VALUES (?, ?, 'ok', ?, ?, ?)");
       $l = listings();
       foreach ($mine as $i => $k) $claim->execute(array($ids['manager'], $k, $i < 2 ? (string) $l[$k]['d'] : 'by hand', $t, $t));
-      if ($mine) $db->prepare("INSERT OR IGNORE INTO premium (listing, since, via) VALUES (?, ?, 'hand')")->execute(array($mine[0], $t));
+      if ($mine) $db->prepare("INSERT OR IGNORE INTO premium (listing, since, via, events) VALUES (?, ?, 'hand', 1)")->execute(array($mine[0], $t));   // and can have up to 10 events up at once (step B1)
       // someone on the team, with the Marketing preset (the editors table is the admin pages' own: made here as edit_db() makes it)
       $db->exec("CREATE TABLE IF NOT EXISTS editors (email TEXT PRIMARY KEY, name TEXT NOT NULL, added INTEGER NOT NULL, added_by TEXT NOT NULL DEFAULT '', can TEXT NOT NULL DEFAULT '', preset TEXT NOT NULL DEFAULT '')");
       $team = null; foreach (pas_staging_people() as $p) if ($p['role'] === 'team') $team = $p;

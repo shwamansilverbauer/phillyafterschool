@@ -83,10 +83,11 @@ export async function startStandin() {
   // closes it. Files on a branch or at a commit: github.repo.put(path, text, ref = 'main'), and PUT /contents writes one
   // (github.repo.commits has each write). POST /graphql makes GitHub's revert of a merged pull request (a new pull
   // request), or answers github.repo.revertFails as an error. github.repo.runs: the publish workflow's runs;
-  // github.repo.issues: the open issues. github.repo.merges records each merge.
+  // github.repo.stagingRuns: the staging copy's (step S2); github.repo.issues: the open issues. github.repo.merges
+  // records each merge.
   // As GitHub does, a file over 1 MB (repo.big, which a test can lower) comes back from GET /contents with no content
   // ("encoding": "none"), and GET /git/blobs/<sha> gives it.
-  const repo = { files: new Map(), branches: new Set(), commits: [], merges: [], prFiles: {}, comments: {}, runs: [], issues: [], revertFails: '', big: 1048576,
+  const repo = { files: new Map(), branches: new Set(), commits: [], merges: [], prFiles: {}, comments: {}, runs: [], stagingRuns: [], issues: [], revertFails: '', big: 1048576,
     put(p, text, ref = 'main') { const sha = gid(); this.files.set(ref + ':' + p, { text: Buffer.from(text), sha }); return sha; },
     read(p, ref = 'main') { const f = this.files.get(ref + ':' + p); return f ? f.text.toString() : null; } };
   github.repo = repo;
@@ -201,6 +202,7 @@ export async function startStandin() {
           if ((m = /^issues\/(\d+)\/comments$/.exec(rest)) && req.method === 'GET') return json(200, repo.comments[m[1]] || []);
           if (rest === 'issues' && req.method === 'GET') return json(200, repo.issues);
           if (rest === 'actions/workflows/publish.yml/runs' && req.method === 'GET') return json(200, { total_count: repo.runs.length, workflow_runs: repo.runs });
+          if (rest === 'actions/workflows/staging.yml/runs' && req.method === 'GET') return json(200, { total_count: repo.stagingRuns.length, workflow_runs: repo.stagingRuns });
           // The history of a file on main, newest first, as GET /commits?path= gives it (the switches page lists it).
           if (rest === 'commits' && req.method === 'GET') { const p = u.searchParams.get('path'); return json(200, repo.commits.filter(c => (!p || c.path === p) && (c.branch || 'main') === 'main').slice().reverse().slice(0, +(u.searchParams.get('per_page') || 30)).map(c => ({ sha: gid(), html_url: 'https://github.test/commit', commit: { message: c.message, committer: { date: c.at || stamp() } } }))); }
           if ((m = /^git\/blobs\/([0-9a-f]+)$/.exec(rest)) && req.method === 'GET') {
@@ -243,7 +245,7 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   for (const f of ['phillyafterschool-suggestions.log', 'phillyafterschool-queue.json', 'phillyafterschool-school-requests.log', 'phillyafterschool-queue-rush.json', 'phillyafterschool-needs-write.json', 'phillyafterschool-needs-sync.json', 'phillyafterschool-mailin.key', 'phillyafterschool-contact-times.json']) fs.rmSync(path.join(dir, f), { force: true });   // the queue starts empty, and the owner's pages' hourly caps with it
   fs.mkdirSync(copy, { recursive: true });
   // A copy of what the build reads, so the repository's own dist/ is left alone.
-  for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(copy, f), { recursive: true });
+  for (const f of ['build.mjs', 'site.config.json', 'site.config.staging.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(copy, f), { recursive: true });   // the staging file: the admin home links to staging (step S2)
   // /edit/ opens for the accounts in "admins" (and the editors they add): no shared password to make up.
   const cfgFile = path.join(copy, 'site.config.json'), cfg = JSON.parse(fs.readFileSync(cfgFile, 'utf8'));
   // The live site leaves people's mail in the inbox and has outreach and answer copies off; the tests run the whole
@@ -257,14 +259,17 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   // The switches (data/switches.json, turned from /edit/switches/): the tests run every one on, whatever the live site
   // has: asks for pickup and the new account's dates screen (Phase 14, Part 1), the sign-up calendar (Part 2), the
   // Sponsored page (step P7), reading a manager's update back to them (step M1), sign-up dates needing an account,
-  // more of the listing in the manager's own fields (step M2), and school closings, the watch and families' side (P8).
+  // more of the listing in the manager's own fields (step M2), school closings, the watch and families' side (P8),
+  // and events from listings (B1), with made-up events in place of the live file's (tests/lib/events.mjs).
   // The builds with them off are tested on their own (34-build-requests.mjs, 37-build-signup-dates.mjs,
   // 43-api-stripe.mjs, 50-build-dates-gate.mjs; read-back off in 48-api-read-back.mjs; more fields off in
   // 59-api-more-fields.mjs and 61-web-more-fields.mjs; closings off and the watch alone in 62-api-closures.mjs and
-  // 63-build-closures.mjs).
+  // 63-build-closures.mjs; events off in 70-build-events.mjs and 71-api-events.mjs).
   const swFile = path.join(copy, 'data/switches.json');
   const sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
-  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true, moreFields: true, closures: ['watch', 'families'] }, null, 2) + '\n');
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true, moreFields: true, closures: ['watch', 'families'], events: true }, null, 2) + '\n');
+  const made = await import('./events.mjs');
+  fs.writeFileSync(path.join(copy, 'data/events.json'), made.asFile(made.FIXTURES));
   log(`building for ${TODAY} …`);
   const out = execFileSync('node', ['build.mjs'], { cwd: copy, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
   fs.renameSync(path.join(copy, 'dist'), pub);
@@ -319,6 +324,8 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
     premiumUnpaid(listing, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'premium-unpaid', listing, String(days)], { encoding: 'utf8' })); },
     // A reading emailed, and its update's queue item settled, this many days back (step M1), as if that much time had passed.
     readbackAge(editId, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'readback-age', String(editId), String(days)], { encoding: 'utf8' })); },
+    // An event that is on the tests' pages (tests/lib/events.mjs), as if its listing's manager had posted it (step B1).
+    eventLive(e) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'event-live', JSON.stringify(e)], { encoding: 'utf8' })); },
     sponsoredClear() { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'sponsored-clear'], { encoding: 'utf8' })); },
     // The Sponsored page's season on the test server: 'c' (camps, January to April) or 'p' (after-school programs); null for the real date.
     sponsorSeason(k) { const f = path.join(dir, 'pas-test-season'); if (k) fs.writeFileSync(f, k); else fs.rmSync(f, { force: true }); },

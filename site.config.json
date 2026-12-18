@@ -67,6 +67,7 @@
     "readBackDays": 3,
     "queueRunTimes": ["14:35"],
     "reviewNewAccount": "hold",
+    "eventsRules": { "free": 1, "max": 10, "graceDays": 14, "remindDays": 3, "nearMiles": 1, "daysAhead": 120, "bulletinMin": 10 },
     "googleClientId": "420915102949-7gfu5o00gn6oionaijid2jak6om38rda.apps.googleusercontent.com"
   }
 }
