@@ -4,9 +4,9 @@
     "pages": 507,
     "pagesNeedingABrowser": 105,
     "pagesNeedingAPerson": 27,
-    "links": 513,
-    "pickupLinks": 137,
-    "pickupOnAStoredList": 115,
+    "links": 517,
+    "pickupLinks": 138,
+    "pickupOnAStoredList": 116,
     "pickupFromAThirdPartyList": 0,
     "pickupOnItsOwnSource": 22,
     "pickupWithNothingBehindIt": 0,
@@ -1710,7 +1710,7 @@
       "checked": "2026-11-13",
       "basis": "list",
       "list": {
-        "read": "2026-12-01",
+        "read": "2026-12-16",
         "how": "browser",
         "by": "provider"
       }
@@ -1974,7 +1974,7 @@
       "checked": "2026-11-16",
       "basis": "list",
       "list": {
-        "read": "2026-12-01",
+        "read": "2026-12-16",
         "how": "browser",
         "by": "provider"
       }
@@ -3804,6 +3804,36 @@
       "checked": "2026-12-16"
     },
     {
+      "program": "parent-infant-center",
+      "school": "powel",
+      "relation": "pickup",
+      "checked": "2026-12-16",
+      "basis": "list",
+      "list": {
+        "read": "2026-12-16",
+        "how": "browser",
+        "by": "provider"
+      }
+    },
+    {
+      "program": "sunrise-powel",
+      "school": "powel",
+      "relation": "onsite",
+      "checked": "2026-12-16"
+    },
+    {
+      "program": "wcs-after-school",
+      "school": "wissahickon-charter-fernhill",
+      "relation": "onsite",
+      "checked": "2026-12-16"
+    },
+    {
+      "program": "wcs-sports-clubs",
+      "school": "wissahickon-charter-fernhill",
+      "relation": "onsite",
+      "checked": "2026-12-16"
+    },
+    {
       "program": "musicologie-center-city",
       "school": "childs",
       "relation": "nearby",
@@ -3957,6 +3987,7 @@
         "sunrise-southwark",
         "sunrise-blankenburg",
         "sunrise-mcmichael",
+        "sunrise-powel",
         "sunrise-bluford",
         "sunrise-bryant",
         "sunrise-bregy",
@@ -6170,7 +6201,7 @@
         {
           "program": "parent-infant-center",
           "text": "We currently provide transportation by van from the Samuel Powel School. Van space is very limited and cannot be guaranteed. Teachers meet and walk with children from Lea School and Penn Alexander School.",
-          "read": "2026-12-01",
+          "read": "2026-12-16",
           "how": "browser",
           "by": "provider"
         }
@@ -8914,7 +8945,7 @@
     },
     {
       "program": "made-institute-sunday-sewing",
-      "term": "Winter 2027: 11 Sundays, January 3 to March 14, with no class February 14.",
+      "term": "Spring 2027: March 21 to June 6, with no class March 28 or May 30.",
       "checked": "2026-12-11",
       "url": "https://made-institute.com/weekend-sewing",
       "how": "fetch",
@@ -9101,6 +9132,34 @@
       "stale": false
     },
     {
+      "program": "made-institute-sunday-sewing",
+      "name": "MADE Institute: Sunday Sewing",
+      "on": "2026-12-15",
+      "by": "program manager",
+      "how": "from its listing tools",
+      "fields": [
+        "weekend.summary",
+        "weekend.cost"
+      ],
+      "says": "Weekend classes: Kids Sunday Sewing for ages 6–10 meets in the morning, and T(w)een Sunday Sewing for ages 11 and up meets in the afternoon, at the West Philly studio. Weekend cost: $600 for the 11-session term.",
+      "daysAgo": 3,
+      "stale": false
+    },
+    {
+      "program": "made-institute-sunday-sewing",
+      "name": "MADE Institute: Sunday Sewing",
+      "on": "2026-12-15",
+      "by": "program manager",
+      "how": "from its listing tools",
+      "fields": [
+        "weekend.term",
+        "weekend.cost"
+      ],
+      "says": "Weekend term: Spring 2027: March 21 to June 6, with no class March 28 or May 30. Weekend cost: $600 for the 11-session term.",
+      "daysAgo": 3,
+      "stale": false
+    },
+    {
       "program": "musicologie-center-city",
       "name": "Musicologie Center City",
       "on": "2026-12-17",
@@ -9118,11 +9177,11 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 69,
-      "showingNextSummer": 30,
+      "camps": 70,
+      "showingNextSummer": 31,
       "needingABrowser": 36,
-      "needingAPerson": 1,
-      "notReadYet": 26
+      "needingAPerson": 2,
+      "notReadYet": 25
     },
     "list": [
       {
@@ -9832,6 +9891,16 @@
         "signup": "Sign-ups for the 2027 teen camps opened November 1, 2026, and for the one-week Youth Musical Theatre Camps (ages 7–10/11) on December 1, 2026."
       },
       {
+        "camp": "medical-explorers",
+        "name": "Medical Explorers",
+        "season": 2027,
+        "checked": "2026-12-17",
+        "url": "https://www.medicalexplorers.org/summer-camp",
+        "how": "person",
+        "look": "The Bensalem, PA block on the summer camp page lists the dates, hours, street address and price; the early-bird code and the scholarship form are further down the same page.",
+        "notes": "The whole site returns a Cloudflare block to automated reading (see data/reading.json), so a person reads it. The camp runs one three-day session here, Wednesday to Friday, so its weeks are in \"runs\"."
+      },
+      {
         "camp": "music-theatre-philly-camp",
         "name": "Music Theatre Philly",
         "season": 2027,
@@ -9976,11 +10045,6 @@
         "name": "Haddonfield Friends School Summer Camp",
         "url": "https://hfsfriends.org/summer-camp/",
         "why": "Found on 2026-12-17: the school’s own page names its summer camp in Haddonfield, NJ, but the dates, ages and prices are only in a Google Drive brochure and handbook the gate can’t read. As a New Jersey camp it must also be found on the state’s list of licensed youth camps."
-      },
-      {
-        "name": "Medical Explorers Summer Camp",
-        "url": "https://www.medicalexplorers.org/summer-camp",
-        "why": "Suggested on 2026-12-17 by someone at the program as a three-day summer camp for grades 7 to 12. Nothing could be read: the whole site returns a Cloudflare block to automated reading, so a person has to read it. The place given is in Bensalem, PA, near the 15-mile line, so check the distance; it also needs someone outside it to stand behind it."
       }
     ],
     "dropped": [

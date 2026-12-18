@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-medical-explorers-2026-12-31@phillyafterschool.org
+DTSTAMP:20261218T120000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Medical Explorers: Last day for $75 off with the ear
+ ly-bird code
+DESCRIPTION:https://www.medicalexplorers.org/resource_redire
+ ct/offers/w3F5LrUW?utm_source=phillyafterschool.org&utm_medi
+ um=referral&utm_campaign=directory&utm_content=calendar\n\nF
+ rom Philly After School: https://phillyafterschool.org/
+URL:https://www.medicalexplorers.org/resource_redirect/offer
+ s/w3F5LrUW
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Medical Explorers: Last day for $75 off with the
+  early-bird code
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

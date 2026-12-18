@@ -3138,6 +3138,60 @@
         "look": "The intro gives the season’s dates. “Info & Logistics” has cost, discounts, the shuttle and example daily schedules; each camp’s grades, dates, times and price are in the “Camp Offerings & Schedule” list.",
         "notes": "A plain fetch got HTTP 403 on 2026-12-08 and 2026-12-16; a headless browser read it on 2026-12-16."
       }
+    },
+    {
+      "id": "medical-explorers",
+      "name": "Medical Explorers",
+      "what": "A three-day, hands-on medical camp for 7th to 12th graders, taught by practicing physicians: workshops such as CPR, wilderness medicine, stroke basics, sports medicine and suturing.",
+      "types": [
+        "stem"
+      ],
+      "ages": "Grades 7 to 12",
+      "ageMin": 12,
+      "ageMax": 18,
+      "season": 2027,
+      "weeks": "July 14 to July 16, 2027 (three days)",
+      "runs": [
+        [
+          "2027-07-14",
+          "2027-07-16"
+        ]
+      ],
+      "hours": "9 am to 5 pm",
+      "cost": "$525 for the three days. $75 off with the code EARLYBIRD at checkout before January 1, 2027.",
+      "price": "paid",
+      "aid": "A few sponsors may be able to help cover some of the cost: limited scholarships, by application, awarded on need and interest.",
+      "town": "Bensalem, PA",
+      "travel": true,
+      "address": "3499 Street Rd, Bensalem, PA 19020",
+      "phone": "816-727-3900",
+      "website": "https://www.medicalexplorers.org/summer-camp",
+      "registerUrl": "https://www.medicalexplorers.org/resource_redirect/offers/w3F5LrUW",
+      "dates": [
+        {
+          "date": "2026-12-31",
+          "label": "Last day for $75 off with the early-bird code",
+          "kind": "early"
+        }
+      ],
+      "vouch": {
+        "kind": "nonprofit",
+        "ein": "992414232"
+      },
+      "note": "Run by a nonprofit based in Lee’s Summit, Missouri, that holds camps in several cities; this is its Philadelphia-area session. The camp’s page gives the street address but not the name of the building.",
+      "sources": [
+        {
+          "label": "Medical Explorers: summer camp",
+          "url": "https://www.medicalexplorers.org/summer-camp"
+        }
+      ],
+      "checked": "2026-12-17",
+      "check": {
+        "url": "https://www.medicalexplorers.org/summer-camp",
+        "how": "person",
+        "look": "The Bensalem, PA block on the summer camp page lists the dates, hours, street address and price; the early-bird code and the scholarship form are further down the same page.",
+        "notes": "The whole site returns a Cloudflare block to automated reading (see data/reading.json), so a person reads it. The camp runs one three-day session here, Wednesday to Friday, so its weeks are in \"runs\"."
+      }
     }
   ],
   "todo": [
@@ -3263,11 +3317,6 @@
       "name": "Haddonfield Friends School Summer Camp",
       "url": "https://hfsfriends.org/summer-camp/",
       "why": "Found on 2026-12-17: the school’s own page names its summer camp in Haddonfield, NJ, but the dates, ages and prices are only in a Google Drive brochure and handbook the gate can’t read. As a New Jersey camp it must also be found on the state’s list of licensed youth camps."
-    },
-    {
-      "name": "Medical Explorers Summer Camp",
-      "url": "https://www.medicalexplorers.org/summer-camp",
-      "why": "Suggested on 2026-12-17 by someone at the program as a three-day summer camp for grades 7 to 12. Nothing could be read: the whole site returns a Cloudflare block to automated reading, so a person has to read it. The place given is in Bensalem, PA, near the 15-mile line, so check the distance; it also needs someone outside it to stand behind it."
     }
   ],
   "dropped": [

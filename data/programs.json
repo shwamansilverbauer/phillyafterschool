@@ -3308,7 +3308,7 @@
       "note": "Applications go through Brightwheel (the “After School 26–27 application” link on the page), first come, first served. Current PIC families get preference through early March; then anyone can enroll.",
       "nextTerm": ""
     },
-    "note": "Listed for Lea, Penn Alexander and Powel. Powel doesn’t have a page here yet. Teachers walk children over from Lea and Penn Alexander; the Powel van has very limited space and isn’t guaranteed.",
+    "note": "Listed for Lea, Penn Alexander and Powel. Teachers walk children over from Lea and Penn Alexander; the Powel van has very limited space and isn’t guaranteed.",
     "sources": [
       {
         "label": "PIC After School Center",
@@ -3338,13 +3338,24 @@
           }
         ],
         "checked": "2026-11-16"
+      },
+      "powel": {
+        "relation": "pickup",
+        "note": "PIC’s own page says it brings children from the Samuel Powel School by van, and that van space is very limited and can’t be guaranteed. It takes kindergarten to 4th grade.",
+        "sources": [
+          {
+            "label": "PIC After School Center",
+            "url": "https://parentinfantcenter.org/programs/after-school-center"
+          }
+        ],
+        "checked": "2026-12-16"
       }
     },
     "pickupLists": [
       {
         "text": "We currently provide transportation by van from the Samuel Powel School. Van space is very limited and cannot be guaranteed. Teachers meet and walk with children from Lea School and Penn Alexander School.",
         "url": "https://parentinfantcenter.org/programs/after-school-center",
-        "read": "2026-12-01",
+        "read": "2026-12-16",
         "how": "browser"
       }
     ]
@@ -8079,16 +8090,16 @@
     "scope": "weekend",
     "schools": {},
     "weekend": {
-      "summary": "Kids Sunday Sewing for ages 6–10 meets in the morning, and T(w)een Sunday Sewing for ages 11 and up in the afternoon, at the West Philly studio.",
+      "summary": "Kids Sunday Sewing for ages 6–10 meets in the morning, and T(w)een Sunday Sewing for ages 11 and up meets in the afternoon, at the West Philly studio.",
       "days": [
         "sun"
       ],
       "grades": "1-8",
-      "term": "Winter 2027: 11 Sundays, January 3 to March 14, with no class February 14.",
+      "term": "Spring 2027: March 21 to June 6, with no class March 28 or May 30.",
       "times": {
         "sun": "10 am to noon (ages 6–10), 2 to 4 pm (ages 11 and up)"
       },
-      "cost": "$600 for the 11-session term.",
+      "cost": "$600 for the 11-session term",
       "url": "https://made-institute.com/weekend-sewing",
       "check": {
         "url": "https://made-institute.com/weekend-sewing",
@@ -8141,6 +8152,26 @@
           "grades"
         ],
         "says": "Grades: 2 to 8."
+      },
+      {
+        "on": "2026-12-15",
+        "by": "program manager",
+        "how": "from its listing tools",
+        "fields": [
+          "weekend.summary",
+          "weekend.cost"
+        ],
+        "says": "Weekend classes: Kids Sunday Sewing for ages 6–10 meets in the morning, and T(w)een Sunday Sewing for ages 11 and up meets in the afternoon, at the West Philly studio. Weekend cost: $600 for the 11-session term."
+      },
+      {
+        "on": "2026-12-15",
+        "by": "program manager",
+        "how": "from its listing tools",
+        "fields": [
+          "weekend.term",
+          "weekend.cost"
+        ],
+        "says": "Weekend term: Spring 2027: March 21 to June 6, with no class March 28 or May 30. Weekend cost: $600 for the 11-session term."
       }
     ]
   },
@@ -21868,6 +21899,67 @@
     }
   },
   {
+    "id": "sunrise-powel",
+    "name": "Sunrise of Philadelphia at Powel",
+    "what": "Free after-school program inside Powel, with small-group academic help, a snack, STEM and social-emotional activities",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "free",
+      "Sunrise",
+      "homework help",
+      "Powel",
+      "Powelton",
+      "University City",
+      "West Philadelphia",
+      "childcare"
+    ],
+    "address": "3610 Warren St",
+    "grades": "K-4",
+    "gradeNote": "For Powel students",
+    "hours": "After school on every open school day; Sunrise says the last day of programming is June 8. Its typical day ends with pickup between 5:00 and 5:30 pm, and it says start and end times differ by school.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "cost": "Free",
+    "price": "free",
+    "phone": "215-833-4817",
+    "email": "",
+    "website": "https://www.sunriseofphila.org/school-year",
+    "register": {
+      "how": "contact",
+      "note": "Sunrise’s page has a contact form and its main number, 215-952-2730. It says students in K–5 must come at least 4 days a week, and that students must attend a school where it runs a program."
+    },
+    "note": "Sunrise’s own page lists Samuel Powel School among its sites, at the school’s address, with its own phone number, and says its after-school programs are free at every site. The City’s program locator doesn’t list Sunrise at Powel this year, so ask Sunrise for this site’s hours.",
+    "sources": [
+      {
+        "label": "Sunrise of Philadelphia: school-year program and sites",
+        "url": "https://www.sunriseofphila.org/school-year"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "schools": {
+      "powel": {
+        "relation": "onsite",
+        "note": "Sunrise’s own list of sites names Samuel Powel School, at 3610 Warren St.",
+        "sources": [
+          {
+            "label": "Sunrise of Philadelphia: school-year program and sites",
+            "url": "https://www.sunriseofphila.org/school-year"
+          }
+        ],
+        "checked": "2026-12-16"
+      }
+    }
+  },
+  {
     "id": "mcmichael-clubs",
     "name": "School clubs and programs",
     "what": "Clubs and programs McMichael lists under after-school programming: art, robotics, Dancing Classrooms, Mighty Writers, reading and more",
@@ -32504,6 +32596,11 @@
       "wissahickon-charter-awbury": {
         "relation": "onsite",
         "checked": "2026-12-13"
+      },
+      "wissahickon-charter-fernhill": {
+        "relation": "onsite",
+        "note": "The school’s Family Resources page has an After School registration form for the Fernhill campus.",
+        "checked": "2026-12-16"
       }
     }
   },
@@ -32558,6 +32655,17 @@
       "wissahickon-charter-awbury": {
         "relation": "onsite",
         "checked": "2026-12-13"
+      },
+      "wissahickon-charter-fernhill": {
+        "relation": "onsite",
+        "note": "The school’s handbook says most of its extracurricular activities and sports take place after school, at the Fernhill or the Awbury campus. Ask the office which ones run at Fernhill.",
+        "sources": [
+          {
+            "label": "Wissahickon Charter Student and Family Handbook 2026–27",
+            "url": "https://apos-wissahickon-charter-prod.s3.us-east-1.amazonaws.com/attachments/s0ismn9yfyw689ebrn7t7zbm-student-handbook-26-27-4.pdf"
+          }
+        ],
+        "checked": "2026-12-16"
       }
     },
     "clubs": [
