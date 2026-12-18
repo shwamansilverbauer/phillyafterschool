@@ -1,0 +1,698 @@
+{
+  "run": "add-musicologie-center-city",
+  "items": [
+    {
+      "item": "listing:musicologie-center-city",
+      "kind": "new-listing",
+      "listing": "p:musicologie-center-city",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "",
+          "old": null,
+          "new": {
+            "id": "musicologie-center-city",
+            "name": "Musicologie Center City",
+            "what": "A new music school at 11th and South, opening February 2027: private lessons, group piano classes and a rock band program, plus music classes for babies to 5-year-olds with a grown-up",
+            "types": [
+              "music"
+            ],
+            "offers": [
+              "Private lessons",
+              "Accelerated Piano Lab",
+              "RockStars",
+              "Musicologie Junior"
+            ],
+            "keywords": [
+              "music lessons",
+              "piano",
+              "rock band",
+              "band",
+              "South Street"
+            ],
+            "address": "1100 South St",
+            "neighborhoods": [
+              "Bella Vista"
+            ],
+            "grades": null,
+            "gradeNote": "Private lessons from age 5, Accelerated Piano Lab from 7 and RockStars from 8; Musicologie Junior is for 6 months to 5 years, with a grown-up",
+            "hours": "Not posted yet; ask the program",
+            "cost": "Founders memberships start at $89, with the price locked for 12 months; only 100 are available. Regular prices not posted yet.",
+            "price": "paid",
+            "notPosted": [
+              "days",
+              "hours",
+              "pickup"
+            ],
+            "phone": "215-436-9157",
+            "website": "https://go.musicologie.com/center-city-founders",
+            "register": {
+              "how": "online",
+              "url": "https://go.musicologie.com/center-city-founders",
+              "note": "Founders memberships are open before it opens, and are fully refundable until your first lesson or class."
+            },
+            "note": "Opens in February 2027. Members choose their own lesson days and times. It doesn’t pick children up from school yet; Musicologie told us it plans to add pickup at schools where enough families are interested.",
+            "sources": [
+              {
+                "label": "Musicologie Center City: founders memberships",
+                "url": "https://go.musicologie.com/center-city-founders"
+              }
+            ],
+            "lastVerified": "2026-12-17",
+            "schools": {
+              "mccall": {
+                "relation": "nearby",
+                "distance": "about a third of a mile west, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "nebinger": {
+                "relation": "nearby",
+                "distance": "about half a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "meredith": {
+                "relation": "nearby",
+                "distance": "about half a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "independence-charter": {
+                "relation": "nearby",
+                "distance": "about half a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "greenfield": {
+                "relation": "nearby",
+                "distance": "about a mile southeast, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "stanton": {
+                "relation": "nearby",
+                "distance": "a little over half a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "marian-anderson": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "childs": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile northeast, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "columbus-charter": {
+                "relation": "nearby",
+                "distance": "about a third of a mile north, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "coppin": {
+                "relation": "nearby",
+                "distance": "a little over half a mile north, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "vare-washington": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              }
+            },
+            "told": [
+              {
+                "on": "2026-12-17",
+                "by": "provider",
+                "how": "a message to the site",
+                "fields": [
+                  "schools"
+                ],
+                "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest."
+              }
+            ]
+          },
+          "source": "https://go.musicologie.com/center-city-founders",
+          "quote": "Musicologie Center City will open February 2027.",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "",
+          "old": null,
+          "new": {
+            "id": "musicologie-center-city",
+            "name": "Musicologie Center City",
+            "what": "A new music school at 11th and South, opening February 2027: private lessons, group piano classes and a rock band program, plus music classes for babies to 5-year-olds with a grown-up",
+            "types": [
+              "music"
+            ],
+            "offers": [
+              "Private lessons",
+              "Accelerated Piano Lab",
+              "RockStars",
+              "Musicologie Junior"
+            ],
+            "keywords": [
+              "music lessons",
+              "piano",
+              "rock band",
+              "band",
+              "South Street"
+            ],
+            "address": "1100 South St",
+            "neighborhoods": [
+              "Bella Vista"
+            ],
+            "grades": null,
+            "gradeNote": "Private lessons from age 5, Accelerated Piano Lab from 7 and RockStars from 8; Musicologie Junior is for 6 months to 5 years, with a grown-up",
+            "hours": "Not posted yet; ask the program",
+            "cost": "Founders memberships start at $89, with the price locked for 12 months; only 100 are available. Regular prices not posted yet.",
+            "price": "paid",
+            "notPosted": [
+              "days",
+              "hours",
+              "pickup"
+            ],
+            "phone": "215-436-9157",
+            "website": "https://go.musicologie.com/center-city-founders",
+            "register": {
+              "how": "online",
+              "url": "https://go.musicologie.com/center-city-founders",
+              "note": "Founders memberships are open before it opens, and are fully refundable until your first lesson or class."
+            },
+            "note": "Opens in February 2027. Members choose their own lesson days and times. It doesn’t pick children up from school yet; Musicologie told us it plans to add pickup at schools where enough families are interested.",
+            "sources": [
+              {
+                "label": "Musicologie Center City: founders memberships",
+                "url": "https://go.musicologie.com/center-city-founders"
+              }
+            ],
+            "lastVerified": "2026-12-17",
+            "schools": {
+              "mccall": {
+                "relation": "nearby",
+                "distance": "about a third of a mile west, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "nebinger": {
+                "relation": "nearby",
+                "distance": "about half a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "meredith": {
+                "relation": "nearby",
+                "distance": "about half a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "independence-charter": {
+                "relation": "nearby",
+                "distance": "about half a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "greenfield": {
+                "relation": "nearby",
+                "distance": "about a mile southeast, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "stanton": {
+                "relation": "nearby",
+                "distance": "a little over half a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "marian-anderson": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "childs": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile northeast, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "columbus-charter": {
+                "relation": "nearby",
+                "distance": "about a third of a mile north, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "coppin": {
+                "relation": "nearby",
+                "distance": "a little over half a mile north, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "vare-washington": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              }
+            },
+            "told": [
+              {
+                "on": "2026-12-17",
+                "by": "provider",
+                "how": "a message to the site",
+                "fields": [
+                  "schools"
+                ],
+                "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest."
+              }
+            ]
+          },
+          "source": "https://go.musicologie.com/center-city-founders",
+          "quote": "Group and private music lessons",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "",
+          "old": null,
+          "new": {
+            "id": "musicologie-center-city",
+            "name": "Musicologie Center City",
+            "what": "A new music school at 11th and South, opening February 2027: private lessons, group piano classes and a rock band program, plus music classes for babies to 5-year-olds with a grown-up",
+            "types": [
+              "music"
+            ],
+            "offers": [
+              "Private lessons",
+              "Accelerated Piano Lab",
+              "RockStars",
+              "Musicologie Junior"
+            ],
+            "keywords": [
+              "music lessons",
+              "piano",
+              "rock band",
+              "band",
+              "South Street"
+            ],
+            "address": "1100 South St",
+            "neighborhoods": [
+              "Bella Vista"
+            ],
+            "grades": null,
+            "gradeNote": "Private lessons from age 5, Accelerated Piano Lab from 7 and RockStars from 8; Musicologie Junior is for 6 months to 5 years, with a grown-up",
+            "hours": "Not posted yet; ask the program",
+            "cost": "Founders memberships start at $89, with the price locked for 12 months; only 100 are available. Regular prices not posted yet.",
+            "price": "paid",
+            "notPosted": [
+              "days",
+              "hours",
+              "pickup"
+            ],
+            "phone": "215-436-9157",
+            "website": "https://go.musicologie.com/center-city-founders",
+            "register": {
+              "how": "online",
+              "url": "https://go.musicologie.com/center-city-founders",
+              "note": "Founders memberships are open before it opens, and are fully refundable until your first lesson or class."
+            },
+            "note": "Opens in February 2027. Members choose their own lesson days and times. It doesn’t pick children up from school yet; Musicologie told us it plans to add pickup at schools where enough families are interested.",
+            "sources": [
+              {
+                "label": "Musicologie Center City: founders memberships",
+                "url": "https://go.musicologie.com/center-city-founders"
+              }
+            ],
+            "lastVerified": "2026-12-17",
+            "schools": {
+              "mccall": {
+                "relation": "nearby",
+                "distance": "about a third of a mile west, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "nebinger": {
+                "relation": "nearby",
+                "distance": "about half a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "meredith": {
+                "relation": "nearby",
+                "distance": "about half a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "independence-charter": {
+                "relation": "nearby",
+                "distance": "about half a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "greenfield": {
+                "relation": "nearby",
+                "distance": "about a mile southeast, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "stanton": {
+                "relation": "nearby",
+                "distance": "a little over half a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "marian-anderson": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "childs": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile northeast, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "columbus-charter": {
+                "relation": "nearby",
+                "distance": "about a third of a mile north, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "coppin": {
+                "relation": "nearby",
+                "distance": "a little over half a mile north, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "vare-washington": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              }
+            },
+            "told": [
+              {
+                "on": "2026-12-17",
+                "by": "provider",
+                "how": "a message to the site",
+                "fields": [
+                  "schools"
+                ],
+                "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest."
+              }
+            ]
+          },
+          "source": "https://go.musicologie.com/center-city-founders",
+          "quote": "Get a Founders Membership starting at $89 and up.",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "",
+          "old": null,
+          "new": {
+            "id": "musicologie-center-city",
+            "name": "Musicologie Center City",
+            "what": "A new music school at 11th and South, opening February 2027: private lessons, group piano classes and a rock band program, plus music classes for babies to 5-year-olds with a grown-up",
+            "types": [
+              "music"
+            ],
+            "offers": [
+              "Private lessons",
+              "Accelerated Piano Lab",
+              "RockStars",
+              "Musicologie Junior"
+            ],
+            "keywords": [
+              "music lessons",
+              "piano",
+              "rock band",
+              "band",
+              "South Street"
+            ],
+            "address": "1100 South St",
+            "neighborhoods": [
+              "Bella Vista"
+            ],
+            "grades": null,
+            "gradeNote": "Private lessons from age 5, Accelerated Piano Lab from 7 and RockStars from 8; Musicologie Junior is for 6 months to 5 years, with a grown-up",
+            "hours": "Not posted yet; ask the program",
+            "cost": "Founders memberships start at $89, with the price locked for 12 months; only 100 are available. Regular prices not posted yet.",
+            "price": "paid",
+            "notPosted": [
+              "days",
+              "hours",
+              "pickup"
+            ],
+            "phone": "215-436-9157",
+            "website": "https://go.musicologie.com/center-city-founders",
+            "register": {
+              "how": "online",
+              "url": "https://go.musicologie.com/center-city-founders",
+              "note": "Founders memberships are open before it opens, and are fully refundable until your first lesson or class."
+            },
+            "note": "Opens in February 2027. Members choose their own lesson days and times. It doesn’t pick children up from school yet; Musicologie told us it plans to add pickup at schools where enough families are interested.",
+            "sources": [
+              {
+                "label": "Musicologie Center City: founders memberships",
+                "url": "https://go.musicologie.com/center-city-founders"
+              }
+            ],
+            "lastVerified": "2026-12-17",
+            "schools": {
+              "mccall": {
+                "relation": "nearby",
+                "distance": "about a third of a mile west, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "nebinger": {
+                "relation": "nearby",
+                "distance": "about half a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "meredith": {
+                "relation": "nearby",
+                "distance": "about half a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "independence-charter": {
+                "relation": "nearby",
+                "distance": "about half a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "greenfield": {
+                "relation": "nearby",
+                "distance": "about a mile southeast, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "stanton": {
+                "relation": "nearby",
+                "distance": "a little over half a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "marian-anderson": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "childs": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile northeast, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "columbus-charter": {
+                "relation": "nearby",
+                "distance": "about a third of a mile north, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "coppin": {
+                "relation": "nearby",
+                "distance": "a little over half a mile north, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "vare-washington": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              }
+            },
+            "told": [
+              {
+                "on": "2026-12-17",
+                "by": "provider",
+                "how": "a message to the site",
+                "fields": [
+                  "schools"
+                ],
+                "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest."
+              }
+            ]
+          },
+          "source": "https://go.musicologie.com/center-city-founders",
+          "quote": "Only 100 Founders Memberships available.",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "",
+          "old": null,
+          "new": {
+            "id": "musicologie-center-city",
+            "name": "Musicologie Center City",
+            "what": "A new music school at 11th and South, opening February 2027: private lessons, group piano classes and a rock band program, plus music classes for babies to 5-year-olds with a grown-up",
+            "types": [
+              "music"
+            ],
+            "offers": [
+              "Private lessons",
+              "Accelerated Piano Lab",
+              "RockStars",
+              "Musicologie Junior"
+            ],
+            "keywords": [
+              "music lessons",
+              "piano",
+              "rock band",
+              "band",
+              "South Street"
+            ],
+            "address": "1100 South St",
+            "neighborhoods": [
+              "Bella Vista"
+            ],
+            "grades": null,
+            "gradeNote": "Private lessons from age 5, Accelerated Piano Lab from 7 and RockStars from 8; Musicologie Junior is for 6 months to 5 years, with a grown-up",
+            "hours": "Not posted yet; ask the program",
+            "cost": "Founders memberships start at $89, with the price locked for 12 months; only 100 are available. Regular prices not posted yet.",
+            "price": "paid",
+            "notPosted": [
+              "days",
+              "hours",
+              "pickup"
+            ],
+            "phone": "215-436-9157",
+            "website": "https://go.musicologie.com/center-city-founders",
+            "register": {
+              "how": "online",
+              "url": "https://go.musicologie.com/center-city-founders",
+              "note": "Founders memberships are open before it opens, and are fully refundable until your first lesson or class."
+            },
+            "note": "Opens in February 2027. Members choose their own lesson days and times. It doesn’t pick children up from school yet; Musicologie told us it plans to add pickup at schools where enough families are interested.",
+            "sources": [
+              {
+                "label": "Musicologie Center City: founders memberships",
+                "url": "https://go.musicologie.com/center-city-founders"
+              }
+            ],
+            "lastVerified": "2026-12-17",
+            "schools": {
+              "mccall": {
+                "relation": "nearby",
+                "distance": "about a third of a mile west, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "nebinger": {
+                "relation": "nearby",
+                "distance": "about half a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "meredith": {
+                "relation": "nearby",
+                "distance": "about half a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "independence-charter": {
+                "relation": "nearby",
+                "distance": "about half a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "greenfield": {
+                "relation": "nearby",
+                "distance": "about a mile southeast, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "stanton": {
+                "relation": "nearby",
+                "distance": "a little over half a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "marian-anderson": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile east, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "childs": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile northeast, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "columbus-charter": {
+                "relation": "nearby",
+                "distance": "about a third of a mile north, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "coppin": {
+                "relation": "nearby",
+                "distance": "a little over half a mile north, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              },
+              "vare-washington": {
+                "relation": "nearby",
+                "distance": "about three quarters of a mile northwest, at 11th and South",
+                "note": "Doesn’t pick up yet. Musicologie names this school among the ones it serves.",
+                "checked": "2026-12-17"
+              }
+            },
+            "told": [
+              {
+                "on": "2026-12-17",
+                "by": "provider",
+                "how": "a message to the site",
+                "fields": [
+                  "schools"
+                ],
+                "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest."
+              }
+            ]
+          },
+          "source": "https://go.musicologie.com/center-city-founders",
+          "quote": "Fully refundable until your first lesson or class.",
+          "read": "2026-12-17",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
