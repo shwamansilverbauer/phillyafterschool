@@ -9171,6 +9171,20 @@
       "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest.",
       "daysAgo": 1,
       "stale": false
+    },
+    {
+      "program": "musicologie-center-city",
+      "name": "Musicologie Center City",
+      "on": "2026-12-18",
+      "by": "program manager",
+      "how": "from its listing tools",
+      "fields": [
+        "days",
+        "grades"
+      ],
+      "says": "Days: Monday to Friday. Grades: PK to 8.",
+      "daysAgo": 0,
+      "stale": false
     }
   ],
   "asks": [],
