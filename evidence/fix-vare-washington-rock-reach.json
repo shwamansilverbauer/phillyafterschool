@@ -1,0 +1,169 @@
+{
+  "run": "fix-vare-washington-rock-reach",
+  "items": [
+    {
+      "item": "link:rock-school-for-dance",
+      "kind": "update",
+      "listing": "p:rock-school-for-dance",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "what",
+          "old": "Ballet school on South Broad Street: a weekday class that collects Vare-Washington students, and Saturday pre-ballet for ages 3 to 6",
+          "new": "Ballet school on South Broad Street: Rock Reach, a free after-school dance program for Vare-Washington’s 1st and 2nd graders, and Saturday pre-ballet for ages 3 to 6",
+          "source": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
+          "quote": "Rock Reach After-School Program is now open to 1st and 2nd grade students.",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": "PK-4",
+          "new": "PK-2",
+          "source": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
+          "quote": "Rock Reach After-School Program is now open to 1st and 2nd grade students.",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": "Pre-ballet for ages 3–6 on Saturdays; the Vare-Washington class is for grades 2–4.",
+          "new": "Pre-ballet for ages 3–6 on Saturdays; Rock Reach at Vare-Washington is for grades 1–2.",
+          "source": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
+          "quote": "Rock Reach After-School Program is now open to 1st and 2nd grade students.",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": "For Vare-Washington students in grades 2–4, per the school’s page: collected at 3 pm, class to 4:15 pm, pickup at the Rock School. Saturday pre-ballet for ages 3–6 is separate.",
+          "new": "For Vare-Washington students in grades 1–2, per the school’s page: Rock Reach on Tuesdays and Thursdays, with chaperoned transportation from school, dance lessons and dinner, and pick up at 6:00 pm at the Rock School. Saturday pre-ballet for ages 3–6 is separate.",
+          "source": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
+          "quote": "Pick Up: 6:00 PM at The Rock School (Broad & Washington)",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": "For Vare-Washington students in grades 2–4, per the school’s page: collected at 3 pm, class to 4:15 pm, pickup at the Rock School. Saturday pre-ballet for ages 3–6 is separate.",
+          "new": "For Vare-Washington students in grades 1–2, per the school’s page: Rock Reach on Tuesdays and Thursdays, with chaperoned transportation from school, dance lessons and dinner, and pick up at 6:00 pm at the Rock School. Saturday pre-ballet for ages 3–6 is separate.",
+          "source": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
+          "quote": "This is a 100% FREE program running Tuesdays and Thursdays, and includes:",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "days",
+          "old": null,
+          "new": [
+            "tue",
+            "thu"
+          ],
+          "source": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
+          "quote": "This is a 100% FREE program running Tuesdays and Thursdays, and includes:",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.vare-washington",
+          "old": {
+            "relation": "pickup",
+            "distance": "about half a mile west, at Broad and Washington",
+            "note": "Vare-Washington’s own after-school page says the Rock School collects students at 3 pm for a class that runs to 4:15 pm, with pickup at the Rock School, for grades 2–4, and says to ask Dr. Barnes at the school. The Rock School’s own site can’t be read automatically, so confirm with the school.",
+            "sources": [
+              {
+                "label": "Vare-Washington after-school page",
+                "url": "https://vare.philasd.org/"
+              }
+            ],
+            "checked": "2026-11-07"
+          },
+          "new": {
+            "relation": "pickup",
+            "distance": "about half a mile west, at Broad and Washington",
+            "price": "free",
+            "cost": "Rock Reach is free for Vare-Washington students.",
+            "note": "Vare-Washington’s own after-school page lists Rock Reach for 2026–27: 1st and 2nd graders, free, on Tuesdays and Thursdays, with chaperoned transportation from school to the Rock School, dance lessons and dinner. Families pick up at 6:00 pm at the Rock School. Ask the school how to get a spot.",
+            "sources": [
+              {
+                "label": "Vare-Washington: before and aftercare at VW",
+                "url": "https://web.vwtigers.com/before-and-aftercare-at-vw/"
+              }
+            ],
+            "checked": "2026-12-17"
+          },
+          "source": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
+          "quote": "Pick Up: 6:00 PM at The Rock School (Broad & Washington)",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.vare-washington",
+          "old": {
+            "relation": "pickup",
+            "distance": "about half a mile west, at Broad and Washington",
+            "note": "Vare-Washington’s own after-school page says the Rock School collects students at 3 pm for a class that runs to 4:15 pm, with pickup at the Rock School, for grades 2–4, and says to ask Dr. Barnes at the school. The Rock School’s own site can’t be read automatically, so confirm with the school.",
+            "sources": [
+              {
+                "label": "Vare-Washington after-school page",
+                "url": "https://vare.philasd.org/"
+              }
+            ],
+            "checked": "2026-11-07"
+          },
+          "new": {
+            "relation": "pickup",
+            "distance": "about half a mile west, at Broad and Washington",
+            "price": "free",
+            "cost": "Rock Reach is free for Vare-Washington students.",
+            "note": "Vare-Washington’s own after-school page lists Rock Reach for 2026–27: 1st and 2nd graders, free, on Tuesdays and Thursdays, with chaperoned transportation from school to the Rock School, dance lessons and dinner. Families pick up at 6:00 pm at the Rock School. Ask the school how to get a spot.",
+            "sources": [
+              {
+                "label": "Vare-Washington: before and aftercare at VW",
+                "url": "https://web.vwtigers.com/before-and-aftercare-at-vw/"
+              }
+            ],
+            "checked": "2026-12-17"
+          },
+          "source": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
+          "quote": "This is a 100% FREE program running Tuesdays and Thursdays, and includes:",
+          "read": "2026-12-17",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.vare-washington",
+          "old": {
+            "relation": "pickup",
+            "distance": "about half a mile west, at Broad and Washington",
+            "note": "Vare-Washington’s own after-school page says the Rock School collects students at 3 pm for a class that runs to 4:15 pm, with pickup at the Rock School, for grades 2–4, and says to ask Dr. Barnes at the school. The Rock School’s own site can’t be read automatically, so confirm with the school.",
+            "sources": [
+              {
+                "label": "Vare-Washington after-school page",
+                "url": "https://vare.philasd.org/"
+              }
+            ],
+            "checked": "2026-11-07"
+          },
+          "new": {
+            "relation": "pickup",
+            "distance": "about half a mile west, at Broad and Washington",
+            "price": "free",
+            "cost": "Rock Reach is free for Vare-Washington students.",
+            "note": "Vare-Washington’s own after-school page lists Rock Reach for 2026–27: 1st and 2nd graders, free, on Tuesdays and Thursdays, with chaperoned transportation from school to the Rock School, dance lessons and dinner. Families pick up at 6:00 pm at the Rock School. Ask the school how to get a spot.",
+            "sources": [
+              {
+                "label": "Vare-Washington: before and aftercare at VW",
+                "url": "https://web.vwtigers.com/before-and-aftercare-at-vw/"
+              }
+            ],
+            "checked": "2026-12-17"
+          },
+          "source": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
+          "quote": "Rock Reach After-School Program is now open to 1st and 2nd grade students.",
+          "read": "2026-12-17",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
