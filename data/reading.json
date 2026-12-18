@@ -430,5 +430,11 @@
     "how": "browser",
     "why": "A plain fetch got HTTP 403 on 2026-12-16; a headless browser read the summer camps page.",
     "seen": "2026-12-16"
+  },
+  {
+    "match": "medicalexplorers.org",
+    "how": "person",
+    "why": "The whole site (hosted on Kajabi) returns a Cloudflare block page (HTTP 403, “Sorry, you have been blocked”) to a plain fetch and to a browser, seen 2026-12-17. A person reads the page.",
+    "seen": "2026-12-17"
   }
 ]
