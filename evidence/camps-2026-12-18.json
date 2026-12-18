@@ -1,0 +1,341 @@
+{
+  "run": "camps-2026-12-18",
+  "items": [
+    {
+      "item": "camp:summer-at-baldwin-day-camp",
+      "kind": "new-listing",
+      "listing": "c:summer-at-baldwin-day-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Summer at Baldwin Day Camp",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "Sign up for Summer at Baldwin Day Camp",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A themed day camp on The Baldwin School’s Bryn Mawr campus for girls and boys, with creative arts, sports, swimming lessons, nature, special events and field trips; each week has its own theme.",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "Summer at Baldwin offers an engaging summer experience filled with creative arts, sports, swimming lessons, themed activities, special events, field trips, and nature explorations.",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp"
+          ],
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "A themed day camp for girls and boys in rising Pre-K to Grade 6!",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Rising pre-K to 6th grade, in two groups: Junior Explorers (rising pre-K to 1st grade, 4 years old by September 1, 2027) and Explorers (rising 2nd to 6th grade)",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "Junior Explorers - Rising Pre-K through Grade 1 (4 years old by Sept. 1st, 2027) Explorers - Rising Grades 2-6",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 4,
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "(4 years old by Sept. 1st, 2027)",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin",
+          "quote": "Camp kicks off in June 2027!",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to August 6, 2027, seven weeks; the fourth week runs July 6 to 9",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "June 21 - August 6",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to August 6, 2027, seven weeks; the fourth week runs July 6 to 9",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin",
+          "quote": "Camp kicks off in June 2027!",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to August 6, 2027, seven weeks; the fourth week runs July 6 to 9",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "July 6–9: Under the Big Top",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8:15 am to 3:30 pm for Junior Explorers; 8:15 am to 4 pm for Explorers",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "Junior Explorers: 8:15 a.m. - 3:30 p.m. Explorers: 8:15 a.m. - 4 p.m.",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "After care until 5 pm, $200 a week or $40 a day.",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "Weekly After Care Until 5 p.m.: $200 per week Daily After Care Until 5 p.m.: $40 per day",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$600 a week for Junior Explorers, $650 a week for Explorers; 5% off for six weeks or more.",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "Junior Explorers: $600 per week Explorers: $650 per week",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$600 a week for Junior Explorers, $650 a week for Explorers; 5% off for six weeks or more.",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "Summer5, sign up for at least 6 weeks of camp receive 5% off total enrollment.",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 600,
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "Junior Explorers: $600 per week",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "Junior Explorers: $600 per week",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "701 Montgomery Ave, Bryn Mawr, PA 19010",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "701 MONTGOMERY AVENUE BRYN MAWR, PA 19010",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Bryn Mawr, PA",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "701 MONTGOMERY AVENUE BRYN MAWR, PA 19010",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-525-2700",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "(610) 525-2700",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://summeratbaldwin.campbrainregistration.com/",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration is open.",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "Register today!",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page prints the weeks without a year; they are 2027’s, as the school’s summer page says camp starts in June 2027 and the ages are given as of September 1, 2027. Explorers go on off-campus field trips.",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin",
+          "quote": "Camp kicks off in June 2027!",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page prints the weeks without a year; they are 2027’s, as the school’s summer page says camp starts in June 2027 and the ages are given as of September 1, 2027. Explorers go on off-campus field trips.",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "(4 years old by Sept. 1st, 2027)",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page prints the weeks without a year; they are 2027’s, as the school’s summer page says camp starts in June 2027 and the ages are given as of September 1, 2027. Explorers go on off-campus field trips.",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "(The Explorers will take part in a variety of off-campus field trips.)",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231352619",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information].label",
+          "old": null,
+          "new": "Summer at Baldwin information",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information].url",
+          "old": null,
+          "new": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.baldwinschool.org/about/summer-at-baldwin].label",
+          "old": null,
+          "new": "Summer at Baldwin",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.baldwinschool.org/about/summer-at-baldwin].url",
+          "old": null,
+          "new": "https://www.baldwinschool.org/about/summer-at-baldwin",
+          "source": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:neighborhub-summer-in-the-city",
+      "kind": "update",
+      "listing": "c:neighborhub-summer-in-the-city",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:camp-nerd-street",
+      "kind": "update",
+      "listing": "c:camp-nerd-street",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:ceo-camp-phield-house",
+      "kind": "update",
+      "listing": "c:ceo-camp-phield-house",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:circus-arts-camp",
+      "kind": "update",
+      "listing": "c:circus-arts-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:drexel-young-dragons",
+      "kind": "update",
+      "listing": "c:drexel-young-dragons",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:natural-creativity-camp",
+      "kind": "update",
+      "listing": "c:natural-creativity-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:wissahickon-figure-skating",
+      "kind": "update",
+      "listing": "c:wissahickon-figure-skating",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:work-to-ride-camp",
+      "kind": "update",
+      "listing": "c:work-to-ride-camp",
+      "outcome": "no-change",
+      "fields": []
+    }
+  ]
+}
