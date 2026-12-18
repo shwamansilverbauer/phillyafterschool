@@ -31401,13 +31401,11 @@
     "neighborhoods": [
       "Bella Vista"
     ],
-    "grades": null,
-    "gradeNote": "Private lessons from age 5, Accelerated Piano Lab from 7 and RockStars from 8; Musicologie Junior is for 6 months to 5 years, with a grown-up",
+    "grades": "PK-8",
     "hours": "Not posted yet; ask the program",
     "cost": "Founders memberships start at $89, with the price locked for 12 months; only 100 are available. Regular prices not posted yet.",
     "price": "paid",
     "notPosted": [
-      "days",
       "hours",
       "pickup"
     ],
@@ -31503,7 +31501,24 @@
           "schools"
         ],
         "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest."
+      },
+      {
+        "on": "2026-12-18",
+        "by": "program manager",
+        "how": "from its listing tools",
+        "fields": [
+          "days",
+          "grades"
+        ],
+        "says": "Days: Monday to Friday. Grades: PK to 8."
       }
+    ],
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
     ]
   }
 ]
