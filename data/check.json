@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 506,
+    "pages": 507,
     "pagesNeedingABrowser": 105,
     "pagesNeedingAPerson": 27,
-    "links": 502,
+    "links": 513,
     "pickupLinks": 137,
     "pickupOnAStoredList": 115,
     "pickupFromAThirdPartyList": 0,
@@ -3804,6 +3804,72 @@
       "checked": "2026-12-16"
     },
     {
+      "program": "musicologie-center-city",
+      "school": "childs",
+      "relation": "nearby",
+      "checked": "2026-12-17"
+    },
+    {
+      "program": "musicologie-center-city",
+      "school": "columbus-charter",
+      "relation": "nearby",
+      "checked": "2026-12-17"
+    },
+    {
+      "program": "musicologie-center-city",
+      "school": "coppin",
+      "relation": "nearby",
+      "checked": "2026-12-17"
+    },
+    {
+      "program": "musicologie-center-city",
+      "school": "greenfield",
+      "relation": "nearby",
+      "checked": "2026-12-17"
+    },
+    {
+      "program": "musicologie-center-city",
+      "school": "independence-charter",
+      "relation": "nearby",
+      "checked": "2026-12-17"
+    },
+    {
+      "program": "musicologie-center-city",
+      "school": "marian-anderson",
+      "relation": "nearby",
+      "checked": "2026-12-17"
+    },
+    {
+      "program": "musicologie-center-city",
+      "school": "mccall",
+      "relation": "nearby",
+      "checked": "2026-12-17"
+    },
+    {
+      "program": "musicologie-center-city",
+      "school": "meredith",
+      "relation": "nearby",
+      "checked": "2026-12-17"
+    },
+    {
+      "program": "musicologie-center-city",
+      "school": "nebinger",
+      "relation": "nearby",
+      "checked": "2026-12-17"
+    },
+    {
+      "program": "musicologie-center-city",
+      "school": "stanton",
+      "relation": "nearby",
+      "checked": "2026-12-17"
+    },
+    {
+      "program": "musicologie-center-city",
+      "school": "vare-washington",
+      "relation": "nearby",
+      "checked": "2026-12-17"
+    },
+    {
       "program": "rock-school-for-dance",
       "school": "vare-washington",
       "relation": "pickup",
@@ -5592,6 +5658,14 @@
       "why": "A Squarespace site that builds its pages with JavaScript; a plain fetch of a campus page gets little text, and the handbooks are PDFs linked from Important Links.",
       "programs": [
         "gla-southwest-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://go.musicologie.com/center-city-founders",
+      "how": "fetch",
+      "programs": [
+        "musicologie-center-city"
       ],
       "lists": []
     },
@@ -9024,6 +9098,19 @@
       ],
       "says": "Grades: 2 to 8.",
       "daysAgo": 3,
+      "stale": false
+    },
+    {
+      "program": "musicologie-center-city",
+      "name": "Musicologie Center City",
+      "on": "2026-12-17",
+      "by": "provider",
+      "how": "a message to the site",
+      "fields": [
+        "schools"
+      ],
+      "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest.",
+      "daysAgo": 1,
       "stale": false
     }
   ],
