@@ -9173,6 +9173,19 @@
       "stale": false
     },
     {
+      "program": "made-institute-after-school",
+      "name": "MADE Institute: After School Fashion Club",
+      "on": "2026-12-18",
+      "by": "program manager",
+      "how": "from its listing tools",
+      "fields": [
+        "cost"
+      ],
+      "says": "Cost: Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ag.",
+      "daysAgo": 0,
+      "stale": false
+    },
+    {
       "program": "musicologie-center-city",
       "name": "Musicologie Center City",
       "on": "2026-12-18",
