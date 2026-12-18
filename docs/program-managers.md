@@ -275,8 +275,13 @@ about it is sent anywhere.
 
 Built, and kept out of sight until there is a way to pay for one. A premium listing adds, on top of everything a
 claimed listing already has: up to six photos and a logo, a section in the program's own words, an offer or event
-line, a button parents use to send the program a question, fuller numbers, and a flyer. It never
-changes where a listing appears in a list, and it has no say over reviews.
+line, a button parents use to send the program a question, fuller numbers, and a flyer. While events are on (step B1),
+a listing that pays for it can also have up to 10 events up at once, where any claimed listing has one
+(`docs/events.md`). It never changes where a listing appears in a list, and it has no say over reviews.
+
+- **Events: up to 10** is `events = 1` on the listing's `premium` row. A payment through Stripe sets it; for a listing made
+  premium by hand, the owner presses "Events: up to 10" beside it on `/edit/claims/` (needs `decide`). A free program's
+  no-charge premium doesn't have it: it posts one at a time like everyone. The sign-up page doesn't mention it yet (step B4).
 
 - **The switch.** `"groups": { "premium": ... }` in `site.config.json`: leave it out (or `false`) and nothing premium
   exists anywhere; `"preview"` and the tools work, but what a program adds shows on its listing only to the people
@@ -446,7 +451,7 @@ the owner.
 What each event does:
 
 - **`checkout.session.completed`** (and `checkout.session.async_payment_succeeded`, for a bank payment that landed
-  later). A subscription makes the listing named by `client_reference_id` premium (`via` `stripe`, with Stripe's
+  later). A subscription makes the listing named by `client_reference_id` premium (`via` `stripe`, `events` 1, with Stripe's
   customer and subscription ids, and the plan the manager signed up for), clears its sign-up, and emails its managers
   ("… is a premium listing now", editable on `/edit/emails/`) with a link to their tools and to Stripe's billing page.
   While the Sponsored page is on, the email also says the listing comes with a tile there (see "The Sponsored
@@ -536,6 +541,8 @@ Decisions that later features have to respect:
   parent can choose to buy for a pin their child has earned; nothing on the site depends on them, and they are never
   offered on the child's own screens.)
 - A free program's listing stays free, including claiming it and keeping it up to date.
+- Every claimed listing can have one event up at a time, free, whatever it pays (step B1, `docs/events.md`). Sign-up
+  dates, terms, camp weeks and day-off camps are listing facts, not events: free, with no limit.
 - The plan is that more parents using the site is what makes it worth a program manager's while. Paid placement
   is on one page only, the Sponsored page, where every tile is labeled; nothing paid changes the order of any list.
 

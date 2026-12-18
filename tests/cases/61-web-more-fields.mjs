@@ -13,6 +13,10 @@ const keyFile = site => path.join(site.dir, 'phillyafterschool-github.key');
 const dataFile = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+// What the listing's weekend classes say now, read from the data rather than written in here: its term, days and times
+// change with the season, from the runs or its own manager, and the test checks the page shows whatever they are.
+const MADE_WK = dataFile('data/programs.json').find(p => 'p:' + p.id === MADE).weekend;
+const WDAY = { sat: 'Saturday', sun: 'Sunday' };
 
 test('more fields in a browser: a weekend-only listing has weekend fields and no weekday boxes, and saves a session; a camp has its own tools; a weekday listing keeps its boxes and folds weekend classes away; switched off, none of it', async (ctx) => {
   const { site, github, api } = ctx;
@@ -57,9 +61,9 @@ test('more fields in a browser: a weekend-only listing has weekend fields and no
     eq(await fields.getByText('Starts at school dismissal').count(), 0, 'no dismissal box');
     eq(await fields.getByLabel('Ends at (pick up by)').count(), 0, 'no pick-up-by box');
     includes(await wk.locator('h4').first().innerText(), 'Weekend classes');
-    ok(await wk.getByLabel('Sunday', { exact: true }).isChecked(), 'Sunday is ticked');
-    includes(await wk.locator('.more-times .lf-now').first().innerText(), 'Your listing says now: Sunday 10 am to noon');
-    includes(await wk.locator('.more-sessions .lf-now').first().innerText(), 'Winter 2027');
+    for (const d of MADE_WK.days) ok(await wk.getByLabel(WDAY[d], { exact: true }).isChecked(), WDAY[d] + ' is ticked');
+    includes(await wk.locator('.more-times .lf-now').first().innerText(), 'Your listing says now: ' + Object.keys(MADE_WK.times).map(d => WDAY[d] + ' ' + MADE_WK.times[d]).join('; '));
+    includes(await wk.locator('.more-sessions .lf-now').first().innerText(), 'Your listing says now: ' + MADE_WK.term);
     for (const h of ['Sign-up dates', 'Sign-up link', 'When next term’s sign-ups open']) ok(await u1.locator('form.claim-more h4', { hasText: h }).count() === 1, h);
     // A session, saved from the page: it goes in a pull request, and the page says it goes on within the hour.
     const s1 = plus(today(), 40), s2 = plus(today(), 110);

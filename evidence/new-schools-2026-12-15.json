@@ -1,0 +1,52 @@
+{
+  "run": "new-schools-2026-12-15",
+  "items": [
+    {
+      "item": "school:coppin",
+      "kind": "update",
+      "listing": "s:coppin",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "alsoListed.items",
+          "old": [
+            "Fitness Alive, 267-702-6043. Its own site says its aftercare is paused, so ask before counting on it."
+          ],
+          "new": [
+            "Fitness Alive (714 Reed St), 267-702-6043. Its own aftercare page says its Wednesday aftercare, which picked up from Coppin, did not come back for the 2025–26 school year, and it names no later year. Its weekend swim lessons have their own listing."
+          ],
+          "source": "https://fitnessalivephilly.com/aftercare",
+          "quote": "Due to needed programmatic changes, however, we’ve decided we will not be returning with an Aftercare program in the 2025-2026 school year.",
+          "read": "2026-12-15",
+          "how": "fetch"
+        },
+        {
+          "path": "alsoListed.items",
+          "old": [
+            "Fitness Alive, 267-702-6043. Its own site says its aftercare is paused, so ask before counting on it."
+          ],
+          "new": [
+            "Fitness Alive (714 Reed St), 267-702-6043. Its own aftercare page says its Wednesday aftercare, which picked up from Coppin, did not come back for the 2025–26 school year, and it names no later year. Its weekend swim lessons have their own listing."
+          ],
+          "source": "https://fitnessalivephilly.com/aftercare",
+          "quote": "Wednesdays from 3-5:30 @ South Philly (714 Reed Street) No aftercare on the following dates",
+          "read": "2026-12-15",
+          "how": "fetch"
+        },
+        {
+          "path": "alsoListed.items",
+          "old": [
+            "Fitness Alive, 267-702-6043. Its own site says its aftercare is paused, so ask before counting on it."
+          ],
+          "new": [
+            "Fitness Alive (714 Reed St), 267-702-6043. Its own aftercare page says its Wednesday aftercare, which picked up from Coppin, did not come back for the 2025–26 school year, and it names no later year. Its weekend swim lessons have their own listing."
+          ],
+          "source": "https://fitnessalivephilly.com/aftercare",
+          "quote": "Parents can drop off or Fitness Alive can provide school pickup from Kirkbride, Coppin and Southwark",
+          "read": "2026-12-15",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}

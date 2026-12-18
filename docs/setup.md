@@ -62,6 +62,10 @@ host; without it the copy turns everyone away. `docs/staging.md` says the rest. 
 1. A change is merged into the `main` branch (edit a file on GitHub, or approve a proposed change).
 2. GitHub builds the site automatically (`.github/workflows/publish.yml`), runs the tests (below) against a local copy, and puts the finished files on the `live` branch.
 3. The web host is connected to the `live` branch and deploys it.
+4. Then the same commit is built again as the staging copy, with every switch on, and put on the `staging-live` branch,
+   which `staging.phillyafterschool.org` deploys (`.github/workflows/staging.yml`, started by the publish's last step;
+   see "Putting staging up" in `docs/staging.md`). It stops nothing: if it fails, staging keeps the copy it had, the
+   admin home shows it in red, and the live site is as step 3 left it.
 
 If the data has a problem, or a test fails, step 2 stops and the live site stays as it was. The "Actions" tab on GitHub shows what went wrong.
 
@@ -85,7 +89,7 @@ To put the site on a different host, run `node build.mjs` and upload the content
 `.github/workflows/publish.yml` also runs once a night. Nothing in the data changes, but the pages do: a day off that
 has gone by comes off the day-camp page, and the summer schedule moves to the next summer on September 1. Pages hide
 past days in the browser as well, so nothing stale shows in between. If the built site is unchanged, nothing is
-published.
+published. Staging is rebuilt after it as well.
 
 ## Changing the site's address
 
@@ -160,11 +164,11 @@ below).
 | The site's emails, `/edit/emails/` | `emails` | Changing a sentence: `wording` |
 | Site numbers, `/edit/stats/` | `numbers` | |
 | Families asking, `/edit/requests/` | `listings` | |
-| Claims, `/edit/claims/` | `listings`, to read | Every button, the "Who" column and the grant form: `decide` |
+| Claims, `/edit/claims/` | `listings`, to read | Every button ("Events: up to 10" among them), the "Who" column and the grant form: `decide` |
 | Premium listings, `/edit/premium/` | `listings`, to read | Turn premium off, the tile buttons and the "Who runs it" column: `decide`. Not built while premium is `off` |
-| Updates to approve, `/edit/updates/` | `listings`, to read | Every button, who sent each thing and the photos: `decide`; Push it live: `publish` |
+| Updates to approve, `/edit/updates/` | `listings`, to read | Every button, who sent each thing and the photos: `decide`; Push it live, and Publish on an event: `publish` |
 | The queue, `/edit/queue/` | `decide` | |
-| Needs you, `/edit/needs/` | `decide`, `publish` or `mail` | Claims, photos, words, premium and queue items, and declining a review: `decide`. Approve, Decline, Undo and publishing a review: `publish`. Mail: `mail` (anyone else sees a count). The autopilot's mode and "Code merges by itself": `switches`. Code waiting for you, with Approve and Decline: `publish-code` (owners) |
+| Needs you, `/edit/needs/` | `decide`, `publish` or `mail` | Claims, photos, words, events, premium and queue items, and declining a review: `decide`. Approve, Decline, Undo and publishing a review or an event: `publish`. Mail: `mail` (anyone else sees a count). The autopilot's mode and "Code merges by itself": `switches`. Code waiting for you, with Approve and Decline: `publish-code` (owners) |
 | What the autopilot merged, `/edit/autopilot/` | `decide` or `publish` | Undo on a run's merge: `publish`. Undo on a code merge: `publish-code` (owners) |
 | School closings, `/edit/closures/` (step P8) | `decide` or `publish` | Take it back and the dry run: `publish` |
 | Switches, `/edit/switches/` | Anyone on the team, to read | Turning one: `switches` |
@@ -193,7 +197,9 @@ below).
 - **The admin home** (`/edit/home/`, `src/server/edit-home.php`) is every page the person can open on one page: what
   waits on Needs you that is theirs to do, by kind, each switch on or off, and a card for each of their pages with a line
   about it and its count where there is one, under the side menu's headings in its order. Counts only. The "Admin"
-  link opens it, and the frame's top bar links back to it from every admin page.
+  link opens it, and the frame's top bar links back to it from every admin page. Since step S2 it also has a line on
+  staging's last build, green or red, with "Open staging", for everyone on the team ("Putting staging up" in
+  `docs/staging.md`).
 - `/edit/claims/` also links to the hidden test listings.
 - **Every admin page brings the note up to date.** Each page in the frame writes the pages this account opens into
   `pas-team` (`teamNote` in `adminLayout()`, from `edit_pages()`), so the public site's "Admin" link follows a change on
@@ -288,7 +294,8 @@ from the admin's side menu and the admin home.
   (`"datesNeedAccount"`, built off; see the section of that name in `docs/pages.md`); and step P8's two closings
   switches, one setting that is a list, `"closures"`: "The closings watch, for you only" (`watch`) and "School closings
   for families and programs" (`families`), both built off (see `docs/closures.md`; where and when the watch reads is
-  `"closures"` in `site.config.json`, not a switch). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
+  `"closures"` in `site.config.json`, not a switch); and step B1's "Events from listings" (`"events"`, built off; see
+  `docs/events.md`; its numbers are `"eventsRules"` in `site.config.json`). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
   reading waits for the manager's yes before it goes to Josh, 3) and `"queueRunTimes"` (when the queue run reads the
   queue, Philadelphia time, for "next at 2:35 pm"). Prices, payment links, premium, the mail settings
   and the admins list stay in `site.config.json`, changed by a pull request, so a signed-in browser can't change who

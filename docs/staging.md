@@ -1,10 +1,10 @@
 # Staging: a private copy of the site
 
-Step S1 of the master plan. A staging copy is the site as `main` has it, built a second time for a private address
-with made-up people: every switch on, nothing loaded from another site, and an outbox in place of every email,
-notification and commit. It is where a step is tried before its switch is turned on for families. Putting it up at
-`staging.phillyafterschool.org` after each publish is step S2, which isn't built yet: until then, a staging copy is
-something a session or the tests build and run on their own machine.
+Steps S1 and S2 of the master plan. A staging copy is the site as `main` has it, built a second time for a private
+address with made-up people: every switch on, nothing loaded from another site, and an outbox in place of every email,
+notification and commit. It is where a step is tried before its switch is turned on for families. After each publish
+the same commit is built again as a staging copy and put up at `staging.phillyafterschool.org` (S2, "Putting staging
+up" below), so a step is on staging about fifteen minutes after it is live: switched on there, still off for families.
 
 ## Staging at a glance
 
@@ -36,8 +36,8 @@ something a session or the tests build and run on their own machine.
 | `opsRepo`, `backupRepo` | empty | No private queue and no copy off the host: staging never sees what a parent or a manager wrote |
 | `mail` | Postmark off | The staging mailer puts every email in the outbox anyway |
 | `indexNowKey` | empty | Search engines are never told about it |
-| `supportUrl`, `supportMonthlyUrl` | empty | The Support page says contributions are being set up |
-| `groups.premiumPay`, `groups.premiumBilling`, `groups.stripeLinkIds` | empty | Stripe's sandbox Payment Links, their ids and the sandbox billing link go here once Josh sets the sandbox up. Until then nothing can be paid for on staging |
+| `supportUrl`, `supportMonthlyUrl` | empty | The Support page says payments can't be tried on staging (see "Paying on staging") |
+| `groups.premiumPay`, `groups.premiumBilling`, `groups.stripeLinkIds` | empty | Stripe's sandbox Payment Links, their ids and the sandbox billing link go here once Josh sets the sandbox up. Until then the premium sign-up says payments can't be tried on staging |
 
 Everything else is the live site's.
 
@@ -70,7 +70,7 @@ The server code that is only in a staging copy is `src/server/staging.php`, in p
 | `mailer` | Every `/*MAILER*/` marker, in place of the Postmark and host mailers | `pas_postmark()` puts the email in the outbox and answers "sent", so no page ever falls back to the host's own mail |
 | `gh` | After `src/server/gh.php` on the edit pages | `gh()`: a read goes to GitHub, anything that would write goes to the outbox |
 | `closures` | After `src/server/closures.php` | `cl_fetch()` never reads the District's site: the watch and the dry run find nothing |
-| `api` | The end of `groups/api.php` | `db()` adds the four test accounts the first time; `offsite_gh()` as `gh()`; `push_send()` and `owner_push()` put notifications in the outbox; `http_get()` never asks Google; `lf_link_opens()` never opens a manager's sign-up link and answers "can't tell", which sends the save to a person, as the live site does when it can't read a page |
+| `api` | The end of `groups/api.php` | `db()` adds the four test accounts the first time; `offsite_gh()` as `gh()`; `push_send()` and `owner_push()` put notifications in the outbox; `http_get()` never asks Google; `lf_link_opens()` never opens a manager's sign-up link and answers "can't tell", which sends the save to a person, as the live site does when it can't read a page; `event_geocode()` never asks the Census where an event's address is, so one typed there has no map |
 | `outbox` | `outbox/index.php` | The outbox page |
 
 **How the swap works.** In a staging build each function it replaces is renamed `NAME_real` and staging's own takes its
@@ -110,7 +110,7 @@ mail (`staging_seed()`, once: a `staging_seeded` mark in `meta`):
 | Address | Who |
 |---|---|
 | `parent@example.com` | A parent with a school saved (Nebinger) and a child's week planned at a program there |
-| `manager@example.com` | A manager holding three listings, the first premium: the first two programs whose claim stands by the program's own website (so their own edits go through by themselves, to the outbox), and the first summer camp, given by hand (its edits wait for an owner) |
+| `manager@example.com` | A manager holding three listings, the first premium: the first two programs whose claim stands by the program's own website (so their own edits go through by themselves, to the outbox), and the first summer camp, given by hand (its edits wait for an owner). The premium one can have 10 events up at once, the others one (step B1) |
 | `team@example.com` | Someone on the team with the Marketing preset |
 | `owner@example.com` | An owner: the address on staging's `admins` |
 
@@ -132,12 +132,95 @@ families, not secret.
   (`Require all denied`), so a copy built without it is shut, not open. A value that isn't a full path stops the build.
 - **Another host name** is turned away by `.htaccess` too (`RewriteRule ^ - [F]`), besides the PHP files' own check.
 
+## Putting staging up
+
+Step S2. Staging is a website of its own on the host, which deploys the `staging-live` branch the way the live site
+deploys `live`. Nothing flows back from it: it can't email, charge or commit, and nothing on it reaches `main`.
+
+- **After each publish.** The last step of `.github/workflows/publish.yml` starts `.github/workflows/staging.yml` with
+  the commit it just published. So it follows every publish: a merge, the hourly merge's, and the nightly rebuild. It
+  is started only when the publish went through: a publish that fails leaves both sites as they were.
+- **The job** (`staging.yml`): it checks the commit is on `main` (one of its last 50), runs the staging tests
+  (`node tests/run.mjs staging`: the staging build, its server and outbox, this job's own script, and the admin home's
+  line; the whole run already passed on that commit in the publish), then `node scripts/staging-copy.mjs`, which builds
+  the copy with `STAGING=1` and the `STAGING_PASSWORD_FILE` Actions variable, checks it, and puts it into a clone of
+  `staging-live` in place of everything there. The job commits "Staging copy of <commit>" and pushes, only to
+  `staging-live`. It tells no search engine anything, and it doesn't draw the pages' link-preview pictures.
+- **The checks before anything goes up** (`checkStaging()` in `scripts/staging-copy.mjs`): `.htaccess` asks for the
+  password (or turns everyone away) and turns away every other host name; no folder but `stripe/` lets anyone in;
+  every page is `noindex` and carries the bar; every PHP file starts with the host check; the outbox is there;
+  `robots.txt` shuts search engines out; there is no sitemap and no IndexNow key file; nothing on a page loads from
+  another site; and the home page says it is at staging's address. `node scripts/staging-copy.mjs --check` runs them on
+  `staging/` by itself.
+- **One at a time.** A newer publish's copy cancels an older one still being built (`concurrency` in `staging.yml`).
+- **A failure** (the tests, the build or a check) stops the job before the push: staging keeps the copy it had, and the
+  live site never depended on it. GitHub's Actions tab shows the run in red; so does the admin home, and the morning
+  summary says so.
+- **A few minutes** after the publish, most of it the tests. Hostinger then deploys the branch.
+- **By hand:** Actions > Staging copy > Run workflow, with the box left empty, builds `main` as it is now. That is how
+  to try it the first time, and after changing the Actions variable.
+
+**On the admin home** (`/edit/home/`, for everyone on the team): a line on staging's last build, from GitHub's record of
+`staging.yml` (`ap_staging()` in `src/server/autopilot.php`, read at most every five minutes and kept in `meta` as
+`staging_last`). Green, "Staging: built {when}, from commit {commit}"; red, "the last build failed", with "See why on
+GitHub"; "A newer copy is being built now" while one is; and "Open staging", to staging's address from
+`site.config.staging.json`. A run a newer one cancelled doesn't count. The ten-minute job (`staging_watch()`, in
+`push_run`) keeps the same, and the morning summary says "Staging's last build failed" when it did, and nothing when it
+went up. Nothing is pushed to a phone: a staging build that fails changes nothing for families.
+
+**Setting it up**, once (Josh):
+
+1. **The website.** In hPanel, add `staging.phillyafterschool.org` as a website of its own, not as a folder inside the
+   live site's `public_html`, so its key files and database sit next to its own public folder. If the hosting plan has
+   no room for another website, staging stops here. Then, in that website's Git section, deploy this repository's
+   `staging-live` branch into its `public_html`, with automatic deployment on, as the live site does with `live`. (Hostinger
+   deploys only into an empty folder: delete the default page a new website starts with first.)
+2. **The password file**, next to staging's public folder, never inside it. The simplest way: in hPanel, Advanced >
+   Password Protect Directories, protect staging's `public_html` with a name and password. hPanel makes the file
+   **inside** `public_html` (`public_html/.htpasswd`), so move it up one folder in the File Manager (turn on hidden
+   files to see it), into `staging.phillyafterschool.org/` beside `public_html`. Left inside, it goes the first time
+   `public_html` is emptied for the Git deploy, and staging then refuses every name and password (Dec 15, 2026). Its
+   path is then `/home/<account>/domains/staging.phillyafterschool.org/.htpasswd`, with the account folder (`u…`) from
+   the `AuthUserFile` line hPanel wrote into `public_html/.htaccess`. hPanel's lines in that `.htaccess` go with the
+   next deploy, which brings the build's own; if a deploy fails on them, delete that `.htaccess` and redeploy.
+3. **The Actions variable.** On GitHub: Settings > Secrets and variables > Actions > Variables > New repository
+   variable, named `STAGING_PASSWORD_FILE`, with that full path. It is a variable, not a secret: it says where the file
+   is, not what is in it, and the built `.htaccess` on `staging-live` names it anyway. Until it is set, staging turns
+   everyone away, and each run says so.
+4. **A GitHub key that can only read.** A fine-grained token on github.com with this repository only, and Contents:
+   Read and Actions: Read (nothing else), saved in staging's `phillyafterschool-github.key`, next to its public folder.
+   With it, staging's Needs-you and switches pages show the real pull requests and switches, and its admin home its
+   own last build. Without it they say GitHub can't be reached; nothing else changes.
+5. **Run the job once by hand** (above), wait for Hostinger to deploy, then open staging on a phone with the password,
+   and sign in as each test account with the code from `/outbox/`.
+
+## Paying on staging
+
+Stripe's sandbox only, and only once Josh sets it up. Until then:
+
+- **The premium sign-up** offers no pay button. Signing a listing up still works (what it would email goes to the
+  outbox), and the page says payments can't be tried on staging because the sandbox links aren't set up
+  (`data-nopay="staging"` on `#premium-signup`, read by `src/groups.js`).
+- **The Support page** says the same in place of its buttons.
+
+To try payments there: in Stripe's sandbox (test mode), make two Payment Links like the live ones (monthly and yearly
+premium), turn on the customer portal for the billing link, and add a webhook pointing at
+`https://staging.phillyafterschool.org/stripe/hook.php`; save its signing secret as staging's
+`phillyafterschool-stripe.key`. Then a pull request puts the two links, their ids and the billing link in
+`site.config.staging.json` (`groups.premiumPay`, `groups.stripeLinkIds.premium`, `groups.premiumBilling`), and, for the
+Support page, sandbox links in `supportUrl` and `supportMonthlyUrl` if wanted. Links and ids are public, as on the live
+site; no Stripe key goes in the repository. A link from the sandbox has `test_` in it, so the premium page says
+"Payments are being tested" and its button says "(test)". The gate holds that pull request for Josh (a payment link).
+
 ## What staging doesn't show
 
-- A change before it is live: staging is built after the publish (S2).
+- A change before it is live: staging is built after the publish.
 - The morning and Sunday emails: `alerts.yml` runs against the live site and Klaviyo sends them.
 - The runs: the queue run, the camp run and the others read the ops repository, which staging doesn't have. Something
-  sent to the queue on staging stays there.
+  sent to the queue on staging stays there. An event a manager posts (step B1) says "Being checked"; the owner publishes
+  it from Updates to approve, which puts the commit in the outbox.
+- An event posted on staging, on a page: a page is made from `data/events.json` when the site is built. Three made-up
+  events at the hidden test listings are on staging's bulletin instead (one of them cancelled).
 - Real payments: Stripe's sandbox only, once Josh sets it up.
 - The District's closings watch and the mailbox script: nothing pings staging, and it never reads the District's site.
 - The map's streets, and a premium listing's Instagram posts.
@@ -146,4 +229,8 @@ families, not secret.
 ## The tests
 
 `tests/cases/66-build-staging.mjs` and `67-api-staging.mjs`, with `tests/lib/staging.mjs` building a copy with
-`STAGING=1` and serving it at its own address with a stand-in of its own (see `tests/README.md`).
+`STAGING=1` and serving it at its own address with a stand-in of its own (see `tests/README.md`). Step S2 added
+`68-build-staging-job.mjs` (the job's script from a fixture, its checks, the two workflows read as text, and the pay
+buttons without sandbox links) and `69-edit-staging-line.mjs` (the admin home's line green and red from the stand-in
+GitHub's runs of `staging.yml`, and the morning summary). The workflow itself is tried by hand, once (above). `node
+tests/run.mjs staging` runs all four, with 66 and 67; it is what the staging job runs.

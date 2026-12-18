@@ -2261,6 +2261,158 @@
       render();
     };
 
+    // ----- Events (step B1; docs/events.md) -----
+    // One-off events of a listing: what it has up and where each stands, and one form to post one or change one
+    // (event_save in the API). c.events says how many it can have at once, its own addresses, and the list. What is
+    // typed is kept while the page redraws (evDraft), so a refusal or another tab never loses it.
+    var evDraft = {};   // listing -> { id, v: what is in the form }
+    var eventTools = function (box, c) {
+      var E = c.events, key = moreSlug(c), used = E.used, left = E.limit - used;
+      box.appendChild(el('h4', null, 'Events'));
+      box.appendChild(el('p', 'hint', 'Something one-off that families who aren’t enrolled can come to: an open house, a free trial class, a show, a parents’ night out. It gets its own page, a place in Events, and a line on your listing. Posting is free.'));
+      box.appendChild(el('p', 'ev-count', E.more ? (used + ' of ' + E.limit + ' events up or on their way') : used ? 'Your free event is ' + (E.list.some(function (x) { return x.on && x.look !== 'past'; }) ? 'up' : 'on its way') + '.' : 'You can have ' + (E.free === 1 ? 'one event' : E.free + ' events') + ' up at a time, free.'));
+      var draft = evDraft[c.listing] || null, formHome = el('div');
+      var mine = el('ul', 'ev-mine');
+      E.list.forEach(function (x) {
+        var li = el('li', x.look === 'past' ? 'is-past' : null); li.setAttribute('data-my-event', x.id);
+        li.appendChild(el('b', null, x.entry.title));
+        li.appendChild(el('span', null, x.when + (x.where ? ' · ' + x.where : '')));
+        li.appendChild(el('span', 'claim-status ' + x.look, x.look === 'past' ? x.state : x.look === 'ok' ? 'Live' : x.look === 'pending' ? (/^Held|held\. /.test(x.state) ? 'Held for a person' : 'On its way') : x.state.split(':')[0].split(',')[0]));
+        if (x.state !== 'Live' && x.state !== 'Over' && x.state !== 'Cancelled' && x.state !== 'Taken back') li.appendChild(el('span', 'hint', x.state));
+        var acts = el('div', 'actions');
+        if (x.on) { var see = el('a', 'btn', 'See it'); see.href = page('bulletin/' + x.entry.slug + '/'); acts.appendChild(see); }
+        if (x.edit) { var ed = btn('btn', 'Change'); ed.setAttribute('aria-label', 'Change ' + x.entry.title); ed.addEventListener('click', function () { evDraft[c.listing] = { id: x.id, v: null }; pushStep('event_change'); drawForm(true); }); acts.appendChild(ed); }
+        if (x.cancel) {
+          var say = el('span', 'hint'); say.setAttribute('aria-live', 'polite');
+          var cx = btn('btn', 'Cancel it'); cx.setAttribute('aria-label', 'Cancel ' + x.entry.title);
+          twoTap(cx, 'Yes, cancel it', function () {
+            cx.disabled = true;
+            call('event_cancel', { listing: c.listing, id: x.id }).then(function (r) {
+              if (!r.ok) { cx.disabled = false; say.textContent = r.message || 'That didn’t work. Try again.'; return; }
+              pushStep('event_cancel'); delete evDraft[c.listing];
+              said = x.on ? '“' + x.entry.title + '” is marked cancelled on the site now. Its page stays up until the day has passed, so families who saved it see the news.' : '“' + x.entry.title + '” is taken back. It was never published.'; saidBad = false;
+              cClaims = r.claims || cClaims; render();
+            });
+          });
+          acts.appendChild(cx); acts.appendChild(say);
+        }
+        if (acts.firstChild) li.appendChild(acts);
+        mine.appendChild(li);
+      });
+      if (mine.firstChild) box.appendChild(mine);
+      box.appendChild(formHome);
+
+      var blank = function () { return { title: '', kind: '', topics: (E.topics || []).slice(0, 1), date: '', start: '', end: '', where: E.at.length ? 'ours' : 'else', at: 0, place: '', address: '', ages: '', cost: 'free', price: '', signup: '', link: '', note: '' }; };
+      var from = function (e) {
+        var v = blank(), p = e.place || {}, at = -1;
+        ['title', 'kind', 'date', 'start', 'end', 'ages', 'cost', 'price', 'link', 'note'].forEach(function (k) { v[k] = e[k] || ''; });
+        v.topics = (e.topics || []).slice(); v.signup = e.signup === 'required' ? 'required' : 'none';
+        E.at.forEach(function (a, i) { if (p.address && !p.name && a[0] === p.address) at = i; });
+        v.where = p.online ? 'online' : p.onSignup ? 'signup' : at > -1 ? 'ours' : 'else'; v.at = Math.max(at, 0);
+        v.place = p.name || ''; v.address = v.where === 'else' ? p.address || '' : '';
+        return v;
+      };
+      var drawForm = function (go) {
+        while (formHome.firstChild) formHome.removeChild(formHome.firstChild);
+        draft = evDraft[c.listing] || null;
+        var was = draft && draft.id ? E.list.filter(function (x) { return x.id === draft.id && x.edit; })[0] : null;
+        if (draft && draft.id && !was) { delete evDraft[c.listing]; draft = null; }
+        if (!was && left < 1) {   // full: what frees a place, and what a premium listing has
+          formHome.appendChild(el('p', 'hint', E.more ? 'That’s the most a listing can have at once. When one passes or you cancel it, you can post the next.' : 'When it passes, or you cancel it, you can post the next one. A premium listing, which is paid, can have up to ' + E.max + ' at once.'));
+          if (!E.more && !c.premium) { var pl = el('a', null, 'What premium is'); pl.href = page('premium/'); var pp = el('p'); pp.appendChild(pl); formHome.appendChild(pp); }
+          return;
+        }
+        if (!was && !draft) {
+          var op = btn('btn primary', E.list.length ? 'Post another event' : 'Post an event');
+          op.addEventListener('click', function () { evDraft[c.listing] = { id: '', v: null }; pushStep('event_start'); drawForm(true); });
+          var oa = el('div', 'actions'); oa.appendChild(op); formHome.appendChild(oa); return;
+        }
+        var v = draft.v || (was ? from(was.entry) : blank()); draft.v = v;
+        var f = el('form', 'g-form claim-more ev-form'), err = {}; f.noValidate = true;
+        f.appendChild(el('h4', null, was ? 'Change “' + was.entry.title + '”' : 'Your event'));
+        var lead = el('p', 'hint', was ? (was.on ? 'A new date, time, place or price shows on the site at once. New words are read first, and the earlier ones stay up until then.' : 'It’s read again before it goes up.') : 'For something that happens once. Classes, camps, terms and sign-up dates go in your listing’s own fields, free and with no limit: ');
+        if (!was) {
+          var upd = btn('clear', 'open the Update tab');
+          upd.addEventListener('click', function () { var mineBox = f.closest('.claim'), tb = mineBox && mineBox.querySelector('[data-tab-go="update"]'); if (tb) { tb.click(); tb.focus(); } });
+          lead.appendChild(upd); lead.appendChild(document.createTextNode('.'));
+        }
+        f.appendChild(lead);
+        var put = function (id, node) { err[id] = node; return node; };
+        var text = function (home, id, label, tag, attrs, hint) {
+          var b = el('div'), i = moreLabel(b, 'ev-' + id + '-' + key, label, tag, attrs); i.value = v[id] || '';
+          i.addEventListener('input', function () { v[id] = i.value; });
+          i.addEventListener('change', function () { v[id] = i.value; });
+          if (hint) { var h = el('p', 'lf-now', hint); h.id = i.id + '-h'; i.setAttribute('aria-describedby', h.id); b.appendChild(h); }
+          home.appendChild(b); return put(id, i);
+        };
+        // one of a few: radio buttons in a group
+        var choose = function (id, legend, list, onPick) {
+          var fs = el('fieldset'); fs.appendChild(el('legend', null, legend));
+          list.forEach(function (o, n) {
+            var l = el('label', 'lf-day'), i = el('input'); i.type = 'radio'; i.name = 'ev-' + id + '-' + key; i.value = o[0]; i.checked = v[id] === o[0]; if (!n) put(id, i);
+            i.addEventListener('change', function () { if (i.checked) { v[id] = o[0]; if (onPick) onPick(); } });
+            l.appendChild(i); l.appendChild(document.createTextNode(o[1])); fs.appendChild(l);
+          });
+          f.appendChild(fs); return fs;
+        };
+        text(f, 'title', 'What it’s called', 'input', { type: 'text', maxLength: 70, placeholder: 'Holiday Singalong' });
+        var kb = el('div'), ks = moreLabel(kb, 'ev-kind-' + key, 'What kind of event', 'select');
+        [['', 'Pick one']].concat(E.kinds).forEach(function (o) { var x = el('option', null, o[1]); x.value = o[0]; ks.appendChild(x); });
+        ks.value = v.kind; ks.addEventListener('change', function () { v.kind = ks.value; }); f.appendChild(kb); put('kind', ks);
+        var tf = el('fieldset'); tf.appendChild(el('legend', null, 'What it’s about (one or two)'));
+        E.types.forEach(function (o, n) {
+          var l = el('label', 'lf-day'), i = el('input'); i.type = 'checkbox'; i.value = o[0]; i.checked = v.topics.indexOf(o[0]) > -1; if (!n) put('topics', i);
+          i.addEventListener('change', function () { v.topics = v.topics.filter(function (t) { return t !== o[0]; }); if (i.checked) v.topics.push(o[0]); });
+          l.appendChild(i); l.appendChild(document.createTextNode(o[1])); tf.appendChild(l);
+        });
+        f.appendChild(tf);
+        var wr = el('div', 'ev-two');
+        text(wr, 'date', 'The day', 'input', { type: 'date', min: E.today, max: E.until });
+        text(wr, 'start', 'Starts', 'input', { type: 'time' });
+        text(wr, 'end', 'Ends (if you know)', 'input', { type: 'time' });
+        f.appendChild(wr);
+        var elseBox = el('div'), atBox = el('div');
+        var place = function () { elseBox.hidden = v.where !== 'else'; atBox.hidden = v.where !== 'ours' || E.at.length < 2; };
+        choose('where', 'Where', (E.at.length ? [['ours', E.at.length === 1 ? 'At our place, ' + E.at[0][0] : 'At one of our places']] : []).concat([['else', 'Somewhere else'], ['online', 'Online'], ['signup', 'We send the address when they sign up']]), place);
+        if (E.at.length > 1) {
+          var as = moreLabel(atBox, 'ev-at-' + key, 'Which one', 'select');
+          E.at.forEach(function (a, i) { var x = el('option', null, a[0]); x.value = String(i); as.appendChild(x); });
+          as.value = String(v.at); as.addEventListener('change', function () { v.at = +as.value; });
+        }
+        f.appendChild(atBox);
+        text(elseBox, 'place', 'The place’s name', 'input', { type: 'text', maxLength: 80, placeholder: 'Capitolo Playground' });
+        text(elseBox, 'address', 'Its street address, if it has one', 'input', { type: 'text', maxLength: 120, placeholder: '900 Federal St' }, 'We put it on a map. Don’t give someone’s home: pick “We send the address when they sign up” for that.');
+        f.appendChild(elseBox); place();
+        text(f, 'ages', 'Who it’s for', 'input', { type: 'text', maxLength: 60, placeholder: 'Ages 4 to 8, or All ages' });
+        var pb = el('div'), money = function () { pb.hidden = v.cost !== 'paid'; };
+        choose('cost', 'Cost', [['free', 'Free'], ['paid', 'There’s a charge']], money);
+        text(pb, 'price', 'The price, in a line', 'input', { type: 'text', maxLength: 60, placeholder: '$50 a child' }); f.appendChild(pb); money();
+        choose('signup', 'Do families need to sign up?', [['none', 'No, just come'], ['required', 'Yes']]);
+        text(f, 'link', 'A page about it or to sign up (if there is one)', 'input', { type: 'url', maxLength: 500, placeholder: 'https://' }, 'On your own website, or on a sign-up service such as Eventbrite or Google Forms.');
+        text(f, 'note', 'Anything else families should know (a sentence or two)', 'textarea', { maxLength: 280, rows: 3 }, 'No phone numbers, email addresses or people’s names here.');
+        f.appendChild(el('p', 'hint', E.test ? 'This is a test listing: what you post is checked and kept here, and never goes on the site.' : 'We read it before it goes up, usually within a day, and email you when it’s live.'));
+        var st = el('p', 'g-status'); st.setAttribute('aria-live', 'polite'); f.appendChild(st);
+        var sb = el('button', 'btn primary', was ? 'Save the change' : 'Post it'); sb.type = 'submit';
+        var no = btn('btn', 'Never mind'); no.addEventListener('click', function () { delete evDraft[c.listing]; drawForm(); var b0 = formHome.querySelector('button'); if (b0) b0.focus(); });
+        var acts = el('div', 'actions'); acts.appendChild(sb); acts.appendChild(no); f.appendChild(acts);
+        f.addEventListener('submit', function (e) {
+          e.preventDefault(); st.className = 'g-status'; st.textContent = '';
+          if (!v.signup) { st.className = 'g-status bad'; st.textContent = 'Say whether families need to sign up.'; err.signup.focus(); return; }
+          sb.disabled = true; st.textContent = 'Checking…';
+          call('event_save', { listing: c.listing, id: was ? was.id : '', title: v.title, kind: v.kind, topics: v.topics, date: v.date, start: v.start, end: v.end, where: v.where, at: v.at, place: v.place, address: v.address, ages: v.ages, cost: v.cost, price: v.price, signup: v.signup, link: v.link, note: v.note }).then(function (r) {
+            sb.disabled = false;
+            if (!r.ok) { st.textContent = r.message; st.className = 'g-status bad'; if (err[r.error] && err[r.error].focus) err[r.error].focus(); return; }
+            pushStep(was ? 'event_changed' : 'event_sent'); delete evDraft[c.listing];
+            said = was ? '“' + v.title + '” is changed. The list under Events says where it stands.' : '“' + v.title + '” is in. We read it before it goes up, and email you when it’s live.'; saidBad = false;
+            cClaims = r.claims || cClaims; render();
+          });
+        });
+        formHome.appendChild(f);
+        if (go) { if (f.scrollIntoView) f.scrollIntoView({ block: 'start' }); err.title.focus(); }
+      };
+      drawForm();
+    };
+
     // one listing the account holds: its status, a change to send, a photo
     var claimItem = function (c) {
       var item = el('div', 'claim');
@@ -2291,9 +2443,9 @@
         view.href = c.listing.charAt(0) === 'p' ? page('programs/' + c.listing.slice(2) + '/') : page('summer-camps/' + c.listing.slice(2) + '/');
         // The listing's tools are on tabs, so the box is one screen and not six. Each tab is a plain box that the
         // parts below are put into; a tab with nothing in it is left out.
-        var T = { over: el('div'), update: el('div'), photos: el('div'), words: el('div'), word: el('div'), sponsor: el('div'), premium: el('div') };
+        var T = { over: el('div'), update: el('div'), photos: el('div'), words: el('div'), events: el('div'), word: el('div'), sponsor: el('div'), premium: el('div') };
         var finish = function () {
-          var tabs = [['over', 'Overview'], ['update', 'Update'], ['photos', c.premium ? 'Photos & logo' : 'Photo'], ['words', 'Words & offer'], ['word', 'Spread the word'], ['sponsor', 'Sponsored tile'], ['premium', 'Premium']]
+          var tabs = [['over', 'Overview'], ['update', 'Update'], ['photos', c.premium ? 'Photos & logo' : 'Photo'], ['words', 'Words & offer'], ['events', 'Events'], ['word', 'Spread the word'], ['sponsor', 'Sponsored tile'], ['premium', 'Premium']]
             .filter(function (t) { return T[t[0]].firstChild; }).map(function (t) { return [t[0], t[1], T[t[0]]]; });
           item.appendChild(tabset(c.name, tabs, tabOf[c.listing], function (id) { tabOf[c.listing] = id; pushStep('tab_' + id); }));
           return dropBtn(item, c);
@@ -2509,6 +2661,7 @@
           });
           T.update.appendChild(el('h4', null, 'What you’ve sent')); T.update.appendChild(ul);
         }
+        if (c.events) eventTools(T.events, c);   // while the events switch is on (step B1)
         // a premium listing's tile on the Sponsored page, while that page is on (step P7)
         if (c.sponsor) sponsorTools(T.sponsor, c);
         // a premium listing has its own tools: photos, a logo, its own words, an offer line, fuller numbers, and a flyer
@@ -4463,6 +4616,9 @@
     var PRICE = { month: pmBox.getAttribute('data-month'), year: pmBox.getAttribute('data-year') };
     var PAY = { month: pmBox.getAttribute('data-pay-month') || '', year: pmBox.getAttribute('data-pay-year') || '' };
     var TESTPAY = /\/test_/.test(PAY.month + ' ' + PAY.year);   // links from Stripe's sandbox: the page says so, so nobody thinks they have paid
+    // A staging copy without Stripe's sandbox links (step S2; docs/staging.md): no pay button, and the page says why.
+    var NOPAY = !PAY.year && pmBox.getAttribute('data-nopay') === 'staging';
+    var NOPAY_SAY = 'This is the staging copy, and payments can’t be tried here: Stripe’s sandbox links aren’t set up for it yet. Signing up still works, and what it would email goes to the outbox.';
     var PLAN = { month: 'Monthly', year: 'Yearly' }, COST = { month: '$' + PRICE.month + ' a month', year: '$' + PRICE.year + ' a year' };
     var pmMe = null, pmClaims = [], pmState = 'checking', pmSaid = '', pmBad = false, pmChange = {};
     var pmDay = function (t) { try { return new Date(t * 1000).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }); } catch (e) { return ''; } };
@@ -4518,7 +4674,7 @@
       var row = el('div', 'actions'); row.appendChild(go);
       if (now) { var no = el('button', 'btn', 'Keep ' + PLAN[now].toLowerCase()); no.type = 'button'; no.addEventListener('click', function () { delete pmChange[c.listing]; pmDraw(); }); row.appendChild(no); }
       form.appendChild(row);
-      if (!now) form.appendChild(el('p', 'hint', PAY.year ? (TESTPAY ? 'Payments are being tested: the next step is Stripe’s practice checkout, and no real payment is taken.' : 'Next you pay on Stripe’s secure page. Your listing becomes premium once the payment is in, usually within a day.') : 'Nothing is charged today. We’ll email you before premium starts and before anything is charged.'));
+      if (!now) form.appendChild(el('p', 'hint', PAY.year ? (TESTPAY ? 'Payments are being tested: the next step is Stripe’s practice checkout, and no real payment is taken.' : 'Next you pay on Stripe’s secure page. Your listing becomes premium once the payment is in, usually within a day.') : NOPAY ? NOPAY_SAY : 'Nothing is charged today. We’ll email you before premium starts and before anything is charged.'));
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var plan = (form.querySelector('input:checked') || {}).value || 'year';
@@ -4576,7 +4732,7 @@
             pay.addEventListener('click', function () { pmStep('to_payment', plan); pmSale('begin_checkout', plan, '', /\/test_/.test(PAY[plan])); });
             row2.appendChild(pay);
             item.appendChild(el('p', 'hint', TESTPAY ? 'Payments are being tested: this goes to Stripe’s practice checkout, and no real payment is taken.' : pmPaid ? 'If you’ve just paid, there’s nothing more to do.' : 'Paid already? Your listing becomes premium once we see the payment, usually within a day. We’ll email you.'));
-          } else item.appendChild(el('p', 'hint', 'Nothing is charged yet. We’ll email you before premium starts and before anything is charged.'));
+          } else item.appendChild(el('p', 'hint', NOPAY ? NOPAY_SAY : 'Nothing is charged yet. We’ll email you before premium starts and before anything is charged.'));
           var ch = el('button', 'btn', 'Change the plan'); ch.type = 'button'; ch.addEventListener('click', function () { pmChange[c.listing] = true; pmSaid = ''; pmDraw(); }); row2.appendChild(ch);
           item.appendChild(row2);
         } else pmPicker(item, c, c.asked ? (c.asked.plan === 'month' ? 'month' : 'year') : '');
