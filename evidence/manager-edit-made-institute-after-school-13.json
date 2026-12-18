@@ -1,0 +1,42 @@
+{
+  "run": "manager-edit-made-institute-after-school-13",
+  "items": [
+    {
+      "item": "e13",
+      "kind": "told",
+      "outcome": "published",
+      "listing": "p:made-institute-after-school",
+      "edit": 13,
+      "fields": [
+        {
+          "path": "cost",
+          "old": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ages 11 and up: $450 (10 sessions), then $500 (11 sessions). Pay in full or by a payment plan.",
+          "new": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ag",
+          "source": "https://made-institute.com/after-school",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "person"
+        },
+        {
+          "path": "told",
+          "old": null,
+          "new": [
+            {
+              "on": "2026-12-18",
+              "by": "program manager",
+              "how": "from its listing tools",
+              "fields": [
+                "cost"
+              ],
+              "says": "Cost: Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ag."
+            }
+          ],
+          "source": "https://made-institute.com/after-school",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "person"
+        }
+      ]
+    }
+  ]
+}
