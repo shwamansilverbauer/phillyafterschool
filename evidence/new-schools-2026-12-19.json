@@ -1,0 +1,429 @@
+{
+  "run": "new-schools-2026-12-19",
+  "items": [
+    {
+      "item": "school:vare-washington",
+      "kind": "new-listing",
+      "listing": "p:ycca",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Young Children’s Center for the Arts (YCCA)",
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "Choose a location and fill out the associated form, YCCA or YCCAon2, to schedule your child/children for before or after school care.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "name",
+          "old": null,
+          "new": "Young Children’s Center for the Arts (YCCA)",
+          "source": "https://youngchildrenscenterforthearts.org/",
+          "quote": "YCCA, LOCATED IN PHILADELPHIA, IS A CREATIVE ARTS EARLY CHILDHOOD CENTER FOR PRESCHOOL CHILDREN.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A creative arts preschool and daycare at Old Swedes Church in Queen Village, with a second center on S 2nd St, that takes sign-ups for before and after school care",
+          "source": "https://youngchildrenscenterforthearts.org/",
+          "quote": "YCCA, LOCATED IN PHILADELPHIA, IS A CREATIVE ARTS EARLY CHILDHOOD CENTER FOR PRESCHOOL CHILDREN.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A creative arts preschool and daycare at Old Swedes Church in Queen Village, with a second center on S 2nd St, that takes sign-ups for before and after school care",
+          "source": "https://youngchildrenscenterforthearts.org/full-day-music-programs-for-preschoolers/half-day-programs-for-preschoolers/",
+          "quote": "housed on the property of historic Old Swedes Church at Water & Christian streets and 1714 South 2nd street",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A creative arts preschool and daycare at Old Swedes Church in Queen Village, with a second center on S 2nd St, that takes sign-ups for before and after school care",
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "Choose a location and fill out the associated form, YCCA or YCCAon2, to schedule your child/children for before or after school care.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "aftercare",
+            "art"
+          ],
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "Choose a location and fill out the associated form, YCCA or YCCAon2, to schedule your child/children for before or after school care.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "aftercare",
+            "art"
+          ],
+          "source": "https://youngchildrenscenterforthearts.org/",
+          "quote": "Enrich the lives of children from twelve months through kindergarten through participation in the creative and fine arts.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "YCCA",
+            "YCCAon2",
+            "preschool",
+            "daycare",
+            "before care",
+            "after care",
+            "kindergarten",
+            "music",
+            "art",
+            "Old Swedes",
+            "Water Street",
+            "2nd Street",
+            "Queen Village"
+          ],
+          "source": "https://youngchildrenscenterforthearts.org/full-day-music-programs-for-preschoolers/half-day-programs-for-preschoolers/",
+          "quote": "housed on the property of historic Old Swedes Church at Water & Christian streets and 1714 South 2nd street",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "YCCA",
+            "YCCAon2",
+            "preschool",
+            "daycare",
+            "before care",
+            "after care",
+            "kindergarten",
+            "music",
+            "art",
+            "Old Swedes",
+            "Water Street",
+            "2nd Street",
+            "Queen Village"
+          ],
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "Choose a location and fill out the associated form, YCCA or YCCAon2, to schedule your child/children for before or after school care.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "YCCA",
+            "YCCAon2",
+            "preschool",
+            "daycare",
+            "before care",
+            "after care",
+            "kindergarten",
+            "music",
+            "art",
+            "Old Swedes",
+            "Water Street",
+            "2nd Street",
+            "Queen Village"
+          ],
+          "source": "https://youngchildrenscenterforthearts.org/",
+          "quote": "Enrich the lives of children from twelve months through kindergarten through participation in the creative and fine arts.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "929 S Water St",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "929 South Water Street Philadelphia, PA 19147 Phone: (215) 336-3324",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Queen Village"
+          ],
+          "source": "https://youngchildrenscenterforthearts.org/full-day-music-programs-for-preschoolers/half-day-programs-for-preschoolers/",
+          "quote": "housed on the property of historic Old Swedes Church at Water & Christian streets and 1714 South 2nd street",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Not posted yet; ask the program",
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "Choose a location and fill out the associated form, YCCA or YCCAon2, to schedule your child/children for before or after school care.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not posted yet",
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "Choose a location and fill out the associated form, YCCA or YCCAon2, to schedule your child/children for before or after school care.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "notPosted",
+          "old": null,
+          "new": [
+            "days",
+            "hours",
+            "cost",
+            "grades",
+            "pickup"
+          ],
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "Choose a location and fill out the associated form, YCCA or YCCAon2, to schedule your child/children for before or after school care.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-336-3324",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "929 South Water Street Philadelphia, PA 19147 Phone: (215) 336-3324",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://youngchildrenscenterforthearts.org/",
+          "source": "https://youngchildrenscenterforthearts.org/",
+          "quote": "YCCA, LOCATED IN PHILADELPHIA, IS A CREATIVE ARTS EARLY CHILDHOOD CENTER FOR PRESCHOOL CHILDREN.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "online",
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "Choose a location and fill out the associated form, YCCA or YCCAon2, to schedule your child/children for before or after school care.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "register.url",
+          "old": null,
+          "new": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "Choose a location and fill out the associated form, YCCA or YCCAon2, to schedule your child/children for before or after school care.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Its before and after school care page has a booking form for each of its two centers, YCCA and YCCAon2 (1714 S 2nd St): pick a date and AM or PM care.",
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "Choose a location and fill out the associated form, YCCA or YCCAon2, to schedule your child/children for before or after school care.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Its before and after school care page has a booking form for each of its two centers, YCCA and YCCAon2 (1714 S 2nd St): pick a date and AM or PM care.",
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "AM/PM Daycare Selection",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Its before and after school care page has a booking form for each of its two centers, YCCA and YCCAon2 (1714 S 2nd St): pick a date and AM or PM care.",
+          "source": "https://youngchildrenscenterforthearts.org/full-day-music-programs-for-preschoolers/half-day-programs-for-preschoolers/",
+          "quote": "housed on the property of historic Old Swedes Church at Water & Christian streets and 1714 South 2nd street",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "YCCA describes itself as a creative arts early childhood center for children from twelve months through kindergarten, so ask whether its before and after school care takes school-age children. Its page doesn’t post days, hours, prices or ages for that care, or say whether it picks children up from any school.",
+          "source": "https://youngchildrenscenterforthearts.org/",
+          "quote": "Enrich the lives of children from twelve months through kindergarten through participation in the creative and fine arts.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "YCCA describes itself as a creative arts early childhood center for children from twelve months through kindergarten, so ask whether its before and after school care takes school-age children. Its page doesn’t post days, hours, prices or ages for that care, or say whether it picks children up from any school.",
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "Choose a location and fill out the associated form, YCCA or YCCAon2, to schedule your child/children for before or after school care.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://youngchildrenscenterforthearts.org/before-after-school-care/].label",
+          "old": null,
+          "new": "YCCA: before and after school care",
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://youngchildrenscenterforthearts.org/before-after-school-care/].url",
+          "old": null,
+          "new": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "source": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+          "quote": "",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://youngchildrenscenterforthearts.org/contact-ycca/].label",
+          "old": null,
+          "new": "YCCA: contact",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://youngchildrenscenterforthearts.org/contact-ycca/].url",
+          "old": null,
+          "new": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.vare-washington.relation",
+          "old": null,
+          "new": "nearby",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "929 South Water Street Philadelphia, PA 19147 Phone: (215) 336-3324",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.vare-washington.distance",
+          "old": null,
+          "new": "about half a mile northeast, at Water and Christian Streets",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "929 South Water Street Philadelphia, PA 19147 Phone: (215) 336-3324",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.vare-washington.note",
+          "old": null,
+          "new": "Doesn’t say it picks up. YCCA is a preschool through kindergarten, so ask whether it takes older children.",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "929 South Water Street Philadelphia, PA 19147 Phone: (215) 336-3324",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.vare-washington.note",
+          "old": null,
+          "new": "Doesn’t say it picks up. YCCA is a preschool through kindergarten, so ask whether it takes older children.",
+          "source": "https://youngchildrenscenterforthearts.org/",
+          "quote": "Enrich the lives of children from twelve months through kindergarten through participation in the creative and fine arts.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.nebinger.relation",
+          "old": null,
+          "new": "nearby",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "929 South Water Street Philadelphia, PA 19147 Phone: (215) 336-3324",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.nebinger.distance",
+          "old": null,
+          "new": "about half a mile east, at Water and Christian Streets",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "929 South Water Street Philadelphia, PA 19147 Phone: (215) 336-3324",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.nebinger.note",
+          "old": null,
+          "new": "Doesn’t say it picks up.",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "929 South Water Street Philadelphia, PA 19147 Phone: (215) 336-3324",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.nebinger.note",
+          "old": null,
+          "new": "Doesn’t say it picks up.",
+          "source": "https://youngchildrenscenterforthearts.org/",
+          "quote": "Enrich the lives of children from twelve months through kindergarten through participation in the creative and fine arts.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.meredith.relation",
+          "old": null,
+          "new": "nearby",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "929 South Water Street Philadelphia, PA 19147 Phone: (215) 336-3324",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.meredith.distance",
+          "old": null,
+          "new": "about half a mile southeast, at Water and Christian Streets",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "929 South Water Street Philadelphia, PA 19147 Phone: (215) 336-3324",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.meredith.note",
+          "old": null,
+          "new": "Doesn’t say it picks up.",
+          "source": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+          "quote": "929 South Water Street Philadelphia, PA 19147 Phone: (215) 336-3324",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "schools.meredith.note",
+          "old": null,
+          "new": "Doesn’t say it picks up.",
+          "source": "https://youngchildrenscenterforthearts.org/",
+          "quote": "Enrich the lives of children from twelve months through kindergarten through participation in the creative and fine arts.",
+          "read": "2026-12-19",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
