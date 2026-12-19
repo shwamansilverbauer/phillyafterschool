@@ -1,0 +1,102 @@
+{
+  "run": "manager-edit-musicologie-center-city-11",
+  "items": [
+    {
+      "item": "e11",
+      "kind": "told",
+      "outcome": "published",
+      "listing": "p:musicologie-center-city",
+      "edit": 11,
+      "fields": [
+        {
+          "path": "days",
+          "old": null,
+          "new": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "source": "https://go.musicologie.com/center-city-founders",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "person"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "PK-8",
+          "source": "https://go.musicologie.com/center-city-founders",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "person"
+        },
+        {
+          "path": "gradeNote",
+          "old": "Private lessons from age 5, Accelerated Piano Lab from 7 and RockStars from 8; Musicologie Junior is for 6 months to 5 years, with a grown-up",
+          "new": null,
+          "source": "https://go.musicologie.com/center-city-founders",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "person"
+        },
+        {
+          "path": "told",
+          "old": [
+            {
+              "on": "2026-12-17",
+              "by": "provider",
+              "how": "a message to the site",
+              "fields": [
+                "schools"
+              ],
+              "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest."
+            }
+          ],
+          "new": [
+            {
+              "on": "2026-12-17",
+              "by": "provider",
+              "how": "a message to the site",
+              "fields": [
+                "schools"
+              ],
+              "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest."
+            },
+            {
+              "on": "2026-12-18",
+              "by": "program manager",
+              "how": "from its listing tools",
+              "fields": [
+                "days",
+                "grades"
+              ],
+              "says": "Days: Monday to Friday. Grades: PK to 8."
+            }
+          ],
+          "source": "https://go.musicologie.com/center-city-founders",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "person"
+        },
+        {
+          "path": "notPosted",
+          "old": [
+            "days",
+            "hours",
+            "pickup"
+          ],
+          "new": [
+            "hours",
+            "pickup"
+          ],
+          "source": "https://go.musicologie.com/center-city-founders",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "person"
+        }
+      ]
+    }
+  ]
+}

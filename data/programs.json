@@ -7961,7 +7961,7 @@
         "tue"
       ]
     },
-    "cost": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ages 11 and up: $450 (10 sessions), then $500 (11 sessions). Pay in full or by a payment plan.",
+    "cost": "Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ag",
     "rate": {
       "per": "term",
       "eachDay": [
@@ -8026,7 +8026,18 @@
         "note": "Doesn't say it picks up.",
         "checked": "2026-12-16"
       }
-    }
+    },
+    "told": [
+      {
+        "on": "2026-12-18",
+        "by": "program manager",
+        "how": "from its listing tools",
+        "fields": [
+          "cost"
+        ],
+        "says": "Cost: Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ag."
+      }
+    ]
   },
   {
     "id": "rock-school-for-dance",
@@ -31401,13 +31412,11 @@
     "neighborhoods": [
       "Bella Vista"
     ],
-    "grades": null,
-    "gradeNote": "Private lessons from age 5, Accelerated Piano Lab from 7 and RockStars from 8; Musicologie Junior is for 6 months to 5 years, with a grown-up",
+    "grades": "PK-8",
     "hours": "Not posted yet; ask the program",
     "cost": "Founders memberships start at $89, with the price locked for 12 months; only 100 are available. Regular prices not posted yet.",
     "price": "paid",
     "notPosted": [
-      "days",
       "hours",
       "pickup"
     ],
@@ -31503,7 +31512,24 @@
           "schools"
         ],
         "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest."
+      },
+      {
+        "on": "2026-12-18",
+        "by": "program manager",
+        "how": "from its listing tools",
+        "fields": [
+          "days",
+          "grades"
+        ],
+        "says": "Days: Monday to Friday. Grades: PK to 8."
       }
+    ],
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
     ]
   }
 ]
