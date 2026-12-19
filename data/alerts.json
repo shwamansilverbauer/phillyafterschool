@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3251,41 +3251,6 @@
   },
   "alerts": [
     {
-      "id": "added-powel",
-      "kind": "added",
-      "date": "2026-12-16",
-      "sendOn": "2026-12-16",
-      "expires": "2026-12-18",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "samuel-powel-school",
-        "science-leadership-academy-middle-school"
-      ],
-      "when": "New",
-      "title": "Powel now has a page",
-      "text": "You asked to be told. 2 programs are listed for Powel so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/powel/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
-      "id": "added-wissahickon-charter-fernhill",
-      "kind": "added",
-      "date": "2026-12-16",
-      "sendOn": "2026-12-16",
-      "expires": "2026-12-18",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "wissahickon-charter-school-2"
-      ],
-      "when": "New",
-      "title": "Wissahickon Charter (Fernhill) now has a page",
-      "text": "You asked to be told. 2 programs are listed for Wissahickon Charter (Fernhill) so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://phillyafterschool.org/wissahickon-charter-fernhill/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
-    {
       "id": "campnews-play-on-philly-summer-2026-12-16",
       "kind": "update",
       "date": "2026-12-16",
@@ -3301,82 +3266,6 @@
       "text": "Summer 2027 is posted.",
       "url": "https://phillyafterschool.org/summer-camps/play-on-philly-summer/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the camp"
-    },
-    {
-      "id": "reg-fleisher-art-memorial-2026-12-18",
-      "schools": [
-        "nebinger",
-        "meredith",
-        "coppin",
-        "vare-washington",
-        "mccall",
-        "kirkbride"
-      ],
-      "programs": [
-        "fleisher-art-memorial"
-      ],
-      "part": "after",
-      "title": "Fleisher Art Memorial",
-      "url": "https://phillyafterschool.org/programs/fleisher-art-memorial/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "dateKind": "last",
-      "say": "last day to enroll at Fleisher Art Memorial",
-      "kind": "register",
-      "date": "2026-12-18",
-      "sendOn": "2026-12-13",
-      "when": "Friday, December 18 · Last day",
-      "text": "Last day of winter term registration for new students."
-    },
-    {
-      "id": "reg-fleisher-art-memorial-2026-12-18-day",
-      "schools": [
-        "nebinger",
-        "meredith",
-        "coppin",
-        "vare-washington",
-        "mccall",
-        "kirkbride"
-      ],
-      "programs": [
-        "fleisher-art-memorial"
-      ],
-      "part": "after",
-      "title": "Fleisher Art Memorial",
-      "url": "https://phillyafterschool.org/programs/fleisher-art-memorial/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "dateKind": "last",
-      "say": "last day to enroll at Fleisher Art Memorial",
-      "kind": "today",
-      "date": "2026-12-18",
-      "sendOn": "2026-12-18",
-      "when": "Today, Friday, December 18 · Last day",
-      "text": "Last day of winter term registration for new students."
-    },
-    {
-      "id": "reg-fleisher-art-memorial-2026-12-18-eve",
-      "schools": [
-        "nebinger",
-        "meredith",
-        "coppin",
-        "vare-washington",
-        "mccall",
-        "kirkbride"
-      ],
-      "programs": [
-        "fleisher-art-memorial"
-      ],
-      "part": "after",
-      "title": "Fleisher Art Memorial",
-      "url": "https://phillyafterschool.org/programs/fleisher-art-memorial/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the listing",
-      "dateKind": "last",
-      "say": "last day to enroll at Fleisher Art Memorial",
-      "kind": "soon",
-      "date": "2026-12-18",
-      "sendOn": "2026-12-17",
-      "expires": "2026-12-17",
-      "when": "Tomorrow, Friday, December 18 · Last day",
-      "text": "Last day of winter term registration for new students."
     },
     {
       "id": "off-belmont-academy-2026-12-21",
@@ -13681,6 +13570,302 @@
       "text": "From Esperanza Elementary’s own calendar. No listed program has posted a camp for it yet.",
       "url": "https://phillyafterschool.org/esperanza-elementary/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Esperanza Elementary’s week"
+    },
+    {
+      "id": "week-byers-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "byers"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Russell Byers",
+      "text": "Monday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Monday: no school, Staff professional development",
+      "url": "https://phillyafterschool.org/byers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Russell Byers’s week"
+    },
+    {
+      "id": "week-esperanza-elementary-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "esperanza-elementary"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Esperanza Elementary",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Professional development day.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Professional development day"
+        }
+      ],
+      "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
+      "url": "https://phillyafterschool.org/esperanza-elementary/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Esperanza Elementary’s week"
+    },
+    {
+      "id": "week-gla-southwest-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "gla-southwest"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at GLA Southwest",
+      "text": "Monday: No school: Staff professional development day. Tuesday: No school: Staff professional development day.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Staff professional development day"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Staff professional development day"
+        }
+      ],
+      "first": "Monday: no school, Staff professional development day; Tuesday: no school, Staff professional development day",
+      "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "week-green-woods-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "green-woods"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Green Woods",
+      "text": "Monday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Monday: no school, Staff professional development",
+      "url": "https://phillyafterschool.org/green-woods/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Green Woods’s week"
+    },
+    {
+      "id": "week-hostos-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "hostos"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Hostos",
+      "text": "Monday: No school: Winter break. Tuesday: No school: Winter break. Wednesday: No school: Winter break.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Winter break"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter break"
+        }
+      ],
+      "first": "Monday: no school, Winter break; Tuesday: no school, Winter break",
+      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hostos’s week"
+    },
+    {
+      "id": "week-independence-charter-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "independence-charter"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Independence Charter",
+      "text": "Monday: No school: Staff professional development. Wednesday: Early dismissal.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Staff professional development"
+        },
+        {
+          "when": "Wednesday",
+          "what": "Early dismissal"
+        }
+      ],
+      "first": "Monday: no school, Staff professional development",
+      "url": "https://phillyafterschool.org/independence-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Independence Charter’s week"
+    },
+    {
+      "id": "week-lea-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "lea"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Lea",
+      "text": "Monday: Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 6–10, January to March. Tuesday: Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 11 and up, January to March.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 6–10, January to March"
+        },
+        {
+          "when": "Tuesday",
+          "what": "Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 11 and up, January to March"
+        }
+      ],
+      "first": "Monday: Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 6–10, January to March; Tuesday: Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 11 and up, January to March",
+      "url": "https://phillyafterschool.org/lea/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Lea’s week"
+    },
+    {
+      "id": "week-penn-alexander-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "penn-alexander"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Penn Alexander",
+      "text": "Monday: Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 6–10, January to March. Tuesday: Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 11 and up, January to March.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 6–10, January to March"
+        },
+        {
+          "when": "Tuesday",
+          "what": "Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 11 and up, January to March"
+        }
+      ],
+      "first": "Monday: Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 6–10, January to March; Tuesday: Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 11 and up, January to March",
+      "url": "https://phillyafterschool.org/penn-alexander/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Penn Alexander’s week"
+    },
+    {
+      "id": "week-tacony-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "tacony"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Tacony Academy",
+      "text": "Monday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Monday: no school, Staff professional development",
+      "url": "https://phillyafterschool.org/tacony/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Tacony Academy’s week"
+    },
+    {
+      "id": "week-wissahickon-charter-awbury-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "wissahickon-charter-awbury"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Wissahickon Charter (Awbury)",
+      "text": "Monday: No school: Professional development, school closed.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Professional development, school closed"
+        }
+      ],
+      "first": "Monday: no school, Professional development, school closed",
+      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Awbury)’s week"
+    },
+    {
+      "id": "week-wissahickon-charter-fernhill-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "wissahickon-charter-fernhill"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Wissahickon Charter (Fernhill)",
+      "text": "Monday: No school: Professional development, school closed.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Professional development, school closed"
+        }
+      ],
+      "first": "Monday: no school, Professional development, school closed",
+      "url": "https://phillyafterschool.org/wissahickon-charter-fernhill/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wissahickon Charter (Fernhill)’s week"
     },
     {
       "id": "campreg-mister-johns-music-camp-2027-01-11",
