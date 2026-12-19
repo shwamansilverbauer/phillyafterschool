@@ -138,7 +138,7 @@ or Google, like any account). There is no shared password.
 | Permission | What it lets a person do |
 |---|---|
 | `wording` | Edit and publish the site's wording and the emails' wording; leave and close notes on sentences |
-| `emails` | Open The site's emails |
+| `emails` | Open The site's emails (with "Send it to me") and Emails out |
 | `numbers` | Open Site numbers |
 | `listings` | See every listing's state on Claims, Premium listings, Updates to approve and Families asking: claimed or not, since when, premium or not, what waits. No manager's name or address, and no buttons |
 | `decide` | Decide claims, photos, words, offers and queue items; decline a held review; give a listing to an account by hand; make one premium. Sees managers' names and addresses. Includes `listings` |
@@ -161,7 +161,8 @@ below).
 |---|---|---|
 | Admin home, `/edit/home/` | Anyone on the team | It shows only the cards the person can open, and Needs you's count only of what is theirs |
 | Edit the site's wording, `/edit/` | `wording` | The same (`edit/send.php` refuses everything else). Deleting a note: owners |
-| The site's emails, `/edit/emails/` | `emails` | Changing a sentence: `wording` |
+| The site's emails, `/edit/emails/` | `emails` | Changing a sentence: `wording`. "Send it to me" (step A2): `emails` |
+| Emails out, `/edit/sent/` (step A2) | `emails` | |
 | Site numbers, `/edit/stats/` | `numbers` | |
 | Families asking, `/edit/requests/` | `listings` | |
 | Claims, `/edit/claims/` | `listings`, to read | Every button ("Events: up to 10" among them), the "Who" column and the grant form: `decide` |
@@ -242,7 +243,7 @@ address changed, and no permission did.
   | (no heading, first) | Admin home |
   | To do | Needs you, Claims, Updates to approve, The queue |
   | Listings | Premium listings, Families asking |
-  | Words and emails | Edit the site's wording, The site's emails |
+  | Words and emails | Edit the site's wording, The site's emails, Emails out (step A2) |
   | Numbers | Site numbers |
   | Running the site | What the autopilot merged, School closings, Switches |
   | People | People |

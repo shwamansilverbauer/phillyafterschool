@@ -53,7 +53,7 @@ test('the way in: one "Admin" link for someone on the team and none for a parent
   // Creative now: the next admin page has the new menu, and the link stays one link.
   ok((await people(site, owner, { do: 'preset', email: sam, preset: 'creative' })).includes('Sam is now Creative'));
   await ts.open('/edit/home/');
-  deepEq(await sideMenu(pg), [['', ['Admin home']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails']], ['Running the site', ['Switches']]]);
+  deepEq(await sideMenu(pg), [['', ['Admin home']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']], ['Running the site', ['Switches']]]);
   deepEq(await adminLinks(ts), [['admin-link', 'Admin', 'edit/home/']]);
   eq(ts.errors.length, 0, ts.errors.join('\n'));
   // Off the team: the next admin page sends Sam to sign in, and the next read of the account takes the link away.
@@ -73,9 +73,9 @@ test('the way in: one "Admin" link for someone on the team and none for a parent
   await to.open('/');
   eq(await op.locator('#admin-link').count(), 1, 'a stale note still draws the one door');
   await to.open('/edit/switches/');
-  eq(await op.evaluate(() => localStorage.getItem('pas-team').split(',').length), 14, 'the note is brought up to date');   // 14 pages since step P8's School closings
+  eq(await op.evaluate(() => localStorage.getItem('pas-team').split(',').length), 15, 'the note is brought up to date');   // 15 pages since step A2's Emails out
   const all = await sideMenu(op);
-  eq(all.flatMap(g => g[1]).length, 14); deepEq(all.map(g => g[0]), ['', 'To do', 'Listings', 'Words and emails', 'Numbers', 'Running the site', 'People']);
+  eq(all.flatMap(g => g[1]).length, 15); deepEq(all.map(g => g[0]), ['', 'To do', 'Listings', 'Words and emails', 'Numbers', 'Running the site', 'People']);
   eq(to.errors.length, 0, to.errors.join('\n'));
   await to.close();
 

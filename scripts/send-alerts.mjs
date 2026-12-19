@@ -178,11 +178,26 @@ export function withoutStopped(person, stopped, feed) {
 // An account can choose notifications on its phone instead of these emails. The site says so in the same list, as
 // one more scrambled entry ("nomail"), and only while the account still has a device that can get them.
 export const emailOff = (person, stopped) => !!(person.stopCode && stopped && stopped.has(stopHash(person.stopCode, 'nomail')));
+// The day's totals for Emails out (step A2): how many people get an email this morning, and how many dates those
+// emails carry between them. Only the emails that belong to today count (the welcome on its day, and today's own),
+// not the ones a missed morning is made up by, which Klaviyo already sent and ignores. Numbers only, never who.
+export function dayTotals(people, feed, today) {
+  let emailed = 0;
+  const dates = new Set();
+  for (const person of people) {
+    const mine = dueFor(person, feed, today).filter(d => d.id === 'weekly-' + today || (d.id === 'welcome' && isoAdd(person.joined, 1) === today));
+    if (!mine.length) continue;
+    emailed++;
+    for (const d of mine) for (const a of d.items) dates.add(a.id);
+  }
+  return { people: emailed, dates: dates.size };
+}
 // The site sends the notifications itself, from what each account follows. This only asks it to, which is safe to do
-// any number of times: each date is told to each account once. Counts come back, never who.
-async function pushRun(site, dry, today) {
+// any number of times: each date is told to each account once. Counts come back, never who. With the day's totals
+// (dayTotals, after the emails were recorded), the site keeps them for Emails out (step A2).
+async function pushRun(site, dry, today, emails = null) {
   try {
-    const r = await fetch((process.env.PAS_SITE_API || site + '/groups/api.php') + '?action=push_run', { method: 'POST', headers: { 'X-PAS': '1', 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ dry, today }) });
+    const r = await fetch((process.env.PAS_SITE_API || site + '/groups/api.php') + '?action=push_run', { method: 'POST', headers: { 'X-PAS': '1', 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(emails ? { dry, today, emails } : { dry, today }) });
     const d = await r.json();
     if (!d || d.ok !== true) throw new Error('the site answered ' + r.status);
     if (d.told) console.log(`New-account notes to the owner: ${d.told}.`);   // a count, never who
@@ -265,7 +280,18 @@ async function main() {
   const clock = new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
   if (!DRY && !flag('--any-time') && (clock < WINDOW[0] || clock >= WINDOW[1])) return console.log(`It is ${clock} in Philadelphia. Emails only go out between ${WINDOW[0]} and ${WINDOW[1]}, so nothing was sent.`);
 
-  if (cfg.groups) await pushRun(feed.site, DRY, today);
+  // The emails first, then the site is asked to send the morning's notifications, with the day's totals for Emails out
+  // (step A2). It is asked whatever happened with Klaviyo, so the notifications never wait on it.
+  let totals = null, failed = null;
+  try { totals = await recordEmails(feed, today); } catch (err) { failed = err; }
+  if (cfg.groups) await pushRun(feed.site, DRY, today, totals);
+  if (failed) throw failed;
+  if (totals) console.log(`Today: ${totals.people} people emailed, ${totals.dates} date(s) between them, told to the site for Emails out.`);
+}
+
+// Who is due an email this morning, and one Klaviyo event for each (none in a dry run). Gives the day's totals, or
+// null in a dry run.
+async function recordEmails(feed, today) {
   const listed = await subscribers(cfg.alerts.listId);
   const stopped = cfg.groups ? await stoppedList(feed.site) : new Set();
   const noMail = listed.filter(p => emailOff(p, stopped)).length;
@@ -295,6 +321,7 @@ async function main() {
   }
   const lines = Object.entries(tally).map(([id, n]) => `${id}: ${n}`).join(', ');
   console.log(DRY ? `Dry run. Would record: ${lines || 'nothing today'}.` : `Recorded ${sent} event(s)${lines ? ` (${lines})` : ''}. Repeats of an email already sent are ignored by Klaviyo.`);
+  return DRY ? null : dayTotals(people, feed, today);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
