@@ -1,0 +1,26 @@
+{
+  "run": "new-schools-2026-12-19-held",
+  "items": [
+    {
+      "item": "school:vare-washington",
+      "kind": "update",
+      "listing": "s:vare-washington",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "alsoListed.items",
+          "old": [
+            "Other aftercare options in South Philly that the page lists and that don’t have a listing here yet: Sunshine Camp, YCCA and Tiny Towne Academy (for Pre-K families only). The page doesn’t say whether they pick up from the school. The other programs it names are listed above, and the ones whose own pages name Vare-Washington are marked as picking up."
+          ],
+          "new": [
+            "Other aftercare options in South Philly that the page lists and that don’t have a listing here yet: Sunshine Camp and Tiny Towne Academy (for Pre-K families only). The page doesn’t say whether they pick up from the school. It also lists YCCA, which it links to Young Children’s Center for the Arts; that has a listing above, as nearby. The other programs it names are listed above, and the ones whose own pages name Vare-Washington are marked as picking up."
+          ],
+          "source": "https://web.vwtigers.com/before-and-aftercare-at-vw/",
+          "quote": "YCCA",
+          "read": "2026-12-19",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
