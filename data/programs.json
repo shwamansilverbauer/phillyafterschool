@@ -32860,6 +32860,83 @@
     }
   },
   {
+    "id": "ycca",
+    "name": "Young Children’s Center for the Arts (YCCA)",
+    "what": "A creative arts preschool and daycare at Old Swedes Church in Queen Village, with a second center on S 2nd St, that takes sign-ups for before and after school care",
+    "types": [
+      "aftercare",
+      "art"
+    ],
+    "keywords": [
+      "YCCA",
+      "YCCAon2",
+      "preschool",
+      "daycare",
+      "before care",
+      "after care",
+      "kindergarten",
+      "music",
+      "art",
+      "Old Swedes",
+      "Water Street",
+      "2nd Street",
+      "Queen Village"
+    ],
+    "address": "929 S Water St",
+    "neighborhoods": [
+      "Queen Village"
+    ],
+    "grades": null,
+    "hours": "Not posted yet; ask the program",
+    "cost": "Not posted yet",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades",
+      "pickup"
+    ],
+    "phone": "215-336-3324",
+    "website": "https://youngchildrenscenterforthearts.org/",
+    "register": {
+      "how": "online",
+      "url": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+      "note": "Its before and after school care page has a booking form for each of its two centers, YCCA and YCCAon2 (1714 S 2nd St): pick a date and AM or PM care."
+    },
+    "note": "YCCA describes itself as a creative arts early childhood center for children from twelve months through kindergarten, so ask whether its before and after school care takes school-age children. Its page doesn’t post days, hours, prices or ages for that care, or say whether it picks children up from any school.",
+    "sources": [
+      {
+        "label": "YCCA: before and after school care",
+        "url": "https://youngchildrenscenterforthearts.org/before-after-school-care/"
+      },
+      {
+        "label": "YCCA: contact",
+        "url": "https://youngchildrenscenterforthearts.org/contact-ycca/"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "schools": {
+      "vare-washington": {
+        "relation": "nearby",
+        "distance": "about half a mile northeast, at Water and Christian Streets",
+        "note": "Doesn’t say it picks up. YCCA is a preschool through kindergarten, so ask whether it takes older children.",
+        "checked": "2026-12-19"
+      },
+      "nebinger": {
+        "relation": "nearby",
+        "distance": "about half a mile east, at Water and Christian Streets",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-19"
+      },
+      "meredith": {
+        "relation": "nearby",
+        "distance": "about half a mile southeast, at Water and Christian Streets",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-19"
+      }
+    }
+  },
+  {
     "id": "musicologie-center-city",
     "name": "Musicologie Center City",
     "what": "A new music school at 11th and South, opening February 2027: private lessons, group piano classes and a rock band program, plus music classes for babies to 5-year-olds with a grown-up",

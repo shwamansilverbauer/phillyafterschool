@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 507,
-    "pagesNeedingABrowser": 105,
+    "pages": 510,
+    "pagesNeedingABrowser": 108,
     "pagesNeedingAPerson": 27,
-    "links": 517,
+    "links": 520,
     "pickupLinks": 138,
     "pickupOnAStoredList": 116,
     "pickupFromAThirdPartyList": 0,
@@ -3905,6 +3905,24 @@
       "relation": "pickup",
       "checked": "2026-12-17",
       "basis": "own-source"
+    },
+    {
+      "program": "ycca",
+      "school": "meredith",
+      "relation": "nearby",
+      "checked": "2026-12-19"
+    },
+    {
+      "program": "ycca",
+      "school": "nebinger",
+      "relation": "nearby",
+      "checked": "2026-12-19"
+    },
+    {
+      "program": "ycca",
+      "school": "vare-washington",
+      "relation": "nearby",
+      "checked": "2026-12-19"
     }
   ],
   "pages": [
@@ -8619,6 +8637,33 @@
       "how": "fetch",
       "programs": [
         "ymwic-edmonds"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://youngchildrenscenterforthearts.org/",
+      "how": "browser",
+      "why": "A plain fetch gets a Cloudflare block page (HTTP 403); in a browser the before and after school care page and the home page read normally.",
+      "programs": [
+        "ycca"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://youngchildrenscenterforthearts.org/before-after-school-care/",
+      "how": "browser",
+      "why": "A plain fetch gets a Cloudflare block page (HTTP 403); in a browser the before and after school care page and the home page read normally.",
+      "programs": [
+        "ycca"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://youngchildrenscenterforthearts.org/contact-ycca/",
+      "how": "browser",
+      "why": "A plain fetch gets a Cloudflare block page (HTTP 403); in a browser the before and after school care page and the home page read normally.",
+      "programs": [
+        "ycca"
       ],
       "lists": []
     },
