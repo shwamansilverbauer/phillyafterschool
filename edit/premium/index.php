@@ -1411,6 +1411,15 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       }
     } catch (Exception $e) { $msg = 'That didn’t go through: the database isn’t ready for premium yet. Open the site once and try again.'; }
   }
+  // "Events: up to 10" (step B1), beside Make it premium: a listing whose premium is paid for another way than through
+  // Stripe (which sets it by itself) can have several events up at once. Never a free program's no-charge premium.
+  if ($ok && $PREMIUM !== 'off' && in_array($do, array('events_on', 'events_off'), true)) {
+    try {
+      $st = $db->prepare("SELECT c.listing FROM claims c WHERE c.id = ? AND c.status = 'ok'"); $st->execute(array($id)); $c = $st->fetch();
+      $up = $db->prepare("UPDATE premium SET events = ? WHERE listing = ? AND via != 'free'"); $up->execute(array($do === 'events_on' ? 1 : 0, $c ? $c['listing'] : ''));
+      $msg = !$c || !$up->rowCount() ? 'Only a listing with paid premium can have several events up at once.' : ($do === 'events_on' ? $name($c['listing']) . ' can have up to 10 events up at once now. Nobody was emailed.' : $name($c['listing']) . ' is back to one event at a time. The ones it has up stay up.');
+    } catch (Exception $e) { $msg = 'That didn’t go through: the database isn’t ready for events yet. Open the site once and try again.'; }
+  }
   if ($ok && $PREMIUM !== 'off' && in_array($do, array('extra_ok', 'extra_no'), true)) {
     try {
       $st = $db->prepare('SELECT e.id, e.listing, e.kind, e.status, u.email, u.first FROM extras e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
@@ -1484,6 +1493,7 @@ if ($have) {
       $paid[$x['listing']] = ($x['via'] === 'stripe' ? 'paid through Stripe' : ($x['via'] === 'free' ? 'free program, no charge' : 'made premium by hand'))
         . ((int) $x['ends'] > 0 ? ', ends ' . $day((int) $x['ends']) : '') . ((int) $x['unpaid'] > 0 ? ', a payment failed ' . $day((int) $x['unpaid']) : '');
     } } catch (Exception $e) { /* a database from before payments through Stripe */ }
+    try { foreach ($db->query('SELECT listing, events FROM premium') as $x) $premEvents[$x['listing']] = (int) $x['events'] === 1; } catch (Exception $e) { /* a database from before events */ }
     try { foreach ($db->query('SELECT claim_id, plan, created FROM premium_asks') as $x) $asks[(int) $x['claim_id']] = $x; } catch (Exception $e) { /* a database from before sign-ups */ }
     $today = (new DateTime('now', new DateTimeZone('America/New_York')))->format('Y-m-d');
     foreach ($db->query("SELECT e.id, e.listing, e.kind, e.body, e.until, e.status, e.created, u.email, u.first, u.last FROM extras e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status != 'declined' AND c.status = 'ok' ORDER BY e.id") as $x) {
@@ -1537,11 +1547,11 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '9 of 10', '9 of 10 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '10 of 10', '10 of 10 on.', false);
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
   if (isset($open['edit/premium/'])) { $n = $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')'); $put('edit/premium/', (string) $n, $n . ' ' . ($n === 1 ? 'listing has' : 'listings have') . ' premium on.', false); }
   // what managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins
-  if (isset($open['edit/updates/'])) { $n = $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')"); $put('edit/updates/', $n ? (string) $n : '', $n ? $n . ' waiting.' : 'Nothing waiting.', true); }
+  if (isset($open['edit/updates/'])) { $n = $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')") + $num("SELECT COUNT(*) FROM events e JOIN claims c ON c.id = e.claim_id WHERE e.state IN ('sent', 'held') AND c.status = 'ok'"); $put('edit/updates/', $n ? (string) $n : '', $n ? $n . ' waiting.' : 'Nothing waiting.', true); }
   // asks for pickup at listings nobody has claimed
   if (isset($open['edit/requests/'])) {
     if (!true) $put('edit/requests/', '', 'Asks are switched off.', true);

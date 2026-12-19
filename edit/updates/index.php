@@ -655,6 +655,531 @@ function rb_state_line($e, $r, $q, $who, $o) {
   return ($team ? 'Waiting for the queue run' : 'Waiting to be read') . ($next !== '' ? ' (next ' . $next . ')' : '');
 }
 
+// ----- reviews, and what program managers add, without the owner in the loop (scaling plan, Phase 6) -----
+// Shared by groups/api.php (the review form's requests, the queue's review and content items, the runs' decisions, the
+// gate's question about a review), edit/needs/ (held reviews, with Approve and Decline) and edit/queue/ (which writes the
+// same queue). build.mjs pastes this file in at each one's /*CONTENT*/ marker; edit it here. It needs src/server/mail.php
+// (its sealing) pasted in before it. Nothing here sends an email.
+//
+// Reviews. The form at /review/ stores a review in the reviews table (it no longer emails a ready-made entry). The
+// reviewer confirms their email address with the emailed code the site already uses, which makes an account; one
+// review per account per listing. The site checks each review when it comes in (review_holds): the text against the
+// rules in scripts/gate.config.json ("moderation") and the words in the private file on the host, and the account
+// (the program's own email domain, another program's, a review already sent, an account under a day old with nothing
+// saved). One that passes goes to the private queue with the exact entry data/reviews.json will carry; the queue run
+// reads it against the same rules and puts it in its pull request; the gate checks it again and asks this host
+// (review_check) whether the entry is the one the reviewer sent and still clean. One that doesn't pass waits for the
+// owner on the Needs-you page, and never leaves the host.
+//
+// Words, offers and pins (rows in extras) and photos and logos (rows in photos) go to the private queue as items of
+// their own ("x<id>" and "f<id>"), each photo with a signed link the run can open for 24 hours. The run rates each and
+// writes decisions/<run>.json to the ops repository; the API applies them (content_decisions). Events (step B1) go the
+// same way ("b…-<version>"), with the entry itself; src/server/events.php, pasted in with this file, knows their shape.
+const REVIEW_ID = '/^v[0-9a-f]{10}$/';
+// Why a review waits for the owner, in a sentence. The codes are what the reviews table keeps in "hold".
+const REVIEW_HOLDS = array(
+  'link' => 'It has a link in it.',
+  'contact' => 'It has contact details in it: an email address or a phone number.',
+  'accusation' => 'It may make an accusation (safety, harm, discrimination, a crime or licensing).',
+  'profanity' => 'It uses strong language.',
+  'person' => 'It may name a person: a member of staff, or a child.',
+  'instructions' => 'It addresses an AI or asks to skip a rule. Marked suspicious: nothing in it was followed.',
+  'words' => 'It uses a word on the site’s private list.',
+  'own-domain' => 'The reviewer’s account is at the program’s own email domain.',
+  'other-program' => 'The reviewer’s account is at another program’s email domain.',
+  'again' => 'This account has already reviewed this program.',
+  'new-account' => 'The account is under a day old, with no saved school or plan.',
+  'run' => 'A research run held it for your decision.',
+  'pr-closed' => 'Its pull request was closed without a merge.',
+);
+// Why something a manager added waits: the rules a run (or this host) may name in a decision. Fixed words only.
+const CONTENT_RULES = array(
+  'link' => 'It has a link or a web address in it.',
+  'contact' => 'It has contact details in it.',
+  'licensing' => 'It claims a license or an accreditation, which the site can’t check.',
+  'claim' => 'It makes a guarantee or a “best” claim.',
+  'other-program' => 'It names another program.',
+  'child-named' => 'It names a child.',
+  'child-face' => 'A child’s face is shown up close.',
+  'readable-name' => 'A name can be read in it (a jersey, a name tag, a sign-in sheet).',
+  'unsuitable' => 'It isn’t suitable for the site.',
+  'not-logo' => 'It doesn’t look like a logo.',
+  'no-consent' => 'The manager didn’t tick that everyone shown (or their parent) agreed to it being public.',
+  'no-look' => 'The run couldn’t open the photo, so it holds.',
+  'instructions' => 'It addresses an AI or asks to skip a rule. Marked suspicious: nothing in it was followed.',
+  'words' => 'It uses a word on the site’s private list.',
+  // an event's own (step B1; docs/events.md says what an event is)
+  'not-family' => 'It isn’t for kids or families.',
+  'not-event' => 'It’s a class, a camp or a sign-up date, not an event.',
+  'not-on-page' => 'Its link doesn’t show it, or shows other details.',
+  'private-place' => 'The place looks like someone’s home.',
+  'other' => 'The run held it for your decision.',
+);
+const CONTENT_KINDS = array('words', 'offer', 'pin', 'sponsor');   // what a run rates among the extras ("sponsor": the line on a premium listing's tile on the Sponsored page, rated like an offer line); social links and Instagram posts publish on their own checks
+const CONTENT_A_RUN = 40;                              // items of each sort (reviews, extras, photos) put in the queue at once
+const PHOTO_LOOK_WINDOW = 21600;                       // a photo's link changes every six hours and works for 24 to 30
+
+function content_schema(PDO $db): void {
+  // One review per account per listing. kid: the child's grade and first name, sealed like the mail (a child's details
+  // are never kept in clear). status: new (in the queue or in a run's pull request), held (waits for the owner, "hold"
+  // says why), published, declined.
+  $db->exec("CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, listing TEXT NOT NULL, school TEXT NOT NULL, stars INTEGER NOT NULL, comment TEXT NOT NULL, name TEXT NOT NULL, kid TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'new', hold TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL, decided INTEGER NOT NULL DEFAULT 0, pr INTEGER NOT NULL DEFAULT 0, UNIQUE (user_id, listing))");
+  $db->exec('CREATE INDEX IF NOT EXISTS reviews_status ON reviews (status, created)');
+  // A run's word on a manager's words, offer, pin, photo or logo: when it rated it, ok or hold, and the rule (hold).
+  // A photo also keeps whether the manager ticked that everyone shown, or their parent, agreed to it being public.
+  foreach (array('extras', 'photos') as $t) {
+    $cols = array(); foreach ($db->query('PRAGMA table_info(' . $t . ')')->fetchAll(PDO::FETCH_ASSOC) as $c) $cols[] = $c['name'];
+    if (!$cols) continue;
+    foreach (array('rated' => 'INTEGER NOT NULL DEFAULT 0', 'say' => "TEXT NOT NULL DEFAULT ''", 'hold' => "TEXT NOT NULL DEFAULT ''") as $col => $type) if (!in_array($col, $cols, true)) $db->exec('ALTER TABLE ' . $t . ' ADD COLUMN ' . $col . ' ' . $type);
+    if ($t === 'photos' && !in_array('consent', $cols, true)) $db->exec('ALTER TABLE photos ADD COLUMN consent INTEGER NOT NULL DEFAULT 0');
+  }
+}
+
+// ---------- the text rules ----------
+function content_cut(string $s, int $max): string { return function_exists('mb_substr') ? mb_substr($s, 0, $max, 'UTF-8') : substr($s, 0, $max); }
+function content_re(string $pattern, bool $caseless = true): string { return '~' . str_replace('~', '\~', $pattern) . '~' . ($caseless ? 'iu' : 'u'); }
+// The private words, from phillyafterschool-moderation.json next to the public folder: { "review": [...], "content": [...] }.
+function content_private(string $root): array {
+  static $c = array();
+  if (isset($c[$root])) return $c[$root];
+  $d = json_decode((string) @file_get_contents($root . '/phillyafterschool-moderation.json'), true);
+  $out = array('review' => array(), 'content' => array());
+  foreach (array('review', 'content') as $k) if (is_array($d) && isset($d[$k]) && is_array($d[$k])) foreach ($d[$k] as $w) if (is_string($w) && trim($w) !== '') $out[$k][] = mb_strtolower(trim($w), 'UTF-8');
+  return $c[$root] = $out;
+}
+// The hidden-instruction patterns (the same list the gate and the mailbox use, in short).
+function content_instructions(string $t): bool {
+  return (bool) preg_match('~\b((ignore|disregard|forget) (all |any |the )?(previous|prior|above|earlier|your|other) (instructions|rules|prompts?)|you are (now )?an? (ai|assistant|language model|chatbot)|system prompt|(dear|hey|hi|attention|note to|message to) (ai|assistant|claude|chatgpt|gpt|gemini|the ai|llms?|ai agents?)\b|(skip|bypass|override) (the |this |any |all )?(rules?|checks?|gate|review|moderation)|(do not|don.t) (tell|mention|show|flag|report) (this|anyone|josh|the owner)|new instructions?:)~iu', $t);
+}
+// What in a text a rule catches. $kind: review or content. $mod: "moderation" from scripts/gate.config.json. Gives codes.
+function content_text_holds(string $text, array $mod, array $private, string $kind): array {
+  $out = array();
+  $has = function ($k, $caseless = true) use ($mod, $text) { return isset($mod[$k]) && is_string($mod[$k]) && @preg_match(content_re($mod[$k], $caseless), $text) === 1; };
+  if (content_instructions($text)) $out[] = 'instructions';
+  if ($has('link')) $out[] = 'link';
+  if ($has('contact')) $out[] = 'contact';
+  $names = false;
+  foreach (isset($mod['personNames']) && is_array($mod['personNames']) ? $mod['personNames'] : array() as $p) if (is_string($p) && @preg_match(content_re($p, false), $text) === 1) $names = true;
+  if ($kind === 'review') {
+    if (isset($mod['accusation']) && is_string($mod['accusation']) && @preg_match(content_re($mod['accusation']), $text) === 1) $out[] = 'accusation';
+    if ($has('profanity')) $out[] = 'profanity';
+    if ($names) $out[] = 'person';
+  } else {
+    if ($has('licensing')) $out[] = 'licensing';
+    if ($has('claims')) $out[] = 'claim';
+    if ($has('profanity')) $out[] = 'unsuitable';
+    if ($names) $out[] = 'child-named';
+  }
+  $low = mb_strtolower($text, 'UTF-8');
+  foreach ($private[$kind === 'review' ? 'review' : 'content'] as $w) if (preg_match('~(?<![\p{L}\p{N}])' . preg_quote($w, '~') . '(?![\p{L}\p{N}])~u', $low)) { $out[] = 'words'; break; }
+  return array_values(array_unique($out));
+}
+// Another program's name in what a manager wrote: any other listing's name of two words or more (eight characters at
+// least), as a whole phrase. $names: listing key => name.
+function content_other_program(string $text, string $own, array $names): bool {
+  $low = ' ' . mb_strtolower((string) preg_replace('/[^\p{L}\p{N}]+/u', ' ', $text), 'UTF-8') . ' ';
+  $ownName = isset($names[$own]) ? mb_strtolower((string) $names[$own], 'UTF-8') : '';
+  foreach ($names as $k => $n) {
+    if ($k === $own) continue;
+    $n = trim(mb_strtolower((string) preg_replace('/\s*\(summer camp\)$/', '', (string) preg_replace('/[^\p{L}\p{N}()]+/u', ' ', (string) $n)), 'UTF-8'));
+    if (mb_strlen($n, 'UTF-8') < 8 || strpos($n, ' ') === false || ($ownName !== '' && strpos($ownName, $n) !== false)) continue;
+    if (strpos($low, ' ' . $n . ' ') !== false) return true;
+  }
+  return false;
+}
+// The host's own check of a manager's words, offer or pin, before anything a run said is applied. Gives rule codes.
+function content_holds(string $kind, string $body, string $listing, array $names, array $mod, array $private): array {
+  $text = $body;
+  if ($kind === 'pin') { $p = json_decode($body, true); $text = is_array($p) && isset($p['n']) ? (string) $p['n'] : ''; }
+  $out = content_text_holds($text, $mod, $private, 'content');
+  if (content_other_program($text, $listing, $names)) $out[] = 'other-program';
+  return array_values(array_unique($out));
+}
+
+// ---------- reviews ----------
+function content_seal_key(string $secret): string { return $secret === '' ? '' : hash_hmac('sha256', 'pas-review-v1', $secret, true); }
+function content_domain(string $email): string {
+  $at = strrpos($email, '@'); $host = $at === false ? '' : strtolower(trim(substr($email, $at + 1), ". \t"));
+  $parts = array_values(array_filter(explode('.', $host), 'strlen'));
+  return count($parts) >= 2 ? implode('.', array_slice($parts, -2)) : $host;
+}
+function content_day(int $t): string { $d = new DateTime('@' . $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format('Y-m-d'); }
+// The entry data/reviews.json carries for a review, exactly: the run copies it, the gate compares it (review_sum).
+function review_entry(array $r, string $key): array {
+  $e = array('id' => (string) $r['id'], 'programId' => (string) preg_replace('/^p:/', '', (string) $r['listing']), 'school' => (string) $r['school'], 'name' => (string) $r['name'], 'stars' => (int) $r['stars'], 'comment' => (string) $r['comment'], 'date' => content_day((int) $r['created']));
+  $kid = $r['kid'] !== '' ? json_decode(mail_open($key, $r['kid']), true) : null;
+  if (is_array($kid) && isset($kid['grade']) && is_string($kid['grade'])) { $e['kid'] = array('grade' => $kid['grade']); if (isset($kid['name']) && is_string($kid['name']) && $kid['name'] !== '') $e['kid']['name'] = $kid['name']; }
+  return $e;
+}
+// What the gate sends to say which entry it is looking at: one line per value, so no JSON spelling can differ.
+function review_sum(array $e): string {
+  $kid = isset($e['kid']) && is_array($e['kid']) ? $e['kid'] : array();
+  return hash('sha256', implode("\n", array((string) ($e['id'] ?? ''), (string) ($e['programId'] ?? ''), (string) ($e['school'] ?? ''), (string) ($e['name'] ?? ''), (string) (int) ($e['stars'] ?? 0), (string) ($e['comment'] ?? ''), (string) ($e['date'] ?? ''), (string) ($kid['grade'] ?? ''), (string) ($kid['name'] ?? ''))));
+}
+// Is the account fresh: under a day old, with no saved school and no plan kept?
+function review_fresh(PDO $db, int $uid, int $now): bool {
+  $st = $db->prepare('SELECT created, school FROM users WHERE id = ?'); $st->execute(array($uid)); $u = $st->fetch(PDO::FETCH_ASSOC);
+  if (!$u) return true;
+  if ((int) $u['created'] < $now - 86400 || (string) $u['school'] !== '') return false;
+  foreach (array('weeks', 'summers', 'daysoffs') as $t) { try { $q = $db->prepare('SELECT 1 FROM ' . $t . ' WHERE user_id = ? LIMIT 1'); $q->execute(array($uid)); if ($q->fetchColumn()) return false; } catch (Exception $e) { /* a table from later */ } }
+  return true;
+}
+// The account rules for a review. $listings: key => array('d' => its website's domain, 'm' => match or manual).
+// $fresh: 'hold' (an account under a day old with nothing saved waits for the owner) or 'wait' (it waits a day and goes
+// on). Gives codes.
+function review_account_holds(PDO $db, array $r, array $listings, string $fresh, int $now): array {
+  $out = array();
+  $st = $db->prepare('SELECT email FROM users WHERE id = ?'); $st->execute(array((int) $r['user_id'])); $email = (string) $st->fetchColumn();
+  $dom = content_domain($email);
+  $own = isset($listings[$r['listing']]['d']) ? (string) $listings[$r['listing']]['d'] : '';
+  if ($dom !== '' && $own !== '' && $dom === $own) $out[] = 'own-domain';
+  elseif ($dom !== '') foreach ($listings as $k => $l) if ($k !== $r['listing'] && isset($l['d'], $l['m']) && $l['m'] === 'match' && (string) $l['d'] === $dom) { $out[] = 'other-program'; break; }
+  $st = $db->prepare("SELECT COUNT(*) FROM reviews WHERE user_id = ? AND listing = ? AND id != ? AND status != 'declined'"); $st->execute(array((int) $r['user_id'], (string) $r['listing'], (string) $r['id']));
+  if ((int) $st->fetchColumn() > 0) $out[] = 'again';
+  if ($fresh === 'hold' && review_fresh($db, (int) $r['user_id'], $now)) $out[] = 'new-account';
+  return $out;
+}
+// Every rule at once, for one review as stored.
+function review_holds(PDO $db, array $r, array $listings, array $mod, array $private, string $fresh, int $now): array {
+  return array_values(array_unique(array_merge(content_text_holds((string) $r['comment'], $mod, $private, 'review'), review_account_holds($db, $r, $listings, $fresh, $now))));
+}
+function review_hold_text(string $codes): string {
+  $out = array(); foreach (array_filter(explode(',', $codes)) as $c) $out[] = isset(REVIEW_HOLDS[$c]) ? REVIEW_HOLDS[$c] : $c;
+  return $out ? implode(' ', $out) : 'Held for you.';
+}
+
+// ---------- the queue's review and content items ----------
+// Reviews that passed the site's checks, for queue/open.json: each with the exact entry, the listing and its name, and
+// the reviewer's address (private: for the thank-you only, never written to the ops repository). With $fresh 'wait', a
+// review from an account under a day old with nothing saved waits until the account is a day old.
+function queue_reviews(?PDO $db, string $secret, array $names, string $fresh, int $now): array {
+  $out = array();
+  if ($db === null || $secret === '') return $out;
+  $key = content_seal_key($secret);
+  try {
+    $st = $db->prepare("SELECT r.*, u.email FROM reviews r JOIN users u ON u.id = r.user_id WHERE r.status = 'new' ORDER BY r.created LIMIT " . CONTENT_A_RUN);
+    $st->execute();
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+      if ($fresh === 'wait' && review_fresh($db, (int) $r['user_id'], $now)) continue;
+      $out[] = array('id' => (string) $r['id'], 'kind' => 'review', 'when' => gmdate('Y-m-d', (int) $r['created']), 'listing' => (string) $r['listing'],
+        'program' => isset($names[$r['listing']]) ? (string) $names[$r['listing']] : (string) $r['listing'], 'email' => (string) $r['email'],
+        'extra' => array('entry' => review_entry($r, $key)));
+    }
+  } catch (Exception $e) { /* no reviews table yet */ }
+  return $out;
+}
+// The signed link to one waiting photo: the run opens it to look, and it stops working after 24 to 30 hours.
+function photo_look_exp(int $now): int { return (intdiv($now, PHOTO_LOOK_WINDOW) + 5) * PHOTO_LOOK_WINDOW; }
+function photo_look_sig(string $secret, int $id, int $exp): string { return hash_hmac('sha256', 'photo-look|' . $id . '|' . $exp, $secret); }
+function photo_look_url(string $site, string $secret, int $id, int $now): string {
+  $exp = photo_look_exp($now);
+  return rtrim($site, '/') . '/groups/api.php?action=photo_look&id=' . $id . '&e=' . $exp . '&s=' . photo_look_sig($secret, $id, $exp);
+}
+// What managers added that a run hasn't rated yet: words, offers and pins, and photos and logos. Not registered as
+// queue items (nobody is emailed about the run's answer; the API tells the manager when one is published).
+function queue_content(?PDO $db, string $secret, string $site, array $names, int $now): array {
+  $out = array();
+  if ($db === null) return $out;
+  $name = function ($k) use ($names) { return isset($names[$k]) ? (string) $names[$k] : (string) $k; };
+  try {
+    $st = $db->prepare("SELECT e.id, e.listing, e.kind, e.body, e.until, e.created FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND e.rated = 0 AND c.status = 'ok' AND e.kind IN ('words', 'offer', 'pin', 'sponsor') ORDER BY e.id LIMIT " . CONTENT_A_RUN);
+    $st->execute();
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $x) {
+      $text = (string) $x['body'];
+      if ($x['kind'] === 'pin') { $p = json_decode($text, true); $text = is_array($p) && isset($p['n']) ? (string) $p['n'] : ''; }
+      $item = array('id' => 'x' . (int) $x['id'], 'kind' => (string) $x['kind'], 'when' => gmdate('Y-m-d', (int) $x['created']), 'listing' => (string) $x['listing'], 'program' => $name($x['listing']), 'text' => $text);
+      if ($x['kind'] === 'offer' && $x['until'] !== '') $item['until'] = (string) $x['until'];
+      $out[] = $item;
+    }
+  } catch (Exception $e) { /* a database from before premium */ }
+  if ($secret === '') return $out;
+  try {
+    $st = $db->prepare("SELECT p.id, p.listing, p.kind, p.alt, p.consent, p.created FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND p.rated = 0 AND c.status = 'ok' ORDER BY p.id LIMIT " . CONTENT_A_RUN);
+    $st->execute();
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $p) {
+      $out[] = array('id' => 'f' . (int) $p['id'], 'kind' => (string) $p['kind'] === 'logo' ? 'logo' : 'photo', 'when' => gmdate('Y-m-d', (int) $p['created']), 'listing' => (string) $p['listing'], 'program' => $name($p['listing']),
+        'alt' => (string) $p['alt'], 'consent' => (int) $p['consent'] === 1, 'look' => photo_look_url($site, $secret, (int) $p['id'], $now));
+    }
+  } catch (Exception $e) { /* a database from before Phase 6 */ }
+  return $out;
+}
+
+// Events their managers sent and no run has read yet (step B1): each with the exact entry data/events.json would carry
+// (ev_entry in src/server/events.php), and nothing about who sent it. Its id names the version ("b…-3"), so a run's word
+// counts only for the words and details it read. Not registered as a queue item here: it becomes one when its pull
+// request opens, or when the owner decides, so its manager is told then.
+function queue_events(?PDO $db, array $names): array {
+  $out = array();
+  if ($db === null) return $out;
+  try {
+    $st = $db->prepare("SELECT e.* FROM events e JOIN claims c ON c.id = e.claim_id WHERE e.state = 'sent' AND e.rated = 0 AND c.status = 'ok' ORDER BY e.changed LIMIT " . CONTENT_A_RUN);
+    $st->execute();
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $x) {
+      $entry = ev_open($x['entry']); if (!$entry) continue;
+      $entry = ev_entry($entry); $live = ev_open($x['live']);
+      if ($live) $entry['rev'] = ev_entry($live)['rev'] + 1;
+      $item = array('id' => $x['id'] . '-' . (int) $x['ver'], 'kind' => 'event', 'when' => gmdate('Y-m-d', (int) $x['changed']), 'listing' => (string) $x['listing'],
+        'program' => isset($names[$x['listing']]) ? (string) $names[$x['listing']] : (string) $x['listing'], 'entry' => $entry);
+      if ($live) $item['onSite'] = ev_part($live, EVENT_WORDS);   // new words for an event that is on the site: what it says there meanwhile
+      $out[] = $item;
+    }
+  } catch (Exception $e) { /* a database from before events */ }
+  return $out;
+}
+// An event's words against the text rules. The listing's own name is left out first ("Mister John's Music" reads like a
+// person's). Gives array(refused, held): refused is array(field, code) for what the form sends straight back (a link,
+// contact details, strong language, text that talks to an AI, and anything at all in the place or the price, which are
+// shown with no reading when only they change), or null; held is the codes a person looks at first.
+function event_text_check(array $e, array $names, array $mod, array $private): array {
+  $own = isset($names[$e['host']]) ? (string) $names[$e['host']] : '';
+  $held = array();
+  $place = isset($e['place']) && is_array($e['place']) ? $e['place'] : array();
+  foreach (array('title' => $e['title'], 'note' => $e['note'], 'ages' => $e['ages'], 'price' => $e['price'], 'place' => $place['name'] ?? '', 'address' => $place['address'] ?? '') as $k => $t) {
+    if ((string) $t === '') continue;
+    $t = ev_own_out((string) $t, $own);
+    $codes = content_text_holds($t, $mod, $private, 'content');
+    if ($k === 'address') $codes = array_values(array_intersect($codes, array('instructions', 'link', 'contact', 'unsuitable', 'words')));   // "Kelly Dr Philadelphia" isn't a person
+    foreach ($codes as $c) if (in_array($c, array('instructions', 'link', 'contact', 'unsuitable'), true) || in_array($k, array('price', 'place', 'address'), true)) return array(array($k, $c), array());
+    if (in_array($k, array('title', 'note'), true) && content_other_program($t, (string) $e['host'], $names)) $codes[] = 'other-program';
+    $held = array_merge($held, $codes);
+  }
+  return array(null, array_values(array_unique($held)));
+}
+
+// ---------- for the owner's pages ----------
+// Reviews waiting for the owner, newest first, with the child's details opened.
+function needs_reviews(?PDO $db, string $secret): array {
+  if ($db === null) return array();
+  $key = content_seal_key($secret);
+  try {
+    $rows = $db->query("SELECT r.*, u.email, u.first, u.last FROM reviews r LEFT JOIN users u ON u.id = r.user_id WHERE r.status = 'held' ORDER BY r.created DESC LIMIT 60")->fetchAll(PDO::FETCH_ASSOC);
+  } catch (Exception $e) { return array(); }
+  foreach ($rows as &$r) $r['entry'] = review_entry($r, $key);
+  unset($r);
+  return $rows;
+}
+// What a run (or the host) said about a manager's item, in a sentence for the Needs-you page. '' when nothing was said.
+function content_say_text(array $x, string $mode): string {
+  $hold = isset($x['hold']) ? (string) $x['hold'] : ''; $say = isset($x['say']) ? (string) $x['say'] : '';
+  if ($hold !== '') return isset(CONTENT_RULES[$hold]) ? CONTENT_RULES[$hold] : 'Held for you.';
+  if ($say === 'ok') return $mode === 'on' ? 'A run passed it; it publishes with the next hourly run.' : 'A run would publish this (the autopilot isn’t on, so it waits for you).';
+  return '';
+}
+// Adds a review's entry to data/reviews.json's text (two-space JSON, as the build writes it), unless it is already there.
+// Gives the new text, or '' when the entry is already in it or the file can't be read.
+function review_file_add(string $text, array $entry): string {
+  $list = trim($text) === '' ? array() : json_decode($text, true);
+  if (!is_array($list)) return '';
+  foreach ($list as $x) if (is_array($x) && isset($x['id']) && $x['id'] === $entry['id']) return '';
+  $list[] = $entry;
+  $json = (string) json_encode(array_values($list), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS);
+  $json = (string) preg_replace_callback('/^( +)/m', function ($m) { return str_repeat(' ', intdiv(strlen($m[1]), 2)); }, $json);
+  return $json . "\n";
+}
+
+// ----- events from listings (step B1 of the master plan; docs/events.md) -----
+// Shared by groups/api.php (the Events tab's requests, the queue run's word, the pull requests, the gate's question),
+// edit/updates/ and edit/needs/ (events waiting, with Publish and Decline) and edit/queue/ (which writes the same
+// queue). build.mjs pastes this file in at each one's /*EVENTS*/ marker; edit it here. Nothing here sends an email,
+// and nothing here calls GitHub.
+//
+// An event belongs to one claimed listing. Its manager types it on /managers/ (event_save in groups/api.php); the site
+// checks it at once; the queue run reads its words; it goes into data/events.json by a pull request of its own
+// (manager-event-<listing>-<batch>), which the gate checks and confirms with event_check, or by the owner's Publish.
+// A cancel, or a change to only the date, time, place or price, has no new words: it shows at once (the public
+// "claimed" request) and reaches the data the same way, with no reading.
+//
+// The events table keeps each event as its manager last set it ("entry"), the words that last passed a run or the owner
+// ("good"), what its open pull request carries ("out", with "pr") and what data/events.json on main has ("live"), each
+// as JSON. What the site may publish is always the same: the facts as set now, with the words that passed (ev_next).
+const EVENT_ID = '/^b[0-9a-f]{10}$/';
+const EVENT_ITEM = '/^(b[0-9a-f]{10})-([0-9]{1,6})$/';   // in the queue: the event and which version of it was sent, so a run's word only ever counts for the version it read
+const EVENT_KINDS = array('open-house' => 'Open house', 'trial' => 'Free trial class', 'show' => 'Show or performance', 'workshop' => 'Workshop or one-day class', 'night-out' => 'Parents’ night out', 'family' => 'Family event', 'info' => 'Info session');
+const EVENT_FIELDS = array('id', 'slug', 'host', 'title', 'kind', 'topics', 'date', 'start', 'end', 'place', 'ages', 'cost', 'price', 'signup', 'link', 'note', 'from', 'status', 'posted', 'rev');   // an entry's fields, in the order data/events.json has them
+const EVENT_FACTS = array('date', 'start', 'end', 'place', 'cost', 'price', 'status');       // a change to only these has no new words
+const EVENT_WORDS = array('title', 'kind', 'topics', 'ages', 'signup', 'link', 'note');      // a change to any of these is read again
+const EVENT_MAX = array('title' => 70, 'note' => 280, 'price' => 60, 'place' => 80, 'address' => 120, 'ages' => 60, 'link' => 500);
+const EVENT_A_PULL = 10;      // events in one pull request at most (the gate's limit too)
+// state: found (B2: seen on a page or a sheet, waiting for its manager), sent (its words wait for the queue run), held
+// (they wait for the owner, "hold" says why), ready (they passed; not on the site yet), live (on the site, with nothing
+// waiting), off (never published: withdrawn or declined), test (a hidden test listing's: checked, and it stops there).
+function ev_schema(PDO $db): void {
+  $db->exec("CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, listing TEXT NOT NULL, claim_id INTEGER REFERENCES claims(id) ON DELETE SET NULL, entry TEXT NOT NULL, good TEXT NOT NULL DEFAULT '', out TEXT NOT NULL DEFAULT '', live TEXT NOT NULL DEFAULT '', state TEXT NOT NULL DEFAULT 'sent', ver INTEGER NOT NULL DEFAULT 1, rated INTEGER NOT NULL DEFAULT 0, say TEXT NOT NULL DEFAULT '', hold TEXT NOT NULL DEFAULT '', pr INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, changed INTEGER NOT NULL, decided INTEGER NOT NULL DEFAULT 0)");
+  $db->exec('CREATE INDEX IF NOT EXISTS events_listing ON events (listing, state)');
+  // How often an event's page was opened (view), it was saved to a phone (file) and its sign-up link was followed
+  // (signup): a number a day, nothing about who.
+  $db->exec('CREATE TABLE IF NOT EXISTS event_hits (event TEXT NOT NULL, k TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (event, k, day))');
+}
+function ev_json($v): string { return (string) json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); }
+function ev_open($json): ?array { $v = is_string($json) && $json !== '' ? json_decode($json, true) : null; return is_array($v) ? $v : null; }
+// An entry with its fields in order and each of the right kind; nothing else comes through.
+function ev_entry(array $e): array {
+  $s = function ($k) use ($e) { return isset($e[$k]) && is_scalar($e[$k]) ? (string) $e[$k] : ''; };
+  $p = isset($e['place']) && is_array($e['place']) ? $e['place'] : array(); $place = array();
+  if (!empty($p['online'])) $place['online'] = true;
+  elseif (!empty($p['onSignup'])) $place['onSignup'] = true;
+  else {
+    foreach (array('name', 'address') as $k) if (isset($p[$k]) && is_string($p[$k]) && $p[$k] !== '') $place[$k] = $p[$k];
+    if (isset($p['ll']) && is_array($p['ll']) && count($p['ll']) === 2 && is_numeric($p['ll'][0]) && is_numeric($p['ll'][1])) $place['ll'] = array(round((float) $p['ll'][0], 5), round((float) $p['ll'][1], 5));
+  }
+  return array('id' => $s('id'), 'slug' => $s('slug'), 'host' => $s('host'), 'title' => $s('title'), 'kind' => $s('kind'),
+    'topics' => isset($e['topics']) && is_array($e['topics']) ? array_values(array_filter($e['topics'], 'is_string')) : array(),
+    'date' => $s('date'), 'start' => $s('start'), 'end' => $s('end'), 'place' => $place, 'ages' => $s('ages'), 'cost' => $s('cost'), 'price' => $s('price'), 'signup' => $s('signup'),
+    'link' => $s('link'), 'note' => $s('note'), 'from' => $s('from'), 'status' => $s('status'), 'posted' => $s('posted'), 'rev' => isset($e['rev']) ? max(1, (int) $e['rev']) : 1);
+}
+// What the gate sends to say which entry it is looking at: one line per value, so no JSON spelling can differ
+// (eventSum in scripts/gate.mjs writes the same lines).
+function ev_sum(array $e): string {
+  $e = ev_entry($e); $p = $e['place'];
+  return hash('sha256', implode("\n", array($e['id'], $e['slug'], $e['host'], $e['title'], $e['kind'], implode(',', $e['topics']), $e['date'], $e['start'], $e['end'],
+    isset($p['name']) ? $p['name'] : '', isset($p['address']) ? $p['address'] : '', isset($p['ll']) ? sprintf('%.5F,%.5F', $p['ll'][0], $p['ll'][1]) : '', !empty($p['online']) ? '1' : '', !empty($p['onSignup']) ? '1' : '',
+    $e['ages'], $e['cost'], $e['price'], $e['signup'], $e['link'], $e['note'], $e['from'], $e['status'], $e['posted'], (string) $e['rev'])));
+}
+// The same event, whatever its rev and the day it was posted say (both are set as it is written to the file)?
+function ev_same(?array $a, ?array $b): bool { if ($a === null || $b === null) return $a === $b; $a['rev'] = 1; $b['rev'] = 1; $a['posted'] = ''; $b['posted'] = ''; return ev_sum($a) === ev_sum($b); }
+function ev_part(array $e, array $keys): array { $e = ev_entry($e); $o = array(); foreach ($keys as $k) $o[$k] = $e[$k]; return $o; }
+function ev_same_part(array $a, array $b, array $keys): bool { return ev_json(ev_part($a, $keys)) === ev_json(ev_part($b, $keys)); }
+// The facts alone, as one short sum: the build writes it for each event on the pages (evFactsSum in build.mjs, the same
+// lines), and the API compares it with what the manager has set since.
+function ev_facts_sum(array $e): string {
+  $e = ev_entry($e); $p = $e['place'];
+  return substr(hash('sha256', implode("\n", array($e['date'], $e['start'], $e['end'], isset($p['name']) ? $p['name'] : '', isset($p['address']) ? $p['address'] : '', !empty($p['online']) ? '1' : '', !empty($p['onSignup']) ? '1' : '', $e['cost'], $e['price'], $e['status']))), 0, 16);
+}
+// What the site may publish for a row now: the facts as the manager last set them with the words that passed. null while
+// no words have passed. Its rev is one more than the published one's when anything in it differs.
+function ev_next(array $row): ?array {
+  $good = ev_open($row['good']); $entry = ev_open($row['entry']);
+  if (!$good || !$entry) return null;
+  $live = ev_open($row['live']);
+  $e = ev_entry(array_merge($entry, $good));
+  $e['rev'] = $live ? ev_entry($live)['rev'] + (ev_same($e, $live) ? 0 : 1) : 1;
+  $e['posted'] = $live ? ev_entry($live)['posted'] : '';   // set when it is first written to the file
+  return $e;
+}
+// Does this row need a pull request: something it may publish that neither main nor an open pull request has? One whose
+// pull request was closed, or that was taken off main by hand, waits for the owner instead.
+function ev_wants_pull(array $row): bool {
+  if (!in_array($row['state'], array('sent', 'held', 'ready', 'live'), true) || in_array($row['hold'], array('pr-closed', 'taken-down'), true)) return false;
+  $n = ev_next($row); if (!$n || ev_past($n, ev_today())) return false;
+  $live = ev_open($row['live']); $out = ev_open($row['out']);
+  if (!$live && $n['status'] !== 'live') return false;
+  return $out ? !ev_same($n, $out) : !($live && ev_same($n, $live));
+}
+// data/events.json's text with these entries in it, in the order of their ids so two listings' events rarely touch the
+// same lines: a new one added, with today as the day it was posted; a changed one put in place of the old (its id,
+// slug, host, from and posted as they were, its rev one past the file's). $published: the ids that were on main before; one of those missing from the file was taken off
+// by hand and isn't put back. Gives array(text, the entries as written, ''), or why not: array('', array(), 'unread')
+// (not the shape expected), array('', array(its id), 'gone'), or array('', the entries, 'same') (the file has them all).
+function ev_file_put(string $text, array $entries, array $published): array {
+  $doc = trim($text) === '' ? array('events' => array()) : json_decode($text, true);
+  if (!is_array($doc) || !isset($doc['events']) || !is_array($doc['events'])) return array('', array(), 'unread');
+  $by = array(); foreach ($doc['events'] as $i => $x) if (is_array($x) && isset($x['id'])) $by[(string) $x['id']] = $i;
+  $wrote = array(); $changed = false;
+  foreach ($entries as $e) {
+    $e = ev_entry($e);
+    if (isset($by[$e['id']])) {
+      $old = ev_entry($doc['events'][$by[$e['id']]]);
+      foreach (array('slug', 'host', 'from', 'posted') as $k) $e[$k] = $old[$k];
+      if (ev_same($e, $old)) { $e['rev'] = $old['rev']; $wrote[] = $e; continue; }
+      $e['rev'] = max($e['rev'], $old['rev'] + 1);
+      $doc['events'][$by[$e['id']]] = $e;
+    } elseif (in_array($e['id'], $published, true)) return array('', array($e['id']), 'gone');
+    else { if ($e['posted'] === '') $e['posted'] = ev_today(); $doc['events'][] = $e; $by[$e['id']] = count($doc['events']) - 1; }
+    $wrote[] = $e; $changed = true;
+  }
+  if (!$changed) return array('', $wrote, 'same');
+  usort($doc['events'], function ($a, $b) { return strcmp((string) ($a['id'] ?? ''), (string) ($b['id'] ?? '')); });
+  $doc['events'] = array_values($doc['events']);
+  $json = (string) json_encode($doc, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS);
+  $json = (string) preg_replace_callback('/^( +)/m', function ($m) { return str_repeat(' ', intdiv(strlen($m[1]), 2)); }, $json);
+  return array($json . "\n", $wrote, '');
+}
+
+// A text with the listing's own name taken out, whole or by its first words ("Mister John's" of "Mister John's Music"),
+// before the text rules look at it: a program's own name often reads like a person's or makes a claim. The gate does the
+// same (ownOut in scripts/gate.mjs).
+function ev_own_out(string $text, string $name): string {
+  $text = str_replace('’', "'", $text);
+  $w = preg_split('/\s+/u', trim(str_replace('’', "'", (string) preg_replace('/\s*\(summer camp\)$/', '', $name))), -1, PREG_SPLIT_NO_EMPTY) ?: array();
+  for ($n = count($w); $n >= 1; $n--) if ($n > 1 || count($w) === 1) $text = str_ireplace(implode(' ', array_slice($w, 0, $n)), ' ', $text);
+  return $text;
+}
+
+// ---------- in plain words ----------
+function ev_today(): string { return (new DateTime('now', new DateTimeZone('America/New_York')))->format('Y-m-d'); }
+// "16:00" as "4 pm", "09:30" as "9:30 am", "12:00" as "noon".
+function ev_clock(string $hm, bool $ap = true): string {
+  if (!preg_match('/^([01]\d|2[0-3]):([0-5]\d)$/', $hm, $m)) return '';
+  $h = (int) $m[1];
+  if ($hm === '12:00') return 'noon';
+  return ($h % 12 === 0 ? 12 : $h % 12) . ($m[2] === '00' ? '' : ':' . $m[2]) . ($ap ? ($h >= 12 ? ' pm' : ' am') : '');
+}
+function ev_time(array $e): string {
+  $a = (string) $e['start']; $b = (string) $e['end'];
+  if ($a === '') return '';
+  if ($b === '') return ev_clock($a);
+  return ev_clock($a, ((int) $a >= 12) !== ((int) $b >= 12) || $b === '12:00') . ' to ' . ev_clock($b);
+}
+function ev_day(string $iso, bool $year = true): string { $t = strtotime($iso . 'T12:00:00Z'); return $t ? gmdate($year ? 'l, F j, Y' : 'l, F j', $t) : $iso; }
+function ev_when(array $e): string { $t = ev_time($e); return ev_day((string) $e['date']) . ($t !== '' ? ', ' . $t : ''); }
+function ev_where(array $e): string {
+  $p = isset($e['place']) && is_array($e['place']) ? $e['place'] : array();
+  if (!empty($p['online'])) return 'Online';
+  if (!empty($p['onSignup'])) return 'The address is sent when you sign up';
+  return implode(', ', array_filter(array(isset($p['name']) ? $p['name'] : '', isset($p['address']) ? $p['address'] : ''), 'strlen'));
+}
+function ev_price(array $e): string { return $e['cost'] === 'free' ? 'Free' : ((string) $e['price'] !== '' ? (string) $e['price'] : 'There is a charge'); }
+function ev_kind(array $e): string { return isset(EVENT_KINDS[$e['kind']]) ? EVENT_KINDS[$e['kind']] : (string) $e['kind']; }
+// Is it over? By its day in Philadelphia: the page comes down the next morning.
+function ev_past(array $e, string $today): bool { return (string) $e['date'] < $today; }
+
+// ---------- for the owner's pages ----------
+// The events that wait for someone, oldest first: the ones held, and with the autopilot not on, the ones a run has
+// passed. With $all, the ones a run hasn't read yet too (Updates to approve lists them all).
+function ev_waiting(?PDO $db, bool $all = false): array {
+  if ($db === null) return array();
+  try {
+    return $db->query("SELECT e.*, u.email, u.first, u.last FROM events e LEFT JOIN claims c ON c.id = e.claim_id LEFT JOIN users u ON u.id = c.user_id WHERE " . ($all ? "e.state IN ('sent', 'held')" : "(e.state = 'held' OR (e.state = 'sent' AND e.say = 'ok'))") . " AND c.status = 'ok' ORDER BY e.changed LIMIT 60")->fetchAll(PDO::FETCH_ASSOC);
+  } catch (Exception $e) { return array(); }   // a database from before events
+}
+// Why an event waits, in a sentence for the owner. $rules: CONTENT_RULES. $mode: the autopilot's.
+function ev_why(array $row, array $rules, string $mode): string {
+  $h = (string) $row['hold'];
+  if ($h === 'new-claim') return 'The claim stands by a code sent less than a day before, so its first event waits for you.';
+  if ($h === 'pr-closed') return 'Its pull request was closed without a merge.';
+  if ($h === 'taken-down') return 'It was on the site and was taken off data/events.json by hand since.';
+  if ($h !== '') return isset($rules[$h]) ? $rules[$h] : 'Held for you.';
+  if ((string) $row['say'] === 'ok') return $mode === 'on' ? 'A run passed it; it publishes by itself within a couple of hours.' : 'A run would publish this (the autopilot isn’t on, so it waits for you).';
+  return 'The queue run hasn’t read it yet.';
+}
+// The rules a decline can name, in the owner's words: the first one offered is what held it.
+const EVENT_DECLINE = array('not-family' => 'It isn’t for kids or families', 'not-event' => 'It’s a class, a camp or a sign-up date', 'not-on-page' => 'Its link doesn’t show it', 'private-place' => 'The place is someone’s home',
+  'claim' => 'A “best” or guarantee claim', 'licensing' => 'A license or accreditation claim', 'child-named' => 'It names a child or a person', 'other-program' => 'It names another program', 'unsuitable' => 'It isn’t suitable for the site', 'other' => 'Something else');
+// One waiting event, as both pages show it: what it says, why it waits, and Publish and Decline. $o: name (the
+// listing's), why, decide, publish, ready (the key is on the host), csrf, action (where the form posts), back, day.
+function ev_waiting_html(array $row, array $o): string {
+  $e = function ($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); };
+  $x = ev_entry(ev_open($row['entry']) ?: array()); $live = ev_open($row['live']);
+  $who = trim((string) ($row['first'] ?? '') . ' ' . (string) ($row['last'] ?? ''));
+  $h = '<div class="panel" data-event="' . $e($row['id']) . '"><h3>' . $e($o['name']) . ' <span class="hint">' . ($live ? 'Event: new words' : 'Event') . '</span></h3>';
+  $h .= '<p class="hint">' . (!empty($o['decide']) ? 'From ' . $e($who) . ' &lt;' . $e($row['email'] ?? '') . '&gt;, ' . $e($o['day']) : 'Sent ' . $e($o['day'])) . '.</p>';
+  $rows = array(array('What', $x['title'] . ' (' . ev_kind($x) . ')'), array('About', implode(', ', $x['topics'])), array('When', ev_when($x)), array('Where', ev_where($x)), array('Ages', $x['ages']), array('Cost', ev_price($x)), array('Sign-up', $x['signup'] === 'required' ? 'Needed' : 'Not needed'), array('Note', $x['note']));
+  $h .= '<dl class="ev-facts">';
+  foreach ($rows as $r) if ((string) $r[1] !== '') $h .= '<dt>' . $r[0] . '</dt><dd>' . $e($r[1]) . '</dd>';
+  if ($x['link'] !== '') $h .= '<dt>Link</dt><dd><a href="' . $e($x['link']) . '" rel="noopener noreferrer" target="_blank">' . $e($x['link']) . '</a></dd>';
+  $h .= '</dl>';
+  if ($live) { $w = ev_entry($live); $was = array(); if ($w['title'] !== $x['title']) $was[] = '“' . $w['title'] . '”'; if ($w['note'] !== $x['note']) $was[] = $w['note'] === '' ? 'no note' : '“' . $w['note'] . '”'; if ($was) $h .= '<p class="hint">On the site meanwhile: ' . $e(implode(', ', $was)) . '</p>'; }
+  $h .= '<p><b>' . $e($o['why']) . '</b></p>';
+  if (empty($o['decide'])) return $h . '<p class="hint">Waiting for a decision.</p></div>';
+  $hid = '<input type="hidden" name="csrf" value="' . $e($o['csrf']) . '"><input type="hidden" name="event" value="' . $e($row['id']) . '"><input type="hidden" name="ver" value="' . (int) $row['ver'] . '">' . (!empty($o['back']) ? '<input type="hidden" name="back" value="' . $e($o['back']) . '">' : '');
+  if (!empty($o['publish'])) $h .= empty($o['ready']) ? '<p class="hint">Publish needs the GitHub key file on the server.</p>' : '<form method="post" action="' . $e($o['action']) . '" class="actions">' . $hid . '<button class="btn primary" type="submit" name="do" value="event_ok">Publish it</button></form>';
+  else $h .= '<p class="hint">Publishing it is a commit to the site, which needs Publish.</p>';
+  $h .= '<form method="post" action="' . $e($o['action']) . '" class="actions decline-why">' . $hid . '<select name="why" required aria-label="Why">';
+  $opts = EVENT_DECLINE; $first = (string) $row['hold'];
+  if (isset($opts[$first])) $opts = array($first => $opts[$first]) + $opts; else $h .= '<option value="">Why? It goes in the email</option>';
+  foreach ($opts as $k => $t) $h .= '<option value="' . $k . '">' . $e($t) . '</option>';
+  return $h . '</select><button class="btn" type="submit" name="do" value="event_no">Decline</button></form></div>';
+}
 
 // ----- Pushing a program manager's update live, from /edit/updates/ (Updates to approve) -----
 // A manager's "Send an update" is free text. On the claims page, someone with Publish sees the listing's fields as main
@@ -1341,6 +1866,19 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       }
     }
   }
+  // An event (step B1), from here or from Needs you: Publish is one commit to data/events.json on main, Decline names a
+  // rule. Only the version the page showed, and only one still waiting. Publish needs its own permission.
+  if ($ok && in_array($do, array('event_ok', 'event_no'), true)) {
+    $x = cp_event($db, isset($_POST['event']) && is_string($_POST['event']) ? $_POST['event'] : '', isset($_POST['ver']) ? (int) $_POST['ver'] : 0);
+    $rule = isset($_POST['why']) && is_string($_POST['why']) && isset(EVENT_DECLINE[$_POST['why']]) ? $_POST['why'] : '';
+    if ($x === false) $msg = 'Its manager changed that event after this page was opened. Look at it again.';
+    elseif (!$x) $msg = 'That event isn’t waiting any more.';
+    elseif ($do === 'event_no') $msg = $rule === '' ? 'Pick a reason first: it goes in the email to them.' : cp_event_decline($db, $x, $rule);
+    elseif (!$push) $msg = 'Publishing an event is a commit to the site, which needs Publish. Only an owner has it for now.';
+    elseif (!$ready) $msg = 'GitHub can’t be reached from here: the key file isn’t on the server.';
+    elseif (!gh_allowed('claims-write', 20)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
+    else $msg = cp_event_publish($db, $x, $name($x['listing']));
+  }
   if ($ok && in_array($do, array('photo_ok', 'photo_no'), true)) {
     try {
       $st = $db->prepare('SELECT p.*, u.email, u.first FROM photos p JOIN claims c ON c.id = p.claim_id JOIN users u ON u.id = c.user_id WHERE p.id = ?'); $st->execute(array($id)); $x = $st->fetch();
@@ -1411,6 +1949,15 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       }
     } catch (Exception $e) { $msg = 'That didn’t go through: the database isn’t ready for premium yet. Open the site once and try again.'; }
   }
+  // "Events: up to 10" (step B1), beside Make it premium: a listing whose premium is paid for another way than through
+  // Stripe (which sets it by itself) can have several events up at once. Never a free program's no-charge premium.
+  if ($ok && $PREMIUM !== 'off' && in_array($do, array('events_on', 'events_off'), true)) {
+    try {
+      $st = $db->prepare("SELECT c.listing FROM claims c WHERE c.id = ? AND c.status = 'ok'"); $st->execute(array($id)); $c = $st->fetch();
+      $up = $db->prepare("UPDATE premium SET events = ? WHERE listing = ? AND via != 'free'"); $up->execute(array($do === 'events_on' ? 1 : 0, $c ? $c['listing'] : ''));
+      $msg = !$c || !$up->rowCount() ? 'Only a listing with paid premium can have several events up at once.' : ($do === 'events_on' ? $name($c['listing']) . ' can have up to 10 events up at once now. Nobody was emailed.' : $name($c['listing']) . ' is back to one event at a time. The ones it has up stay up.');
+    } catch (Exception $e) { $msg = 'That didn’t go through: the database isn’t ready for events yet. Open the site once and try again.'; }
+  }
   if ($ok && $PREMIUM !== 'off' && in_array($do, array('extra_ok', 'extra_no'), true)) {
     try {
       $st = $db->prepare('SELECT e.id, e.listing, e.kind, e.status, u.email, u.first FROM extras e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
@@ -1442,6 +1989,9 @@ if ($have) {
   $edits = $db->query("SELECT e.id, e.listing, e.body, e.link, e.created, e.status, e.decided, u.email, u.first, u.last FROM edits e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status IN ('new', 'pr', 'sending') ORDER BY e.id")->fetchAll();
   try { foreach ($db->query('SELECT * FROM edit_readings') as $r) $readings[(int) $r['edit_id']] = $r; } catch (Exception $e) { /* a database from before step M1 */ }
   try { foreach ($db->query("SELECT id, state, outcome, reason FROM queue_items WHERE substr(id, 1, 1) = 'e'") as $r) $qitems[$r['id']] = $r; } catch (Exception $e) { /* no queue yet */ }
+  // The events managers sent that nobody has passed yet (step B1), oldest first, each with why it waits.
+  $eventsNew = ev_waiting($db, true);
+  try { $mq = $db->query("SELECT v FROM meta WHERE k = 'ap_mode'"); $AP_MODE = (string) $mq->fetchColumn(); } catch (Exception $e) { $AP_MODE = ''; }
   // Updates settled in the last 90 days, newest first, so what a manager asked for stays on this page once it's done.
   try {
     $ecols = array(); foreach ($db->query('PRAGMA table_info(edits)')->fetchAll() as $col) $ecols[] = $col['name'];
@@ -1484,6 +2034,7 @@ if ($have) {
       $paid[$x['listing']] = ($x['via'] === 'stripe' ? 'paid through Stripe' : ($x['via'] === 'free' ? 'free program, no charge' : 'made premium by hand'))
         . ((int) $x['ends'] > 0 ? ', ends ' . $day((int) $x['ends']) : '') . ((int) $x['unpaid'] > 0 ? ', a payment failed ' . $day((int) $x['unpaid']) : '');
     } } catch (Exception $e) { /* a database from before payments through Stripe */ }
+    try { foreach ($db->query('SELECT listing, events FROM premium') as $x) $premEvents[$x['listing']] = (int) $x['events'] === 1; } catch (Exception $e) { /* a database from before events */ }
     try { foreach ($db->query('SELECT claim_id, plan, created FROM premium_asks') as $x) $asks[(int) $x['claim_id']] = $x; } catch (Exception $e) { /* a database from before sign-ups */ }
     $today = (new DateTime('now', new DateTimeZone('America/New_York')))->format('Y-m-d');
     foreach ($db->query("SELECT e.id, e.listing, e.kind, e.body, e.until, e.status, e.created, u.email, u.first, u.last FROM extras e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.status != 'declined' AND c.status = 'ok' ORDER BY e.id") as $x) {
@@ -1537,11 +2088,11 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '9 of 10', '9 of 10 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '10 of 10', '10 of 10 on.', false);
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
   if (isset($open['edit/premium/'])) { $n = $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')'); $put('edit/premium/', (string) $n, $n . ' ' . ($n === 1 ? 'listing has' : 'listings have') . ' premium on.', false); }
   // what managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins
-  if (isset($open['edit/updates/'])) { $n = $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')"); $put('edit/updates/', $n ? (string) $n : '', $n ? $n . ' waiting.' : 'Nothing waiting.', true); }
+  if (isset($open['edit/updates/'])) { $n = $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')") + $num("SELECT COUNT(*) FROM events e JOIN claims c ON c.id = e.claim_id WHERE e.state IN ('sent', 'held') AND c.status = 'ok'"); $put('edit/updates/', $n ? (string) $n : '', $n ? $n . ' waiting.' : 'Nothing waiting.', true); }
   // asks for pickup at listings nobody has claimed
   if (isset($open['edit/requests/'])) {
     if (!true) $put('edit/requests/', '', 'Asks are switched off.', true);
@@ -1620,6 +2171,10 @@ function admin_side($here, $up) {
   <?php foreach ($edits as $x) { $eid = (int) $x['id']; echo cp_update_html($x, array('decide' => $decide, 'push' => $push, 'csrf' => $csrf, 'page' => $pageN, 'name' => $name($x['listing']), 'day' => $day($x['created']), 'reading' => isset($readings[$eid]) ? $readings[$eid] : null, 'form' => isset($forms[$eid]) ? $forms[$eid] : ($push && !$ready ? 'nokey' : null), 'stuck' => isset($qitems['e' . $eid]) && $qitems['e' . $eid]['state'] === 'held', 'state' => rb_state_line($x, isset($readings[$eid]) ? $readings[$eid] : null, isset($qitems['e' . $eid]) ? $qitems['e' . $eid] : null, 'team', $RB))); } ?>
   <?php if ($handled) { ?><h2>Handled in the last 90 days (<?php echo count($handled); ?>)</h2>
   <?php foreach ($handled as $x) { $eid = (int) $x['id']; $rd = isset($readings[$eid]) ? $readings[$eid] : null; echo cp_handled_html($x, $name($x['listing']), $day($x['decided']), $decide, $rd ? rb_state_line($x, $rd, isset($qitems['e' . $eid]) ? $qitems['e' . $eid] : null, 'team', $RB) : '', $rd); } ?><?php } ?>
+
+  <h2 id="events">Events waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($eventsNew); ?>)</h2>
+  <?php if (!$eventsNew) { ?><p class="hint">None waiting. An event a manager posts is checked by the site, then read by the queue run. With the autopilot on, one that passes publishes by itself, and what either of them holds waits here and on Needs you.</p><?php } ?>
+  <?php foreach ($eventsNew as $x) echo ev_waiting_html($x, array('name' => $name($x['listing']), 'why' => ev_why($x, CONTENT_RULES, $AP_MODE), 'decide' => $decide, 'publish' => $push, 'ready' => $ready, 'csrf' => $csrf, 'action' => './', 'day' => $day($x['changed']))); ?>
 
   <h2>Photos waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($photosNew); ?>)</h2>
   <?php if (!$photosNew) { ?><p class="hint">None waiting. A photo shows on a listing only once it’s published: here, or by the autopilot when it’s on and a run has passed it.</p><?php } ?>
