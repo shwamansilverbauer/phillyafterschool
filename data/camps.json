@@ -35,7 +35,7 @@
      "url": "https://phillyartcenter.com/camps/summer-camps/"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-19",
    "check": {
     "url": "https://phillyartcenter.com/camps/summer-camps/",
     "how": "fetch",
@@ -321,12 +321,61 @@
      "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-19",
    "check": {
     "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
     "how": "fetch",
     "look": "The service page gives ages, fee waivers and the steps for finding a rec center. Dates were only in a news post, and fees and hours are set per center.",
     "notes": "The dated post was first published in 2024 and its dates may be stale; do not copy them."
+   }
+  },
+  {
+   "id": "parks-and-rec-art-camp",
+   "name": "Philadelphia Parks & Recreation Visual Arts Summer Camp",
+   "what": "A City-run art camp where artists teach children to paint, draw, make sculptures and take photos, with field trips. Each week campers spend two days painting or drawing and two days making sculptures.",
+   "types": [
+    "art",
+    "daycamp"
+   ],
+   "ages": "Ages 6–12, for children living in Philadelphia",
+   "ageMin": 6,
+   "ageMax": 12,
+   "season": 2026,
+   "weeks": "July 6 to August 14, 2026",
+   "hours": "9 am to 3 pm, Monday to Friday",
+   "cost": "$350. Breakfast and lunch are served.",
+   "price": "paid",
+   "aid": "A limited number of fee waivers are available for Parks & Rec summer camps, based on the funds available.",
+   "address": "Fisher Park, 571 W Spencer St; Rivera Recreation Center, 3201 N 5th St; McCreesh Playground, 6744 Regent St",
+   "neighborhoods": [
+    "Olney",
+    "Fairhill",
+    "Elmwood"
+   ],
+   "phone": "215-683-3600",
+   "website": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+   "signup": "In 2026 families signed up by emailing PPRVisualArts@phila.gov. Nothing for summer 2027 is posted yet.",
+   "note": "These are summer 2026 details from the City’s May 2026 post; the City hasn’t posted 2027 yet. The page gives the $350 price without saying whether it covers the whole six weeks.",
+   "vouch": {
+    "kind": "city",
+    "url": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/"
+   },
+   "sources": [
+    {
+     "label": "City of Philadelphia: Parks & Rec art camp",
+     "url": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/"
+    },
+    {
+     "label": "City of Philadelphia: register for summer camp",
+     "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/"
+    }
+   ],
+   "checked": "2026-12-19",
+   "check": {
+    "url": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+    "how": "fetch",
+    "look": "The post lists who, dates, days and times, the three sites, what campers do, meals, and under “Cost and Registration” the price and fee waivers.",
+    "notes": "Read on 2026-12-19. The City posted the 2026 camp in May 2026, so look for a new post in spring 2027. Sign-up was by email to a person; only the team address is recorded."
    }
   },
   {
@@ -426,7 +475,7 @@
    "website": "https://www.theclaystudio.org/camp-policies",
    "registerUrl": "https://public.theclaystudio.org/public/3/camps",
    "price": "paid",
-   "signup": "The 2026 early-bird discount ran January 2 to February 15.",
+   "signup": "Summer 2027 clay camps open for registration on Monday, January 4, 2027 at 10 am. The early-bird code takes $15 off a camp registration from January 2 to February 21, 2027. The 2027 weeks and tuition aren’t posted yet.",
    "note": "Most camps are half days, so a full day means two camps plus supervised lunch.",
    "sources": [
     {
@@ -434,12 +483,25 @@
      "url": "https://www.theclaystudio.org/camp-policies"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-19",
    "check": {
     "url": "https://www.theclaystudio.org/camp-policies",
     "how": "browser",
-    "look": "Dates, hours and add-on fees are in the camp policies page. Camp weeks and tuition sit in the booking listing at public.theclaystudio.org/public/3/camps, which needs a browser."
-   }
+    "look": "The camp policies page still gives the 2026 dates, hours and add-on fees. The booking listing at public.theclaystudio.org/public/3/camps (a browser reads it) has the registration day and early-bird offer for 2027 above its camp list, and will list each camp’s week and tuition.",
+    "notes": "Read in a browser on 2026-12-19: the booking listing said 2027 registration opens January 4, 2027, with no camps listed yet."
+   },
+   "dates": [
+    {
+     "date": "2027-01-04",
+     "label": "Summer 2027 clay camps open for registration at 10 am",
+     "kind": "open"
+    },
+    {
+     "date": "2027-02-21",
+     "label": "Last day for $15 off a camp registration with the early-bird code",
+     "kind": "early"
+    }
+   ]
   },
   {
    "id": "pafa-camp",
@@ -904,7 +966,7 @@
      "url": "https://philadelphiadanceacademy.com/summer-program/"
     }
    ],
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "check": {
     "url": "https://philadelphiadanceacademy.com/summer-program/",
     "how": "fetch",
@@ -971,12 +1033,16 @@
      "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-19",
    "check": {
     "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
     "how": "fetch",
     "look": "Dates, hours, ages and the flat seven-week price are in the body text of the full-day camp page.",
     "notes": "The price is one fee for the whole summer, not weekly. The page prints dates without a year."
+   },
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "231747032"
    }
   },
   {
@@ -1427,7 +1493,7 @@
      "url": "https://www.philaymca.org/camps/summer-day-camp/roxborough-ymca-summer-camp/"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-19",
    "check": {
     "url": "https://www.philaymca.org/camps/summer-day-camp/",
     "how": "browser",
@@ -1815,7 +1881,7 @@
     "url": "https://www.rutabagatoylibrary.com/summer-camp",
     "how": "browser",
     "look": "Ages, dates and schedule are under “Basics”, then “Pricing” and “Discounts”.",
-    "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The site answered 429 to a plain fetch earlier the same day."
+    "notes": "The summer camp page answered “page not found” to a browser on 2026-12-19, though the home page still links it; the toy library’s footer now gives 3301 Scott’s Lane, after a move. Read in a browser on 2026-10-07 before that."
    },
    "phone": "267-297-5293"
   },
@@ -2244,7 +2310,7 @@
      "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-19",
    "check": {
     "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
     "how": "browser",
@@ -2956,7 +3022,7 @@
      "url": "https://www.gacamp.org/day-camp"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-19",
    "check": {
     "url": "https://www.gacamp.org/dates-rates",
     "how": "fetch",
@@ -3367,6 +3433,11 @@
    "name": "North Light Community Center summer camp",
    "url": "https://www.northlightcommunitycenter.org/",
    "why": "Found on 2026-12-18: its home page names a full-day summer camp for ages 4 to 12 (grades K–6) at 175 Green Lane in Manayunk, running June to August, but no camp page with weeks, hours or cost could be found (the likely camp addresses answered 404)."
+  },
+  {
+   "name": "Perkins Center for the Arts Summer Arts Camp (Moorestown)",
+   "url": "https://perkinsarts.org/education/summer-camp/",
+   "why": "Read on 2026-12-19: summer 2027 is posted (four two-week sessions from June 21 to August 13, 2027, 9 am to 4 pm, ages 6–14 at 395 Kings Highway, Moorestown, NJ, about 11 miles from City Hall), and the nonprofit Perkins Center For The Arts (EIN 22-2132838) runs it, but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which could not be read on 2026-12-19. Its price wasn’t on the page."
   }
  ],
  "dropped": [
@@ -3834,8 +3905,8 @@
    "website": "https://katzjcc.org/",
    "town": "Cherry Hill, NJ",
    "camp": null,
-   "checked": null,
-   "note": "Runs early childhood day camps at its Cherry Hill building, according to a search; its camps page answered HTTP 403 on 2026-12-18."
+   "checked": "2026-12-19",
+   "note": "Runs early childhood, day and specialty camps at its Cherry Hill building, according to its home page; its camps pages answered HTTP 403 on 2026-12-18 and 2026-12-19, so they could not be read."
   },
   {
    "name": "City of Camden Recreation",
@@ -3845,6 +3916,33 @@
    "camp": null,
    "checked": "2026-12-18",
    "note": "Its free summer recreation program at six Camden sites is only for Camden families under an income limit, so it stays out (2026 form, seen 2026-12-18)."
+  },
+  {
+   "name": "Perkins Center for the Arts",
+   "kind": "arts",
+   "website": "https://perkinsarts.org/",
+   "town": "Moorestown, NJ",
+   "camp": null,
+   "checked": "2026-12-19",
+   "note": "Runs a Summer Arts Camp for ages 6–14 at its Moorestown center with summer 2027 posted; in todo until it is found on New Jersey’s list of licensed youth camps. Its Marlton site is farther than 15 miles."
+  },
+  {
+   "name": "Markeim Arts Center",
+   "kind": "arts",
+   "website": "https://markeimartscenter.org/",
+   "town": "Haddonfield, NJ",
+   "camp": null,
+   "checked": null,
+   "note": "An arts center at 104 Walnut Street that runs a visual arts summer camp, according to a search."
+  },
+  {
+   "name": "Camden County College",
+   "kind": "college",
+   "website": "https://www.camdencc.edu/",
+   "town": "Blackwood, NJ",
+   "camp": null,
+   "checked": null,
+   "note": "Runs youth summer camps for students entering grades 3 to 12 in Blackwood and Camden, according to a search."
   }
  ],
  "sweeps": [
@@ -3931,12 +4029,12 @@
   {
    "kind": "arts",
    "area": "Camden County, NJ",
-   "done": null
+   "done": "2026-12-19"
   },
   {
    "kind": "college",
    "area": "Camden County, NJ",
-   "done": null
+   "done": "2026-12-19"
   },
   {
    "kind": "sports",
