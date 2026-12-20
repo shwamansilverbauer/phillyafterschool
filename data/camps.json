@@ -35,7 +35,7 @@
      "url": "https://phillyartcenter.com/camps/summer-camps/"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-20",
    "check": {
     "url": "https://phillyartcenter.com/camps/summer-camps/",
     "how": "fetch",
@@ -288,7 +288,7 @@
      "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP"
     }
    ],
-   "checked": "2026-12-15",
+   "checked": "2026-12-20",
    "check": {
     "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP",
     "how": "browser",
@@ -321,7 +321,7 @@
      "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-20",
    "check": {
     "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
     "how": "fetch",
@@ -356,7 +356,7 @@
      "url": "https://theatrehorizon.org/summer-drama-camp/"
     }
    ],
-   "checked": "2026-12-15",
+   "checked": "2026-12-20",
    "check": {
     "url": "https://theatrehorizon.org/summer-drama-camp/",
     "how": "browser",
@@ -1484,7 +1484,7 @@
      "url": "https://www.phila.gov/2026-05-08-register-now-make-this-summer-unforgettable-with-summer-achievers-summer-camp-at-edey-schools-2/"
     }
    ],
-   "checked": "2026-12-15",
+   "checked": "2026-12-20",
    "check": {
     "url": "https://www.phila.gov/programs/extended-day-extended-year/",
     "how": "fetch",
@@ -2244,7 +2244,7 @@
      "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-20",
    "check": {
     "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
     "how": "browser",
@@ -2605,7 +2605,7 @@
      "url": "https://greenestreetfriends.org/summerfriends"
     }
    ],
-   "checked": "2026-12-13",
+   "checked": "2026-12-20",
    "check": {
     "url": "https://greenestreetfriends.org/summerfriends",
     "how": "fetch",
@@ -2854,7 +2854,7 @@
      "url": "https://www.riverbendeec.org/summercamp/gladwyne"
     }
    ],
-   "checked": "2026-12-13",
+   "checked": "2026-12-20",
    "check": {
     "url": "https://www.riverbendeec.org/summercamp/gladwyne",
     "how": "browser",
@@ -2956,7 +2956,7 @@
      "url": "https://www.gacamp.org/day-camp"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-20",
    "check": {
     "url": "https://www.gacamp.org/dates-rates",
     "how": "fetch",
@@ -3336,7 +3336,7 @@
   {
    "name": "Philadelphia Youth Basketball Early Years Summer Learning Camp",
    "url": "https://www.phillyyouthbasketball.org/programs",
-   "why": "Found on 2026-12-12: its programs page names an Early Years Summer Learning Camp for kindergarten to 4th grade at its center at 4250 Wissahickon Ave, but gives no dates, hours or cost."
+   "why": "Found on 2026-12-12: its programs page names an Early Years Summer Learning Camp for kindergarten to 4th grade at its center at 4250 Wissahickon Ave, but gives no dates, hours or cost. Still the same on 2026-12-20."
   },
   {
    "name": "Briar Bush Nature Center summer camps",
@@ -3845,6 +3845,15 @@
    "camp": null,
    "checked": "2026-12-18",
    "note": "Its free summer recreation program at six Camden sites is only for Camden families under an income limit, so it stays out (2026 form, seen 2026-12-18)."
+  },
+  {
+   "name": "Markeim Arts Center",
+   "kind": "arts",
+   "website": "https://markeimartscenter.org/",
+   "town": "Haddonfield, NJ",
+   "camp": null,
+   "checked": null,
+   "note": "A nonprofit arts center at 104 Walnut St that posts a Summer Arts Camp for grades K–5; as a New Jersey camp it must also be found on the state’s list of licensed youth camps."
   }
  ],
  "sweeps": [
@@ -3931,12 +3940,12 @@
   {
    "kind": "arts",
    "area": "Camden County, NJ",
-   "done": null
+   "done": "2026-12-20"
   },
   {
    "kind": "college",
    "area": "Camden County, NJ",
-   "done": null
+   "done": "2026-12-20"
   },
   {
    "kind": "sports",
