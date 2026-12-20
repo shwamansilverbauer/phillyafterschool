@@ -3247,6 +3247,10 @@
       "name": "Medical Explorers"
     },
     {
+      "id": "haverford-innovation-studio",
+      "name": "Haverford Summer Academy: Innovation Studio"
+    },
+    {
       "id": "summer-at-baldwin-day-camp",
       "name": "Summer at Baldwin Day Camp"
     }
@@ -3257,6 +3261,23 @@
     "reason": "you asked to be told when this school was added"
   },
   "alerts": [
+    {
+      "id": "campnews-ymca-day-camps-2026-12-20",
+      "kind": "update",
+      "date": "2026-12-20",
+      "sendOn": "2026-12-21",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "ymca-day-camps"
+      ],
+      "when": "Update",
+      "title": "Greater Philadelphia YMCA day camps",
+      "text": "Summer 2027 is posted: 10 weeks from June 14, $315 a week.",
+      "url": "https://staging.phillyafterschool.org/summer-camps/ymca-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp"
+    },
     {
       "id": "off-belmont-academy-2026-12-21",
       "kind": "dayoff",
@@ -14714,6 +14735,61 @@
       "text": "From Wissahickon Charter (Fernhill)’s own calendar. 7 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Philadelphia Youth Basketball, Philly Art Center, Queen Village and The Schuylkill Center for Environmental Education.",
       "url": "https://staging.phillyafterschool.org/wissahickon-charter-fernhill/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Wissahickon Charter (Fernhill)’s week"
+    },
+    {
+      "id": "campreg-haverford-innovation-studio-2027-01-20",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "haverford-innovation-studio"
+      ],
+      "title": "Haverford Summer Academy: Innovation Studio",
+      "url": "https://staging.phillyafterschool.org/summer-camps/haverford-innovation-studio/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Haverford Summer Academy: Innovation Studio",
+      "kind": "register",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-17",
+      "when": "Wednesday, January 20 · Price goes up",
+      "text": "Last day to register for $25 off each session."
+    },
+    {
+      "id": "campreg-haverford-innovation-studio-2027-01-20-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "haverford-innovation-studio"
+      ],
+      "title": "Haverford Summer Academy: Innovation Studio",
+      "url": "https://staging.phillyafterschool.org/summer-camps/haverford-innovation-studio/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Haverford Summer Academy: Innovation Studio",
+      "kind": "today",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-20",
+      "when": "Today, Wednesday, January 20 · Price goes up",
+      "text": "Last day to register for $25 off each session."
+    },
+    {
+      "id": "campreg-haverford-innovation-studio-2027-01-20-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "haverford-innovation-studio"
+      ],
+      "title": "Haverford Summer Academy: Innovation Studio",
+      "url": "https://staging.phillyafterschool.org/summer-camps/haverford-innovation-studio/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Haverford Summer Academy: Innovation Studio",
+      "kind": "soon",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-19",
+      "expires": "2027-01-19",
+      "when": "Tomorrow, Wednesday, January 20 · Price goes up",
+      "text": "Last day to register for $25 off each session."
     },
     {
       "id": "campreg-ymca-day-camps-2027-01-20",

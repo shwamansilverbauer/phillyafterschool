@@ -822,26 +822,13 @@
           "url": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/"
         }
       ],
-      "checked": "2026-12-10",
+      "checked": "2026-12-20",
       "check": {
         "url": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
         "how": "fetch",
         "look": "Camp themes, dates, the daily schedule and tuition sit in the Summer Dance Camps section, with a registration link per camp.",
         "notes": "Separate pages exist for the New Jersey and Bala Cynwyd locations; use the Philadelphia page only."
-      },
-      "dates": [
-        {
-          "date": "2026-12-01",
-          "label": "Registration opens for the 2027 summer dance camps",
-          "kind": "open"
-        }
-      ],
-      "updates": [
-        {
-          "date": "2026-11-01",
-          "text": "Summer 2027 is posted: four one-week camps starting June 14, July 5, July 26 and August 9, 9 am to noon, $325 a camp. Registration opens December 1, 2026."
-        }
-      ]
+      }
     },
     {
       "id": "wissahickon-figure-skating",
@@ -1404,19 +1391,19 @@
       "ages": "Ages 4–15, varying by branch",
       "ageMin": 4,
       "ageMax": 15,
-      "season": 2026,
+      "season": 2027,
       "hours": "Most branches run 7 am to 6 pm",
       "extended": "Before and after care are included in the price.",
-      "cost": "Weekly rates aren’t on the camp pages. A deposit is required.",
-      "aid": "The Y has a financial assistance program.",
+      "cost": "At the Roxborough YMCA, $315 a week for members and $395 for non-members ($330 and $415 for Creative Arts and Sports Combo). Early birds save $10 a week by registering before April 1.",
+      "aid": "Financial assistance is available to members who qualify; the Roxborough YMCA accepts subsidy.",
       "address": "Roxborough YMCA, 7201 Ridge Ave, and other city branches",
       "neighborhoods": [
         "Roxborough"
       ],
       "phone": "215-220-9199",
       "website": "https://www.philaymca.org/camps/summer-day-camp/",
-      "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. The 2027 handbook and prices were not posted yet.",
-      "note": "We read the Roxborough branch’s page. Other city branches, and all prices, weren’t readable.",
+      "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. The 2027 Day Camp Handbook is coming soon.",
+      "note": "We read the Roxborough branch’s page and its 2027 camp planner. Other city branches weren’t read.",
       "sources": [
         {
           "label": "Greater Philadelphia YMCA day camps",
@@ -1425,9 +1412,13 @@
         {
           "label": "Roxborough YMCA summer camp",
           "url": "https://www.philaymca.org/camps/summer-day-camp/roxborough-ymca-summer-camp/"
+        },
+        {
+          "label": "Roxborough YMCA 2027 camp planner",
+          "url": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf"
         }
       ],
-      "checked": "2026-12-14",
+      "checked": "2026-12-20",
       "check": {
         "url": "https://www.philaymca.org/camps/summer-day-camp/",
         "how": "browser",
@@ -1449,6 +1440,14 @@
           "date": "2027-01-20",
           "label": "Summer 2027 day camp sign-ups open for non-members",
           "kind": "open"
+        }
+      ],
+      "weeks": "June 14 to August 20, 2027 at the Roxborough YMCA, booked by the week",
+      "weekly": 315,
+      "updates": [
+        {
+          "date": "2026-12-20",
+          "text": "Summer 2027 is posted: 10 weeks from June 14, $315 a week."
         }
       ]
     },
@@ -3191,6 +3190,57 @@
         "how": "person",
         "look": "The Bensalem, PA block on the summer camp page lists the dates, hours, street address and price; the early-bird code and the scholarship form are further down the same page.",
         "notes": "The whole site returns a Cloudflare block to automated reading (see data/reading.json), so a person reads it. The camp runs one three-day session here, Wednesday to Friday, so its weeks are in \"runs\"."
+      }
+    },
+    {
+      "id": "haverford-innovation-studio",
+      "name": "Haverford Summer Academy: Innovation Studio",
+      "what": "A day camp for rising kindergarten to 5th graders on The Haverford School’s campus. Campers choose four activity blocks a day: LEGO car racing, building with cardboard, cooking, strategy games, remote-control construction vehicles and team games.",
+      "types": [
+        "stem",
+        "daycamp"
+      ],
+      "ages": "Rising kindergarten through fifth grade",
+      "season": 2027,
+      "weeks": "June 14 to August 20, 2027, in ten one-week sessions; the first week runs June 14 to 17",
+      "hours": "9 am to 3 pm, Monday to Friday",
+      "cost": "$575 a week; $25 off each session when you register before January 21, 2027. The four-day first week is prorated.",
+      "weekly": 575,
+      "price": "paid",
+      "address": "450 Lancaster Ave, Haverford, PA 19041",
+      "town": "Haverford, PA",
+      "phone": "610-642-3020",
+      "website": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+      "registerUrl": "https://www.ultracamp.com/clientlogin.aspx?idCamp=1449&campCode=EXU",
+      "signup": "Registration is open; registering before January 21, 2027 takes $25 off each session.",
+      "dates": [
+        {
+          "date": "2027-01-20",
+          "label": "Last day to register for $25 off each session",
+          "kind": "early"
+        }
+      ],
+      "note": "Campers bring a bagged lunch and snacks; the camp is nut-free. Strategy games are only for rising 3rd to 5th graders. The school’s summer academy also runs sports camps, not listed here.",
+      "vouch": {
+        "kind": "nonprofit",
+        "ein": "231352646"
+      },
+      "sources": [
+        {
+          "label": "Haverford Summer Academy: Innovation Studio",
+          "url": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio"
+        },
+        {
+          "label": "Haverford Summer Academy",
+          "url": "https://www.haverford.org/about-us/the-haverford-summer-academy"
+        }
+      ],
+      "checked": "2026-12-18",
+      "check": {
+        "url": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+        "how": "browser",
+        "look": "The weeks are listed under “Dates”, the weekly price and early registration discount under “Rates”, and the hours under “Daily Schedule”.",
+        "notes": "Read in a browser on 2026-12-18; a plain fetch was not tried. The summer academy’s main page links each offering."
       }
     },
     {
