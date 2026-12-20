@@ -442,5 +442,11 @@
     "how": "browser",
     "why": "A plain fetch got HTTP 403 on 2026-12-18; a browser reads the summer academy pages.",
     "seen": "2026-12-18"
+  },
+  {
+    "match": "youngchildrenscenterforthearts.org",
+    "how": "browser",
+    "why": "A plain fetch gets a Cloudflare block page (HTTP 403); in a browser the before and after school care page and the home page read normally.",
+    "seen": "2026-12-19"
   }
 ]
