@@ -72,3 +72,19 @@ html.adm body{background:var(--bg)}
 .closings .cl-event{border-top:1px solid #D5E2F2;padding:12px 0}
 .closings .cl-event.is-focus{background:#FFF8DD;padding:12px}
 .closings .cl-dry{border:2px dashed #96C9FF}
+
+/* Emails out (step A2): one row an email, opening to its days; "Send it to me" on The site's emails */
+.sent-jump{font-size:.95rem}
+.sent-list{display:flex;flex-direction:column;gap:6px;margin:12px 0 16px}
+.sent-row{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.sent-row > summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 12px;padding:10px 14px;line-height:1.35}
+.sent-row[open] > summary{border-bottom:1px solid var(--line)}
+.sent-name{font-weight:700}
+.sent-sum{color:var(--muted);font-variant-numeric:tabular-nums}
+.sent-row .stat-table{max-width:420px}
+.sent-bad{color:#8A1C1C}
+.sent-days{margin:8px 0 16px}
+.sent-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 14px}
+.sent-pick select{max-width:100%;min-height:44px}
+.sent-due ul{margin:6px 0 10px}
+.email-test{margin:12px 0 0}

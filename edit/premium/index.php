@@ -70,7 +70,7 @@ function pas_postmark($fromName, $from, $to, $subject, $text, $html = '', $reply
 }
 
 $EDIT_ADMINS = json_decode('["contact@phillyafterschool.org","contact@schoolsoutwhatnow.com"]', true);
-$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/closures/","School closings",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/people/","People",null]],"limit":25}', true);
+$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/closures/","School closings",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/sent/","Emails out",["emails"]],["edit/people/","People",null]],"limit":25}', true);
 header('Cache-Control: no-store, private');
 header('X-Robots-Tag: noindex');
 function edit_key() {
@@ -1194,11 +1194,22 @@ if ($have && isset($_GET['photo'])) {
   header('Content-Type: image/jpeg'); header('X-Content-Type-Options: nosniff'); header('Content-Length: ' . filesize($f));
   readfile($f); exit;
 }
-// Tells a director what was decided. Plain text, from the site's own address.
-function tell($to, $subject, $text) {
+// Tells a director what was decided. Plain text, from the site's own address. $id is which of the claims page's emails
+// it is (step A2), counted for the day like the API's.
+function tell($to, $subject, $text, $id) {
   global $SITE, $FROM;
-  if (pas_postmark($SITE, $FROM, $to, $subject, $text . "\n\n" . $SITE, '', $FROM) >= 0) return;
-  @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $text . "\n\n" . $SITE, implode("\r\n", array('From: ' . $SITE . ' <' . $FROM . '>', 'Reply-To: ' . $FROM, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8')));
+  $pm = pas_postmark($SITE, $FROM, $to, $subject, $text . "\n\n" . $SITE, '', $FROM);
+  if ($pm >= 0) { sent_count($id, $pm === 1); return; }
+  $ok = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $text . "\n\n" . $SITE, implode("\r\n", array('From: ' . $SITE . ' <' . $FROM . '>', 'Reply-To: ' . $FROM, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8')));
+  sent_count($id, $ok);
+}
+function sent_count($id, $ok) {
+  $db = edit_db();
+  if ($db === null || !is_string($id) || !preg_match('/^[a-z0-9-]{1,48}$/', $id)) return;
+  try {
+    $st = $db->prepare('INSERT INTO tally (k, day, n) VALUES (?, ?, 1) ON CONFLICT(k, day) DO UPDATE SET n = n + 1');
+    $st->execute(array(($ok ? 'sent:' : 'failed:') . $id, (new DateTime('now', new DateTimeZone('America/New_York')))->format('Y-m-d')));
+  } catch (Exception $e) { /* no tally table yet */ }
 }
 // The emails' words, as edited at /edit/emails/: {words} filled in, and an emptied sentence left out.
 $fill = function ($s, $v) { $m = array(); foreach ($v as $k => $x) $m['{' . $k . '}'] = (string) $x; return strtr($s, $m); };
@@ -1228,7 +1239,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
         try { $db->prepare('UPDATE users SET told = 2 WHERE id = ?')->execute(array($u['id'])); } catch (Exception $e) { /* a database from before that column */ }
         $n = $name($key);
         $vv = array('name' => $n, 'site' => $SITE, 'first' => $u['first']);
-        tell($u['email'], $fill('You now manage {name} on {site}', $vv), $paras(array($fill('Hi {first},', $vv), $fill('We’ve given your account the listing “{name}” on {site}. It now shows as claimed. Sign in with this email address to send changes to it, say whether there’s space and see its numbers:', $vv) . "\n" . $SITE_URL . '/managers/')));
+        tell($u['email'], $fill('You now manage {name} on {site}', $vv), $paras(array($fill('Hi {first},', $vv), $fill('We’ve given your account the listing “{name}” on {site}. It now shows as claimed. Sign in with this email address to send changes to it, say whether there’s space and see its numbers:', $vv) . "\n" . $SITE_URL . '/managers/')), 'you-now-manage-a-listing-7fa4');
         $msg = 'Done. ' . $u['first'] . ' ' . $u['last'] . ' now holds ' . $n . ', and they’ve been told.';
       }
     }
@@ -1245,8 +1256,8 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $db->prepare('UPDATE claims SET status = ?, decided = ? WHERE id = ?')->execute(array($to, time(), $id));
       $n = $name($c['listing']);
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first'], 'contact' => $FROM);
-      if ($to === 'ok') tell($c['email'], $fill('Your claim on {name} is approved', $vv), $paras(array($fill('Hi {first},', $vv), $fill('Your claim on “{name}” at {site} is approved. The listing now shows as claimed, and you can send changes to it here:', $vv) . "\n" . $SITE_URL . '/managers/')));
-      else tell($c['email'], $fill('About your claim on {name}', $vv), $paras(array($fill('Hi {first},', $vv), trim($fill($do === 'claim_remove' ? 'Thanks so much for claiming “{name}” on {site}! Unfortunately, we weren’t able to confirm that you run it, so the claim has been removed for now.' : 'Thanks so much for claiming “{name}” on {site}! Unfortunately, we weren’t able to confirm that you run it, so the claim has been declined for now.', $vv) . ' ' . $why), $fill('If we got this wrong, please reach out to {contact} or just reply to this email, tell us how you’re connected to the program, and we’ll take another look.', $vv))));
+      if ($to === 'ok') tell($c['email'], $fill('Your claim on {name} is approved', $vv), $paras(array($fill('Hi {first},', $vv), $fill('Your claim on “{name}” at {site} is approved. The listing now shows as claimed, and you can send changes to it here:', $vv) . "\n" . $SITE_URL . '/managers/')), 'your-claim-is-approved-264d');
+      else tell($c['email'], $fill('About your claim on {name}', $vv), $paras(array($fill('Hi {first},', $vv), trim($fill($do === 'claim_remove' ? 'Thanks so much for claiming “{name}” on {site}! Unfortunately, we weren’t able to confirm that you run it, so the claim has been removed for now.' : 'Thanks so much for claiming “{name}” on {site}! Unfortunately, we weren’t able to confirm that you run it, so the claim has been declined for now.', $vv) . ' ' . $why), $fill('If we got this wrong, please reach out to {contact} or just reply to this email, tell us how you’re connected to the program, and we’ll take another look.', $vv))), 'about-your-claim-when-you-1a3e');
       $msg = $to === 'ok' ? 'Approved, and they’ve been told.' : 'Done, and they’ve been told.';
     }
   } elseif ($ok && in_array($do, array('edit_done', 'edit_no'), true)) {
@@ -1263,8 +1274,8 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       try { $db->prepare("UPDATE queue_items SET state = 'closed', outcome = ?, told = -2, decided = ? WHERE id = ? AND told <= 0")->execute(array($do === 'edit_done' ? 'published' : 'declined', time(), 'e' . $id)); } catch (Exception $e) { /* no queue yet */ }
       $n = $name($x['listing']);
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM);
-      if ($do === 'edit_done') tell($x['email'], $fill('Your change to {name} is published', $vv), $paras(array($fill('Hi {first},', $vv), $fill('The change you sent for “{name}” is on the site now. Have a look, and send another if anything is off:', $vv) . "\n" . $SITE_URL . '/managers/')));
-      else tell($x['email'], $fill('About the change you sent for {name}', $vv), $paras(array($fill('Hi {first},', $vv), trim($fill('Thanks so much for sending a change for “{name}”! Unfortunately, we weren’t able to make it this time.', $vv) . ' ' . $whyText), $fill('Please reach out to {contact} or just reply to this email if you’d like to talk it through. We’re happy to help.', $vv))));
+      if ($do === 'edit_done') tell($x['email'], $fill('Your change to {name} is published', $vv), $paras(array($fill('Hi {first},', $vv), $fill('The change you sent for “{name}” is on the site now. Have a look, and send another if anything is off:', $vv) . "\n" . $SITE_URL . '/managers/')), 'your-change-is-published-70e4');
+      else tell($x['email'], $fill('About the change you sent for {name}', $vv), $paras(array($fill('Hi {first},', $vv), trim($fill('Thanks so much for sending a change for “{name}”! Unfortunately, we weren’t able to make it this time.', $vv) . ' ' . $whyText), $fill('Please reach out to {contact} or just reply to this email if you’d like to talk it through. We’re happy to help.', $vv))), 'about-the-change-you-sent-7073');
       $msg = $do === 'edit_done' ? 'Marked as on the site, and they’ve been told it is.' : 'Declined, and they’ve been told' . ($whyText !== '' ? ', with your reason' : '') . '.';
     }
   }
@@ -1397,7 +1408,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
           }
           $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first']);
           tell($c['email'], $fill('{name} now has a premium listing', $vv), $paras(array($fill('Hi {first},', $vv), $fill('“{name}” on {site} now has the premium tools: up to six photos and a logo, a section in your own words, an offer or event line, a button parents can use to send you a question, fuller numbers, and a flyer to print. You’ll find them under your listing here:', $vv) . "
-" . $SITE_URL . '/managers/')));
+" . $SITE_URL . '/managers/')), 'a-premium-listing-e2e3');
           $msg = 'It’s premium now, and its manager has been told.' . ($held ? ' Its held payment through Stripe is attached to it.' : '');
         } else {
           $db->prepare('DELETE FROM premium WHERE listing = ?')->execute(array($c['listing']));
@@ -1530,7 +1541,7 @@ $premShown = array_slice($prem, ($pageN - 1) * $PER, $PER);
 <?php
 // The side menu's groups (TEAM_GROUPS in build.mjs): each heading, and its pages as array(address, name).
 function admin_groups() {
-  return json_decode('[["",[["edit/home/","Admin home"]]],["To do",[["edit/needs/","Needs you"],["edit/claims/","Claims"],["edit/updates/","Updates to approve"],["edit/queue/","The queue"]]],["Listings",[["edit/premium/","Premium listings"],["edit/requests/","Families asking"]]],["Words and emails",[["edit/","Edit the site’s wording"],["edit/emails/","The site’s emails"]]],["Numbers",[["edit/stats/","Site numbers"]]],["Running the site",[["edit/autopilot/","What the autopilot merged"],["edit/closures/","School closings"],["edit/switches/","Switches"]]],["People",[["edit/people/","People"]]]]', true);
+  return json_decode('[["",[["edit/home/","Admin home"]]],["To do",[["edit/needs/","Needs you"],["edit/claims/","Claims"],["edit/updates/","Updates to approve"],["edit/queue/","The queue"]]],["Listings",[["edit/premium/","Premium listings"],["edit/requests/","Families asking"]]],["Words and emails",[["edit/","Edit the site’s wording"],["edit/emails/","The site’s emails"],["edit/sent/","Emails out"]]],["Numbers",[["edit/stats/","Site numbers"]]],["Running the site",[["edit/autopilot/","What the autopilot merged"],["edit/closures/","School closings"],["edit/switches/","Switches"]]],["People",[["edit/people/","People"]]]]', true);
 }
 // What the side menu shows beside a page's name, and the admin home on that page's card: one count for each page that
 // has one, worked out once a request, only for the pages this person opens. 'n' is the number beside the name ('' for
@@ -1598,7 +1609,7 @@ function admin_side($here, $up) {
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css?v=15aaea85">
-<link rel="stylesheet" href="../../assets/admin.css?v=fddd5c7e">
+<link rel="stylesheet" href="../../assets/admin.css?v=2377d60d">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1')document.documentElement.className+=' signed'}catch(e){}</script>
