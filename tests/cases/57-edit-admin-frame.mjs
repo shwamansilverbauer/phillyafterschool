@@ -44,12 +44,12 @@ const OWNER = [
   ['', ['Admin home']],
   ['To do', ['Needs you', 'Claims', 'Updates to approve', 'The queue']],
   ['Listings', ['Premium listings', 'Families asking']],
-  ['Words and emails', ['Edit the site’s wording', 'The site’s emails']],
+  ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']],   // Emails out: step A2
   ['Numbers', ['Site numbers']],
   ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']],   // School closings: step P8
   ['People', ['People']],
 ];
-const ADDRESSES = ['home/', 'needs/', 'claims/', 'updates/', 'queue/', 'premium/', 'requests/', '', 'emails/', 'stats/', 'autopilot/', 'switches/', 'people/'];
+const ADDRESSES = ['home/', 'needs/', 'claims/', 'updates/', 'queue/', 'premium/', 'requests/', '', 'emails/', 'sent/', 'stats/', 'autopilot/', 'switches/', 'people/'];
 
 test('the frame: every admin page is in it, with a top bar and the side menu and neither the public menu nor the footer; quiet and out of search engines; the sign-in page as it was', async ({ site }) => {
   const owner = site.adminCookie();
@@ -98,8 +98,8 @@ test('the side menu, from the server: an owner gets every page in the seven grou
   for (const x of people) includes(await post(site, 'people/', { csrf: csrf(page.html), do: 'add', email: x.email, name: x.name, preset: x.preset }, owner), `${x.name} is on the team`);
   const want = {
     marketing: [['', ['Admin home']], ['To do', ['Claims', 'Updates to approve']], ['Listings', ['Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording']], ['Numbers', ['Site numbers']], ['Running the site', ['Switches']]],
-    creative: [['', ['Admin home']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails']], ['Running the site', ['Switches']]],
-    editor: [['', ['Admin home']], ['To do', ['Needs you', 'Claims', 'Updates to approve', 'The queue']], ['Listings', ['Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails']], ['Numbers', ['Site numbers']], ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']]],   // Decide opens School closings (step P8)
+    creative: [['', ['Admin home']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']], ['Running the site', ['Switches']]],
+    editor: [['', ['Admin home']], ['To do', ['Needs you', 'Claims', 'Updates to approve', 'The queue']], ['Listings', ['Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']], ['Numbers', ['Site numbers']], ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']]],   // Decide opens School closings (step P8)
   };
   for (const x of people) {
     const cookie = 'pas_s=' + site.seed(x.email, x.name).sid;

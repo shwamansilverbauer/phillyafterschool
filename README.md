@@ -25,7 +25,7 @@ agents: the commands, the standing rules and which file to open for a task.
 | [`docs/events.md`](docs/events.md) | **Events from listings, and the bulletin.** What counts as an event, how one reaches the site from a manager's form, the data file, an event's page, the bulletin, the limits and the switch. |
 | [`docs/requests.md`](docs/requests.md) | **Asks.** A family asking a program for pickup from its school: the button, what is kept, what managers see and answer, who is told, and the owner's page of asks at unclaimed listings. |
 | [`docs/program-managers.md`](docs/program-managers.md) | **Program managers, premium listings and reviews.** What managers can do, premium listings, the monthly numbers, space, granting a claim by hand, and reviews. |
-| [`docs/emails.md`](docs/emails.md) | **Editing the wording, and emails to parents.** The /edit/ wording and email editor, date emails, push notifications, this week at your school, the owner notes, the morning summary, and the mailbox script with the outreach sender. |
+| [`docs/emails.md`](docs/emails.md) | **Editing the wording, and emails to parents.** The /edit/ wording and email editor, date emails, push notifications, this week at your school, the owner notes, the morning summary, Emails out (what went out, and "Send it to me"), and the mailbox script with the outreach sender. |
 | [`docs/search-and-analytics.md`](docs/search-and-analytics.md) | **Search engines and analytics.** Being found by search engines, analytics, and telling parents and managers apart in it. |
 
 ## Every section, and where it is
@@ -143,6 +143,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [An email to you for each new account](docs/emails.md#an-email-to-you-for-each-new-account)
   - [An email to you for each answer](docs/emails.md#an-email-to-you-for-each-answer)
   - [The morning summary](docs/emails.md#the-morning-summary)
+  - [Emails out](docs/emails.md#emails-out)
   - [The mailbox script](docs/emails.md#the-mailbox-script)
 - [`docs/search-and-analytics.md`](docs/search-and-analytics.md)
   - [Parents and program managers, told apart](docs/search-and-analytics.md#parents-and-program-managers-told-apart)

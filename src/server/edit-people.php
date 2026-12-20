@@ -73,11 +73,14 @@ function people_by() { $a = edit_account(); return $a !== null && $a['name'] !==
 // ----- the emails, by the site's own mailer (Postmark, then the host's mail), in plain text -----
 // {words} filled in, and a sentence taken off at /edit/emails/ ('') left out.
 function people_t($s, $v) { if ($s === '') return ''; $m = array(); foreach ($v as $k => $x) $m['{' . $k . '}'] = (string) $x; return strtr($s, $m); }
-function people_send($to, $subject, array $paras) {
+// $id: which email it is (step A2), counted for the day like the API's emails (sent_count(), from build.mjs).
+function people_send($to, $subject, array $paras, $id) {
   global $SITE, $TO;
   $text = implode("\n\n", array_values(array_filter($paras, function ($x) { return trim($x) !== ''; }))) . "\n\n" . $SITE;
-  if (pas_postmark($SITE, $TO, $to, $subject, $text, '', $TO) >= 0) return;
-  @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode($text)), implode("\r\n", array('From: ' . $SITE . ' <' . $TO . '>', 'Reply-To: ' . $TO, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64')));
+  $pm = pas_postmark($SITE, $TO, $to, $subject, $text, '', $TO);
+  if ($pm >= 0) { sent_count($id, $pm === 1); return; }
+  $ok = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode($text)), implode("\r\n", array('From: ' . $SITE . ' <' . $TO . '>', 'Reply-To: ' . $TO, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64')));
+  sent_count($id, $ok);
 }
 function people_mail_added($to, array $v) {
   /*EMAIL You’re on the team (to someone an owner adds on People)*/
@@ -88,7 +91,7 @@ function people_mail_added($to, array $v) {
     people_t(__T("Sign in to the site with this address, {email}, and an Admin menu appears with the pages you can open: {pages}."), $v),
     people_t(__T("Everything starts from the admin home:"), $v) . "\n" . $v['home'],
     people_t(__T("If you weren’t expecting this, reply and tell us."), $v),
-  ));
+  ), __EMAIL_ID__);
 }
 function people_mail_owners($what, array $v) {
   global $EDIT_ADMINS;
@@ -97,7 +100,7 @@ function people_mail_owners($what, array $v) {
   elseif ($what === 'changed') { $subject = people_t(__T("What {name} can do on the team changed"), $v); $line = people_t(__T("{by} changed what {name} ({email}) can do. They’re now {preset}, and can open: {pages}."), $v); }
   else { $subject = people_t(__T("{name} was taken off the team"), $v); $line = people_t(__T("{by} took {name} ({email}) off the team. Every admin page closed to them at once."), $v); }
   $more = people_t(__T("Everyone on the team, and what each can do, is on People:"), $v) . "\n" . $v['people'];
-  foreach ($EDIT_ADMINS as $owner) people_send($owner, '[' . $v['site'] . '] ' . $subject, array($line, $more));
+  foreach ($EDIT_ADMINS as $owner) people_send($owner, '[' . $v['site'] . '] ' . $subject, array($line, $more), __EMAIL_ID__);
 }
 
 // ----- the buttons -----

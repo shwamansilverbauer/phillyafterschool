@@ -87,6 +87,25 @@ before an email names it on the page, and the same name used twice joins the sen
 stops if any is left unread. The unit words in the monthly numbers ("3 clicks", "2 more families") are not editable;
 the sentences around them are. The emails to the site's own address are not on the page.
 
+**Each email has an id** (step A2), which the build makes from its mark's name (`emailId()` in `build.mjs`: the words
+before any "(…)" as a slug, and four letters of a fingerprint of the whole name, as `sign-in-link-and-code-0dbb`). The
+page anchors each email by it (`#email-<id>`), and the site counts each send under it (see "Emails out" below).
+`send_mail()` takes it as its seventh argument, and a sender writes it as `__EMAIL_ID__`, which the build replaces with
+the id of the email whose `/*EMAIL …*/` mark comes before it in the file, the same rule that puts a sentence under its
+email. A helper that sends several emails takes the id from its caller (`mgr_send()`'s `$eid`, `queue_reply_parts()`'s
+seventh part, `stripe_tell()`'s `$eid`), and a note to the site's own address (`tell_owner()`) passes `'notice'`.
+**The build stops** on a `send_mail()` that passes none, naming its line, so a new email can't go uncounted. People's
+two emails and the claims page's six are counted the same way, by `sent_count()` (from `build.mjs`). Renaming an email
+in the source starts its counts afresh under the new id. Don't write the placeholder or a mark inside a comment: the
+build would read it as one.
+
+**"Send it to me"** (step A2) sits under every email on the page, for anyone who opens it (`emails`): it sends that
+email's sentences, in order and as published, with the made-up names and numbers the page shows, in the site's own
+layout (the API's `email_html()`, pasted into the page by `apiFunctionsPhp()`), to the signed-in person's own address,
+by the site's own mailer, with "Test: " and the email's name as its subject. Lines that only go out in some situations
+all appear. Ten an hour a person (`phillyafterschool-email-tests.json` next to the public folder counts them by a
+fingerprint of the address), and not counted on Emails out. On a staging copy it lands in the outbox.
+
 The claims page (`/edit/claims/`) sends six plain emails of its own, listed after the server's under names ending "(sent
 from the claims page)": the claim approved; the claim declined or taken away, with the reason the owner picks
 (their address isn't at the program's website, the program said no, the program couldn't be reached, the program
@@ -272,7 +291,11 @@ The pieces:
   sometimes by hours. Only a run that lands between 7:50 and 11:50 in the morning, Philadelphia time, does anything
   (the first is due at 7:55, so emails go out at about 8, later when GitHub is running behind):
   it builds the site and runs `scripts/send-alerts.mjs`. A run started by hand sends at any hour.
-  It reads the list from Klaviyo and records one "School dates" event for each person who is due an email. Someone who
+  It reads the list from Klaviyo and records one "School dates" event for each person who is due an email. Then it asks
+  the site for the morning's notifications (`push_run`), whatever happened with Klaviyo, and hands it the day's totals
+  for Emails out: how many people got an email that belongs to today (today's own, or a welcome on its day, never a
+  missed morning made up, which Klaviyo already sent), and how many dates those emails carried between them
+  (`dayTotals()`). Numbers only. Someone who
   just joined gets one "welcome" email the next morning with every date already announced; after that they get each
   later one on its own day. A missed morning is made up on either of the next two, and Klaviyo ignores a repeat of an event it already
   has, so nobody gets the same email twice. The job never prints an email address, because its log is public.
@@ -423,6 +446,42 @@ a safety complaint or a sponsor or partner inquiry is pushed the same way the mo
 "Code waits for you", with its number and title, which opens it on the Needs-you page. Each is told once, even if it is
 held again after a new push. No new email: the morning summary's line covers the rest.
 
+## Emails out
+
+`/edit/sent/` (step A2; `src/server/edit-sent.php`, built by `editSentPhp()` in `build.mjs`) says what went out in the
+last 60 days, and by which sender, for anyone with `emails` (an owner, Creative, Editor). Numbers only: never who, and
+never an email's words. The site keeps no copy of any email it sent (staging's outbox, which does, is staging's alone).
+Four blocks, then "Tomorrow morning":
+
+- **The site's own emails.** Each send by the site's own mailer counts one for the day in the accounts database's
+  `tally`: `sent:<id>`, or `failed:<id>` when the mail service or the host refused it (`send_mail()`, `sent_count()`;
+  see "The emails" above for the id). A row for each email under the name it has on The site's emails, linking to it
+  there, with how many went in 60 days and in the last 7, how many were refused and the last day; it opens to its days.
+  Notes to the site's own address are one row of their own (`notice`, not linked: they aren't on The site's emails),
+  and an id no email has any more is shown as "an email under a name it no longer has". The emails not sent in 60 days
+  are listed under the rows. "Every day, all of them together" is the day-by-day total. The notes the forms and the
+  edit pages send to the site's own address (suggestions, the contact form, a wording publish) aren't counted.
+- **The morning and Sunday emails,** which Klaviyo sends: the totals the morning job hands over in its `push_run` call
+  (`emails: { people, dates }`), kept as `alerts_people` and `alerts_dates` for the day, the latest answer standing,
+  since each run of the morning counts the whole day again. Only inside the morning's window (`PUSH_WINDOW`), and never
+  on a dry run. Anyone can call `push_run`, so a stranger who knew how could change a day's two numbers; nothing reads
+  them but this page.
+- **Outreach.** While the site's own outreach sender is on (`"mail": { "outreach": "on" }`), the mailbox script's
+  counts (`mail_info` in `meta`): sent, bounced, opted out and replied by day, today's count against the cap, and
+  whether it is paused. While it is off (the live setting), one line: outreach is sent from the mail-merge sheet, whose
+  "Sent on" and "Replied" columns are its record.
+- **Phone notifications:** `push_sent` from `tally`, by morning.
+- **Tomorrow morning.** Pick a school or a listing: the dates a family that follows it is due tomorrow morning, each
+  worded as its notification is (`push_note()`), the one notification they make together, and, for a school, what its
+  Sunday email carries when tomorrow is a Sunday. It runs the API's own `push_feed()`, `push_due()`, `push_note()` and
+  `push_ahead()`, pasted into the page by the build (`apiFunctionsPhp()`), so it is the answer the morning's emails and
+  notifications give. `push_ahead()` (in the API) runs `push_due()` over the coming days; step B3's "Upcoming
+  notifications" uses it too. Public dates only: nothing about any account. The tests choose the day with `?day=`,
+  which only the test server honours.
+
+The dates emails and the welcome series are templates in Klaviyo (their sources are in `email/`), and their opens and
+clicks are in Klaviyo, which has its own sign-in. The page says so.
+
 ## The mailbox script
 
 A Google Apps Script inside the contact@ Google account (`mail/Code.gs`, pasted into script.google.com, the way
@@ -486,7 +545,8 @@ with the shared code in `src/server/mail.php`.
    and the rest no longer wait on GitHub's scheduler, which often runs late.
 
 **The heartbeat.** `mail_out` is also the script's check-in: its version, whether it can send from the site's address,
-which steps went wrong in its last run (a short phrase each, addresses taken out), and the outreach counts. The health
+which steps went wrong in its last run (a short phrase each, addresses taken out), and the outreach counts. The
+script reports its last 14 days; the site lays them over what it kept before and keeps 60, for Emails out. The health
 answer shows `mailbox` (`on` once the key file is on the host, `last`, `ageMinutes`, `alias`, `problems`), the hourly
 site check fails after two silent hours (or when replies can't leave from the site's address), and the morning summary
 says when it last checked in.
