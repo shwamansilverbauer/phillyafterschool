@@ -1,0 +1,183 @@
+{
+  "run": "camps-2026-12-20-held",
+  "items": [
+    {
+      "item": "camp:philadelphia-ballet-camps",
+      "kind": "update",
+      "listing": "c:philadelphia-ballet-camps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "dates[2026-12-01].date",
+          "old": "2026-12-01",
+          "new": null,
+          "source": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
+          "quote": "2027 Summer Camps Cinderella Monday, June 14 – Friday, June 18, 2027 Register",
+          "read": "2026-12-20",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-01].label",
+          "old": "Registration opens for the 2027 summer dance camps",
+          "new": null,
+          "source": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
+          "quote": "2027 Summer Camps Cinderella Monday, June 14 – Friday, June 18, 2027 Register",
+          "read": "2026-12-20",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-01].kind",
+          "old": "open",
+          "new": null,
+          "source": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
+          "quote": "2027 Summer Camps Cinderella Monday, June 14 – Friday, June 18, 2027 Register",
+          "read": "2026-12-20",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-11-01].date",
+          "old": "2026-11-01",
+          "new": null,
+          "source": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
+          "quote": "2027 Summer Camps Cinderella Monday, June 14 – Friday, June 18, 2027 Register",
+          "read": "2026-12-20",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-11-01].text",
+          "old": "Summer 2027 is posted: four one-week camps starting June 14, July 5, July 26 and August 9, 9 am to noon, $325 a camp. Registration opens December 1, 2026.",
+          "new": null,
+          "source": "https://philadelphiaballet.org/school/summer-programs/philadelphia-summer-childrens-programs/",
+          "quote": "2027 Summer Camps Cinderella Monday, June 14 – Friday, June 18, 2027 Register",
+          "read": "2026-12-20",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:ymca-day-camps",
+      "kind": "update",
+      "listing": "c:ymca-day-camps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "2027 CAMP PLANNER",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": "Weekly rates aren’t on the camp pages. A deposit is required.",
+          "new": "At the Roxborough YMCA, $315 a week for members and $395 for non-members ($330 and $415 for Creative Arts and Sports Combo). Early birds save $10 a week by registering before April 1.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "EARLY BIRDS, SAVE $10 PER WEEK OF CAMP WHEN YOU REGISTER BEFORE APRIL 1!",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": "Weekly rates aren’t on the camp pages. A deposit is required.",
+          "new": "At the Roxborough YMCA, $315 a week for members and $395 for non-members ($330 and $415 for Creative Arts and Sports Combo). Early birds save $10 a week by registering before April 1.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "ROXBOROUGH YMCA* Small Feet 4-5 $315 $395 Pioneers 6-7 $315 $395 Creative Arts Camp 6-9 $330 $415 Sports Combo 6-10 $330 $415",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": "The Y has a financial assistance program.",
+          "new": "Financial assistance is available to members who qualify; the Roxborough YMCA accepts subsidy.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "FINANCIAL ASSISTANCE is available to members who qualify. To apply, visit the Y or call 215-220-9199 *Subsidy accepted at this location",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. The 2027 handbook and prices were not posted yet.",
+          "new": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. The 2027 Day Camp Handbook is coming soon.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/roxborough-ymca-summer-camp/",
+          "quote": "Registration dates: January 6, 2027 for Family Memberships January 13, 2027 for Members January 20, 2027 for Non-members",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. The 2027 handbook and prices were not posted yet.",
+          "new": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. The 2027 Day Camp Handbook is coming soon.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/roxborough-ymca-summer-camp/",
+          "quote": "2027 Day Camp Handbook is coming soon!",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": "We read the Roxborough branch’s page. Other city branches, and all prices, weren’t readable.",
+          "new": "We read the Roxborough branch’s page and its 2027 camp planner. Other city branches weren’t read.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "2027 CAMP PLANNER",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf].label",
+          "old": null,
+          "new": "Roxborough YMCA 2027 camp planner",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/roxborough-ymca-summer-camp/",
+          "quote": "",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf].url",
+          "old": null,
+          "new": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/roxborough-ymca-summer-camp/",
+          "quote": "",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027 at the Roxborough YMCA, booked by the week",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "START YOUR ENGINES 06/14 - 06/18 WILD & WACKY 06/21 - 06/25 SUPERHEROES 06/28 - 07/02 HOLIDAY EXTRAVAGANZA 07/05 - 07/09 COLOR WARS 07/12 - 07/16 WORLD OF CHAMPIONS 07/19 - 07/23 CAMP CARNIVAL 07/26 - 07/30 PIRATES & MERMAIDS 08/02 - 08/06 ABRA-CAMP-DABRA! 08/09 - 08/13 TIME TRAVELERS 08/16 - 08/20",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 315,
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "Small Feet 4-5 $315 $395",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-20].date",
+          "old": null,
+          "new": "2026-12-20",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "",
+          "read": "2026-12-20",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-20].text",
+          "old": null,
+          "new": "Summer 2027 is posted: 10 weeks from June 14, $315 a week.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "START YOUR ENGINES 06/14 - 06/18 ... TIME TRAVELERS 08/16 - 08/20 Small Feet 4-5 $315 $395",
+          "read": "2026-12-20",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
