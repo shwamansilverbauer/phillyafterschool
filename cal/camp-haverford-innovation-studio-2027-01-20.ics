@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-haverford-innovation-studio-2027-01-20@phillyafters
+ chool.org
+DTSTAMP:20261220T120000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Haverford Summer Academy: Innovation Studio: Last da
+ y to register for $25 off each session
+DESCRIPTION:https://www.ultracamp.com/clientlogin.aspx?idCam
+ p=1449&campCode=EXU&utm_source=phillyafterschool.org&utm_med
+ ium=referral&utm_campaign=directory&utm_content=calendar\n\n
+ From Philly After School: https://phillyafterschool.org/
+URL:https://www.ultracamp.com/clientlogin.aspx?idCamp=1449&c
+ ampCode=EXU
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haverford Summer Academy: Innovation Studio: Las
+ t day to register for $25 off each session
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
