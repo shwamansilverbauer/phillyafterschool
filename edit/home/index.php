@@ -182,7 +182,7 @@ const SW_FILE = 'data/switches.json';
 const SW_ABOUT = 'Feature switches, turned on and off from /edit/switches/ (each change there is one commit to this file, and the site publishes again). The build reads them over "groups" in site.config.json. See docs/setup.md, "Switches".';
 $STAGING_URL = "https://staging.phillyafterschool.org";
 $EDIT_ADMINS = json_decode('["owner@example.com"]', true);
-$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/closures/","School closings",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/people/","People",null]],"limit":25}', true);
+$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/switches/","Switches",[]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/closures/","School closings",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/sent/","Emails out",["emails"]],["edit/people/","People",null]],"limit":25}', true);
 header('Cache-Control: no-store, private');
 header('X-Robots-Tag: noindex');
 function edit_key() {
@@ -1131,7 +1131,8 @@ $PAGES = array(
   'edit/queue/' => array('', 'What came in through the site for the runs to read, with Rush and notes.'),
   'edit/autopilot/' => array('', 'Every merge the autopilot made, with what it changed and Undo.'),
   'edit/' => array('', 'Turn on editing and change any sentence on the site, with notes and who can edit.'),
-  'edit/emails/' => array('', 'Every email the site sends, to edit like a page.'),
+  'edit/emails/' => array('', 'Every email the site sends, to edit like a page, and “Send it to me” to see one in your inbox.'),
+  'edit/sent/' => array('', 'How many of each email went out each day, by which sender, and what tomorrow morning’s email will say for a school.'),
   'edit/people/' => array($say('edit/people/'), 'Who is on the team and what each person can open and do. Add, change or remove anyone.'),
 );
 // Only the cards for pages this person can open, in the side menu's groups: a door that wouldn't open isn't drawn, and a
@@ -1157,7 +1158,7 @@ else $stagingLine = array('bad', 'Failed', 'Staging: the last build failed, ' . 
 <?php
 // The side menu's groups (TEAM_GROUPS in build.mjs): each heading, and its pages as array(address, name).
 function admin_groups() {
-  return json_decode('[["",[["edit/home/","Admin home"]]],["To do",[["edit/needs/","Needs you"],["edit/claims/","Claims"],["edit/updates/","Updates to approve"],["edit/queue/","The queue"]]],["Listings",[["edit/premium/","Premium listings"],["edit/requests/","Families asking"]]],["Words and emails",[["edit/","Edit the site’s wording"],["edit/emails/","The site’s emails"]]],["Numbers",[["edit/stats/","Site numbers"]]],["Running the site",[["edit/autopilot/","What the autopilot merged"],["edit/closures/","School closings"],["edit/switches/","Switches"]]],["People",[["edit/people/","People"]]]]', true);
+  return json_decode('[["",[["edit/home/","Admin home"]]],["To do",[["edit/needs/","Needs you"],["edit/claims/","Claims"],["edit/updates/","Updates to approve"],["edit/queue/","The queue"]]],["Listings",[["edit/premium/","Premium listings"],["edit/requests/","Families asking"]]],["Words and emails",[["edit/","Edit the site’s wording"],["edit/emails/","The site’s emails"],["edit/sent/","Emails out"]]],["Numbers",[["edit/stats/","Site numbers"]]],["Running the site",[["edit/autopilot/","What the autopilot merged"],["edit/closures/","School closings"],["edit/switches/","Switches"]]],["People",[["edit/people/","People"]]]]', true);
 }
 // What the side menu shows beside a page's name, and the admin home on that page's card: one count for each page that
 // has one, worked out once a request, only for the pages this person opens. 'n' is the number beside the name ('' for
@@ -1225,7 +1226,7 @@ function admin_side($here, $up) {
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css?v=15aaea85">
-<link rel="stylesheet" href="../../assets/admin.css?v=fddd5c7e">
+<link rel="stylesheet" href="../../assets/admin.css?v=2377d60d">
 </head>
 <body>
 <div class="staging-bar" role="note" style="background:#F3C613;color:#0B2140;font-weight:700;font-size:15px;line-height:1.35;text-align:center;padding:8px 14px;border-bottom:3px solid #0B2140">Staging: not the real site. Emails, notifications and changes go to <a href="/outbox/" style="color:inherit;text-decoration:underline">the outbox</a>.</div>
