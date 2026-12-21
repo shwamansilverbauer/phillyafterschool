@@ -44,8 +44,8 @@ function host_secret() {
   return strlen($raw) === 64 && ctype_xdigit($raw) ? (string) hex2bin($raw) : '';
 }
 function queue_page_ctx() {
-  global $ROOT, $NAMES, $CITY, $OPS, $SITE_URL, $REVIEW_FRESH;
-  return array('root' => $ROOT, 'db' => edit_db(), 'names' => $NAMES, 'city' => $CITY, 'secret' => host_secret(), 'gh' => 'gh', 'ops' => $OPS, 'site' => $SITE_URL, 'fresh' => $REVIEW_FRESH, 'mail' => $PEOPLE_MAIL, 'events' => $EVENTS_ON);
+  global $ROOT, $NAMES, $CITY, $OPS, $SITE_URL, $REVIEW_FRESH, $PEOPLE_MAIL, $EVENTS_ON, $EVENTS_IMPORT;   // (the last three were read without "global" before step B2, so the Rush button wrote the queue without events)
+  return array('root' => $ROOT, 'db' => edit_db(), 'names' => $NAMES, 'city' => $CITY, 'secret' => host_secret(), 'gh' => 'gh', 'ops' => $OPS, 'site' => $SITE_URL, 'fresh' => $REVIEW_FRESH, 'mail' => $PEOPLE_MAIL, 'events' => $EVENTS_ON, 'import' => !empty($EVENTS_IMPORT));
 }
 // Who asked for each school from an account, for this page only, so the owner can write to them when the school goes
 // up. Read from the log next to the public folder; never written to the queue.

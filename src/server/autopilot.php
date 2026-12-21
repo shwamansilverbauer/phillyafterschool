@@ -577,7 +577,7 @@ function ap_emailed(PDO $db, array $row): array {
 // $mode: the autopilot's switch. While it is "on", a manager's item no run has held is with the runs (it publishes when
 // one passes it), so only held ones are here; a claim whose code was sent and is still good waits for the claimant.
 function needs_held(?PDO $db, string $mode = ''): array {
-  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'payments' => array(), 'updates' => array(), 'events' => array(), 'queue' => array(), 'mail' => array());
+  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'payments' => array(), 'updates' => array(), 'events' => array(), 'sources' => array(), 'queue' => array(), 'mail' => array());
   if ($db === null) return $out;
   $rows = function ($sql) use ($db) { try { return $db->query($sql)->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { return array(); } };
   try {
@@ -606,6 +606,8 @@ function needs_held(?PDO $db, string $mode = ''): array {
   // Events managers posted (step B1), while events are on: the ones the site's checks, a run or a closed pull request held,
   // and, while the autopilot isn't on, the ones a run passed. Shown with the event itself, not with the queue's items.
   if (function_exists('events_on') ? events_on() : !empty($GLOBALS['EVENTS_ON'])) $out['events'] = $rows("SELECT e.*, u.email, u.first, u.last FROM events e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE c.status = 'ok' AND (e.state = 'held'" . ($mode === 'on' ? '' : " OR (e.state = 'sent' AND e.say = 'ok')") . ") ORDER BY e.changed LIMIT 60");
+  // An events page on another site than the listing's own (step B2): the run reads it only after the owner's one-time yes.
+  if (function_exists('events_import_on') ? events_import_on() : !empty($GLOBALS['EVENTS_IMPORT'])) $out['sources'] = $rows("SELECT s.*, u.email, u.first, u.last FROM event_sources s JOIN claims c ON c.id = s.claim_id JOIN users u ON u.id = c.user_id WHERE s.ok = 0 AND s.kind = 'page' AND c.status = 'ok' ORDER BY s.created LIMIT 60");
   $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v', 'b') AND NOT EXISTS (SELECT 1 FROM edit_readings r WHERE 'e' || r.edit_id = queue_items.id) ORDER BY decided DESC");
   if (!$out['queue'] && !$out['updates']) $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v', 'b') ORDER BY decided DESC");   // a database from before step M1
   // Mail from people the hold list (or a run) kept for the owner (the mailbox, Phase 5). Sealed: the page opens it.
@@ -617,7 +619,7 @@ function needs_count(array $held, array $prs): int { $n = count($prs); foreach (
 // words, premium sign-ups, held payments, managers' updates waiting (step M1), events (step B1) and held queue items are for Decide; reviews, run pull requests, the shadow report and the
 // spot-check for Decide or Publish; mail for Mail. Gives array($held, $prs) with the rest left empty.
 function needs_for(array $held, array $prs, bool $decide, bool $publish, bool $mail): array {
-  if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'payments', 'updates', 'events', 'queue') as $k) $held[$k] = array();
+  if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'payments', 'updates', 'events', 'sources', 'queue') as $k) $held[$k] = array();
   if (!$decide && !$publish) { $held['reviews'] = array(); $prs = array(); }
   if (!$mail) $held['mail'] = array();
   return array($held, $prs);

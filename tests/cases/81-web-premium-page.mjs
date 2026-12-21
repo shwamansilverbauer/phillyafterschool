@@ -100,7 +100,7 @@ test('the free event’s next one “opens up” the day after it, and the line 
   const t = await b.context(site, { sid: m.sid, width: 1280 });
   const page = await t.open('/managers/'); await page.locator('#look').waitFor();
   const opens = new Date(Date.parse(plus(day, 1) + 'T12:00:00Z')).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
-  eq(flat(await page.locator('#events .lp-spot .lp-spot-say').innerText()), `Post up to 10 at once. Your next free one opens up ${opens}.`);
+  matches(flat(await page.locator('#events .lp-spot .lp-spot-say').innerText()), new RegExp(`^Post up to 10 at once\\. (Bring them in from your events page or a sheet\\. )?Your next free one opens up ${opens}\\.$`));   // (the middle sentence with step B2's switch on)
   const ev = flat(await page.locator('#events .lp-body').innerText());
   includes(ev, 'When it passes, or you cancel it, you can post the next one.'); excludes(ev, 'A premium listing, which is paid'); eq(await page.locator('#events a', { hasText: 'What premium is' }).count(), 0);
   // No price anywhere on the page, then on "With premium" under the preview only.

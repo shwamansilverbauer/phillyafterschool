@@ -14,6 +14,8 @@
 //   php tests/lib/db.php <groups.sqlite> sponsored-clear               -> every sponsored tile off, all the season's places free (step P7)
 //   php tests/lib/db.php <groups.sqlite> readback-age <edit id> <days>  -> a reading emailed that many days ago, and its update's queue item settled that long ago (step M1)
 //   php tests/lib/db.php <groups.sqlite> space-age <listing> <days>    -> a manager's answer about space given that many days ago (step M3)
+//   php tests/lib/db.php <groups.sqlite> event-ask <id> <gone|''> <days> -> a question about an event from its page or sheet, asked that many days ago, or none ('') (step B2)
+//   php tests/lib/db.php <groups.sqlite> source-due <listing>           -> a listing's events page and sheet as if never read, so the hourly job reads the sheet again (step B2)
 $file = $argv[1] ?? '';
 $mode = $argv[2] ?? '';
 if ($file === '' || !is_file($file)) { fwrite(STDERR, "no database at $file\n"); exit(2); }
@@ -74,6 +76,17 @@ if ($mode === 'editors-drop') {   // a test's own made-up team rows, gone again 
 }
 if ($mode === 'premium-unpaid') {   // as if a renewal had failed that long ago, so the seven days can run out in a test
   $st = $db->prepare('UPDATE premium SET unpaid = ? WHERE listing = ?'); $st->execute(array(time() - (int) round(86400 * (float) ($argv[4] ?? 0)), $argv[3] ?? ''));
+  echo json_encode(array('changed' => $st->rowCount()));
+  exit;
+}
+if ($mode === 'event-ask') {   // as if a page or a sheet had said something else that long ago, and nobody answered (step B2)
+  $ask = ($argv[4] ?? '') === 'gone' ? json_encode(array('k' => 'gone', 't' => time() - (int) round(86400 * (float) ($argv[5] ?? 0)))) : '';
+  $st = $db->prepare('UPDATE events SET ask = ? WHERE id = ?'); $st->execute(array($ask, $argv[3] ?? ''));
+  echo json_encode(array('changed' => $st->rowCount()));
+  exit;
+}
+if ($mode === 'source-due') {   // a listing's sources as if never read (step B2)
+  $st = $db->prepare('UPDATE event_sources SET read = 0 WHERE listing = ?'); $st->execute(array($argv[3] ?? ''));
   echo json_encode(array('changed' => $st->rowCount()));
   exit;
 }

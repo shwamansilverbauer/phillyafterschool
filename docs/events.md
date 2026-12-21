@@ -5,8 +5,8 @@ night out (step B1 of the master plan). One event at a time is free for every cl
 premium can have up to 10. The whole feature is behind the `events` switch (`/edit/switches/`). While it is off, none of
 it exists: no page, no tab, no route, no menu link and no word, whatever `data/events.json` holds.
 
-Bringing events in from a web page or a sheet is step B2, following them is B3, and what premium's pages say about them is
-B4. None of that is built.
+Bringing events in from a web page or a sheet is step B2 ("Bringing events in", below, behind its own switch). Following
+them is B3, and what premium's pages say about them is B4. Neither of those is built.
 
 ## What counts as an event
 
@@ -59,6 +59,78 @@ premium ends, what is up stays up and no more can be posted (what B4 changes). A
 or you cancel it, you can post the next one." With `listingPage` off that line goes on to say what premium adds, with a
 link to the premium page; on, step M4's spot under Your events says it instead ("Post up to 10 at once. Your next free
 one opens up …", the day after the event's own date), so it isn't said twice.
+
+## Bringing events in
+
+Step B2: a paid premium listing (one that can have the ten) can give the site its events page, a sheet, or both, and
+what is found waits under Events for its manager's OK. Nothing found is ever posted by itself. It is behind the
+`eventsImport` switch (`/edit/switches/`, off), which does nothing while `events` is off. Off, the part, the routes and
+the queue's page items are gone, and what was found stays in the database.
+
+**Where it is.** Under Events (the Events tab, or "Your events" with `listingPage` on), below the form: "Bring in your
+events", with "From your events page" and, when a template sheet is set, "From a sheet" (`evSources()` in
+`src/groups.js`). What was found is above the form, under "Waiting for your OK" (`evFound()`). A listing without paid
+premium sees one sentence about it: in step M4's events spot ("Bring them in from your events page or a sheet."), or,
+with `listingPage` off, after the line about premium under Events.
+
+**An events page.**
+
+1. The manager pastes its address (`event_source`). It has to open for anyone. On the listing's own website it is read at
+   the next queue run. On another site (Eventbrite, say) it waits on Needs you, under "Events pages on another site",
+   for a person's one-time Yes or No (needs `decide`); No tells the manager to type their events in.
+2. **The queue run reads it,** never the site: the page is an item `w<source>-<n>` in `queue/open.json`, kind
+   `events-page`, with the listing and the address and nothing about who asked (`queue_event_pages()` in
+   `src/server/content.php`). Five a run at most. It comes up again a week after its last read, or the next run after
+   "Check my page now" (once a day). The run's answer is a file in `events/` in the ops repository (see "The private
+   queue" in `docs/listings.md` and the run's instructions, `docs/runs/queue-run.md`): each event as the page says it,
+   with a quote from the page and its own `ok` or `hold`, and what it left out and why (for adults, over, no sure date,
+   a class or a camp, the same as another).
+3. **The site checks each one** (`ev_page_take()`, `ev_found_entry()`) with the same rules as the form: lengths, the 120
+   days, the text rules. One that fails is left out with the reason, shown to the manager ("What we left out, and why").
+   One with words to an AI is left out, whatever the run said. One missing who it's for, where it is or whether it's free
+   is kept, but has to be filled in on the form first ("Add who it's for first: Edit it").
+4. **The manager is emailed once a read** that finds something new or asks a question: "We found 3 events for …. Look
+   them over." Counts only, never the events' words (`ev_found_mail()`, on `/edit/emails/`).
+
+**A sheet.** A copy of the site's template (`"eventsSheet"` under `"groups"`, a sheet in the contact@ Google account),
+shared "Anyone with the link: Viewer". The site reads it itself through the Google Sheets API, at once when it's pasted
+in, again once a day by the hourly job, and when its manager asks ("Check my sheet now", up to ten a day)
+(`ev_sheet_read()`). The first row names the columns, as the template does: Event name, Date, Start time, End time, Kind,
+Place, Street address (or "Online"), Ages, Cost, Sign-up needed, Link, About. Up to 30 rows are read. A row is taken
+only when every cell is filled in, the date, times and kind make sense, and the link is on the listing's own website or
+a sign-up service in `signupHosts`, opens, and shows the event's date. Each row not taken says which cell and why ("Row
+4 (Spring Recital), Link: that page didn't open."). A sheet that isn't shared says so, and so does a missing column.
+Rows taken still wait for the manager's OK, and are read by a run like a typed event once approved.
+
+**Waiting for your OK.** Each found event has a box, Edit and Skip. "Approve all" (or "Approve 2" when some are
+unticked) sends the ticked ones down the same path as one typed on the form (`event_approve`), up to the listing's
+limit; the rest wait. A page's event approved as found keeps the run's reading and goes straight on to publishing (or
+waits for a person, when the run held it); one changed on the form first, and every sheet's row, is read by the next run.
+A skipped one stays skipped on later reads, until "Bring it back".
+
+**Later reads.** A page or a sheet read again matches its events to the ones already approved (by day and name).
+- One that says something else now (a time, a place, the price) doesn't change the event. It asks its manager: "Your page
+  says 5 to 6:30 pm now. Update the event?" with Update it (shown at once, as a change of only those things is) or Keep
+  it as it is (not asked again unless it changes once more).
+- One that is no longer there asks "Your page doesn't have this event any more. Is it still on?" with Yes or No, cancel
+  it.
+- A question nobody answers for three days puts "Its details may have changed. Check with the program before you go." on
+  the event's page (the public `claimed` request's `m`).
+- Found events not approved are refreshed or, gone from the source, dropped.
+
+**Counted** (numbers only): `events_found_mail`, `event_answer_<answer>`, and the `pas_claim` steps `import_<kind>_set`,
+`import_check_<kind>`, `import_stop_<kind>`, `import_edit`, `import_approve`, `import_approve_all`, `import_skip`,
+`import_unskip` and `import_answer_<answer>` (see `docs/search-and-analytics.md`).
+
+**On the host:** `event_sources` (one page and one sheet a listing: its address, whether a person said yes, when it was
+last read and asked for, and what that read said) and three columns on `events` (`src`, `found`, `ask`): a found event is
+a row in `events` in state `found`, never public. A source goes with its claim.
+
+**The Sheets API key** is `phillyafterschool-sheets.key` next to the public folder: an API key from a Google Cloud
+project, limited to the Sheets API. It reads only sheets shared by link, and costs nothing at this size. Without it, or
+without `eventsSheet`, the sheet half doesn't show. On a staging copy nothing is fetched: a page reads as empty and a
+sheet as two made-up rows (`src/server/staging.php`), and the hidden premium test listing has a page and two found
+events to look at.
 
 ## The data
 
