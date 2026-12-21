@@ -6,6 +6,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { openPart } from '../lib/managers.mjs';
 import { test, ok, eq, includes, excludes, someone } from '../lib/harness.mjs';
 import { camps, programs } from '../lib/data.mjs';
 
@@ -89,7 +90,7 @@ test('a premium program’s Sponsored tile tab: when it shows, the tile as famil
     const b = await ctx.browser();
     const t = await b.context(site, { sid: site.seed(mgr, 'Mo', 'Reyes').sid });
     let page = await t.open('/managers/');
-    await page.click('button[data-tab-go="sponsor"]');
+    await openPart(page, 'tile');
     const box = page.locator('.claim-sponsor');
     await box.waitFor();
     includes(flat(await box.innerText()), 'It comes with premium.');
@@ -105,7 +106,7 @@ test('a premium program’s Sponsored tile tab: when it shows, the tile as famil
     // In after-school season it is on the page.
     site.sponsorSeason('p');
     page = await t.open('/managers/');
-    await page.click('button[data-tab-go="sponsor"]');
+    await openPart(page, 'tile');
     await page.locator('.claim-sponsor .claim-status.ok', { hasText: 'Your tile is on the page now.' }).waitFor();
     includes(flat(await page.locator('.claim-sponsor .claim-nums').innerText()), 'times your tile was seen');
     excludes(flat(await page.locator('.claim-sponsor').innerText()), 'Mo Reyes');

@@ -22,7 +22,9 @@ Nothing paid changes an order: the bulletin is by date, and only distance moves 
 
 ## How one reaches the site
 
-1. **The form,** on the Events tab of a listing's tools on `/managers/` (`eventTools()` in `src/groups.js`). "At our
+1. **The form,** on the Events tab of a listing's tools on `/managers/` (`eventTools()` in `src/groups.js`; with
+   `listingPage` on, step M3, the part called "Your events", and "Post your first event" under "What now?" while nothing
+   is coming up). "At our
    place" offers the listing's own street addresses.
 2. **The site checks it at once** (`event_save`, `event_from_form()` in `src/server/groups-api.php`) and says which field
    is wrong and why. The limits: a name of 70 characters, a note of 280, a price line of 60; a day from a day to 120 days
@@ -40,8 +42,9 @@ Nothing paid changes an order: the bulletin is by date, and only distance moves 
    `shadow` or `off`, or held, it waits on Needs you and on Updates to approve: Publish (needs `publish`) is one commit to
    `data/events.json` on `main`, and Decline (needs `decide`) picks the reason its manager is emailed.
 5. **After.** Its manager gets "Your event is live" once, when it is on the site, or "We couldn't post this one yet"
-   with the reason when the owner declined it. Both are on `/edit/emails/`. A run's hold sends nothing: the tab says it is
-   held, and the owner decides.
+   with the reason when the owner declined it. Both are on `/edit/emails/`, and both send the manager "under Events in
+   your listing's tools", which is right on the tabs and on the listing's page (step M3 reworded the sentence that said
+   "the Events tab"). A run's hold sends nothing: the tab says it is held, and the owner decides.
 
 **A change to only the date, time, place or price has no new words,** and neither has a cancel. Both show on the event's
 page, its listing and the bulletin at once (the public `claimed` request's `events`) and go to the data in a pull request

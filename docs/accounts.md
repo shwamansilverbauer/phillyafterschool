@@ -342,7 +342,8 @@ no account.
 None of the three signed-in pages is a long scroll. The code is in `groups.js`.
 
 - **One strip across all four** (`acctStrip()`, `nav.jump.acct-tabs`): Overview · To do · Profile · Account ·
-  Kids' Playground · Favorites · Plans & sharing, and Listings for an account that holds a listing. To do wears the
+  Kids' Playground · Favorites · Plans & sharing, and Listings for an account that holds a listing (with the switch
+  `listingPage` on, step M3, it says "Your listing" and comes first for a program manager with no kids or plans). To do wears the
   call-to-action color (`a.tab-cta`) only while camp days or camp weeks wait on it, with their count, once the profile is read
   (`nav.pasTodo(left)`, from `todoLeft()`); otherwise it looks like the other tabs. It is a link to `/to-do/`, which
   draws the same strip above its list. A tab whose part is on the page in view switches in place; the others are
@@ -356,7 +357,9 @@ None of the three signed-in pages is a long scroll. The code is in `groups.js`.
   button keeps it. "Signed in as …" and "Sign out" sit above every tab.
   A manager's account has the Listings tab in place of the "Run a program or camp?" box, and an old link to
   `/account/#listings` goes to the managers page.
-- **On the managers page**, someone who already holds a listing gets a page about the listing: the heading becomes
+- **On the managers page**, with `listingPage` on (step M3), there is no strip and no tabs: the page opens on one
+  listing, with "What now?" and its tools as parts of one page ("The managers page, opening on the listing" in
+  `docs/program-managers.md`). With it off, someone who already holds a listing gets a page about the listing: the heading becomes
   "Your listing", the strip is across the top, and each listing's box has its own small set of tabs (`tabset()`,
   a real `tablist` with arrow keys): Overview (the numbers, "Is there space", and a premium listing's fuller
   numbers), Update (the form and what has been sent), Spread the word (the review link, the badge, a premium
