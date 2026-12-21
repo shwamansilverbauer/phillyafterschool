@@ -70,8 +70,8 @@ the queue's page items are gone, and what was found stays in the database.
 **Where it is.** Under Events (the Events tab, or "Your events" with `listingPage` on), below the form: "Bring in your
 events", with "From your events page" and, when a template sheet is set, "From a sheet" (`evSources()` in
 `src/groups.js`). What was found is above the form, under "Waiting for your OK" (`evFound()`). A listing without paid
-premium sees nothing of it but one sentence after the line about premium under Events, with `listingPage` off. Step
-M4's spot is as it was: what premium's pages say about events is step B4's.
+premium sees one sentence about it: in step M4's events spot ("Bring them in from your events page or a sheet."), or,
+with `listingPage` off, after the line about premium under Events.
 
 **An events page.**
 

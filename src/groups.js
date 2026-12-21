@@ -3116,7 +3116,7 @@
       if (E && !c.free && E.max > E.limit) {   // Your events: ten at once; with the free one up, the day the next free one opens
         var up = E.used >= E.limit ? E.list.filter(function (x) { return x.look !== 'past' && x.entry && x.entry.status === 'live' && x.entry.date; }).map(function (x) { return x.entry.date; }).sort()[0] : '';
         var opens = up ? lpDay(new Date(Date.parse(up + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10)) : '';
-        T.events.appendChild(lpSpot(c, 'events', 'Post up to ' + E.max + ' at once.' + (opens ? ' Your next free one opens up ' + opens + '.' : '')));
+        T.events.appendChild(lpSpot(c, 'events', 'Post up to ' + E.max + ' at once.' + (E.import !== undefined ? ' Bring them in from your events page or a sheet.' : '') + (opens ? ' Your next free one opens up ' + opens + '.' : '')));
       }
       var blanks = el('div', 'lp-spot-body'), grid = el('div', 'lp-blanks');   // Photos and words: four labeled blanks
       ['Up to 6 photos', 'Your logo', 'Your own words', 'An offer line'].forEach(function (w) { grid.appendChild(el('span', 'lp-blank', w)); });
