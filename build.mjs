@@ -179,6 +179,19 @@ const typeIcon = (t, size = 18) => `<svg class="ticon" width="${size}" height="$
 const copyEdits = fs.existsSync(path.join(ROOT, 'data/copy.json')) ? readJson('data/copy.json') : {};
 const copyRegistry = new Map();
 const copyId = text => createHash('sha1').update(text).digest('hex').slice(0, 10);
+// Each email's short id (step A2 of the master plan, "Emails out"): from the name its /*EMAIL …*/ mark gives it, the
+// words before any "(…)" as a slug and four letters of a fingerprint of the whole name, so "Sign-in link and code"
+// is "sign-in-link-and-code-1a2b". A send counts under it ("sent:<id>" in the accounts database's tally), /edit/sent/
+// names it with the email's name, and /edit/emails/ anchors it (#email-<id>). The same name twice is one email.
+// Renaming an email in the source starts its counts afresh under its new id.
+const emailId = name => {
+  const words = String(name).replace(/\s*\(.*$/, '').toLowerCase().normalize('NFKD').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const cut = words.length > 32 ? words.slice(0, 33).replace(/-[^-]*$/, '') : words;
+  return (cut || 'email') + '-' + createHash('sha1').update(String(name)).digest('hex').slice(0, 4);
+};
+// The emails the site's own mailer sends, id => name, as the build met them: each __EMAIL_ID__ a source file passes to
+// its sender (phpCopy(), with the emails page), and the claims page's six. /edit/sent/ lists these as the site's own.
+const SENT_IDS = new Map();
 // An entry whose "now" is empty takes the sentence off the page: T() leaves a marker, and write() drops a list item,
 // paragraph or heading that holds nothing else (so a benefit can be removed from a list in edit mode).
 const REMOVED = '<!--pas-rm-->';
@@ -205,7 +218,7 @@ function emailCopy(name, original, vars) {
   const id = copyId(original);
   copyRegistry.set(id, original);
   let e = SITE_EMAILS.find(x => x.name === name);
-  if (!e) { e = { name, sentences: [] }; SITE_EMAILS.push(e); }
+  if (!e) { e = { name, id: emailId(name), sentences: [] }; SITE_EMAILS.push(e); }
   if (!e.sentences.includes(original)) e.sentences.push(original);
   const now = isRemoved(id) ? '' : copyNow(original);
   return vars ? now.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : now;
@@ -5097,8 +5110,10 @@ function claimWords() {
   const pq = t => `'` + String(t).replace(/\\/g, '\\\\').replace(/'/g, `\\'`) + `'`;
   const w = (k, t) => pq(emailCopy(CLAIM_EMAILS[k], t));
   const hi = Object.keys(CLAIM_EMAILS).map(k => w(k, 'Hi {first},'))[0];   // the greeting, listed in each
+  for (const k of Object.keys(CLAIM_EMAILS)) SENT_IDS.set(emailId(CLAIM_EMAILS[k]), CLAIM_EMAILS[k]);   // all six are the site's own (step A2)
   return {
     hi,
+    id: Object.fromEntries(Object.keys(CLAIM_EMAILS).map(k => [k, emailId(CLAIM_EMAILS[k])])),
     ok: { subject: w('ok', 'Your claim on {name} is approved'), line: w('ok', 'Your claim on “{name}” at {site} is approved. The listing now shows as claimed, and you can send changes to it here:') },
     no: { subject: w('no', 'About your claim on {name}'),
       declined: w('no', 'Thanks so much for claiming “{name}” on {site}! Unfortunately, we weren’t able to confirm that you run it, so the claim has been declined for now.'),
@@ -5334,12 +5349,16 @@ if ($have && isset($_GET['photo'])) {
   header('Content-Type: image/jpeg'); header('X-Content-Type-Options: nosniff'); header('Content-Length: ' . filesize($f));
   readfile($f); exit;
 }
-// Tells a director what was decided. Plain text, from the site's own address.
-function tell($to, $subject, $text) {
+// Tells a director what was decided. Plain text, from the site's own address. $id is which of the claims page's emails
+// it is (step A2), counted for the day like the API's.
+function tell($to, $subject, $text, $id) {
   global $SITE, $FROM;
-  if (pas_postmark($SITE, $FROM, $to, $subject, $text . "\\n\\n" . $SITE, '', $FROM) >= 0) return;
-  @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $text . "\\n\\n" . $SITE, implode("\\r\\n", array('From: ' . $SITE . ' <' . $FROM . '>', 'Reply-To: ' . $FROM, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8')));
+  $pm = pas_postmark($SITE, $FROM, $to, $subject, $text . "\\n\\n" . $SITE, '', $FROM);
+  if ($pm >= 0) { sent_count($id, $pm === 1); return; }
+  $ok = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $text . "\\n\\n" . $SITE, implode("\\r\\n", array('From: ' . $SITE . ' <' . $FROM . '>', 'Reply-To: ' . $FROM, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8')));
+  sent_count($id, $ok);
 }
+${sentCountPhp()}
 // The emails' words, as edited at /edit/emails/: {words} filled in, and an emptied sentence left out.
 $fill = function ($s, $v) { $m = array(); foreach ($v as $k => $x) $m['{' . $k . '}'] = (string) $x; return strtr($s, $m); };
 $paras = function ($p) { return implode("\\n\\n", array_values(array_filter($p, function ($x) { return trim($x) !== ''; }))); };
@@ -5368,7 +5387,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
         try { $db->prepare('UPDATE users SET told = 2 WHERE id = ?')->execute(array($u['id'])); } catch (Exception $e) { /* a database from before that column */ }
         $n = $name($key);
         $vv = array('name' => $n, 'site' => $SITE, 'first' => $u['first']);
-        tell($u['email'], $fill(${W.given.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.given.line}, $vv) . "\\n" . $SITE_URL . '/managers/')));
+        tell($u['email'], $fill(${W.given.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.given.line}, $vv) . "\\n" . $SITE_URL . '/managers/')), '${W.id.given}');
         $msg = 'Done. ' . $u['first'] . ' ' . $u['last'] . ' now holds ' . $n . ', and they’ve been told.';
       }
     }
@@ -5385,8 +5404,8 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $db->prepare('UPDATE claims SET status = ?, decided = ? WHERE id = ?')->execute(array($to, time(), $id));
       $n = $name($c['listing']);
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first'], 'contact' => $FROM);
-      if ($to === 'ok') tell($c['email'], $fill(${W.ok.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.ok.line}, $vv) . "\\n" . $SITE_URL . '/managers/')));
-      else tell($c['email'], $fill(${W.no.subject}, $vv), $paras(array($fill(${W.hi}, $vv), trim($fill($do === 'claim_remove' ? ${W.no.removed} : ${W.no.declined}, $vv) . ' ' . $why), $fill(${W.no.again}, $vv))));
+      if ($to === 'ok') tell($c['email'], $fill(${W.ok.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.ok.line}, $vv) . "\\n" . $SITE_URL . '/managers/')), '${W.id.ok}');
+      else tell($c['email'], $fill(${W.no.subject}, $vv), $paras(array($fill(${W.hi}, $vv), trim($fill($do === 'claim_remove' ? ${W.no.removed} : ${W.no.declined}, $vv) . ' ' . $why), $fill(${W.no.again}, $vv))), '${W.id.no}');
       $msg = $to === 'ok' ? 'Approved, and they’ve been told.' : 'Done, and they’ve been told.';
     }
   } elseif ($ok && in_array($do, array('edit_done', 'edit_no'), true)) {
@@ -5403,8 +5422,8 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       try { $db->prepare("UPDATE queue_items SET state = 'closed', outcome = ?, told = -2, decided = ? WHERE id = ? AND told <= 0")->execute(array($do === 'edit_done' ? 'published' : 'declined', time(), 'e' . $id)); } catch (Exception $e) { /* no queue yet */ }
       $n = $name($x['listing']);
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM);
-      if ($do === 'edit_done') tell($x['email'], $fill(${W.done.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.done.line}, $vv) . "\\n" . $SITE_URL . '/managers/')));
-      else tell($x['email'], $fill(${W.notMade.subject}, $vv), $paras(array($fill(${W.hi}, $vv), trim($fill(${W.notMade.line}, $vv) . ' ' . $whyText), $fill(${W.notMade.again}, $vv))));
+      if ($do === 'edit_done') tell($x['email'], $fill(${W.done.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.done.line}, $vv) . "\\n" . $SITE_URL . '/managers/')), '${W.id.done}');
+      else tell($x['email'], $fill(${W.notMade.subject}, $vv), $paras(array($fill(${W.hi}, $vv), trim($fill(${W.notMade.line}, $vv) . ' ' . $whyText), $fill(${W.notMade.again}, $vv))), '${W.id.notMade}');
       $msg = $do === 'edit_done' ? 'Marked as on the site, and they’ve been told it is.' : 'Declined, and they’ve been told' . ($whyText !== '' ? ', with your reason' : '') . '.';
     }
   }
@@ -5549,7 +5568,7 @@ ${UPD && EVENTS ? `  // An event (step B1), from here or from Needs you: Publish
             $db->prepare("UPDATE stripe_events SET state = 'done', why = 'by-hand', decided = ? WHERE id = ?")->execute(array(time(), $held['id']));
           }
           $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first']);
-          tell($c['email'], $fill(${W.premium.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.premium.line}, $vv) . "\n" . $SITE_URL . '/managers/')));
+          tell($c['email'], $fill(${W.premium.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.premium.line}, $vv) . "\n" . $SITE_URL . '/managers/')), '${W.id.premium}');
           $msg = 'It’s premium now, and its manager has been told.' . ($held ? ' Its held payment through Stripe is attached to it.' : '');
         } else {
           $db->prepare('DELETE FROM premium WHERE listing = ?')->execute(array($c['listing']));
@@ -5726,6 +5745,7 @@ function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
   const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, ...READ_BACK, ...MORE_FIELDS, ...EVENTS_CONF() });
   let src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
+  checkSendIds(src, 'src/server/groups-api.php');   // every email it sends is counted under its own name (step A2)
   // A staging copy (step S1): the database starts with four made-up accounts, and a notification, a commit, Google and a
   // manager's sign-up link never leave the site (src/server/staging.php, its "api" part, added at the end of the file), nor
   // does an event's address (the Census lookup, step B1).
@@ -5795,30 +5815,71 @@ const emailHidden = name => (PEOPLE_MAIL === 'inbox' && /^Mailbox/.test(name)) |
 // in at send time by its t() helper. The build turns each into a PHP string with any edit from data/copy.json applied
 // (an emptied sentence becomes ''), and registers it like a page sentence, so it can be edited at /edit/emails/.
 // A /*EMAIL Name*/ comment before each email names it; the sentences that follow belong to it, in order.
-const EMAILS = [];   // [{ name, sentences: [original, …] }] in source order
+const EMAILS = [];   // [{ name, id, sentences: [original, …] }] in source order
 // The same for an edit page that sends emails itself (People, src/server/edit-people.php, step A1): its own /*EMAIL …*/
 // marks and __T("…") sentences, listed on /edit/emails/ after the server's.
 const PAGE_EMAILS = [];
 function phpCopy(src, { list = EMAILS, file = 'src/server/groups-api.php' } = {}) {
-  const marks = [...src.matchAll(/\/\*EMAIL ([^*]+?)\*\//g)].map(m => ({ at: m.index, name: m[1].trim() }));
+  const marksOf = text => [...text.matchAll(/\/\*EMAIL ([^*]+?)\*\//g)].map(m => ({ at: m.index, name: m[1].trim() }));
+  let marks = marksOf(src);
   if (list === EMAILS) EMAILS.length = 0;
   else for (const m of marks) { const i = list.findIndex(x => x.name === m.name); if (i >= 0) list.splice(i, 1); }   // built again: listed once
   const emailAt = pos => { let e = null; for (const m of marks) if (m.at < pos) e = m; return e; };
   const byName = new Map();
   const quote = t => `'` + String(t).replace(/\\/g, '\\\\').replace(/'/g, `\\'`) + `'`;
   let n = 0;
-  const out = src.replace(/__T\("((?:[^"\\]|\\.)*)"\)/g, (m, lit, at) => {
+  // __EMAIL_ID__ is the id of the email whose /*EMAIL …*/ mark comes before it in the file, the same rule that puts a
+  // __T("…") sentence under its email. A sender passes it to send_mail() (or to a helper that does), so each email is
+  // counted under its own name.
+  const withIds = src.replace(/__EMAIL_ID__/g, (m, at) => {
+    const mark = emailAt(at);
+    if (!mark) throw new Error(file + ': an __EMAIL_ID__ comes before any /*EMAIL …*/ mark, so it names no email');
+    SENT_IDS.set(emailId(mark.name), mark.name);
+    return quote(emailId(mark.name));
+  });
+  marks = marksOf(withIds);   // the ids moved what follows them
+  const out = withIds.replace(/__T\("((?:[^"\\]|\\.)*)"\)/g, (m, lit, at) => {
     n++;
     const original = JSON.parse('"' + lit + '"');
     const id = copyId(original);
     copyRegistry.set(id, original);
     const mark = emailAt(at);
-    if (mark && !emailHidden(mark.name)) { if (!byName.has(mark.name)) { byName.set(mark.name, []); list.push({ name: mark.name, sentences: byName.get(mark.name) }); } byName.get(mark.name).push(original); }
+    if (mark && !emailHidden(mark.name)) { if (!byName.has(mark.name)) { byName.set(mark.name, []); list.push({ name: mark.name, id: emailId(mark.name), sentences: byName.get(mark.name) }); } byName.get(mark.name).push(original); }
     return quote(isRemoved(id) ? '' : (typeof copyEdits[id]?.now === 'string' ? copyEdits[id].now : original));
   });
   const left = (out.match(/__T\(/g) || []).length;
   if (left) throw new Error(file + ': ' + left + ' __T( call(s) could not be read (a sentence must be one double-quoted string with no raw double quotes inside)');
   return out;
+}
+// The arguments of each call to a PHP function in a file's source, as text: strings, comments and brackets are stepped
+// over, so a comma inside one doesn't split an argument. Used to check that every send_mail() names its email.
+function phpCallArgs(src, fn) {
+  const out = [];
+  const re = new RegExp(`(?<![\\w$>:])${fn}\\s*\\(`, 'g');
+  for (const m of src.matchAll(re)) {
+    if (/function\s+$/.test(src.slice(Math.max(0, m.index - 12), m.index))) continue;   // its definition
+    if (/\/\/|^\s*\*/.test(src.slice(src.lastIndexOf('\n', m.index) + 1, m.index))) continue;   // named in a comment
+    const line = src.slice(0, m.index).split('\n').length;
+    const args = []; let depth = 0, cur = '', i = m.index + m[0].length;
+    for (; i < src.length; i++) {
+      const c = src[i];
+      if (c === "'" || c === '"') { let j = i + 1; while (j < src.length && src[j] !== c) j += src[j] === '\\' ? 2 : 1; cur += src.slice(i, j + 1); i = j; continue; }
+      if (c === '/' && src[i + 1] === '*') { const j = src.indexOf('*/', i + 2); i = j < 0 ? src.length : j + 1; continue; }
+      if (c === '(' || c === '[' || c === '{') depth++;
+      if (c === ')' || c === ']' || c === '}') { if (depth === 0) break; depth--; }
+      if (c === ',' && depth === 0) { args.push(cur.trim()); cur = ''; continue; }
+      cur += c;
+    }
+    if (cur.trim() !== '') args.push(cur.trim());
+    out.push({ line, args });
+  }
+  return out;
+}
+// Every send_mail() in the API passes its email's id, its seventh argument: __EMAIL_ID__ (the email whose mark is
+// before it), a helper's own $eid, or 'notice' (a note to the site's own address, which has no page on /edit/emails/).
+function checkSendIds(src, file) {
+  const bad = phpCallArgs(src, 'send_mail').filter(c => c.args.length < 7 || c.args[6] === "''" || c.args[6] === '""');
+  if (bad.length) throw new Error(`${file}: send_mail() on line${bad.length > 1 ? 's' : ''} ${bad.map(c => c.line).join(', ')} doesn’t say which email it sends. Pass its id as the seventh argument: __EMAIL_ID__ after the email’s /*EMAIL …*/ mark (step A2, docs/emails.md, “Emails out”).`);
 }
 
 function boardPage() {
@@ -6394,6 +6455,33 @@ function pas_mail_kind($kind) { return is_string($kind) && preg_match('/^[a-z][a
 function pas_postmark($fromName, $from, $to, $subject, $text, $html = '', $replyTo = '', $kind = '') { return -1; }
 `;
 const mailerPhp = () => (STAGING ? stagingPart('mailer') : POSTMARK ? MAILER_ON : MAILER_OFF);   // a staging copy's mailer puts every email in its outbox
+// Some of the API's own functions, as they are in src/server/groups-api.php, for an admin page that needs the same
+// answer the API gives (step A2): the emails' layout (paras(), email_html()) for "Send it to me", and push_due(),
+// push_note(), push_ahead() and push_feed() for "Tomorrow morning". Each is a top-level function from its "function"
+// line to the first line that is only "}". The build stops if one isn't there exactly once, or holds an __T("…")
+// sentence (whose words the API's own build fills in).
+function apiFunctionsPhp(names) {
+  const src = fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8');
+  return names.map(name => {
+    const starts = [...src.matchAll(new RegExp(`^function ${name}\\(`, 'gm'))];
+    if (starts.length !== 1) throw new Error(`src/server/groups-api.php: function ${name}() is there ${starts.length} times; an admin page pastes it in (apiFunctionsPhp() in build.mjs)`);
+    const end = src.indexOf('\n}\n', starts[0].index);
+    const fn = src.slice(starts[0].index, end + 2);
+    if (end < 0 || fn.includes('__T(') || fn.includes('__EMAIL_ID__')) throw new Error(`src/server/groups-api.php: function ${name}() can’t be pasted into an admin page as it is (apiFunctionsPhp() in build.mjs)`);
+    return fn;
+  }).join('\n');
+}
+// The edit pages that send emails of their own (the claims page and People) count each one as the API's send_mail()
+// does (step A2, "Emails out"): one more "sent:<id>" for the day in the accounts database's tally, or "failed:<id>"
+// when the mail service or the host refused it. A number, never an address. Counting never gets in the way.
+const sentCountPhp = () => String.raw`function sent_count($id, $ok) {
+  $db = edit_db();
+  if ($db === null || !is_string($id) || !preg_match('/^[a-z0-9-]{1,48}$/', $id)) return;
+  try {
+    $st = $db->prepare('INSERT INTO tally (k, day, n) VALUES (?, ?, 1) ON CONFLICT(k, day) DO UPDATE SET n = n + 1');
+    $st->execute(array(($ok ? 'sent:' : 'failed:') . $id, (new DateTime('now', new DateTimeZone('America/New_York')))->format('Y-m-d')));
+  } catch (Exception $e) { /* no tally table yet */ }
+}`;
 
 // ---------- a staging copy's server code (step S1 of the master plan; src/server/staging.php, docs/staging.md) ----------
 // src/server/staging.php is in parts, each headed "// ===== name =====": the prelude, pasted at the top of every PHP file
@@ -6460,7 +6548,7 @@ const GATED = !PREVIEW && !!GROUPS && ADMINS.length > 0;
 // step A5 (a second step at sign-in), and until then only an owner has them. publish-code (step W1) is an owner's alone.
 const TEAM_PERMS = [
   { id: 'wording', name: 'Wording', about: 'Edit and publish the site’s wording and the emails’ wording, and leave and close notes on sentences.' },
-  { id: 'emails', name: 'Emails', about: 'Open The site’s emails.' },
+  { id: 'emails', name: 'Emails', about: 'Open The site’s emails and Emails out.' },
   { id: 'numbers', name: 'Numbers', about: 'Open Site numbers.' },
   { id: 'listings', name: 'Listings', about: 'See every listing’s state: claimed or not, since when, premium or not, and what families asked for. No manager’s name or address, and no buttons.' },
   { id: 'decide', name: 'Decide', about: 'Decide claims, photos, words, offers and queue items, decline a held review, give a listing to an account by hand and make one premium. Sees managers’ names and addresses. Includes Listings.' },
@@ -6498,6 +6586,7 @@ const TEAM_PAGES = [
   ['edit/closures/', 'School closings', ['decide', 'publish']],   // step P8: taking an alert back and the dry run need publish
   ['edit/', 'Edit the site’s wording', ['wording']],
   ['edit/emails/', 'The site’s emails', ['emails']],
+  ['edit/sent/', 'Emails out', ['emails']],   // step A2: what went out, by which sender
   ['edit/people/', 'People', null],
 ];
 const TEAM_CONF = { offered: TEAM_OFFERED, presets: Object.fromEntries(Object.entries(TEAM_PRESETS).map(([k, v]) => [k, { name: v.name, can: v.can }])), pages: TEAM_PAGES, limit: TEAM_LIMIT };
@@ -6510,7 +6599,7 @@ const TEAM_GROUPS = [
   ['', ['edit/home/']],
   ['To do', ['edit/needs/', 'edit/claims/', 'edit/updates/', 'edit/queue/']],
   ['Listings', ['edit/premium/', 'edit/requests/']],
-  ['Words and emails', ['edit/', 'edit/emails/']],
+  ['Words and emails', ['edit/', 'edit/emails/', 'edit/sent/']],
   ['Numbers', ['edit/stats/']],
   ['Running the site', ['edit/autopilot/', 'edit/closures/', 'edit/switches/']],
   ['People', ['edit/people/']],
@@ -7044,24 +7133,106 @@ const EMAIL_SAMPLE = { made: 'Dec 22', m: '2', families: '3 families', site: cfg
   // People (step A1): an owner adding someone to the team
   by: 'Dana', preset: 'Marketing', pages: 'Admin home, Site numbers, Switches, Claims, Updates to approve, Families asking, Edit the site’s wording', home: (cfg.siteUrl || '') + '/edit/home/', people: (cfg.siteUrl || '') + '/edit/people/',
   org: 'Maple Street Arts Club', link: (cfg.siteUrl || '') + '/programs/maple-street-arts-club/', domain: 'maplestreetarts.org', signature: cfg.siteName, postal: 'PO Box 100, Philadelphia, PA 19103', managers: (cfg.siteUrl || '') + '/managers/', held: '1', sent: '28', cap: '30', replied: '3', optout: '1', bounced: '0' };
+// Every email on the page has its section anchored by its id (#email-<id>, which Emails out links to), and, on the
+// live pages (GATED), "Send it to me" (step A2): that email's sentences, in order and as published, in the site's own
+// email layout, to the signed-in person's own address, with the made-up names and numbers shown here and "Test" at the
+// front of its subject. Lines that only go out in some situations all appear. Ten an hour a person, and not counted.
+const editEmails = () => [...EMAILS, ...PAGE_EMAILS, ...SITE_EMAILS];
+// An email's sentences as "Send it to me" sends them: as published, the sample filled in, a removed one left out.
+const emailTestLines = e => e.sentences.map(t => (isRemoved(copyId(t)) ? '' : copyNow(t).replace(/\{(\w+)\}/g, (m, k) => (k in EMAIL_SAMPLE ? String(EMAIL_SAMPLE[k]) : m)))).filter(x => x.trim() !== '');
 function editEmailsPage() {
   const hero = `    <h1>The site’s emails</h1>
-    <p class="lede">Every email the site sends itself, with made-up names and numbers in place of the real ones. Turn on editing at <a href="../">the edit page</a>, then click a sentence here and type; words in curly braces are filled in when an email goes out.</p>`;
+    <p class="lede">Every email the site sends itself, with made-up names and numbers in place of the real ones. Turn on editing at <a href="../">the edit page</a>, then click a sentence here and type; words in curly braces are filled in when an email goes out.${GATED ? ' “Send it to me” emails one to your own address, as an inbox shows it.' : ''}</p>`;
+  const send = e => (GATED ? `
+    <form method="post" class="email-test" action="./#email-${e.id}"><input type="hidden" name="t" value="<?php echo $csrf; ?>"><input type="hidden" name="send" value="${e.id}"><button type="submit" class="btn">Send it to me</button><?php if ($saidFor === '${e.id}') { ?> <span class="hint" role="status"><?php echo htmlspecialchars($said, ENT_QUOTES, 'UTF-8'); ?></span><?php } ?></form>` : '');
   const body = `<div class="prose" data-emails-page>
-  ${[...EMAILS, ...PAGE_EMAILS, ...SITE_EMAILS].length ? [...EMAILS, ...PAGE_EMAILS, ...SITE_EMAILS].map(e => `<section class="panel email-sample"><h2>${esc(e.name)}</h2>
-${e.sentences.map(t => `    <p>${T(t, EMAIL_SAMPLE)}</p>`).join('\n')}
+  ${editEmails().length ? editEmails().map(e => `<section class="panel email-sample" id="email-${e.id}"><h2>${esc(e.name)}</h2>
+${e.sentences.map(t => `    <p>${T(t, EMAIL_SAMPLE)}</p>`).join('\n')}${send(e)}
   </section>`).join('\n  ') : '<p>No emails are wired up for editing yet.</p>'}
-  <p class="hint">Klaviyo’s other emails (the dates digest, the welcome series) are edited in Klaviyo, not here.</p>
+  <p class="hint">Klaviyo’s other emails (the dates digest, the welcome series) are edited in Klaviyo, not here.${GATED && GROUPS ? ' How many of each went out is on <a href="../sent/">Emails out</a>.' : ''}</p>
 </div>`;
   return adminLayout({ title: 'The site’s emails', description: 'Edit the wording of the emails the site sends.', pathName: 'edit/emails/', hero, body });
 }
 function editEmailsPhp() {
+  const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const tests = Object.fromEntries(editEmails().map(e => [e.id, { name: e.name, lines: emailTestLines(e) }]));
   return `<?php
 // The emails page, behind the edit sign-in. Generated by build.mjs; edit it there.
 ${editAuthPhp()}
 edit_open(array('emails'));
+$SITE = ${JSON.stringify(cfg.siteName)};
+$FROM = ${JSON.stringify(cfg.contactEmail || '')};
+$CFG = array('siteName' => $SITE);   // what email_html() reads
+// Each email as "Send it to me" sends it (step A2): its name and its lines, as published, with the page's made-up words.
+$TESTS = json_decode('${php(tests)}', true);
+${mailerPhp()}
+${apiFunctionsPhp(['paras', 'email_html'])}
+// Ten tests an hour for each person, counted in a file next to the public folder by a fingerprint of their address.
+function email_test_allowed($who) {
+  $file = dirname((string) $_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-email-tests.json';
+  $d = json_decode((string) @file_get_contents($file), true);
+  $hour = gmdate('Y-m-d-H'); $k = substr(hash('sha256', 'email-tests|' . $who), 0, 16);
+  if (!is_array($d) || !isset($d['hour']) || $d['hour'] !== $hour || !isset($d['n']) || !is_array($d['n'])) $d = array('hour' => $hour, 'n' => array());
+  if ((isset($d['n'][$k]) ? (int) $d['n'][$k] : 0) >= 10) return false;
+  $d['n'][$k] = (isset($d['n'][$k]) ? (int) $d['n'][$k] : 0) + 1;
+  @file_put_contents($file, json_encode($d), LOCK_EX);
+  return true;
+}
+// One email to the signed-in person alone, by the site's own mailer (Postmark, then the host's mail), in the layout
+// every email from the site has. Not counted on Emails out.
+function email_test_send($to, $name, array $lines) {
+  global $SITE, $FROM;
+  $subject = 'Test: ' . $name;
+  $foot = 'A test from The site’s emails, sent to you alone. Every line this email can carry is here, with made-up names and numbers; a real one carries only the lines that fit.';
+  $text = $name . "\\n\\n" . implode("\\n\\n", $lines) . "\\n\\n" . $foot;
+  $html = email_html($name, paras($lines), '', '', $foot);
+  $pm = pas_postmark($SITE, $FROM, $to, $subject, $text, $html, '');
+  if ($pm >= 0) return $pm === 1;
+  $b = 'pas' . bin2hex(random_bytes(8));
+  $body = "--$b\\r\\nContent-Type: text/plain; charset=UTF-8\\r\\nContent-Transfer-Encoding: base64\\r\\n\\r\\n" . chunk_split(base64_encode($text)) . "--$b\\r\\nContent-Type: text/html; charset=UTF-8\\r\\nContent-Transfer-Encoding: base64\\r\\n\\r\\n" . chunk_split(base64_encode($html)) . "--$b--\\r\\n";
+  return (bool) @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\\r\\n", array('From: ' . $SITE . ' <' . $FROM . '>', 'MIME-Version: 1.0', 'Content-Type: multipart/alternative; boundary="' . $b . '"', 'Auto-Submitted: auto-generated')));
+}
+$csrf = hash_hmac('sha256', 'emails-test-form', edit_key());
+$said = ''; $saidFor = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $id = isset($_POST['send']) && is_string($_POST['send']) ? $_POST['send'] : '';
+  $me = edit_account();
+  if (!isset($TESTS[$id])) $go = 'gone';
+  elseif (!hash_equals($csrf, isset($_POST['t']) && is_string($_POST['t']) ? $_POST['t'] : '')) $go = 'stale';
+  elseif (!edit_can('emails') || $me === null || $FROM === '') $go = 'no';
+  elseif (!email_test_allowed($me['email'])) $go = 'busy';
+  else $go = email_test_send($me['email'], $TESTS[$id]['name'], $TESTS[$id]['lines']) ? 'sent' : 'failed';
+  header('Location: ./?said=' . $go . (isset($TESTS[$id]) ? '&e=' . rawurlencode($id) . '#email-' . rawurlencode($id) : ''), true, 303);
+  exit;
+}
+$SAID = array('sent' => 'Sent to your own address. It can take a minute to arrive.', 'busy' => 'That’s ten tests in an hour, the most this page sends. Try again later.', 'failed' => 'The mail service didn’t take it. Try again in a minute.', 'stale' => 'That page had been open a long time. Try again.', 'no' => 'Your account can’t send a test from here.');
+if (isset($_GET['said'], $_GET['e']) && is_string($_GET['said']) && is_string($_GET['e']) && isset($SAID[$_GET['said']], $TESTS[$_GET['e']])) { $said = $SAID[$_GET['said']]; $saidFor = $_GET['e']; }
 ?>
 ${editEmailsPage()}`;
+}
+
+// Emails out (/edit/sent/, step A2): how many of each email went out each day, by which sender, and what tomorrow
+// morning's email will say for a school or a listing. Its config: the emails the site's own mailer sends, in the order
+// The site's emails lists them, each with whether it is on that page (one switched off there, such as the answer
+// copies, is listed only if it went out); whether the site's own outreach sender is on; and the schools and listings
+// to pick from. The API's own push_due(), push_note(), push_ahead() and push_feed() go in at /*DUE*/, so "Tomorrow
+// morning" gives the answer the morning's emails and notifications give.
+function editSentPhp() {
+  const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const shown = editEmails().filter(e => SENT_IDS.has(e.id)).map(e => [e.id, e.name, true]);
+  const out = [...shown, ...[...SENT_IDS].filter(([id]) => !shown.some(x => x[0] === id)).map(([id, name]) => [id, name, false])];
+  const byName = (a, b) => a[1].localeCompare(b[1]);
+  const listed = claimListings();
+  const pick = [
+    ['Schools', schools.map(x => ['s:' + x.id, x.shortName]).sort(byName)],
+    ['Programs and classes', Object.entries(listed).filter(([k]) => k.startsWith('p:')).map(([k, v]) => [k, v.n]).sort(byName)],
+    ['Summer camps', Object.entries(listed).filter(([k]) => k.startsWith('c:')).map(([k, v]) => [k, v.n.replace(/ \(summer camp\)$/, '')]).sort(byName)],
+  ].filter(([, list]) => list.length);
+  const extra = `$EMAILS_OUT = json_decode('${php(out)}', true);
+$OUTREACH_ON = ${OUTREACH === 'on' ? 'true' : 'false'};
+$PICK = json_decode('${php(pick)}', true);`;
+  return editAutopilotPage('src/server/edit-sent.php', { title: 'Emails out', description: 'What the site sent, by which sender, and what tomorrow morning’s email will say.', pathName: 'edit/sent/', extra, need: ['/*DUE*/'] })
+    .replace('/*DUE*/', () => apiFunctionsPhp(['push_feed', 'push_due', 'push_note', 'push_ahead']));
 }
 
 function editPage() {
@@ -7271,7 +7442,8 @@ const editHomePhp = () => editAutopilotPage('src/server/edit-home.php', { title:
 const editPeoplePhp = () => {
   const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   const extra = `$PERMS = json_decode('${php(TEAM_PERMS)}', true);
-$PRESETS = json_decode('${php(TEAM_PRESETS)}', true);`;
+$PRESETS = json_decode('${php(TEAM_PRESETS)}', true);
+${sentCountPhp()}`;
   return editAutopilotPage('src/server/edit-people.php', { title: 'People', description: 'Who is on the team, and what each person can do.', pathName: 'edit/people/', extra, need: ['/*MAILER*/'], emails: true });
 };
 
@@ -8938,6 +9110,7 @@ require dirname(__DIR__) . '/groups/api.php';
   if (SPONSORED) write(sponsoredPath + 'index.html', sponsoredPage());
   else phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));   // the preview still lists the emails
   if (GATED) write('edit/emails/index.php', editEmailsPhp()); else write('edit/emails/index.html', editEmailsPage());
+  if (GATED && !PREVIEW) write('edit/sent/index.php', editSentPhp());   // step A2: after every email is known
 }
 for (const f of fs.readdirSync(path.join(ROOT, 'src/static'))) write(f, fs.readFileSync(path.join(ROOT, 'src/static', f)));
 // pictures the welcome emails (email/welcome/, sent from the email list) load from the site

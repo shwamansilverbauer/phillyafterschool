@@ -1,0 +1,268 @@
+{
+  "run": "camps-2026-12-18-held",
+  "items": [
+    {
+      "item": "camp:haverford-innovation-studio",
+      "kind": "new-listing",
+      "listing": "c:haverford-innovation-studio",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Haverford Summer Academy: Innovation Studio",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Innovation Studio for Elementary Students",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp for rising kindergarten to 5th graders on The Haverford School’s campus. Campers choose four activity blocks a day: LEGO car racing, building with cardboard, cooking, strategy games, remote-control construction vehicles and team games.",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Elementary school campers in rising grades K through 5 rotate through four self-selected activity blocks daily, building their own personalized schedule from an incredible lineup.",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "stem",
+            "daycamp"
+          ],
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Campers design and build LEGO® cars, experimenting with speed, weight distribution, and aerodynamics.",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Rising kindergarten through fifth grade",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "The Innovation Studio is available to co-educational campers from rising kindergarten through fifth grade in the following weeks:",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "June 14–17, 2027 (4-day week Prorated tuition)",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, in ten one-week sessions; the first week runs June 14 to 17",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "June 14–17, 2027 (4-day week Prorated tuition) June 21–25, 2027 June 28–July 2, 2027 July 5–9, 2027 July 12–16, 2027 July 19–23, 2027 July 26–30, 2027 August 2–6, 2027 August 9–13, 2027 August 16–20, 2027",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3 pm, Monday to Friday",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Monday-Friday 9:00 a.m. Drop Off; 3:00 p.m.",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$575 a week; $25 off each session when you register before January 21, 2027. The four-day first week is prorated.",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Register before Jan 21, 2027 for $25 off each session! Standard weekly price: $575 a week",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$575 a week; $25 off each session when you register before January 21, 2027. The four-day first week is prorated.",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "June 14–17, 2027 (4-day week Prorated tuition)",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 575,
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Standard weekly price: $575 a week",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Standard weekly price: $575 a week",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "450 Lancaster Ave, Haverford, PA 19041",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "450 Lancaster Avenue HaverfordPA19041",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Haverford, PA",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "450 Lancaster Avenue HaverfordPA19041",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-642-3020",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "1 (610) 642-3020",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://www.ultracamp.com/clientlogin.aspx?idCamp=1449&campCode=EXU",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration is open; registering before January 21, 2027 takes $25 off each session.",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Register before Jan 21, 2027 for $25 off each session!",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-20].date",
+          "old": null,
+          "new": "2027-01-20",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Register before Jan 21, 2027 for $25 off each session!",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-20].label",
+          "old": null,
+          "new": "Last day to register for $25 off each session",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Register before Jan 21, 2027 for $25 off each session!",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-20].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Register before Jan 21, 2027 for $25 off each session!",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Campers bring a bagged lunch and snacks; the camp is nut-free. Strategy games are only for rising 3rd to 5th graders. The school’s summer academy also runs sports camps, not listed here.",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "Bagged lunch and snacks (we are nut-free)",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Campers bring a bagged lunch and snacks; the camp is nut-free. Strategy games are only for rising 3rd to 5th graders. The school’s summer academy also runs sports camps, not listed here.",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "except Strategic Gaming and Problem Solving, which is only available to campers in rising grades 3-5.",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231352646",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio].label",
+          "old": null,
+          "new": "Haverford Summer Academy: Innovation Studio",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio].url",
+          "old": null,
+          "new": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.haverford.org/about-us/the-haverford-summer-academy].label",
+          "old": null,
+          "new": "Haverford Summer Academy",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.haverford.org/about-us/the-haverford-summer-academy].url",
+          "old": null,
+          "new": "https://www.haverford.org/about-us/the-haverford-summer-academy",
+          "source": "https://www.haverford.org/about-us/the-haverford-summer-academy/haverford-innovation-academy/innovation-academy-innovation-studio",
+          "quote": "",
+          "read": "2026-12-18",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}

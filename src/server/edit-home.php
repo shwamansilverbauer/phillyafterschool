@@ -46,7 +46,8 @@ $PAGES = array(
   'edit/queue/' => array('', 'What came in through the site for the runs to read, with Rush and notes.'),
   'edit/autopilot/' => array('', 'Every merge the autopilot made, with what it changed and Undo.'),
   'edit/' => array('', 'Turn on editing and change any sentence on the site, with notes and who can edit.'),
-  'edit/emails/' => array('', 'Every email the site sends, to edit like a page.'),
+  'edit/emails/' => array('', 'Every email the site sends, to edit like a page, and “Send it to me” to see one in your inbox.'),
+  'edit/sent/' => array('', 'How many of each email went out each day, by which sender, and what tomorrow morning’s email will say for a school.'),
   'edit/people/' => array($say('edit/people/'), 'Who is on the team and what each person can open and do. Add, change or remove anyone.'),
 );
 // Only the cards for pages this person can open, in the side menu's groups: a door that wouldn't open isn't drawn, and a

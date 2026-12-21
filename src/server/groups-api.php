@@ -605,13 +605,18 @@ function need_user(): array {
 /*MAILER*/
 // $kind: on an email to the site's own address, what kind of notice it is (the X-PAS-Kind header the mailbox script
 // files it by: signup, claim, needs-yes, manager-content, school-ask, summary). '' on every other email.
-function send_mail(string $to, string $subject, string $text, string $html, string $replyTo = '', string $kind = ''): bool {
+// $id: which email this is (step A2, "Emails out"): the id the build gives the email's name, which a sender writes as
+// the build's placeholder for it (phpCopy() in build.mjs), or "notice" for a note to the site's own address. Each send
+// is counted for the day in tally, "sent:<id>", or "failed:<id>" when the mail service or the host refuses it. A
+// number, never an address or a subject. The build stops on a call that doesn't pass one.
+function send_mail(string $to, string $subject, string $text, string $html, string $replyTo = '', string $kind = '', string $id = ''): bool {
   global $CFG;
   // A sentence taken out at /edit/emails/ leaves a gap in the plain-text version: close it.
   $text = preg_replace(array('/^[ \t]+/m', '/\n{3,}/'), array('', "\n\n"), $text);
   $kind = strcasecmp($to, (string) $CFG['from']) === 0 ? pas_mail_kind($kind) : '';
+  $count = preg_match('/^[a-z0-9-]{1,48}$/', $id) ? $id : 'other';
   $pm = pas_postmark($CFG['siteName'], $CFG['from'], $to, $subject, $text, $html, $replyTo, $kind);
-  if ($pm >= 0) return $pm === 1;
+  if ($pm >= 0) { bump(($pm === 1 ? 'sent:' : 'failed:') . $count); return $pm === 1; }
   $boundary = 'pas' . bin2hex(random_bytes(8));
   $headers = array(
     'From: ' . $CFG['siteName'] . ' <' . $CFG['from'] . '>',
@@ -629,6 +634,7 @@ function send_mail(string $to, string $subject, string $text, string $html, stri
   $ok = @mail($to, $subj, $body, implode("\r\n", $headers), '-f' . $CFG['from'])
     || @mail($to, $subj, $body, implode("\r\n", $headers));   // some hosts refuse a set sender; try without
   pas_mail_note('host', $ok ? 'ok' : 'failed');
+  bump(($ok ? 'sent:' : 'failed:') . $count);
   return (bool) $ok;
 }
 // Email wording that can be edited at /edit/emails/: the build fills each __T("…") in from data/copy.json. {words}
@@ -1262,7 +1268,7 @@ function send_invite(array $u, array $g, string $gname, string $to): bool {
       paras(array(t(__T("{from} shared the after-school programs their child goes to each day."), $v)), 'margin:0 0 10px')
       . '<p style="margin:0">' . htmlspecialchars(t(__T("Sign in with this email address ({email})."), $v) . ' ' . $ifCode, ENT_QUOTES, 'UTF-8') . ' ' . $codeHtml . '</p>',
       t(__T("See the week"), $v), $url, $only);
-    return send_mail($to, t(__T("{name} shared “{group}” with you on {site}"), $v), $text, $html);
+    return send_mail($to, t(__T("{name} shared “{group}” with you on {site}"), $v), $text, $html, '', '', __EMAIL_ID__);
   }
   /*EMAIL An invitation to a group*/
   $what = t(__T("{from} invited you to the group “{group}” on {site}, to share your children’s after-school weeks with each other."), $v);
@@ -1274,7 +1280,7 @@ function send_invite(array $u, array $g, string $gname, string $to): bool {
     paras(array(t(__T("{from} invited you to a private group, to share your children’s after-school weeks with each other."), $v)), 'margin:0 0 10px')
     . '<p style="margin:0">' . htmlspecialchars(t(__T("Sign in with this email address ({email})."), $v) . ' ' . $ifCode, ENT_QUOTES, 'UTF-8') . ' ' . $codeHtml . '</p>',
     t(__T("Join the group"), $v), $url, $only);
-  return send_mail($to, t(__T("{name} invited you to “{group}” on {site}"), $v), $text, $html);
+  return send_mail($to, t(__T("{name} invited you to “{group}” on {site}"), $v), $text, $html, '', '', __EMAIL_ID__);
 }
 // Put one address on a group's list and email it. Returns 'sent', 'held' (on the list, email not sent), 'full' or 'self'.
 function invite_one(array $u, array $g, string $gid, string $e): string {
@@ -1367,7 +1373,7 @@ $url
 " . $only . "
 ";
   $html = email_html(t(__T("{name} wants to share everything with you"), $v), paras(array($what, t(__T("Sign in with this email address ({email}), then look under Plans & sharing."), $v))), t(__T("Open your account"), $v), $url, $only);
-  return send_mail($to, t(__T("{name} wants to share all plans with you on {site}"), $v), $text, $html);
+  return send_mail($to, t(__T("{name} wants to share all plans with you on {site}"), $v), $text, $html, '', '', __EMAIL_ID__);
 }
 function me_out(array $u): array {
   $claims = isset($u['id']) ? (int) val("SELECT COUNT(*) FROM claims WHERE user_id = ? AND status != 'declined'", array($u['id'])) : 0;
@@ -1622,6 +1628,31 @@ function push_note(array $items, array $feed): array {
   $url = isset($a['url']) ? (string) $a['url'] : (isset($feed['site']) ? $feed['site'] . '/' : '/');
   $url = str_replace(array('utm_source=klaviyo', 'utm_medium=email'), array('utm_source=push', 'utm_medium=notification'), $url);
   return array('title' => mb_substr($title, 0, 90, 'UTF-8'), 'body' => mb_substr(trim($body), 0, 300, 'UTF-8'), 'url' => $url, 'tag' => 'dates-' . $a['id']);
+}
+// What follows of these are due on each of the coming days, by push_due()'s rules, so it is the same answer the
+// morning's emails and notifications give: array(day => the feed's entries due that morning), days with nothing left
+// out. Nothing is stored and nothing is sent. One helper for "Tomorrow morning" on Emails out (/edit/sent/, step A2,
+// which pastes it in with push_due() and push_note()) and, from step B3, the account's "Upcoming notifications".
+function push_ahead(array $follows, array $mutedKeys, array $feed, string $from, int $days): array {
+  $out = array();
+  $d = DateTime::createFromFormat('!Y-m-d', $from, new DateTimeZone('UTC'));
+  if (!$d || !$follows) return $out;
+  for ($i = 0; $i < max(0, min($days, 60)); $i++) {
+    $day = $d->format('Y-m-d');
+    $due = push_due($follows, $mutedKeys, $feed, $day);
+    if ($due) $out[$day] = $due;
+    $d->modify('+1 day');
+  }
+  return $out;
+}
+// The morning's date emails, as the job that tells Klaviyo counted them (step A2): "people" emailed today and the
+// "dates" those emails carried, two whole numbers. Kept in tally as alerts_people and alerts_dates for the day, the
+// latest answer replacing the one before, since each run of the job counts the whole day again. Nothing about who.
+function alerts_tally(array $e, string $day): void {
+  if (!isset($e['people'], $e['dates']) || !is_int($e['people']) || !is_int($e['dates'])) return;
+  foreach (array('alerts_people' => $e['people'], 'alerts_dates' => $e['dates']) as $k => $n) {
+    try { q('INSERT INTO tally (k, day, n) VALUES (?, ?, ?) ON CONFLICT(k, day) DO UPDATE SET n = excluded.n', array($k, $day, max(0, min($n, 1000000)))); } catch (Exception $x) { /* counting never gets in the way */ }
+  }
 }
 // The morning's notifications: every account with a device, whatever it is due today and hasn't been told. Safe to
 // ask for more than once: each date is told to each account one time, and nothing goes out outside the morning.
@@ -2396,7 +2427,7 @@ function readback_mail(int $eid): bool {
   $lines = array_values(array_filter($lines, function ($s) { return $s !== ''; }));
   $text = ($head !== '' ? $head . "\n\n" : '') . implode("\n\n", $lines) . "\n\n" . $yes . ': ' . $base . 'yes' . "\n\n" . $no . ': ' . $base . 'no' . ($foot !== '' ? "\n\n" . $foot : '');
   $html = email_html($head, paras($lines), $yes, $base . 'yes', $foot, '<br><br><a href="' . htmlspecialchars($base . 'no', ENT_QUOTES, 'UTF-8') . '" style="color:#0B2140;font-weight:bold">' . htmlspecialchars($no, ENT_QUOTES, 'UTF-8') . '</a>');
-  if (!send_mail((string) $r['email'], $subject, $text, $html)) return false;
+  if (!send_mail((string) $r['email'], $subject, $text, $html, '', '', __EMAIL_ID__)) return false;
   q('UPDATE edit_readings SET mailed = ? WHERE edit_id = ?', array(now(), $eid));
   bump('readback_mail');
   return true;
@@ -2486,7 +2517,7 @@ function school_ask_on(int $uid, string $id): array {
 function tell_owner(string $subject, string $text, string $where = 'claims', string $kind = 'claim'): void {
   global $CFG;
   if (empty($CFG['from'])) return;
-  send_mail($CFG['from'], '[' . $CFG['siteName'] . '] ' . $subject, $text, email_html($subject, '<p style="margin:0;white-space:pre-line">' . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . '</p>', $where === 'stats' ? 'See the numbers' : 'Open the review page', $CFG['siteUrl'] . ($where === 'stats' ? '/edit/stats/' : ($where === 'updates' ? '/edit/updates/' : '/edit/claims/')), 'You get this because you run ' . $CFG['siteName'] . '.'), '', $kind);
+  send_mail($CFG['from'], '[' . $CFG['siteName'] . '] ' . $subject, $text, email_html($subject, '<p style="margin:0;white-space:pre-line">' . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . '</p>', $where === 'stats' ? 'See the numbers' : 'Open the review page', $CFG['siteUrl'] . ($where === 'stats' ? '/edit/stats/' : ($where === 'updates' ? '/edit/updates/' : '/edit/claims/')), 'You get this because you run ' . $CFG['siteName'] . '.'), '', $kind, 'notice');
 }
 
 // ---------- asks: a family asks a listing for something (Phase 14, Part 1) ----------
@@ -2644,7 +2675,7 @@ function requests_tell(array $r, string $what): bool {
   $url = listing_url($key);
   $text = ($hi !== '' ? $hi . "\n\n" : '') . $line . "\n\n" . $more . "\n\n" . $button . ': ' . $url . "\n\n" . $why . ' ' . $CFG['siteUrl'] . '/profile/#asked';
   $html = email_html($subject, paras(array($hi, $line, $more)), $button, $url, $why, ' <a href="' . htmlspecialchars($CFG['siteUrl'] . '/profile/#asked', ENT_QUOTES, 'UTF-8') . '" style="color:#4D607A">' . htmlspecialchars(t(__T("Your asks"), $v), ENT_QUOTES, 'UTF-8') . '</a>');
-  $sent = send_mail((string) $to['email'], $subject, $text, $html);
+  $sent = send_mail((string) $to['email'], $subject, $text, $html, '', '', __EMAIL_ID__);
   push_to_user((int) $to['id'], array('title' => mb_substr($subject, 0, 90, 'UTF-8'), 'body' => mb_substr($line, 0, 300, 'UTF-8'), 'url' => $url . '?utm_source=push&utm_medium=notification', 'tag' => 'ask-' . (int) $r['id']), 7 * 86400);
   return $sent;
 }
@@ -2907,7 +2938,7 @@ function closures_mail_parent(array $u, array $ev, string $school, string $sname
   $why = t(__T("You get this because you asked {site} to tell you when {school} closes, opens late or dismisses early. To stop, untick it on your account page."), $v);
   $text = implode("\n\n", array_filter($lines)) . "\n\n" . $button . ': ' . $url . "\n\n" . $ev['link'] . "\n\n" . $why . ' ' . $CFG['siteUrl'] . '/account/#emails';
   $html = paras($lines) . '<p style="margin:12px 0 0"><a href="' . htmlspecialchars($ev['link'], ENT_QUOTES, 'UTF-8') . '" style="color:#0B2140">' . htmlspecialchars($ev['link'], ENT_QUOTES, 'UTF-8') . '</a></p>';
-  return send_mail((string) $u['email'], $subject, $text, email_html(t(__T("{what} {day}"), $v), $html, $button, $url, $why, ' <a href="' . htmlspecialchars($CFG['siteUrl'] . '/account/#emails', ENT_QUOTES, 'UTF-8') . '" style="color:#4D607A">' . htmlspecialchars(t(__T("Your account page"), $v), ENT_QUOTES, 'UTF-8') . '</a>'));
+  return send_mail((string) $u['email'], $subject, $text, email_html(t(__T("{what} {day}"), $v), $html, $button, $url, $why, ' <a href="' . htmlspecialchars($CFG['siteUrl'] . '/account/#emails', ENT_QUOTES, 'UTF-8') . '" style="color:#4D607A">' . htmlspecialchars(t(__T("Your account page"), $v), ENT_QUOTES, 'UTF-8') . '</a>'), '', '', __EMAIL_ID__);
 }
 // The roll call: one email to a manager, with three signed links for each program they hold that serves an affected school.
 /*EMAIL School closings: the roll call to the people who run a program*/
@@ -2933,7 +2964,7 @@ function closures_mail_roll(int $uid, array $h, array $ev, array $keys, int $exp
   }
   $more = t(__T("Check the District’s own page for the latest: {link}"), $v + array('link' => $ev['link']));
   $plain .= "\n\n" . $more; $html .= paras(array($more), 'margin:18px 0 0');
-  return mgr_send($uid, (string) $h['email'], $subject, $plain, $html, t(__T("Set your usual answer"), $v), $CFG['siteUrl'] . '/managers/');
+  return mgr_send($uid, (string) $h['email'], $subject, $plain, $html, t(__T("Set your usual answer"), $v), $CFG['siteUrl'] . '/managers/', __EMAIL_ID__);
 }
 // The correction, to everyone an event that was taken back reached.
 /*EMAIL School closings: the correction when an alert is taken back*/
@@ -2944,7 +2975,7 @@ function closures_mail_fix(array $u, array $ev, int $at, string $today): bool {
   $lines = array(t(__T("At {time} we sent you an alert about {day}. It was a mistake, and we’ve taken it back."), $v),
     t(__T("Go by what the District and your school say. Their pages have the latest."), $v), t(__T("Sorry for the scare."), $v));
   $why = t(__T("You get this because {site} sent you an alert it shouldn’t have."), $v);
-  return send_mail((string) $u['email'], $subject, implode("\n\n", $lines) . "\n\n" . $ev['link'] . "\n\n" . $why, email_html($subject, paras($lines), t(__T("The District’s page"), $v), $ev['link'], $why));
+  return send_mail((string) $u['email'], $subject, implode("\n\n", $lines) . "\n\n" . $ev['link'] . "\n\n" . $why, email_html($subject, paras($lines), t(__T("The District’s page"), $v), $ev['link'], $why), '', '', __EMAIL_ID__);
 }
 // What the public pages read: the events today and ahead, each program's answer to them, and the standing answers
 // managers set. Nothing about who.
@@ -2982,7 +3013,8 @@ function mgr_holders(): array {
   }
   return $out;
 }
-function mgr_send(int $uid, string $to, string $subject, string $text, string $html, string $button, string $url): bool {
+// $eid: which email it is (step A2), the id the caller passes for its own email, so each is counted under its name.
+function mgr_send(int $uid, string $to, string $subject, string $text, string $html, string $button, string $url, string $eid): bool {
   global $CFG;
   $stop = $CFG['siteUrl'] . '/alerts/stop/#c=' . stop_code($uid) . '&k=m:listing';
   $v = array('site' => $CFG['siteName']);
@@ -2991,7 +3023,7 @@ function mgr_send(int $uid, string $to, string $subject, string $text, string $h
   $howStop = t(__T("To stop the emails about your listing:"), $v);
   $stopLink = t(__T("Stop the emails about your listing"), $v);
   $text .= "\n\n" . $button . ': ' . $url . "\n\n" . $why . ' ' . $howStop . ' ' . $stop;
-  return send_mail($to, $subject, $text, email_html($subject, $html, $button, $url, $why, ' <a href="' . htmlspecialchars($stop, ENT_QUOTES, 'UTF-8') . '" style="color:#4D607A">' . htmlspecialchars($stopLink, ENT_QUOTES, 'UTF-8') . '</a>'));
+  return send_mail($to, $subject, $text, email_html($subject, $html, $button, $url, $why, ' <a href="' . htmlspecialchars($stop, ENT_QUOTES, 'UTF-8') . '" style="color:#4D607A">' . htmlspecialchars($stopLink, ENT_QUOTES, 'UTF-8') . '</a>'), '', '', $eid);
 }
 // The one thing a manager is nudged to do, most useful first.
 /*EMAIL Your listing this month (to the people who run a listing)*/
@@ -3060,7 +3092,7 @@ function mgr_run(string $today, array $opts = array()): array {
     $line = $many ? t(__T("{n} new reviews of {listing} were published on {site}."), $v) : t(__T("A new review of {listing} was published on {site}."), $v);
     $subject = $many ? t(__T("New reviews of {listing}"), $v) : t(__T("A new review of {listing}"), $v);
     $button = $many ? t(__T("Read the reviews"), $v) : t(__T("Read the review"), $v);
-    if (mgr_send($uid, $p['email'], $subject, $line, paras(array($line)), $button, listing_url($k) . '#reviews')) { $sent['review']++; bump('mgr_review'); }
+    if (mgr_send($uid, $p['email'], $subject, $line, paras(array($line)), $button, listing_url($k) . '#reviews', __EMAIL_ID__)) { $sent['review']++; bump('mgr_review'); }
   }
 
   // 2. The month's numbers, the first morning of a new month.
@@ -3090,7 +3122,7 @@ function mgr_run(string $today, array $opts = array()): array {
         $html .= '<p style="margin:14px 0 0;font-size:14px;color:#4D607A">' . $e($want) . ' <a href="' . $e($GLOBALS['CFG']['siteUrl'] . '/premium/') . '" style="color:#1763B8">' . $e($prem) . '</a> ' . $e($adds) . '</p>';
       }
       $subject = count($keys) === 1 ? t(__T("Your listing this month: {listing}"), $v) : t(__T("Your listings this month: {listing} and {more} more"), $v);
-      if (mgr_send($uid, $p['email'], $subject, $text, $html, $pr[1], $pr[2])) { $sent['month']++; bump('mgr_month'); }
+      if (mgr_send($uid, $p['email'], $subject, $text, $html, $pr[1], $pr[2], __EMAIL_ID__)) { $sent['month']++; bump('mgr_month'); }
     }
   }
 
@@ -3109,7 +3141,7 @@ function mgr_run(string $today, array $opts = array()): array {
       if (!$lines) continue;
       $v = array('site' => $GLOBALS['CFG']['siteName'], 'listing' => listing_plain($first));
       $more = t(__T("They hear about its sign-up dates by email or as a notification on their phone, so it’s worth keeping the dates on your listing current."), $v);
-      if (mgr_send($uid, $p['email'], t(__T("New followers for {listing}"), $v), implode("\n", $lines) . "\n\n" . $more, paras($lines, 'margin:0 0 12px') . paras(array($more)), t(__T("Open your listing’s tools"), $v), $GLOBALS['CFG']['siteUrl'] . '/managers/')) { $sent['follow']++; bump('mgr_follow'); }
+      if (mgr_send($uid, $p['email'], t(__T("New followers for {listing}"), $v), implode("\n", $lines) . "\n\n" . $more, paras($lines, 'margin:0 0 12px') . paras(array($more)), t(__T("Open your listing’s tools"), $v), $GLOBALS['CFG']['siteUrl'] . '/managers/', __EMAIL_ID__)) { $sent['follow']++; bump('mgr_follow'); }
     }
   }
 
@@ -3137,7 +3169,7 @@ function mgr_run(string $today, array $opts = array()): array {
       $line = ($hi !== '' ? $hi . "\n\n" : '') . $about . "\n\n" . $q;
       $more = t(__T("Reply to this email, or open your listing’s tools and propose a change, and the listing is updated once it has been checked. Nothing on it changes until you answer."), $v);
       $html = paras(array($hi, str_replace($e($name), '<b>' . $e($name) . '</b>', $e($about))), 'margin:0 0 12px') . '<p style="margin:0 0 12px;padding:12px 14px;background:#FFF6CC;border-radius:10px">' . $e($q) . '</p>' . paras(array($more));
-      if (mgr_send($uid, $p['email'], t(__T("A question about {listing}"), $v), $line . "\n\n" . $more, $html, t(__T("Open your listing’s tools"), $v), $GLOBALS['CFG']['siteUrl'] . '/managers/')) { $sent['ask']++; bump('mgr_ask'); $askedNow[$aid] = $today; }
+      if (mgr_send($uid, $p['email'], t(__T("A question about {listing}"), $v), $line . "\n\n" . $more, $html, t(__T("Open your listing’s tools"), $v), $GLOBALS['CFG']['siteUrl'] . '/managers/', __EMAIL_ID__)) { $sent['ask']++; bump('mgr_ask'); $askedNow[$aid] = $today; }
     }
   }
   if ($askedNow) meta_set('mgr_asked', json_encode((object) ($asked + $askedNow)));
@@ -3159,7 +3191,7 @@ function mgr_run(string $today, array $opts = array()): array {
         $line = t(__T("{families} on {site} have asked whether {listing} picks up from {school}."), $v);
         $how = t(__T("Your listing’s Overview shows the count for each school, with three answers: “We pick up there now”, “We’re looking into it” and “Not this year”. Families are told what you say, and you never see who asked."), $v);
         $html = paras(array($hi, $line, $how));
-        if (mgr_send($uid, $p['email'], t(__T("{families} asked about pickup from {school}"), $v), ($hi !== '' ? $hi . "\n\n" : '') . $line . "\n\n" . $how, $html, t(__T("Answer them"), $v), $GLOBALS['CFG']['siteUrl'] . '/managers/')) { $sent['request']++; bump('mgr_request'); $reqNow[$rid] = $today; }
+        if (mgr_send($uid, $p['email'], t(__T("{families} asked about pickup from {school}"), $v), ($hi !== '' ? $hi . "\n\n" : '') . $line . "\n\n" . $how, $html, t(__T("Answer them"), $v), $GLOBALS['CFG']['siteUrl'] . '/managers/', __EMAIL_ID__)) { $sent['request']++; bump('mgr_request'); $reqNow[$rid] = $today; }
       }
     }
     if ($reqNow) meta_set('mgr_req', json_encode((object) ($reqTold + $reqNow)));
@@ -3430,10 +3462,10 @@ function queue_tell(): array {
 // typed (sent back to them alone) shape it.
 function queue_reply(array $x): bool {
   global $CFG;
-  list($subject, $head, $lines, $button, $url, $why) = queue_reply_parts($x);
+  list($subject, $head, $lines, $button, $url, $why, $eid) = queue_reply_parts($x);
   $subject = $subject !== '' ? $subject : (string) $CFG['siteName'];
   $text = ($head !== '' ? $head . "\n\n" : '') . implode("\n\n", $lines) . ($button !== '' ? "\n\n" . $button . ': ' . $url : '') . ($why !== '' ? "\n\n" . $why : '');
-  $ok = send_mail((string) $x['email'], $subject, $text, email_html($head, paras($lines), $button, $url, $why));
+  $ok = send_mail((string) $x['email'], $subject, $text, email_html($head, paras($lines), $button, $url, $why), '', '', $eid);
   if ($ok) answer_copy($x, $subject, $text);
   return $ok;
 }
@@ -3457,7 +3489,7 @@ function answer_copy(array $x, string $subject, string $text): void {
   $button = 'Open the queue'; $url = $CFG['siteUrl'] . '/edit/queue/';
   $body = implode("\n\n", array_filter(array($head, $what, '—————', $text, $button . ': ' . $url, $foot), function ($s) { return $s !== ''; }));
   $html = email_html($head, paras(array($what)) . '<div style="margin:16px 0 0;padding:14px 16px;border-left:3px solid #96C9FF;background:#F4F8FD;white-space:pre-line">' . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . '</div>', $button, $url, $foot);
-  send_mail((string) $CFG['from'], '[' . $CFG['siteName'] . '] ' . ($subj !== '' ? $subj : $subject), $body, $html, '', 'answer');
+  send_mail((string) $CFG['from'], '[' . $CFG['siteName'] . '] ' . ($subj !== '' ? $subj : $subject), $body, $html, '', 'answer', __EMAIL_ID__);
 }
 // The facts a "not-on-site" answer names, in the site's own words and QUEUE_MISSING's order: "a", "a and b",
 // "a, b and c". '' when none was given (the answer then says only that a listing needs more than the site shows).
@@ -3483,12 +3515,13 @@ function queue_reply_parts(array $x): array {
   $listingUrl = preg_match('/^[pc]:[a-z0-9-]{1,80}$/', $key) ? listing_url($key) : $CFG['siteUrl'] . '/';
   if ($x['kind'] === 'review') {   // a review on the site (Phase 6): the only answer a reviewer gets
     /*EMAIL Thanks for your review: it’s on the site*/
+    $eid = __EMAIL_ID__;
     $subject = t(__T("Your review of {what} is on {site}"), $v);
     $head = t(__T("Thanks for your review"), $v);
     $lines = array(t(__T("Your review of {what} is on {site} now!"), $v),
       t(__T("If you want it changed or taken down, reply to this email."), $v));
     $button = t(__T("See your review"), $v);
-    return array($subject, $head, array_values(array_filter($lines, function ($s) { return $s !== ''; })), $button, preg_replace('/#.*$/', '', $listingUrl) . '#reviews', $why);
+    return array($subject, $head, array_values(array_filter($lines, function ($s) { return $s !== ''; })), $button, preg_replace('/#.*$/', '', $listingUrl) . '#reviews', $why, $eid);
   }
   if ($x['kind'] === 'event') {   // an event its manager posted (step B1): on the site, or not posted, with the rule's sentence
     $v['event'] = queue_one((string) $x['what'], 80); $built = event_built((string) $x['id']);
@@ -3496,6 +3529,7 @@ function queue_reply_parts(array $x): array {
     $v['when'] = $ee ? ev_when(ev_entry($ee)) : '';
     if ($x['outcome'] === 'published') {
       /*EMAIL Your event is live (to a program manager)*/
+      $eid = __EMAIL_ID__;
       $subject = t(__T("Your event is live on {site}: {event}"), $v);
       $head = t(__T("Your event is live"), $v);
       $lines = array(t(__T("{event} ({when}) is on {site} now, on a page of its own and on your listing."), $v),
@@ -3506,6 +3540,7 @@ function queue_reply_parts(array $x): array {
     } else {
       $v['why'] = event_rule_words((string) $x['reason']);
       /*EMAIL We couldn’t post this event yet (to a program manager)*/
+      $eid = __EMAIL_ID__;
       $subject = t(__T("We couldn’t post this one yet: {event}"), $v);
       $head = t(__T("We couldn’t post this one yet"), $v);
       $lines = array(t(__T("Thanks so much for sending {event}! It isn’t on {site} yet. {why}"), $v),
@@ -3513,7 +3548,7 @@ function queue_reply_parts(array $x): array {
         t(__T("Change it on the Events tab in your listing tools and send it again, and we’ll take another look. If you think we got this wrong, just reply to this email or write to {contact}."), $v));
       $button = t(__T("Open your listing tools"), $v); $url = $CFG['siteUrl'] . '/managers/';
     }
-    return array($subject, $head, array_values(array_filter($lines, function ($s) { return $s !== ''; })), $button, $url, $why);
+    return array($subject, $head, array_values(array_filter($lines, function ($s) { return $s !== ''; })), $button, $url, $why, $eid);
   }
   // "Send it again" opens the form the way the site's own buttons do: on the listing for an update, as a camp for a camp.
   $again = $x['kind'] === 'proposal' ? $CFG['siteUrl'] . '/managers/' : $CFG['siteUrl'] . '/suggest/' . ($x['kind'] === 'update' && $known ? '?kind=correction&fix=' . rawurlencode($key) : ($x['kind'] === 'camp' ? '?kind=camp' : ''));
@@ -3522,6 +3557,7 @@ function queue_reply_parts(array $x): array {
   // An edit from the listing tools, a reading the manager confirmed or the owner applied (step M1): the program's own word.
   if ($out === 'published' && in_array((string) ($x['run'] ?? ''), array('listing-tools', 'read-back', 'applied'), true)) {
     /*EMAIL Your update is live (to a program manager who set its listing’s days, hours or price itself)*/
+    $eid = __EMAIL_ID__;
     $subject = t(__T("Your update is live on {site}: {what}"), $v);
     $head = t(__T("Your update is live"), $v);
     $lines[] = t(__T("The changes that you made for {what} are posted on {site} now, marked as coming from the program manager."), $v);
@@ -3529,6 +3565,7 @@ function queue_reply_parts(array $x): array {
     $button = t(__T("See the listing"), $v); $url = $listingUrl;
   } elseif ($out === 'published') {
     /*EMAIL Your suggestion is now on the site (to whoever sent a suggestion or a proposed change)*/
+    $eid = __EMAIL_ID__;
     $subject = t(__T("Your suggestion was approved and is now on {site}: {what}"), $v);
     $head = t(__T("Your suggestion is now on the site"), $v);
     $lines[] = t(__T("Thanks for sending {what}. Our automated system checked it against the program’s website, and we were able to verify the information. It’s now on {site}."), $v);
@@ -3545,12 +3582,14 @@ function queue_reply_parts(array $x): array {
     $button = t(__T("See the listing"), $v); $url = $listingUrl;
   } elseif ($out === 'duplicate') {
     /*EMAIL It’s already listed (to whoever sent a suggestion or a proposed change)*/
+    $eid = __EMAIL_ID__;
     $subject = t(__T("Already on {site}: {what}"), $v);
     $head = t(__T("It’s already listed"), $v);
     $lines[] = t(__T("Thanks for sending {what}. It’s already on {site}, as the program’s own website has it."), $v);
     $button = t(__T("See the listing"), $v); $url = $listingUrl;
   } elseif ($out === 'needs-info') {
     /*EMAIL We couldn’t verify your suggestion yet (to whoever sent a suggestion or a proposed change)*/
+    $eid = __EMAIL_ID__;
     $subject = t(__T("We couldn’t verify your suggestion to {site}: {what}"), $v);
     $head = t(__T("We couldn’t verify your suggestion yet"), $v);
     $lines[] = $what !== '' ? t(__T("Thanks so much for sending {what}!"), $v) : t(__T("Thanks so much for writing to us!"), $v);
@@ -3574,6 +3613,7 @@ function queue_reply_parts(array $x): array {
     $button = t(__T("Send it again"), $v); $url = $again;
   } else {
     /*EMAIL We weren’t able to add this suggestion automatically (to whoever sent a suggestion or a proposed change)*/
+    $eid = __EMAIL_ID__;
     $subject = t(__T("About what you sent to {site}: {what}"), $v);
     $head = t(__T("We weren’t able to add this suggestion automatically"), $v);
     $lines[] = $what !== '' ? t(__T("Thanks so much for sending {what}!"), $v) : t(__T("Thanks so much for writing to us!"), $v);
@@ -3585,7 +3625,7 @@ function queue_reply_parts(array $x): array {
     $lines[] = t(__T("Please reach out to {contact} if you’d like the program to be added, or just reply to this email, and we’ll take another look."), $v);
   }
   $lines = array_values(array_filter($lines, function ($s) { return $s !== ''; }));
-  return array($subject, $head, $lines, $button, $url, $why);
+  return array($subject, $head, $lines, $button, $url, $why, $eid);
 }
 // ---------- the mailbox (scaling plan, Phase 5) ----------
 // The mailbox script (mail/Code.gs) runs inside the contact@ Google account every ten minutes. It files the site's own
@@ -3788,11 +3828,16 @@ function mail_beat(array $beat): void {
   $o = isset($beat['outreach']) && is_array($beat['outreach']) ? $beat['outreach'] : array();
   foreach (array('on', 'paused') as $k) $info['outreach'][$k] = !empty($o[$k]);
   foreach (array('cap', 'today') as $k) $info['outreach'][$k] = isset($o[$k]) && is_int($o[$k]) ? max(0, min($o[$k], 100000)) : 0;
-  $days = array();
+  // The days the script reports (its last 14) laid over the ones kept before, so Emails out (/edit/sent/, step A2) has
+  // the last 60 days.
+  $was = json_decode(meta_get('mail_info'), true);
+  $days = is_array($was) && isset($was['outreach']['days']) && is_array($was['outreach']['days']) ? $was['outreach']['days'] : array();
   if (isset($o['days']) && is_array($o['days'])) foreach ($o['days'] as $d => $c) if (is_string($d) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) && is_array($c)) {
     $days[$d] = array(); foreach (array('sent', 'bounced', 'optout', 'replied') as $k) $days[$d][$k] = isset($c[$k]) && is_int($c[$k]) ? max(0, min($c[$k], 100000)) : 0;
   }
-  ksort($days); $info['outreach']['days'] = array_slice($days, -14, 14, true);
+  $cut = gmdate('Y-m-d', now() - 60 * 86400);
+  foreach (array_keys($days) as $d) if (!is_string($d) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) || $d < $cut || !is_array($days[$d])) unset($days[$d]);
+  ksort($days); $info['outreach']['days'] = array_slice($days, -61, 61, true);
   meta_set('mail_info', (string) json_encode($info));
 }
 // For the health answer: whether the mailbox is set up here, when the script last checked in, and what it reported.
@@ -4430,6 +4475,7 @@ function stripe_tell(string $what, string $key, array $more = array()): void {
     $foot = t(__T("You get this because you manage a listing on {site}."), $v);
     if ($what === 'on') {
       /*EMAIL Premium is on, after a payment through Stripe (to the people who run the listing)*/
+      $eid = __EMAIL_ID__;
       $subject = t(__T("{listing} is a premium listing now"), $v);
       $lines = array($hi, t(__T("Your payment came through, and {listing} is a premium listing now."), $v),
         t(__T("Add photos, your logo, your own words and an offer line from your listing’s tools. A person looks at each one before it shows."), $v),
@@ -4441,13 +4487,14 @@ function stripe_tell(string $what, string $key, array $more = array()): void {
       $button = t(__T("Open your listing’s tools"), $v); $url = $tools;
     } else {
       /*EMAIL A premium payment didn’t go through (to the people who run the listing)*/
+      $eid = __EMAIL_ID__;
       $subject = t(__T("Your payment for {listing} didn’t go through"), $v);
       $lines = array($hi, t(__T("Stripe couldn’t take the latest payment for {listing}’s premium listing."), $v),
         t(__T("Premium stays on until {until}. Update your card before then and it carries on as before; Stripe tries the payment again by itself."), $v));
       $button = premium_billing() !== '' ? t(__T("Update your card"), $v) : t(__T("Open your listing’s tools"), $v); $url = premium_billing() !== '' ? premium_billing() : $tools;
     }
     $lines = array_values(array_filter($lines, function ($x) { return $x !== ''; }));
-    send_mail((string) $p['email'], $subject, implode("\n\n", $lines) . "\n\n" . $button . ': ' . $url . "\n\n" . $foot, email_html($subject, paras($lines), $button, $url, $foot));
+    send_mail((string) $p['email'], $subject, implode("\n\n", $lines) . "\n\n" . $button . ': ' . $url . "\n\n" . $foot, email_html($subject, paras($lines), $button, $url, $foot), '', '', $eid);
   }
 }
 // What a Stripe event does. Gives array(state, why, the event's facts to keep).
@@ -4916,7 +4963,7 @@ function owner_summary(string $today, string $clock, bool $force = false): array
     $text .= "\n"; $html .= '</ul>';
   }
   $text .= $button . ': ' . $site . '/edit/needs/' . "\n\n" . $why;
-  $sent = send_mail((string) $CFG['from'], $subject !== '' ? $subject : (string) $CFG['siteName'], $text, email_html($head, $html, $button, $site . '/edit/needs/', $why), '', 'summary');
+  $sent = send_mail((string) $CFG['from'], $subject !== '' ? $subject : (string) $CFG['siteName'], $text, email_html($head, $html, $button, $site . '/edit/needs/', $why), '', 'summary', __EMAIL_ID__);
   $pushed = owner_push($CFG['siteName'] . ': ' . ($waiting ? sum_plural($waiting, 'thing') . ' waiting' : 'nothing waiting'), 'Yesterday: ' . sum_plural($published, 'pull request') . ' published, ' . sum_plural($all, 'new account') . '. Tap for the Needs-you page.', $site . '/edit/needs/', 'summary');
   return array('state' => $sent ? 'sent' : 'failed', 'waiting' => $waiting, 'published' => $published, 'pushed' => $pushed, 'sync' => $sync['state']);
 }
@@ -5127,7 +5174,7 @@ switch ($method . ' ' . $action) {
     $once = t(__T("Both work once and stop working after {minutes} minutes. If you didn’t ask for this, ignore it: nobody can sign in without this email."), $v);
     $text = $heading . "\n\n" . $open . "\n$url\n\n" . $orCode . "\n\n" . $once . "\n";
     $html = email_html($heading, paras(array($tap), 'margin:0 0 6px'), t(__T("Sign in"), $v), $url, trim(($orCode === '' ? '' : rtrim($orCode, '.') . '. ') . $once));
-    if (!send_mail($email, t(__T("Your sign-in link for {site}"), $v), $text, $html)) fail('mail', 'The sign-in email could not be sent. Please try again in a minute.', 502);
+    if (!send_mail($email, t(__T("Your sign-in link for {site}"), $v), $text, $html, '', '', __EMAIL_ID__)) fail('mail', 'The sign-in email could not be sent. Please try again in a minute.', 502);
     out(array('ok' => true, 'req' => $req, 'minutes' => LINK_MINUTES));
   }
 
@@ -5189,7 +5236,7 @@ switch ($method . ' ' . $action) {
     $once = t(__T("It works once and stops working after {minutes} minutes. If it wasn’t you, ignore this: nothing changes without the code."), $v);
     $text = $heading . "\n\n" . $asked . " $shown\n\n" . $once . "\n";
     $html = email_html(t(__T("Use this address for your account"), $v), paras(array($asked), 'margin:0 0 10px') . '<p style="margin:0;font-size:28px;font-weight:bold;letter-spacing:2px">' . $shown . '</p>', '', '', $once);
-    if (!send_mail($email, t(__T("Your code to change your {site} email address"), $v), $text, $html)) fail('mail', 'The email could not be sent. Please try again in a minute.', 502);
+    if (!send_mail($email, t(__T("Your code to change your {site} email address"), $v), $text, $html, '', '', __EMAIL_ID__)) fail('mail', 'The email could not be sent. Please try again in a minute.', 502);
     out(array('ok' => true, 'req' => $req, 'minutes' => LINK_MINUTES));
   }
 
@@ -5222,7 +5269,7 @@ switch ($method . ' ' . $action) {
     $ifNot = t(__T("If you didn’t, write to {contact} straight away."), $v);
     $text = $changed . "\n\n" . $now . "\n\n" . $ifNot . "\n";
     $html = email_html(t(__T("Your account’s email address was changed"), $v), paras(array($now), 'margin:0 0 6px'), '', '', $ifNot);
-    send_mail($old, t(__T("Your {site} email address was changed"), $v), $text, $html);   // a courtesy: the change stands whether or not this arrives
+    send_mail($old, t(__T("Your {site} email address was changed"), $v), $text, $html, '', '', __EMAIL_ID__);   // a courtesy: the change stands whether or not this arrives
     $fresh = row('SELECT id, email, name, first, last, listed, school, grades, ages, origin, hood, phone, phone_ok FROM users WHERE id = ?', array($u['id']));
     $fresh['id'] = (int) $fresh['id'];
     out(array('ok' => true, 'old' => $old, 'user' => me_out($fresh)));
@@ -5741,6 +5788,10 @@ switch ($method . ' ' . $action) {
     $today = $test && preg_match('/^\d{4}-\d{2}-\d{2}$/', str($in, 'today', 10)) ? str($in, 'today', 10) : today_ny();
     $clock = (new DateTime('now', new DateTimeZone('America/New_York')))->format('H:i');
     $open = ($clock >= PUSH_WINDOW[0] && $clock < PUSH_WINDOW[1]) || ($test && !empty($in['any']));
+    // The morning's date emails (step A2, "Emails out"): the job that tells Klaviyo (scripts/send-alerts.mjs) hands
+    // over the day's totals, how many people were emailed and how many dates those emails carried. Numbers only. It
+    // asks a few times a morning, each time with the whole day's totals, so the last answer stands for the day.
+    if (!$dry && $open) alerts_tally(isset($in['emails']) && is_array($in['emails']) ? $in['emails'] : array(), $today);
     // New-account notes for the owner don't wait for the morning: every run sends those due (each account once), so
     // they arrive an hour or so after the account, not all together the next morning the job happens to run in.
     $told = 0;
@@ -6008,7 +6059,7 @@ switch ($method . ' ' . $action) {
 " . $not . "
 ";
     $html = email_html($heading, paras(array($asked, $give), 'margin:0 0 10px') . '<p style="margin:0;font-size:28px;font-weight:bold;letter-spacing:2px">' . $shown . '</p>', '', '', $not);
-    if (!send_mail($to, t(__T("Someone asked to manage {name} on {site}"), $v), $text, $html)) fail('mail', 'The code could not be sent. Please try again in a minute.', 502);
+    if (!send_mail($to, t(__T("Someone asked to manage {name} on {site}"), $v), $text, $html, '', '', __EMAIL_ID__)) fail('mail', 'The code could not be sent. Please try again in a minute.', 502);
     out(array('ok' => true, 'req' => $req, 'to' => mask_email($to), 'claims' => my_claims($u['id'])));
   }
 
@@ -6135,7 +6186,7 @@ switch ($method . ' ' . $action) {
     $body = $asked . "\n\n" . $text . "\n\n" . $reply . "\n\n" . $came;
     $html = email_html(t(__T("A question about {listing}"), $v), '<p style="margin:0 0 10px">' . $askedHtml . '</p><p style="margin:0;white-space:pre-line;border-left:4px solid #F3C613;padding-left:12px">' . $e($text) . '</p>' . paras(array($reply), 'margin:14px 0 0'), '', '', $came);
     $sent = 0;
-    foreach ($to as $addr) if (send_mail($addr, t(__T("A question about {listing} from a parent"), $v), $body, $html, $email)) $sent++;
+    foreach ($to as $addr) if (send_mail($addr, t(__T("A question about {listing} from a parent"), $v), $body, $html, $email, '', __EMAIL_ID__)) $sent++;
     if (!$sent) fail('mail', 'Your question could not be sent. Please try again in a minute.', 502);
     if (!holds($u, $key)) q('INSERT INTO hits (listing, k, day, n) VALUES (?, ?, ?, 1) ON CONFLICT(listing, k, day) DO UPDATE SET n = n + 1', array($key, 'ask', today_ny()));
     bump('ask');
@@ -7030,7 +7081,7 @@ switch ($method . ' ' . $action) {
       $v = array('site' => $CFG['siteName'], 'name' => $u['name'] . ($viewer ? ' ' . t(__T("(viewing only)")) : ''), 'group' => $g['name'], 'email' => $u['email']);
       if ($owner) send_mail($owner['email'], t(__T("{name} joined {group}"), $v),
         t(__T("{name} joined your group “{group}” on {site}, from the address you invited ({email})."), $v) . "\n\n" . t(__T("If that isn’t who you expected, remove them here:"), $v) . "\n$url\n",
-        email_html(t(__T("{name} joined {group}"), $v), paras(array(t(__T("{name} joined your group from the address you invited ({email}). If that isn’t who you expected, you can remove them."), $v))), t(__T("Open the group"), $v), $url, t(__T("You’re getting this because you made this group on {site}."), $v)));
+        email_html(t(__T("{name} joined {group}"), $v), paras(array(t(__T("{name} joined your group from the address you invited ({email}). If that isn’t who you expected, you can remove them."), $v))), t(__T("Open the group"), $v), $url, t(__T("You’re getting this because you made this group on {site}."), $v)), '', '', __EMAIL_ID__);
     }
     out(array('ok' => true, 'id' => $g['id'], 'name' => $g['name'], 'status' => $m['status'], 'kid' => $kidId, 'solo' => (bool) $g['solo']));
   }
@@ -7176,7 +7227,7 @@ switch ($method . ' ' . $action) {
         /*EMAIL You’re in (a group approved you)*/
         $v = array('site' => $CFG['siteName'], 'group' => $g['name']);
         send_mail($x['email'], t(__T("You’re in: {group}"), $v), t(__T("You’ve been approved to see “{group}” on {site}."), $v) . "\n\n$url\n",
-          email_html(t(__T("You’re in: {group}"), $v), paras(array(t(__T("You’ve been approved. You can see the group’s weeks now."), $v))), t(__T("Open the group"), $v), $url, t(__T("You’re getting this because you asked to join this group on {site}."), $v)));
+          email_html(t(__T("You’re in: {group}"), $v), paras(array(t(__T("You’ve been approved. You can see the group’s weeks now."), $v))), t(__T("Open the group"), $v), $url, t(__T("You’re getting this because you asked to join this group on {site}."), $v)), '', '', __EMAIL_ID__);
       }
     } else {
       q('DELETE FROM members WHERE id = ?', array($mid));   // declining or removing takes their children's weeks with it
