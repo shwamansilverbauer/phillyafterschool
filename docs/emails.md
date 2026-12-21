@@ -63,7 +63,9 @@ site", "It's already listed", "We couldn't verify your suggestion yet" and "We w
 automatically", see "The private queue" in `docs/listings.md`; and since Phase 6, "Thanks for your review" once a
 review is on the site, and the code to claim a listing, sent to the address its website publishes; and since Phase 14,
 "Your ask was answered" to a family that asked a program for pickup, and "Families asking about pickup" to the people
-who run a listing, see `docs/requests.md`) are edited the same way. None of the answers carries small print at the bottom. Nothing is emailed when a manager's words, offer, pin,
+who run a listing, see `docs/requests.md`; and since step B1, "Your event is live" and "We couldn't post this one yet",
+which since step M3 send the manager "under Events in your listing's tools", right whether their tools are on tabs or
+on the listing's page) are edited the same way. None of the answers carries small print at the bottom. Nothing is emailed when a manager's words, offer, pin,
 photo or logo goes up or is turned down: their listing tools show "On your listing", or that the last one wasn't
 published and what it should be.
 

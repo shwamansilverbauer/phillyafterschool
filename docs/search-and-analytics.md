@@ -159,7 +159,11 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   stars). `pas_suggest_submit` (suggest_kind, school).
 - **Managers only.** `pas_claim` (step; since Phase 14 also `ask_looking`, `ask_no`, `ask_answer_cleared` and
   `ask_pickup_now`, the answers under "Families asking", and since step B1 `event_start`, `event_sent`, `event_change`,
-  `event_changed` and `event_cancel`, never the event's words), `pas_premium` (step, plan), and the sale as GA4 ecommerce: `begin_checkout`
+  `event_changed` and `event_cancel`, never the event's words; with `listingPage` on, step M3, opening a part of the
+  listing's page sends the step its tab sent, `tab_over` for Families asking, Who's looking and the space row,
+  `tab_events`, `tab_photos`, `tab_update` for Days, hours and price, `tab_word` for Spread the word and `tab_premium`,
+  and a "What now?" button `now_asks`, `now_event`, `now_date` or `now_review`: the step field Tag Manager already
+  sends, so nothing new to set up), `pas_premium` (step, plan), and the sale as GA4 ecommerce: `begin_checkout`
   and `purchase` with an `ecommerce` object; a Stripe test-mode checkout is marked `pas_test: true` and the tags skip it.
 - `pas_role` (pas_role, pas_signed_in) is a state push, not a GA4 event: it updates the two variables above the first
   time a device learns which kind of account signed in.

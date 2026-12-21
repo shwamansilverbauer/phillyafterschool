@@ -126,7 +126,8 @@ under "told" with `"camp"`. The fields a confirmed update may set on a camp are 
 `extended`, `cost`, `weekly`, `signup`, `dates`, `registerUrl` and `season` (see "A written update, read back to the
 manager" in `docs/program-managers.md`). The build also checks `runs` (pairs of days) and `skips` (days) are in shape.
 
-**A camp's own tools** (step M2, with the switch `moreFields` on). A claimed camp's Update tab on `/managers/` has its
+**A camp's own tools** (step M2, with the switch `moreFields` on). A claimed camp's Update tab on `/managers/` (with
+`listingPage` on, step M3, its "Days, hours and price" part) has its
 weeks (the first and last day, and a box for each week between to tick the ones off), hours, early and late care,
 the price of a week and the price line, and its sign-up dates. The site writes them in this file's shapes: `weeks` as
 one range the schedule reads ("June 14 to August 20, 2027, no camp the week of July 5"), with `runs` and `skips` when
@@ -207,7 +208,8 @@ under West Philly (Elmwood, beside Cobbs Creek), and upper North Philadelphia's 
 Optional `"times": { "sat": "9:30 am to 12:30 pm", "sun": "..." }` gives the short time shown in the week builder
 and on the card when a parent has typed nothing of their own.
 
-**Set by the program's manager** (step M2, with the switch `moreFields` on). A claimed listing's Update tab on
+**Set by the program's manager** (step M2, with the switch `moreFields` on). A claimed listing's Update tab (with
+`listingPage` on, its "Days, hours and price" part) on
 `/managers/` has its weekend classes: the days, each class's start and end (with its ages when a day has more than
 one: "10 am to noon (ages 6 to 10), 2 to 4 pm (ages 11 and up)"), what the classes are, the sessions (a name, the
 first and last day, the days off inside it, written as the `term` sentence: "Spring 2027: March 21 to June 6, with no

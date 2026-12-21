@@ -71,7 +71,8 @@ for each household (`home`, from `home_id()`, so two co-parents share one ask), 
 
 - `claim_out()` adds `requests` to each standing claim on a program: for each kind and school with open asks or an
   answer, how many households (`n`), the school's name, and the answer. Schools the listing already serves are left out.
-- `/managers/`, the listing's Overview tab, "Families asking": "Pickup from Nebinger: 4 families.", and three answers. "We pick up there now" switches to the Update tab and
+- `/managers/`, the listing's Overview tab (with `listingPage` on, step M3: a part of its own, "Families asking", shown
+  while anyone has asked, and the asks first under "What now?"), "Families asking": "Pickup from Nebinger: 4 families.", and three answers. "We pick up there now" switches to the Update tab (or "Days, hours and price") and
   picks the school in the listing's own pickup schools field, which publishes through the manager's own edit as it does
   today ("Program managers' own fields" in `docs/program-managers.md`). "We're looking into it" and "Not this year" save
   a fixed answer (`POST request_answer`); tapping the same one again takes it back. Only an account whose claim stands

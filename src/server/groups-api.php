@@ -1868,7 +1868,11 @@ function claim_out(array $c): array {
     // a premium listing's tile on the Sponsored page, while the page is on (step P7)
     'sponsor' => $c['status'] === 'ok' && isset($l[$c['listing']]['t']) && empty($l[$c['listing']]['h']) && sponsor_on() && is_premium($c['listing']) ? sponsor_out($c['listing']) : null,
     // its events and how many it can have up (step B1), while events are on
-    'events' => $c['status'] === 'ok' ? events_out($c['listing']) : null);
+    'events' => $c['status'] === 'ok' ? events_out($c['listing']) : null)
+    // "What now?" on the managers page (step M3), while its switch is on: what needs doing, in the one order, and when
+    // its last answer about space ran out (0 when it never gave one, or it is still up)
+    + ($c['status'] === 'ok' && isset($l[$c['listing']]) && listing_page_on() ? array('next' => mgr_next($c['listing']),
+      'spaceOut' => space_of($c['listing']) ? 0 : (($su = (int) val('SELECT updated FROM space WHERE listing = ?', array($c['listing']))) > 0 ? $su + SPACE_DAYS * 86400 : 0)) : array());
 }
 // What a listing's manager last said about space, while it is fresh and someone still holds the claim.
 function space_of(string $key): ?array {
@@ -3025,27 +3029,58 @@ function mgr_send(int $uid, string $to, string $subject, string $text, string $h
   $text .= "\n\n" . $button . ': ' . $url . "\n\n" . $why . ' ' . $howStop . ' ' . $stop;
   return send_mail($to, $subject, $text, email_html($subject, $html, $button, $url, $why, ' <a href="' . htmlspecialchars($stop, ENT_QUOTES, 'UTF-8') . '" style="color:#4D607A">' . htmlspecialchars($stopLink, ENT_QUOTES, 'UTF-8') . '</a>'), '', '', $eid);
 }
-// The one thing a manager is nudged to do, most useful first.
+// What a manager could do for a listing, most useful first: one list, in the plan's one order (step M3; the master
+// plan's "The manager's nudge and the monthly email: one order"). The managers page shows up to three of them under
+// "What now?", with the space question as its last row whatever else is waiting; the monthly email says the first one
+// it has words for (mgr_prompt()), so its text is what it was before the list existed. The ids:
+//   asks    families waiting on an answer about pickup (Phase 14)
+//   event   nothing coming up, while events are on (step B1). On the page only: the email says it from step B4
+//   space   no answer about space, or the last one ran out
+//   date    no sign-up date still to come, on a program
+//   review  no review published yet, on a program
+//   update  always, and last: "Something new this term?". The page leaves it out, since it always matches
+// Families waiting for a spot (C3) and a premium listing's visitors' schools (C4) go between asks and event when built.
+function mgr_next(string $key): array {
+  $l = listings(); $x = isset($l[$key]) ? $l[$key] : array(); $out = array();
+  if (mgr_asks($key)) $out[] = 'asks';
+  if (events_on() && isset($x['ev']) && events_limit($key) > 0 && events_used($key) === 0) $out[] = 'event';
+  if (!space_of($key)) $out[] = 'space';
+  if ($key[0] === 'p' && empty($x['u'])) $out[] = 'date';
+  if ($key[0] === 'p' && empty($x['r'])) $out[] = 'review';
+  $out[] = 'update';
+  return $out;
+}
+// The pickup asks still waiting on a listing, the school most of them asked about first (Phase 14).
+function mgr_asks(string $key): array {
+  return request_on('pickup') && $key[0] === 'p' ? array_values(array_filter(requests_for_listing($key), function ($r) { return $r['kind'] === 'pickup' && $r['n'] > 0; })) : array();
+}
+// Step M3's switch ("listingPage", on /edit/switches/): the managers page opens on the listing, with "What now?". The
+// tests can turn it on or off for one request.
+function listing_page_on(): bool { global $CFG; if (isset($GLOBALS['PAS_LP'])) return (bool) $GLOBALS['PAS_LP']; return !empty($CFG['listingPage']); }
+// The one thing a manager is nudged to do in the monthly email: the first thing in mgr_next() it has words for.
 /*EMAIL Your listing this month (to the people who run a listing)*/
 function mgr_prompt(string $key): array {
   global $CFG;
   $l = listings(); $x = isset($l[$key]) ? $l[$key] : array(); $page = $CFG['siteUrl'] . '/managers/';
   $v = array('site' => $CFG['siteName'], 'days' => SPACE_DAYS);
-  // families waiting on an answer come first (Phase 14): the school most of them asked about
-  $asks = request_on('pickup') && $key[0] === 'p' ? array_values(array_filter(requests_for_listing($key), function ($r) { return $r['kind'] === 'pickup' && $r['n'] > 0; })) : array();
-  if ($asks) {
-    $rest = 0; foreach (array_slice($asks, 1) as $r) $rest += $r['n'];
-    $va = $v + array('n' => mgr_plural($asks[0]['n'], 'family', 'families'), 'school' => $asks[0]['sn'], 'more' => mgr_plural($rest, 'more', 'more'));
-    $first = $rest ? t(__T("{n} asked about pickup from {school}, and {more} about other schools."), $va) : t(__T("{n} asked about pickup from {school}."), $va);
-    return array($first . ' ' . t(__T("Say whether you pick up there now, are looking into it, or can’t this year. They’re told what you say, and never who asked."), $va), t(__T("Answer them"), $va), $page);
+  foreach (mgr_next($key) as $id) {
+    // families waiting on an answer come first (Phase 14): the school most of them asked about
+    if ($id === 'asks') {
+      $asks = mgr_asks($key);
+      $rest = 0; foreach (array_slice($asks, 1) as $r) $rest += $r['n'];
+      $va = $v + array('n' => mgr_plural($asks[0]['n'], 'family', 'families'), 'school' => $asks[0]['sn'], 'more' => mgr_plural($rest, 'more', 'more'));
+      $first = $rest ? t(__T("{n} asked about pickup from {school}, and {more} about other schools."), $va) : t(__T("{n} asked about pickup from {school}."), $va);
+      return array($first . ' ' . t(__T("Say whether you pick up there now, are looking into it, or can’t this year. They’re told what you say, and never who asked."), $va), t(__T("Answer them"), $va), $page);
+    }
+    if ($id === 'space') {
+      $had = (bool) val('SELECT 1 FROM space WHERE listing = ?', array($key));
+      $first = $had ? t(__T("Your answer about space has run out, so parents no longer see one."), $v) : t(__T("Parents can see on your listing whether you have room."), $v);
+      return array($first . ' ' . t(__T("Say whether there are spots, a waitlist or no room. It takes one tap and stays up for {days} days."), $v), t(__T("Say if there’s space"), $v), $page);
+    }
+    if ($id === 'date') return array(t(__T("No sign-up date is posted on your listing. Families who follow it are reminded the day before a date and that morning, so send in your next one."), $v), t(__T("Send in a date"), $v), $page);
+    if ($id === 'review') return array(t(__T("Your listing has no reviews yet. The managers page has a link, and a message you can copy, to send to your families."), $v), t(__T("Ask for a review"), $v), $page);
+    // "event" has no words in the email until step B4, so it is passed over here
   }
-  if (!space_of($key)) {
-    $had = (bool) val('SELECT 1 FROM space WHERE listing = ?', array($key));
-    $first = $had ? t(__T("Your answer about space has run out, so parents no longer see one."), $v) : t(__T("Parents can see on your listing whether you have room."), $v);
-    return array($first . ' ' . t(__T("Say whether there are spots, a waitlist or no room. It takes one tap and stays up for {days} days."), $v), t(__T("Say if there’s space"), $v), $page);
-  }
-  if ($key[0] === 'p' && empty($x['u'])) return array(t(__T("No sign-up date is posted on your listing. Families who follow it are reminded the day before a date and that morning, so send in your next one."), $v), t(__T("Send in a date"), $v), $page);
-  if ($key[0] === 'p' && empty($x['r'])) return array(t(__T("Your listing has no reviews yet. The managers page has a link, and a message you can copy, to send to your families."), $v), t(__T("Ask for a review"), $v), $page);
   return array(t(__T("Something new this term? Propose a change to your listing and it goes up once it has been checked."), $v), t(__T("Update your listing"), $v), $page);
 }
 function mgr_plural(int $n, string $one, string $many): string { return number_format($n) . ' ' . ($n === 1 ? $one : $many); }
@@ -3533,7 +3568,7 @@ function queue_reply_parts(array $x): array {
       $subject = t(__T("Your event is live on {site}: {event}"), $v);
       $head = t(__T("Your event is live"), $v);
       $lines = array(t(__T("{event} ({when}) is on {site} now, on a page of its own and on your listing."), $v),
-        t(__T("If anything changes, edit it or cancel it from the Events tab in your listing tools. A new date, time, place or price shows on its page right away."), $v),
+        t(__T("If anything changes, edit it or cancel it under Events in your listing’s tools. A new date, time, place or price shows on its page right away."), $v),
         t(__T("The page has a link you can send to families or post anywhere."), $v));
       $button = t(__T("See your event"), $v);
       $url = $built ? $CFG['siteUrl'] . '/bulletin/' . $built['s'] . '/' : ($ee && isset($ee['slug']) && preg_match('/^[a-z0-9-]{1,120}$/', (string) $ee['slug']) ? $CFG['siteUrl'] . '/bulletin/' . $ee['slug'] . '/' : $listingUrl);
@@ -3545,7 +3580,7 @@ function queue_reply_parts(array $x): array {
       $head = t(__T("We couldn’t post this one yet"), $v);
       $lines = array(t(__T("Thanks so much for sending {event}! It isn’t on {site} yet. {why}"), $v),
         $er && $er['live'] !== '' ? t(__T("Your event is still up, with the words it had before."), $v) : '',
-        t(__T("Change it on the Events tab in your listing tools and send it again, and we’ll take another look. If you think we got this wrong, just reply to this email or write to {contact}."), $v));
+        t(__T("Change it under Events in your listing’s tools and send it again, and we’ll take another look. If you think we got this wrong, just reply to this email or write to {contact}."), $v));
       $button = t(__T("Open your listing tools"), $v); $url = $CFG['siteUrl'] . '/managers/';
     }
     return array($subject, $head, array_values(array_filter($lines, function ($s) { return $s !== ''; })), $button, $url, $why, $eid);
@@ -5097,7 +5132,10 @@ if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') {
   // events (step B1): off or on for one request
   $te = isset($in['test_events']) && is_string($in['test_events']) ? $in['test_events'] : (isset($_GET['test_events']) && is_string($_GET['test_events']) ? $_GET['test_events'] : (isset($_SERVER['HTTP_X_PAS_TEST_EVENTS']) ? (string) $_SERVER['HTTP_X_PAS_TEST_EVENTS'] : ''));
   if ($te === 'on' || $te === 'off') $GLOBALS['PAS_EVENTS'] = $te === 'on';
-  $tk = isset($in['test_clock']) && is_int($in['test_clock']) ? $in['test_clock'] : (isset($_GET['test_clock']) && ctype_digit((string) $_GET['test_clock']) ? (int) $_GET['test_clock'] : (isset($_SERVER['HTTP_X_PAS_TEST_CLOCK']) && ctype_digit((string) $_SERVER['HTTP_X_PAS_TEST_CLOCK']) ? (int) $_SERVER['HTTP_X_PAS_TEST_CLOCK'] : 0));
+  // the managers' page opening on the listing (step M3): off or on for one request
+  $tl = isset($in['test_lp']) && is_string($in['test_lp']) ? $in['test_lp'] : (isset($_GET['test_lp']) && is_string($_GET['test_lp']) ? $_GET['test_lp'] : (isset($_SERVER['HTTP_X_PAS_TEST_LP']) ? (string) $_SERVER['HTTP_X_PAS_TEST_LP'] : ''));
+  if ($tl === 'on' || $tl === 'off') $GLOBALS['PAS_LP'] = $tl === 'on';
+  $tk =isset($in['test_clock']) && is_int($in['test_clock']) ? $in['test_clock'] : (isset($_GET['test_clock']) && ctype_digit((string) $_GET['test_clock']) ? (int) $_GET['test_clock'] : (isset($_SERVER['HTTP_X_PAS_TEST_CLOCK']) && ctype_digit((string) $_SERVER['HTTP_X_PAS_TEST_CLOCK']) ? (int) $_SERVER['HTTP_X_PAS_TEST_CLOCK'] : 0));
   if ($tk > 0) $GLOBALS['PAS_CL_NOW'] = $tk;
 }
 

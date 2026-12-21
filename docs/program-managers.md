@@ -1,5 +1,59 @@
 # Program managers, premium listings and reviews
 
+## The managers page, opening on the listing (step M3)
+
+With the switch `listingPage` on (`/edit/switches/`, `data/switches.json`; off when built, and M4 uses the same one), a
+manager's way in and their page are about their listing, whether or not they pay. Off, everything below is as it was:
+the tabs on each listing's box, the Premium tab, the strip of account tabs and the menu's "Go premium". Nothing anyone
+could do is gone, and nobody gains or loses anything: the same tools move to new places, with the same rules.
+
+- **The menu's button** (`navRole()` in `site.js`, from the mark `data-lp` the build puts on the menu's account button).
+  A manager with a listing gets a yellow "Your listing" ("Your listings" for more than one, from `me.claims`, kept on
+  the device as `pas-claims`), and one with no claim yet "Claim your listing", all three to `/managers/`. "Go premium"
+  leaves the menu. A manager who is also a parent gets it beside Parent Portal, which becomes a plain button so the bar
+  has one yellow one, and keeps Kids' Playground. On a phone the button sits in the bar beside Menu (`.nav-lp-bar`) and
+  isn't repeated in the opened menu; Parent Portal stays the first thing there. On a narrow phone Menu shows its three
+  lines alone, its name kept for screen readers, so the bar stays on one line. A parent's menu doesn't change.
+- **The account's tabs** (`acctStrip()` in `groups.js`). On `/managers/` the strip goes for someone with a listing; "Signed
+  in as" and Sign out are in the page's foot. Elsewhere the tab to the listing says "Your listing" ("Your listings"),
+  first for a manager with no kids or plans and still last for a parent.
+- **One listing at a time.** The page's heading is the listing's name, with "Claimed by you" (or where the claim
+  stands) and "See your public page". Someone with several listings sees their names as buttons under it; the last one
+  opened is kept on the device (`pas-lp-open`), and a name with something waiting has a dot, with words a screen reader
+  says. An update waiting for the manager's yes (step M1) stays above everything.
+- **"What now?"** Up to three things that need the manager, then "Is there space right now?" as the last row, always
+  there, with its three answers and "Don't show" (it says when the last answer ran out). The server makes the list,
+  `mgr_next()` in the API, in the master plan's one order: families asking about pickup; (spots and C4's line, once
+  built); an event to post, while events are on and nothing is coming up; then the lines the monthly email has had (no
+  answer about space, no sign-up date to come, no review yet, and "Something new this term?", which always matches and
+  the page leaves out). `claim_out()` sends it as `next`, with `spaceOut` (when the space answer ran out), while the
+  switch is on. The monthly email's one thing (`mgr_prompt()`) is the first thing in the same list it has words for, so
+  its text hasn't changed: "Post your first event" is on the page and not in the email until step B4. Each thing is a
+  sentence, a hint and one button that opens the exact field with the cursor in it. Nothing waiting: "You're all set.
+  Nothing needs you right now." Nothing in it sells premium.
+- **Parts in place of tabs**, in this order, each shown only when it has something in it: Families asking (a program,
+  while anyone has asked: the counts by school and the answers, from the Overview tab); Your events (while events are
+  on: `eventTools()`); Photos and words (a premium listing's photos, logo, words, offer, social links, Instagram posts
+  and Kids' Playground pin; the single photo while `photos` is set); Days, hours and price (`fieldsForm()`, step M2's
+  forms, "When schools close", "Send an update" and "What you've sent"); Who's looking (the 30 days and the daily bars,
+  and a premium listing's months and schools); Spread the word (the review link and message, the badge, the flyer, the
+  Sponsored tile); Premium (`premiumTease()`, until step M4); and the foot (how premium is billed with "Manage billing",
+  "Email me about my listing", "Claim another listing", "How claiming works", "Give up this claim", "Signed in as" and
+  Sign out). A camp has no Families asking and no "When schools close", as before. `lpFinish()` in `groups.js` puts the
+  parts together; `claimItem()` fills the same boxes for both layouts.
+- **On a computer** the parts are open cards in one column, and "Send an update" opens inside its card from its button.
+  **On a phone** (under 760 pixels) each part after "What now?" is a row with its name and where it stands ("Your
+  events: none yet", "Who's looking: opened 212 times in 30 days") that opens in place.
+- **Links to a part.** `/managers/?l=<listing>#dates` opens that listing and that part; `#events`, `#asking`, `#space`,
+  `#photos`, `#numbers`, `#share`, `#premium`, `#now` and `#foot` work the same, and a change of `#…` on the open page
+  too. Everything that used to click a tab to get somewhere ("We pick up there now", "Not quite" on a reading, the event
+  form's link to the listing's own fields) calls one helper, `goPart()`, which works in both layouts, and their words
+  stop saying "tab" while the switch is on.
+- **Counted** as before (`docs/search-and-analytics.md`): opening a part sends the `pas_claim` step its tab sent
+  (`tab_update` for Days, hours and price, and so on), and a "What now?" button `now_<id>`. Nothing about which listing.
+- **Tests** read a part through `openPart()` in `tests/lib/managers.mjs`, which works in both layouts; `lpOff()` there
+  turns the page off for one browser.
+
 ## Your listing this month
 
 A manager who has claimed a listing sees its numbers on `/managers/`: how many times it was opened, clicks to sign up,
@@ -18,7 +72,8 @@ clicks to its website, times it was put on a family's plan, and people who asked
   keyed hash of the address in the `throttle` table for up to two days, as it already does for sign-in attempts.
 - **Who sees it.** `claim_out()` adds `stats` to each claim the signed-in account holds. `/edit/stats/` lists the 40
   most-opened listings for the owner. There is no public view.
-- **Families asking** (Phase 14, while asks are on; `docs/requests.md`). The Overview tab also shows how many families
+- **Families asking** (Phase 14, while asks are on; `docs/requests.md`). The Overview tab (with `listingPage` on, a part
+  of its own, "Families asking") also shows how many families
   asked whether the program picks up from their school, school by school ("Pickup from Nebinger: 4 families."), never
   who, with three answers: "We pick up there now" (the listing's own pickup schools field, on the Update tab), "We're
   looking into it" and "Not this year". The families are told what it answers. Counts are free for every claimed
@@ -292,7 +347,8 @@ a listing that pays for it can also have up to 10 events up at once, where any c
   `"preview"` it is **unlisted**: nothing links to it, it carries `noindex`, and it is left out of the sitemap. Once
   premium is `"on"` (`PM_LISTED` in `build.mjs`) it is in the sitemap, open to search engines, and pointed to from
   four places, all of them for people who run a program and none on a page a parent uses:
-  - **In each claimed listing's box on the managers page** (`premiumTease()` in `groups.js`), on a tab of its own
+  - **In each claimed listing's box on the managers page** (`premiumTease()` in `groups.js`; with `listingPage` on, the
+    part called Premium, until step M4), on a tab of its own
     called "Premium", after the listing's own tabs: one dashed box that leads with the listing's own number of
     visits when there are at least 20, lists the eight things premium adds, and gives the price. The tab is always
     there and never in the way, so there is nothing to dismiss. A listing that has signed up sees where to finish;
@@ -300,7 +356,7 @@ a listing that pays for it can also have up to 10 events up at once, where any c
     repeated elsewhere on the page.
   - **A panel on the managers page** (`#premium-cta`, after "What claiming gets you"): what premium adds in one
     sentence, "See what premium adds" and the price, for people who haven't claimed yet.
-  - **The menu's button, for a manager.** Signed in as a program manager (the device keeps `pas-role`, and now
+  - **The menu's button, for a manager** (with `listingPage` off; on, it is "Your listing", above). Signed in as a program manager (the device keeps `pas-role`, and now
     `pas-premium` from `me.premium`: whether every listing the account holds is premium), `site.js` turns the
     menu's "Parent Portal" button into a yellow "Go premium" that opens `/premium/`, or "Your listings" (the managers
     page) once every listing they hold is premium, or while the premium page isn't listed. Parents see no change. A
@@ -553,7 +609,8 @@ The strip above the menu (signed-out visitors) carries "Run a program or camp? C
 "Program manager", which goes to `/managers/`: that page is where a manager's account is made, by claiming a
 listing, and where a program that isn't listed yet is sent in. (The log-in page has no cards: it is the one form,
 and the closing band says a manager's account is the same account.) The footer's About column links to the managers
-page, and every listing ends with the claim box (`listingTools()`).
+page, and every listing ends with the claim box (`listingTools()`). Signed in, with `listingPage` on, a manager's own
+button in the menu goes there from any page: "Your listing", or "Claim your listing" before they hold one (above).
 
 ## Emails to program managers about their listing
 
@@ -563,7 +620,8 @@ All of them are sent by the morning job (`push_run`), never because of something
 - **The month's numbers**, the first morning of each month: how many times the listing was opened in the last 30
   days (and the 30 before, once counting has run that long), clicks to sign up and to the website, times it was put
   on a plan, people who asked for its emails, questions sent, families who asked about pickup. Then one thing to do
-  (`mgr_prompt()`), the first that applies: answer the families asking about pickup ("4 families asked about pickup
+  (`mgr_prompt()`: the first thing in `mgr_next()`, the list "What now?" shows, that the email has words for), the first
+  that applies: answer the families asking about pickup ("4 families asked about pickup
   from Nebinger", while asks are on and any is open), say whether there's space (never said, or the answer ran out),
   send in a sign-up date (none still to come), ask families for a review (none published), or propose an update. A
   claim less than `MGR_FRESH_DAYS` old is skipped.

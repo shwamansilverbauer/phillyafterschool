@@ -3,6 +3,7 @@
 // manager changed or cancelled showing at once; and the Events tab: posting one, what was typed kept after a refusal,
 // the free limit, changing and cancelling. Made-up events (tests/lib/events.mjs) and claims made in the test database
 // only.
+import { openPart } from '../lib/managers.mjs';
 import { test, ok, eq, deepEq, includes, excludes, someone } from '../lib/harness.mjs';
 import { OPEN, LATE, OFF, MADE, MJ_CAMP as CAMP, plus, today } from '../lib/events.mjs';
 
@@ -64,8 +65,8 @@ test('the Events tab on a phone: a camp’s manager posts one, what was typed is
   const b = await ctx.browser(), t = await b.context(site, { sid, mobile: true });
   try {
     await m.okay('POST', 'claim_add', { listing: CAMP });
-    const page = await t.open('/managers/'), box = page.locator('.claim').first(), tab = box.locator('[data-tab="events"]');
-    await box.locator('button[data-tab-go="events"]').click(); includes(flat(await tab.innerText()), 'You can have one event up at a time, free.');
+    const page = await t.open('/managers/'), tab = await openPart(page, 'events');   // the Events tab, or "Your events" on the listing's page (step M3)
+    includes(flat(await tab.innerText()), 'You can have one event up at a time, free.');
     await tab.getByRole('button', { name: 'Post an event' }).click();
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'nothing wider than the phone');
     includes(flat(await tab.innerText()), 'Classes, camps, terms and sign-up dates go in your listing’s own fields');
@@ -75,7 +76,7 @@ test('the Events tab on a phone: a camp’s manager posts one, what was typed is
     await tab.getByLabel('Who it’s for').fill('Ages 4 and up'); await tab.getByLabel('There’s a charge').check();
     await tab.getByRole('button', { name: 'Post it' }).click(); includes(await tab.locator('.g-status').innerText(), 'Say whether families need to sign up.');
     await tab.getByLabel('No, just come').check(); await tab.getByRole('button', { name: 'Post it' }).click();
-    await page.waitForFunction(() => /price/.test((document.querySelector('[data-tab="events"] .g-status') || {}).textContent || '')); eq(await tab.getByLabel('What it’s called').inputValue(), 'Paint Party', 'what was typed is still there');
+    await page.waitForFunction(() => /price/.test((document.querySelector('[data-tab="events"] .g-status, #events .g-status') || {}).textContent || '')); eq(await tab.getByLabel('What it’s called').inputValue(), 'Paint Party', 'what was typed is still there');
     await tab.getByLabel('The price, in a line').fill('$5 a child'); await tab.getByRole('button', { name: 'Post it' }).click();
     const mine = tab.locator('[data-my-event]').first(); await mine.waitFor(); let said = flat(await mine.innerText()); includes(said, 'Paint Party'); includes(said, 'The rec center gym'); includes(said, 'Being checked');
     eq(await tab.getByRole('button', { name: /Post another event/ }).count(), 0); includes(flat(await tab.innerText()), 'A premium listing, which is paid, can have up to 10 at once.');

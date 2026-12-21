@@ -258,7 +258,7 @@ test('a program manager who also plans for kids keeps Parent Portal and Kids’ 
   await p2.waitForSelector('#account .acct-tabs');
   eq(await p2.locator('.acct-tabs [aria-current="page"]').innerText(), 'Account');
   eq(await p2.locator('.acct-tabs [data-tab-go="overview"]').count(), 0, 'no overview tab');
-  matches(flat(await p2.locator('header.sitebar nav a.nav-cta.when-in').innerText()), /Your listings|Go premium/);
+  matches(flat(await p2.locator('header.sitebar nav a.nav-cta.when-in').innerText()), /Your listings?|Go premium|Claim your listing/);   // "Claim your listing" with the listing's page on (step M3): this account holds none
   ok(!(await p2.locator('header.sitebar nav a.nav-kc').isVisible()), 'no Kids’ Playground button');
   eq(t.errors.length + t2.errors.length, 0, t.errors.concat(t2.errors).join(' | '));
   await t2.close();

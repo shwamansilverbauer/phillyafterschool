@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, ok, eq, includes, ROOT } from '../lib/harness.mjs';
+import { openPart } from '../lib/managers.mjs';
 
 const MADE = 'p:made-institute-sunday-sewing', PAC_CAMP = 'c:philly-art-center', FREE = 'p:test-listing-free';
 const keyFile = site => path.join(site.dir, 'phillyafterschool-github.key');
@@ -29,11 +30,7 @@ test('more fields in a browser: a weekend-only listing has weekend fields and no
   const cEmail = `mwebc${t}@phillyartcenter.com`, cAccount = site.seed(cEmail, 'Pat', 'Lee', 'managers'), cMan = api().as(cEmail, 'Pat', 'Lee');
   const fEmail = `mwebf${t}@joshsilverbauer.com`, fAccount = site.seed(fEmail, 'Sam', 'Reed', 'managers'), fMan = api().as(fEmail, 'Sam', 'Reed');
   const b = await ctx.browser();
-  const update = async (p, name) => {
-    const box = p.locator('.claim', { has: p.locator('h3', { hasText: name }) });
-    await box.locator('button[data-tab-go="update"]').click();
-    return box.locator('[data-tab="update"]');
-  };
+  const update = (p, name) => openPart(p, 'dates', name);   // the Update tab, or "Days, hours and price" on the listing's page (step M3)
   try {
     await manager.okay('POST', 'claim_add', { listing: MADE });
     await cMan.okay('POST', 'claim_add', { listing: PAC_CAMP });
@@ -43,7 +40,7 @@ test('more fields in a browser: a weekend-only listing has weekend fields and no
     await off.ctx.setExtraHTTPHeaders({ 'X-PAS-Test-More': 'off' });
     const p0 = await off.open('/managers/');
     const u0 = await update(p0, 'MADE Institute');
-    await u0.locator('form.claim-edit').waitFor();
+    await u0.locator('form.claim-edit').waitFor({ state: 'attached' });   // (folded under its button on the listing's page)
     eq(await u0.locator('.claim-more').count(), 0, 'no step M2 fields');
     includes(await u0.locator('form.claim-fields h4').innerText(), 'Days, hours and price');
     eq(off.errors.length, 0, off.errors.join(' | '));

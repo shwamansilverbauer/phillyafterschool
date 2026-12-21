@@ -296,7 +296,9 @@ from the admin's side menu and the admin home.
   switches, one setting that is a list, `"closures"`: "The closings watch, for you only" (`watch`) and "School closings
   for families and programs" (`families`), both built off (see `docs/closures.md`; where and when the watch reads is
   `"closures"` in `site.config.json`, not a switch); and step B1's "Events from listings" (`"events"`, built off; see
-  `docs/events.md`; its numbers are `"eventsRules"` in `site.config.json`). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
+  `docs/events.md`; its numbers are `"eventsRules"` in `site.config.json`); and step M3's "The managers page opens on the
+  listing" (`"listingPage"`, built off, and step M4's too; see "The managers page, opening on the listing" in
+  `docs/program-managers.md`). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
   reading waits for the manager's yes before it goes to Josh, 3) and `"queueRunTimes"` (when the queue run reads the
   queue, Philadelphia time, for "next at 2:35 pm"). Prices, payment links, premium, the mail settings
   and the admins list stay in `site.config.json`, changed by a pull request, so a signed-in browser can't change who

@@ -260,14 +260,16 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   // has: asks for pickup and the new account's dates screen (Phase 14, Part 1), the sign-up calendar (Part 2), the
   // Sponsored page (step P7), reading a manager's update back to them (step M1), sign-up dates needing an account,
   // more of the listing in the manager's own fields (step M2), school closings, the watch and families' side (P8),
-  // and events from listings (B1), with made-up events in place of the live file's (tests/lib/events.mjs).
+  // events from listings (B1), with made-up events in place of the live file's (tests/lib/events.mjs), and the
+  // managers page opening on the listing (M3).
   // The builds with them off are tested on their own (34-build-requests.mjs, 37-build-signup-dates.mjs,
   // 43-api-stripe.mjs, 50-build-dates-gate.mjs; read-back off in 48-api-read-back.mjs; more fields off in
   // 59-api-more-fields.mjs and 61-web-more-fields.mjs; closings off and the watch alone in 62-api-closures.mjs and
-  // 63-build-closures.mjs; events off in 70-build-events.mjs and 71-api-events.mjs).
+  // 63-build-closures.mjs; events off in 70-build-events.mjs and 71-api-events.mjs; the listing's page off in
+  // 77-build-listing-page.mjs, 78-api-listing-page.mjs and 79-web-listing-page.mjs).
   const swFile = path.join(copy, 'data/switches.json');
   const sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
-  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true, moreFields: true, closures: ['watch', 'families'], events: true }, null, 2) + '\n');
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true, moreFields: true, closures: ['watch', 'families'], events: true, listingPage: true }, null, 2) + '\n');
   const made = await import('./events.mjs');
   fs.writeFileSync(path.join(copy, 'data/events.json'), made.asFile(made.FIXTURES));
   log(`building for ${TODAY} …`);
@@ -321,6 +323,7 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
     // A row of the editors table as it was before people had permissions (step A1): no preset, nothing listed.
     oldEditor(email, name = 'Robin') { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'editor', email, name], { encoding: 'utf8' })); },
     // Moves when a premium listing's renewal first failed this many days back (step P7), as if that much time had passed.
+    spaceAge(listing, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'space-age', listing, String(days)], { encoding: 'utf8' })); },   // a manager's answer about space, given that many days ago (step M3)
     premiumUnpaid(listing, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'premium-unpaid', listing, String(days)], { encoding: 'utf8' })); },
     // A reading emailed, and its update's queue item settled, this many days back (step M1), as if that much time had passed.
     readbackAge(editId, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'readback-age', String(editId), String(days)], { encoding: 'utf8' })); },

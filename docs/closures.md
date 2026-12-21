@@ -108,7 +108,9 @@ The first answer for a program stands (a second is refused, "To change it, write
 time. The links run out the day after the event, and stop working once it is taken back. Answers are
 `closure_answers`, by listing and never by account.
 
-**A program's usual answers.** On `/managers/`, beside "Is there space?", a claimed program says what it usually does
+**A program's usual answers.** On `/managers/`, beside "Is there space?" (with `listingPage` on, step M3: in the "Days,
+hours and price" part, after the listing's own fields; the space question is the last row of "What now?"), a claimed
+program says what it usually does
 "When schools close" (Closed, Open all day, Open normal hours, Decided each time) and "On an early dismissal" (We pick up
 at the early time, We open at the usual time, Ask us). Fixed choices, so they show on the listing at once
 (`closure_policy`; `POST closure_policy`). A program's own website can state them too: `closurePolicy` and
