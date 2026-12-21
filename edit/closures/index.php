@@ -797,7 +797,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=a12c277a">
+<link rel="stylesheet" href="../../assets/site.css?v=d50ae081">
 <link rel="stylesheet" href="../../assets/admin.css?v=2377d60d">
 </head>
 <body>
