@@ -2,7 +2,7 @@
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
     "pages": 510,
-    "pagesNeedingABrowser": 108,
+    "pagesNeedingABrowser": 111,
     "pagesNeedingAPerson": 27,
     "links": 520,
     "pickupLinks": 138,
@@ -8256,7 +8256,8 @@
     },
     {
       "url": "https://www.phillypack.org/",
-      "how": "fetch",
+      "how": "browser",
+      "why": "On 2026-12-21 a plain fetch from a script was served a “Please wait while your request is being verified” page, while a headless browser read the summer camp page.",
       "programs": [
         "philly-pack"
       ],
@@ -8264,7 +8265,8 @@
     },
     {
       "url": "https://www.phillypack.org/registration/",
-      "how": "fetch",
+      "how": "browser",
+      "why": "On 2026-12-21 a plain fetch from a script was served a “Please wait while your request is being verified” page, while a headless browser read the summer camp page.",
       "programs": [
         "philly-pack"
       ],
@@ -8272,7 +8274,8 @@
     },
     {
       "url": "https://www.phillypack.org/schedule/",
-      "how": "fetch",
+      "how": "browser",
+      "why": "On 2026-12-21 a plain fetch from a script was served a “Please wait while your request is being verified” page, while a headless browser read the summer camp page.",
       "programs": [
         "philly-pack"
       ],
@@ -9250,23 +9253,12 @@
     "season": 2026,
     "summary": {
       "camps": 73,
-      "showingNextSummer": 34,
+      "showingNextSummer": 35,
       "needingABrowser": 38,
       "needingAPerson": 2,
-      "notReadYet": 27
+      "notReadYet": 28
     },
     "list": [
-      {
-        "camp": "ensemble-arts-summer-arts-sessions",
-        "name": "Ensemble Arts Philly Middle School Summer Arts Sessions",
-        "season": null,
-        "checked": "2026-12-16",
-        "url": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
-        "how": "fetch",
-        "look": "Under “Summer Arts Sessions (Middle School)”, which opens on a click in a browser; a plain fetch has the text in the HTML. “Program Dates” gives the days and hours, and the line under them says whether the application is open.",
-        "notes": "Read on 2026-12-11 with a plain fetch and a headless browser. The dates have no year. The address is on /plan-your-visit/getting-here.",
-        "signup": "By application and personal statement. The page says the application for this summer is closed and doesn’t say yet when next summer’s opens."
-      },
       {
         "camp": "neighborhub-summer-in-the-city",
         "name": "The NeighborHub: Summer in the City",
@@ -9276,6 +9268,17 @@
         "how": "fetch",
         "look": "The Summer Camp page lists ages, hours, the weekly rate and the sibling discount. The register button goes to Jumbula.",
         "notes": "Use the address with the closing slash: without it the site served a bot check on December 3, 2026. The new site, theneighborhubphilly.org/summer, still showed 2025's Discovery Camp weeks."
+      },
+      {
+        "camp": "ensemble-arts-summer-arts-sessions",
+        "name": "Ensemble Arts Philly Middle School Summer Arts Sessions",
+        "season": null,
+        "checked": "2026-12-21",
+        "url": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
+        "how": "fetch",
+        "look": "Under “Summer Arts Sessions (Middle School)”, which opens on a click in a browser; a plain fetch has the text in the HTML. “Program Dates” gives the days and hours, and the line under them says whether the application is open.",
+        "notes": "Read on 2026-12-11 with a plain fetch and a headless browser. The dates have no year. The address is on /plan-your-visit/getting-here.",
+        "signup": "By application and personal statement. The page says the application for this summer is closed and doesn’t say yet when next summer’s opens."
       },
       {
         "camp": "coco-academy-summer-camp",
@@ -9310,17 +9313,6 @@
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
-        "camp": "abington-art-center-camps",
-        "name": "Abington Art Center summer camps",
-        "season": 2026,
-        "checked": "2026-12-15",
-        "url": "https://abingtonartcenter.org/studio-school/camps/",
-        "how": "browser",
-        "look": "The Camps page gives the season’s dates under “Summer Camp”, the age groups under “Important Information”, and the noon and 4 pm pick-up times in the Camp Checklist.",
-        "notes": "Read with a plain fetch and a headless browser on 2026-12-15; read it in a browser, as the footer naming Abington Art Center is drawn by script. Prices are only on the registration site (canvas.abingtonartcenter.org), which showed a Vercel bot check that day.",
-        "signup": "For 2026, camp details came out the first week of February and registration opened February 10, 2026. The page doesn’t give next summer’s dates yet."
-      },
-      {
         "camp": "college-settlement-day-camp",
         "name": "Day Camp at the Summer Camps at College Settlement",
         "season": 2026,
@@ -9341,49 +9333,6 @@
         "look": "The Summer Camp page now says “Enrollment is Closed” and no longer shows dates, hours, ages or the weekly rate; look there for next summer’s details. Sign-up is a linked interest form when open.",
         "notes": "The site sits behind Cloudflare: a plain curl got HTTP 403 on 2026-11-01 while a headless browser read the page; the Camp Info section is in the page text.",
         "signup": "For 2026 the interest form opened March 1, with a May 31 deadline."
-      },
-      {
-        "camp": "yes-and-camp",
-        "name": "Yes! And… Collaborative Arts camps",
-        "season": 2026,
-        "checked": "2026-12-15",
-        "url": "https://www.yesandcamp.org/summer-camps",
-        "how": "browser",
-        "look": "The summer camps page links to a page per camp (Imagination Camp, Theater Camp). Each has a “Dates” block and a “Tuition and Fees” section.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work.",
-        "signup": "For 2026, dates came out January 15 and sign-ups opened January 27 for returning families and February 1 for new ones."
-      },
-      {
-        "camp": "zoomdance-camp",
-        "name": "ZoomDance camp",
-        "season": 2026,
-        "checked": "2026-12-15",
-        "url": "https://zoomdance.com/camps/",
-        "how": "browser",
-        "look": "Dates, ages, hours and location are at the top. Pricing is under the “Sliding Scale Pricing” heading, whose text is in the page for a headless browser.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
-      },
-      {
-        "camp": "germantown-friends-summer-camps",
-        "name": "Germantown Friends School Summer Camps",
-        "season": 2026,
-        "checked": "2026-12-16",
-        "url": "https://www.germantownfriends.org/community/summer-camps",
-        "how": "browser",
-        "look": "The intro gives the season’s dates. “Info & Logistics” has cost, discounts, the shuttle and example daily schedules; each camp’s grades, dates, times and price are in the “Camp Offerings & Schedule” list.",
-        "notes": "A plain fetch got HTTP 403 on 2026-12-08 and 2026-12-16; a headless browser read it on 2026-12-16.",
-        "signup": "The page still describes summer 2026; no registration date for next summer is posted."
-      },
-      {
-        "camp": "philly-pack-summer-camp",
-        "name": "Philly PACK",
-        "season": 2026,
-        "checked": "2026-12-16",
-        "url": "https://www.phillypack.org/summer-camp/",
-        "how": "fetch",
-        "look": "Each camp has a dated heading with the grades, the tuition and a Register link; the page says when registration opens.",
-        "notes": "The address and phone are on /contact-us/. On 2026-11-05 the page still described summer 2026: it said five weeks but listed four camps, and gave no extended-day care.",
-        "signup": "Registration opens January 15. The 2026 page lists each camp with its own Register link."
       },
       {
         "camp": "skateboard-academy-rizzo-rink",
@@ -9666,15 +9615,47 @@
         "look": "A week-by-week table lists “Woodmere Art Museum, Chestnut Hill”. Each site’s dates, hours, ages, address, price and sign-up link sit in a pop-up opened by its button; the pop-up text is in the page for a headless browser."
       },
       {
-        "camp": "miquon-day-camp",
-        "name": "Miquon Day Camp",
-        "season": 2027,
-        "checked": "2026-12-07",
-        "url": "https://www.miquon.org/camp/info-registration",
+        "camp": "abington-art-center-camps",
+        "name": "Abington Art Center summer camps",
+        "season": 2026,
+        "checked": "2026-12-21",
+        "url": "https://abingtonartcenter.org/studio-school/camps/",
         "how": "browser",
-        "look": "Weeks, hours and the weekly fee are in collapsed sections (Summer Dates and Hours, 2027 Camp Fees) on the Info & Registration page; read the page text rather than what shows on screen.",
-        "notes": "On 2026-12-07 the camp’s other pages (After Camp Care, Transportation, Contact) showed a Cloudflare bot check to a headless browser; only Info & Registration opened.",
-        "signup": "Registration for summer 2027 opens January 4, 2027, through the camp’s CampSite accounts."
+        "look": "The Camps page gives the season’s dates under “Summer Camp”, the age groups under “Important Information”, and the noon and 4 pm pick-up times in the Camp Checklist.",
+        "notes": "Read with a plain fetch and a headless browser on 2026-12-15; read it in a browser, as the footer naming Abington Art Center is drawn by script. Prices are only on the registration site (canvas.abingtonartcenter.org), which showed a Vercel bot check that day.",
+        "signup": "For 2026, camp details came out the first week of February and registration opened February 10, 2026. The page doesn’t give next summer’s dates yet."
+      },
+      {
+        "camp": "germantown-friends-summer-camps",
+        "name": "Germantown Friends School Summer Camps",
+        "season": 2026,
+        "checked": "2026-12-21",
+        "url": "https://www.germantownfriends.org/community/summer-camps",
+        "how": "browser",
+        "look": "The intro gives the season’s dates. “Info & Logistics” has cost, discounts, the shuttle and example daily schedules; each camp’s grades, dates, times and price are in the “Camp Offerings & Schedule” list.",
+        "notes": "A plain fetch got HTTP 403 on 2026-12-08 and 2026-12-16; a headless browser read it on 2026-12-16.",
+        "signup": "The page still describes summer 2026; no registration date for next summer is posted."
+      },
+      {
+        "camp": "yes-and-camp",
+        "name": "Yes! And… Collaborative Arts camps",
+        "season": 2026,
+        "checked": "2026-12-21",
+        "url": "https://www.yesandcamp.org/summer-camps",
+        "how": "browser",
+        "look": "The summer camps page links to a page per camp (Imagination Camp, Theater Camp). Each has a “Dates” block and a “Tuition and Fees” section.",
+        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work.",
+        "signup": "For 2026, dates came out January 15 and sign-ups opened January 27 for returning families and February 1 for new ones."
+      },
+      {
+        "camp": "zoomdance-camp",
+        "name": "ZoomDance camp",
+        "season": 2026,
+        "checked": "2026-12-21",
+        "url": "https://zoomdance.com/camps/",
+        "how": "browser",
+        "look": "Dates, ages, hours and location are at the top. Pricing is under the “Sliding Scale Pricing” heading, whose text is in the page for a headless browser.",
+        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
         "camp": "philly-rock-gym-camps",
@@ -9721,16 +9702,6 @@
         "signup": "Registration for summer 2027 opens January 11, 2027."
       },
       {
-        "camp": "camp-schuylkill",
-        "name": "Camp Schuylkill at the Schuylkill Center",
-        "season": 2027,
-        "checked": "2026-12-12",
-        "url": "https://schuylkillcenter.org/education/camp-schuylkill/",
-        "how": "fetch",
-        "look": "The season dates sit at the top of the Camp Schuylkill page and the prices are listed per age group lower down.",
-        "signup": "Registration opened to members on November 23, 2026 and opens to the public on January 4, 2027. 5% off for registering through January 31."
-      },
-      {
         "camp": "morris-arboretum-camp",
         "name": "Nature Explorers at Morris Arboretum & Gardens",
         "season": 2027,
@@ -9763,27 +9734,6 @@
         "signup": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am."
       },
       {
-        "camp": "friends-central-summer-programs",
-        "name": "Friends’ Central Summer Programs",
-        "season": 2027,
-        "checked": "2026-12-14",
-        "url": "https://www.fcsprograms.org/about-us/programs-overview",
-        "how": "browser",
-        "look": "The programs overview lists each camp’s location, ages, dates, hours and price range in plain text. Week packages (/enrollment/pricing), daily schedules (/enrollment/dates-and-schedules) and before and after care (/programs/additional-options) sit in tabs a browser shows only on a click.",
-        "notes": "A plain fetch got HTTP 403 on 2026-12-14; a browser reads it. Prices are packages of three to seven weeks, not a weekly rate.",
-        "signup": "Enrollment for summer 2027 opens January 4, 2027, through CampMinder."
-      },
-      {
-        "camp": "makom-community-camp",
-        "name": "Makom Community",
-        "season": 2027,
-        "checked": "2026-12-14",
-        "url": "https://makomcommunity.org/schools-out-camp/",
-        "how": "fetch",
-        "look": "“Camp Days for the 2026-2027 school year” is a dated list; Summer Break Camp is the last line. The $90 day price and the $100 late price are in the text above it.",
-        "notes": "The site lists two addresses (2401 Washington Ave and 1311 S Juniper St) without saying which holds camp; Makom’s manager told us camp is at 2401 Washington Ave."
-      },
-      {
         "camp": "moore-young-artists",
         "name": "Moore College of Art & Design youth courses",
         "season": 2027,
@@ -9802,16 +9752,6 @@
         "how": "fetch",
         "look": "Weeks are on the overview page. Hours, price and discounts are in the text of each camp’s own subpage, which links to Mindbody for booking.",
         "notes": "Three camp subpages with the year in their titles, so the addresses may change for 2027."
-      },
-      {
-        "camp": "school-of-rock-philadelphia",
-        "name": "School of Rock Philadelphia",
-        "season": 2027,
-        "checked": "2026-12-14",
-        "url": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
-        "how": "fetch",
-        "look": "The listing page gives camp names and dates. Each camp’s own page holds hours, ages and price.",
-        "notes": "The listing page can still return last year’s line-up with no prices; open a dated camp page for the price."
       },
       {
         "camp": "arden-summer-camp",
@@ -10026,6 +9966,69 @@
         "look": "The summer day camp page lists every branch and a Camp Finder. Week dates and member and non-member rates are most likely in the registration portal or the linked Camp Handbook PDF.",
         "notes": "Each branch has its own page, on the pattern philaymca.org/camps/summer-day-camp/roxborough-ymca-summer-camp/; the registration dates sit at the top of the branch page under “Registration Dates”.",
         "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. The 2027 Day Camp Handbook is coming soon."
+      },
+      {
+        "camp": "camp-schuylkill",
+        "name": "Camp Schuylkill at the Schuylkill Center",
+        "season": 2027,
+        "checked": "2026-12-21",
+        "url": "https://schuylkillcenter.org/education/camp-schuylkill/",
+        "how": "fetch",
+        "look": "The season dates sit at the top of the Camp Schuylkill page and the prices are listed per age group lower down.",
+        "signup": "Registration opened to members on November 23, 2026 and opens to the public on January 4, 2027. 5% off for registering through January 31."
+      },
+      {
+        "camp": "friends-central-summer-programs",
+        "name": "Friends’ Central Summer Programs",
+        "season": 2027,
+        "checked": "2026-12-21",
+        "url": "https://www.fcsprograms.org/about-us/programs-overview",
+        "how": "browser",
+        "look": "The programs overview lists each camp’s location, ages, dates, hours and price range in plain text. Week packages (/enrollment/pricing), daily schedules (/enrollment/dates-and-schedules) and before and after care (/programs/additional-options) sit in tabs a browser shows only on a click.",
+        "notes": "A plain fetch got HTTP 403 on 2026-12-14; a browser reads it. Prices are packages of three to seven weeks, not a weekly rate.",
+        "signup": "Enrollment for summer 2027 opens January 4, 2027, through CampMinder."
+      },
+      {
+        "camp": "makom-community-camp",
+        "name": "Makom Community",
+        "season": 2027,
+        "checked": "2026-12-21",
+        "url": "https://makomcommunity.org/schools-out-camp/",
+        "how": "fetch",
+        "look": "“Camp Days for the 2026-2027 school year” is a dated list; Summer Break Camp is the last line. The $90 day price and the $100 late price are in the text above it.",
+        "notes": "The site lists two addresses (2401 Washington Ave and 1311 S Juniper St) without saying which holds camp; Makom’s manager told us camp is at 2401 Washington Ave."
+      },
+      {
+        "camp": "miquon-day-camp",
+        "name": "Miquon Day Camp",
+        "season": 2027,
+        "checked": "2026-12-21",
+        "url": "https://www.miquon.org/camp/info-registration",
+        "how": "browser",
+        "look": "Weeks, hours and the weekly fee are in collapsed sections (Summer Dates and Hours, 2027 Camp Fees) on the Info & Registration page; read the page text rather than what shows on screen.",
+        "notes": "On 2026-12-07 the camp’s other pages (After Camp Care, Transportation, Contact) showed a Cloudflare bot check to a headless browser; only Info & Registration opened.",
+        "signup": "Registration for summer 2027 opens January 4, 2027, through the camp’s CampSite accounts."
+      },
+      {
+        "camp": "philly-pack-summer-camp",
+        "name": "Philly PACK",
+        "season": 2027,
+        "checked": "2026-12-21",
+        "url": "https://www.phillypack.org/summer-camp/",
+        "how": "fetch",
+        "look": "Each camp has a dated heading with the grades, the tuition and a Register link; the page says when registration opens.",
+        "notes": "The address and phone are on /contact-us/. On 2026-11-05 the page still described summer 2026: it said five weeks but listed four camps, and gave no extended-day care.",
+        "signup": "Registration for summer 2027 opens January 15."
+      },
+      {
+        "camp": "school-of-rock-philadelphia",
+        "name": "School of Rock Philadelphia",
+        "season": 2027,
+        "checked": "2026-12-21",
+        "url": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
+        "how": "fetch",
+        "look": "The listing page gives camp names and dates. Each camp’s own page holds hours, ages and price.",
+        "notes": "The listing page can still return last year’s line-up with no prices; open a dated camp page for the price."
       }
     ],
     "todo": [
@@ -10130,12 +10133,12 @@
       {
         "name": "Briar Bush Nature Center summer camps",
         "url": "https://www.briarbush.org/summer-camp-guide",
-        "why": "Read on 2026-12-13: summer 2027 is posted (nature camps for ages 4–12 in Abington, members’ registration January 28, 2027 and general registration January 29), but the camp is run by Abington Township’s Parks and Recreation Department, and none of the kinds of vouch covers a township, so it waits for Josh."
+        "why": "Read on 2026-12-13: summer 2027 is posted (nature camps for ages 4–12 in Abington, members’ registration January 28, 2027 and general registration January 29), but the camp is run by Abington Township’s Parks and Recreation Department, and none of the kinds of vouch covers a township, so it waits for Josh. Still the same on 2026-12-21."
       },
       {
         "name": "Abington Friends School Summer Camp",
         "url": "https://www.abingtonfriends.net/our-community/summer-camp",
-        "why": "Read in a browser on 2026-12-14: a day camp for ages 3 to 12 at the school in Jenkintown, but the page still gives summer 2026 (June 22 to July 31, 2026) and no hours or price."
+        "why": "Read in a browser on 2026-12-14: a day camp for ages 3 to 12 at the school in Jenkintown, but the page still gives summer 2026 (June 22 to July 31, 2026) and no hours or price. Still the same on 2026-12-21."
       },
       {
         "name": "Cheltenham Center for the Arts Summer Art Camp",
@@ -10161,6 +10164,11 @@
         "name": "Perkins Center for the Arts Summer Arts Camp (Moorestown)",
         "url": "https://perkinsarts.org/education/summer-camp/",
         "why": "Read on 2026-12-19: summer 2027 is posted (four two-week sessions from June 21 to August 13, 2027, 9 am to 4 pm, ages 6–14 at 395 Kings Highway, Moorestown, NJ, about 11 miles from City Hall), and the nonprofit Perkins Center For The Arts (EIN 22-2132838) runs it, but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which could not be read on 2026-12-19. Its price wasn’t on the page."
+      },
+      {
+        "name": "Markeim Summer Arts Camp (Haddonfield)",
+        "url": "https://markeimartscenter.org/event/markeim-summer-arts-camp-2027/",
+        "why": "Read on 2026-12-21: summer 2027 is posted (eleven weeks from June 21 to September 3, 2027, grades K–5, $250 to $575 a week at 104 Walnut St, Haddonfield, NJ), run by the nonprofit Markeim Art Center (EIN 21-0732590), but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser on 2026-12-21."
       }
     ],
     "dropped": [
