@@ -12,7 +12,10 @@
   var FIRST_FOLLOW = host.getAttribute('data-first-follow') === '1';   // ask a new account whether it wants its school's dates
   var KL_KEY = host.getAttribute('data-kl-key') || '', KL_LIST = host.getAttribute('data-kl-list') || '';   // the email list accounts are added to
   var GOOGLE = host.getAttribute('data-google') || '';      // Google's public client id for "sign in with Google"; empty turns it off
-  var LIST_NOTE = KL_LIST ? 'Making an account adds your name and email to our email list, for occasional news about the site. Every email has an unsubscribe link.' : '';
+  // Step M3 ("listingPage" on /edit/switches/): the managers page opens on the listing, and the account tab to it says
+  // "Your listing". The build marks the menu's account button with it (data-lp), and site.js draws the menu from it.
+  var LP = !!document.querySelector('.nav-cta.when-in[data-lp]');
+  var LIST_NOTE = KL_LIST ?'Making an account adds your name and email to our email list, for occasional news about the site. Every email has an unsubscribe link.' : '';
   var DAYS = [['mon', 'Monday', 'Mon'], ['tue', 'Tuesday', 'Tue'], ['wed', 'Wednesday', 'Wed'], ['thu', 'Thursday', 'Thu'], ['fri', 'Friday', 'Fri']];
   // A week can also carry weekend classes. On a device they sit beside the five days (board.wk); once they leave it
   // they travel as two more days, "sat" and "sun", holding program ids (and a class the program lists), nothing else.
@@ -72,7 +75,15 @@
   function acctStrip(box, active, hasListings, here, pick) {
     var nav = el('nav', 'jump acct-tabs'), links = {}; nav.setAttribute('aria-label', 'Your account');
     var yearOn = !!document.querySelector('[data-groups][data-year="1"]');   // the to-do list exists where the days off do
-    ACCT_TABS.forEach(function (t) {
+    var tabs = ACCT_TABS;
+    // Step M3: the tab to the listing says "Your listing", and comes first for a program manager with no kids or plans
+    // (it stays last for a parent).
+    if (LP) {
+      var mgrOnly = get('pas-role') === 'manager' && get('pas-parent') !== '1';
+      tabs = ACCT_TABS.map(function (t) { return t[0] === 'listings' ? [t[0], +(get('pas-claims') || 0) > 1 ? 'Your listings' : 'Your listing', t[2], t[3]] : t; });
+      if (mgrOnly) tabs = tabs.filter(function (t) { return t[0] === 'listings'; }).concat(tabs.filter(function (t) { return t[0] !== 'listings'; }));
+    }
+    tabs.forEach(function (t) {
       if (t[0] === 'listings' && !hasListings) return;
       if (t[0] === 'todo' && !yearOn) return;
       if (t[0] === 'kids' && !host.getAttribute('data-kids')) return;   // Kids' Playground is on the live site only
@@ -176,9 +187,9 @@
   // for a manager the names of the listings they hold. Nothing else about the person goes with it.
   function noteRole(u, listings) {
     if (!u || !/^(parent|manager)$/.test(u.role || '')) return;
-    var menuWas = [get('pas-role'), get('pas-premium'), get('pas-parent')].join('|');
+    var menuWas = [get('pas-role'), get('pas-premium'), get('pas-parent'), get('pas-claims')].join('|');
     noteMenu(u);
-    if ([get('pas-role'), get('pas-premium'), get('pas-parent')].join('|') !== menuWas && window.pasNavRole) window.pasNavRole();   // the menu changes on this page too
+    if ([get('pas-role'), get('pas-premium'), get('pas-parent'), get('pas-claims')].join('|') !== menuWas && window.pasNavRole) window.pasNavRole();   // the menu changes on this page too
     noteList(u, listings);
   }
   // What the menu goes by: the role, whether every listing held is premium, and whether there's a family.
@@ -190,6 +201,7 @@
     }
     if (typeof u.premium === 'boolean') set('pas-premium', u.premium ? '1' : null);   // the menu's button for a manager: premium, or their listings once every one is premium
     if (typeof u.family === 'boolean') set('pas-parent', u.role === 'parent' || u.family ? '1' : null);   // a manager who plans for kids keeps the parent's menu
+    if (typeof u.claims === 'number') set('pas-claims', u.claims > 0 ? String(u.claims) : null);   // how many listings, for "Your listing(s)" (step M3)
   }
   function noteList(u, listings) {
     if (!KL_KEY || !u.email || !u.listed) return;
@@ -1785,7 +1797,7 @@
       out.appendChild(el('p', 'hint', 'Deleting your account removes your email, the school, grades and weeks kept in your profile, what you follow and your favorites, every week you shared, and every group you made (for everyone in it). Rosters saved on this device stay.'));
       so.addEventListener('click', function () { call('logout', {}).then(function () { set('pas-in', null); drawSignedOut(); }); });
       sa.addEventListener('click', function () { call('logout_all', {}).then(function () { set('pas-in', null); drawSignedOut(); }); });
-      twoTap(del, 'Tap again to delete everything', function () { (window.pasMarks ? window.pasMarks.clear().then(null, function () { /* the unsubscribe link still works */ }) : Promise.resolve()).then(function () { return call('delete_account', {}); }).then(function (r) { if (r.ok) { set('pas-in', null); set('pas-role', null); set('pas-kl-role', null); unlinkAll(); drawSignedOut('Your account and everything you shared are deleted.'); } }); });
+      twoTap(del, 'Tap again to delete everything', function () { (window.pasMarks ? window.pasMarks.clear().then(null, function () { /* the unsubscribe link still works */ }) : Promise.resolve()).then(function () { return call('delete_account', {}); }).then(function (r) { if (r.ok) { set('pas-in', null); set('pas-role', null); set('pas-claims', null); set('pas-kl-role', null); unlinkAll(); drawSignedOut('Your account and everything you shared are deleted.'); } }); });
       put(out, 'account', 'you');
       // Arriving on a link to one part of the account: open the tab it is on. A part further down its tab is scrolled
       // to as well (the page was empty when the browser looked for it).
@@ -1859,7 +1871,10 @@
       call('readback_answer', body).then(function (r) {
         if (!r.ok) { done(r.message || 'That didn’t go through. Try again.', true); return; }
         pushStep(r.fixed ? 'readback_no' : r.confirmed ? 'readback_yes' : 'readback_seen');
-        if (r.fixed) { sset('pas-rb-fix', JSON.stringify({ listing: r.listing, body: r.body, values: r.values || null })); tabOf[r.listing] = 'update'; }
+        if (r.fixed) {
+          sset('pas-rb-fix', JSON.stringify({ listing: r.listing, body: r.body, values: r.values || null })); tabOf[r.listing] = 'update';
+          if (LP) { lpCur = r.listing; lpWant = { listing: r.listing, part: 'dates', focus: 'textarea[id^="cd-"]' }; }   // on the listing's page: "Days, hours and price", with the update open
+        }
         done(r.said || '', false);
       });
     };
@@ -1888,6 +1903,7 @@
       // (the days, the hours that end in "Pick up by", the pickup schools), so a Sunday class is never written as a
       // weekday one again. Its weekend classes have their own fields below.
       var wkOnly = !!(f.more && f.more.wd === 0 && f.more.wk);
+      if (wkOnly) form.className += ' lf-wk';
       form.appendChild(el('h4', null, wkOnly ? 'Price and grades' : 'Days, hours and price'));
       form.appendChild(el('p', 'hint', f.np && f.np.length ? 'Families see “Not posted yet” for what’s missing. Fill in what you can.' : 'Change what’s different. Leave the rest as it is.'));
       var boxes = [], from = null, to = null, disB = null, hoursTouched = false;
@@ -2252,6 +2268,7 @@
     var tellRole = function () {
       if (!cMe) return;
       if (cClaims.some(function (c) { return c.status !== 'declined'; })) cMe.role = 'manager';
+      cMe.claims = cClaims.filter(function (c) { return c.status !== 'declined'; }).length;   // for the menu's "Your listing(s)" (step M3)
       noteRole(cMe, claimNames());
     };
     var signedIn = function (user) {
@@ -2332,8 +2349,12 @@
         f.appendChild(el('h4', null, was ? 'Change “' + was.entry.title + '”' : 'Your event'));
         var lead = el('p', 'hint', was ? (was.on ? 'A new date, time, place or price shows on the site at once. New words are read first, and the earlier ones stay up until then.' : 'It’s read again before it goes up.') : 'For something that happens once. Classes, camps, terms and sign-up dates go in your listing’s own fields, free and with no limit: ');
         if (!was) {
-          var upd = btn('clear', 'open the Update tab');
-          upd.addEventListener('click', function () { var mineBox = f.closest('.claim'), tb = mineBox && mineBox.querySelector('[data-tab-go="update"]'); if (tb) { tb.click(); tb.focus(); } });
+          var upd = btn('clear', LP ? 'open Days, hours and price' : 'open the Update tab');
+          upd.addEventListener('click', function () {
+            var mineBox = f.closest('.claim');
+            if (mineBox && mineBox.classList.contains('lp')) { goPart(mineBox, c, 'dates'); return; }   // the listing's page (step M3)
+            var tb = mineBox && mineBox.querySelector('[data-tab-go="update"]'); if (tb) { tb.click(); tb.focus(); }
+          });
           lead.appendChild(upd); lead.appendChild(document.createTextNode('.'));
         }
         f.appendChild(lead);
@@ -2414,11 +2435,16 @@
     };
 
     // one listing the account holds: its status, a change to send, a photo
-    var claimItem = function (c) {
-      var item = el('div', 'claim');
-      var nameH = el('h3', null, c.name); item.appendChild(nameH);
-      if (c.premium && c.status === 'ok' && !c.gone) { nameH.appendChild(document.createTextNode(' ')); nameH.appendChild(el('span', 'pm-tease-tag pm-on', 'Premium')); }
-      item.appendChild(el('p', 'claim-status ' + c.status, STATUS[c.status] || c.status));
+    // lp: the managers page opening on the listing (step M3, while "listingPage" is on): the band above says the name and
+    // where the claim stands, and the same tools go into the parts of one page (lpFinish()) in place of tabs.
+    var claimItem = function (c, lp) {
+      var item = el('div', 'claim' + (lp ? ' lp' : ''));
+      if (lp) item.setAttribute('data-listing', c.listing);
+      else {
+        var nameH = el('h3', null, c.name); item.appendChild(nameH);
+        if (c.premium && c.status === 'ok' && !c.gone) { nameH.appendChild(document.createTextNode(' ')); nameH.appendChild(el('span', 'pm-tease-tag pm-on', 'Premium')); }
+        item.appendChild(el('p', 'claim-status ' + c.status, STATUS[c.status] || c.status));
+      }
       if (c.status === 'pending') item.appendChild(el('p', 'hint', 'This listing’s website is one many people share, so a person checks the claim. You’ll get an email either way.'));
       if (c.status === 'declined') item.appendChild(el('p', 'hint', 'We couldn’t confirm this one. Reply to the email we sent if that looks wrong.'));
       if (c.gone) item.appendChild(el('p', 'hint', 'This listing has been taken off the site.'));
@@ -2444,7 +2470,13 @@
         // The listing's tools are on tabs, so the box is one screen and not six. Each tab is a plain box that the
         // parts below are put into; a tab with nothing in it is left out.
         var T = { over: el('div'), update: el('div'), photos: el('div'), words: el('div'), events: el('div'), word: el('div'), sponsor: el('div'), premium: el('div') };
+        // On tabs, families asking, the space question, school closings and billing are on the Overview tab; on the
+        // listing's page each has a place of its own: its part, the last row of "What now?", "Days, hours and price"
+        // and the foot.
+        if (lp) { T.lp = true; T.asking = el('div'); T.space = el('div'); T.closures = el('div'); T.bill = el('div'); }
+        else { T.asking = T.over; T.space = T.over; T.closures = T.over; T.bill = T.over; }
         var finish = function () {
+          if (lp) return lpFinish(item, c, T);
           var tabs = [['over', 'Overview'], ['update', 'Update'], ['photos', c.premium ? 'Photos & logo' : 'Photo'], ['words', 'Words & offer'], ['events', 'Events'], ['word', 'Spread the word'], ['sponsor', 'Sponsored tile'], ['premium', 'Premium']]
             .filter(function (t) { return T[t[0]].firstChild; }).map(function (t) { return [t[0], t[1], T[t[0]]]; });
           item.appendChild(tabset(c.name, tabs, tabOf[c.listing], function (id) { tabOf[c.listing] = id; pushStep('tab_' + id); }));
@@ -2474,13 +2506,14 @@
         }
         // families asking (Phase 14): how many households asked whether it picks up from their school, by school, and
         // the answer given. A count, never who. Each school has three answers: adding the school (the listing's own
-        // pickup field, on the Update tab), or one of two fixed words the families are told.
-        if (c.requests) {
+        // pickup field, on the Update tab), or one of two fixed words the families are told. On the listing's page it is
+        // a part of its own, shown while anyone has asked.
+        if (c.requests && (!lp || c.requests.length)) {
           var rqBox = el('div', 'claim-req'); rqBox.id = 'asking-' + c.listing.replace(/[^a-z0-9]/g, '-');
           rqBox.appendChild(el('h4', null, 'Families asking'));
           rqBox.appendChild(el('p', 'hint', c.requests.length ? 'Families who asked whether you pick up from their school. You see how many, never who, and each family is told what you answer.' : 'When a family asks whether you pick up from their school, the count shows here, school by school. You never see who asked, and each family is told what you answer.'));
           var openPickup = function (sid) {   // "We pick up there now": the listing's own pickup schools, with this one picked
-            var tb = item.querySelector('[role="tab"][data-tab-go="update"]'); if (tb) tb.click();
+            goPart(item, c, 'dates');
             var sel = document.getElementById('lf-pick-' + c.listing);
             if (!sel) { var other = document.getElementById('ce-' + c.listing); if (other) { other.focus(); } return; }
             Array.prototype.forEach.call(sel.options, function (o) { if (o.value === sid) o.selected = true; });
@@ -2514,14 +2547,16 @@
             });
             rqBox.appendChild(rul);
           }
-          T.over.appendChild(rqBox);
+          T.asking.appendChild(rqBox);
         }
         // is there space: one of three words, on the listing straight away, and off again after a month
         var spBox = el('div', 'claim-space');
         spBox.appendChild(el('h4', null, 'Is there space right now?'));
         var spNow = c.space ? c.space.s : '';
         var spRow = el('div', 'actions'), spSay = el('p', 'hint');
-        spSay.textContent = c.space ? 'Showing on your listing since ' + shortDate(c.space.t) + '. It comes down after 30 days unless you set it again.' : 'Parents see this on your listing straight away. It comes down after 30 days unless you set it again, so it never goes stale.';
+        spSay.textContent = c.space ? 'Showing on your listing since ' + shortDate(c.space.t) + '. It comes down after 30 days unless you set it again.'
+          : lp && c.spaceOut ? 'Your last answer ran out on ' + shortDate(c.spaceOut) + ', so parents don’t see one now. Set it again and it stays up for 30 days.'
+          : 'Parents see this on your listing straight away. It comes down after 30 days unless you set it again, so it never goes stale.';
         [['open', 'Spots open'], ['waitlist', 'Waitlist'], ['full', 'Full'], ['', 'Don’t show']].forEach(function (o) {
           var b = btn('kid', o[1]); b.setAttribute('aria-pressed', String(spNow === o[0]));
           b.addEventListener('click', function () {
@@ -2533,7 +2568,7 @@
           spRow.appendChild(b);
         });
         spBox.appendChild(spRow); spBox.appendChild(spSay);
-        T.over.appendChild(spBox);
+        T.space.appendChild(spBox);
         // School closings (step P8): what the program usually does when schools close and on an early dismissal. Fixed
         // answers, on the listing at once; when the District closes, families see them until the program answers the
         // day's roll call.
@@ -2562,7 +2597,7 @@
           });
           if (c.closure.t) clSay.textContent = 'Showing on your listing since ' + shortDate(c.closure.t) + '.';
           clBox.appendChild(clSay);
-          T.over.appendChild(clBox);
+          T.closures.appendChild(clBox);
         }
         // asking their own families for a review: a link that opens the form with the program already chosen
         if (c.listing.charAt(0) === 'p') {
@@ -2570,7 +2605,7 @@
           askBox.appendChild(el('h4', null, 'Ask your families for a review'));
           askBox.appendChild(el('p', 'hint', 'Reviews are what parents read first. This link opens the review form with ' + c.name + ' already chosen. Send it to every family, not only the ones you expect to be happy. Each review is read before it’s posted, and a program can’t review itself.'));
           var askUrl = ''; try { askUrl = new URL(page('review/') + '?program=' + encodeURIComponent(c.listing.slice(2)), location.href).href; } catch (e) { askUrl = ''; }
-          var askIn = el('input'); askIn.type = 'text'; askIn.readOnly = true; askIn.value = askUrl; askIn.setAttribute('aria-label', 'Review link for ' + c.name); askIn.addEventListener('focus', function () { askIn.select(); });
+          var askIn = el('input', 'rv-link'); askIn.type = 'text'; askIn.readOnly = true; askIn.value = askUrl; askIn.setAttribute('aria-label', 'Review link for ' + c.name); askIn.addEventListener('focus', function () { askIn.select(); });
           var askMsg = 'We’re listed on Philly After School, a free site Philadelphia parents use to find after-school programs. If your child comes to ' + c.name + ', a short review helps other families find us. It takes about two minutes: ' + askUrl;
           var askSay = el('span', 'hint'); askSay.setAttribute('aria-live', 'polite');
           var copyIt = function (text, done) {
@@ -2612,6 +2647,8 @@
         // step M2's fields while that switch is on: weekend classes, sign-up dates, the sign-up link, next term and the
         // day-off camp dates on a program; a camp's own weeks, hours, care, price and sign-up dates (moreForms)
         if (c.fields && c.fields.more) moreForms(c).forEach(function (x) { T.update.appendChild(x); });
+        // on the listing's page, what the program does when schools close comes next in "Days, hours and price"
+        if (lp && T.closures.firstChild) T.update.appendChild(T.closures);
         // a change: dates, cost, hours, anything else
         var form = el('form', 'g-form claim-edit');
         form.appendChild(el('h4', null, 'Send an update'));
@@ -2635,7 +2672,7 @@
         var fs2 = el('p', 'g-status'); fs2.setAttribute('aria-live', 'polite'); form.appendChild(fs2);
         var sb = el('button', 'btn primary', 'Send the update'); sb.type = 'submit';
         var fa2 = el('div', 'actions'); fa2.appendChild(sb); form.appendChild(fa2);
-        var seeRow = el('div', 'actions claim-see'); seeRow.appendChild(view); item.appendChild(seeRow);
+        if (!lp) { var seeRow = el('div', 'actions claim-see'); seeRow.appendChild(view); item.appendChild(seeRow); }   // on the listing's page the band links to it
         form.addEventListener('submit', function (e) {
           e.preventDefault();
           var parts = [['Dates', fd.value], ['Cost', fc.value], ['Days and hours', fh.value], ['Other', fo.value]].filter(function (x) { return x[1].replace(/\s+/g, '') !== ''; });
@@ -2650,7 +2687,18 @@
             cClaims = r.claims || []; render();
           });
         });
-        T.update.appendChild(form);
+        // On the listing's page "Send an update" is a long form: it opens inside its part when asked for, by its button,
+        // by "Not quite" on a reading (the lines come back in it), or by a "What now?" button that needs a box in it.
+        if (lp) {
+          var foldOpen = !!(lpFold[c.listing] || (fix && typeof fix.body === 'string'));
+          var fold = el('div', 'lp-fold' + (foldOpen ? ' is-open' : '')), fb = btn('btn', 'Send an update');
+          form.id = 'lp-update-' + moreSlug(c); fb.setAttribute('aria-expanded', String(foldOpen)); fb.setAttribute('aria-controls', form.id);
+          form.hidden = !foldOpen;
+          fb.addEventListener('click', function () { var open = form.hidden; lpFold[c.listing] = open; lpUnfold(fold, open); if (open) fd.focus(); });
+          fold.appendChild(el('p', 'hint', 'For anything the boxes above don’t hold: a change in your own words, which we read into your listing.'));
+          fold.appendChild(fb); fold.appendChild(form);
+          T.update.appendChild(fold);
+        } else T.update.appendChild(form);
         if (c.edits && c.edits.length) {
           var ul = el('ul', 'g-list claim-edits');
           c.edits.forEach(function (x) {
@@ -2666,7 +2714,7 @@
         if (c.sponsor) sponsorTools(T.sponsor, c);
         // a premium listing has its own tools: photos, a logo, its own words, an offer line, fuller numbers, and a flyer
         if (c.premium) { premiumTools(T, c, view.href); return finish(); }
-        premiumTease(T.premium, c);
+        premiumTease(T.premium, c, lp);
         // the photo: a paid extra, so the form is there only when photos are switched on
         if (claimsBox.getAttribute('data-photos') !== '1') return finish();
         var pf = el('form', 'g-form claim-photo');
@@ -2724,14 +2772,186 @@
         T.photos.appendChild(pf);
         return finish();
       }
-      return dropBtn(item, c);
+      return lp ? lpFinish(item, c, null) : dropBtn(item, c);
     };
     // ----- a listing that isn't premium: what premium would add, on a tab of its own -----
     // Shown only once the premium page is open to everyone. The tab is always there and never in the way, so there is
     // nothing to dismiss: it leads with the listing's own number and lists what would be added.
     var PM_FROM = claimsBox.getAttribute('data-pm-from') || '';
     var tabOf = {};   // the tab open in each listing's box, kept while the page redraws
-    var premiumTease = function (panel, c) {
+
+    // ----- the managers page opening on the listing (step M3, while "listingPage" is on) -----
+    // One listing at a time. The band at the top of the page has its name, where the claim stands and "See your public
+    // page", with the other listings' names as buttons under it. Then what needs doing ("What now?": up to three things
+    // from the server's one list, mgr_next(), and the space question as its last row), then the listing's tools as parts
+    // of one page in place of tabs, then the foot. On a computer the parts are open cards in one column; on a phone each
+    // is a row with its name and where it stands, which opens in place. /managers/?l=<listing>#<part> opens that listing
+    // and that part. Nothing here sells premium.
+    var lpCur = '';      // the listing open; the last one opened is kept on the device ("pas-lp-open")
+    var lpOpen = {};     // on a phone, the parts opened (listing + ':' + part)
+    var lpFold = {};     // "Send an update" opened, by listing
+    var lpWant = null;   // after the next draw: { listing, part, focus }, the part to open and the field to put the cursor in
+    var lpUrl = { l: cq.l || '', part: (location.hash || '').replace(/^#/, ''), done: false };
+    var lpPhone = window.matchMedia ? window.matchMedia('(max-width: 759px)') : { matches: false };
+    if (lpPhone.addEventListener) lpPhone.addEventListener('change', function () { if (LP && cState === 'in' && cClaims.length) render(); });
+    // The parts in their order: id (the link's #part), name, and the tab whose counting step opening it sends
+    // (pas_claim "tab_<tab>", so the reports carry on).
+    var LP_PARTS = [['asking', 'Families asking', 'over'], ['events', 'Your events', 'events'], ['photos', 'Photos and words', 'photos'], ['dates', 'Days, hours and price', 'update'], ['numbers', 'Who’s looking', 'over'], ['share', 'Spread the word', 'word'], ['premium', 'Premium', 'premium']];
+    var LP_TAB = { space: 'over' }; LP_PARTS.forEach(function (p) { LP_TAB[p[0]] = p[2]; });
+    var LP_HASH = ['now', 'space', 'foot'].concat(LP_PARTS.map(function (p) { return p[0]; }));
+    var lpHref = function (c) { return c.listing.charAt(0) === 'p' ? page('programs/' + c.listing.slice(2) + '/') : page('summer-camps/' + c.listing.slice(2) + '/'); };
+    // "What now?": for each thing the server's list can hold, its sentence, its hint, its one button, and what the button
+    // does (open the exact field, with the cursor in it). "space" is the last row and "update" is left out, since it
+    // always matches; an id this page has no words for yet is passed over.
+    var LP_NOW = {
+      asks: function (c) {
+        var a = (c.requests || []).filter(function (r) { return r.n > 0; }), n = 0; a.forEach(function (r) { n += r.n; });
+        return [(n === 1 ? '1 family' : n + ' families') + ' asked about pickup' + (a.length === 1 ? ' from ' + a[0].sn : ', from ' + a.length + ' schools') + '.',
+          'Say whether you pick up there now, are looking into it, or can’t this year. They’re told what you say, never who asked.', 'Answer them',
+          function (item) { goPart(item, c, 'asking', '.claim-req li .actions button'); }];
+      },
+      event: function (c) {
+        var first = !(c.events && c.events.list && c.events.list.length);
+        return [first ? 'Post your first event.' : 'Post your next event.', 'An open house, a free trial class, a show: it gets a page of its own and a line on your listing. Posting is free.', 'Post an event',
+          function () { evDraft[c.listing] = { id: '', v: null }; lpWant = { listing: c.listing, part: 'events', focus: 'form.ev-form input' }; render(); }];
+      },
+      date: function (c) {
+        return ['No sign-up date is on your listing.', 'Families who follow your listing are reminded about each date: the day before it, and the morning of it.', 'Add a date',
+          function (item) { goPart(item, c, 'dates', c.fields && c.fields.more ? 'form.more-dates input[type="date"]' : 'textarea[id^="cd-"]'); }];
+      },
+      review: function (c) {
+        return ['Your listing has no reviews yet.', 'Reviews are what parents read first. Send your families the link to the review form, or a message you can copy.', 'Get the link',
+          function (item) { goPart(item, c, 'share', 'input.rv-link'); }];
+      }
+    };
+    // Where each part stands, on its row on a phone ("Your events: none yet").
+    var lpNum = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    var LP_SAY = {
+      asking: function (c) { var n = 0; (c.requests || []).forEach(function (r) { n += r.n; }); return n ? (n === 1 ? '1 family waiting' : n + ' families waiting') : 'Answered'; },
+      events: function (c) {
+        var E = c.events; if (!E) return '';
+        var up = E.list.filter(function (x) { return x.look !== 'past' && x.on && x.entry.status === 'live'; }).length, way = Math.max(0, E.used - up);
+        return up ? up + ' up' + (way ? ', ' + way + ' on its way' : '') : way ? way + ' on its way' : 'none yet';
+      },
+      photos: function (c) {
+        if (c.premium) { var n = c.premium.photos.filter(function (x) { return x.kind === 'photo' && x.status === 'ok'; }).length; return n === 1 ? '1 photo on your listing' : n + ' photos on your listing'; }
+        return c.photoLive ? 'a photo on your listing' : 'no photo yet';
+      },
+      dates: function (c) {
+        var np = (c.fields && c.fields.np) || [], going = (c.edits || []).some(function (x) { return x.status === 'new' || x.status === 'pr' || x.status === 'sending'; });
+        return np.length ? np.length + ' not posted yet' : going ? 'an update on its way' : 'change what’s different';
+      },
+      numbers: function (c) { var st = c.stats; if (!st) return ''; var n = st.now.view || 0; return 'opened ' + (n === 1 ? 'once' : lpNum(n) + ' times') + (!st.since || st.since > st.from ? ' so far' : ' in 30 days'); },
+      share: function (c) { return c.listing.charAt(0) === 'p' ? 'your review link and badge' : c.premium ? 'your flyer' : ''; },
+      premium: function (c) { return c.free ? 'free for you' : c.asked ? 'signed up' : 'not on yet'; }
+    };
+    // Is anything waiting on this listing? Its name in the band gets a dot.
+    var lpWaiting = function (c) { return c.status === 'ok' && !c.gone && (!!(c.readings && c.readings.length) || (c.next || []).some(function (id) { return !!LP_NOW[id]; })); };
+    // "Send an update", folded or open
+    var lpUnfold = function (fold, open) {
+      var f = fold.querySelector('form'), b = fold.querySelector('button[aria-controls]');
+      if (f) f.hidden = !open;
+      if (b) b.setAttribute('aria-expanded', String(open));
+      fold.classList.toggle('is-open', open);
+    };
+    // One way to a part of a listing's tools, in either layout, for the places that used to click a tab ("We pick up
+    // there now", "Not quite", the event form's link to the listing's own fields) and for "What now?": on tabs it opens
+    // the tab; on the listing's page it opens the part's row on a phone, and unfolds "Send an update" when the field is
+    // in it. focus: a selector inside the part (or a function given the part), for the field to put the cursor in.
+    var goPart = function (item, c, part, focus) {
+      var box = null, lp = item.classList.contains('lp');
+      if (lp) {
+        box = document.getElementById(part);
+        if (!box) return null;
+        var row = box.querySelector('.lp-row');
+        if (row && row.getAttribute('aria-expanded') !== 'true') row.click();   // a phone: open the row (counted there)
+        else if (LP_TAB[part]) pushStep('tab_' + LP_TAB[part]);
+      } else {
+        var tab = LP_TAB[part] || part, tb = item.querySelector('[role="tab"][data-tab-go="' + tab + '"]');
+        if (tb) tb.click();   // counted by the tab
+        box = item.querySelector('[data-tab="' + tab + '"]');
+      }
+      var f = box && focus ? (typeof focus === 'function' ? focus(box) : box.querySelector(focus)) : null;
+      if (f) {
+        var fold = f.closest ? f.closest('.lp-fold') : null;
+        if (fold && fold.querySelector('form').hidden) { lpFold[c.listing] = true; lpUnfold(fold, true); }
+        f.focus();
+        if (f.scrollIntoView) f.scrollIntoView({ block: 'center' });
+      } else if (lp && box && box.scrollIntoView) box.scrollIntoView({ block: 'start' });
+      return box;
+    };
+    // A link to a part of the page already open (#dates, say) opens it the same way.
+    window.addEventListener('hashchange', function () {
+      var part = (location.hash || '').replace(/^#/, ''), it = claimsBox.querySelector('.claim.lp');
+      if (it && LP_HASH.indexOf(part) > -1) goPart(it, { listing: lpCur }, part);
+    });
+    // The listing's page itself: "What now?", the parts, and the foot (T is null for a claim that doesn't stand yet).
+    var lpFinish = function (item, c, T) {
+      var phone = lpPhone.matches;
+      if (T) {
+        var now = el('section', 'lp-now'); now.id = 'now';
+        now.appendChild(el('h2', null, 'What now?'));
+        var ids = (c.next || []).filter(function (id) { return !!LP_NOW[id]; }).slice(0, 3);
+        if (ids.length) {
+          var ul = el('ul', 'lp-now-list');
+          ids.forEach(function (id) {
+            var w = LP_NOW[id](c), li = el('li', 'lp-now-item'); li.setAttribute('data-now', id);
+            li.appendChild(el('p', 'lp-now-say', w[0])); li.appendChild(el('p', 'hint', w[1]));
+            var b = btn('btn primary', w[2]), a = el('div', 'actions');
+            b.addEventListener('click', function () { pushStep('now_' + id); w[3](item); });
+            a.appendChild(b); li.appendChild(a); ul.appendChild(li);
+          });
+          now.appendChild(ul);
+        } else now.appendChild(el('p', 'lp-now-all', 'You’re all set. Nothing needs you right now.'));
+        var sp = el('div', 'lp-space'); sp.id = 'space'; sp.appendChild(T.space); now.appendChild(sp);
+        item.appendChild(now);
+        var C = { asking: [T.asking], events: [T.events], photos: [T.photos, T.words], dates: [T.update], numbers: [T.over], share: [T.word, T.sponsor], premium: [T.premium] };
+        LP_PARTS.forEach(function (p) {
+          var kids = C[p[0]].filter(function (x) { return !!x.firstChild; });
+          if (!kids.length) return;   // a part with nothing in it for this listing isn't shown
+          var sec = el('section', 'lp-part'), body = el('div', 'lp-body'); sec.id = p[0]; sec.setAttribute('data-part', p[0]); body.id = 'lp-' + p[0] + '-body';
+          kids.forEach(function (x) { x.className = 'lp-in'; body.appendChild(x); });
+          if (phone) {
+            var key = c.listing + ':' + p[0], open = !!lpOpen[key], h = el('h2', 'lp-h'), row = btn('lp-row'), say = LP_SAY[p[0]] ? LP_SAY[p[0]](c) : '';
+            row.setAttribute('aria-expanded', String(open)); row.setAttribute('aria-controls', body.id);
+            row.appendChild(el('span', 'lp-row-name', p[1])); if (say) row.appendChild(el('span', 'lp-row-say', say));
+            row.addEventListener('click', function () {
+              var o = row.getAttribute('aria-expanded') !== 'true';
+              lpOpen[key] = o; row.setAttribute('aria-expanded', String(o)); body.hidden = !o; sec.classList.toggle('is-open', o);
+              if (o) pushStep('tab_' + p[2]);
+            });
+            h.appendChild(row); sec.appendChild(h); body.hidden = !open; if (open) sec.classList.add('is-open');
+          } else sec.appendChild(el('h2', 'lp-h', p[1]));
+          sec.appendChild(body); item.appendChild(sec);
+        });
+      }
+      // The foot: how premium is billed, then (from render()) the emails about the listing, claiming another, how
+      // claiming works, giving this claim up, and who is signed in.
+      var foot = el('div', 'lp-foot'); foot.id = 'foot';
+      if (T && T.bill.firstChild) { T.bill.className = 'lp-in'; foot.appendChild(T.bill); }
+      item.appendChild(foot);
+      item.lpFoot = foot; item.lpDrop = function () { dropBtn(foot, c); };
+      return item;
+    };
+    // The band: the listing's name as the page's heading, where the claim stands with "See your public page", and with
+    // several listings their names as buttons (a dot, which a screen reader hears too, on one with something waiting).
+    var lpBand = function (cur, h, p) {
+      h.textContent = cur.name;
+      p.textContent = '';
+      var ok = cur.status === 'ok' && !cur.gone;
+      p.appendChild(document.createTextNode(ok ? 'Claimed by you. ' : cur.gone ? 'This listing has been taken off the site.' : (STATUS[cur.status] || cur.status) + '. '));
+      if (ok) { var a = el('a', null, 'See your public page'); a.href = lpHref(cur); p.appendChild(a); }
+      if (cClaims.length < 2) return;
+      var pick = el('div', 'lp-pick'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Your listings');
+      cClaims.forEach(function (c) {
+        var b = btn('lp-pick-btn', c.name); b.setAttribute('aria-pressed', String(c.listing === cur.listing)); b.setAttribute('data-listing', c.listing);
+        if (lpWaiting(c)) { var d = el('span', 'lp-dot'); d.setAttribute('aria-hidden', 'true'); b.appendChild(d); b.appendChild(el('span', 'vh', ' (something needs you)')); }
+        b.addEventListener('click', function () { if (c.listing === lpCur) return; lpCur = c.listing; set('pas-lp-open', c.listing); said = ''; render(); });
+        pick.appendChild(b);
+      });
+      p.parentNode.insertBefore(pick, p.nextSibling);
+    };
+    var premiumTease = function (panel, c, lp) {
       // A program that is free for families gets premium at no charge, with one button (step P7).
       if (c.free) {
         var fbox = el('div', 'pm-tease'), fh = el('h4', null, 'Premium listing ');
@@ -2743,7 +2963,7 @@
           call('premium_free', { listing: c.listing }).then(function (r) {
             fgo.disabled = false;
             if (!r.ok) { said = r.message || 'That didn’t go through. Try again.'; saidBad = true; render(); return; }
-            pushStep('premium_free'); cClaims = r.claims || cClaims; said = c.name + ' is premium now. Its tools are on the other tabs.'; saidBad = false; render();
+            pushStep('premium_free'); cClaims = r.claims || cClaims; said = c.name + ' is premium now. Its tools are on ' + (lp ? 'this page.' : 'the other tabs.'); saidBad = false; render();
           });
         });
         frow.appendChild(fgo); fbox.appendChild(frow); panel.appendChild(fbox);
@@ -2849,12 +3069,13 @@
     // ----- a premium listing's tools -----
     var premiumTools = function (T, c, listingUrl) {
       var P = c.premium, key = c.listing, slug = key.replace(/[^a-z0-9]+/g, '-');
-      billingBox(T.over, P.billing);
+      billingBox(T.bill || T.over, P.billing);   // on the listing's page, in the foot
       // each tab gets one premium box; the two where things are added say who sees them and when
       var boxes = {}, boxIn = function (where) {
         if (boxes[where]) return boxes[where];
         var b = boxes[where] = el('div', 'claim-premium'); T[where].appendChild(b);
-        if (where === 'photos' || where === 'words') b.appendChild(el('p', 'hint pm-how', P.mode === 'preview'
+        // (on the listing's page photos and words are one part, so the line is said once)
+        if (where === 'photos' || (where === 'words' && !(T.lp && boxes.photos))) b.appendChild(el('p', 'hint pm-how', P.mode === 'preview'
           ? 'These are being tried out. Until premium listings open to everyone, what you add shows on your listing only to you, while you’re signed in. A person looks at each thing before it shows.'
           : 'What you add here shows on your listing once a person has looked at it.'));
         return b;
@@ -3125,13 +3346,27 @@
       var held = {};
       cClaims.forEach(function (c) { held[c.listing] = c; });
       var holder = cState === 'in' && cClaims.length > 0;
+      // The listing's page (step M3): which listing is open. A link's ?l= and #part are read once, after the first draw
+      // with the listings; then the one picked, the last one opened on this device, or the first that stands.
+      var lpOn = LP && holder, cur = null;
+      if (lpOn) {
+        if (!lpUrl.done) {
+          lpUrl.done = true;
+          if (held[lpUrl.l]) { lpCur = lpUrl.l; set('pas-lp-open', lpCur); if (LP_HASH.indexOf(lpUrl.part) > -1) lpWant = { listing: lpCur, part: lpUrl.part }; }
+          if (wanted && held[wanted]) { sset('pas-claim', null); wanted = ''; }   // a link to a listing they hold opens it, and isn't a claim to make
+        }
+        cur = held[lpCur] || held[get('pas-lp-open') || ''] || cClaims.filter(function (c) { return c.status === 'ok' && !c.gone; })[0] || cClaims[0];
+        lpCur = cur.listing;
+      }
       seatClaims(!holder && !(cState === 'out' && !cMe && signedInHint()));   // while a signed-in person is still being looked up, stay down: their listings may be about to show
-      claimsBox.className = claimsBox.className.replace(/ (holds|about-open)/g, '') + (holder ? ' holds' + (aboutOpen || tabsAll() ? ' about-open' : '') : '');
+      claimsBox.className = claimsBox.className.replace(/ (holds|about-open|lp-on)/g, '') + (holder ? ' holds' + (aboutOpen || tabsAll() ? ' about-open' : '') + (lpOn ? ' lp-on' : '') : '');
+      var oldPick = document.querySelector('.hero .lp-pick'); if (oldPick) oldPick.parentNode.removeChild(oldPick);
       if (heroWas && get('pas-edit') !== '1') {   // (the owner editing the site's wording sees the page's own words)
-        if (holder) { heroH.textContent = cClaims.length === 1 ? 'Your listing' : 'Your listings'; heroP.textContent = 'Keep the dates, costs and hours right, say whether there’s space, and see how many families are finding you.'; }
+        if (lpOn) lpBand(cur, heroH, heroP);
+        else if (holder) { heroH.textContent = cClaims.length === 1 ? 'Your listing' : 'Your listings'; heroP.textContent = 'Keep the dates, costs and hours right, say whether there’s space, and see how many families are finding you.'; }
         else if (heroH.innerHTML !== heroWas[0]) { heroH.innerHTML = heroWas[0]; heroP.innerHTML = heroWas[1]; }
       }
-      if (holder) {
+      if (holder && !lpOn) {   // (on the listing's page the strip of account tabs goes, and "Signed in as" is in the foot)
         acctStrip(claimsBox, 'listings', true, 'managers/', null);
         var top = el('p', 'acct-top', 'Signed in as '), topOut = btn('linklike', 'Sign out');
         top.appendChild(el('b', null, cMe.email)); top.appendChild(document.createTextNode('. ')); top.appendChild(topOut);
@@ -3155,7 +3390,7 @@
               b[0].addEventListener('click', function () {
                 rbYes.disabled = true; rbNo.disabled = true;
                 rbAnswer({ t: rbTok, a: b[1] }, function (text, bad) {
-                  rbDone = text + (b[1] === 'no' && cState !== 'in' && !bad ? ' Sign in below with the address the email went to, and your update is in the form under the listing’s Update tab.' : ''); rbBad = bad;
+                  rbDone = text + (b[1] === 'no' && cState !== 'in' && !bad ? ' Sign in below with the address the email went to, and your update is in the form under ' + (LP ? 'Days, hours and price.' : 'the listing’s Update tab.') : ''); rbBad = bad;
                   try { history.replaceState(null, '', location.pathname); } catch (e) { /* the box still says what happened */ }
                   if (cState === 'in') reload().then(render); else render();
                 });
@@ -3194,10 +3429,17 @@
         var acct = el('a', 'btn', 'Your account'); acct.href = page('account/'); wa.appendChild(acct);
         var so = btn('btn', 'Sign out'); so.addEventListener('click', function () { call('logout', {}).then(function () { set('pas-in', null); cMe = null; cClaims = []; cDomain = ''; cState = 'out'; said = ''; render(); }); }); wa.appendChild(so);
         who.appendChild(wa); if (!holder) claimsBox.appendChild(who);
+        var lpItem = null;
         if (cClaims.length) {
-          var mine = el('section', 'panel');
-          if (get('pas-edit') === '1' || !heroWas) mine.appendChild(el('h2', null, cClaims.length === 1 ? 'Your listing' : 'Your listings'));   // otherwise the page's own heading says it
-          cClaims.forEach(function (c) { mine.appendChild(claimItem(c)); });
+          var mine = el('section', lpOn ? 'lp-wrap' : 'panel');
+          if (lpOn) {
+            // the listing's page (step M3): one listing, with the band in the box when the page's heading can't be it
+            if (get('pas-edit') === '1' || !heroWas) { var bh = el('h2', 'lp-band-h'), bp = el('p', 'lp-band'); mine.appendChild(bh); mine.appendChild(bp); lpBand(cur, bh, bp); }
+            lpItem = claimItem(cur, true); mine.appendChild(lpItem);
+          } else {
+            if (get('pas-edit') === '1' || !heroWas) mine.appendChild(el('h2', null, cClaims.length === 1 ? 'Your listing' : 'Your listings'));   // otherwise the page's own heading says it
+            cClaims.forEach(function (c) { mine.appendChild(claimItem(c)); });
+          }
           if (cClaims.some(function (c) { return c.status === 'ok' && !c.gone; })) {
             // the emails about their own listing: on unless they say otherwise
             var mailRow = el('p', 'claim-mail'), mailLab = el('label', 'g-check'), mailBox = document.createElement('input'), mailNote = el('span', 'hint');
@@ -3211,7 +3453,7 @@
                 cMail = want; mailNote.textContent = want ? ' On.' : ' Off. Emails about your claim and what you send in still come.';
               });
             });
-            mailRow.appendChild(mailLab); mailRow.appendChild(mailNote); mine.appendChild(mailRow);
+            mailRow.appendChild(mailLab); mailRow.appendChild(mailNote); (lpItem ? lpItem.lpFoot : mine).appendChild(mailRow);
           }
           claimsBox.appendChild(mine);
         }
@@ -3399,10 +3641,23 @@
           openAbout.addEventListener('click', function () { aboutOpen = true; render(); var why = document.getElementById('why'); if (why && why.scrollIntoView) why.scrollIntoView(); });
           fold.appendChild(openAbout);
         }
-        if (showAdd) claimsBox.appendChild(add);
-        if (fold.firstChild) claimsBox.appendChild(fold);
+        if (lpItem) {   // the listing's page (step M3): these are in its foot, then "Give up this claim" and who is signed in
+          var foot = lpItem.lpFoot;
+          if (fold.firstChild) foot.appendChild(fold);
+          lpItem.lpDrop();
+          var signed = el('p', 'lp-signed', 'Signed in as '), signedOut = btn('linklike', 'Sign out');
+          signed.appendChild(el('b', null, cMe.email)); signed.appendChild(document.createTextNode('. ')); signed.appendChild(signedOut);
+          signedOut.addEventListener('click', function () { call('logout', {}).then(function () { set('pas-in', null); cMe = null; cClaims = []; cDomain = ''; cState = 'out'; said = ''; render(); }); });
+          foot.appendChild(signed);
+          if (showAdd) claimsBox.appendChild(add);
+        } else {
+          if (showAdd) claimsBox.appendChild(add);
+          if (fold.firstChild) claimsBox.appendChild(fold);
+        }
       } else claimsBox.appendChild(add);
       if (keepFocus) { var again = document.getElementById('claim-find'); if (again) again.focus(); }
+      // a part asked for before this draw (a link's #part, "Not quite", "Post an event"): open it, cursor in the field
+      if (lpItem && lpWant && lpWant.listing === lpCur) { var w = lpWant; lpWant = null; goPart(lpItem, held[w.listing], w.part, w.focus); }
     };
 
     if (!API) { cState = 'out'; render(); claimsBox.appendChild(el('p', 'g-status', 'Claiming doesn’t work in this preview copy of the site.')); }
