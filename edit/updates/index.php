@@ -1033,6 +1033,25 @@ function queue_events(?PDO $db, array $names): array {
   } catch (Exception $e) { /* a database from before events */ }
   return $out;
 }
+// Managers' events pages due a read (step B2): never read, read more than a week ago, or asked for with "Check my page
+// now" since. Each is an item of kind "events-page", w<source>-<n>: the run reads the page and writes what it found to
+// events/<run>.json, and the site takes it only for that version (n goes up once it is read). $for: whether a listing
+// can bring events in (paid premium), when the caller knows. EVENT_PAGES_A_RUN at most, the longest waiting first.
+function queue_event_pages(?PDO $db, array $names, ?callable $for = null): array {
+  $out = array();
+  if ($db === null) return $out;
+  try {
+    $st = $db->prepare("SELECT s.* FROM event_sources s JOIN claims c ON c.id = s.claim_id WHERE s.kind = 'page' AND s.ok = 1 AND c.status = 'ok' AND (s.read = 0 OR s.read < ? OR s.asked > s.read) ORDER BY CASE WHEN s.asked > s.read THEN 0 ELSE 1 END, s.read, s.id LIMIT 20");
+    $st->execute(array(time() - 7 * 86400));
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $s) {
+      if ($for !== null && !$for((string) $s['listing'])) continue;
+      $out[] = array('id' => 'w' . (int) $s['id'] . '-' . (int) $s['n'], 'kind' => 'events-page', 'when' => gmdate('Y-m-d', max((int) $s['asked'], (int) $s['read'], (int) $s['created'])), 'listing' => (string) $s['listing'],
+        'program' => isset($names[$s['listing']]) ? (string) $names[$s['listing']] : (string) $s['listing'], 'url' => (string) $s['url']);
+      if (count($out) >= 5) break;
+    }
+  } catch (Exception $e) { /* a database from before step B2 */ }
+  return $out;
+}
 // An event's words against the text rules. The listing's own name is left out first ("Mister John's Music" reads like a
 // person's). Gives array(refused, held): refused is array(field, code) for what the form sends straight back (a link,
 // contact details, strong language, text that talks to an AI, and anything at all in the place or the price, which are
@@ -1116,6 +1135,18 @@ function ev_schema(PDO $db): void {
   // How often an event's page was opened (view), it was saved to a phone (file) and its sign-up link was followed
   // (signup): a number a day, nothing about who.
   $db->exec('CREATE TABLE IF NOT EXISTS event_hits (event TEXT NOT NULL, k TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (event, k, day))');
+  // Step B2: where a paid premium listing's events come in from, one events page and one Google Sheet a listing, set by
+  // a manager (the claim, so it goes with the claim and its account). ok: 1 read it (the listing's own website, or a
+  // sheet), 0 a page on another site waiting for the owner's one-time yes, -1 the owner said no. n: how many times it
+  // has been asked for (the queue item's version, w<id>-<n>). read: when it was last read, asked: "Check my page now".
+  // said: how the last read went, for the manager's tab (JSON: the state, counts, and a sheet's rows that weren't taken).
+  $db->exec("CREATE TABLE IF NOT EXISTS event_sources (id INTEGER PRIMARY KEY, listing TEXT NOT NULL, kind TEXT NOT NULL, url TEXT NOT NULL, claim_id INTEGER REFERENCES claims(id) ON DELETE CASCADE, ok INTEGER NOT NULL DEFAULT 1, n INTEGER NOT NULL DEFAULT 1, read INTEGER NOT NULL DEFAULT 0, asked INTEGER NOT NULL DEFAULT 0, said TEXT NOT NULL DEFAULT '', mailed INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, UNIQUE (listing, kind))");
+  // An event found on a page or a sheet (state "found") keeps which source (src) and what the read said of it (found:
+  // the run's word, what the site's checks caught, what it still needs, the date and title it is matched by, and
+  // whether its manager skipped it). One its manager approved keeps them too, and "ask" holds a question about it when
+  // the source says something else now, or no longer has it.
+  $cols = array(); foreach ($db->query('PRAGMA table_info(events)') as $c) $cols[] = $c['name'];
+  foreach (array('src' => 'INTEGER NOT NULL DEFAULT 0', 'found' => "TEXT NOT NULL DEFAULT ''", 'ask' => "TEXT NOT NULL DEFAULT ''") as $col => $type) if (!in_array($col, $cols, true)) $db->exec('ALTER TABLE events ADD COLUMN ' . $col . ' ' . $type);
 }
 function ev_json($v): string { return (string) json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); }
 function ev_open($json): ?array { $v = is_string($json) && $json !== '' ? json_decode($json, true) : null; return is_array($v) ? $v : null; }
@@ -2206,7 +2237,7 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '11 of 11', '11 of 11 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '12 of 12', '12 of 12 on.', false);
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
   if (isset($open['edit/premium/'])) { $n = $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')'); $put('edit/premium/', (string) $n, $n . ' ' . ($n === 1 ? 'listing has' : 'listings have') . ' premium on.', false); }
   // what managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins
@@ -2256,7 +2287,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=d50ae081">
+<link rel="stylesheet" href="../../assets/site.css?v=98053147">
 <link rel="stylesheet" href="../../assets/admin.css?v=2377d60d">
 </head>
 <body>
@@ -2329,6 +2360,6 @@ function admin_side($here, $up) {
 </div>
   </main>
 </div>
-<script src="../../assets/site.js?v=c13551b3" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=e136495f" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 </body>
 </html>

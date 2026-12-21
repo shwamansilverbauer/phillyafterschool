@@ -646,6 +646,9 @@ document.addEventListener('click', function (e) {
         var ev = d.events && d.events[box.getAttribute('data-event')];
         if (!ev) return;
         if (ev.x) { box.classList.add('ev-off'); all(box, '[data-ev-gone]').forEach(function (x) { x.hidden = false; }); all(box, '[data-ev-live]').forEach(function (x) { x.hidden = true; }); return; }
+        // Its page or sheet says something else now and the program hasn't said which is right (step B2): say so.
+        if (ev.m) all(box, '[data-ev-maybe]').forEach(function (x) { x.hidden = false; });
+        if (!ev.when) return;
         [['when', ev.when], ['where', ev.where], ['price', ev.price]].forEach(function (p) { all(box, '[data-ev-' + p[0] + ']').forEach(function (x) { if (p[1] && x.textContent !== p[1]) x.textContent = p[1]; }); });
         box.setAttribute('data-edate', ev.d);
         all(box, '[data-ev-changed]').forEach(function (x) { x.hidden = false; });
