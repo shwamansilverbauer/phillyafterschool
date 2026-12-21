@@ -158,6 +158,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   elseif ($ok && in_array($do, array('switch', 'code_mode'), true) && !$canSwitch) $msg = 'Your account can’t change the autopilot. That needs Switches, which only an owner has for now.';
   elseif ($ok && $do === 'looked' && !$canDecide && !$canPublish) $msg = 'Your account can’t do that.';
   elseif ($ok && $do === 'pay_aside' && !$canDecide) $msg = 'Your account can’t decide on a payment. That needs Decide.';
+  elseif ($ok && in_array($do, array('source_yes', 'source_no'), true) && !$canDecide) $msg = 'Your account can’t decide on an events page. That needs Decide.';
+  // An events page on another site (step B2): the one-time yes to read it for that listing, or no.
+  elseif ($ok && in_array($do, array('source_yes', 'source_no'), true) && $db !== null) {
+    $sid = isset($_POST['source']) ? (int) $_POST['source'] : 0;
+    $jump = '#sources';
+    try {
+      $st = $db->prepare("SELECT id FROM event_sources WHERE id = ? AND ok = 0"); $st->execute(array($sid));
+      if (!$st->fetch()) $msg = 'That page was already decided.';
+      else { $db->prepare('UPDATE event_sources SET ok = ? WHERE id = ?')->execute(array($do === 'source_yes' ? 1 : -1, $sid)); $msg = $do === 'source_yes' ? 'Yes: the queue run reads it at its next run, and its events wait for the manager’s OK.' : 'No: it isn’t read. Its manager sees that on their Events tab and types events in instead.'; }
+    } catch (Exception $e) { $msg = 'That couldn’t be done: the database isn’t ready for events pages yet.'; }
+  }
   // A held payment (step P7): set aside once it is dealt with in Stripe.
   elseif ($ok && $do === 'pay_aside' && $db !== null) {
     $pid = isset($_POST['pay']) && is_string($_POST['pay']) ? $_POST['pay'] : '';
@@ -388,6 +399,15 @@ function code_review_html($p, $rv, $last) {
   <?php if ($held['events']) { ?><section id="events"><h2>Events waiting for you (<?php echo count($held['events']); ?>)</h2>
   <p class="hint">What a program manager posted, and why it waits. Publish puts it on the site with one commit to <code>data/events.json</code>; Decline emails its manager the reason. Both are also on <a href="../updates/#events">Updates to approve</a>.</p>
   <?php foreach ($held['events'] as $x) echo ev_waiting_html($x, array('name' => nlabel($x['listing']), 'why' => ev_why($x, CONTENT_RULES, $mode), 'decide' => $canDecide, 'publish' => $canPublish, 'ready' => $ready, 'csrf' => $claimsCsrf, 'action' => '../updates/', 'back' => 'needs', 'day' => nday($x['changed']))); ?></section><?php } ?>
+
+  <?php if ($held['sources']) { ?><section id="sources"><h2>Events pages on another site (<?php echo count($held['sources']); ?>)</h2>
+  <p class="hint">A paid premium listing’s manager gave its events page, and it isn’t on the listing’s own website (Eventbrite, say). Yes lets the queue run read it for that listing from now on; what it finds still waits for the manager’s OK, and each event for a run. No: it isn’t read, and the manager types events in.</p>
+  <?php foreach ($held['sources'] as $x) { ?><div class="panel needs-item">
+    <h3><?php echo ne(nlabel($x['listing'])); ?></h3>
+    <p class="hint"><?php echo ne(trim($x['first'] . ' ' . $x['last'])); ?> &lt;<?php echo ne($x['email']); ?>&gt; · <?php echo ne(nday($x['created'])); ?></p>
+    <p><a href="<?php echo ne($x['url']); ?>" rel="noopener noreferrer" target="_blank"><?php echo ne($x['url']); ?></a></p>
+    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($csrf); ?>"><input type="hidden" name="source" value="<?php echo (int) $x['id']; ?>"><button class="btn primary" type="submit" name="do" value="source_yes">Yes, read it</button><button class="btn" type="submit" name="do" value="source_no">No</button></form>
+  </div><?php } ?></section><?php } ?>
 
   <?php if ($held['queue']) { ?><h2>Held by a run (<?php echo count($held['queue']); ?>)</h2>
   <?php foreach ($held['queue'] as $x) { ?><div class="panel needs-item">

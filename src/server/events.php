@@ -30,6 +30,18 @@ function ev_schema(PDO $db): void {
   // How often an event's page was opened (view), it was saved to a phone (file) and its sign-up link was followed
   // (signup): a number a day, nothing about who.
   $db->exec('CREATE TABLE IF NOT EXISTS event_hits (event TEXT NOT NULL, k TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (event, k, day))');
+  // Step B2: where a paid premium listing's events come in from, one events page and one Google Sheet a listing, set by
+  // a manager (the claim, so it goes with the claim and its account). ok: 1 read it (the listing's own website, or a
+  // sheet), 0 a page on another site waiting for the owner's one-time yes, -1 the owner said no. n: how many times it
+  // has been asked for (the queue item's version, w<id>-<n>). read: when it was last read, asked: "Check my page now".
+  // said: how the last read went, for the manager's tab (JSON: the state, counts, and a sheet's rows that weren't taken).
+  $db->exec("CREATE TABLE IF NOT EXISTS event_sources (id INTEGER PRIMARY KEY, listing TEXT NOT NULL, kind TEXT NOT NULL, url TEXT NOT NULL, claim_id INTEGER REFERENCES claims(id) ON DELETE CASCADE, ok INTEGER NOT NULL DEFAULT 1, n INTEGER NOT NULL DEFAULT 1, read INTEGER NOT NULL DEFAULT 0, asked INTEGER NOT NULL DEFAULT 0, said TEXT NOT NULL DEFAULT '', mailed INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, UNIQUE (listing, kind))");
+  // An event found on a page or a sheet (state "found") keeps which source (src) and what the read said of it (found:
+  // the run's word, what the site's checks caught, what it still needs, the date and title it is matched by, and
+  // whether its manager skipped it). One its manager approved keeps them too, and "ask" holds a question about it when
+  // the source says something else now, or no longer has it.
+  $cols = array(); foreach ($db->query('PRAGMA table_info(events)') as $c) $cols[] = $c['name'];
+  foreach (array('src' => 'INTEGER NOT NULL DEFAULT 0', 'found' => "TEXT NOT NULL DEFAULT ''", 'ask' => "TEXT NOT NULL DEFAULT ''") as $col => $type) if (!in_array($col, $cols, true)) $db->exec('ALTER TABLE events ADD COLUMN ' . $col . ' ' . $type);
 }
 function ev_json($v): string { return (string) json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); }
 function ev_open($json): ?array { $v = is_string($json) && $json !== '' ? json_decode($json, true) : null; return is_array($v) ? $v : null; }

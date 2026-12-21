@@ -298,7 +298,10 @@ from the admin's side menu and the admin home.
   `"closures"` in `site.config.json`, not a switch); and step B1's "Events from listings" (`"events"`, built off; see
   `docs/events.md`; its numbers are `"eventsRules"` in `site.config.json`); and step M3's "The managers page opens on the
   listing" (`"listingPage"`, built off, and step M4's too, premium inside that page; see "The managers page, opening on
-  the listing" and "Premium inside the page (step M4)" in `docs/program-managers.md`). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
+  the listing" and "Premium inside the page (step M4)" in `docs/program-managers.md`); and step B2's "Bring events in
+  from a page or a sheet" (`"eventsImport"`, built off, nothing while `"events"` is off; see "Bringing events in" in
+  `docs/events.md`; its template sheet is `"eventsSheet"` in `site.config.json`, and the Sheets API key is the key
+  file `phillyafterschool-sheets.key`). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
   reading waits for the manager's yes before it goes to Josh, 3) and `"queueRunTimes"` (when the queue run reads the
   queue, Philadelphia time, for "next at 2:35 pm"). Prices, payment links, premium, the mail settings
   and the admins list stay in `site.config.json`, changed by a pull request, so a signed-in browser can't change who

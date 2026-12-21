@@ -2315,9 +2315,11 @@
           acts.appendChild(cx); acts.appendChild(say);
         }
         if (acts.firstChild) li.appendChild(acts);
+        if (x.ask) li.appendChild(evAsk(c, x));   // its page or sheet says something else now, or no longer has it (step B2)
         mine.appendChild(li);
       });
       if (mine.firstChild) box.appendChild(mine);
+      if (E.import && E.found && E.found.length) box.appendChild(evFound(c, function (f) { evDraft[c.listing] = { id: '', found: f.id, v: null }; pushStep('import_edit'); drawForm(true); }));   // what was found, waiting for an OK (step B2)
       box.appendChild(formHome);
 
       var blank = function () { return { title: '', kind: '', topics: (E.topics || []).slice(0, 1), date: '', start: '', end: '', where: E.at.length ? 'ours' : 'else', at: 0, place: '', address: '', ages: '', cost: 'free', price: '', signup: '', link: '', note: '' }; };
@@ -2335,9 +2337,11 @@
         draft = evDraft[c.listing] || null;
         var was = draft && draft.id ? E.list.filter(function (x) { return x.id === draft.id && x.edit; })[0] : null;
         if (draft && draft.id && !was) { delete evDraft[c.listing]; draft = null; }
+        var found = draft && draft.found ? (E.found || []).filter(function (x) { return x.id === draft.found; })[0] : null;   // (step B2)
+        if (draft && draft.found && !found) { delete evDraft[c.listing]; draft = null; }
         if (!was && left < 1) {   // full: what frees a place, and what a premium listing has
           // (on the listing's page what premium adds is the events spot under this, step M4, and not said twice)
-          formHome.appendChild(el('p', 'hint', E.more ? 'That’s the most a listing can have at once. When one passes or you cancel it, you can post the next.' : 'When it passes, or you cancel it, you can post the next one.' + (lp ? '' : ' A premium listing, which is paid, can have up to ' + E.max + ' at once.')));
+          formHome.appendChild(el('p', 'hint', E.more ? 'That’s the most a listing can have at once. When one passes or you cancel it, you can post the next.' : 'When it passes, or you cancel it, you can post the next one.' + (lp ? '' : ' A premium listing, which is paid, can have up to ' + E.max + ' at once.' + (E.import !== undefined ? ' It can bring them in from its events page or a sheet too.' : ''))));
           if (!E.more && !c.premium && !lp) { var pl = el('a', null, 'What premium is'); pl.href = page('premium/'); var pp = el('p'); pp.appendChild(pl); formHome.appendChild(pp); }
           return;
         }
@@ -2346,11 +2350,12 @@
           op.addEventListener('click', function () { evDraft[c.listing] = { id: '', v: null }; pushStep('event_start'); drawForm(true); });
           var oa = el('div', 'actions'); oa.appendChild(op); formHome.appendChild(oa); return;
         }
-        var v = draft.v || (was ? from(was.entry) : blank()); draft.v = v;
+        var v = draft.v || (was ? from(was.entry) : found ? from(found.entry) : blank()); draft.v = v;
+        if (found && !found.entry.cost) v.cost = '';
         var f = el('form', 'g-form claim-more ev-form'), err = {}; f.noValidate = true;
-        f.appendChild(el('h4', null, was ? 'Change “' + was.entry.title + '”' : 'Your event'));
-        var lead = el('p', 'hint', was ? (was.on ? 'A new date, time, place or price shows on the site at once. New words are read first, and the earlier ones stay up until then.' : 'It’s read again before it goes up.') : 'For something that happens once. Classes, camps, terms and sign-up dates go in your listing’s own fields, free and with no limit: ');
-        if (!was) {
+        f.appendChild(el('h4', null, was ? 'Change “' + was.entry.title + '”' : found ? 'Check “' + found.entry.title + '”, then approve it' : 'Your event'));
+        var lead = el('p', 'hint', was ? (was.on ? 'A new date, time, place or price shows on the site at once. New words are read first, and the earlier ones stay up until then.' : 'It’s read again before it goes up.') : found ? 'As we found it on your ' + (found.entry.from === 'sheet' ? 'sheet' : 'page') + '. Fill in what’s missing, change anything that’s off, and approve it. It’s read before it goes up.' : 'For something that happens once. Classes, camps, terms and sign-up dates go in your listing’s own fields, free and with no limit: ');
+        if (!was && !found) {
           var upd = btn('clear', LP ? 'open Days, hours and price' : 'open the Update tab');
           upd.addEventListener('click', function () {
             var mineBox = f.closest('.claim');
@@ -2415,18 +2420,18 @@
         text(f, 'note', 'Anything else families should know (a sentence or two)', 'textarea', { maxLength: 280, rows: 3 }, 'No phone numbers, email addresses or people’s names here.');
         f.appendChild(el('p', 'hint', E.test ? 'This is a test listing: what you post is checked and kept here, and never goes on the site.' : 'We read it before it goes up, usually within a day, and email you when it’s live.'));
         var st = el('p', 'g-status'); st.setAttribute('aria-live', 'polite'); f.appendChild(st);
-        var sb = el('button', 'btn primary', was ? 'Save the change' : 'Post it'); sb.type = 'submit';
+        var sb = el('button', 'btn primary', was ? 'Save the change' : found ? 'Approve it' : 'Post it'); sb.type = 'submit';
         var no = btn('btn', 'Never mind'); no.addEventListener('click', function () { delete evDraft[c.listing]; drawForm(); var b0 = formHome.querySelector('button'); if (b0) b0.focus(); });
         var acts = el('div', 'actions'); acts.appendChild(sb); acts.appendChild(no); f.appendChild(acts);
         f.addEventListener('submit', function (e) {
           e.preventDefault(); st.className = 'g-status'; st.textContent = '';
           if (!v.signup) { st.className = 'g-status bad'; st.textContent = 'Say whether families need to sign up.'; err.signup.focus(); return; }
           sb.disabled = true; st.textContent = 'Checking…';
-          call('event_save', { listing: c.listing, id: was ? was.id : '', title: v.title, kind: v.kind, topics: v.topics, date: v.date, start: v.start, end: v.end, where: v.where, at: v.at, place: v.place, address: v.address, ages: v.ages, cost: v.cost, price: v.price, signup: v.signup, link: v.link, note: v.note }).then(function (r) {
+          call(found ? 'event_approve' : 'event_save', { listing: c.listing, id: was ? was.id : found ? found.id : '', edit: !!found, title: v.title, kind: v.kind, topics: v.topics, date: v.date, start: v.start, end: v.end, where: v.where, at: v.at, place: v.place, address: v.address, ages: v.ages, cost: v.cost, price: v.price, signup: v.signup, link: v.link, note: v.note }).then(function (r) {
             sb.disabled = false;
             if (!r.ok) { st.textContent = r.message; st.className = 'g-status bad'; if (err[r.error] && err[r.error].focus) err[r.error].focus(); return; }
-            pushStep(was ? 'event_changed' : 'event_sent'); delete evDraft[c.listing];
-            said = was ? '“' + v.title + '” is changed. The list under Events says where it stands.' : '“' + v.title + '” is in. We read it before it goes up, and email you when it’s live.'; saidBad = false;
+            pushStep(was ? 'event_changed' : found ? 'import_approve' : 'event_sent'); delete evDraft[c.listing];
+            said = was ? '“' + v.title + '” is changed. The list under Events says where it stands.' : '“' + v.title + '” is ' + (found ? 'approved' : 'in') + '. We read it before it goes up, and email you when it’s live.'; saidBad = false;
             cClaims = r.claims || cClaims; render();
           });
         });
@@ -2434,6 +2439,117 @@
         if (go) { if (f.scrollIntoView) f.scrollIntoView({ block: 'start' }); err.title.focus(); }
       };
       drawForm();
+      if (E.import) box.appendChild(evSources(c));   // a page or a sheet to bring events in from (step B2)
+    };
+    // ----- bringing events in from a page or a sheet (step B2; docs/events.md, "Bringing events in") -----
+    // A paid premium listing gives the site its events page or a Google Sheet made from the template. What is found
+    // waits here ("Waiting for your OK") until its manager approves it all in one tap, or changes or skips any first;
+    // nothing is posted before. When the source later says something else about an approved event, or no longer has
+    // it, the event gets a question; nothing is overwritten.
+    var evAfter = function (okText) { return function (r) { if (!r.ok) { said = r.message || 'That didn’t go through. Try again.'; saidBad = true; } else { said = okText; saidBad = false; cClaims = r.claims || cClaims; } render(); }; };
+    var evDay = function (t) { return t ? new Date(t * 1000).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : ''; };
+    var evAsk = function (c, x) {
+      var q = el('div', 'ev-ask'); q.appendChild(el('p', null, x.ask.say));
+      var a = el('div', 'actions');
+      (x.ask.k === 'gone' ? [['on', 'Yes, it’s still on'], ['cancel', 'No, cancel it']] : [['update', 'Update it'], ['keep', 'Keep it as it is']]).forEach(function (o, i) {
+        var b = btn(i ? 'btn' : 'btn primary', o[1]); b.setAttribute('aria-label', o[1] + ': ' + x.entry.title);
+        var go = function () { b.disabled = true; pushStep('import_answer_' + o[0]); call('event_answer', { listing: c.listing, id: x.id, answer: o[0] }).then(evAfter(o[0] === 'update' ? '“' + x.entry.title + '” is updated, on its page at once.' : o[0] === 'cancel' ? '“' + x.entry.title + '” is cancelled.' : 'Thanks. “' + x.entry.title + '” stays as it is.')); };
+        if (o[0] === 'cancel') twoTap(b, 'Tap again to cancel it', go); else b.addEventListener('click', go);
+        a.appendChild(b);
+      });
+      q.appendChild(a); return q;
+    };
+    var evFound = function (c, edit) {
+      var E = c.events, wrap = el('div', 'ev-found'), src = E.found[0].entry.from === 'sheet' ? 'sheet' : 'page';
+      wrap.appendChild(el('h4', null, 'Waiting for your OK'));
+      wrap.appendChild(el('p', 'hint', 'We found these on your ' + (E.sources && E.sources.page && E.sources.sheet ? 'page and sheet' : src) + '. Nothing is posted until you approve it. Approved, each is read before it goes up, like one you type.'));
+      var ul = el('ul', 'ev-mine ev-found-list'), boxes = [];
+      E.found.forEach(function (x) {
+        var li = el('li', x.look === 'skipped' ? 'is-past' : null), id = 'ef-' + x.id;
+        li.setAttribute('data-found', x.id);
+        var lab = el('label', 'ev-found-pick'), cb = el('input'); cb.type = 'checkbox'; cb.id = id; cb.value = x.id;
+        cb.checked = x.look === 'ready' || x.look === 'look'; cb.disabled = x.look === 'needs' || x.look === 'skipped';
+        lab.appendChild(cb); lab.appendChild(el('b', null, x.entry.title)); li.appendChild(lab); boxes.push(cb);
+        li.appendChild(el('span', null, [x.when, x.where, x.price].filter(Boolean).join(' · ')));
+        if (x.look === 'needs') li.appendChild(el('span', 'hint', 'Add ' + x.need.join(' and ') + ' first: Edit it.'));
+        if (x.look === 'skipped') li.appendChild(el('span', 'hint', 'Skipped. It won’t come back from later reads.'));
+        if (x.say) li.appendChild(el('span', 'hint', x.say));
+        var acts = el('div', 'actions');
+        if (x.look !== 'skipped') { var ed = btn('btn', 'Edit'); ed.setAttribute('aria-label', 'Edit ' + x.entry.title); ed.addEventListener('click', function () { edit(x); }); acts.appendChild(ed); }
+        var sk = btn('btn', x.look === 'skipped' ? 'Bring it back' : 'Skip'); sk.setAttribute('aria-label', (x.look === 'skipped' ? 'Bring back ' : 'Skip ') + x.entry.title);
+        sk.addEventListener('click', function () { sk.disabled = true; pushStep(x.look === 'skipped' ? 'import_unskip' : 'import_skip'); call('event_skip', { listing: c.listing, id: x.id, back: x.look === 'skipped' }).then(evAfter(x.look === 'skipped' ? '“' + x.entry.title + '” is back on the list.' : '“' + x.entry.title + '” is skipped.')); });
+        acts.appendChild(sk); li.appendChild(acts); ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+      var row = el('div', 'actions'), all = btn('btn primary', 'Approve all'), say = el('span', 'hint'); say.setAttribute('aria-live', 'polite');
+      var count = function () { var n = boxes.filter(function (b) { return b.checked; }).length; all.textContent = n === boxes.filter(function (b) { return !b.disabled; }).length ? 'Approve all' : 'Approve ' + n; all.disabled = !n; };
+      boxes.forEach(function (b) { b.addEventListener('change', count); }); count();
+      all.addEventListener('click', function () {
+        var ids = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+        all.disabled = true; say.textContent = 'Approving…'; pushStep('import_approve_all');
+        call('event_approve', { listing: c.listing, ids: ids }).then(function (r) {
+          if (!r.ok) { all.disabled = false; say.textContent = r.message || 'That didn’t go through. Try again.'; return; }
+          said = (r.approved === 1 ? '1 event is approved.' : r.approved + ' events are approved.') + (r.approved ? ' Each is read before it goes up, and we email you as each one goes live.' : '') + (r.full ? ' ' + r.full + (r.full === 1 ? ' wasn’t' : ' weren’t') + ' approved: your listing has as many events up as it can. They wait here.' : '') + (r.needs ? ' ' + r.needs + ' still need' + (r.needs === 1 ? 's' : '') + ' something filled in: Edit ' + (r.needs === 1 ? 'it' : 'them') + '.' : '');
+          saidBad = !r.approved; cClaims = r.claims || cClaims; render();
+        });
+      });
+      row.appendChild(all); row.appendChild(say); wrap.appendChild(row);
+      return wrap;
+    };
+    var evSources = function (c) {
+      var E = c.events, S = E.sources || {}, wrap = el('div', 'ev-sources'), key = moreSlug(c);
+      wrap.appendChild(el('h4', null, 'Bring in your events'));
+      wrap.appendChild(el('p', 'hint', 'Give us your events page' + (E.sheet ? ', or a sheet' : '') + ', and we find the events on it. They wait for your OK above before anything is posted.'));
+      var one = function (kind) {
+        var s = S[kind], part = el('div', 'pm-part ev-src'), word = kind === 'sheet' ? 'sheet' : 'page';
+        part.appendChild(el('h5', null, kind === 'sheet' ? 'From a sheet' : 'From your events page'));
+        if (s) {
+          var at = el('p', 'ev-src-url'), a = el('a', null, s.url); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; at.appendChild(a); part.appendChild(at);
+          var st = s.ok === 0 ? 'Waiting for a person’s yes, because it isn’t on your own website. Usually within a day.'
+            : s.ok < 0 ? 'We can’t read that page for your listing. Type your events in instead.'
+            : s.state === 'closed' ? (kind === 'sheet' ? 'We couldn’t open it. In the sheet, press Share and set it to “Anyone with the link: Viewer”.' : 'It’s closed to automated reading, so we can’t read it. Type your events in instead.')
+            : s.state === 'gone' ? 'That page didn’t open when we read it. Check the link.'
+            : s.state === 'columns' ? 'Its first row needs these columns, named as in the template: ' + s.missing.join(', ') + '.'
+            : s.state === 'failed' ? 'We couldn’t read it just now. We try again tomorrow.'
+            : s.read ? 'Read ' + evDay(s.read) + ': ' + (s.found === 1 ? '1 event' : s.found + ' events') + ' found.' + (s.asked ? ' On the list for the next read.' : '')
+            : kind === 'sheet' ? 'We read it once a day.' : 'We read it at the next queue run, usually within a day, and again once a week.';
+          part.appendChild(el('p', 'claim-status ' + (s.ok < 0 || s.state === 'closed' || s.state === 'gone' || s.state === 'columns' ? 'declined' : s.ok === 0 ? 'pending' : 'ok'), st));
+          var probs = (s.bad || []).map(function (x) { return 'Row ' + x.row + (x.t ? ' (' + x.t + ')' : '') + ', ' + x.cell + ': ' + x.why + '.'; }).concat((s.left || []).map(function (x) { return (x.t ? '“' + x.t + '”: ' : '') + x.why + '.'; }));
+          if (probs.length) {
+            part.appendChild(el('p', 'hint', kind === 'sheet' ? 'Rows we didn’t take, and why. Fix them in the sheet and check again:' : 'What we left out, and why:'));
+            var ul = el('ul', 'ev-src-left'); probs.forEach(function (t) { ul.appendChild(el('li', null, t)); }); part.appendChild(ul);
+          }
+          var acts = el('div', 'actions');
+          if (s.ok === 1 && s.check) { var ck = btn('btn', kind === 'sheet' ? 'Check my sheet now' : 'Check my page now'); ck.addEventListener('click', function () { ck.disabled = true; pushStep('import_check_' + kind); call('event_source_check', { listing: c.listing, kind: kind }).then(evAfter(kind === 'sheet' ? 'Your sheet is read. What we found is under Events.' : 'It’s on the list for the next queue run, usually within a day.')); }); acts.appendChild(ck); }
+          var rm = btn('btn', 'Stop reading it'); twoTap(rm, 'Tap again to stop', function () { pushStep('import_stop_' + kind); call('event_source', { listing: c.listing, kind: kind, url: '' }).then(evAfter('We won’t read your ' + word + ' any more. Your approved events stay up.')); }); acts.appendChild(rm);
+          part.appendChild(acts);
+        } else {
+          if (kind === 'sheet') {
+            var ol = el('ol', 'ev-src-steps');
+            var l1 = el('li', null, 'Make a copy of '), t1 = el('a', null, 'our template'); t1.href = E.sheet; t1.target = '_blank'; t1.rel = 'noopener'; l1.appendChild(t1); l1.appendChild(document.createTextNode(' (File, then Make a copy).')); ol.appendChild(l1);
+            ol.appendChild(el('li', null, 'Fill in a row for each event. Every cell is needed, and the link has to open a page that shows the event’s date.'));
+            ol.appendChild(el('li', null, 'Press Share and set it to “Anyone with the link: Viewer”.'));
+            ol.appendChild(el('li', null, 'Paste its link here.'));
+            part.appendChild(ol);
+          } else part.appendChild(el('p', 'hint', 'A page anyone can open that lists your events. On your own website we read it at the next queue run; on another site (Eventbrite, say) a person says yes first. We read it again once a week.'));
+          var f = el('form', 'g-form ev-src-form'), inp = field(f, 'es-' + kind + '-' + key, kind === 'sheet' ? 'The sheet’s link' : 'Your events page', 'input', { type: 'url', maxLength: 500, placeholder: kind === 'sheet' ? 'https://docs.google.com/spreadsheets/d/…' : 'https://' });
+          var fs = el('p', 'g-status'); fs.setAttribute('aria-live', 'polite'); f.appendChild(fs);
+          var go = el('button', 'btn primary', kind === 'sheet' ? 'Read my sheet' : 'Read my page'); go.type = 'submit'; var fa = el('div', 'actions'); fa.appendChild(go); f.appendChild(fa);
+          f.addEventListener('submit', function (e) {
+            e.preventDefault(); go.disabled = true; fs.className = 'g-status'; fs.textContent = kind === 'sheet' ? 'Reading it…' : 'Checking it…';
+            call('event_source', { listing: c.listing, kind: kind, url: inp.value.trim() }).then(function (r) {
+              go.disabled = false;
+              if (!r.ok) { fs.textContent = r.message; fs.className = 'g-status bad'; inp.focus(); return; }
+              pushStep('import_' + kind + '_set'); said = kind === 'sheet' ? 'Your sheet is read. What we found is under Events, waiting for your OK.' : 'Thanks. We read your page at the next queue run, usually within a day, and email you what we find.'; saidBad = false; cClaims = r.claims || cClaims; render();
+            });
+          });
+          part.appendChild(f);
+        }
+        return part;
+      };
+      wrap.appendChild(one('page'));
+      if (E.sheet || S.sheet) wrap.appendChild(one('sheet'));
+      return wrap;
     };
 
     // one listing the account holds: its status, a change to send, a photo
@@ -2833,7 +2949,8 @@
       events: function (c) {
         var E = c.events; if (!E) return '';
         var up = E.list.filter(function (x) { return x.look !== 'past' && x.on && x.entry.status === 'live'; }).length, way = Math.max(0, E.used - up);
-        return up ? up + ' up' + (way ? ', ' + way + ' on its way' : '') : way ? way + ' on its way' : 'none yet';
+        var wait = (E.found || []).filter(function (x) { return x.look === 'ready' || x.look === 'look' || x.look === 'needs'; }).length;   // found on a page or a sheet (step B2)
+        return (up ? up + ' up' + (way ? ', ' + way + ' on its way' : '') : way ? way + ' on its way' : 'none yet') + (wait ? ', ' + wait + ' waiting for your OK' : '');
       },
       photos: function (c) {
         if (c.premium) { var n = c.premium.photos.filter(function (x) { return x.kind === 'photo' && x.status === 'ok'; }).length; return n === 1 ? '1 photo on your listing' : n + ' photos on your listing'; }

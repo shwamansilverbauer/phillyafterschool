@@ -261,15 +261,16 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   // Sponsored page (step P7), reading a manager's update back to them (step M1), sign-up dates needing an account,
   // more of the listing in the manager's own fields (step M2), school closings, the watch and families' side (P8),
   // events from listings (B1), with made-up events in place of the live file's (tests/lib/events.mjs), and the
-  // managers page opening on the listing (M3).
+  // managers page opening on the listing (M3), and bringing events in from a page or a sheet (B2).
   // The builds with them off are tested on their own (34-build-requests.mjs, 37-build-signup-dates.mjs,
   // 43-api-stripe.mjs, 50-build-dates-gate.mjs; read-back off in 48-api-read-back.mjs; more fields off in
   // 59-api-more-fields.mjs and 61-web-more-fields.mjs; closings off and the watch alone in 62-api-closures.mjs and
   // 63-build-closures.mjs; events off in 70-build-events.mjs and 71-api-events.mjs; the listing's page off in
-  // 77-build-listing-page.mjs, 78-api-listing-page.mjs and 79-web-listing-page.mjs).
+  // 77-build-listing-page.mjs, 78-api-listing-page.mjs and 79-web-listing-page.mjs; bringing events in off in
+  // 82-api-events-import.mjs).
   const swFile = path.join(copy, 'data/switches.json');
   const sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
-  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true, moreFields: true, closures: ['watch', 'families'], events: true, listingPage: true }, null, 2) + '\n');
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true, moreFields: true, closures: ['watch', 'families'], events: true, listingPage: true, eventsImport: true }, null, 2) + '\n');
   const made = await import('./events.mjs');
   fs.writeFileSync(path.join(copy, 'data/events.json'), made.asFile(made.FIXTURES));
   log(`building for ${TODAY} …`);

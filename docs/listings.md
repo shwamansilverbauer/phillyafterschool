@@ -318,14 +318,16 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   "Premium listings" in `docs/program-managers.md`; the shared code is `src/server/content.php`). Since step B1, while
   events are on, also the events managers posted (kind `event`, id `b…-<version>`, with the exact `entry`, and `onSite`
   when new words wait for an event that is up already): rated in `decisions/<run>.json` like a manager's words, up to 20 a
-  run on top, and a rating counts only for the version it names (`docs/events.md`).
+  run on top, and a rating counts only for the version it names (`docs/events.md`). Since step B2, while
+  `eventsImport` is on, also a paid premium listing's events page (kind `events-page`, id `w<source>-<n>`, with the
+  `listing`, `program` and `url`), up to five a run: answered in `events/<run>.json` (below).
 - **How it gets there.** The hourly `push_run` call (`.github/workflows/alerts.yml` makes it every hour, and
   `scripts/send-alerts.mjs` in the morning) writes `queue/open.json` to the ops repository through the same key file
   `/edit/` publishes with (`phillyafterschool-github.key`, whose token needs that repository: Contents, read and
   write). One commit, made only when the queue has changed, at most once in 50 minutes. The shared code is
   `src/server/queue.php`, pasted into `groups/api.php` and `/edit/queue/` by the build.
 - **What the file holds.** `items`, each with its stable `id` (`s…` a suggestion, `e…` a proposed change, `n…` a
-  note, `m…` an email), `kind` (`program`, `camp`, `update`, `proposal`, `note`, `mail`), `when`, and as given
+  note, `m…` an email, `w…` an events page), `kind` (`program`, `camp`, `update`, `proposal`, `note`, `mail`), `when`, and as given
   `program`, `website`, `listing`, `school`, `pickup`, `campType`, `sentBy` and `details`. An email carries its
   scrubbed `subject` and `details` (addresses, phone numbers and the sender's own name taken out), `attachments` (a
   count), `inThread` (an earlier email's id in the same thread), and `from`, what the host worked out in place of the
@@ -385,6 +387,15 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   anything yet. `push_run` reads each new file once (`readback_files()`), keeps each reading once in `edit_readings`
   for an update still waiting on the listing it was sent for, checks every value, and emails the manager to confirm it
   or sends it to the owner. See "A written update, read back to the manager" in `docs/program-managers.md`.
+- **An events page is read into events in its own file,** `events/<run>.json` in the ops repository (step B2):
+  `{ "run": "queue-2026-12-21-1435", "items": [{ "item": "w7-2", "listing": "p:example", "state": "read", "events":
+  [{ "title", "kind", "date", "start", "end", "place", "address", "online", "onSignup", "ages", "price", "signup",
+  "link", "note", "quote", "decision": "ok" }], "left": [{ "title": "…", "why": "adults" }] }] }`. `state` is `read`,
+  `closed` (closed to automated reading), or `gone` (didn't open); `decision` is `ok` or `hold` with a `rule` as in a
+  decisions file; `why` is one of `adults`, `past`, `no-date`, `not-event` or `repeat`. The item is answered here only,
+  with no outcome. `push_run` reads each new file once (`events_files()`), only for the version the item named, and
+  checks each event as the form would; see "Bringing events in" in `docs/events.md`. `node scripts/queue-work.mjs`
+  counts an item answered in any `events/` file as done and takes five pages a run.
 - **Code for the review run, in its own file** (step W2): `queue/code.json` in the ops repository, which the hourly
   `push_run` writes only when it changes (`code_review_queue()`): `{ "written", "items": [{ "pr", "branch", "commit",
   "title", "opened" }] }`, each open code pull request not yet read at the commit it is at. It is a file of its own, so

@@ -165,8 +165,11 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   and a "What now?" button `now_asks`, `now_event`, `now_date` or `now_review`; and with it on, step M4, premium inside
   the page: `spot_events`, `spot_photos`, `spot_numbers` and `spot_share` ("See how it looks" in a spot),
   `preview_premium` ("With premium" on "How families see you"), `premium_open` ("Turn on premium", "Finish signing up"
-  or a free program's "Turn premium on, at no charge") and `premium_hide`: the step field Tag Manager already sends, so
-  nothing new to set up), `pas_premium` (step, plan), and the sale as GA4 ecommerce: `begin_checkout`
+  or a free program's "Turn premium on, at no charge") and `premium_hide`; and with `eventsImport` on, step B2,
+  bringing events in: `import_page_set`, `import_sheet_set`, `import_check_page`, `import_check_sheet`,
+  `import_stop_page`, `import_stop_sheet`, `import_edit`, `import_approve`, `import_approve_all`, `import_skip`,
+  `import_unskip` and `import_answer_update`, `_keep`, `_on` or `_cancel`, never a page's address or an event's words:
+  the step field Tag Manager already sends, so nothing new to set up), `pas_premium` (step, plan), and the sale as GA4 ecommerce: `begin_checkout`
   and `purchase` with an `ecommerce` object; a Stripe test-mode checkout is marked `pas_test: true` and the tags skip it.
 - `pas_role` (pas_role, pas_signed_in) is a state push, not a GA4 event: it updates the two variables above the first
   time a device learns which kind of account signed in.
