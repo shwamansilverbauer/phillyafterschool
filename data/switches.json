@@ -9,6 +9,6 @@
   "datesNeedAccount": true,
   "closures": ["families","watch"],
   "events": true,
-  "listingPage": false,
+  "listingPage": true,
   "eventsImport": false
 }
