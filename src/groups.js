@@ -1879,6 +1879,7 @@
       });
     };
     var cMe = null, cDomain = '', cClaims = [], cMail = true, cState = 'checking';   // checking | out | name | in
+    var cSpotsOff = false;   // this account hid the premium extras on the listing's page (step M4)
     var said = '', saidBad = false;
     var PERSONAL = /^(gmail|googlemail|yahoo|hotmail|outlook|live|msn|aol|icloud|me|comcast|verizon|proton|protonmail)\.(com|net|me)$/;
     var CLAIM_CODE = claimsBox.getAttribute('data-claim-code') === '1';   // claims by code (scaling plan, Phase 6, call 2)
@@ -2258,7 +2259,7 @@
     var reload = function () {
       return call('claims').then(function (d) {
         if (!d.ok) { if (d.http === 401) { cMe = null; cState = 'out'; said = 'Please sign in again.'; saidBad = true; } else { said = d.message; saidBad = true; } return; }
-        cDomain = d.domain; cClaims = d.claims || []; cMail = d.mail !== false;
+        cDomain = d.domain; cClaims = d.claims || []; cMail = d.mail !== false; cSpotsOff = !!d.spotsOff;
         tellRole();
       });
     };
@@ -2283,7 +2284,7 @@
     // (event_save in the API). c.events says how many it can have at once, its own addresses, and the list. What is
     // typed is kept while the page redraws (evDraft), so a refusal or another tab never loses it.
     var evDraft = {};   // listing -> { id, v: what is in the form }
-    var eventTools = function (box, c) {
+    var eventTools = function (box, c, lp) {
       var E = c.events, key = moreSlug(c), used = E.used, left = E.limit - used;
       box.appendChild(el('h4', null, 'Events'));
       box.appendChild(el('p', 'hint', 'Something one-off that families who aren’t enrolled can come to: an open house, a free trial class, a show, a parents’ night out. It gets its own page, a place in Events, and a line on your listing. Posting is free.'));
@@ -2335,8 +2336,9 @@
         var was = draft && draft.id ? E.list.filter(function (x) { return x.id === draft.id && x.edit; })[0] : null;
         if (draft && draft.id && !was) { delete evDraft[c.listing]; draft = null; }
         if (!was && left < 1) {   // full: what frees a place, and what a premium listing has
-          formHome.appendChild(el('p', 'hint', E.more ? 'That’s the most a listing can have at once. When one passes or you cancel it, you can post the next.' : 'When it passes, or you cancel it, you can post the next one. A premium listing, which is paid, can have up to ' + E.max + ' at once.'));
-          if (!E.more && !c.premium) { var pl = el('a', null, 'What premium is'); pl.href = page('premium/'); var pp = el('p'); pp.appendChild(pl); formHome.appendChild(pp); }
+          // (on the listing's page what premium adds is the events spot under this, step M4, and not said twice)
+          formHome.appendChild(el('p', 'hint', E.more ? 'That’s the most a listing can have at once. When one passes or you cancel it, you can post the next.' : 'When it passes, or you cancel it, you can post the next one.' + (lp ? '' : ' A premium listing, which is paid, can have up to ' + E.max + ' at once.')));
+          if (!E.more && !c.premium && !lp) { var pl = el('a', null, 'What premium is'); pl.href = page('premium/'); var pp = el('p'); pp.appendChild(pl); formHome.appendChild(pp); }
           return;
         }
         if (!was && !draft) {
@@ -2476,7 +2478,7 @@
         if (lp) { T.lp = true; T.asking = el('div'); T.space = el('div'); T.closures = el('div'); T.bill = el('div'); }
         else { T.asking = T.over; T.space = T.over; T.closures = T.over; T.bill = T.over; }
         var finish = function () {
-          if (lp) return lpFinish(item, c, T);
+          if (lp) { if (!c.premium) lpSpots(T, c); return lpFinish(item, c, T); }   // what premium would add, last in the parts it extends (step M4)
           var tabs = [['over', 'Overview'], ['update', 'Update'], ['photos', c.premium ? 'Photos & logo' : 'Photo'], ['words', 'Words & offer'], ['events', 'Events'], ['word', 'Spread the word'], ['sponsor', 'Sponsored tile'], ['premium', 'Premium']]
             .filter(function (t) { return T[t[0]].firstChild; }).map(function (t) { return [t[0], t[1], T[t[0]]]; });
           item.appendChild(tabset(c.name, tabs, tabOf[c.listing], function (id) { tabOf[c.listing] = id; pushStep('tab_' + id); }));
@@ -2709,12 +2711,12 @@
           });
           T.update.appendChild(el('h4', null, 'What you’ve sent')); T.update.appendChild(ul);
         }
-        if (c.events) eventTools(T.events, c);   // while the events switch is on (step B1)
+        if (c.events) eventTools(T.events, c, lp);   // while the events switch is on (step B1)
         // a premium listing's tile on the Sponsored page, while that page is on (step P7)
         if (c.sponsor) sponsorTools(T.sponsor, c);
         // a premium listing has its own tools: photos, a logo, its own words, an offer line, fuller numbers, and a flyer
         if (c.premium) { premiumTools(T, c, view.href); return finish(); }
-        premiumTease(T.premium, c, lp);
+        if (!lp) premiumTease(T.premium, c, lp);   // (on the listing's page, premium shows inside the parts: lpSpots())
         // the photo: a paid extra, so the form is there only when photos are switched on
         if (claimsBox.getAttribute('data-photos') !== '1') return finish();
         var pf = el('form', 'g-form claim-photo');
@@ -2798,7 +2800,7 @@
     // (pas_claim "tab_<tab>", so the reports carry on).
     var LP_PARTS = [['asking', 'Families asking', 'over'], ['events', 'Your events', 'events'], ['photos', 'Photos and words', 'photos'], ['dates', 'Days, hours and price', 'update'], ['numbers', 'Who’s looking', 'over'], ['share', 'Spread the word', 'word'], ['premium', 'Premium', 'premium']];
     var LP_TAB = { space: 'over' }; LP_PARTS.forEach(function (p) { LP_TAB[p[0]] = p[2]; });
-    var LP_HASH = ['now', 'space', 'foot'].concat(LP_PARTS.map(function (p) { return p[0]; }));
+    var LP_HASH = ['now', 'space', 'foot', 'look'].concat(LP_PARTS.map(function (p) { return p[0]; }));
     var lpHref = function (c) { return c.listing.charAt(0) === 'p' ? page('programs/' + c.listing.slice(2) + '/') : page('summer-camps/' + c.listing.slice(2) + '/'); };
     // "What now?": for each thing the server's list can hold, its sentence, its hint, its one button, and what the button
     // does (open the exact field, with the cursor in it). "space" is the last row and "update" is left out, since it
@@ -2883,6 +2885,8 @@
     // A link to a part of the page already open (#dates, say) opens it the same way.
     window.addEventListener('hashchange', function () {
       var part = (location.hash || '').replace(/^#/, ''), it = claimsBox.querySelector('.claim.lp');
+      var cc = cClaims.filter(function (c) { return c.listing === lpCur; })[0];
+      if (it && part === 'premium' && lpSpotsOn(cc)) { lpSee(cc); return; }   // (step M4: premium is in the page)
       if (it && LP_HASH.indexOf(part) > -1) goPart(it, { listing: lpCur }, part);
     });
     // The listing's page itself: "What now?", the parts, and the foot (T is null for a claim that doesn't stand yet).
@@ -2904,7 +2908,13 @@
           now.appendChild(ul);
         } else now.appendChild(el('p', 'lp-now-all', 'You’re all set. Nothing needs you right now.'));
         var sp = el('div', 'lp-space'); sp.id = 'space'; sp.appendChild(T.space); now.appendChild(sp);
-        item.appendChild(now);
+        // "How families see you" (step M4): right after "What now?" on a phone, beside the parts on a computer
+        var look = lpLook(c), main = item;
+        if (phone) { item.appendChild(now); item.appendChild(look); }
+        else {
+          var cols = el('div', 'lp-cols'), side = el('div', 'lp-side'); main = el('div', 'lp-main');
+          main.appendChild(now); side.appendChild(look); cols.appendChild(main); cols.appendChild(side); item.appendChild(cols);
+        }
         var C = { asking: [T.asking], events: [T.events], photos: [T.photos, T.words], dates: [T.update], numbers: [T.over], share: [T.word, T.sponsor], premium: [T.premium] };
         LP_PARTS.forEach(function (p) {
           var kids = C[p[0]].filter(function (x) { return !!x.firstChild; });
@@ -2922,12 +2932,13 @@
             });
             h.appendChild(row); sec.appendChild(h); body.hidden = !open; if (open) sec.classList.add('is-open');
           } else sec.appendChild(el('h2', 'lp-h', p[1]));
-          sec.appendChild(body); item.appendChild(sec);
+          sec.appendChild(body); main.appendChild(sec);
         });
       }
       // The foot: how premium is billed, then (from render()) the emails about the listing, claiming another, how
       // claiming works, giving this claim up, and who is signed in.
       var foot = el('div', 'lp-foot'); foot.id = 'foot';
+      if (T && lpOffered(c) && cSpotsOff) foot.appendChild(lpBack(c));   // the premium extras hidden (step M4)
       if (T && T.bill.firstChild) { T.bill.className = 'lp-in'; foot.appendChild(T.bill); }
       item.appendChild(foot);
       item.lpFoot = foot; item.lpDrop = function () { dropBtn(foot, c); };
@@ -2950,6 +2961,159 @@
         pick.appendChild(b);
       });
       p.parentNode.insertBefore(pick, p.nextSibling);
+    };
+    // ----- premium inside the listing's page (step M4, while "listingPage" is on) -----
+    // For a listing that isn't premium: a quiet spot in each part it would extend (a dashed line, a "With premium" tag,
+    // one sentence, "See how it looks"), and "How families see you": the listing as a family sees it, Now or With
+    // premium, with labeled blanks for what premium adds and nothing made up. The price and the button to turn premium
+    // on are under it, on With premium only. A program free for families gets premium at no charge instead, with no
+    // price, and its spots leave out the ten events and the Sponsored tile, which its premium doesn't come with. "Hide
+    // the premium extras on this page" takes all of it away for the account, on every device; "See what premium adds",
+    // at the foot, brings it back. A premium listing has none of it: its tools are in the parts, and the preview is its
+    // real listing. Nothing here is in "What now?", and nothing paid changes any order.
+    var PM_YEAR = claimsBox.getAttribute('data-pm-year') || '';
+    var lpView = {};   // the preview's choice, by listing: 'now' (the start) or 'premium'
+    var lpOffered = function (c) { return !!c && c.status === 'ok' && !c.gone && !c.premium && (!!c.free || !!PM_FROM); };
+    var lpSpotsOn = function (c) { return lpOffered(c) && !cSpotsOff; };
+    var lpDay = function (iso) { var d = new Date(iso + 'T12:00:00Z'); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }); };
+    // The preview turned to With premium, in view, with the cursor on its choice (a spot's "See how it looks", #premium).
+    var lpSee = function (c, step) {
+      if (step) pushStep(step);
+      lpView[c.listing] = 'premium';
+      lpWant = { listing: c.listing, part: 'look', focus: '.lp-look-pick button[data-view="premium"]' };
+      render();
+    };
+    var lpSpot = function (c, part, body) {
+      var d = el('div', 'lp-spot'); d.setAttribute('data-spot', part);
+      d.appendChild(el('span', 'lp-tag', 'With premium'));
+      if (typeof body === 'string') d.appendChild(el('p', 'lp-spot-say', body)); else d.appendChild(body);
+      var see = btn('linklike lp-spot-see', 'See how it looks');
+      see.addEventListener('click', function () { lpSee(c, 'spot_' + part); });
+      d.appendChild(see);
+      return d;
+    };
+    // One spot in each part it extends, written from the plan's table "Free, claimed, premium".
+    var lpSpots = function (T, c) {
+      if (!lpSpotsOn(c)) return;
+      var E = c.events, L = c.look || {};
+      if (E && !c.free && E.max > E.limit) {   // Your events: ten at once; with the free one up, the day the next free one opens
+        var up = E.used >= E.limit ? E.list.filter(function (x) { return x.look !== 'past' && x.entry && x.entry.status === 'live' && x.entry.date; }).map(function (x) { return x.entry.date; }).sort()[0] : '';
+        var opens = up ? lpDay(new Date(Date.parse(up + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10)) : '';
+        T.events.appendChild(lpSpot(c, 'events', 'Post up to ' + E.max + ' at once.' + (opens ? ' Your next free one opens up ' + opens + '.' : '')));
+      }
+      var blanks = el('div', 'lp-spot-body'), grid = el('div', 'lp-blanks');   // Photos and words: four labeled blanks
+      ['Up to 6 photos', 'Your logo', 'Your own words', 'An offer line'].forEach(function (w) { grid.appendChild(el('span', 'lp-blank', w)); });
+      blanks.appendChild(grid); blanks.appendChild(el('p', 'lp-spot-say', 'These fill in, and show on your listing once a person has looked at them.'));
+      T.photos.appendChild(lpSpot(c, 'photos', blanks));
+      if (T.over.firstChild) T.over.appendChild(lpSpot(c, 'numbers', 'See which schools those families come from, and how each month compares.'));
+      T.word.appendChild(lpSpot(c, 'share', !c.free && L.tile ? 'A flyer to print, and a tile on the Sponsored page from ' + (c.listing.charAt(0) === 'c' ? 'January to April.' : 'May to December.') : 'A flyer to print, with a code that opens your listing.'));
+    };
+    // The listing as a family sees it, from what the page already has: never words, photos, offers or reviews it
+    // doesn't. pm: With premium, with labeled blanks for what premium adds.
+    var lpCard = function (c, pm) {
+      var L = c.look, P = c.premium, E = c.events, card = el('div', 'lp-card'), body = el('div', 'lp-card-body'), head = el('div', 'lp-card-head');
+      var ok = function (kind) { return P ? P.photos.filter(function (x) { return x.kind === kind && x.status === 'ok'; }) : []; };
+      var src = function (id) { return API + '?action=photo&l=' + encodeURIComponent(c.listing) + '&id=' + id; };
+      var pics = el('div', 'lp-card-pics');
+      if (P) ok('photo').slice(0, 3).forEach(function (x) { var im = el('img'); im.src = src(x.id); im.alt = x.alt; pics.appendChild(im); });
+      else if (pm) ['Your photos', 'Photo 2', 'Photo 3'].forEach(function (w) { pics.appendChild(el('span', 'lp-blank', w)); });
+      else if (c.photoLive && claimsBox.getAttribute('data-photos') === '1') { var one = el('img'); one.alt = c.photo ? c.photo.alt : ''; one.src = API + '?action=photo&l=' + encodeURIComponent(c.listing) + '&v=' + c.photoLive; pics.appendChild(one); }
+      if (pics.firstChild) { pics.className += ' n' + pics.children.length; card.appendChild(pics); }
+      var logo = ok('logo')[0];
+      if (logo) { var li = el('img', 'lp-card-logo'); li.src = src(logo.id); li.alt = logo.alt; head.appendChild(li); }
+      else if (pm) head.appendChild(el('span', 'lp-blank lp-card-logo', 'Your logo'));
+      var nm = el('div', 'lp-card-id');
+      nm.appendChild(el('p', 'lp-card-name', c.name.replace(/ \(summer camp\)$/, '')));
+      var what = L ? [L.what, L.who].filter(Boolean).join(' · ') : '';
+      if (what) nm.appendChild(el('p', 'lp-card-what', what));
+      head.appendChild(nm); body.appendChild(head);
+      var next = E ? E.list.filter(function (x) { return x.on && x.look !== 'past' && x.entry && x.entry.status === 'live'; })[0] : null;
+      if (next) { var ne = el('p', 'lp-card-line'); ne.appendChild(el('b', null, 'Next event: ')); ne.appendChild(document.createTextNode(next.entry.title + ', ' + next.when)); body.appendChild(ne); }
+      var offer = P && P.texts.offer.live, words = P && P.texts.words.live;
+      if (offer) { var of = el('p', 'lp-card-line lp-card-offer'); of.appendChild(el('b', null, 'Offer: ')); of.appendChild(document.createTextNode(offer)); body.appendChild(of); }
+      else if (pm) body.appendChild(el('p', 'lp-blank lp-card-offer', 'Your offer line goes here.'));
+      if (words) body.appendChild(el('p', 'lp-card-words', words));
+      else if (pm) body.appendChild(el('p', 'lp-blank', 'Your own words go here.'));
+      if (L) {
+        var dl = el('dl', 'lp-card-facts');
+        [[c.listing.charAt(0) === 'c' ? 'Weeks' : 'Days', L.when], ['Hours', L.hours], ['Price', L.cost]].forEach(function (f) { dl.appendChild(el('dt', null, f[0])); dl.appendChild(el('dd', f[1] ? null : 'lp-np', f[1] || 'Not posted yet')); });
+        body.appendChild(dl);
+      }
+      if (P || pm) body.appendChild(el('span', 'lp-card-ask' + (P ? '' : ' lp-blank'), 'Ask a question'));
+      card.appendChild(body);
+      return card;
+    };
+    // "How families see you": beside the parts on a computer, right after "What now?" on a phone.
+    var lpLook = function (c) {
+      var sec = el('section', 'lp-look'), spots = lpSpotsOn(c), view = spots && lpView[c.listing] === 'premium' ? 'premium' : 'now';
+      sec.id = 'look'; sec.setAttribute('aria-labelledby', 'look-h');
+      var h = el('h2', null, 'How families see you'); h.id = 'look-h'; sec.appendChild(h);
+      sec.appendChild(el('p', 'hint lp-look-only', c.premium ? 'Only you see this: your listing as families see it, with premium on.' : 'Only you see this.'));
+      if (spots) {
+        var pick = el('div', 'lp-look-pick'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Show your listing');
+        [['now', 'Now'], ['premium', 'With premium']].forEach(function (v) {
+          var b = btn('lp-look-btn', v[1]); b.setAttribute('data-view', v[0]); b.setAttribute('aria-pressed', String(view === v[0]));
+          b.addEventListener('click', function () {
+            if (view === v[0]) return;
+            lpView[c.listing] = v[0]; if (v[0] === 'premium') pushStep('preview_premium');
+            var fresh = lpLook(c); sec.parentNode.replaceChild(fresh, sec);
+            var again = fresh.querySelector('button[data-view="' + v[0] + '"]'); if (again) again.focus();
+          });
+          pick.appendChild(b);
+        });
+        sec.appendChild(pick);
+      }
+      sec.appendChild(lpCard(c, view === 'premium'));
+      if (spots && view === 'premium') {   // the price, in this one place, and the way to turn it on
+        var buy = el('div', 'lp-look-buy'), acts = el('div', 'actions');
+        if (c.free) {
+          buy.appendChild(el('p', null, 'Your program is free for families, so premium is free for you too.'));
+          var fgo = btn('btn primary', 'Turn premium on, at no charge');
+          fgo.addEventListener('click', function () {
+            fgo.disabled = true; pushStep('premium_open');
+            call('premium_free', { listing: c.listing }).then(function (r) {
+              fgo.disabled = false;
+              if (!r.ok) { said = r.message || 'That didn’t go through. Try again.'; saidBad = true; render(); return; }
+              pushStep('premium_free'); cClaims = r.claims || cClaims; said = c.name + ' is premium now. Its tools are in the parts of this page.'; saidBad = false; render();
+            });
+          });
+          acts.appendChild(fgo); buy.appendChild(acts);
+        } else {
+          buy.appendChild(el('p', null, 'This, plus ' + (c.events ? 'up to ' + c.events.max + ' events and ' : '') + 'month-by-month numbers, is $' + PM_FROM + ' a month' + (PM_YEAR ? ' or $' + PM_YEAR + ' a year' : '') + '.'));
+          var go = el('a', 'btn primary', c.asked ? 'Finish signing up' : 'Turn on premium');
+          go.href = page('premium/') + '?l=' + encodeURIComponent(c.listing) + '#signup';
+          go.addEventListener('click', function () { pushStep('premium_open'); });
+          acts.appendChild(go); buy.appendChild(acts);
+          buy.appendChild(el('p', 'hint', 'Your place in every list stays the same either way.'));
+        }
+        sec.appendChild(buy);
+      } else if (spots) sec.appendChild(el('p', 'hint', 'This is your listing today. Tap “With premium” to see yours with it on.'));
+      if (spots) {
+        var hide = btn('linklike lp-look-hide', 'Hide the premium extras on this page');
+        hide.addEventListener('click', function () {
+          hide.disabled = true;
+          call('spots_hide', { off: true }).then(function (r) {
+            hide.disabled = false;
+            if (!r.ok) { said = r.message || 'That didn’t save. Try again.'; saidBad = true; render(); return; }
+            pushStep('premium_hide'); cSpotsOff = true; said = 'Hidden, on every device you sign in on. “See what premium adds”, at the foot of the page, brings it back.'; saidBad = false; render();
+          });
+        });
+        sec.appendChild(hide);
+      }
+      return sec;
+    };
+    // At the foot once they're hidden: one plain line that brings them back.
+    var lpBack = function (c) {
+      var p = el('p', 'lp-pm-back'), b = btn('linklike', 'See what premium adds');
+      b.addEventListener('click', function () {
+        b.disabled = true;
+        call('spots_hide', { off: false }).then(function (r) {
+          b.disabled = false;
+          if (!r.ok) { said = r.message || 'That didn’t save. Try again.'; saidBad = true; render(); return; }
+          cSpotsOff = false; said = ''; lpSee(c);
+        });
+      });
+      p.appendChild(b); return p;
     };
     var premiumTease = function (panel, c, lp) {
       // A program that is free for families gets premium at no charge, with one button (step P7).
@@ -3352,7 +3516,10 @@
       if (lpOn) {
         if (!lpUrl.done) {
           lpUrl.done = true;
-          if (held[lpUrl.l]) { lpCur = lpUrl.l; set('pas-lp-open', lpCur); if (LP_HASH.indexOf(lpUrl.part) > -1) lpWant = { listing: lpCur, part: lpUrl.part }; }
+          if (held[lpUrl.l]) {
+            lpCur = lpUrl.l; set('pas-lp-open', lpCur); if (LP_HASH.indexOf(lpUrl.part) > -1) lpWant = { listing: lpCur, part: lpUrl.part };
+            if (lpUrl.part === 'premium' && lpSpotsOn(held[lpCur])) { lpView[lpCur] = 'premium'; lpWant = { listing: lpCur, part: 'look' }; }   // (step M4: premium is in the page)
+          }
           if (wanted && held[wanted]) { sset('pas-claim', null); wanted = ''; }   // a link to a listing they hold opens it, and isn't a claim to make
         }
         cur = held[lpCur] || held[get('pas-lp-open') || ''] || cClaims.filter(function (c) { return c.status === 'ok' && !c.gone; })[0] || cClaims[0];
@@ -4917,6 +5084,7 @@
       });
     };
     var pmWant = query().plan === 'month' ? 'month' : 'year';   // the plan whose button brought them here
+    var pmFirst = /^[pc]:[a-z0-9-]{1,80}$/.test(query().l || '') ? query().l : '';   // the listing whose "Turn on premium" brought them here (step M4)
     var pmPicker = function (item, c, now) {
       var form = el('form', 'pm-pick'), fs = el('fieldset'), id = 'pm-' + c.listing.replace(/[^a-z0-9]+/g, '-');
       fs.appendChild(el('legend', null, now ? 'Change the plan for ' + c.name : 'Pick a plan for ' + c.name));
@@ -4967,6 +5135,7 @@
       }
       var mine = pmClaims.filter(function (c) { return c.status === 'ok' && !c.gone; });
       var waiting = pmClaims.filter(function (c) { return c.status === 'pending' && !c.gone; });
+      if (pmFirst) mine.sort(function (a, b) { return (b.listing === pmFirst) - (a.listing === pmFirst); });   // "Turn on premium" on the managers page brings its listing first
       if (!mine.length) {
         if (waiting.length) toClaim('Your claim on ' + waiting[0].name + ' is waiting for our yes. You can sign it up for premium as soon as the claim stands.', 'See your claim');
         else toClaim('Premium is added to a listing you’ve claimed, and this account hasn’t claimed one yet. Claiming is free and takes a couple of minutes.', 'Claim your listing');

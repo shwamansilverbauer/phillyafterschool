@@ -79,7 +79,9 @@ test('the Events tab on a phone: a camp’s manager posts one, what was typed is
     await page.waitForFunction(() => /price/.test((document.querySelector('[data-tab="events"] .g-status, #events .g-status') || {}).textContent || '')); eq(await tab.getByLabel('What it’s called').inputValue(), 'Paint Party', 'what was typed is still there');
     await tab.getByLabel('The price, in a line').fill('$5 a child'); await tab.getByRole('button', { name: 'Post it' }).click();
     const mine = tab.locator('[data-my-event]').first(); await mine.waitFor(); let said = flat(await mine.innerText()); includes(said, 'Paint Party'); includes(said, 'The rec center gym'); includes(said, 'Being checked');
-    eq(await tab.getByRole('button', { name: /Post another event/ }).count(), 0); includes(flat(await tab.innerText()), 'A premium listing, which is paid, can have up to 10 at once.');
+    eq(await tab.getByRole('button', { name: /Post another event/ }).count(), 0);
+    // what premium adds: said in the line at the limit on tabs, and by the events spot on the listing's page (step M4)
+    includes(flat(await tab.innerText()), (await page.locator('#events').count()) ? 'Post up to 10 at once.' : 'A premium listing, which is paid, can have up to 10 at once.');
     // Changed: the form opens with what it has.
     await mine.getByRole('button', { name: 'Change Paint Party' }).click(); eq(await tab.getByLabel('The place’s name').inputValue(), 'The rec center gym'); ok(await tab.getByLabel('There’s a charge').isChecked());
     await tab.getByLabel('Starts').fill('14:00'); await tab.getByRole('button', { name: 'Save the change' }).click(); await page.waitForFunction(() => /2 pm/.test((document.querySelector('[data-my-event]') || {}).textContent || ''));

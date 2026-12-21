@@ -81,8 +81,8 @@ const SWITCHES = [
     cost: 'Nothing new: two emails to a manager for an event at most, through Postmark. The queue run reads up to 20 events each time.' },
   // The managers' page opening on the listing (step M3; docs/program-managers.md, "The managers page, opening on the
   // listing"). Step M4 puts premium inside it under the same switch.
-  { id: 'listingPage', key: 'listingPage', name: 'The managers page opens on the listing', part: 'Step M3',
-    on: 'A program manager’s menu button is “Your listing” (“Your listings”, or “Claim your listing” before they have one), to /managers/ whether or not they pay, and on a phone it sits in the bar beside Menu. The page opens on the listing: its name, “What now?” with up to three things that need the manager (asks, an event to post, a sign-up date, a review) and the question about space, then the listing’s tools as parts of one page in place of tabs: Families asking, Your events, Photos and words, Days, hours and price, Who’s looking, Spread the word, Premium, and the foot. Someone with several listings sees one at a time, with their names as buttons. Nothing anyone could do before is gone, and nobody gains or loses anything.',
+  { id: 'listingPage', key: 'listingPage', name: 'The managers page opens on the listing', part: 'Step M3 and step M4',
+    on: 'A program manager’s menu button is “Your listing” (“Your listings”, or “Claim your listing” before they have one), to /managers/ whether or not they pay, and on a phone it sits in the bar beside Menu. The page opens on the listing: its name, “What now?” with up to three things that need the manager (asks, an event to post, a sign-up date, a review) and the question about space, then the listing’s tools as parts of one page in place of tabs: Families asking, Your events, Photos and words, Days, hours and price, Who’s looking, Spread the word, and the foot. Someone with several listings sees one at a time, with their names as buttons. For a listing that isn’t premium, premium shows inside the page in place of a tab (step M4): a quiet spot in a part saying what it would add there, and “How families see you”, the listing as a family sees it, Now or With premium, with the price and “Turn on premium” under it only on With premium. One link hides all of it for that account. Nothing anyone could do before is gone, and nobody gains or loses anything.',
     off: 'The tabs on each listing’s box, the Premium tab, the strip of account tabs and the menu’s “Go premium” button, as before.',
     cost: 'Nothing.' },
   { id: 'datesNeedAccount', key: 'datesNeedAccount', name: 'Sign-up dates need an account', part: 'Dec 2026',
@@ -4497,7 +4497,15 @@ const programTile = p => {
   const w = on.length === 1 && !up.length ? `At ${on[0]}` : up.length === 1 && !on.length ? `Picks up from ${up[0]}` : on.length + up.length > 1 ? `${on.length + up.length} schools` : '';
   return { n: fullName(p), a: p._grades ? `Grades ${gradeText(p)}` : '', w, h: programHoods(p)[0] || '', u: programPath(p) };
 };
-const claimListings = () => { const l = claimListingsBare(); if (EVENTS) for (const k of Object.keys(l)) { const h = eventHost(k); if (h) l[k].ev = { at: h.at, ty: h.types }; } return l; };   // ev: what the Events tab starts from, its own addresses and its types (step B1)
+const claimListings = () => { const l = claimListingsBare(); if (EVENTS) for (const k of Object.keys(l)) { const h = eventHost(k); if (h) l[k].ev = { at: h.at, ty: h.types }; } if (LISTING_PAGE) lookFacts(l); return l; };   // ev: what the Events tab starts from, its own addresses and its types (step B1)
+// What "How families see you" on the managers page shows besides what the API already has (step M4, while
+// "listingPage" is on): what the listing is, in its own first sentence (k), and a program's days as its page says them
+// (dl, '' when not posted). Its grades or ages, a camp's weeks, the hours and the price come from t, f and x.
+const lookWhat = w => { const s = String(w || '').replace(/\s+/g, ' ').trim(), one = /^(.{20,}?[.!?])(\s|$)/.exec(s), t = one && one[1].length <= 140 ? one[1] : s; return t.length <= 140 ? t : t.slice(0, 139).replace(/\s+\S*$/, '') + '…'; };
+function lookFacts(l) {
+  for (const p of [...testListings, ...programs]) { const e = l['p:' + p.id]; if (!e) continue; e.k = lookWhat(p.what); e.dl = notPosted(p, 'days') ? '' : daysLine(p); }
+  for (const c of summerCamps) { const e = l['c:' + c.id]; if (e) e.k = lookWhat(c.what); }
+}
 const claimListingsBare = () => Object.fromEntries([
   ...testListings.map(p => ['p:' + p.id, { n: p.name, d: p.claimDomain, m: 'match', h: 1, f: listingFields(p), x: moreFields(p), ...(p.price === 'free' ? { fr: 1 } : {}), ...(p.notPosted ? { np: p.notPosted } : {}) }]),
   ...programs.map(p => ['p:' + p.id, { n: fullName(p), d: baseDomain(p.website), m: claimMode(baseDomain(p.website), !!p.clubs), ...(p.price === 'free' ? { fr: 1 } : {}), ...(reviewsFor(p.id).length ? { r: reviewsFor(p.id).length } : {}), ...(upcomingDates(p).length ? { u: 1 } : {}), ...(asksFor(p).length ? { a: asksFor(p) } : {}), ...(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(p.email || '') ? { e: p.email } : {}), ...(p.notPosted ? { np: p.notPosted } : {}), f: listingFields(p), x: moreFields(p), t: programTile(p) }]),   // r:published reviews, u: a sign-up date still to come (for the emails to its managers), e: the address its website publishes (for a claim by code)
@@ -4897,7 +4905,7 @@ function directorsPage() {
   // search moves down the page and the listing's own tools take its place (groups.js).
   const hero = `    <h1>${T(`Run a program or camp? Claim your listing.`)}</h1>
     <p class="lede">${T(`Find your program below and claim it with your work email. Then keep its dates, costs and hours up to date yourself. It’s free, and it takes a couple of minutes.`)}</p>`;
-  const page = `<div class="g-page" id="claims" data-clarity-mask="true"${CLAIM_BY_CODE ? ' data-claim-code="1"' : ''}${CLOSURES.families ? ' data-closures="1"' : ''}${GROUPS.photos ? ' data-photos="1"' : ''}${GROUPS.premium !== 'off' ? ` data-qr="${link('assets/qr.js', 1)}${stamp('src/qr.js')}"` : ''}${PM_LISTED ? ` data-pm-from="${PM_PRICE.month}"` : ''}></div>`;
+  const page = `<div class="g-page" id="claims" data-clarity-mask="true"${CLAIM_BY_CODE ? ' data-claim-code="1"' : ''}${CLOSURES.families ? ' data-closures="1"' : ''}${GROUPS.photos ? ' data-photos="1"' : ''}${GROUPS.premium !== 'off' ? ` data-qr="${link('assets/qr.js', 1)}${stamp('src/qr.js')}"` : ''}${PM_LISTED ? ` data-pm-from="${PM_PRICE.month}" data-pm-year="${PM_PRICE.year}"` : ''}></div>`;
   const heroGrid = `    <div class="acct-hero-text">
 ${hero}
     </div>
@@ -5043,6 +5051,7 @@ function premiumPage() {
     photos: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v10h14V7zm3 2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-2 7 3.5-4 2.5 3 2-2.5 3 3.5z',
     offer: 'M3 10v4a1 1 0 0 0 1 1h2l6 4V5L6 9H4a1 1 0 0 0-1 1zm12-1.5v7a3.5 3.5 0 0 0 0-7zm0-4v2a7.5 7.5 0 0 1 0 11v2a9.5 9.5 0 0 0 0-15z',
     words: 'M6 5h5v6H8v1a2 2 0 0 0 2 2v2a4 4 0 0 1-4-4zm8 0h5v6h-3v1a2 2 0 0 0 2 2v2a4 4 0 0 1-4-4z',
+    social: 'M18 2a3 3 0 1 1 0 6a3 3 0 1 1 0-6zM6 9a3 3 0 1 1 0 6a3 3 0 1 1 0-6zm12 7a3 3 0 1 1 0 6a3 3 0 1 1 0-6zM7.4 10.7l9.5-5.6l.9 1.6l-9.5 5.6zm.9 2.6l9.5 5.6l-.9 1.6l-9.5-5.6z',   // (it had none, and the page drew d="undefined")
     ask: 'M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v8h5v2.5l3-2.5h6V6zm6.2 1.5c1.7 0 2.8 1 2.8 2.3 0 1-.6 1.5-1.2 1.9-.5.3-.6.5-.6.9h-2c0-1 .4-1.6 1.1-2 .5-.3.7-.5.7-.8 0-.3-.3-.6-.8-.6s-.9.3-1 .8l-1.9-.4c.3-1.3 1.4-2.1 2.9-2.1zM11.2 13h2v2h-2z',
     numbers: 'M4 19V9h3v10zm6.5 0V5h3v14zm6.5 0v-7h3v7zM3 20h18v1H3z',
     flyer: 'M4 3h10l6 6v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v16h13V10h-5V5zm2 8h3v3H7zm5 0h3v3h-3zm-5 4h3v2H7zm5 0h3v2h-3z',
