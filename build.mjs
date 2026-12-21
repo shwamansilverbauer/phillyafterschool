@@ -7457,9 +7457,10 @@ const weekendPath = 'weekends/';
 const CAMP_AREAS = [
   ['Center City and nearby', ['Center City', 'Rittenhouse', 'Washington Square West', 'Logan Square', 'Old City', 'Penn’s Landing', 'Fitler Square', 'Callowhill', 'Fairmount', 'Society Hill']],
   ['South Philly', ['Queen Village', 'Bella Vista', 'Passyunk Square', 'East Passyunk', 'Pennsport', 'Dickinson Narrows', 'Hawthorne', 'Graduate Hospital', 'Whitman', 'Lower Moyamensing', 'Point Breeze', 'Newbold', 'Girard Estate', 'Packer Park', 'Grays Ferry', 'South Philadelphia']],
-  ['Kensington, Fishtown and North', ['South Kensington', 'Kensington', 'Fishtown', 'Northern Liberties', 'Fairhill', 'Port Richmond', 'North Philadelphia']],
+  ['Kensington, Fishtown and North', ['South Kensington', 'Kensington', 'Fishtown', 'Northern Liberties', 'Fairhill', 'Port Richmond', 'North Philadelphia', 'Olney']],
   ['Northwest', ['Mount Airy', 'Germantown', 'Chestnut Hill', 'Roxborough', 'Manayunk', 'East Falls']],
-  ['West Philly', ['Cobbs Creek', 'West Fairmount Park', 'University City', 'West Philadelphia']],
+  // Southwest Philadelphia (Elmwood, beside Cobbs Creek) shows with West Philly rather than as an area of one.
+  ['West Philly', ['Cobbs Creek', 'West Fairmount Park', 'University City', 'West Philadelphia', 'Elmwood']],
   ['Northeast', ['Fox Chase']],
 ];
 {

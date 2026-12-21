@@ -199,7 +199,10 @@ days, the neighborhood; `listRow('weekend', …)`), filtered by age, type and pa
 the summer camps use, worked out from each listing's `neighborhoods`), and a parent's saved school never narrows
 it. Each neighborhood page has a "Weekend classes" section: the places in that neighborhood, then a section of the
 rest of that part of the city. A neighborhood that isn't in `CAMP_AREAS` falls under "Elsewhere in the city", so
-add new ones there.
+add new ones there: the build prints a note naming it, and the gate holds a camp run's whole pull request for that
+note until the neighborhood is added (by its own small code pull request). Southwest Philadelphia's neighborhoods go
+under West Philly (Elmwood, beside Cobbs Creek), and upper North Philadelphia's under Kensington, Fishtown and North
+(Olney, beside Fairhill), rather than as areas of their own.
 
 Optional `"times": { "sat": "9:30 am to 12:30 pm", "sun": "..." }` gives the short time shown in the week builder
 and on the card when a parent has typed nothing of their own.
