@@ -625,7 +625,7 @@
           "url": "https://www.schoolofrock.com/locations/philadelphia/music-camps"
         }
       ],
-      "checked": "2026-12-14",
+      "checked": "2026-12-21",
       "check": {
         "url": "https://www.schoolofrock.com/locations/philadelphia/music-camps",
         "how": "fetch",
@@ -1156,7 +1156,7 @@
           "url": "https://schuylkillcenter.org/education/camp-schuylkill/"
         }
       ],
-      "checked": "2026-12-12",
+      "checked": "2026-12-21",
       "check": {
         "url": "https://schuylkillcenter.org/education/camp-schuylkill/",
         "how": "fetch",
@@ -1680,7 +1680,7 @@
           "url": "https://www.yesandcamp.org/summer-camps"
         }
       ],
-      "checked": "2026-12-15",
+      "checked": "2026-12-21",
       "check": {
         "url": "https://www.yesandcamp.org/summer-camps",
         "how": "browser",
@@ -1795,7 +1795,7 @@
           "url": "https://zoomdance.com/camps/"
         }
       ],
-      "checked": "2026-12-15",
+      "checked": "2026-12-21",
       "check": {
         "url": "https://zoomdance.com/camps/",
         "how": "browser",
@@ -2083,14 +2083,45 @@
         "theater",
         "movement"
       ],
-      "ages": "Incoming 2nd grade and up for the production intensive and the book camp (strong reading skills required); incoming 4th grade and up for the others",
-      "ageMin": 7,
-      "season": 2026,
-      "weeks": "June 22 to July 31, 2026, as four camps: June 22 to 26, July 6 to 10, July 13 to 24 (the two-week production intensive) and July 27 to 31. No camp June 29 to July 3. Sign up for one week or all of them.",
+      "ages": "Incoming 4th grade and up; strong reading skills required for the production intensive and the book camp",
+      "ageMin": 9,
+      "season": 2027,
+      "weeks": "June 21 to July 30, 2027, as four camps: June 21 to 25, June 28 to July 2, July 12 to 23 (the two-week production intensive) and July 26 to 30",
+      "runs": [
+        [
+          "2027-06-21",
+          "2027-06-25"
+        ],
+        [
+          "2027-06-28",
+          "2027-07-02"
+        ],
+        [
+          "2027-07-12",
+          "2027-07-23"
+        ],
+        [
+          "2027-07-26",
+          "2027-07-30"
+        ]
+      ],
       "hours": "9 am to 3 pm, Monday to Friday",
-      "cost": "$500 a week; $1,000 for the two-week production intensive, with a $400 deposit at registration",
-      "weekly": 500,
-      "signup": "Registration opens January 15. The 2026 page lists each camp with its own Register link.",
+      "cost": "$600 a week; $1,200 for the two-week production intensive, with a $400 deposit at registration",
+      "weekly": 600,
+      "signup": "Registration for summer 2027 opens January 15.",
+      "dates": [
+        {
+          "date": "2027-01-15",
+          "label": "Registration for summer 2027 opens",
+          "kind": "open"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-21",
+          "text": "Summer 2027 is posted."
+        }
+      ],
       "address": "233 Federal St",
       "neighborhoods": [
         "Pennsport"
@@ -2109,7 +2140,7 @@
           "url": "https://www.phillypack.org/contact-us/"
         }
       ],
-      "checked": "2026-12-16",
+      "checked": "2026-12-21",
       "check": {
         "url": "https://www.phillypack.org/summer-camp/",
         "how": "fetch",
@@ -2427,7 +2458,7 @@
           "url": "https://makomcommunity.org/schools-out-camp/"
         }
       ],
-      "checked": "2026-12-14",
+      "checked": "2026-12-21",
       "check": {
         "url": "https://makomcommunity.org/schools-out-camp/",
         "how": "fetch",
@@ -2565,7 +2596,7 @@
           "url": "https://www.miquon.org/camp/info-registration"
         }
       ],
-      "checked": "2026-12-07",
+      "checked": "2026-12-21",
       "check": {
         "url": "https://www.miquon.org/camp/info-registration",
         "how": "browser",
@@ -2758,7 +2789,7 @@
           "url": "https://www.ensembleartsphilly.org/plan-your-visit/getting-here"
         }
       ],
-      "checked": "2026-12-16",
+      "checked": "2026-12-21",
       "check": {
         "url": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
         "how": "fetch",
@@ -2971,7 +3002,7 @@
           "url": "https://www.fcsprograms.org/programs/additional-options"
         }
       ],
-      "checked": "2026-12-14",
+      "checked": "2026-12-21",
       "check": {
         "url": "https://www.fcsprograms.org/about-us/programs-overview",
         "how": "browser",
@@ -3060,7 +3091,7 @@
           "url": "https://abingtonartcenter.org/studio-school/camps/"
         }
       ],
-      "checked": "2026-12-15",
+      "checked": "2026-12-21",
       "check": {
         "url": "https://abingtonartcenter.org/studio-school/camps/",
         "how": "browser",
@@ -3196,7 +3227,7 @@
           "url": "https://www.germantownfriends.org/community/summer-camps"
         }
       ],
-      "checked": "2026-12-16",
+      "checked": "2026-12-21",
       "check": {
         "url": "https://www.germantownfriends.org/community/summer-camps",
         "how": "browser",
@@ -3457,12 +3488,12 @@
     {
       "name": "Briar Bush Nature Center summer camps",
       "url": "https://www.briarbush.org/summer-camp-guide",
-      "why": "Read on 2026-12-13: summer 2027 is posted (nature camps for ages 4–12 in Abington, members’ registration January 28, 2027 and general registration January 29), but the camp is run by Abington Township’s Parks and Recreation Department, and none of the kinds of vouch covers a township, so it waits for Josh."
+      "why": "Read on 2026-12-13: summer 2027 is posted (nature camps for ages 4–12 in Abington, members’ registration January 28, 2027 and general registration January 29), but the camp is run by Abington Township’s Parks and Recreation Department, and none of the kinds of vouch covers a township, so it waits for Josh. Still the same on 2026-12-21."
     },
     {
       "name": "Abington Friends School Summer Camp",
       "url": "https://www.abingtonfriends.net/our-community/summer-camp",
-      "why": "Read in a browser on 2026-12-14: a day camp for ages 3 to 12 at the school in Jenkintown, but the page still gives summer 2026 (June 22 to July 31, 2026) and no hours or price."
+      "why": "Read in a browser on 2026-12-14: a day camp for ages 3 to 12 at the school in Jenkintown, but the page still gives summer 2026 (June 22 to July 31, 2026) and no hours or price. Still the same on 2026-12-21."
     },
     {
       "name": "Cheltenham Center for the Arts Summer Art Camp",
@@ -3488,6 +3519,11 @@
       "name": "Perkins Center for the Arts Summer Arts Camp (Moorestown)",
       "url": "https://perkinsarts.org/education/summer-camp/",
       "why": "Read on 2026-12-19: summer 2027 is posted (four two-week sessions from June 21 to August 13, 2027, 9 am to 4 pm, ages 6–14 at 395 Kings Highway, Moorestown, NJ, about 11 miles from City Hall), and the nonprofit Perkins Center For The Arts (EIN 22-2132838) runs it, but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which could not be read on 2026-12-19. Its price wasn’t on the page."
+    },
+    {
+      "name": "Markeim Summer Arts Camp (Haddonfield)",
+      "url": "https://markeimartscenter.org/event/markeim-summer-arts-camp-2027/",
+      "why": "Read on 2026-12-21: summer 2027 is posted (eleven weeks from June 21 to September 3, 2027, grades K–5, $250 to $575 a week at 104 Walnut St, Haddonfield, NJ), run by the nonprofit Markeim Art Center (EIN 21-0732590), but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser on 2026-12-21."
     }
   ],
   "dropped": [
@@ -3982,8 +4018,8 @@
       "website": "https://markeimartscenter.org/",
       "town": "Haddonfield, NJ",
       "camp": null,
-      "checked": null,
-      "note": "A nonprofit arts center at 104 Walnut St that posts a Summer Arts Camp for grades K–5; as a New Jersey camp it must also be found on the state’s list of licensed youth camps."
+      "checked": "2026-12-21",
+      "note": "A nonprofit arts center at 104 Walnut St that runs a Summer Arts Camp for grades K–5, posted for 2027; it waits in todo until it is found on New Jersey’s list of licensed youth camps."
     },
     {
       "name": "Camden County College",
@@ -3993,6 +4029,42 @@
       "camp": null,
       "checked": null,
       "note": "Runs youth summer camps for students entering grades 3 to 12 in Blackwood and Camden, according to a search."
+    },
+    {
+      "name": "Media-Providence Friends School",
+      "kind": "school",
+      "website": "https://www.mpfs.org/",
+      "town": "Media, PA",
+      "camp": null,
+      "checked": "2026-12-21",
+      "note": "A Quaker school in downtown Media that runs Summer Friends, a day camp for ages 3 to 10; the camp waits for Josh because its page heads it 2026 while its weekdays fall in 2027."
+    },
+    {
+      "name": "The Shipley School",
+      "kind": "school",
+      "website": "https://www.shipleyschool.org/",
+      "town": "Bryn Mawr, PA",
+      "camp": null,
+      "checked": "2026-12-21",
+      "note": "An independent school that runs Shipley Day Camp; its camp page answered with a bot check (HTTP 403) to a browser on 2026-12-21."
+    },
+    {
+      "name": "Benchmark School",
+      "kind": "school",
+      "website": "https://www.benchmarkschool.org/",
+      "town": "Media, PA",
+      "camp": null,
+      "checked": "2026-12-21",
+      "note": "A school for students with learning differences that runs Benchmark Camp for rising grades 1 to 6; its site answered with a Cloudflare bot check on 2026-12-21."
+    },
+    {
+      "name": "Delaware County Christian School",
+      "kind": "school",
+      "website": "https://www.dccs.org/",
+      "town": "Newtown Square, PA",
+      "camp": null,
+      "checked": null,
+      "note": "A private school that runs summer programs by age group, according to a search."
     }
   ],
   "sweeps": [
@@ -4094,7 +4166,7 @@
     {
       "kind": "school",
       "area": "Delaware County, PA",
-      "done": null
+      "done": "2026-12-21"
     },
     {
       "kind": "nature",

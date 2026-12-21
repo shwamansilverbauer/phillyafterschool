@@ -3283,6 +3283,23 @@
       "button": "See the camp"
     },
     {
+      "id": "campnews-philly-pack-summer-camp-2026-12-21",
+      "kind": "update",
+      "date": "2026-12-21",
+      "sendOn": "2026-12-22",
+      "expires": "2026-12-24",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-pack-summer-camp"
+      ],
+      "when": "Update",
+      "title": "Philly PACK",
+      "text": "Summer 2027 is posted.",
+      "url": "https://staging.phillyafterschool.org/summer-camps/philly-pack-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp"
+    },
+    {
       "id": "off-belmont-academy-2026-12-21",
       "kind": "dayoff",
       "date": "2026-12-21",
@@ -14144,6 +14161,61 @@
       "text": "School is closed (Staff professional development). The Schuylkill Center for Environmental Education has posted a camp.",
       "url": "https://staging.phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing"
+    },
+    {
+      "id": "campreg-philly-pack-summer-camp-2027-01-15",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-pack-summer-camp"
+      ],
+      "title": "Philly PACK",
+      "url": "https://staging.phillyafterschool.org/summer-camps/philly-pack-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly PACK",
+      "kind": "register",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "when": "Friday, January 15 · Opens",
+      "text": "Registration for summer 2027 opens."
+    },
+    {
+      "id": "campreg-philly-pack-summer-camp-2027-01-15-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-pack-summer-camp"
+      ],
+      "title": "Philly PACK",
+      "url": "https://staging.phillyafterschool.org/summer-camps/philly-pack-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly PACK",
+      "kind": "today",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-15",
+      "when": "Today, Friday, January 15 · Opens",
+      "text": "Registration for summer 2027 opens."
+    },
+    {
+      "id": "campreg-philly-pack-summer-camp-2027-01-15-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-pack-summer-camp"
+      ],
+      "title": "Philly PACK",
+      "url": "https://staging.phillyafterschool.org/summer-camps/philly-pack-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly PACK",
+      "kind": "soon",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-14",
+      "expires": "2027-01-14",
+      "when": "Tomorrow, Friday, January 15 · Opens",
+      "text": "Registration for summer 2027 opens."
     },
     {
       "id": "off-2027-01-15",

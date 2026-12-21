@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-philly-pack-summer-camp-2027-01-15@phillyafterschoo
+ l.org
+DTSTAMP:20261221T120000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Philly PACK: Registration for summer 2027 opens
+DESCRIPTION:https://www.phillypack.org/registration/?utm_sou
+ rce=staging.phillyafterschool.org&utm_medium=referral&utm_ca
+ mpaign=directory&utm_content=calendar\n\nFrom Philly After S
+ chool: https://staging.phillyafterschool.org/
+URL:https://www.phillypack.org/registration/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Philly PACK: Registration for summer 2027 opens
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
