@@ -105,6 +105,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
 - [`docs/kids-playground.md`](docs/kids-playground.md)
   - [Kids' Playground](docs/kids-playground.md#kids-playground)
 - [`docs/program-managers.md`](docs/program-managers.md)
+  - [The managers page, opening on the listing (step M3)](docs/program-managers.md#the-managers-page-opening-on-the-listing-step-m3), with [premium inside the page (step M4)](docs/program-managers.md#premium-inside-the-page-step-m4)
   - [Your listing this month](docs/program-managers.md#your-listing-this-month)
   - [Program managers' own fields](docs/program-managers.md#program-managers-own-fields), with [a written update, read back to the manager](docs/program-managers.md#a-written-update-read-back-to-the-manager-step-m1) and [more of the listing in its own fields](docs/program-managers.md#more-of-the-listing-in-its-own-fields-step-m2)
   - [Is there space](docs/program-managers.md#is-there-space)

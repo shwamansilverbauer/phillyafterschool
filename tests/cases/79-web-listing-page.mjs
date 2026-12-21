@@ -147,9 +147,11 @@ test('“What now?”: up to three things in the server’s order, each button p
   } finally { await t2.close(); }
 });
 
-// What a listing's tabs hold, and the same on its page: nothing anyone could do before is gone.
-const TOOLS = ['.claim-stats', '.claim-req', '.claim-space:not(.claim-closure)', '.claim-closure', '.claim-ask:not(.claim-badge)', '.claim-badge', 'form.claim-fields', 'form.more-weekend', 'form.more-dates', 'form.more-link', 'form.more-next', 'form.more-camp', 'form.claim-edit', '.claim-edits', '.ev-count', '.pm-tease', '.claim-premium', '.claim-billing', 'form.claim-photo', '#claim-mail', 'button.btn[aria-label^="Cancel"]'];
-const BUTTONS = ['Give up this claim', 'Claim another listing', 'How claiming works', 'Send the update', 'Post an event', 'Make the flyer', 'Turn premium on, at no charge', 'See what premium adds'];
+// What a listing's tabs hold, and the same on its page: nothing anyone could do before is gone. (The Premium tab's
+// offer, .pm-tease with "See what premium adds" and a free program's "Turn premium on, at no charge", is shown inside the
+// listing's page from step M4: test 81 has it.)
+const TOOLS = ['.claim-stats', '.claim-req', '.claim-space:not(.claim-closure)', '.claim-closure', '.claim-ask:not(.claim-badge)', '.claim-badge', 'form.claim-fields', 'form.more-weekend', 'form.more-dates', 'form.more-link', 'form.more-next', 'form.more-camp', 'form.claim-edit', '.claim-edits', '.ev-count', '.claim-premium', '.claim-billing', 'form.claim-photo', '#claim-mail', 'button.btn[aria-label^="Cancel"]'];
+const BUTTONS = ['Give up this claim', 'Claim another listing', 'How claiming works', 'Send the update', 'Post an event', 'Make the flyer'];
 const inventory = page => page.evaluate(([tools, buttons]) => {
   const box = document.getElementById('claims'), out = {};
   tools.forEach(s => { out[s] = box.querySelectorAll(s).length; });
@@ -185,7 +187,7 @@ test('every tool on the tabs is on the listing’s page, for a program, a premiu
     eq(await p1.locator('.hero a', { hasText: 'See your public page' }).getAttribute('href').then(h => /(programs|summer-camps)\//.test(h)), true);
     // the parts in their order, and a camp with no "Families asking" or "When schools close"
     const parts = await p1.locator('#claims .lp-part').evaluateAll(l => l.map(e => e.id));
-    const ORDER = ['asking', 'events', 'photos', 'dates', 'numbers', 'share', 'premium'];
+    const ORDER = ['asking', 'events', 'photos', 'dates', 'numbers', 'share'];
     deepEq(parts, ORDER.filter(id => parts.includes(id)), what + ': parts in order');
     if (key[0] === 'c') { ok(!parts.includes('asking')); eq(await p1.locator('.claim-closure').count(), 0); }
     else ok(parts.includes('asking') && parts.includes('dates') && parts.includes('numbers') && parts.includes('share'), what + ': ' + parts.join(', '));

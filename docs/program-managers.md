@@ -37,7 +37,7 @@ could do is gone, and nobody gains or loses anything: the same tools move to new
   and Kids' Playground pin; the single photo while `photos` is set); Days, hours and price (`fieldsForm()`, step M2's
   forms, "When schools close", "Send an update" and "What you've sent"); Who's looking (the 30 days and the daily bars,
   and a premium listing's months and schools); Spread the word (the review link and message, the badge, the flyer, the
-  Sponsored tile); Premium (`premiumTease()`, until step M4); and the foot (how premium is billed with "Manage billing",
+  Sponsored tile); and the foot (how premium is billed with "Manage billing",
   "Email me about my listing", "Claim another listing", "How claiming works", "Give up this claim", "Signed in as" and
   Sign out). A camp has no Families asking and no "When schools close", as before. `lpFinish()` in `groups.js` puts the
   parts together; `claimItem()` fills the same boxes for both layouts.
@@ -53,6 +53,55 @@ could do is gone, and nobody gains or loses anything: the same tools move to new
   (`tab_update` for Days, hours and price, and so on), and a "What now?" button `now_<id>`. Nothing about which listing.
 - **Tests** read a part through `openPart()` in `tests/lib/managers.mjs`, which works in both layouts; `lpOff()` there
   turns the page off for one browser.
+
+### Premium inside the page (step M4)
+
+With the same switch on, premium is shown inside the listing's page in place of a Premium part or tab, and only to a
+manager whose listing isn't premium, while premium is open to everyone (the page's `data-pm-from`) or the program is
+free for families. Nothing about what premium includes, its price or how it is paid for changes, and nothing here is in
+"What now?". The code is in `groups.js`, after `lpBand()`: `lpSpots()`, `lpLook()`, `lpCard()` and `lpBack()`.
+
+- **The spots.** In each part premium would extend, last in the part, one quiet dashed box with a "With premium" tag,
+  one sentence and "See how it looks": Your events ("Post up to 10 at once.", and while the free one is up "Your next
+  free one opens up January 10", the day after its own date, when it stops counting); Photos and words (four labeled
+  blanks: up to 6 photos, your logo, your own words, an offer line); Who's looking ("See which schools those families
+  come from, and how each month compares."); Spread the word ("A flyer to print, and a tile on the Sponsored page from
+  May to December", January to April for a camp, while the Sponsored page is on). No price, no yellow, nothing that
+  moves. The line a listing at its one free event sees under Your events no longer says what premium adds there, since
+  the spot does. A free program's spots leave out the ten events and the Sponsored tile, which its no-charge premium
+  doesn't come with. Photos and words and Spread the word show for their spot alone when nothing else is in them;
+  Who's looking's spot needs its numbers there. The spots are written from the master plan's table "Free, claimed,
+  premium": a step that adds to premium adds to its spot, and to `premiumTease()` too while the switch can be off.
+- **"How families see you."** The listing as a family sees it, beside the parts on a computer (`.lp-side`, which stays
+  in view as the page scrolls) and right after "What now?" on a phone, with "Only you see this." Two choices, Now and
+  With premium, starting on Now. Now: the name, what it is (the listing's own first sentence), its grades or a camp's
+  ages, its next event, and its days (a camp's weeks), hours and price, each "Not posted yet" when it isn't. With
+  premium: the same, with labeled blanks for photos, the logo, an offer line, its own words and the question button. It
+  never shows words, photos, offers or reviews the manager or the site didn't supply. The facts come with each claim as
+  `look` (`listing_look()` in the API, from what the build gives the API: `k`, the listing's own first sentence, and
+  `dl`, a program's days as its page says them, both only while the switch is on). A spot's "See how it looks", and a
+  link to `#premium`, turn it to With premium and put the cursor on that choice; `#look` opens it as it is.
+- **The price and the button**, under the preview and only on With premium, the one place on the page with a price:
+  "This, plus up to 10 events and month-by-month numbers, is $19 a month or $190 a year." (the numbers from
+  `premiumPrice`: the page's `data-pm-from` and `data-pm-year`), "Turn on premium", and "Your place in every list stays
+  the same either way." The button opens the sign-up box that exists (`/premium/?l=<listing>#signup`), with that
+  listing first; signed up and not paid yet, it says "Finish signing up". No payment code changed. A free program sees
+  "Your program is free for families, so premium is free for you too" and "Turn premium on, at no charge"
+  (`premium_free`, as before), with no price.
+- **A premium listing** has no spots, no choice and no price: its tools are in the parts, and the preview is its real
+  listing (its photos, logo, offer line and words as they show, and the question button).
+- **"Hide the premium extras on this page"**, under the preview, takes away the spots, With premium and the price, and
+  leaves the listing as families see it. It is one column on the account (`users.spots_off`; `POST spots_hide` with
+  `off` true or false; sent back as `spotsOff` with `GET claims` while the switch is on), so it holds on every device,
+  and it goes with the account. "See what premium adds", one plain line at the foot, brings them back.
+- **What goes**, while the switch is on: the Premium part. `/premium/` stays as it is, for people who haven't claimed,
+  for the details and for signing up, and so do the panel on the managers page for someone who hasn't claimed and the
+  monthly email's last line. With the switch off, the Premium tab and `premiumTease()` are as they were.
+- **Counted** (`docs/search-and-analytics.md`): `pas_claim` steps `spot_<part>` ("See how it looks" in a spot:
+  `spot_events`, `spot_photos`, `spot_numbers`, `spot_share`), `preview_premium` (With premium), `premium_open` ("Turn on
+  premium", "Finish signing up", or a free program's button) and `premium_hide`. They use the step field Tag Manager
+  already sends.
+- **Tests:** 80 (the site's side) and 81 (a browser).
 
 ## Your listing this month
 
@@ -347,13 +396,14 @@ a listing that pays for it can also have up to 10 events up at once, where any c
   `"preview"` it is **unlisted**: nothing links to it, it carries `noindex`, and it is left out of the sitemap. Once
   premium is `"on"` (`PM_LISTED` in `build.mjs`) it is in the sitemap, open to search engines, and pointed to from
   four places, all of them for people who run a program and none on a page a parent uses:
-  - **In each claimed listing's box on the managers page** (`premiumTease()` in `groups.js`; with `listingPage` on, the
-    part called Premium, until step M4), on a tab of its own
+  - **In each claimed listing's box on the managers page** (`premiumTease()` in `groups.js`; with `listingPage` on,
+    inside the listing's page instead: the spots and "How families see you", in "Premium inside the page (step M4)"
+    above), on a tab of its own
     called "Premium", after the listing's own tabs: one dashed box that leads with the listing's own number of
     visits when there are at least 20, lists the eight things premium adds, and gives the price. The tab is always
     there and never in the way, so there is nothing to dismiss. A listing that has signed up sees where to finish;
-    a premium listing has no such tab and sees its tools on the other tabs instead. Nothing pops up, and nothing is
-    repeated elsewhere on the page.
+    a premium listing has no such tab and sees its tools on the other tabs instead. Nothing pops up, and with the
+    switch off nothing is repeated elsewhere on the page.
   - **A panel on the managers page** (`#premium-cta`, after "What claiming gets you"): what premium adds in one
     sentence, "See what premium adds" and the price, for people who haven't claimed yet.
   - **The menu's button, for a manager** (with `listingPage` off; on, it is "Your listing", above). Signed in as a program manager (the device keeps `pas-role`, and now
@@ -421,7 +471,8 @@ a listing that pays for it can also have up to 10 events up at once, where any c
   listing how it is paid for, and when it ends or since when a payment has failed.
 - **A free program turns premium on itself, at no charge.** By the rule under "What stays free", a listing whose
   data says `"price": "free"` (`fr` in the server's listings) gets a "Turn premium on, at no charge" button on its
-  Premium tab instead of the price (`POST premium_free`). It is on at once; nobody is emailed, and the morning summary
+  Premium tab instead of the price (`POST premium_free`), or under "How families see you" on With premium while
+  `listingPage` is on. It is on at once; nobody is emailed, and the morning summary
   counts it. A listing that shows a price is refused.
 - **Checked before it shows** (scaling plan, Phase 6; `src/server/content.php`). The words, the offer line and the
   pin go to the private queue for a research run to rate against the hold rules (a link or contact detail, a

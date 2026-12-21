@@ -138,6 +138,9 @@ function db(): PDO {
     // manager. Accounts that were here before the email existed are marked as told, so it starts with new ones.
     // Emails about a manager's own listing (the month's numbers, new reviews, new followers) can be turned off.
     if (!in_array('mgr_mail', $cols, true)) $db->exec('ALTER TABLE users ADD COLUMN mgr_mail INTEGER NOT NULL DEFAULT 1');
+    // "Hide the premium extras on this page" on the managers page (step M4): kept with the account, so it holds on
+    // every device, and gone with it. 1: the spots, "With premium" and the price are hidden.
+    if (!in_array('spots_off', $cols, true)) $db->exec('ALTER TABLE users ADD COLUMN spots_off INTEGER NOT NULL DEFAULT 0');
     if (!in_array('told', $cols, true)) { $db->exec('ALTER TABLE users ADD COLUMN told INTEGER NOT NULL DEFAULT 0'); $db->exec('UPDATE users SET told = 1'); }
     // A group made by "share this week with one person" is marked, so joining it skips the question about whose week to add.
     $gcols = array();
@@ -1872,7 +1875,9 @@ function claim_out(array $c): array {
     // "What now?" on the managers page (step M3), while its switch is on: what needs doing, in the one order, and when
     // its last answer about space ran out (0 when it never gave one, or it is still up)
     + ($c['status'] === 'ok' && isset($l[$c['listing']]) && listing_page_on() ? array('next' => mgr_next($c['listing']),
-      'spaceOut' => space_of($c['listing']) ? 0 : (($su = (int) val('SELECT updated FROM space WHERE listing = ?', array($c['listing']))) > 0 ? $su + SPACE_DAYS * 86400 : 0)) : array());
+      'spaceOut' => space_of($c['listing']) ? 0 : (($su = (int) val('SELECT updated FROM space WHERE listing = ?', array($c['listing']))) > 0 ? $su + SPACE_DAYS * 86400 : 0),
+      // "How families see you" (step M4): the facts it shows
+      'look' => listing_look($c['listing'])) : array());
 }
 // What a listing's manager last said about space, while it is fresh and someone still holds the claim.
 function space_of(string $key): ?array {
@@ -3057,6 +3062,18 @@ function mgr_asks(string $key): array {
 // Step M3's switch ("listingPage", on /edit/switches/): the managers page opens on the listing, with "What now?". The
 // tests can turn it on or off for one request.
 function listing_page_on(): bool { global $CFG; if (isset($GLOBALS['PAS_LP'])) return (bool) $GLOBALS['PAS_LP']; return !empty($CFG['listingPage']); }
+// What "How families see you" on the managers page shows of a listing (step M4): what it is, its grades or ages, its
+// days (a camp: its weeks), hours and price, as the listing has them ('' for what isn't posted), and whether the
+// Sponsored page is on for it, which a spot names. The rest (the name, its next event, a premium listing's photos and
+// words) the page already has.
+function listing_look(string $key): array {
+  $l = listings(); $x = isset($l[$key]) ? $l[$key] : array(); $camp = $key[0] === 'c';
+  $t = isset($x['t']) && is_array($x['t']) ? $x['t'] : array(); $f = isset($x['f']) && is_array($x['f']) ? $x['f'] : array(); $m = isset($x['x']) && is_array($x['x']) ? $x['x'] : array();
+  $s = function ($v) { return is_string($v) ? $v : ''; };
+  return array('what' => $s($x['k'] ?? ''), 'who' => $s($t['a'] ?? ''), 'when' => $camp ? $s($t['w'] ?? '') : $s($x['dl'] ?? ''),
+    'hours' => $camp ? $s($m['hours'] ?? '') : $s($f['hours'] ?? ''), 'cost' => $camp ? $s($m['cost'] ?? '') : $s($f['cost'] ?? ''),
+    'tile' => $t && empty($x['h']) && sponsor_on());
+}
 // The one thing a manager is nudged to do in the monthly email: the first thing in mgr_next() it has words for.
 /*EMAIL Your listing this month (to the people who run a listing)*/
 function mgr_prompt(string $key): array {
@@ -6470,7 +6487,18 @@ switch ($method . ' ' . $action) {
 
   case 'GET claims': {
     $u = need_user();
-    out(array('ok' => true, 'domain' => email_domain($u['email']), 'claims' => my_claims($u['id']), 'mail' => (bool) val('SELECT mgr_mail FROM users WHERE id = ?', array($u['id']))));
+    out(array('ok' => true, 'domain' => email_domain($u['email']), 'claims' => my_claims($u['id']), 'mail' => (bool) val('SELECT mgr_mail FROM users WHERE id = ?', array($u['id'])))
+      // whether this account hid the premium extras on the managers page (step M4), while that page is on
+      + (listing_page_on() ? array('spotsOff' => (bool) val('SELECT spots_off FROM users WHERE id = ?', array($u['id']))) : array()));
+  }
+
+  // "Hide the premium extras on this page", and "See what premium adds" to bring them back (step M4): one column on
+  // the account. It changes what the managers page shows this account and nothing else.
+  case 'POST spots_hide': {
+    $u = need_user();
+    $off = !empty($in['off']);
+    q('UPDATE users SET spots_off = ? WHERE id = ?', array($off ? 1 : 0, $u['id']));
+    out(array('ok' => true, 'spotsOff' => $off));
   }
 
   // The emails about a manager's own listing: the month's numbers, new reviews, new followers. On unless turned off.

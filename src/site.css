@@ -3655,3 +3655,55 @@ details.sw-row[open]>summary.sw-top{padding-bottom:6px}
   .lp-body[hidden]{display:none}
   .lp-now{padding:16px 18px}
 }
+/* step M4: premium inside the page. "How families see you" beside the parts on a computer (after "What now?" on a
+   phone, where groups.js puts it), and a quiet dashed spot in each part premium would extend: no yellow, no price */
+.lp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:20px;align-items:start}
+.lp-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.lp-side{position:sticky;top:calc(var(--bar-h,64px) + 16px);min-width:0}
+.lp-look{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:calc(var(--bar-h,64px) + 16px)}
+.lp-look h2{font-size:1.25rem;margin:0}
+.lp-look-only{margin:0}
+.lp-look-pick{display:grid;grid-template-columns:1fr 1fr;background:var(--sky-bg);border-radius:999px;padding:4px}
+.lp-look-btn{font:inherit;font-weight:700;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--sky-ink);cursor:pointer;padding:0 8px;white-space:nowrap}
+.lp-look-btn[aria-pressed="true"]{background:var(--ink);color:#FFFFFF}
+.lp-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.lp-card-pics{display:grid;gap:4px;grid-template-columns:2fr 1fr;grid-template-rows:88px 88px}
+.lp-card-pics > :first-child{grid-row:1 / span 2}
+.lp-card-pics.n1{grid-template-columns:1fr;grid-template-rows:180px}
+.lp-card-pics.n2{grid-template-columns:1fr 1fr;grid-template-rows:140px}
+.lp-card-pics.n2 > :first-child{grid-row:auto}
+.lp-card-pics img{width:100%;height:100%;object-fit:cover;display:block}
+.lp-card-pics .lp-blank{border-radius:0;border-width:0 0 0 0;background:#E8F3FF}
+.lp-card-body{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.lp-card-head{display:flex;align-items:center;gap:12px}
+.lp-card-logo{flex:none;width:52px;height:52px;border-radius:12px;object-fit:contain;padding:0;font-size:.8rem}
+.lp-card-id{min-width:0}
+.lp-card-name{margin:0;font-family:var(--display);font-weight:800;font-size:1.2rem;line-height:1.2;overflow-wrap:anywhere}
+.lp-card-what{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.lp-card-line{margin:0;background:var(--sky-bg);color:var(--sky-ink);border-radius:10px;padding:8px 12px}
+.lp-card-offer:not(.lp-blank){background:var(--warn);color:var(--warn-ink)}
+.lp-card-words{margin:0;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.lp-card-facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:.95rem}
+.lp-card-facts dt{font-weight:700}
+.lp-card-facts dd{margin:0;overflow-wrap:anywhere}
+.lp-card-facts .lp-np{color:var(--muted)}
+.lp-card-ask{align-self:flex-start;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--btn);color:var(--btn);font-weight:700}
+.lp-blank{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed #7DB8F5;background:#F5FAFF;color:var(--sky-ink);border-radius:10px;padding:8px 12px;margin:0;font-size:.95rem}
+.lp-card-ask.lp-blank{border-radius:999px;padding:0 16px}
+.lp-look-buy{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.lp-look-buy p{margin:0}
+.lp-look-buy .actions{margin:0}
+.lp-look-hide{align-self:flex-start;font-size:.95rem}
+.lp-spot{align-self:stretch;border:2px dashed #7DB8F5;border-radius:14px;background:#F5FAFF;padding:12px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:6px}
+.lp-tag{display:inline-block;font-family:var(--display);font-weight:800;font-size:.8rem;color:var(--sky-ink);background:var(--sky-bg);border-radius:999px;padding:3px 10px}
+.lp-spot-say{margin:0}
+.lp-spot-body{display:flex;flex-direction:column;gap:8px;align-self:stretch}
+.lp-blanks{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.lp-blanks .lp-blank{min-height:60px;background:#FFFFFF}
+.lp-spot-see{font-size:.95rem}
+.lp-pm-back{margin:0}
+@media (max-width:999px){
+  .lp-cols{grid-template-columns:minmax(0,1fr) minmax(250px,300px);gap:16px}
+  .lp-look{padding:16px}
+  .lp-look-btn{font-size:.95rem}
+}

@@ -55,7 +55,10 @@ they are read.
 **Counting toward the limit** (`events_limit()`, `events_used()`): events still to come that are live or on their way.
 Ten needs `premium.events = 1` on the listing's premium row. A payment through Stripe sets it; "Events: up to 10" beside a
 premium listing on `/edit/claims/` sets it by hand (needs `decide`); a free program's no-charge premium never has it. When
-premium ends, what is up stays up and no more can be posted (what B4 changes).
+premium ends, what is up stays up and no more can be posted (what B4 changes). A listing at its one free event sees "When it passes,
+or you cancel it, you can post the next one." With `listingPage` off that line goes on to say what premium adds, with a
+link to the premium page; on, step M4's spot under Your events says it instead ("Post up to 10 at once. Your next free
+one opens up …", the day after the event's own date), so it isn't said twice.
 
 ## The data
 
