@@ -1,0 +1,395 @@
+{
+  "run": "camps-2026-12-19",
+  "items": [
+    {
+      "item": "monthly:clay-studio-camp",
+      "kind": "update",
+      "listing": "c:clay-studio-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "signup",
+          "old": "The 2026 early-bird discount ran January 2 to February 15.",
+          "new": "Summer 2027 clay camps open for registration on Monday, January 4, 2027 at 10 am. The early-bird code takes $15 off a camp registration from January 2 to February 21, 2027. The 2027 weeks and tuition aren’t posted yet.",
+          "source": "https://public.theclaystudio.org/public/3/camps",
+          "quote": "Summer 2027 Clay Camps will open for registration on Monday, January 4th, 2027 at 10AM.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "The 2026 early-bird discount ran January 2 to February 15.",
+          "new": "Summer 2027 clay camps open for registration on Monday, January 4, 2027 at 10 am. The early-bird code takes $15 off a camp registration from January 2 to February 21, 2027. The 2027 weeks and tuition aren’t posted yet.",
+          "source": "https://public.theclaystudio.org/public/3/camps",
+          "quote": "Use code EarlyBird27  to receive $15 off your camp registration from January 2nd - February 21st, 2027",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "check.look",
+          "old": "Dates, hours and add-on fees are in the camp policies page. Camp weeks and tuition sit in the booking listing at public.theclaystudio.org/public/3/camps, which needs a browser.",
+          "new": "The camp policies page still gives the 2026 dates, hours and add-on fees. The booking listing at public.theclaystudio.org/public/3/camps (a browser reads it) has the registration day and early-bird offer for 2027 above its camp list, and will list each camp’s week and tuition.",
+          "source": "https://public.theclaystudio.org/public/3/camps",
+          "quote": "Summer 2027 Clay Camps will open for registration on Monday, January 4th, 2027 at 10AM.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "check.notes",
+          "old": null,
+          "new": "Read in a browser on 2026-12-19: the booking listing said 2027 registration opens January 4, 2027, with no camps listed yet.",
+          "source": "https://public.theclaystudio.org/public/3/camps",
+          "quote": "Summer 2027 Clay Camps will open for registration on Monday, January 4th, 2027 at 10AM.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].date",
+          "old": null,
+          "new": "2027-01-04",
+          "source": "https://public.theclaystudio.org/public/3/camps",
+          "quote": "Summer 2027 Clay Camps will open for registration on Monday, January 4th, 2027 at 10AM.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].label",
+          "old": null,
+          "new": "Summer 2027 clay camps open for registration at 10 am",
+          "source": "https://public.theclaystudio.org/public/3/camps",
+          "quote": "Summer 2027 Clay Camps will open for registration on Monday, January 4th, 2027 at 10AM.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].kind",
+          "old": null,
+          "new": "open",
+          "source": "https://public.theclaystudio.org/public/3/camps",
+          "quote": "Summer 2027 Clay Camps will open for registration on Monday, January 4th, 2027 at 10AM.",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-02-21].date",
+          "old": null,
+          "new": "2027-02-21",
+          "source": "https://public.theclaystudio.org/public/3/camps",
+          "quote": "Use code EarlyBird27  to receive $15 off your camp registration from January 2nd - February 21st, 2027",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-02-21].label",
+          "old": null,
+          "new": "Last day for $15 off a camp registration with the early-bird code",
+          "source": "https://public.theclaystudio.org/public/3/camps",
+          "quote": "Use code EarlyBird27  to receive $15 off your camp registration from January 2nd - February 21st, 2027",
+          "read": "2026-12-19",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-02-21].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://public.theclaystudio.org/public/3/camps",
+          "quote": "Use code EarlyBird27  to receive $15 off your camp registration from January 2nd - February 21st, 2027",
+          "read": "2026-12-19",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "monthly:legacy-tennis-camp",
+      "kind": "update",
+      "listing": "c:legacy-tennis-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
+          "quote": "© 2026 Legacy Youth Tennis & Education. A 501(c)(3) tax-exempt organization. Federal Identification Number (EIN): 23-1747032.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231747032",
+          "source": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
+          "quote": "© 2026 Legacy Youth Tennis & Education. A 501(c)(3) tax-exempt organization. Federal Identification Number (EIN): 23-1747032.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "monthly:rutabaga-naturearts",
+      "kind": "update",
+      "listing": "c:rutabaga-naturearts",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "check.notes",
+          "old": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The site answered 429 to a plain fetch earlier the same day.",
+          "new": "The summer camp page answered “page not found” to a browser on 2026-12-19, though the home page still links it; the toy library’s footer now gives 3301 Scott’s Lane, after a move. Read in a browser on 2026-10-07 before that.",
+          "source": "https://www.rutabagatoylibrary.com/",
+          "quote": "3301 Scott’s Lane, Philadelphia, PA 19129",
+          "read": "2026-12-19",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "monthly:parks-and-rec-art-camp",
+      "kind": "new-listing",
+      "listing": "c:parks-and-rec-art-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Philadelphia Parks & Recreation Visual Arts Summer Camp",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Our Visual Arts Summer Camp is the perfect place for young artists to learn new skills, make friends and create amazing artwork!",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A City-run art camp where artists teach children to paint, draw, make sculptures and take photos, with field trips. Each week campers spend two days painting or drawing and two days making sculptures.",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Real artist will teach kids how to paint, draw, make sculptures, and take photos. Campers try different classes every day. Each week, they will spend two days painting or drawing and two days making sculptures.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "art",
+            "daycamp"
+          ],
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Our Visual Arts Summer Camp is the perfect place for young artists to learn new skills",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 6–12, for children living in Philadelphia",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Who: Kids living in Philadelphia, ages 6-12 years old.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 6,
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Who: Kids living in Philadelphia, ages 6-12 years old.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 12,
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Who: Kids living in Philadelphia, ages 6-12 years old.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Dates: July 6 to August 14, 2026.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "May 22, 2026",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "July 6 to August 14, 2026",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Dates: July 6 to August 14, 2026.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3 pm, Monday to Friday",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Days and Times: Monday through Friday, 9a.m. to 3p.m.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$350. Breakfast and lunch are served.",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Price: $350",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Price: $350",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "A limited number of fee waivers are available for Parks & Rec summer camps, based on the funds available.",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Waivers: A limited number of fee waivers are available for Parks & Rec summer camps. The number of fee waivers are based on funds available.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "Fisher Park, 571 W Spencer St; Rivera Recreation Center, 3201 N 5th St; McCreesh Playground, 6744 Regent St",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Fisher Park –571 W. Spencer St., 19120. Rivera Recreation Center–3201 N. 5th St., 19140. McCreesh Playground–6744 Regent St. 19142.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Olney",
+            "Fairhill",
+            "Elmwood"
+          ],
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Fisher Park –571 W. Spencer St., 19120.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-683-3600",
+          "source": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
+          "quote": "Call Parks & Rec customer service at (215) 683-3600 on Monday – Friday from 8:30 a.m. – 4 p.m.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Families sign up by emailing PPRVisualArts@phila.gov.",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Sign up today by emailing Christine.Rad@Phila.gov or PPRVisualArts@phila.gov.",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "These details come from the City’s post of May 22, 2026, and nothing newer is posted yet. The page gives the $350 price without saying whether it covers all six weeks.",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "May 22, 2026",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "These details come from the City’s post of May 22, 2026, and nothing newer is posted yet. The page gives the $350 price without saying whether it covers all six weeks.",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "Price: $350",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "city",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.url",
+          "old": null,
+          "new": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/].label",
+          "old": null,
+          "new": "City of Philadelphia: Parks & Rec art camp",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/].url",
+          "old": null,
+          "new": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/].label",
+          "old": null,
+          "new": "City of Philadelphia: register for summer camp",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "",
+          "read": "2026-12-19",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/].url",
+          "old": null,
+          "new": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
+          "source": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
+          "quote": "",
+          "read": "2026-12-19",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
