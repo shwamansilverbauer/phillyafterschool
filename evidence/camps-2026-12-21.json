@@ -1,0 +1,460 @@
+{
+  "run": "camps-2026-12-21",
+  "items": [
+    {
+      "item": "camp:philly-pack-summer-camp",
+      "kind": "update",
+      "listing": "c:philly-pack-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "ages",
+          "old": "Incoming 2nd grade and up for the production intensive and the book camp (strong reading skills required); incoming 4th grade and up for the others",
+          "new": "Incoming 4th grade and up; strong reading skills required for the production intensive and the book camp",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "Summer Production Intensive: Don’t Tell Mom The Babysitter’s Dead Camp Dates: July 12th-23rd Camp Hours: Mon-Fri 9AM-3PM Camp Ages: incoming 4th grade-up (strong reading skills required) Camp Tuition: $1200 ($400 deposit due at the time of registration)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": "Incoming 2nd grade and up for the production intensive and the book camp (strong reading skills required); incoming 4th grade and up for the others",
+          "new": "Incoming 4th grade and up; strong reading skills required for the production intensive and the book camp",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "WITCH Week (2nd annual) June 21nd-25th 9AM-3PM incoming 4th grade-up",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": 7,
+          "new": 9,
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "WITCH Week (2nd annual) June 21nd-25th 9AM-3PM incoming 4th grade-up",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "PACK Summer 2027 programming will be in-person at our garage theatre. Registration opens January 15th.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 22 to July 31, 2026, as four camps: June 22 to 26, July 6 to 10, July 13 to 24 (the two-week production intensive) and July 27 to 31. No camp June 29 to July 3. Sign up for one week or all of them.",
+          "new": "June 21 to July 30, 2027, as four camps: June 21 to 25, June 28 to July 2, July 12 to 23 (the two-week production intensive) and July 26 to 30",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "PACK Summer 2027 programming will be in-person at our garage theatre. Registration opens January 15th.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 22 to July 31, 2026, as four camps: June 22 to 26, July 6 to 10, July 13 to 24 (the two-week production intensive) and July 27 to 31. No camp June 29 to July 3. Sign up for one week or all of them.",
+          "new": "June 21 to July 30, 2027, as four camps: June 21 to 25, June 28 to July 2, July 12 to 23 (the two-week production intensive) and July 26 to 30",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "Summer Production Intensive: Don’t Tell Mom The Babysitter’s Dead Camp Dates: July 12th-23rd Camp Hours: Mon-Fri 9AM-3PM Camp Ages: incoming 4th grade-up (strong reading skills required) Camp Tuition: $1200 ($400 deposit due at the time of registration)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 22 to July 31, 2026, as four camps: June 22 to 26, July 6 to 10, July 13 to 24 (the two-week production intensive) and July 27 to 31. No camp June 29 to July 3. Sign up for one week or all of them.",
+          "new": "June 21 to July 30, 2027, as four camps: June 21 to 25, June 28 to July 2, July 12 to 23 (the two-week production intensive) and July 26 to 30",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "12th BYOM: HUNGER GAMES book 3 (part 2) July 26th-30th Mon-Fri, 9AM-3PM $600",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 22 to July 31, 2026, as four camps: June 22 to 26, July 6 to 10, July 13 to 24 (the two-week production intensive) and July 27 to 31. No camp June 29 to July 3. Sign up for one week or all of them.",
+          "new": "June 21 to July 30, 2027, as four camps: June 21 to 25, June 28 to July 2, July 12 to 23 (the two-week production intensive) and July 26 to 30",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "WITCH Week (2nd annual) June 21nd-25th 9AM-3PM incoming 4th grade-up",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 22 to July 31, 2026, as four camps: June 22 to 26, July 6 to 10, July 13 to 24 (the two-week production intensive) and July 27 to 31. No camp June 29 to July 3. Sign up for one week or all of them.",
+          "new": "June 21 to July 30, 2027, as four camps: June 21 to 25, June 28 to July 2, July 12 to 23 (the two-week production intensive) and July 26 to 30",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "Zodiac Signs (Taylor’s Version) June 28th-July 2nd",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 22 to July 31, 2026, as four camps: June 22 to 26, July 6 to 10, July 13 to 24 (the two-week production intensive) and July 27 to 31. No camp June 29 to July 3. Sign up for one week or all of them.",
+          "new": "June 21 to July 30, 2027, as four camps: June 21 to 25, June 28 to July 2, July 12 to 23 (the two-week production intensive) and July 26 to 30",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "When is the Show? Friday, July 23rd at 11AM and 2PM.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 22 to July 31, 2026, as four camps: June 22 to 26, July 6 to 10, July 13 to 24 (the two-week production intensive) and July 27 to 31. No camp June 29 to July 3. Sign up for one week or all of them.",
+          "new": "June 21 to July 30, 2027, as four camps: June 21 to 25, June 28 to July 2, July 12 to 23 (the two-week production intensive) and July 26 to 30",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "Our HUNGER GAMES student-created production is Friday, July 30th at 2PM.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 22 to July 31, 2026, as four camps: June 22 to 26, July 6 to 10, July 13 to 24 (the two-week production intensive) and July 27 to 31. No camp June 29 to July 3. Sign up for one week or all of them.",
+          "new": "June 21 to July 30, 2027, as four camps: June 21 to 25, June 28 to July 2, July 12 to 23 (the two-week production intensive) and July 26 to 30",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "2PM on June 25th",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-21",
+              "2027-06-25"
+            ],
+            [
+              "2027-06-28",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-23"
+            ],
+            [
+              "2027-07-26",
+              "2027-07-30"
+            ]
+          ],
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "PACK Summer 2027 programming will be in-person at our garage theatre. Registration opens January 15th.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-21",
+              "2027-06-25"
+            ],
+            [
+              "2027-06-28",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-23"
+            ],
+            [
+              "2027-07-26",
+              "2027-07-30"
+            ]
+          ],
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "Summer Production Intensive: Don’t Tell Mom The Babysitter’s Dead Camp Dates: July 12th-23rd Camp Hours: Mon-Fri 9AM-3PM Camp Ages: incoming 4th grade-up (strong reading skills required) Camp Tuition: $1200 ($400 deposit due at the time of registration)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-21",
+              "2027-06-25"
+            ],
+            [
+              "2027-06-28",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-23"
+            ],
+            [
+              "2027-07-26",
+              "2027-07-30"
+            ]
+          ],
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "12th BYOM: HUNGER GAMES book 3 (part 2) July 26th-30th Mon-Fri, 9AM-3PM $600",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-21",
+              "2027-06-25"
+            ],
+            [
+              "2027-06-28",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-23"
+            ],
+            [
+              "2027-07-26",
+              "2027-07-30"
+            ]
+          ],
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "WITCH Week (2nd annual) June 21nd-25th 9AM-3PM incoming 4th grade-up",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-21",
+              "2027-06-25"
+            ],
+            [
+              "2027-06-28",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-23"
+            ],
+            [
+              "2027-07-26",
+              "2027-07-30"
+            ]
+          ],
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "Zodiac Signs (Taylor’s Version) June 28th-July 2nd",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-21",
+              "2027-06-25"
+            ],
+            [
+              "2027-06-28",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-23"
+            ],
+            [
+              "2027-07-26",
+              "2027-07-30"
+            ]
+          ],
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "When is the Show? Friday, July 23rd at 11AM and 2PM.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-21",
+              "2027-06-25"
+            ],
+            [
+              "2027-06-28",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-23"
+            ],
+            [
+              "2027-07-26",
+              "2027-07-30"
+            ]
+          ],
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "Our HUNGER GAMES student-created production is Friday, July 30th at 2PM.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-21",
+              "2027-06-25"
+            ],
+            [
+              "2027-06-28",
+              "2027-07-02"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-23"
+            ],
+            [
+              "2027-07-26",
+              "2027-07-30"
+            ]
+          ],
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "2PM on June 25th",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": "$500 a week; $1,000 for the two-week production intensive, with a $400 deposit at registration",
+          "new": "$600 a week; $1,200 for the two-week production intensive, with a $400 deposit at registration",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "Summer Production Intensive: Don’t Tell Mom The Babysitter’s Dead Camp Dates: July 12th-23rd Camp Hours: Mon-Fri 9AM-3PM Camp Ages: incoming 4th grade-up (strong reading skills required) Camp Tuition: $1200 ($400 deposit due at the time of registration)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": "$500 a week; $1,000 for the two-week production intensive, with a $400 deposit at registration",
+          "new": "$600 a week; $1,200 for the two-week production intensive, with a $400 deposit at registration",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "12th BYOM: HUNGER GAMES book 3 (part 2) July 26th-30th Mon-Fri, 9AM-3PM $600",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": 500,
+          "new": 600,
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "12th BYOM: HUNGER GAMES book 3 (part 2) July 26th-30th Mon-Fri, 9AM-3PM $600",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "Registration opens January 15. The 2026 page lists each camp with its own Register link.",
+          "new": "Registration for summer 2027 opens January 15.",
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "PACK Summer 2027 programming will be in-person at our garage theatre. Registration opens January 15th.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-15]",
+          "old": null,
+          "new": {
+            "date": "2027-01-15",
+            "label": "Registration for summer 2027 opens",
+            "kind": "open"
+          },
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "PACK Summer 2027 programming will be in-person at our garage theatre. Registration opens January 15th.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-21]",
+          "old": null,
+          "new": {
+            "date": "2026-12-21",
+            "text": "Summer 2027 is posted."
+          },
+          "source": "https://www.phillypack.org/summer-camp/",
+          "quote": "PACK Summer 2027 programming will be in-person at our garage theatre. Registration opens January 15th.",
+          "read": "2026-12-21",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:abington-art-center-camps",
+      "kind": "update",
+      "listing": "c:abington-art-center-camps",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:yes-and-camp",
+      "kind": "update",
+      "listing": "c:yes-and-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:zoomdance-camp",
+      "kind": "update",
+      "listing": "c:zoomdance-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:ensemble-arts-summer-arts-sessions",
+      "kind": "update",
+      "listing": "c:ensemble-arts-summer-arts-sessions",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:germantown-friends-summer-camps",
+      "kind": "update",
+      "listing": "c:germantown-friends-summer-camps",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:miquon-day-camp",
+      "kind": "update",
+      "listing": "c:miquon-day-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:camp-schuylkill",
+      "kind": "update",
+      "listing": "c:camp-schuylkill",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:friends-central-summer-programs",
+      "kind": "update",
+      "listing": "c:friends-central-summer-programs",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:makom-community-camp",
+      "kind": "update",
+      "listing": "c:makom-community-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:school-of-rock-philadelphia",
+      "kind": "update",
+      "listing": "c:school-of-rock-philadelphia",
+      "outcome": "no-change",
+      "fields": []
+    }
+  ]
+}
