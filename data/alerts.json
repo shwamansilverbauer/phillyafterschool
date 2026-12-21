@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "site": "https://staging.phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -2993,6 +2993,10 @@
     {
       "id": "parks-and-rec-camps",
       "name": "Philadelphia Parks & Recreation day camps"
+    },
+    {
+      "id": "parks-and-rec-art-camp",
+      "name": "Philadelphia Parks & Recreation Visual Arts Summer Camp"
     },
     {
       "id": "theatre-horizon-woodmere",
@@ -13175,6 +13179,42 @@
       "text": "Registration opens to the public."
     },
     {
+      "id": "campreg-clay-studio-camp-2027-01-04",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "clay-studio-camp"
+      ],
+      "title": "The Clay Studio",
+      "url": "https://staging.phillyafterschool.org/summer-camps/clay-studio-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at The Clay Studio",
+      "kind": "register",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-03",
+      "when": "Monday, January 4 · Opens",
+      "text": "Summer 2027 clay camps open for registration at 10 am."
+    },
+    {
+      "id": "campreg-clay-studio-camp-2027-01-04-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "clay-studio-camp"
+      ],
+      "title": "The Clay Studio",
+      "url": "https://staging.phillyafterschool.org/summer-camps/clay-studio-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at The Clay Studio",
+      "kind": "today",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-04",
+      "when": "Today, Monday, January 4 · Opens",
+      "text": "Summer 2027 clay camps open for registration at 10 am."
+    },
+    {
       "id": "campreg-friends-central-summer-programs-2027-01-04",
       "schools": [],
       "programs": [],
@@ -16601,6 +16641,61 @@
       "text": "From Wissahickon Charter (Fernhill)’s own calendar. No listed program has posted a camp for it yet.",
       "url": "https://staging.phillyafterschool.org/wissahickon-charter-fernhill/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Wissahickon Charter (Fernhill)’s week"
+    },
+    {
+      "id": "campreg-clay-studio-camp-2027-02-21",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "clay-studio-camp"
+      ],
+      "title": "The Clay Studio",
+      "url": "https://staging.phillyafterschool.org/summer-camps/clay-studio-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at The Clay Studio",
+      "kind": "register",
+      "date": "2027-02-21",
+      "sendOn": "2027-02-14",
+      "when": "Sunday, February 21 · Price goes up",
+      "text": "Last day for $15 off a camp registration with the early-bird code."
+    },
+    {
+      "id": "campreg-clay-studio-camp-2027-02-21-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "clay-studio-camp"
+      ],
+      "title": "The Clay Studio",
+      "url": "https://staging.phillyafterschool.org/summer-camps/clay-studio-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at The Clay Studio",
+      "kind": "today",
+      "date": "2027-02-21",
+      "sendOn": "2027-02-21",
+      "when": "Today, Sunday, February 21 · Price goes up",
+      "text": "Last day for $15 off a camp registration with the early-bird code."
+    },
+    {
+      "id": "campreg-clay-studio-camp-2027-02-21-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "clay-studio-camp"
+      ],
+      "title": "The Clay Studio",
+      "url": "https://staging.phillyafterschool.org/summer-camps/clay-studio-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at The Clay Studio",
+      "kind": "soon",
+      "date": "2027-02-21",
+      "sendOn": "2027-02-20",
+      "expires": "2027-02-20",
+      "when": "Tomorrow, Sunday, February 21 · Price goes up",
+      "text": "Last day for $15 off a camp registration with the early-bird code."
     },
     {
       "id": "off-mastery-cleveland-2027-02-26",
