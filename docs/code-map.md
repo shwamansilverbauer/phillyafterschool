@@ -6,7 +6,7 @@ Don't edit it or commit it from a branch: that copy would conflict. For a branch
 
 Use it to open only the lines you need: find the function here, then read from its line.
 
-## build.mjs (9217 lines)
+## build.mjs (9218 lines)
 
 Run as `node build.mjs`. Reads `data/` and `src/`, writes the finished site to `dist/`.
 
@@ -56,18 +56,18 @@ Run as `node build.mjs`. Reads `data/` and `src/`, writes the finished site to `
 | 6763–7312 | the admin's own frame (step A10 of the master plan; docs/setup.md, "Site… | `adminFramePhp` 6770, `admin_groups` 6774, `admin_counts` 6782, `admin_side` 6809, `adminLayout` 6832, `editSignInPage` 6883, `editIndexPhp` 6897, `editStatsPhp` 6920, `editRequestsPhp` 7059, `editEmails` 7140, `emailTestLines` 7142, `editEmailsPage` 7143, `editEmailsPhp` 7156, `email_test_allowed` 7171, `email_test_send` 7183, `editSentPhp` 7220, `editPage` 7238, `editPhp` 7297, `ghPhp` 7311 |
 | 7313–7388 | the research runs' queue | `editQueuePhp` 7314 |
 | 7389–7449 | the autopilot as the owner sees it (scaling plan, Phase 3) | `autopilotPhp` 7395, `editAutopilotPage` 7398, `editNeedsPhp` 7418, `editClosuresPhp` 7422, `editAutopilotPhp` 7427, `switchesConfig` 7430, `editSwitchesPhp` 7438, `editHomePhp` 7439, `editPeoplePhp` 7442 |
-| 7450–7482 | summer camps | `OUTSIDE_AREA` 7471, `campAreas` 7472, `travelLine` 7475, `vouchLine` 7481, `seasonPill` 7482 |
-| 7483–7549 | summer schedule | `lowCost` 7497, `utcDay` 7505, `plusDays` 7506, `mondayOf` 7507, `campWeeks` 7508, `summerPlan` 7535 |
-| 7550–7555 | my kids' calendar | — |
-| 7556–7972 | Kids' Playground | `mapHood` 7578, `HOOD_AREA` 7638, `mapArea` 7650, `mapAreas` 7651, `surpriseHoods` 7668, `kidsStar` 7705, `kidsDot` 7706, `kidsIcon` 7797, `bingoCard` 7806, `actHits` 7863, `kidsData` 7877, `kidsDataV` 7910, `kidsShowcase` 7915, `kidsHow` 7943, `kidsPage` 7954 |
-| 7973–8091 | Account Features | `FEATS` 7977, `featArt` 7980, `featPage` 8012 |
-| 8092–8518 | the planners in one place | `schedulesPage` 8094, `todoPage` 8162, `calendarPage` 8215, `summerSchedulePage` 8347, `summerWeeksPage` 8467 |
-| 8519–8761 | a page per summer camp | `campPath` 8521, `campLink` 8523, `campAsListing` 8525, `campAges` 8526, `campPrice` 8527, `campHoursShort` 8528, `campWeeksShort` 8529, `summerBlock` 8533, `campPage` 8573, `campMovedPage` 8635, `summerCampsPage` 8649, `sponsoredPage` 8700, `freeCampsPage` 8729 |
-| 8762–8800 | school closings (step P8 of the master plan; docs/closures.md) | `closuresPage` 8769, `closuresAnswerPage` 8793 |
-| 8801–8879 | the sign-up calendar (Phase 14, Part 2; docs/pages.md "The sign-up calendar") | `signupDateRows` 8808, `followMini` 8814, `datesPage` 8820 |
-| 8880–8915 | weekend classes | `weekendAreas` 8885, `weekendByArea` 8886, `weekendRow` 8887, `weekendPage` 8892 |
-| 8916–9008 | all programs | `allProgramsPage` 8921, `notFoundPage` 8999 |
-| 9009–9217 | write | `write` 9011 |
+| 7450–7483 | summer camps | `OUTSIDE_AREA` 7472, `campAreas` 7473, `travelLine` 7476, `vouchLine` 7482, `seasonPill` 7483 |
+| 7484–7550 | summer schedule | `lowCost` 7498, `utcDay` 7506, `plusDays` 7507, `mondayOf` 7508, `campWeeks` 7509, `summerPlan` 7536 |
+| 7551–7556 | my kids' calendar | — |
+| 7557–7973 | Kids' Playground | `mapHood` 7579, `HOOD_AREA` 7639, `mapArea` 7651, `mapAreas` 7652, `surpriseHoods` 7669, `kidsStar` 7706, `kidsDot` 7707, `kidsIcon` 7798, `bingoCard` 7807, `actHits` 7864, `kidsData` 7878, `kidsDataV` 7911, `kidsShowcase` 7916, `kidsHow` 7944, `kidsPage` 7955 |
+| 7974–8092 | Account Features | `FEATS` 7978, `featArt` 7981, `featPage` 8013 |
+| 8093–8519 | the planners in one place | `schedulesPage` 8095, `todoPage` 8163, `calendarPage` 8216, `summerSchedulePage` 8348, `summerWeeksPage` 8468 |
+| 8520–8762 | a page per summer camp | `campPath` 8522, `campLink` 8524, `campAsListing` 8526, `campAges` 8527, `campPrice` 8528, `campHoursShort` 8529, `campWeeksShort` 8530, `summerBlock` 8534, `campPage` 8574, `campMovedPage` 8636, `summerCampsPage` 8650, `sponsoredPage` 8701, `freeCampsPage` 8730 |
+| 8763–8801 | school closings (step P8 of the master plan; docs/closures.md) | `closuresPage` 8770, `closuresAnswerPage` 8794 |
+| 8802–8880 | the sign-up calendar (Phase 14, Part 2; docs/pages.md "The sign-up calendar") | `signupDateRows` 8809, `followMini` 8815, `datesPage` 8821 |
+| 8881–8916 | weekend classes | `weekendAreas` 8886, `weekendByArea` 8887, `weekendRow` 8888, `weekendPage` 8893 |
+| 8917–9009 | all programs | `allProgramsPage` 8922, `notFoundPage` 9000 |
+| 9010–9218 | write | `write` 9012 |
 
 ## src/server/groups-api.php (7279 lines)
 
