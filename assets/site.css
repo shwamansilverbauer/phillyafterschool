@@ -3575,3 +3575,83 @@ details.sw-row[open]>summary.sw-top{padding-bottom:6px}
 .ev-facts dt{font-weight:700;color:var(--muted)}
 .ev-facts dd{margin:0;overflow-wrap:anywhere}
 @media (max-width:520px){.ev-facts{grid-template-columns:minmax(0,1fr);gap:0}.ev-facts dd{margin-bottom:6px}}
+/* ---------- the managers page opening on the listing (step M3, "listingPage") ---------- */
+/* the menu: a manager's "Your listing", in yellow; beside it a parent's Parent Portal is a plain button; on a phone the
+   button sits in the bar beside Menu and isn't repeated in the opened menu */
+.sitebar .nav a.nav-mgr-lp{background:var(--yellow);color:var(--yellow-ink);border:0;border-radius:999px;padding:6px 14px;font-weight:700}
+.sitebar .nav a.nav-mgr-lp:hover,.sitebar .nav a.nav-mgr-lp[aria-current="page"]{background:#FFD83A}
+.sitebar .nav a.nav-cta.nav-cta-pp{background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 2px #FFFFFF}
+.sitebar .nav a.nav-cta.nav-cta-pp:hover,.sitebar .nav a.nav-cta.nav-cta-pp[aria-current="page"]{background:rgba(255,255,255,.14)}
+.nav-lp-bar{display:none}
+@media (max-width:1099px){
+  .js.nav-lp .sitebar .bar{flex-wrap:nowrap;gap:8px}
+  .js .bar .nav-lp-bar{display:inline-flex;align-items:center;margin-left:auto;margin-right:2px;padding:8px 14px;border-radius:999px;background:var(--yellow);color:var(--yellow-ink);font-weight:700;text-decoration:none;white-space:nowrap;line-height:1.15}
+  .js .bar .nav-lp-bar:hover,.js .bar .nav-lp-bar[aria-current="page"]{background:#FFD83A}
+  .js.nav-lp .nav.open > a.nav-mgr-lp,.js.nav-lp .nav.open > a.nav-cta.nav-cta-mgr{display:none}
+  .js.nav-lp .nav.open > a.nav-cta.nav-cta-pp{background:var(--yellow);color:var(--yellow-ink);box-shadow:none}
+}
+/* on a narrow phone, with the manager's button beside it, Menu is its three lines alone (its name stays for screen
+   readers), so the bar keeps to one line */
+@media (max-width:430px){
+  .js.nav-lp .sitebar .menu-btn{font-size:0;gap:0;padding:0;min-width:44px;min-height:40px;justify-content:center}
+  .js .bar .nav-lp-bar{padding:7px 12px;font-size:.95rem}
+}
+@media (max-width:380px){
+  .js .bar .nav-lp-bar{padding:6px 10px;font-size:.88rem}
+  .js.nav-lp .brand .logo{height:34px}
+}
+/* the band: the listing's name as the heading, and the other listings' names as buttons */
+.lp-pick{display:flex;flex-wrap:wrap;gap:8px}
+.lp-pick-btn{font:inherit;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:2px solid var(--hero-ink);background:rgba(255,255,255,.55);color:var(--hero-ink);cursor:pointer}
+.lp-pick-btn:hover{background:#FFFFFF}
+.lp-pick-btn[aria-pressed="true"]{background:var(--hero-ink);color:#FFFFFF}
+.lp-dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 2px var(--hero-ink);flex:none}
+.lp-pick-btn[aria-pressed="true"] .lp-dot{box-shadow:0 0 0 2px #FFFFFF}
+.lp-band-h{margin:0}
+.lp-band{margin:0 0 6px}
+/* one column of cards on a computer, rows that open in place on a phone */
+#claims.lp-on .lp-wrap{display:flex;flex-direction:column;gap:16px}
+.claim.lp{border-top:0;padding:0;gap:16px;align-items:stretch}
+.claim.lp > .claim-readback{margin:0}
+.claim.lp .actions{grid-area:auto;align-items:center;align-self:flex-start}
+/* a part's name is its heading, so the first heading inside it isn't said twice */
+#events .lp-in > h4:first-child,#asking .claim-req > h4:first-child,#dates .lp-in > form.claim-fields:not(.lf-wk):first-child > h4:first-child{display:none}
+.lp-now,.lp-part{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:calc(var(--bar-h,64px) + 16px)}
+.lp-now{border:2px solid var(--blue)}
+.lp-now h2,.lp-h{font-size:1.25rem;margin:0}
+.lp-now-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.lp-now-item{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+.lp-now-item:first-child{border-top:0;padding-top:2px}
+.lp-now-say{margin:0;font-weight:700;font-size:1.05rem}
+.lp-now-item .hint{margin:0}
+.lp-now-item .actions{margin-top:4px}
+.lp-now-all{margin:0;font-weight:700}
+.lp-space{border-top:1px solid var(--line);padding-top:4px;scroll-margin-top:calc(var(--bar-h,64px) + 16px)}
+.lp-space .claim-space{border-top:0;margin-top:0}
+.lp-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lp-in{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.lp-in > .claim-space:first-child,.lp-in > .claim-ask:first-child,.lp-in > .claim-photo:first-child,.lp-in > .claim-more:first-child{border-top:0;padding-top:0;margin-top:0}
+.lp-in > :first-child{margin-top:0}
+.lp-in > .claim-premium:not(:first-child){margin-top:14px}
+.lp-fold{align-self:stretch;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.lp-fold > .hint{margin:0}
+.lp-fold .claim-edit{align-self:stretch}
+.lp-fold.is-open > .btn{display:none}
+.lp-foot{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:6px 4px 0}
+.lp-foot > .lp-in{align-self:stretch}
+.lp-foot .claim-billing{align-self:stretch;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.lp-foot .claim-mail,.lp-signed{margin:0}
+.lp-foot .actions.claim-more{border-top:0;padding-top:0;max-width:none}
+@media (max-width:759px){
+  .lp-part{padding:0;gap:0;overflow:hidden}
+  .lp-part .lp-h{font-size:1rem}
+  .lp-row{font:inherit;font-family:var(--body);font-weight:400;text-transform:none;letter-spacing:normal;line-height:1.3;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:none;border:0;padding:15px 44px 15px 18px;color:var(--ink);cursor:pointer;position:relative}
+  .lp-row::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg)}
+  .lp-row[aria-expanded="true"]::after{transform:translateY(-20%) rotate(225deg)}
+  .lp-row:hover{background:var(--bg)}
+  .lp-row-name{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.1rem;color:var(--ink)}
+  .lp-row-say{font-size:.95rem;color:var(--muted)}
+  .lp-part.is-open .lp-body{padding:4px 18px 18px;border-top:1px solid var(--line)}
+  .lp-body[hidden]{display:none}
+  .lp-now{padding:16px 18px}
+}

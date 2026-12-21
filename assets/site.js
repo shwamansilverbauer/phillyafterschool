@@ -1832,17 +1832,46 @@ document.addEventListener('click', function (e) {
   var navRole = function () {
     var cta = document.querySelector('.nav-cta.when-in');
     if (!cta) return;
-    if (!navRole.was) navRole.was = { html: cta.innerHTML, href: cta.getAttribute('href'), news: cta.getAttribute('data-news') };
+    if (!navRole.was) navRole.was = { html: cta.innerHTML, href: cta.getAttribute('href'), news: cta.getAttribute('data-news'), here: cta.getAttribute('aria-current') };
     // back to the parent's menu first, then the manager's changes, if any
     var w = navRole.was;
     cta.innerHTML = w.html; cta.setAttribute('href', w.href); if (w.news !== null) cta.setAttribute('data-news', w.news);
-    cta.classList.remove('nav-cta-mgr');
-    all(document, '.nav-mgr').forEach(function (a) { a.parentNode.removeChild(a); });
+    if (w.here) cta.setAttribute('aria-current', w.here); else cta.removeAttribute('aria-current');
+    cta.classList.remove('nav-cta-mgr', 'nav-cta-pp');
+    all(document, '.nav-mgr, .nav-lp-bar').forEach(function (a) { a.parentNode.removeChild(a); });
     var kc = document.querySelector('.nav-kc'); if (kc) kc.style.display = '';
-    document.documentElement.classList.remove('nav-both');
+    document.documentElement.classList.remove('nav-both', 'nav-lp');
     if (store('pas-in') !== '1' || store('pas-role') !== 'manager') return;
     var brand = document.querySelector('a.brand'), root = brand ? brand.getAttribute('href').replace(/index\.html$/, '') : './';
     if (root === './') root = '';
+    // Step M3 ("listingPage"): the button is about their listing, paid for or not: "Your listing" ("Your listings" for
+    // more than one, "Claim your listing" before they hold one), to the managers page. On a phone it sits in the bar
+    // beside Menu (.nav-lp-bar), so it's one tap from any page; in the opened menu it isn't repeated. A manager who is
+    // also a parent gets it beside Parent Portal, which stays the first thing in the opened menu. "Go premium" goes.
+    if (cta.hasAttribute('data-lp')) {
+      var n = +(store('pas-claims') || 0);
+      var words = n > 1 ? 'Your listings' : n === 1 ? 'Your listing' : 'Claim your listing';
+      var at = /\/managers\/(index\.html)?$/.test(location.pathname);
+      var mine = document.createElement('a'); mine.className = 'when-in nav-mgr nav-mgr-lp'; mine.textContent = words; mine.href = root + 'managers/';
+      if (at) mine.setAttribute('aria-current', 'page');
+      document.documentElement.classList.add('nav-lp');
+      if (store('pas-parent') === '1') {
+        document.documentElement.classList.add('nav-both');
+        cta.classList.add('nav-cta-pp');   // Parent Portal beside it, as a plain button: one yellow button in the bar
+        cta.parentNode.insertBefore(mine, cta);
+      } else {
+        cta.textContent = words; cta.href = mine.href;
+        if (at) cta.setAttribute('aria-current', 'page'); else cta.removeAttribute('aria-current');
+        cta.classList.add('nav-cta-mgr'); cta.removeAttribute('data-news');
+        if (kc) kc.style.display = 'none';   // Kids' Playground is for a parent's kids
+      }
+      var bar = document.querySelector('.sitebar .bar'), menuBtn = bar && bar.querySelector('.menu-btn');
+      if (menuBtn) {
+        var b = mine.cloneNode(true); b.className = 'nav-lp-bar';
+        bar.insertBefore(b, menuBtn);
+      }
+      return;
+    }
     var premium = store('pas-premium') === '1' || !cta.hasAttribute('data-pm');   // no premium page yet: the button goes to their listings
     if (store('pas-parent') === '1') {
       document.documentElement.classList.add('nav-both');   // a parent and a manager: About and the Suggestion Box step out of the bar on a wide screen (they're in the footer)
