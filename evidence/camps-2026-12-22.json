@@ -1,0 +1,214 @@
+{
+  "run": "camps-2026-12-22",
+  "items": [
+    {
+      "item": "camp:skateboard-academy-rizzo-rink",
+      "kind": "update",
+      "listing": "c:skateboard-academy-rizzo-rink",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:stem-prep-summer-camp",
+      "kind": "update",
+      "listing": "c:stem-prep-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:seaport-summer-camp",
+      "kind": "update",
+      "listing": "c:seaport-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:nlarts-summer-camp",
+      "kind": "update",
+      "listing": "c:nlarts-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:philly-rock-gym-camps",
+      "kind": "update",
+      "listing": "c:philly-rock-gym-camps",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:arden-summer-camp",
+      "kind": "update",
+      "listing": "c:arden-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:taller-puertorriqueno-camp",
+      "kind": "update",
+      "listing": "c:taller-puertorriqueno-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "check.how",
+          "old": "fetch",
+          "new": "browser",
+          "source": "https://tallerpr.org/education/summer-camp/",
+          "quote": "Enrollment is Closed",
+          "read": "2026-12-22",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:fleisher-art-memorial-camp",
+      "kind": "update",
+      "listing": "c:fleisher-art-memorial-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "check.look",
+          "old": "Session dates are listed week by week and prices appear as member and non-member rates per age group in the page body.",
+          "new": "The page describes summer camp by age group. The dates come in a news post on the same site, headed “Summer Camp Registration is Open!”.",
+          "source": "https://fleisher.org/children-and-youth-programs-2/",
+          "quote": "Fleisher offers fun-filled art adventures designed for artists ages 5–18.",
+          "read": "2026-12-22",
+          "how": "fetch"
+        },
+        {
+          "path": "check.notes",
+          "old": "The street address is not on the camp page; it is Fleisher’s own building.",
+          "new": "The page itself showed no dates or prices at the last read, and its “Summer Camp” link led to a page not found. The street address is Fleisher’s own building.",
+          "source": "https://fleisher.org/children-and-youth-programs-2/",
+          "quote": "Fleisher offers fun-filled art adventures designed for artists ages 5–18.",
+          "read": "2026-12-22",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:moore-young-artists",
+      "kind": "update",
+      "listing": "c:moore-young-artists",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "check.notes",
+          "old": "The camp page has the year in its address, so next summer is a new page. Start from the youth-education page to find it.",
+          "new": "The camp page lags behind: the youth programs calendar page gives next summer’s dates first. Read both.",
+          "source": "https://moore.edu/academics/youth-education/youth-programs-academic-calendar/",
+          "quote": "July 12, 2027 – August 13, 2027",
+          "read": "2026-12-22",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:lavner-tech-camp-upenn",
+      "kind": "update",
+      "listing": "c:lavner-tech-camp-upenn",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "signup",
+          "old": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that.",
+          "new": "Sign-ups for 2027 are open. Enroll by December 31, 2026 for $75 off a second week and $200 off each week after that.",
+          "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+          "quote": "Enroll in summer camp by December 31st, 2026 and",
+          "read": "2026-12-22",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that.",
+          "new": "Sign-ups for 2027 are open. Enroll by December 31, 2026 for $75 off a second week and $200 off each week after that.",
+          "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+          "quote": "Save $75/wk on your child’s 2nd week of camp.",
+          "read": "2026-12-22",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that.",
+          "new": "Sign-ups for 2027 are open. Enroll by December 31, 2026 for $75 off a second week and $200 off each week after that.",
+          "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+          "quote": "Save $200/wk on each additional week of camp for your child (3rd week, 4th week, 5th week, etc.).",
+          "read": "2026-12-22",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that.",
+          "new": "Sign-ups for 2027 are open. Enroll by December 31, 2026 for $75 off a second week and $200 off each week after that.",
+          "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+          "quote": "Enroll for Summer 2027 and Build Serious STEM Skills!",
+          "read": "2026-12-22",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-15].date",
+          "old": "2026-12-15",
+          "new": null,
+          "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+          "quote": "Enroll in summer camp by December 31st, 2026 and",
+          "read": "2026-12-22",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-15].label",
+          "old": "Last day to save $75 on a second week and $200 on each later week",
+          "new": null,
+          "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+          "quote": "Enroll in summer camp by December 31st, 2026 and",
+          "read": "2026-12-22",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-15].kind",
+          "old": "early",
+          "new": null,
+          "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+          "quote": "Enroll in summer camp by December 31st, 2026 and",
+          "read": "2026-12-22",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-31].date",
+          "old": null,
+          "new": "2026-12-31",
+          "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+          "quote": "Enroll in summer camp by December 31st, 2026 and",
+          "read": "2026-12-22",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-31].label",
+          "old": null,
+          "new": "Last day to save $75 on a second week and $200 on each later week",
+          "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+          "quote": "Save $75/wk on your child’s 2nd week of camp.",
+          "read": "2026-12-22",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-31].label",
+          "old": null,
+          "new": "Last day to save $75 on a second week and $200 on each later week",
+          "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+          "quote": "Save $200/wk on each additional week of camp for your child (3rd week, 4th week, 5th week, etc.).",
+          "read": "2026-12-22",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2026-12-31].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+          "quote": "Enroll in summer camp by December 31st, 2026 and",
+          "read": "2026-12-22",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
