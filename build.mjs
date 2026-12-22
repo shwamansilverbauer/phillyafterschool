@@ -90,6 +90,12 @@ const SWITCHES = [
     on: 'A program manager’s menu button is “Your listing” (“Your listings”, or “Claim your listing” before they have one), to /managers/ whether or not they pay, and on a phone it sits in the bar beside Menu. The page opens on the listing: its name, “What now?” with up to three things that need the manager (asks, an event to post, a sign-up date, a review) and the question about space, then the listing’s tools as parts of one page in place of tabs: Families asking, Your events, Photos and words, Days, hours and price, Who’s looking, Spread the word, and the foot. Someone with several listings sees one at a time, with their names as buttons. For a listing that isn’t premium, premium shows inside the page in place of a tab (step M4): a quiet spot in a part saying what it would add there, and “How families see you”, the listing as a family sees it, Now or With premium, with the price and “Turn on premium” under it only on With premium. One link hides all of it for that account. Nothing anyone could do before is gone, and nobody gains or loses anything.',
     off: 'The tabs on each listing’s box, the Premium tab, the strip of account tabs and the menu’s “Go premium” button, as before.',
     cost: 'Nothing.' },
+  // The managers' page in a frame of its own (step M5; docs/program-managers.md, "The managers page in a frame of its
+  // own"). Only with "listingPage" on.
+  { id: 'listingFrame', key: 'listingFrame', name: 'The managers page in a frame of its own', part: 'Step M5',
+    on: 'For someone with a claimed listing, /managers/ becomes a place of its own, like the admin section: a bar across the top (“Your listing”, “See your public page”, “View the site”, Parent Portal for a manager who is also a parent, and Sign out), a menu down the side in groups, and one part of the listing open beside it, starting with “What now?”. The public menu and the footer are gone from it. Someone with several listings has their names at the top of the side menu. On a phone the side menu is behind “Menu”, “What now?” comes first with the list of parts under it, and an open part has a way back. The address stays the same, so every link in an email still opens the right part. Someone signed out, or with no claim yet, sees the public page as before. What is in each part, the premium spots, the price and every email stay as they are. On a computer a part is now counted when it is opened, as on a phone, so the tab_… steps rise there. It needs “The managers page opens on the listing” on.',
+    off: 'One long page under the site’s own menu: “What now?”, then every part as a card (a row on a phone), with “How families see you” beside them.',
+    cost: 'Nothing.' },
   { id: 'datesNeedAccount', key: 'datesNeedAccount', name: 'Sign-up dates need an account', part: 'Dec 2026',
     on: 'When sign-ups open stays open to everyone (it’s what parents search for). When an early price ends, when aid is due and the last day to enroll show only to someone signed in: on /sign-up-dates/, on every program and camp page, on a school’s list and in its “This week”. Signed out, each spot says what is posted (“When the price goes up is posted.”) with “Log in to see it” and “Create a free account”, which bring the person back to the same page. The Sign-up dates box on the home page shows only signed in. The pages stay in Google.',
     off: 'Everyone sees every date, as before, and the home page shows Sign-up dates to everyone. Date emails and update emails need an account (a follow) either way.',
@@ -920,7 +926,7 @@ const getAppDialog = () => `
   <p class="hint">${T(`It’s this same site, kept like an app: free, nothing from an app store, and it opens right to your plans.`)}</p>
   <button type="button" class="btn primary" data-dialog-close>${T(`Got it`)}</button>
 </div></dialog>`;
-function layout({ title, description, pathName, depth, current, hero, body, scripts = '', fragment = false, showStreet = false, noindex = false, jsonLd = null, roomy = false, first = '', theme = '', shareImage = null, shareText = '', quiet = false, next = '' }) {
+function layout({ title, description, pathName, depth, current, hero, body, scripts = '', fragment = false, showStreet = false, noindex = false, jsonLd = null, roomy = false, first = '', theme = '', shareImage = null, shareText = '', quiet = false, next = '', headEnd = '' }) {
   const canonical = cfg.siteUrl + '/' + pathName;
   jsonLd = withGatedLd(jsonLd, (hero || '') + (body || ''));   // sign-up dates for signed-in visitors: say so to search engines
   // Search results show about 60 characters of a title and 155 of a description (scripts/snippets.mjs). The site name
@@ -973,7 +979,7 @@ function layout({ title, description, pathName, depth, current, hero, body, scri
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="${link('assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2', depth)}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${link('assets/fonts/luckiest-guy-latin-400-normal.woff2', depth)}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${link('assets/site.css', depth)}${CSS_V}">${jsonLd ? '\n<script type="application/ld+json">' + JSON.stringify(jsonLd).replace(/</g, '\\u003c') + '</script>' : ''}`;
+<link rel="stylesheet" href="${link('assets/site.css', depth)}${CSS_V}">${headEnd}${jsonLd ? '\n<script type="application/ld+json">' + JSON.stringify(jsonLd).replace(/</g, '\\u003c') + '</script>' : ''}`;
   // Edit mode (see /edit/) loads a second script. This tells site.js where to find it and where edits are sent.
   const editCfg = { js: link('assets/edit.js', depth) + EDIT_V, send: PREVIEW ? '' : link('edit/send.php', depth), home: link('edit/', depth), contact: cfg.contactEmail || '' };
   // The strip above the menu holds "Log in" for someone who isn't signed in, and, on its other side, the way in for
@@ -4287,6 +4293,16 @@ const EVENTS_SHEET = (() => {
 // carries it (data-lp), so site.js draws a manager's button and groups.js the managers page and the account tabs from
 // it; the API has it as "listingPage" for "What now?".
 const LISTING_PAGE = !!GROUPS && cfg.groups.listingPage === true;
+// The managers' page in a frame of its own (step M5): "listingFrame" on /edit/switches/, only with the listing's page on.
+// The mark is on the page's own box (data-frame, in directorsPage()), and groups.js draws the frame for whoever has a
+// listing. For a returning manager the few lines in the page's head read what the device already knows (the notes the
+// menu's button goes by, and "pas-lf", 0 while no claim of theirs stands yet) before anything is drawn, so the public
+// menu never flashes by. If the frame isn't up once the page has loaded (a script that didn't arrive), the public page
+// shows. Not while the owner edits the site's wording ("pas-edit"): that needs the page's own words.
+const LISTING_FRAME = LISTING_PAGE && cfg.groups.listingFrame === true;
+const listingFrameHead = depth => `
+<link rel="stylesheet" href="${link('assets/frame.css', depth)}${stamp('src/frame.css')}">
+<script>(function(h){try{var s=localStorage;if(s.getItem('pas-in')==='1'&&s.getItem('pas-role')==='manager'&&+s.getItem('pas-claims')>0&&s.getItem('pas-lf')!=='0'&&s.getItem('pas-edit')!=='1')h.className+=' mf'}catch(e){}addEventListener('load',function(){if(!document.querySelector('.lf-top'))h.classList.remove('mf')})})(document.documentElement)</script>`;
 const EVENT_RULES = (() => {
   const d = { free: 1, max: 10, graceDays: 14, remindDays: 3, nearMiles: 1, daysAhead: 120, bulletinMin: 10 }, r = (cfg.groups && cfg.groups.eventsRules) || {};
   for (const [k, v] of Object.entries(r)) if (k !== 'about' && (!(k in d) || !Number.isInteger(v) || v < 1)) { console.error(`\nsite.config.json: groups.eventsRules.${k} must be one of ${Object.keys(d).join(', ')}, as a whole number of 1 or more\n`); process.exit(1); }
@@ -4921,7 +4937,7 @@ function directorsPage() {
   // search moves down the page and the listing's own tools take its place (groups.js).
   const hero = `    <h1>${T(`Run a program or camp? Claim your listing.`)}</h1>
     <p class="lede">${T(`Find your program below and claim it with your work email. Then keep its dates, costs and hours up to date yourself. It’s free, and it takes a couple of minutes.`)}</p>`;
-  const page = `<div class="g-page" id="claims" data-clarity-mask="true"${CLAIM_BY_CODE ? ' data-claim-code="1"' : ''}${CLOSURES.families ? ' data-closures="1"' : ''}${GROUPS.photos ? ' data-photos="1"' : ''}${GROUPS.premium !== 'off' ? ` data-qr="${link('assets/qr.js', 1)}${stamp('src/qr.js')}"` : ''}${PM_LISTED ? ` data-pm-from="${PM_PRICE.month}" data-pm-year="${PM_PRICE.year}"` : ''}></div>`;
+  const page = `<div class="g-page" id="claims" data-clarity-mask="true"${CLAIM_BY_CODE ? ' data-claim-code="1"' : ''}${CLOSURES.families ? ' data-closures="1"' : ''}${GROUPS.photos ? ' data-photos="1"' : ''}${GROUPS.premium !== 'off' ? ` data-qr="${link('assets/qr.js', 1)}${stamp('src/qr.js')}"` : ''}${PM_LISTED ? ` data-pm-from="${PM_PRICE.month}" data-pm-year="${PM_PRICE.year}"` : ''}${LISTING_FRAME ? ' data-frame="1"' : ''}></div>`;
   const heroGrid = `    <div class="acct-hero-text">
 ${hero}
     </div>
@@ -4987,7 +5003,7 @@ ${hero}
     <p class="hint"><a href="${link('privacy/', 1)}#managers">${T(`What we keep about a claim is on the privacy page.`)}</a></p>
   </section>
 </div>`;
-  return layout({ title: 'For program managers: find and claim your listing', description: `Run an after-school program or camp in Philadelphia? Find your ${cfg.siteName} listing, claim it with your work email, and keep its dates, costs and hours up to date. Free.`, pathName: 'managers/', depth: 1, current: null, theme: 'acct-head', hero: heroGrid, body, scripts: groupsScript(1) });
+  return layout({ title: 'For program managers: find and claim your listing', description: `Run an after-school program or camp in Philadelphia? Find your ${cfg.siteName} listing, claim it with your work email, and keep its dates, costs and hours up to date. Free.`, pathName: 'managers/', depth: 1, current: null, theme: 'acct-head', hero: heroGrid, body, scripts: groupsScript(1), headEnd: LISTING_FRAME ? listingFrameHead(1) : '' });
 }
 
 // The page where a program signs a claimed listing up for premium (/premium/). While premium is in "preview" it is
@@ -6890,6 +6906,7 @@ function adminLayout({ title, description, pathName, hero, body, scripts = '' })
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="${link('assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2', depth)}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${link('assets/site.css', depth)}${CSS_V}">
+<link rel="stylesheet" href="${link('assets/frame.css', depth)}${stamp('src/frame.css')}">
 <link rel="stylesheet" href="${link('assets/admin.css', depth)}${stamp('src/admin.css')}">
 </head>
 <body>
@@ -9104,7 +9121,8 @@ if (GATED && GROUPS) write('edit/home/index.php', editHomePhp());
 if (GATED && GROUPS) write('edit/people/index.php', editPeoplePhp());
 const notFound = notFoundPage();   // always rendered, so its copy is known to the editor
 write('assets/site.css', fs.readFileSync(path.join(ROOT, 'src/site.css')));
-write('assets/admin.css', fs.readFileSync(path.join(ROOT, 'src/admin.css')));   // the admin's frame (adminLayout()): only admin pages load it
+write('assets/frame.css', fs.readFileSync(path.join(ROOT, 'src/frame.css')));   // the frame: the admin pages (adminLayout()) and, with "listingFrame" on, the managers' page
+write('assets/admin.css', fs.readFileSync(path.join(ROOT, 'src/admin.css')));   // the admin pages' own styles
 // The typefaces, served from this site (the @font-face rules are at the top of site.css), with their licenses.
 for (const f of fs.readdirSync(path.join(ROOT, 'src/fonts'))) write('assets/fonts/' + f, fs.readFileSync(path.join(ROOT, 'src/fonts', f)));
 write('assets/site.js', fs.readFileSync(path.join(ROOT, 'src/site.js')));

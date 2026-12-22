@@ -61,6 +61,8 @@ test('read back in a browser: the email’s link shows the reading and “That�
     const form = p2.locator('form.claim-edit');
     eq(await form.locator('textarea').first().inputValue(), 'Spring session March 21 to June 6.');
     eq(await form.locator('input[type="text"]').first().inputValue(), '$650 a term.');
+    ok(await form.locator('textarea').first().isVisible(), 'the form is open, in “Days, hours and price”');
+    ok(await p2.evaluate(() => !!document.activeElement && document.activeElement.matches('#dates textarea[id^="cd-"]')), 'with the cursor in it');
     eq(site.sql(`SELECT state FROM edit_readings WHERE edit_id = ${two.id}`)[0].state, 'fixed');
     eq(await p2.locator(`#reading-${two.id}`).count(), 0, 'its buttons are gone');
     eq(inside.errors.length, 0, inside.errors.join(' | '));

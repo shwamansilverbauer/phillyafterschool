@@ -258,8 +258,10 @@ address changed, and no permission did.
 - **On a phone** the side menu folds behind "Menu" in the top bar. It is a `<details>`, as the public menu's groups are,
   so it opens without scripts.
 - **The look.** The site's own colours, type and mark, plainer and tighter than a public page. The frame's styles are in
-  `src/admin.css` (built to `assets/admin.css`), which only admin pages load, so no public page gets heavier. A skip
-  link to the page, visible focus, and every control reachable by keyboard.
+  `src/frame.css` (built to `assets/frame.css`): the bar, the side menu, the counts, and "Menu" on a phone. The managers
+  page loads the same file while `listingFrame` is on (step M5; "The managers page in a frame of its own" in
+  `docs/program-managers.md`), so the two frames don't drift, and no other public page does. What only an admin page
+  needs is in `src/admin.css`, after it. A skip link to the page, visible focus, and every control reachable by keyboard.
 - **The wording editor** still edits on the public pages, where the words are, and its bar there is unchanged. Its own
   page, `/edit/`, is in the frame, and the bar's link back lands there.
 - **How the helpers reach each page.** The PHP the frame needs (`admin_groups()`, `admin_counts()`, `admin_side()`,
@@ -298,7 +300,9 @@ from the admin's side menu and the admin home.
   `"closures"` in `site.config.json`, not a switch); and step B1's "Events from listings" (`"events"`, built off; see
   `docs/events.md`; its numbers are `"eventsRules"` in `site.config.json`); and step M3's "The managers page opens on the
   listing" (`"listingPage"`, built off, and step M4's too, premium inside that page; see "The managers page, opening on
-  the listing" and "Premium inside the page (step M4)" in `docs/program-managers.md`); and step B2's "Bring events in
+  the listing" and "Premium inside the page (step M4)" in `docs/program-managers.md`); and step M5's "The managers page in
+  a frame of its own" (`"listingFrame"`, built off, nothing while `"listingPage"` is off; see the section of that name in
+  `docs/program-managers.md`); and step B2's "Bring events in
   from a page or a sheet" (`"eventsImport"`, built off, nothing while `"events"` is off; see "Bringing events in" in
   `docs/events.md`; its template sheet is `"eventsSheet"` in `site.config.json`, and the Sheets API key is the key
   file `phillyafterschool-sheets.key`). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a

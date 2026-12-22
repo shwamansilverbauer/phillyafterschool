@@ -2275,8 +2275,8 @@
     var signedIn = function (user) {
       cMe = user; cState = user.ready ? 'in' : 'name';
       listOnce(cMe);   // making an account adds it to the email list, whichever page it was made on
-      if (cState === 'in') return reload().then(render);
-      render();
+      if (cState === 'in') return reload().then(function () { lfWait = false; render(); });
+      lfWait = false; render();
     };
 
     // ----- Events (step B1; docs/events.md) -----
@@ -2911,7 +2911,7 @@
     var lpWant = null;   // after the next draw: { listing, part, focus }, the part to open and the field to put the cursor in
     var lpUrl = { l: cq.l || '', part: (location.hash || '').replace(/^#/, ''), done: false };
     var lpPhone = window.matchMedia ? window.matchMedia('(max-width: 759px)') : { matches: false };
-    if (lpPhone.addEventListener) lpPhone.addEventListener('change', function () { if (LP && cState === 'in' && cClaims.length) render(); });
+    if (lpPhone.addEventListener) lpPhone.addEventListener('change', function () { if (LP && !lfOn && cState === 'in' && cClaims.length) render(); });   // (in the frame, step M5, the stylesheet does it, and nothing typed is lost)
     // The parts in their order: id (the link's #part), name, and the tab whose counting step opening it sends
     // (pas_claim "tab_<tab>", so the reports carry on).
     var LP_PARTS = [['asking', 'Families asking', 'over'], ['events', 'Your events', 'events'], ['photos', 'Photos and words', 'photos'], ['dates', 'Days, hours and price', 'update'], ['numbers', 'Who’s looking', 'over'], ['share', 'Spread the word', 'word'], ['premium', 'Premium', 'premium']];
@@ -2976,14 +2976,16 @@
     // One way to a part of a listing's tools, in either layout, for the places that used to click a tab ("We pick up
     // there now", "Not quite", the event form's link to the listing's own fields) and for "What now?": on tabs it opens
     // the tab; on the listing's page it opens the part's row on a phone, and unfolds "Send an update" when the field is
-    // in it. focus: a selector inside the part (or a function given the part), for the field to put the cursor in.
+    // in it; in the frame (step M5) it opens the part's item. focus: a selector inside the part (or a function given the
+    // part), for the field to put the cursor in.
     var goPart = function (item, c, part, focus) {
       var box = null, lp = item.classList.contains('lp');
       if (lp) {
         box = document.getElementById(part);
         if (!box) return null;
-        var row = box.querySelector('.lp-row');
-        if (row && row.getAttribute('aria-expanded') !== 'true') row.click();   // a phone: open the row (counted there)
+        var row = lfOn ? null : box.querySelector('.lp-row');
+        if (lfOn) lfOpen(part);   // the frame: its item (counted there)
+        else if (row && row.getAttribute('aria-expanded') !== 'true') row.click();   // a phone: open the row (counted there)
         else if (LP_TAB[part]) pushStep('tab_' + LP_TAB[part]);
       } else {
         var tab = LP_TAB[part] || part, tb = item.querySelector('[role="tab"][data-tab-go="' + tab + '"]');
@@ -2996,35 +2998,62 @@
         if (fold && fold.querySelector('form').hidden) { lpFold[c.listing] = true; lpUnfold(fold, true); }
         f.focus();
         if (f.scrollIntoView) f.scrollIntoView({ block: 'center' });
-      } else if (lp && box && box.scrollIntoView) box.scrollIntoView({ block: 'start' });
+      } else if (lp && box && box.scrollIntoView && (!lfOn || part === 'space')) box.scrollIntoView({ block: 'start' });
       return box;
     };
-    // A link to a part of the page already open (#dates, say) opens it the same way.
+    // A link to a part of the page already open (#dates, say) opens it the same way. In the frame the browser's Back
+    // comes this way too, and the plain address is "What now?".
     window.addEventListener('hashchange', function () {
-      var part = (location.hash || '').replace(/^#/, ''), it = claimsBox.querySelector('.claim.lp');
+      var part = (location.hash || '').replace(/^#/, '') || (lfOn ? 'now' : ''), it = claimsBox.querySelector('.claim.lp');
       var cc = cClaims.filter(function (c) { return c.listing === lpCur; })[0];
       if (it && part === 'premium' && lpSpotsOn(cc)) { lpSee(cc); return; }   // (step M4: premium is in the page)
       if (it && LP_HASH.indexOf(part) > -1) goPart(it, { listing: lpCur }, part);
     });
+    // "What now?": up to three things from the server's list, then the space question as its last row. In the frame
+    // (step M5) the heading is the page's own, above it.
+    var lpNow = function (item, c, T) {
+      var now = el('section', 'lp-now'); now.id = 'now';
+      if (!lfOn) now.appendChild(el('h2', null, 'What now?'));
+      var ids = (c.next || []).filter(function (id) { return !!LP_NOW[id]; }).slice(0, 3);
+      if (ids.length) {
+        var ul = el('ul', 'lp-now-list');
+        ids.forEach(function (id) {
+          var w = LP_NOW[id](c), li = el('li', 'lp-now-item'); li.setAttribute('data-now', id);
+          li.appendChild(el('p', 'lp-now-say', w[0])); li.appendChild(el('p', 'hint', w[1]));
+          var b = btn('btn primary', w[2]), a = el('div', 'actions');
+          b.addEventListener('click', function () { pushStep('now_' + id); w[3](item); });
+          a.appendChild(b); li.appendChild(a); ul.appendChild(li);
+        });
+        now.appendChild(ul);
+      } else now.appendChild(el('p', 'lp-now-all', 'You’re all set. Nothing needs you right now.'));
+      var sp = el('div', 'lp-space'); sp.id = 'space'; sp.appendChild(T.space); now.appendChild(sp);
+      return now;
+    };
+    // The boxes each part is filled from; a part with nothing in it for this listing isn't shown.
+    var lpKids = function (T, id) {
+      return { asking: [T.asking], events: [T.events], photos: [T.photos, T.words], dates: [T.update], numbers: [T.over], share: [T.word, T.sponsor], premium: [T.premium] }[id].filter(function (x) { return !!x.firstChild; });
+    };
+    var lpPart = function (id, kids) {   // a part's own box, its tools inside
+      var sec = el('section', 'lp-part'), body = el('div', 'lp-body'); sec.id = id; sec.setAttribute('data-part', id); body.id = 'lp-' + id + '-body';
+      kids.forEach(function (x) { x.className = 'lp-in'; body.appendChild(x); });
+      sec.appendChild(body);
+      return sec;
+    };
+    // The foot: how premium is billed, then (from render()) the emails about the listing, claiming another, how
+    // claiming works, giving this claim up, and who is signed in.
+    var lpFoot = function (item, c, T) {
+      var foot = el('div', 'lp-foot'); foot.id = 'foot';
+      if (T && lpOffered(c) && cSpotsOff) foot.appendChild(lpBack(c));   // the premium extras hidden (step M4)
+      if (T && T.bill.firstChild) { T.bill.className = 'lp-in'; foot.appendChild(T.bill); }
+      item.lpFoot = foot; item.lpDrop = function () { dropBtn(foot, c); };
+      return foot;
+    };
     // The listing's page itself: "What now?", the parts, and the foot (T is null for a claim that doesn't stand yet).
     var lpFinish = function (item, c, T) {
+      if (lfOn) return lfFinish(item, c, T);   // in the frame: one part open at a time (step M5)
       var phone = lpPhone.matches;
       if (T) {
-        var now = el('section', 'lp-now'); now.id = 'now';
-        now.appendChild(el('h2', null, 'What now?'));
-        var ids = (c.next || []).filter(function (id) { return !!LP_NOW[id]; }).slice(0, 3);
-        if (ids.length) {
-          var ul = el('ul', 'lp-now-list');
-          ids.forEach(function (id) {
-            var w = LP_NOW[id](c), li = el('li', 'lp-now-item'); li.setAttribute('data-now', id);
-            li.appendChild(el('p', 'lp-now-say', w[0])); li.appendChild(el('p', 'hint', w[1]));
-            var b = btn('btn primary', w[2]), a = el('div', 'actions');
-            b.addEventListener('click', function () { pushStep('now_' + id); w[3](item); });
-            a.appendChild(b); li.appendChild(a); ul.appendChild(li);
-          });
-          now.appendChild(ul);
-        } else now.appendChild(el('p', 'lp-now-all', 'You’re all set. Nothing needs you right now.'));
-        var sp = el('div', 'lp-space'); sp.id = 'space'; sp.appendChild(T.space); now.appendChild(sp);
+        var now = lpNow(item, c, T);
         // "How families see you" (step M4): right after "What now?" on a phone, beside the parts on a computer
         var look = lpLook(c), main = item;
         if (phone) { item.appendChild(now); item.appendChild(look); }
@@ -3032,14 +3061,13 @@
           var cols = el('div', 'lp-cols'), side = el('div', 'lp-side'); main = el('div', 'lp-main');
           main.appendChild(now); side.appendChild(look); cols.appendChild(main); cols.appendChild(side); item.appendChild(cols);
         }
-        var C = { asking: [T.asking], events: [T.events], photos: [T.photos, T.words], dates: [T.update], numbers: [T.over], share: [T.word, T.sponsor], premium: [T.premium] };
         LP_PARTS.forEach(function (p) {
-          var kids = C[p[0]].filter(function (x) { return !!x.firstChild; });
-          if (!kids.length) return;   // a part with nothing in it for this listing isn't shown
-          var sec = el('section', 'lp-part'), body = el('div', 'lp-body'); sec.id = p[0]; sec.setAttribute('data-part', p[0]); body.id = 'lp-' + p[0] + '-body';
-          kids.forEach(function (x) { x.className = 'lp-in'; body.appendChild(x); });
+          var kids = lpKids(T, p[0]);
+          if (!kids.length) return;
+          var sec = lpPart(p[0], kids), body = sec.firstChild, h = el('h2', 'lp-h', phone ? null : p[1]);
+          sec.insertBefore(h, body);
           if (phone) {
-            var key = c.listing + ':' + p[0], open = !!lpOpen[key], h = el('h2', 'lp-h'), row = btn('lp-row'), say = LP_SAY[p[0]] ? LP_SAY[p[0]](c) : '';
+            var key = c.listing + ':' + p[0], open = !!lpOpen[key], row = btn('lp-row'), say = LP_SAY[p[0]] ? LP_SAY[p[0]](c) : '';
             row.setAttribute('aria-expanded', String(open)); row.setAttribute('aria-controls', body.id);
             row.appendChild(el('span', 'lp-row-name', p[1])); if (say) row.appendChild(el('span', 'lp-row-say', say));
             row.addEventListener('click', function () {
@@ -3047,18 +3075,12 @@
               lpOpen[key] = o; row.setAttribute('aria-expanded', String(o)); body.hidden = !o; sec.classList.toggle('is-open', o);
               if (o) pushStep('tab_' + p[2]);
             });
-            h.appendChild(row); sec.appendChild(h); body.hidden = !open; if (open) sec.classList.add('is-open');
-          } else sec.appendChild(el('h2', 'lp-h', p[1]));
-          sec.appendChild(body); main.appendChild(sec);
+            h.appendChild(row); body.hidden = !open; if (open) sec.classList.add('is-open');
+          }
+          main.appendChild(sec);
         });
       }
-      // The foot: how premium is billed, then (from render()) the emails about the listing, claiming another, how
-      // claiming works, giving this claim up, and who is signed in.
-      var foot = el('div', 'lp-foot'); foot.id = 'foot';
-      if (T && lpOffered(c) && cSpotsOff) foot.appendChild(lpBack(c));   // the premium extras hidden (step M4)
-      if (T && T.bill.firstChild) { T.bill.className = 'lp-in'; foot.appendChild(T.bill); }
-      item.appendChild(foot);
-      item.lpFoot = foot; item.lpDrop = function () { dropBtn(foot, c); };
+      item.appendChild(lpFoot(item, c, T));
       return item;
     };
     // The band: the listing's name as the page's heading, where the claim stands with "See your public page", and with
@@ -3069,15 +3091,183 @@
       var ok = cur.status === 'ok' && !cur.gone;
       p.appendChild(document.createTextNode(ok ? 'Claimed by you. ' : cur.gone ? 'This listing has been taken off the site.' : (STATUS[cur.status] || cur.status) + '. '));
       if (ok) { var a = el('a', null, 'See your public page'); a.href = lpHref(cur); p.appendChild(a); }
-      if (cClaims.length < 2) return;
+      if (cClaims.length > 1) p.parentNode.insertBefore(lpPick(cur), p.nextSibling);
+    };
+    var lpPick = function (cur) {
       var pick = el('div', 'lp-pick'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Your listings');
       cClaims.forEach(function (c) {
         var b = btn('lp-pick-btn', c.name); b.setAttribute('aria-pressed', String(c.listing === cur.listing)); b.setAttribute('data-listing', c.listing);
         if (lpWaiting(c)) { var d = el('span', 'lp-dot'); d.setAttribute('aria-hidden', 'true'); b.appendChild(d); b.appendChild(el('span', 'vh', ' (something needs you)')); }
-        b.addEventListener('click', function () { if (c.listing === lpCur) return; lpCur = c.listing; set('pas-lp-open', c.listing); said = ''; render(); });
+        b.addEventListener('click', function () { if (c.listing === lpCur) return; lpCur = c.listing; set('pas-lp-open', c.listing); said = ''; if (lfOn) lfFresh(); render(); if (lfOn) lfHead(); });
         pick.appendChild(b);
       });
-      p.parentNode.insertBefore(pick, p.nextSibling);
+      return pick;
+    };
+    // ----- the managers' page in a frame of its own (step M5, while "listingFrame" is on too) -----
+    // For someone with a claim that stands, this page is a place of its own, as /edit/ is for the team: a bar across the
+    // top, a menu down the side in groups, and one part of the listing open beside it, with no public menu and no footer.
+    // Its styles are the admin's (src/frame.css). It is drawn here, on the same address, so every link already sent in an
+    // email still opens its part, and everyone else (signed out, or no claim that stands) has the public page. The parts
+    // and what is in them are steps M3 and M4's: only where they sit is new. Everything stays on the page, the closed
+    // items hidden, so nothing half typed is lost by looking at another part. Not while the owner edits the site's
+    // wording ("pas-edit"), which needs the page's own words.
+    var LF = LP && claimsBox.getAttribute('data-frame') === '1';
+    var lfOn = false;    // the frame is up
+    var lfWait = LF && signedInHint() && document.documentElement.classList.contains('mf');   // drawn from what the device knows, until the site has answered
+    var lfPart = 'now';  // the item open
+    var lfSecs = {};     // each item's section, by id
+    var lfUp = null;     // the frame's own pieces while it is up, and the public ones it took out of the page
+    // The side menu's groups, each a heading and its items in order. A step that adds a part gives it a group here.
+    var LF_GROUPS = [['', ['now']], ['Your listing', ['look', 'dates', 'photos', 'events']], ['Families', ['asking', 'numbers']], ['Spread the word', ['share']], ['Your account', ['foot']]];
+    var LF_NAME = { now: 'What now?', look: 'How families see you', foot: 'Billing and your claim' }; LP_PARTS.forEach(function (p) { LF_NAME[p[0]] = p[1]; });
+    var lfFresh = function () {   // back to "What now?", with the address saying nothing about another listing
+      lfPart = 'now';
+      try { history.replaceState(null, '', location.pathname); } catch (e) { /* the address stays as it was */ }
+    };
+    var lfHead = function () { var h = lfSecs[lfPart] && lfSecs[lfPart].querySelector('.lf-h'); if (h) h.focus({ preventScroll: true }); };   // the cursor on the open item's heading
+    // The items, each in a section with its heading, one of them open.
+    var lfFinish = function (item, c, T) {
+      item.classList.add('lf'); lfSecs = {};
+      var add = function (id, box) {
+        var sec = el('section', 'lf-sec'), h = el('h1', 'lf-h', LF_NAME[id]);
+        h.id = id === 'look' ? 'look-h' : 'lf-h-' + id; h.tabIndex = -1; sec.setAttribute('aria-labelledby', h.id); sec.setAttribute('data-item', id);
+        if (id !== 'now' && T) { var back = el('a', 'lf-back', 'Back to What now?'); lfDoor(back, c, 'now'); sec.appendChild(back); }   // on a phone
+        sec.appendChild(h); sec.appendChild(box); item.appendChild(sec); lfSecs[id] = sec;
+      };
+      LF_GROUPS.forEach(function (g) {
+        g[1].forEach(function (id) {
+          if (id === 'foot') add(id, lpFoot(item, c, T));
+          else if (!T) return;   // a claim that doesn't stand has its status and the foot
+          else if (id === 'now') add(id, lpNow(item, c, T));
+          else if (id === 'look') add(id, lpLook(c));
+          else { var kids = lpKids(T, id); if (kids.length) add(id, lpPart(id, kids)); }
+        });
+      });
+      if (T) {   // on a phone: the parts under "What now?", each with where it stands
+        var list = el('nav', 'lf-list'), ul = el('ul'); list.setAttribute('aria-label', 'The parts of your listing');
+        LF_GROUPS.forEach(function (g) { g[1].forEach(function (id) { if (id !== 'now' && lfSecs[id]) { var li = el('li'); li.appendChild(lfItem(c, id, true)); ul.appendChild(li); } }); });
+        list.appendChild(ul); lfSecs.now.appendChild(list);
+      }
+      return item;
+    };
+    // A link that opens an item in place; with a key held down it is a plain link to that part.
+    var lfDoor = function (a, c, id) {
+      a.href = '#' + id;
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        var it = claimsBox.querySelector('.claim.lf'); if (it) goPart(it, c, id); else window.scrollTo(0, 0);
+      });
+      return a;
+    };
+    // One item's link: its name, then a count where something waits (families asking), or where it stands in a few words.
+    // rows: the phone's list, which has the words as well as the count.
+    var lfItem = function (c, id, rows) {
+      var a = lfDoor(el('a'), c, id), say = LP_SAY[id] ? LP_SAY[id](c) : '', n = 0;
+      if (id === 'asking') (c.requests || []).forEach(function (r) { n += r.n; });
+      a.appendChild(el('span', 'adm-name', LF_NAME[id]));
+      if (n) { var b = el('span', 'adm-n adm-wait', lpNum(n)); b.setAttribute('aria-hidden', 'true'); a.appendChild(b); }
+      if (say) {
+        var w = el('span', n && !rows ? 'vh' : 'adm-say'); w.appendChild(el('span', 'vh', ': ')); w.appendChild(document.createTextNode(say)); a.appendChild(w);
+      }
+      return a;
+    };
+    // The side menu: the listings' names for someone with several, then the groups. Written twice, as the admin's is:
+    // down the side, and inside "Menu" on a phone.
+    var lfSide = function (box, cur) {
+      box.textContent = '';
+      if (!cur) return;
+      if (cClaims.length > 1) {
+        var mine = el('div', 'adm-group'), mh = el('p', 'adm-gh', 'Your listings'); mh.setAttribute('aria-hidden', 'true');
+        mine.appendChild(mh); mine.appendChild(lpPick(cur)); box.appendChild(mine);
+      }
+      LF_GROUPS.forEach(function (g) {
+        var ids = g[1].filter(function (id) { return !!lfSecs[id]; });
+        if (!ids.length) return;   // a group with nothing in it for this listing isn't shown
+        var d = el('div', 'adm-group'), ul = el('ul');
+        if (g[0]) { var h = el('p', 'adm-gh', g[0]); h.setAttribute('aria-hidden', 'true'); d.appendChild(h); ul.setAttribute('aria-label', g[0]); }
+        ids.forEach(function (id) { var li = el('li'), a = lfItem(cur, id, false); a.setAttribute('data-item', id); li.appendChild(a); ul.appendChild(li); });
+        d.appendChild(ul); box.appendChild(d);
+      });
+    };
+    // What is open, as the page now has it: the other items hidden, the open one marked in the menu, "Menu" closed, and
+    // what claiming is about only under "Billing and your claim", once "How claiming works" was pressed there.
+    var lfShow = function () {
+      if (!lfSecs[lfPart]) lfPart = lfSecs.now ? 'now' : 'foot';
+      Object.keys(lfSecs).forEach(function (id) { lfSecs[id].hidden = id !== lfPart && !tabsAll(); });   // ("pas-tabs" set to "all" shows every part at once, as it does everywhere)
+      claimsBox.classList.toggle('about-open', aboutOpen && lfPart === 'foot' || tabsAll());
+      if (!lfUp) return;
+      [lfUp.side, lfUp.menu].forEach(function (box) {
+        Array.prototype.forEach.call(box.querySelectorAll('a[data-item]'), function (a) { if (a.getAttribute('data-item') === lfPart) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      });
+      lfUp.fold.open = false;
+    };
+    // Open an item: counted as its part is when it's opened on a phone, in the address (so the browser's Back and a
+    // reload come back to it), with the cursor on its heading.
+    var lfAt = function () { var h = (location.hash || '').replace(/^#/, ''); return h === '' || h === 'space' ? 'now' : h === 'premium' ? 'look' : h; };
+    var lfOpen = function (part) {
+      var id = part === 'space' ? 'now' : part;
+      if (!lfSecs[id]) return;
+      if (LP_TAB[part] && (part === 'space' || id !== lfPart)) pushStep('tab_' + LP_TAB[part]);
+      lfPart = id; lfShow();
+      if (lfAt() !== id) { try { history.pushState(null, '', location.pathname + location.search + (id === 'now' ? '' : '#' + id)); } catch (e) { /* the item is open all the same */ } }
+      window.scrollTo(0, 0); lfHead();
+    };
+    var lfOut = function () { call('logout', {}).then(function () { set('pas-in', null); cMe = null; cClaims = []; cDomain = ''; cState = 'out'; said = ''; if (lfOn) lfFresh(); render(); }); };
+    // The top bar: the site's mark and "Your listing", which opens "What now?", the listing's public page, the site,
+    // Parent Portal for a manager who is also a parent, and Sign out.
+    var lfBar = function (cur) {
+      lfUp.name.textContent = (cur ? cClaims.length : +(get('pas-claims') || 0)) > 1 ? 'Your listings' : 'Your listing';
+      lfUp.fold.hidden = !cur;
+      lfUp.acct.textContent = '';
+      var link = function (text, href) { var a = el('a', null, text); a.href = href; lfUp.acct.appendChild(a); };
+      if (cur && cur.status === 'ok' && !cur.gone) link('See your public page', lpHref(cur));
+      link('View the site', ROOT + INDEX || './');
+      if (get('pas-parent') === '1') link('Parent Portal', page('account/'));
+      var out = btn(null, 'Sign out'); out.addEventListener('click', lfOut); lfUp.acct.appendChild(out);
+    };
+    // Put the frame up around the page, or take it down. The public menu, the page's band and the footer are taken out of
+    // the page while it is up, not only hidden, so a keyboard and a screen reader never land in them; each leaves a mark
+    // where it was, and goes back there.
+    var lfFrame = function (on) {
+      var html = document.documentElement;
+      html.classList.toggle('mf', on); lfOn = on;
+      if (on === !!lfUp) return;
+      if (on) {
+        var main = document.querySelector('main.wrap'), icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]'), up = { main: main, out: [] };
+        up.skip = el('a', 'adm-skip', 'Skip to the page'); up.skip.href = '#lf-page';
+        up.skip.addEventListener('click', function (e) { e.preventDefault(); main.focus(); });
+        up.top = el('header', 'adm-top lf-top'); up.top.setAttribute('data-clarity-mask', 'true');
+        up.brand = lfDoor(el('a', 'adm-brand'), null, 'now');
+        var mark = el('img'); mark.src = icon ? icon.getAttribute('href') : ROOT + 'favicon.svg'; mark.alt = 'Philly After School'; mark.width = 34; mark.height = 34;
+        up.name = el('span'); up.brand.appendChild(mark); up.brand.appendChild(up.name);
+        up.fold = el('details', 'adm-menu'); up.fold.appendChild(el('summary', null, 'Menu'));
+        up.menu = el('nav'); up.menu.setAttribute('aria-label', 'Your listing'); up.fold.appendChild(up.menu);
+        up.acct = el('nav', 'adm-acct'); up.acct.setAttribute('aria-label', 'The site and your account');
+        up.top.appendChild(up.brand); up.top.appendChild(up.fold); up.top.appendChild(up.acct);
+        up.frame = el('div', 'adm-frame'); up.side = el('nav', 'adm-side'); up.side.setAttribute('aria-label', 'Your listing'); up.side.setAttribute('data-clarity-mask', 'true');
+        [up.skip, up.top, up.frame].forEach(function (x) { main.parentNode.insertBefore(x, main); });
+        up.frame.appendChild(up.side); up.frame.appendChild(main);
+        main.classList.add('adm-main'); main.id = 'lf-page'; main.tabIndex = -1;
+        ['.topstrip', 'header.sitebar', '.pagehead', 'footer.foot'].forEach(function (sel) {
+          var x = document.querySelector(sel); if (!x) return;
+          var at = document.createComment(''); x.parentNode.replaceChild(at, x); up.out.push([x, at]);
+        });
+        lfUp = up;
+      } else {
+        var was = lfUp; lfUp = null; lfSecs = {}; lfPart = 'now';
+        was.frame.parentNode.insertBefore(was.main, was.frame);
+        was.main.classList.remove('adm-main'); was.main.removeAttribute('id'); was.main.removeAttribute('tabindex');
+        [was.skip, was.top, was.frame].forEach(function (x) { x.parentNode.removeChild(x); });
+        was.out.forEach(function (o) { o[1].parentNode.replaceChild(o[0], o[1]); });
+        // the menu as this account has it now (the last claim may just have been given up), and its height, which nothing
+        // measured while it was out
+        var held = cClaims.filter(function (c) { return c.status !== 'declined'; }).length;
+        if (cState === 'in') set('pas-claims', held ? String(held) : null);
+        if (window.pasNavRole) window.pasNavRole();
+        if (window.pasAdminNav) window.pasAdminNav(signedInHint() && get('pas-team') ? get('pas-team').split(',') : null);
+        window.dispatchEvent(new Event('resize'));
+      }
     };
     // ----- premium inside the listing's page (step M4, while "listingPage" is on) -----
     // For a listing that isn't premium: a quiet spot in each part it would extend (a dashed line, a "With premium" tag,
@@ -3160,11 +3350,12 @@
       card.appendChild(body);
       return card;
     };
-    // "How families see you": beside the parts on a computer, right after "What now?" on a phone.
+    // "How families see you": beside the parts on a computer, right after "What now?" on a phone, an item of its own in
+    // the frame (step M5).
     var lpLook = function (c) {
       var sec = el('section', 'lp-look'), spots = lpSpotsOn(c), view = spots && lpView[c.listing] === 'premium' ? 'premium' : 'now';
       sec.id = 'look'; sec.setAttribute('aria-labelledby', 'look-h');
-      var h = el('h2', null, 'How families see you'); h.id = 'look-h'; sec.appendChild(h);
+      if (!lfOn) { var h = el('h2', null, 'How families see you'); h.id = 'look-h'; sec.appendChild(h); }   // (in the frame it is the item's own heading)
       sec.appendChild(el('p', 'hint lp-look-only', c.premium ? 'Only you see this: your listing as families see it, with premium on.' : 'Only you see this.'));
       if (spots) {
         var pick = el('div', 'lp-look-pick'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Show your listing');
@@ -3191,7 +3382,7 @@
             call('premium_free', { listing: c.listing }).then(function (r) {
               fgo.disabled = false;
               if (!r.ok) { said = r.message || 'That didn’t go through. Try again.'; saidBad = true; render(); return; }
-              pushStep('premium_free'); cClaims = r.claims || cClaims; said = c.name + ' is premium now. Its tools are in the parts of this page.'; saidBad = false; render();
+              pushStep('premium_free'); cClaims = r.claims || cClaims; said = c.name + ' is premium now. ' + (lfOn ? 'Its tools are in each part of your listing.' : 'Its tools are in the parts of this page.'); saidBad = false; render();
             });
           });
           acts.appendChild(fgo); buy.appendChild(acts);
@@ -3212,7 +3403,7 @@
           call('spots_hide', { off: true }).then(function (r) {
             hide.disabled = false;
             if (!r.ok) { said = r.message || 'That didn’t save. Try again.'; saidBad = true; render(); return; }
-            pushStep('premium_hide'); cSpotsOff = true; said = 'Hidden, on every device you sign in on. “See what premium adds”, at the foot of the page, brings it back.'; saidBad = false; render();
+            pushStep('premium_hide'); cSpotsOff = true; said = 'Hidden, on every device you sign in on. “See what premium adds”, ' + (lfOn ? 'under Billing and your claim' : 'at the foot of the page') + ', brings it back.'; saidBad = false; render();
           });
         });
         sec.appendChild(hide);
@@ -3627,9 +3818,15 @@
       var held = {};
       cClaims.forEach(function (c) { held[c.listing] = c; });
       var holder = cState === 'in' && cClaims.length > 0;
+      // The frame (step M5): up for someone whose claim stands, and until the site has answered for a device that says so.
+      var stands = cState === 'in' && cClaims.some(function (c) { return c.status === 'ok' && !c.gone; });
+      if (LF && cState === 'in') set('pas-lf', stands || !cClaims.length ? null : '0');   // a claim that only waits: no frame next time either
+      var framed = LF && (stands || lfWait) && get('pas-edit') !== '1';
+      if (framed) seatClaims(false);   // out of the page's band before that goes
+      lfFrame(framed);
       // The listing's page (step M3): which listing is open. A link's ?l= and #part are read once, after the first draw
       // with the listings; then the one picked, the last one opened on this device, or the first that stands.
-      var lpOn = LP && holder, cur = null;
+      var lpOn = LP && holder, cur = null, plain = lfOn && !lpUrl.done && !lpUrl.l;
       if (lpOn) {
         if (!lpUrl.done) {
           lpUrl.done = true;
@@ -3641,13 +3838,18 @@
         }
         cur = held[lpCur] || held[get('pas-lp-open') || ''] || cClaims.filter(function (c) { return c.status === 'ok' && !c.gone; })[0] || cClaims[0];
         lpCur = cur.listing;
+        // In the frame the open item is in the address, so #part alone opens it too: a reload, or Back from another page.
+        if (plain && LP_HASH.indexOf(lpUrl.part) > -1) {
+          lpWant = { listing: lpCur, part: lpUrl.part };
+          if (lpUrl.part === 'premium' && lpSpotsOn(cur)) { lpView[lpCur] = 'premium'; lpWant.part = 'look'; }
+        }
       }
-      seatClaims(!holder && !(cState === 'out' && !cMe && signedInHint()));   // while a signed-in person is still being looked up, stay down: their listings may be about to show
+      if (!lfOn) seatClaims(!holder && !(cState === 'out' && !cMe && signedInHint()));   // while a signed-in person is still being looked up, stay down: their listings may be about to show
       claimsBox.className = claimsBox.className.replace(/ (holds|about-open|lp-on)/g, '') + (holder ? ' holds' + (aboutOpen || tabsAll() ? ' about-open' : '') + (lpOn ? ' lp-on' : '') : '');
       var oldPick = document.querySelector('.hero .lp-pick'); if (oldPick) oldPick.parentNode.removeChild(oldPick);
       if (heroWas && get('pas-edit') !== '1') {   // (the owner editing the site's wording sees the page's own words)
-        if (lpOn) lpBand(cur, heroH, heroP);
-        else if (holder) { heroH.textContent = cClaims.length === 1 ? 'Your listing' : 'Your listings'; heroP.textContent = 'Keep the dates, costs and hours right, say whether there’s space, and see how many families are finding you.'; }
+        if (lpOn && !lfOn) lpBand(cur, heroH, heroP);
+        else if (holder && !lpOn) { heroH.textContent = cClaims.length === 1 ? 'Your listing' : 'Your listings'; heroP.textContent = 'Keep the dates, costs and hours right, say whether there’s space, and see how many families are finding you.'; }
         else if (heroH.innerHTML !== heroWas[0]) { heroH.innerHTML = heroWas[0]; heroP.innerHTML = heroWas[1]; }
       }
       if (holder && !lpOn) {   // (on the listing's page the strip of account tabs goes, and "Signed in as" is in the foot)
@@ -3656,6 +3858,11 @@
         top.appendChild(el('b', null, cMe.email)); top.appendChild(document.createTextNode('. ')); top.appendChild(topOut);
         topOut.addEventListener('click', function () { call('logout', {}).then(function () { set('pas-in', null); cMe = null; cClaims = []; cDomain = ''; cState = 'out'; said = ''; render(); }); });
         claimsBox.appendChild(top);
+      }
+      if (lpOn && lfOn) {   // in the frame, whose page this is: above everything, whichever part is open
+        var lfN = el('p', 'lf-name'); lfN.appendChild(el('b', null, cur.name));
+        lfN.appendChild(document.createTextNode(' · ' + (cur.gone ? 'This listing has been taken off the site.' : cur.status === 'ok' ? 'Claimed by you' : STATUS[cur.status] || cur.status)));
+        claimsBox.appendChild(lfN);
       }
       if (said) { var sp = el('p', 'g-status ' + (saidBad ? 'bad' : 'good'), said); sp.setAttribute('role', 'status'); claimsBox.appendChild(sp); }
       if (rbTok) {   // from the read-back email (step M1)
@@ -3684,6 +3891,11 @@
           }
         }
         claimsBox.appendChild(rbBox);
+      }
+      if (lfOn && !lpOn) {   // the frame, waiting for the site's answer
+        var lfP = el('p', 'hint', 'Opening your listing…'); lfP.setAttribute('role', 'status'); claimsBox.appendChild(lfP);
+        lfBar(null); lfSide(lfUp.side, null); lfSide(lfUp.menu, null);
+        return;
       }
 
       if (cState === 'name') {   // a new account: a name first, so we know who is claiming
@@ -3718,7 +3930,7 @@
           var mine = el('section', lpOn ? 'lp-wrap' : 'panel');
           if (lpOn) {
             // the listing's page (step M3): one listing, with the band in the box when the page's heading can't be it
-            if (get('pas-edit') === '1' || !heroWas) { var bh = el('h2', 'lp-band-h'), bp = el('p', 'lp-band'); mine.appendChild(bh); mine.appendChild(bp); lpBand(cur, bh, bp); }
+            if (!lfOn && (get('pas-edit') === '1' || !heroWas)) { var bh = el('h2', 'lp-band-h'), bp = el('p', 'lp-band'); mine.appendChild(bh); mine.appendChild(bp); lpBand(cur, bh, bp); }
             lpItem = claimItem(cur, true); mine.appendChild(lpItem);
           } else {
             if (get('pas-edit') === '1' || !heroWas) mine.appendChild(el('h2', null, cClaims.length === 1 ? 'Your listing' : 'Your listings'));   // otherwise the page's own heading says it
@@ -3931,14 +4143,15 @@
           lpItem.lpDrop();
           var signed = el('p', 'lp-signed', 'Signed in as '), signedOut = btn('linklike', 'Sign out');
           signed.appendChild(el('b', null, cMe.email)); signed.appendChild(document.createTextNode('. ')); signed.appendChild(signedOut);
-          signedOut.addEventListener('click', function () { call('logout', {}).then(function () { set('pas-in', null); cMe = null; cClaims = []; cDomain = ''; cState = 'out'; said = ''; render(); }); });
+          signedOut.addEventListener('click', lfOut);
           foot.appendChild(signed);
-          if (showAdd) claimsBox.appendChild(add);
+          if (showAdd) (lfOn ? lfSecs.foot : claimsBox).appendChild(add);
         } else {
           if (showAdd) claimsBox.appendChild(add);
           if (fold.firstChild) claimsBox.appendChild(fold);
         }
       } else claimsBox.appendChild(add);
+      if (lpItem && lfOn) { lfBar(cur); lfSide(lfUp.side, cur); lfSide(lfUp.menu, cur); lfShow(); }   // the frame's bar and menus, and the item that is open
       if (keepFocus) { var again = document.getElementById('claim-find'); if (again) again.focus(); }
       // a part asked for before this draw (a link's #part, "Not quite", "Post an event"): open it, cursor in the field
       if (lpItem && lpWant && lpWant.listing === lpCur) { var w = lpWant; lpWant = null; goPart(lpItem, held[w.listing], w.part, w.focus); }
@@ -3949,7 +4162,8 @@
     else {
       cState = 'out'; render();
       call('me').then(function (d) {
-        if (d.ok && d.user) { set('pas-in', '1'); signedIn(d.user); } else { if (d.ok) set('pas-in', null); }
+        if (d.ok && d.user) { set('pas-in', '1'); signedIn(d.user); }
+        else { if (d.ok) set('pas-in', null); if (lfWait) { lfWait = false; render(); } }   // not signed in after all, or no answer: the public page
       });
     }
   }

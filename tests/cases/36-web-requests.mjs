@@ -4,6 +4,7 @@
 // from Nebinger only.
 import { test, ok, eq, deepEq, includes, excludes, someone } from '../lib/harness.mjs';
 import { programs, schools, holder } from '../lib/data.mjs';
+import { openPart } from '../lib/managers.mjs';
 
 const L = 'p:test-listing-premium';
 const PAGE = '/programs/test-listing-premium/';
@@ -130,6 +131,7 @@ test('the profile lists what the household asked for, with the answer, and Stop;
   const mgr = await holder(ctx, L, `webmgr${t0}@phillyafterschool.org`);
   const tm = await b.context(ctx.site, { sid: mgr.cookie });
   const mp = await tm.open('/managers/');
+  await openPart(mp, 'asking');
   await mp.waitForSelector('.claim-req li');
   const row = mp.locator('.claim-req li', { hasText: `Pickup from ${s.shortName}` });
   includes(flat(await row.innerText()), `Pickup from ${s.shortName}: 2 families.`);

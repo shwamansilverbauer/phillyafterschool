@@ -1,5 +1,6 @@
-// Premium inside the managers page (step M4), in a browser, with "listingPage" on as the tests' copy has it and off
-// for one browser (lpOff() in tests/lib/managers.mjs): the spots for each kind of listing (a program that isn't
+// Premium inside the managers page (step M4), in a browser, as one column, with the frame around it off for each browser
+// (column() in tests/lib/managers.mjs; in step M5's frame it is 85-web-managers-frame.mjs), and with "listingPage" off
+// for one browser (lpOff()): the spots for each kind of listing (a program that isn't
 // premium, a premium one, a free program before and after its no-charge premium, a camp, one signed up and not paid
 // yet), never in "What now?"; the free event's "opens up" day; no price anywhere on the page until "With premium";
 // "How families see you" with nothing in it the manager or the site didn't supply, and "Only you see this", beside the
@@ -8,7 +9,7 @@
 // listings given by hand to made-up accounts, in the test database only.
 import { test, ok, eq, deepEq, includes, excludes, matches, someone } from '../lib/harness.mjs';
 import { programs, camps } from '../lib/data.mjs';
-import { lpOff } from '../lib/managers.mjs';
+import { column, lpOff } from '../lib/managers.mjs';
 import { plus, today } from '../lib/events.mjs';
 
 const flat = s => s.replace(/\s+/g, ' ').trim();
@@ -45,7 +46,7 @@ test('the spots: in each part premium would extend for a listing that isn’t pr
   const pp = freshProgram(site), mp = await manager(ctx, 'pmspotsp', ['p:' + pp.id]); await premiumOn(site, 'p:' + pp.id);
   const c = freshCamp(site), mc = await manager(ctx, 'pmspotsc', ['c:' + c.id]);
   const pf = freshProgram(site, true), mf = pf ? await manager(ctx, 'pmspotsf', ['p:' + pf.id]) : null;
-  const open = async who => { const t = await b.context(site, { sid: who.sid, width: 1280 }); const page = await t.open('/managers/'); await page.locator('#claims .claim.lp #look').waitFor(); return { t, page }; };
+  const open = async who => { const t = await column(b, site, { sid: who.sid, width: 1280 }); const page = await t.open('/managers/'); await page.locator('#claims .claim.lp #look').waitFor(); return { t, page }; };
   // A program that isn't premium.
   let { t, page } = await open(m);
   const spots = await page.locator('.lp-spot').evaluateAll(l => l.map(e => [e.closest('.lp-part').id, e.getAttribute('data-spot')]));
@@ -97,7 +98,7 @@ test('the free event’s next one “opens up” the day after it, and the line 
   ok(E, 'a program that hosts events');
   const day = plus(today(), 12);
   await m.api.okay('POST', 'event_save', { listing: key, id: '', title: 'Open Studio Afternoon', kind: E.kinds[0][0], topics: [E.types[0][0]], date: day, start: '15:00', end: '17:00', where: 'signup', at: 0, place: '', address: '', ages: 'Ages 5 to 10', cost: 'free', price: '', signup: 'none', link: '', note: '' });
-  const t = await b.context(site, { sid: m.sid, width: 1280 });
+  const t = await column(b, site, { sid: m.sid, width: 1280 });
   const page = await t.open('/managers/'); await page.locator('#look').waitFor();
   const opens = new Date(Date.parse(plus(day, 1) + 'T12:00:00Z')).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
   matches(flat(await page.locator('#events .lp-spot .lp-spot-say').innerText()), new RegExp(`^Post up to 10 at once\\. (Bring them in from your events page or a sheet\\. )?Your next free one opens up ${opens}\\.$`));   // (the middle sentence with step B2's switch on)
@@ -130,7 +131,7 @@ test('“How families see you”: beside the parts on a computer, right after �
     'Your photos', 'Photo 2', 'Photo 3', 'Your logo', 'Your offer line goes here.', 'Your own words go here.', ...(next ? ['Next event:', next.entry.title + ', ' + next.when] : [])].filter(Boolean));
   const words = page => page.locator('#look .lp-card').evaluate(card => { const out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const v = w.currentNode.nodeValue.replace(/\s+/g, ' ').trim(); if (v) out.push(v); } return out; });
   // On a computer: beside the parts.
-  let t = await b.context(site, { sid: m.sid, width: 1280 });
+  let t = await column(b, site, { sid: m.sid, width: 1280 });
   let page = await t.open('/managers/'); await page.locator('#look').waitFor();
   const [now, look] = [await page.locator('#now').boundingBox(), await page.locator('#look').boundingBox()];
   ok(look.x >= now.x + now.width, 'beside the parts'); ok(await page.locator('.lp-side #look').count() === 1);
@@ -148,7 +149,7 @@ test('“How families see you”: beside the parts on a computer, right after �
   ok((await steps(page)).includes('preview_premium'), 'and the choice');
   eq(t.errors.length, 0, t.errors.join(' | ')); await t.close();
   // On a phone: right after "What now?", and a link to #premium opens it turned to "With premium".
-  t = await b.context(site, { sid: m.sid, mobile: true });
+  t = await column(b, site, { sid: m.sid, mobile: true });
   page = await t.open(`/managers/?l=${encodeURIComponent(key)}#premium`); await page.locator('#look').waitFor();
   eq(await page.locator('#now').evaluate(e => e.nextElementSibling && e.nextElementSibling.id), 'look', 'right after “What now?”');
   await page.locator('.lp-look-btn[data-view="premium"][aria-pressed="true"]').waitFor();
@@ -161,7 +162,7 @@ test('Hide, on two devices, and back again; “Turn on premium” reaches the si
   const { site } = ctx, b = await ctx.browser();
   const p1 = freshProgram(site), k1 = 'p:' + p1.id, m = await manager(ctx, 'pmhidew', [k1]);
   const p2 = freshProgram(site), k2 = 'p:' + p2.id; await grant(site, m.email, k2);
-  const one = await b.context(site, { sid: m.sid, width: 1280 }), two = await b.context(site, { sid: m.sid, mobile: true });
+  const one = await column(b, site, { sid: m.sid, width: 1280 }), two = await column(b, site, { sid: m.sid, mobile: true });
   try {
     let page = await one.open(`/managers/?l=${encodeURIComponent(k1)}`); await page.locator('#look').waitFor();
     await page.getByRole('button', { name: 'Hide the premium extras on this page' }).click();
