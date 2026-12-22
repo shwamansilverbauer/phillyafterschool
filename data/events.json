@@ -2,36 +2,6 @@
   "events": [
     {
       "topics": [
-        "art"
-      ],
-      "end": "12:00",
-      "ages": "All ages",
-      "cost": "free",
-      "price": "",
-      "signup": "none",
-      "link": "",
-      "note": "Made up, for trying out the pages. Look around the studio and meet the teachers.",
-      "from": "form",
-      "status": "live",
-      "posted": "2026-12-21",
-      "rev": 1,
-      "id": "b0000000001",
-      "slug": "staging-example-open-house-0001",
-      "host": "p:test-listing-premium",
-      "title": "Example: an open house",
-      "kind": "open-house",
-      "date": "2026-12-26",
-      "start": "10:00",
-      "place": {
-        "address": "1901 S 9th St",
-        "ll": [
-          39.92565,
-          -75.16071
-        ]
-      }
-    },
-    {
-      "topics": [
         "games"
       ],
       "end": "21:00",
@@ -43,7 +13,7 @@
       "note": "Made up. Drop the kids off and have an evening.",
       "from": "form",
       "status": "live",
-      "posted": "2026-12-21",
+      "posted": "2026-12-22",
       "rev": 1,
       "id": "b0000000002",
       "slug": "staging-example-parents-night-out-0002",
@@ -54,6 +24,36 @@
       "start": "17:00",
       "place": {
         "name": "The gym at the test listing"
+      }
+    },
+    {
+      "topics": [
+        "art"
+      ],
+      "end": "12:00",
+      "ages": "All ages",
+      "cost": "free",
+      "price": "",
+      "signup": "none",
+      "link": "",
+      "note": "Made up, for trying out the pages. Look around the studio and meet the teachers.",
+      "from": "form",
+      "status": "live",
+      "posted": "2026-12-22",
+      "rev": 1,
+      "id": "b0000000001",
+      "slug": "staging-example-open-house-0001",
+      "host": "p:test-listing-premium",
+      "title": "Example: an open house",
+      "kind": "open-house",
+      "date": "2027-01-02",
+      "start": "10:00",
+      "place": {
+        "address": "1901 S 9th St",
+        "ll": [
+          39.92565,
+          -75.16071
+        ]
       }
     },
     {
@@ -69,7 +69,7 @@
       "note": "Made up, and cancelled, to show how that looks.",
       "from": "form",
       "status": "cancelled",
-      "posted": "2026-12-21",
+      "posted": "2026-12-22",
       "rev": 2,
       "id": "b0000000003",
       "slug": "staging-example-singalong-0003",
