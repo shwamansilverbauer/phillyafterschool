@@ -7826,6 +7826,61 @@
       "button": "See Wright’s week"
     },
     {
+      "id": "campreg-lavner-tech-camp-upenn-2026-12-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "lavner-tech-camp-upenn"
+      ],
+      "title": "Camp Tech Revolution at UPenn (Lavner)",
+      "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
+      "kind": "register",
+      "date": "2026-12-31",
+      "sendOn": "2026-12-27",
+      "when": "Thursday, December 31 · Price goes up",
+      "text": "Last day to save $75 on a second week and $200 on each later week."
+    },
+    {
+      "id": "campreg-lavner-tech-camp-upenn-2026-12-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "lavner-tech-camp-upenn"
+      ],
+      "title": "Camp Tech Revolution at UPenn (Lavner)",
+      "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
+      "kind": "today",
+      "date": "2026-12-31",
+      "sendOn": "2026-12-31",
+      "when": "Today, Thursday, December 31 · Price goes up",
+      "text": "Last day to save $75 on a second week and $200 on each later week."
+    },
+    {
+      "id": "campreg-lavner-tech-camp-upenn-2026-12-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "lavner-tech-camp-upenn"
+      ],
+      "title": "Camp Tech Revolution at UPenn (Lavner)",
+      "url": "https://phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
+      "kind": "soon",
+      "date": "2026-12-31",
+      "sendOn": "2026-12-30",
+      "expires": "2026-12-30",
+      "when": "Tomorrow, Thursday, December 31 · Price goes up",
+      "text": "Last day to save $75 on a second week and $200 on each later week."
+    },
+    {
       "id": "campreg-macguffin-camps-2026-12-31",
       "schools": [],
       "programs": [],

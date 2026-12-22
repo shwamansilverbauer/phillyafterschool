@@ -9254,7 +9254,7 @@
     "summary": {
       "camps": 73,
       "showingNextSummer": 35,
-      "needingABrowser": 38,
+      "needingABrowser": 39,
       "needingAPerson": 2,
       "notReadYet": 28
     },
@@ -9324,38 +9324,6 @@
         "signup": "Summer 2026 registration is closed; the page doesn’t say yet when next summer’s opens."
       },
       {
-        "camp": "taller-puertorriqueno-camp",
-        "name": "Taller Puertorriqueño",
-        "season": 2026,
-        "checked": "2026-12-15",
-        "url": "https://tallerpr.org/education/summer-camp/",
-        "how": "fetch",
-        "look": "The Summer Camp page now says “Enrollment is Closed” and no longer shows dates, hours, ages or the weekly rate; look there for next summer’s details. Sign-up is a linked interest form when open.",
-        "notes": "The site sits behind Cloudflare: a plain curl got HTTP 403 on 2026-11-01 while a headless browser read the page; the Camp Info section is in the page text.",
-        "signup": "For 2026 the interest form opened March 1, with a May 31 deadline."
-      },
-      {
-        "camp": "skateboard-academy-rizzo-rink",
-        "name": "The Skateboard Academy summer camp at Rizzo Rink",
-        "season": 2026,
-        "checked": "2026-12-16",
-        "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp",
-        "how": "browser",
-        "look": "The product page gives the two weeks, hours, ages, price and the rink. The shop front at theskateboardacademycom.bigcartel.com lists the year’s camps as products.",
-        "notes": "Read with a headless browser on 2026-11-01; a plain fetch was not tried. The product address has a typo (sumer) and may change with the year."
-      },
-      {
-        "camp": "stem-prep-summer-camp",
-        "name": "STEM Prep summer camp",
-        "season": 2026,
-        "checked": "2026-12-16",
-        "url": "https://stempreparatory.org/programs",
-        "how": "browser",
-        "look": "Open the “Programs” tab under the heading; the Summer Camp card is under “Events & Camps”. Rates are behind the “View Rates” button (a JotForm).",
-        "notes": "The old address, /stem-summer-camp, returns 404. The site also has a cookie banner (decline it).",
-        "signup": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site."
-      },
-      {
         "camp": "butchers-sew-shop-camp",
         "name": "Butcher’s Sew Shop Junior",
         "season": 2026,
@@ -9374,17 +9342,6 @@
         "how": "browser",
         "look": "Price and sliding scale are in the intro. Each of the three camp types has its own block of dates.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The site answered 429 to a plain fetch earlier the same day. The old address /summercamp is gone."
-      },
-      {
-        "camp": "fleisher-art-memorial-camp",
-        "name": "Fleisher Art Memorial",
-        "season": 2026,
-        "checked": "2026-12-17",
-        "url": "https://fleisher.org/children-and-youth-programs-2/",
-        "how": "fetch",
-        "look": "Session dates are listed week by week and prices appear as member and non-member rates per age group in the page body.",
-        "notes": "The street address is not on the camp page; it is Fleisher’s own building.",
-        "signup": "Sign-ups for 2026 opened January 12."
       },
       {
         "camp": "flipout-camp",
@@ -9406,25 +9363,6 @@
         "look": "The theme and dates sit under the theme heading near the top; grades are in the paragraph below; registration dates under “Registration”.",
         "notes": "Read with a headless browser on 2026-12-12 (lasalle.edu/?p=456 redirects here). Hours and tuition are only on the registration form PDF linked from the page.",
         "signup": "For 2026, registration opened March 2 and forms and payment were due June 5. Families register with an online form or a paper form sent by email or mail."
-      },
-      {
-        "camp": "nlarts-summer-camp",
-        "name": "NLArts summer art camp",
-        "season": 2026,
-        "checked": "2026-12-17",
-        "url": "https://www.nlarts.org/summer-art-camp",
-        "how": "browser",
-        "look": "Fees by grade group are in the “Information & Fees” section. Session dates are inside the headings under “Sessions & Themes”, which open on a click.",
-        "notes": "Read with a headless browser on 2026-11-01; the session dates under “Sessions & Themes” come through in the page text without clicking. The old address /summer-art-camp-program is now a menu of programs."
-      },
-      {
-        "camp": "seaport-summer-camp",
-        "name": "Seaport Summer Camp at Independence Seaport Museum",
-        "season": 2026,
-        "checked": "2026-12-17",
-        "url": "https://www.phillyseaport.org/camp",
-        "how": "fetch",
-        "look": "Weeks and themes are listed on the camp page with a registration link per week. Prices sit in a pricing section on the same page."
       },
       {
         "camp": "skate-the-foundry-camp",
@@ -9658,15 +9596,66 @@
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
-        "camp": "philly-rock-gym-camps",
-        "name": "Philadelphia Rock Gym summer camps",
-        "season": 2027,
-        "checked": "2026-12-07",
-        "url": "https://philarockgym.com/youth-camps/",
+        "camp": "fleisher-art-memorial-camp",
+        "name": "Fleisher Art Memorial",
+        "season": 2026,
+        "checked": "2026-12-22",
+        "url": "https://fleisher.org/children-and-youth-programs-2/",
+        "how": "fetch",
+        "look": "The page describes summer camp by age group. The dates come in a news post on the same site, headed “Summer Camp Registration is Open!”.",
+        "notes": "The page itself showed no dates or prices at the last read, and its “Summer Camp” link led to a page not found. The street address is Fleisher’s own building.",
+        "signup": "Sign-ups for 2026 opened January 12."
+      },
+      {
+        "camp": "nlarts-summer-camp",
+        "name": "NLArts summer art camp",
+        "season": 2026,
+        "checked": "2026-12-22",
+        "url": "https://www.nlarts.org/summer-art-camp",
         "how": "browser",
-        "look": "The Summer Camps section has a block per camp with ages, prices and hours. Gym addresses are on each location’s own page.",
-        "notes": "Read in a browser on 2026-10-07. The site could not be read by the fetch tool the same day.",
-        "signup": "2027 summer camp registration is open. Save 20% when you register by December 31."
+        "look": "Fees by grade group are in the “Information & Fees” section. Session dates are inside the headings under “Sessions & Themes”, which open on a click.",
+        "notes": "Read with a headless browser on 2026-11-01; the session dates under “Sessions & Themes” come through in the page text without clicking. The old address /summer-art-camp-program is now a menu of programs."
+      },
+      {
+        "camp": "seaport-summer-camp",
+        "name": "Seaport Summer Camp at Independence Seaport Museum",
+        "season": 2026,
+        "checked": "2026-12-22",
+        "url": "https://www.phillyseaport.org/camp",
+        "how": "fetch",
+        "look": "Weeks and themes are listed on the camp page with a registration link per week. Prices sit in a pricing section on the same page."
+      },
+      {
+        "camp": "skateboard-academy-rizzo-rink",
+        "name": "The Skateboard Academy summer camp at Rizzo Rink",
+        "season": 2026,
+        "checked": "2026-12-22",
+        "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp",
+        "how": "browser",
+        "look": "The product page gives the two weeks, hours, ages, price and the rink. The shop front at theskateboardacademycom.bigcartel.com lists the year’s camps as products.",
+        "notes": "Read with a headless browser on 2026-11-01; a plain fetch was not tried. The product address has a typo (sumer) and may change with the year."
+      },
+      {
+        "camp": "stem-prep-summer-camp",
+        "name": "STEM Prep summer camp",
+        "season": 2026,
+        "checked": "2026-12-22",
+        "url": "https://stempreparatory.org/programs",
+        "how": "browser",
+        "look": "Open the “Programs” tab under the heading; the Summer Camp card is under “Events & Camps”. Rates are behind the “View Rates” button (a JotForm).",
+        "notes": "The old address, /stem-summer-camp, returns 404. The site also has a cookie banner (decline it).",
+        "signup": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site."
+      },
+      {
+        "camp": "taller-puertorriqueno-camp",
+        "name": "Taller Puertorriqueño",
+        "season": 2026,
+        "checked": "2026-12-22",
+        "url": "https://tallerpr.org/education/summer-camp/",
+        "how": "browser",
+        "look": "The Summer Camp page now says “Enrollment is Closed” and no longer shows dates, hours, ages or the weekly rate; look there for next summer’s details. Sign-up is a linked interest form when open.",
+        "notes": "The site sits behind Cloudflare: a plain curl got HTTP 403 on 2026-11-01 while a headless browser read the page; the Camp Info section is in the page text.",
+        "signup": "For 2026 the interest form opened March 1, with a May 31 deadline."
       },
       {
         "camp": "waldorf-school-summer-camps",
@@ -9734,16 +9723,6 @@
         "signup": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am."
       },
       {
-        "camp": "moore-young-artists",
-        "name": "Moore College of Art & Design youth courses",
-        "season": 2027,
-        "checked": "2026-12-14",
-        "url": "https://moore.edu/academics/youth-education/",
-        "how": "fetch",
-        "look": "Dates, the daily schedule and the price per course are in the Program Details text.",
-        "notes": "The camp page has the year in its address, so next summer is a new page. Start from the youth-education page to find it."
-      },
-      {
         "camp": "movemakers-camp",
         "name": "MoveMakers Philly",
         "season": 2027,
@@ -9752,27 +9731,6 @@
         "how": "fetch",
         "look": "Weeks are on the overview page. Hours, price and discounts are in the text of each camp’s own subpage, which links to Mindbody for booking.",
         "notes": "Three camp subpages with the year in their titles, so the addresses may change for 2027."
-      },
-      {
-        "camp": "arden-summer-camp",
-        "name": "Arden Drama School",
-        "season": 2027,
-        "checked": "2026-12-15",
-        "url": "https://ardentheatre.org/arden-drama-school",
-        "how": "browser",
-        "look": "The Summer Camp 2027 section of the Arden Drama School page lists each camp’s dates, hours and prices by grade band.",
-        "notes": "Through 2026 the details sat in a PDF brochure; for 2027 they are in the page itself (a plain fetch of the address with a trailing slash returns them)."
-      },
-      {
-        "camp": "lavner-tech-camp-upenn",
-        "name": "Camp Tech Revolution at UPenn (Lavner)",
-        "season": 2027,
-        "checked": "2026-12-15",
-        "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
-        "how": "browser",
-        "look": "The location page lists the 2027 dates, hours, add-on prices and each camp’s weekly price under “Sign Up For Weekly Camps!”.",
-        "notes": "Read in a browser on 2026-12-01; the prices are next to each camp name in the weekly list.",
-        "signup": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that."
       },
       {
         "camp": "penn-state-abington-summer-camps",
@@ -10029,43 +9987,85 @@
         "how": "fetch",
         "look": "The listing page gives camp names and dates. Each camp’s own page holds hours, ages and price.",
         "notes": "The listing page can still return last year’s line-up with no prices; open a dated camp page for the price."
+      },
+      {
+        "camp": "arden-summer-camp",
+        "name": "Arden Drama School",
+        "season": 2027,
+        "checked": "2026-12-22",
+        "url": "https://ardentheatre.org/arden-drama-school",
+        "how": "browser",
+        "look": "The Summer Camp 2027 section of the Arden Drama School page lists each camp’s dates, hours and prices by grade band.",
+        "notes": "Through 2026 the details sat in a PDF brochure; for 2027 they are in the page itself (a plain fetch of the address with a trailing slash returns them)."
+      },
+      {
+        "camp": "lavner-tech-camp-upenn",
+        "name": "Camp Tech Revolution at UPenn (Lavner)",
+        "season": 2027,
+        "checked": "2026-12-22",
+        "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
+        "how": "browser",
+        "look": "The location page lists the 2027 dates, hours, add-on prices and each camp’s weekly price under “Sign Up For Weekly Camps!”.",
+        "notes": "Read in a browser on 2026-12-01; the prices are next to each camp name in the weekly list.",
+        "signup": "Sign-ups for 2027 are open. Enroll by December 31, 2026 for $75 off a second week and $200 off each week after that."
+      },
+      {
+        "camp": "moore-young-artists",
+        "name": "Moore College of Art & Design youth courses",
+        "season": 2027,
+        "checked": "2026-12-22",
+        "url": "https://moore.edu/academics/youth-education/",
+        "how": "fetch",
+        "look": "Dates, the daily schedule and the price per course are in the Program Details text.",
+        "notes": "The camp page lags behind: the youth programs calendar page gives next summer’s dates first. Read both."
+      },
+      {
+        "camp": "philly-rock-gym-camps",
+        "name": "Philadelphia Rock Gym summer camps",
+        "season": 2027,
+        "checked": "2026-12-22",
+        "url": "https://philarockgym.com/youth-camps/",
+        "how": "browser",
+        "look": "The Summer Camps section has a block per camp with ages, prices and hours. Gym addresses are on each location’s own page.",
+        "notes": "Read in a browser on 2026-10-07. The site could not be read by the fetch tool the same day.",
+        "signup": "2027 summer camp registration is open. Save 20% when you register by December 31."
       }
     ],
     "todo": [
       {
         "name": "University City Arts League art day camps",
         "url": "http://www.ucartsleague.org/",
-        "why": "Not read yet: the site could not be opened on 2026-10-07 or 2026-11-09 (the browser got an error page), and a search turned up no other site for it. The site’s address did not resolve on 2026-12-07 either. Still the same on 2026-12-14."
+        "why": "Not read yet: the site could not be opened on 2026-10-07 or 2026-11-09 (the browser got an error page), and a search turned up no other site for it. The site’s address did not resolve on 2026-12-07 either. Still the same on 2026-12-14. The address still did not resolve on 2026-12-22."
       },
       {
         "name": "PlayArts summer camp",
-        "url": "https://www.playartsphilly.com/",
-        "why": "Still no summer camp on 2026-11-01: the site’s Day Camps page lists only 2026–27 school-year day camps at the Maas Building, 1320 N 5th St. Still no summer camp on its home page on 2026-12-07. Still the same on 2026-12-14."
+        "url": "https://www.playartsphilly.com/summer-camp",
+        "why": "Read on 2026-12-22: summer 2027 is posted (nine weeks from June 14, ages 5–10, $450 a week or $410 before April 1), on a camp page of its own. It waits for Josh in the held half of that night’s camp run, because its weeks are only on its registration form at jotform.com."
       },
       {
         "name": "Philadelphia Girls Choir choral camp",
         "url": "https://www.phillygirlschoir.org/choral-camp/",
-        "why": "The camp address still leads to the Philadelphia Youth Choral Ensembles home page (pycemusic.org), with no camp on it (2026-11-01). The camp address returned an error (502) on 2026-12-07. Still the same on 2026-12-14."
+        "why": "The camp address still leads to the Philadelphia Youth Choral Ensembles home page (pycemusic.org), with no camp on it (2026-11-01). The camp address returned an error (502) on 2026-12-07. Still the same on 2026-12-14. On 2026-12-22 the camp address led to a bot check."
       },
       {
         "name": "Girls Rock Philly",
-        "url": "https://www.girlsrockphilly.org/",
-        "why": "Its Summer Camp link still points to a 2022 camp page on 2026-11-01; the home page gives no camp dates. Still no camp dates on its home page on 2026-12-07. Still the same on 2026-12-14."
+        "url": "https://www.girlsrockphilly.org/summercamp",
+        "why": "Its Summer Camp link still points to a 2022 camp page on 2026-11-01; the home page gives no camp dates. Still no camp dates on its home page on 2026-12-07. Still the same on 2026-12-14. On 2026-12-22 its summer camp page said applications are not yet open and gave only 2019 dates."
       },
       {
         "name": "Move It Kidz 4 Fitness",
         "url": "https://moveitkidz4fitness.com/k4f-summer-camp",
-        "why": "Its camp page still returned “page not found” on 2026-11-01. The camp page still returned 404 on 2026-12-07. Still the same on 2026-12-14."
+        "why": "Its camp page still returned “page not found” on 2026-11-01. The camp page still returned 404 on 2026-12-07. Still the same on 2026-12-14. Still 404 on 2026-12-22."
       },
       {
         "name": "Ed Snider Youth Hockey & Education camps",
         "url": "https://sniderhockey.org/hockey/",
-        "why": "Read in a browser on 2026-11-01: the hockey page has a Summer Camps tab, but its dates, ages, cost and rinks are still not in the page text. Still no summer camp dates on the hockey page on 2026-12-07. Still the same on 2026-12-14."
+        "why": "Read in a browser on 2026-11-01: the hockey page has a Summer Camps tab, but its dates, ages, cost and rinks are still not in the page text. Still no summer camp dates on the hockey page on 2026-12-07. Still the same on 2026-12-14. Still no summer camp dates on 2026-12-22."
       },
       {
         "name": "Wissahickon Skating Club hockey camp",
         "url": "https://www.wissskating.com/camps/",
-        "why": "The camps page returned a 404 on 2026-11-01. Still 404 on 2026-12-07. Still the same on 2026-12-14."
+        "why": "The camps page returned a 404 on 2026-11-01. Still 404 on 2026-12-07. Still the same on 2026-12-14. Still 404 on 2026-12-22."
       },
       {
         "name": "CORA Early Years at Huntingdon Mills",
@@ -10087,13 +10087,13 @@
       },
       {
         "name": "Girl Scouts day camp at Shelly Ridge",
-        "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. Read on 2026-12-08: the page says camp 2027 registration opens December 16, 2026, and lists day camp weeks (June 28 to August 20) and hours with no year beside them, while other parts of the page are from an older summer; the 2027 camp guide is a flipbook with no readable text, so it needs a person. Still the same on 2026-12-16: the page says camp registration opens December 16, and the 2027 camp guide is still a flipbook.",
+        "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. Read on 2026-12-08: the page says camp 2027 registration opens December 16, 2026, and lists day camp weeks (June 28 to August 20) and hours with no year beside them, while other parts of the page are from an older summer; the 2027 camp guide is a flipbook with no readable text, so it needs a person. Still the same on 2026-12-16: the page says camp registration opens December 16, and the 2027 camp guide is still a flipbook. On 2026-12-22 the page said 2027 summer camp registration is open, still with no year beside the day camp weeks.",
         "url": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html"
       },
       {
         "name": "Kroctastic Day Camp at the Salvation Army Kroc Center",
         "url": "https://easternusa.salvationarmy.org/philadelphia-kroc/camp",
-        "why": "Found on 2026-12-07 as a day camp at the Kroc Center in North Philadelphia; its camp page returned 404 to a browser that day, so it could not be read. Still the same on 2026-12-14."
+        "why": "Found on 2026-12-07 as a day camp at the Kroc Center in North Philadelphia; its camp page returned 404 to a browser that day, so it could not be read. Still the same on 2026-12-14. Still 404 on 2026-12-22."
       },
       {
         "name": "Penn Charter summer camps",
