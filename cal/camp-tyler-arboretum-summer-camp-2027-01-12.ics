@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-tyler-arboretum-summer-camp-2027-01-12@phillyafters
+ chool.org
+DTSTAMP:20261222T120000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Tyler Arboretum summer camp: Priority registration o
+ pens at 10 am for members and returning campers
+DESCRIPTION:https://tylerarboretum.org/summer-camp/?utm_sour
+ ce=staging.phillyafterschool.org&utm_medium=referral&utm_cam
+ paign=directory&utm_content=calendar\n\nFrom Philly After Sc
+ hool: https://staging.phillyafterschool.org/
+URL:https://tylerarboretum.org/summer-camp/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tyler Arboretum summer camp: Priority registrati
+ on opens at 10 am for members and returning campers
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -4362,7 +4362,7 @@
       "lists": []
     },
     {
-      "url": "https://www.earlylifeacademy.org/school-age-program",
+      "url": "https://www.earlylifeacademy.org/schools-we-serve",
       "how": "fetch",
       "programs": [
         "ela-willard",
@@ -4372,7 +4372,7 @@
       "lists": []
     },
     {
-      "url": "https://www.earlylifeacademy.org/schools-we-serve",
+      "url": "https://www.elayouth.com/enrollment",
       "how": "fetch",
       "programs": [
         "ela-willard",
@@ -9252,9 +9252,9 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 73,
-      "showingNextSummer": 35,
-      "needingABrowser": 39,
+      "camps": 76,
+      "showingNextSummer": 39,
+      "needingABrowser": 40,
       "needingAPerson": 2,
       "notReadYet": 28
     },
@@ -9342,16 +9342,6 @@
         "how": "browser",
         "look": "Price and sliding scale are in the intro. Each of the three camp types has its own block of dates.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The site answered 429 to a plain fetch earlier the same day. The old address /summercamp is gone."
-      },
-      {
-        "camp": "flipout-camp",
-        "name": "FlipOut Productions",
-        "season": 2026,
-        "checked": "2026-12-17",
-        "url": "https://www.flipoutproductions.com/summer-camp",
-        "how": "browser",
-        "look": "The Summer Camp page shows age groups and activities. Weeks and prices are probably inside an embedded registration widget.",
-        "signup": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings."
       },
       {
         "camp": "la-salle-steam-summer-camp",
@@ -9999,6 +9989,28 @@
         "notes": "Through 2026 the details sat in a PDF brochure; for 2027 they are in the page itself (a plain fetch of the address with a trailing slash returns them)."
       },
       {
+        "camp": "flipout-camp",
+        "name": "FlipOut Productions",
+        "season": 2027,
+        "checked": "2026-12-22",
+        "url": "https://www.flipoutproductions.com/summer-camp",
+        "how": "browser",
+        "look": "Ages, activities and the opening day are in the page text. The weeks and prices are in the booking list at the bottom, an embedded care.com frame that takes a few seconds to load.",
+        "notes": "Read the frame’s own text (care.com/connect/flipoutproductions/embed), as it isn’t in the page’s. Opening a week there shows the full price beside the early-bird one.",
+        "signup": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings."
+      },
+      {
+        "camp": "haverford-ymca-day-camp",
+        "name": "Haverford YMCA summer camp",
+        "season": 2027,
+        "checked": "2026-12-22",
+        "url": "https://www.philaymca.org/camps/summer-day-camp/haverford-ymca-summer-camp/",
+        "how": "browser",
+        "look": "Registration dates, addresses, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+        "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text.",
+        "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members."
+      },
+      {
         "camp": "lavner-tech-camp-upenn",
         "name": "Camp Tech Revolution at UPenn (Lavner)",
         "season": 2027,
@@ -10029,6 +10041,28 @@
         "look": "The Summer Camps section has a block per camp with ages, prices and hours. Gym addresses are on each location’s own page.",
         "notes": "Read in a browser on 2026-10-07. The site could not be read by the fetch tool the same day.",
         "signup": "2027 summer camp registration is open. Save 20% when you register by December 31."
+      },
+      {
+        "camp": "playarts-summer-camp",
+        "name": "PlayArts Summer Camp",
+        "season": 2027,
+        "checked": "2026-12-22",
+        "url": "https://www.playartsphilly.com/summer-camp",
+        "how": "fetch",
+        "look": "Prices, aftercare and the cancellation date are in the drop-down sections, which a plain fetch returns. The weeks are on the registration form (jotform.com) linked as “Full-Week Registration”.",
+        "notes": "The weekly themes are pictures. The form’s first screen says “Summer Camp 2027 Registration”; the weeks are on its second screen, in the page’s source without filling anything in.",
+        "signup": "Registration for full weeks in summer 2027 is open. Single days open in June if there is space."
+      },
+      {
+        "camp": "tyler-arboretum-summer-camp",
+        "name": "Tyler Arboretum summer camp",
+        "season": 2027,
+        "checked": "2026-12-22",
+        "url": "https://tylerarboretum.org/summer-camp/",
+        "how": "fetch",
+        "look": "The registration timeline is at the top; dates, hours and care prices are under “Camp Details”, and the price tiers in the table below.",
+        "notes": "The camp dates have no year beside them; the registration timeline above them says 2027. The nonprofit’s full name, John J. Tyler Arboretum, is on the history page.",
+        "signup": "Registration for summer 2027 opens January 12, 2027 at 10 am for family-level members and returning campers, and January 13 at 10 am for everyone."
       }
     ],
     "todo": [
