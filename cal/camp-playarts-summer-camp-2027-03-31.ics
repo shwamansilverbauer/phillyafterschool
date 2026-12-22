@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-playarts-summer-camp-2027-03-31@phillyafterschool.o
+ rg
+DTSTAMP:20261222T120000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:PlayArts Summer Camp: Last day for the $410 early-bi
+ rd week ($450 from April 1)
+DESCRIPTION:https://form.jotform.com/260015052157344?utm_sou
+ rce=phillyafterschool.org&utm_medium=referral&utm_campaign=d
+ irectory&utm_content=calendar\n\nFrom Philly After School: h
+ ttps://phillyafterschool.org/
+URL:https://form.jotform.com/260015052157344
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PlayArts Summer Camp: Last day for the $410 earl
+ y-bird week ($450 from April 1)
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
