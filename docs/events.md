@@ -93,7 +93,8 @@ with `listingPage` off, after the line about premium under Events.
    them over." Counts only, never the events' words (`ev_found_mail()`, on `/edit/emails/`).
 
 **A sheet.** A copy of the site's template (`"eventsSheet"` under `"groups"`, a sheet in the contact@ Google account),
-shared "Anyone with the link: Viewer". The site reads it itself through the Google Sheets API, at once when it's pasted
+shared "Anyone with the link: Viewer". The template has the header row and one example row. A manager writes over the
+example, and one left in is never taken: its made-up link isn't on their site. The site reads it itself through the Google Sheets API, at once when it's pasted
 in, again once a day by the hourly job, and when its manager asks ("Check my sheet now", up to ten a day)
 (`ev_sheet_read()`). The first row names the columns, as the template does: Event name, Date, Start time, End time, Kind,
 Place, Street address (or "Online"), Ages, Cost, Sign-up needed, Link, About. Up to 30 rows are read. A row is taken
