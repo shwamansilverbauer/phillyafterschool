@@ -3347,7 +3347,8 @@ function queue_ctx(): array {
   $names = array(); foreach (listings() as $k => $l) $names[$k] = isset($l['n']) ? (string) $l['n'] : (string) $k;
   return array('root' => dirname((string) $_SERVER['DOCUMENT_ROOT']), 'db' => db(), 'names' => $names,
     'city' => isset($CFG['citySchools']) && is_array($CFG['citySchools']) ? $CFG['citySchools'] : array(),
-    'secret' => secret(), 'gh' => 'offsite_gh', 'ops' => ops_repo(), 'site' => (string) $CFG['siteUrl'], 'fresh' => review_fresh_mode(), 'mail' => people_mail(), 'events' => events_on());
+    'secret' => secret(), 'gh' => 'offsite_gh', 'ops' => ops_repo(), 'site' => (string) $CFG['siteUrl'], 'fresh' => review_fresh_mode(), 'mail' => people_mail(), 'events' => events_on(),
+    'import' => events_import_on(), 'importFor' => 'events_import_for');   // events pages to read (step B2): only for a listing that can bring events in
 }
 // The hourly work: read the runs' answers, see which worked items have gone live, answer their senders, then write the
 // queue if it changed. At most once in 50 minutes, whoever asks (the tests can ask for it now).
@@ -3361,12 +3362,13 @@ function queue_run(bool $force = false): array {
   $read = queue_outcomes($ctx);   // first, so what a run settled leaves the queue in this same write
   $decided = content_decisions($ctx);   // the runs' word on managers' words, offers, pins and photos (Phase 6)
   $readings = readback_files($ctx);     // managers' updates read into their listings' fields (step M1)
+  $pages = events_files($ctx);          // events the run found on managers' events pages (step B2)
   $back = readback_sweep();             // readings to email, and the ones nobody confirmed in time
   $merged = queue_merges();
   $events = events_run();               // events whose words passed, and changes, on their way to main (step B1)
   $told = queue_tell();
   $w = queue_write($ctx);
-  return $w + array('outcomes' => $read, 'decisions' => $decided, 'readings' => $readings, 'readback' => $back, 'merged' => $merged, 'events' => $events, 'told' => $told);
+  return $w + array('outcomes' => $read, 'decisions' => $decided, 'readings' => $readings, 'pages' => $pages, 'readback' => $back, 'merged' => $merged, 'events' => $events, 'told' => $told);
 }
 // New or changed files in outcomes/, each read once (a file whose contents change is read again; an item already
 // answered is never answered twice).
@@ -4152,12 +4154,24 @@ function events_out(string $key): ?array {
     if ($past && $e['date'] < (new DateTime($today . ' -60 days'))->format('Y-m-d')) continue;
     if ($x['state'] === 'off' && (int) $x['changed'] < $now - 14 * 86400) continue;
     list($look, $say) = event_state_words($x, $now);
-    $list[] = array('id' => $x['id'], 'entry' => $e, 'when' => ev_when($e), 'where' => ev_where($e), 'price' => ev_price($e), 'kind' => ev_kind($e), 'look' => $past ? 'past' : $look, 'state' => $past ? 'Over' : $say,
+    $one = array('id' => $x['id'], 'entry' => $e, 'when' => ev_when($e), 'where' => ev_where($e), 'price' => ev_price($e), 'kind' => ev_kind($e), 'look' => $past ? 'past' : $look, 'state' => $past ? 'Over' : $say,
       'on' => (bool) event_built((string) $x['id']), 'edit' => !$past && $e['status'] === 'live' && $x['state'] !== 'off', 'cancel' => !$past && $e['status'] === 'live' && $x['state'] !== 'off');
+    if (!$past && $one['edit'] && events_import_on() && isset($x['ask']) && $x['ask'] !== '') { $a = ev_ask_out($x, $e['from']); if ($a) $one['ask'] = $a; }   // a question from its page or sheet (step B2)
+    $list[] = $one;
   }
   usort($list, function ($a, $b) { $rank = function ($x) { return $x['look'] === 'past' ? 2 : ($x['look'] === 'declined' ? 1 : 0); }; $pa = $rank($a); $pb = $rank($b); return $pa - $pb ?: ($pa === 2 ? strcmp($b['entry']['date'], $a['entry']['date']) : strcmp($a['entry']['date'] . $a['entry']['start'], $b['entry']['date'] . $b['entry']['start'])); });
+  // Bringing events in (step B2), while it is on: whether this listing can (paid premium), its page and sheet, and what
+  // was found on them waiting for its manager (skipped ones last).
+  $import = array();
+  if (events_import_on()) {
+    $import = array('import' => events_import_for($key), 'sheet' => events_sheet_on() ? events_sheet_template() : '', 'sources' => array(), 'found' => array());
+    foreach (q('SELECT * FROM event_sources WHERE listing = ?', array($key))->fetchAll() as $s) $import['sources'][$s['kind']] = ev_source_out($s);
+    foreach (q("SELECT * FROM events WHERE listing = ? AND state = 'found' ORDER BY created LIMIT 60", array($key))->fetchAll() as $x) { $f = ev_found_out($x); if (!ev_past($f['entry'], $today)) $import['found'][] = $f; }
+    usort($import['found'], function ($a, $b) { return (int) ($a['look'] === 'skipped') - (int) ($b['look'] === 'skipped') ?: strcmp($a['entry']['date'] . $a['entry']['start'], $b['entry']['date'] . $b['entry']['start']); });
+    $import['sources'] = (object) $import['sources'];
+  }
   return array('limit' => events_limit($key), 'used' => events_used($key), 'free' => $r['free'], 'max' => $r['max'], 'more' => events_limit($key) >= $r['max'], 'today' => $today, 'until' => (new DateTime($today . ' +' . $r['daysAhead'] . ' days'))->format('Y-m-d'),
-    'at' => $l[$key]['ev']['at'], 'topics' => $l[$key]['ev']['ty'], 'kinds' => array_map(null, array_keys(EVENT_KINDS), array_values(EVENT_KINDS)), 'types' => isset($CFG['eventTypes']) ? $CFG['eventTypes'] : array(), 'test' => !empty($l[$key]['h']), 'list' => $list);
+    'at' => $l[$key]['ev']['at'], 'topics' => $l[$key]['ev']['ty'], 'kinds' => array_map(null, array_keys(EVENT_KINDS), array_values(EVENT_KINDS)), 'types' => isset($CFG['eventTypes']) ? $CFG['eventTypes'] : array(), 'test' => !empty($l[$key]['h']), 'list' => $list) + $import;
 }
 // Where a street address is, from the U.S. Census Bureau's free lookup (as scripts/geocode.mjs asks it), in
 // Philadelphia unless the address names its own town: array(latitude, longitude), or null when it can't be placed or
@@ -4403,11 +4417,14 @@ function event_clean(array $r, array $out): bool {
 function events_changed(): array {
   global $CFG; $out = array();
   foreach (isset($CFG['events']) && is_array($CFG['events']) ? $CFG['events'] : array() as $id => $b) {
-    $r = row("SELECT entry, state, hold FROM events WHERE id = ? AND live != ''", array((string) $id)); if (!$r || $r['state'] === 'off' || in_array($r['hold'], array('pr-closed', 'taken-down'), true)) continue;
+    $r = row("SELECT entry, state, hold, ask FROM events WHERE id = ? AND live != ''", array((string) $id)); if (!$r || $r['state'] === 'off' || in_array($r['hold'], array('pr-closed', 'taken-down'), true)) continue;
     $e = ev_open($r['entry']); if (!$e) continue;
     $e = ev_entry($e);
-    if (hash_equals((string) $b['f'], ev_facts_sum($e))) continue;
-    $out[$id] = array('x' => $e['status'] === 'cancelled') + array('d' => $e['date'], 'when' => ev_when($e), 'where' => ev_where($e), 'price' => ev_price($e));
+    // Its page or sheet says something else, or no longer has it, and its manager hasn't answered in EVENT_ASK_DAYS
+    // (step B2): its page says its details may have changed.
+    $a = isset($r['ask']) && events_import_on() ? ev_open($r['ask']) : null; $maybe = $a && isset($a['t']) && (int) $a['t'] < now() - EVENT_ASK_DAYS * 86400 && $e['status'] === 'live';
+    if (hash_equals((string) $b['f'], ev_facts_sum($e))) { if ($maybe) $out[$id] = array('m' => true); continue; }
+    $out[$id] = array('x' => $e['status'] === 'cancelled') + array('d' => $e['date'], 'when' => ev_when($e), 'where' => ev_where($e), 'price' => ev_price($e)) + ($maybe ? array('m' => true) : array());
   }
   return $out;
 }
@@ -4428,7 +4445,432 @@ function events_run(): array {
   if ($waiting && content_mode() === 'on') foreach ($waiting as $r) event_pass($r);
   $keys = array(); foreach (q("SELECT * FROM events WHERE state IN ('sent', 'held', 'ready', 'live') AND good != ''")->fetchAll() as $r) if (ev_wants_pull($r)) $keys[$r['listing']] = 1;
   foreach (array_slice(array_keys($keys), 0, 8) as $k) if (events_publish((string) $k)) $res['pulls']++;
+  $res['sheets'] = events_sheets_run();   // events sheets due their daily read (step B2)
   return $res;
+}
+
+// ---------- bringing events in from a page or a sheet (step B2; docs/events.md, "Bringing events in") ----------
+// A paid premium listing's manager gives the site its events page or a Google Sheet made from the template
+// ("eventsSheet"): one of each, kept in event_sources. A page on the listing's own website is read by the queue run
+// (an "events-page" item, w<source>-<n>), which writes what it found to events/<run>.json in the ops repository; a page
+// on another site waits for the owner's one-time yes first. A sheet is read by the site itself, through the Sheets API,
+// once a day. Either way what is found is stored as events in the state "found", never public, and waits under Events
+// for its manager, who approves it all in one tap, or edits or skips any first (event_approve, event_skip). Approved,
+// an event goes down step B1's path. When the source later says something else about an approved event, or no longer
+// has it, its manager is asked (the "ask" column; event_answer); nothing is overwritten. A field that fails the site's
+// checks drops that event, and the tab says why. Everything read is data: plain text, the limits, the text rules.
+function events_import_on(): bool { global $CFG; if (isset($GLOBALS['PAS_IMPORT'])) return (bool) $GLOBALS['PAS_IMPORT']; return events_on() && !empty($CFG['eventsImport']); }   // the tests can turn it off for one request
+const EVENT_PAGE_DAYS = 7;        // an events page is read again once a week, and on "Check my page now" (once a day)
+const EVENT_SHEET_HOURS = 24;     // a sheet once a day by the hourly job
+const EVENT_SHEET_CHECKS = 10;    // "Check my sheet now", a day an account
+const EVENT_FOUND_A_READ = 12;    // events taken from one page or sheet at most
+const EVENT_ASK_DAYS = 3;         // a question nobody answered in this long: the event's page says its details may have changed
+const EVENT_PAGES_A_RUN = 5;      // pages in the queue at once
+const EVENT_SHEET_COLS = array('Event name', 'Date', 'Start time', 'End time', 'Kind', 'Place', 'Street address', 'Ages', 'Cost', 'Sign-up needed', 'Link', 'About');
+// Why the read left an event out, for its manager (the run's words, and the site's own).
+const EVENT_LEFT = array('adults' => 'It’s for adults', 'past' => 'It’s over', 'no-date' => 'No date and time we could be sure of', 'not-event' => 'A class, a camp or a sign-up date: those go in your listing’s own fields', 'repeat' => 'It’s on the page twice',
+  'long' => 'A part of it is too long for the bulletin', 'soon' => 'It starts in less than a day', 'far' => 'It’s more than 120 days away', 'kind' => 'We couldn’t tell what kind of event it is', 'words' => 'Something in its words can’t go on the bulletin (a link, contact details, or words to an AI)', 'unread' => 'We couldn’t read it', 'many' => 'Past the 12 we take from one read');
+// What a found event still needs before it can be approved as it is.
+const EVENT_NEEDS = array('where' => 'where it is', 'ages' => 'who it’s for', 'cost' => 'whether it’s free');
+// The Sheets API key, kept next to the public folder: an API key limited to the Sheets API, which reads only sheets
+// shared by link.
+function ev_sheets_key(): string {
+  $raw = @file_get_contents(dirname((string) $_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-sheets.key');
+  $s = $raw === false ? '' : trim((string) $raw);
+  return preg_match('/^[A-Za-z0-9_-]{20,80}$/', $s) ? $s : '';
+}
+function events_sheet_template(): string { global $CFG; if (isset($GLOBALS['PAS_SHEET'])) return (string) $GLOBALS['PAS_SHEET']; return isset($CFG['eventsSheet']) && is_string($CFG['eventsSheet']) ? $CFG['eventsSheet'] : ''; }   // the tests can give a template for one request
+function events_sheet_on(): bool { return events_sheet_template() !== '' && ev_sheets_key() !== ''; }
+// May this listing bring events in? Paid premium: the listing can have the ten.
+function events_import_for(string $key): bool { return events_import_on() && events_limit($key) >= (int) events_rules()['max']; }
+// How a found event is matched to one already approved: its day and its name, in lower case with only letters and numbers.
+function ev_match_key(array $e): string { return (string) $e['date'] . '|' . (string) preg_replace('/[^a-z0-9]+/', '', strtolower((string) preg_replace('/[’\']/u', '', (string) $e['title']))); }
+// The facts a source can change on an approved event (its day and name are how it's matched).
+const EVENT_ASKED = array('start', 'end', 'place', 'cost', 'price');
+function ev_asked_sum(array $e): string { $e = ev_entry($e); $p = $e['place']; unset($p['ll']); return substr(hash('sha256', ev_json(array($e['start'], $e['end'], $p, $e['cost'], $e['price']))), 0, 16); }
+// A page's text, for a sheet's link: array(state, text). state as lf_link_opens() gives it: ok, gone, closed, or ''
+// (can't tell: the run confirms it when it rates the event). Under the tests' server, a file under links/ in the
+// stand-in GitHub.
+function event_link_page(string $url): array {
+  $p = parse_url($url);
+  if (!is_array($p) || (isset($p['scheme']) ? $p['scheme'] : '') !== 'https' || !isset($p['host']) || isset($p['port']) || isset($p['user']) || isset($p['pass'])) return array('gone', '');
+  if (!function_exists('curl_init')) return array('', '');
+  $test = PHP_SAPI === 'cli-server' && getenv('PAS_TEST_GITHUB');   // the local test server only
+  $get = $test ? rtrim((string) getenv('PAS_TEST_GITHUB'), '/') . '/repos/links/links/contents/links/' . strtolower((string) $p['host']) . (isset($p['path']) ? (string) $p['path'] : '/') : $url;
+  $c = curl_init($get);
+  curl_setopt_array($c, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 5, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 5,
+    CURLOPT_RANGE => '0-262143', CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; PhillyAfterSchool event link check)', CURLOPT_HTTPHEADER => array('Accept: text/html,*/*')));
+  $body = curl_exec($c);
+  $code = (int) curl_getinfo($c, CURLINFO_RESPONSE_CODE);
+  $final = $test ? $url : (string) curl_getinfo($c, CURLINFO_EFFECTIVE_URL);
+  curl_close($c);
+  if ($code === 404 || $code === 410) return array('gone', '');
+  if ($code === 401) return array('closed', '');
+  if ($code < 200 || $code >= 300 || !is_string($body)) return array('', '');
+  if (preg_match('~/(log-?in|sign-?in|signin|users/sign_in|auth)(/|\.|$)~i', (string) parse_url($final, PHP_URL_PATH))) return array('closed', '');
+  if ($test) { $j = json_decode($body, true); $body = is_array($j) && isset($j['content']) ? (string) base64_decode(str_replace("\n", '', (string) $j['content'])) : ''; }
+  $text = html_entity_decode(strip_tags((string) preg_replace('~<[^>]*>~', '$0 ', (string) preg_replace('~<(script|style)\b.*?</\1>~is', ' ', $body))), ENT_QUOTES | ENT_HTML5, 'UTF-8');   // (a space after every tag: "Studio</h1><p>January 7" is two words)
+  return array('ok', (string) preg_replace('/\s+/u', ' ', $text));
+}
+// Does a page's text show this day? "March 14", "Mar 14", "14 March", "3/14" or "2027-03-14".
+function ev_page_has_date(string $text, string $iso): bool {
+  $t = strtotime($iso . 'T12:00:00Z'); if (!$t) return false;
+  $s = strtolower(str_replace(array('.', ','), ' ', $text));
+  $m = strtolower(gmdate('F', $t)); $mm = substr($m, 0, 3); $d = gmdate('j', $t);
+  foreach (array('/\b' . $m . '\s+0?' . $d . '(st|nd|rd|th)?\b/', '/\b' . $mm . '\s+0?' . $d . '(st|nd|rd|th)?\b/', '/\b0?' . $d . '(st|nd|rd|th)?\s+(of\s+)?(' . $m . '|' . $mm . ')\b/', '~\b0?' . gmdate('n', $t) . '/0?' . $d . '\b~') as $re) if (preg_match($re, $s)) return true;
+  return strpos($text, $iso) !== false;
+}
+// A sheet's cells through the Sheets API: array(code, rows). Under the tests' server, a file under sheets/ in the
+// stand-in GitHub holds what the API would answer.
+function ev_sheet_fetch(string $id, string $key): array {
+  if (!function_exists('curl_init')) return array(0, null);
+  $test = PHP_SAPI === 'cli-server' && getenv('PAS_TEST_GITHUB');
+  $url = $test ? rtrim((string) getenv('PAS_TEST_GITHUB'), '/') . '/repos/links/links/contents/sheets/' . $id
+    : 'https://sheets.googleapis.com/v4/spreadsheets/' . rawurlencode($id) . '/values/A1%3AL40?majorDimension=ROWS&key=' . rawurlencode($key);
+  $c = curl_init($url);
+  curl_setopt_array($c, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_USERAGENT => 'PhillyAfterSchool events sheet'));
+  $raw = curl_exec($c); $code = (int) curl_getinfo($c, CURLINFO_RESPONSE_CODE); curl_close($c);
+  $j = is_string($raw) ? json_decode($raw, true) : null;
+  if ($test && $code === 200 && is_array($j) && isset($j['content'])) $j = json_decode((string) base64_decode(str_replace("\n", '', (string) $j['content'])), true);
+  if ($test && $code === 200 && is_array($j) && isset($j['code'])) $code = (int) $j['code'];   // a stand-in sheet that isn't shared
+  return array($code, $code === 200 && is_array($j) ? (isset($j['values']) && is_array($j['values']) ? $j['values'] : array()) : null);
+}
+// The sheet's id, from a link to it.
+function ev_sheet_id(string $url): string { return preg_match('~^https://docs\.google\.com/spreadsheets/d/([A-Za-z0-9_-]{20,80})(?:[/?#]|$)~', $url, $m) ? $m[1] : ''; }
+// One event from a page (what the run found) or a sheet's row (as the cells say), as the entry the data would carry:
+// array('entry' => …, 'need' => what it still needs before it can be approved as it is, 'held' => codes a person looks at
+// first), or array('why' => a code in EVENT_LEFT) when it can't be taken. $x: title, kind, date, start, end, place,
+// address, online, onSignup, ages, price, signup, link, note, each as found.
+function ev_found_entry(array $x, string $key, array $src): array {
+  global $CFG;
+  $l = listings(); $L = isset($l[$key]) ? $l[$key] : array(); $r = events_rules(); $today = today_ny();
+  $txt = function ($k, $max) use ($x) {
+    $v = isset($x[$k]) && is_scalar($x[$k]) ? trim((string) preg_replace('/\s+/u', ' ', strip_tags((string) $x[$k]))) : '';
+    return mb_strlen($v, 'UTF-8') > $max ? null : $v;
+  };
+  foreach (array('title' => 70, 'place' => 80, 'address' => 120, 'ages' => 60, 'price' => 60, 'note' => 280, 'link' => 500) as $k => $max) if ($txt($k, $max) === null) return array('why' => 'long');
+  $title = $txt('title', 70);
+  if (mb_strlen($title, 'UTF-8') < 4) return array('why' => 'unread');
+  $kind = isset($x['kind']) && is_string($x['kind']) ? $x['kind'] : '';
+  if (!isset(EVENT_KINDS[$kind])) return array('why' => 'kind');
+  $date = isset($x['date']) && is_string($x['date']) ? $x['date'] : ''; $start = isset($x['start']) && is_string($x['start']) ? $x['start'] : ''; $end = isset($x['end']) && is_string($x['end']) ? $x['end'] : '';
+  if (!rb_iso($date) || !preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $start)) return array('why' => 'no-date');
+  if ($end !== '' && (!preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $end) || $end <= $start)) $end = '';
+  if ($date < $today) return array('why' => 'past');
+  if ((new DateTime($date . ' ' . $start, new DateTimeZone('America/New_York')))->getTimestamp() < now() + 86400) return array('why' => 'soon');
+  if ($date > (new DateTime($today . ' +' . $r['daysAhead'] . ' days'))->format('Y-m-d')) return array('why' => 'far');
+  $need = array();
+  // where: online, the address sent on sign-up, or a name and a street address (the listing's own, or looked up)
+  $place = array(); $pn = $txt('place', 80); $ad = $txt('address', 120);
+  if (!empty($x['online']) || strcasecmp($ad, 'online') === 0) $place = array('online' => true);
+  elseif (!empty($x['onSignup'])) $place = array('onSignup' => true);
+  else {
+    if ($pn !== '') $place['name'] = $pn;
+    if ($ad !== '' && preg_match('/^\d+[A-Za-z]?(\s?[–-]\s?\d+)?\s+\S/u', $ad)) {
+      $place['address'] = $ad;
+      foreach (isset($L['ev']['at']) && is_array($L['ev']['at']) ? $L['ev']['at'] : array() as $a) if (strcasecmp((string) $a[0], $ad) === 0 && isset($a[2])) $place['ll'] = array((float) $a[1], (float) $a[2]);
+      if (!isset($place['ll']) && (int) ($GLOBALS['EV_GEOCODED'] ?? 0) < EVENT_FOUND_A_READ) { $GLOBALS['EV_GEOCODED'] = (int) ($GLOBALS['EV_GEOCODED'] ?? 0) + 1; $ll = event_geocode($ad); if ($ll) $place['ll'] = $ll; }
+    }
+    if (!$place) $need[] = 'where';
+  }
+  $ages = $txt('ages', 60); if ($ages === '') $need[] = 'ages';
+  $price = $txt('price', 60); $cost = '';
+  if ($price !== '' && preg_match('/^\s*(free|\$?0(\.00)?)\b/i', $price)) { $cost = 'free'; $price = ''; }
+  elseif ($price !== '') $cost = 'paid';
+  else $need[] = 'cost';
+  $signup = isset($x['signup']) && $x['signup'] === 'required' ? 'required' : 'none';
+  // its link: on the listing's own website, a sign-up service the site knows, or the source's own site; otherwise the
+  // page it was found on
+  $link = $txt('link', 500); $host = $link !== '' && preg_match('~^https://[^\s<>"\']+$~i', $link) ? rb_host($link) : '';
+  $ok = $host !== '' && isset($L['d']) && (string) $L['d'] !== '' && base_domain($host) === (string) $L['d'];
+  foreach (isset($CFG['signupHosts']) && is_array($CFG['signupHosts']) ? $CFG['signupHosts'] : array() as $h) if ($host === $h || substr($host, -strlen($h) - 1) === '.' . $h) $ok = true;
+  if (!$ok) {   // the page it was found on, when the gate would take that; otherwise no link (the program's own word)
+    $sh = rb_host((string) $src['url']); $link = '';
+    if ($src['kind'] === 'page' && $sh !== '' && isset($L['d']) && base_domain($sh) === (string) $L['d']) $link = (string) $src['url'];
+    foreach (isset($CFG['signupHosts']) && is_array($CFG['signupHosts']) ? $CFG['signupHosts'] : array() as $h) if ($src['kind'] === 'page' && ($sh === $h || substr($sh, -strlen($h) - 1) === '.' . $h)) $link = (string) $src['url'];
+  }
+  $topics = array(); foreach (isset($L['ev']['ty']) && is_array($L['ev']['ty']) ? $L['ev']['ty'] : array() as $t) if (is_string($t)) { $topics[] = $t; break; }
+  if (!$topics && isset($CFG['eventTypes'][0][0])) $topics[] = (string) $CFG['eventTypes'][0][0];
+  $entry = ev_entry(array('id' => '', 'slug' => '', 'host' => $key, 'title' => $title, 'kind' => $kind, 'topics' => $topics, 'date' => $date, 'start' => $start, 'end' => $end, 'place' => $place,
+    'ages' => $ages, 'cost' => $cost, 'price' => $price, 'signup' => $signup, 'link' => $link, 'note' => $txt('note', 280), 'from' => $src['kind'] === 'sheet' ? 'sheet' : 'page', 'status' => 'live', 'rev' => 1));
+  list($bad, $held) = event_text_check($entry, listing_names(), mod_cfg(), mod_private());
+  if ($bad) return array('why' => 'words');
+  return array('entry' => $entry, 'need' => $need, 'held' => $held);
+}
+// What a read found, put with what the listing already has: a new one waits for its manager (found); one it had found
+// before is brought up to date, and one its manager skipped stays skipped; one already approved whose facts are
+// different now gets a question, and one approved that the source no longer has gets "Is this still on?". What was
+// found and is gone from the source before anyone approved it goes. $items: each array('entry', 'need', 'held', 'say',
+// 'rule', 'quote', 'check'). $sure: the source was read through, so what isn't in it is gone. Gives the counts.
+function ev_found_merge(array $src, array $items, bool $sure): array {
+  $key = (string) $src['listing']; $now = now(); $res = array('found' => count($items), 'new' => 0, 'asked' => 0);
+  $rows = q("SELECT * FROM events WHERE listing = ? AND src = ?", array($key, (int) $src['id']))->fetchAll();
+  $by = array(); foreach ($rows as $r) { $e = ev_open($r['entry']); $f = ev_open($r['found']) ?: array(); $k = isset($f['k']) ? (string) $f['k'] : ($e ? ev_match_key(ev_entry($e)) : ''); if ($k !== '' && !isset($by[$k])) $by[$k] = $r; }
+  $seen = array();
+  foreach ($items as $it) {
+    $e = $it['entry']; $k = ev_match_key($e);
+    if (isset($seen[$k])) continue;
+    $seen[$k] = 1;
+    $f = array('k' => $k, 'say' => $it['say'], 'rule' => $it['rule'], 'held' => $it['held'], 'need' => $it['need'], 'quote' => $it['quote'], 'check' => $it['check'] ? 1 : 0);
+    $r = isset($by[$k]) ? $by[$k] : null;
+    if (!$r) {   // new: waits for its manager
+      $e['id'] = 'b' . bin2hex(random_bytes(5));
+      q("INSERT INTO events (id, listing, claim_id, entry, state, src, found, created, changed) VALUES (?, ?, ?, ?, 'found', ?, ?, ?, ?)", array($e['id'], $key, (int) $src['claim_id'], ev_json($e), (int) $src['id'], ev_json($f), $now, $now));
+      $res['new']++; continue;
+    }
+    $old = ev_open($r['found']) ?: array();
+    if ($r['state'] === 'found') {   // found before: the read's newest word, still waiting (or still skipped)
+      $e['id'] = (string) $r['id']; $f['skip'] = !empty($old['skip']) ? 1 : 0;
+      q('UPDATE events SET entry = ?, found = ? WHERE id = ?', array(ev_json($e), ev_json($f), $r['id']));
+      continue;
+    }
+    if ($r['state'] === 'off') continue;
+    $was = ev_entry(ev_open($r['entry']) ?: array());
+    if ($was['status'] !== 'live' || ev_past($was, today_ny())) continue;
+    $f['keep'] = isset($old['keep']) ? (string) $old['keep'] : '';
+    $ask = ev_open($r['ask']) ?: array();
+    $differs = ev_asked_sum($e) !== ev_asked_sum($was);
+    if ($differs && $f['keep'] !== ev_asked_sum($e)) {
+      $f2 = array(); foreach (EVENT_ASKED as $x) if (ev_json(ev_part($e, array($x))) !== ev_json(ev_part($was, array($x)))) $f2[] = $x;
+      $same = isset($ask['k']) && $ask['k'] === 'change' && ev_json($ask['e'] ?? null) === ev_json(ev_part($e, EVENT_ASKED));   // asked already: the clock keeps running from then
+      $new = array('k' => 'change', 'e' => ev_part($e, EVENT_ASKED), 'f' => $f2, 't' => $same ? (int) $ask['t'] : $now);
+      if ($new['t'] === $now) $res['asked']++;
+      q('UPDATE events SET ask = ?, found = ? WHERE id = ?', array(ev_json($new), ev_json($f), $r['id']));
+    } else q("UPDATE events SET ask = '', found = ? WHERE id = ?", array(ev_json($f), $r['id']));
+  }
+  if ($sure) foreach ($rows as $r) {
+    $e = ev_open($r['entry']); if (!$e) continue;
+    $e = ev_entry($e); $f = ev_open($r['found']) ?: array(); $k = isset($f['k']) ? (string) $f['k'] : ev_match_key($e);
+    if (isset($seen[$k])) continue;   // (brought up to date above)
+    if ($r['state'] === 'found') { if (empty($f['skip'])) q("DELETE FROM events WHERE id = ? AND state = 'found'", array($r['id'])); continue; }   // gone from the source before anyone approved it
+    if ($r['state'] === 'off' || $e['status'] !== 'live' || ev_past($e, today_ny()) || !empty($f['on'])) continue;
+    $ask = ev_open($r['ask']) ?: array();
+    if (isset($ask['k']) && $ask['k'] === 'gone') continue;
+    q('UPDATE events SET ask = ? WHERE id = ?', array(ev_json(array('k' => 'gone', 't' => $now)), $r['id']));
+    $res['asked']++;
+  }
+  return $res;
+}
+// The email to the manager who gave the source, once a read has something new for them: how many events were found,
+// and how many questions there are. Counts only.
+function ev_found_mail(array $src, int $found, int $asked): bool {
+  global $CFG;
+  if ($found + $asked < 1) return false;
+  $u = row('SELECT u.email, u.first FROM claims c JOIN users u ON u.id = c.user_id WHERE c.id = ? AND c.status = \'ok\'', array((int) $src['claim_id']));
+  if (!$u) return false;
+  $l = listings(); $key = (string) $src['listing'];
+  $v = array('name' => isset($l[$key]) ? (string) $l[$key]['n'] : $key, 'site' => $CFG['siteName'], 'n' => $found, 'm' => $asked, 'where' => $src['kind'] === 'sheet' ? 'your events sheet' : 'your events page');
+  /*EMAIL Events found on a page or a sheet (to the program manager who gave the site its events page or sheet)*/
+  $subject = $found ? ($found === 1 ? t(__T("We found an event for {name}. Look it over."), $v) : t(__T("We found {n} events for {name}. Look them over."), $v)) : t(__T("Some of your events look different on {where}"), $v);
+  $head = $found ? t(__T("Events to look over"), $v) : t(__T("A question about your events"), $v);
+  $lines = array();
+  if ($found) $lines[] = $found === 1 ? t(__T("We read {where} for {name} and found a new event. It isn’t on {site} until you approve it."), $v) : t(__T("We read {where} for {name} and found {n} new events. They aren’t on {site} until you approve them."), $v);
+  if ($asked) $lines[] = $asked === 1 ? t(__T("One of your events looks different there now, or isn’t there any more. It has a question beside it, and nothing changes until you answer."), $v) : t(__T("{m} of your events look different there now, or aren’t there any more. Each has a question beside it, and nothing changes until you answer."), $v);
+  $lines[] = t(__T("Look them over under Events in your listing’s tools: approve them all in one tap, or change or skip any first."), $v);
+  $button = t(__T("Look them over"), $v); $url = $CFG['siteUrl'] . '/managers/?l=' . rawurlencode($key) . '#events';
+  $text = $head . "\n\n" . implode("\n\n", $lines) . "\n\n" . $button . ': ' . $url;
+  if (!send_mail((string) $u['email'], $subject, $text, email_html($head, paras($lines), $button, $url, ''), '', '', __EMAIL_ID__)) return false;
+  bump('events_found_mail');
+  return true;
+}
+// One page's read, from the run's events file: kept once, for the version of the source it was asked for.
+function ev_page_take($x): bool {
+  $id = is_array($x) && isset($x['item']) && is_string($x['item']) ? $x['item'] : '';
+  if (!preg_match('/^w(\d{1,9})-(\d{1,6})$/', $id, $m)) return false;
+  $src = row("SELECT s.* FROM event_sources s JOIN claims c ON c.id = s.claim_id WHERE s.id = ? AND s.n = ? AND s.kind = 'page' AND s.ok = 1 AND c.status = 'ok'", array((int) $m[1], (int) $m[2]));
+  if (!$src || (isset($x['listing']) && $x['listing'] !== $src['listing'])) return false;
+  $state = isset($x['state']) && in_array($x['state'], array('read', 'closed', 'gone'), true) ? $x['state'] : 'read';
+  $said = array('state' => $state, 't' => now());
+  $GLOBALS['EV_GEOCODED'] = 0;
+  if ($state === 'read' && events_import_for((string) $src['listing'])) {
+    $items = array(); $drop = array(); $n = 0;
+    foreach (isset($x['events']) && is_array($x['events']) ? $x['events'] : array() as $f) {
+      if (!is_array($f)) continue;
+      if ($n++ >= EVENT_FOUND_A_READ) { $drop[] = array('t' => '', 'why' => 'many'); continue; }
+      $one = ev_found_entry(array('title' => $f['title'] ?? '', 'kind' => $f['kind'] ?? '', 'date' => $f['date'] ?? '', 'start' => $f['start'] ?? '', 'end' => $f['end'] ?? '', 'place' => $f['place'] ?? '', 'address' => $f['address'] ?? '',
+        'online' => !empty($f['online']), 'onSignup' => !empty($f['onSignup']), 'ages' => $f['ages'] ?? '', 'price' => $f['price'] ?? '', 'signup' => ($f['signup'] ?? '') === 'required' ? 'required' : 'none', 'link' => $f['link'] ?? '', 'note' => $f['note'] ?? ''), (string) $src['listing'], $src);
+      $title = isset($f['title']) && is_string($f['title']) ? mb_substr(trim(strip_tags($f['title'])), 0, 70) : '';
+      if (isset($one['why'])) { $drop[] = array('t' => $title, 'why' => $one['why']); continue; }
+      $say = isset($f['decision']) && in_array($f['decision'], array('ok', 'hold'), true) ? $f['decision'] : 'hold';
+      $rule = $say === 'hold' && isset($f['rule']) && is_string($f['rule']) && in_array($f['rule'], array('not-family', 'not-event', 'not-on-page', 'private-place', 'claim', 'licensing', 'child-named', 'other-program', 'unsuitable', 'instructions', 'other'), true) ? $f['rule'] : ($say === 'hold' ? 'other' : '');
+      $items[] = $one + array('say' => $say, 'rule' => $rule, 'quote' => isset($f['quote']) && is_string($f['quote']) ? mb_substr(trim(strip_tags($f['quote'])), 0, 300) : '', 'check' => false);
+    }
+    $left = array();
+    foreach (isset($x['left']) && is_array($x['left']) ? array_slice($x['left'], 0, 30) : array() as $f) if (is_array($f) && isset($f['why']) && in_array($f['why'], array('adults', 'past', 'no-date', 'not-event', 'repeat'), true)) $left[] = array('t' => isset($f['title']) && is_string($f['title']) ? mb_substr(trim(strip_tags($f['title'])), 0, 70) : '', 'why' => $f['why']);
+    $res = ev_found_merge($src, $items, $items || $left);
+    $said += array('found' => count($items), 'new' => $res['new'], 'left' => array_slice(array_merge($drop, $left), 0, 30));
+    $mailed = ev_found_mail($src, $res['new'], $res['asked']);
+    if ($mailed) q('UPDATE event_sources SET mailed = ? WHERE id = ?', array(now(), (int) $src['id']));
+  }
+  q('UPDATE event_sources SET read = ?, n = n + 1, said = ? WHERE id = ?', array(now(), ev_json($said), (int) $src['id']));
+  return true;
+}
+// The run's events files, events/<run>.json in the ops repository, each read once (like readings/). Only each item's
+// id, listing, state, events and what was left out are read; anything else in the file is ignored.
+function events_files(array $ctx): array {
+  $res = array('files' => 0, 'pages' => 0, 'skipped' => 0);
+  if (!events_import_on()) return $res;
+  list($code, $list) = offsite_gh('GET', '/repos/' . $ctx['ops'] . '/contents/events', null);
+  if ($code === 404) return $res;   // no run has read a page yet
+  if ($code !== 200 || !is_array($list)) return $res + array('why' => 'github ' . $code);
+  $known = array(); foreach (q("SELECT file, sha FROM queue_runs WHERE file LIKE 'events/%'") as $r) $known[$r['file']] = $r['sha'];
+  $n = 0;
+  foreach ($list as $f) {
+    $name = is_array($f) && isset($f['name']) ? (string) $f['name'] : ''; $sha = is_array($f) && isset($f['sha']) ? (string) $f['sha'] : '';
+    if (!is_array($f) || !isset($f['type']) || $f['type'] !== 'file' || !preg_match('/^[A-Za-z0-9._-]{1,120}\.json$/', $name)) continue;
+    if (isset($known['events/' . $name]) && $known['events/' . $name] === $sha) continue;
+    if ($n++ >= QUEUE_FILES_A_RUN) break;   // the rest next hour
+    list($c, $r) = offsite_gh('GET', '/repos/' . $ctx['ops'] . '/contents/events/' . rawurlencode($name), null);
+    if ($c !== 200 || !is_array($r) || !isset($r['content'])) continue;
+    $doc = json_decode((string) base64_decode(str_replace("\n", '', (string) $r['content'])), true);
+    $did = 0;
+    foreach (is_array($doc) && isset($doc['items']) && is_array($doc['items']) ? array_slice($doc['items'], 0, 20) : array() as $x) { if (ev_page_take($x)) { $did++; $res['pages']++; } else $res['skipped']++; }
+    q('INSERT INTO queue_runs (file, sha, read, items) VALUES (?, ?, ?, ?) ON CONFLICT(file) DO UPDATE SET sha = excluded.sha, read = excluded.read, items = excluded.items', array('events/' . $name, $sha, now(), $did));
+    $res['files']++;
+  }
+  return $res;
+}
+// A sheet's cells, read in rows under its header: a row is taken only when every cell is filled in, reads cleanly and
+// its link checks out (it opens for anyone, on the listing's own website or a sign-up service the site knows, and its
+// page shows the event's date). The rows that aren't taken are kept in "said", with the cell and why. Gives the counts,
+// or array('state' => why it couldn't be read).
+function ev_sheet_read(array $src, bool $mail = true): array {
+  global $CFG;
+  $id = ev_sheet_id((string) $src['url']); $key = (string) $src['listing'];
+  $said = array('state' => 'read', 't' => now());
+  list($code, $rows) = $id !== '' ? ev_sheet_fetch($id, ev_sheets_key()) : array(404, null);
+  if ($rows === null) $said['state'] = in_array($code, array(401, 403, 404), true) ? 'closed' : 'failed';
+  else {
+    $head = array(); foreach (isset($rows[0]) && is_array($rows[0]) ? $rows[0] : array() as $i => $h) $head[strtolower(trim((string) preg_replace('/\s*\(.*\)\s*$/', '', (string) $h)))] = $i;
+    $col = array(); $missing = array();
+    foreach (EVENT_SHEET_COLS as $c) { $k = strtolower($c); if (isset($head[$k])) $col[$c] = $head[$k]; else $missing[] = $c; }
+    if ($missing) $said = array('state' => 'columns', 'missing' => $missing) + $said;
+    else {
+      $items = array(); $bad = array(); $GLOBALS['EV_GEOCODED'] = 0;
+      foreach (array_slice($rows, 1, 30, true) as $i => $row) {
+        $cell = function ($c) use ($row, $col) { return isset($row[$col[$c]]) && is_scalar($row[$col[$c]]) ? trim((string) $row[$col[$c]]) : ''; };
+        $empty = array(); foreach (EVENT_SHEET_COLS as $c) if ($cell($c) === '') $empty[] = $c;
+        if (count($empty) === count(EVENT_SHEET_COLS)) continue;   // a blank row
+        $n = $i + 1; $name = mb_substr($cell('Event name'), 0, 70);
+        $no = function ($c, $why) use (&$bad, $n, $name) { $bad[] = array('row' => $n, 'cell' => $c, 'why' => $why, 't' => $name); };
+        if ($empty) { $no($empty[0], 'empty'); continue; }
+        if (count($items) >= EVENT_FOUND_A_READ) { $no('Event name', 'many'); continue; }
+        $date = ev_sheet_date($cell('Date')); if ($date === '') { $no('Date', 'date'); continue; }
+        $start = ev_sheet_time($cell('Start time')); if ($start === '') { $no('Start time', 'time'); continue; }
+        $end = ev_sheet_time($cell('End time')); if ($end === '' || $end <= $start) { $no('End time', 'end'); continue; }
+        $kind = ev_sheet_kind($cell('Kind')); if ($kind === '') { $no('Kind', 'kind'); continue; }
+        $where = $cell('Street address'); $online = strcasecmp($where, 'online') === 0;
+        if (!$online && !preg_match('/^\d+[A-Za-z]?(\s?[–-]\s?\d+)?\s+\S/u', $where)) { $no('Street address', 'address'); continue; }
+        $signup = strtolower($cell('Sign-up needed')); if (!in_array($signup, array('yes', 'no', 'y', 'n'), true)) { $no('Sign-up needed', 'yesno'); continue; }
+        $link = $cell('Link'); $host = preg_match('~^https://[^\s<>"\']+$~i', $link) ? rb_host($link) : '';
+        if ($host === '') { $no('Link', 'link'); continue; }
+        $l = listings(); $okHost = isset($l[$key]['d']) && (string) $l[$key]['d'] !== '' && base_domain($host) === (string) $l[$key]['d'];
+        foreach (isset($CFG['signupHosts']) && is_array($CFG['signupHosts']) ? $CFG['signupHosts'] : array() as $h) if ($host === $h || substr($host, -strlen($h) - 1) === '.' . $h) $okHost = true;
+        if (!$okHost) { $no('Link', 'host'); continue; }
+        list($st, $text) = event_link_page($link);
+        if ($st === 'gone') { $no('Link', 'gone'); continue; }
+        if ($st === 'closed') { $no('Link', 'closed'); continue; }
+        if ($st === 'ok' && !ev_page_has_date($text, $date)) { $no('Link', 'not-on-page'); continue; }
+        $one = ev_found_entry(array('title' => $cell('Event name'), 'kind' => $kind, 'date' => $date, 'start' => $start, 'end' => $end, 'place' => $online ? '' : $cell('Place'), 'address' => $online ? '' : $where, 'online' => $online,
+          'ages' => $cell('Ages'), 'price' => $cell('Cost'), 'signup' => $signup[0] === 'y' ? 'required' : 'none', 'link' => $link, 'note' => $cell('About')), $key, $src);
+        if (isset($one['why'])) { $long = 'Event name'; foreach (array('Event name' => 70, 'Place' => 80, 'Street address' => 120, 'Ages' => 60, 'Cost' => 60, 'About' => 280) as $c => $max) if (mb_strlen($cell($c), 'UTF-8') > $max) { $long = $c; break; } $no($one['why'] === 'long' ? $long : 'Event name', $one['why']); continue; }
+        $items[] = $one + array('say' => '', 'rule' => '', 'quote' => '', 'check' => $st !== 'ok');
+      }
+      $res = ev_found_merge($src, $items, true);
+      $said += array('found' => count($items), 'new' => $res['new'], 'bad' => array_slice($bad, 0, 30));
+      if ($mail && ev_found_mail($src, $res['new'], $res['asked'])) q('UPDATE event_sources SET mailed = ? WHERE id = ?', array(now(), (int) $src['id']));
+    }
+  }
+  q('UPDATE event_sources SET read = ?, said = ? WHERE id = ?', array(now(), ev_json($said), (int) $src['id']));
+  return $said;
+}
+// A sheet's date, with its year: 2027-03-14, 3/14/2027 or March 14, 2027.
+function ev_sheet_date(string $v): string {
+  $v = trim($v);
+  if (preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})$/', $v, $m) && checkdate((int) $m[2], (int) $m[3], (int) $m[1])) return sprintf('%04d-%02d-%02d', $m[1], $m[2], $m[3]);
+  if (preg_match('~^(\d{1,2})/(\d{1,2})/(\d{4})$~', $v, $m) && checkdate((int) $m[1], (int) $m[2], (int) $m[3])) return sprintf('%04d-%02d-%02d', $m[3], $m[1], $m[2]);
+  if (preg_match('/^(?:[A-Za-z]+,?\s+)?([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/', $v, $m)) { $t = strtotime($m[1] . ' ' . $m[2] . ' ' . $m[3] . ' 12:00 UTC'); if ($t && (int) gmdate('j', $t) === (int) $m[2]) return gmdate('Y-m-d', $t); }
+  return '';
+}
+// A sheet's time: 4 pm, 4:30 PM, 16:00 or noon.
+function ev_sheet_time(string $v): string {
+  $v = strtolower(trim(str_replace('.', '', $v)));
+  if ($v === 'noon') return '12:00';
+  if (preg_match('/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/', $v, $m) && (int) $m[1] >= 1 && (int) $m[1] <= 12) { $h = (int) $m[1] % 12 + ($m[3] === 'pm' ? 12 : 0); return sprintf('%02d:%02d', $h, isset($m[2]) && $m[2] !== '' ? (int) $m[2] : 0); }
+  if (preg_match('/^([01]?\d|2[0-3]):([0-5]\d)$/', $v, $m)) return sprintf('%02d:%02d', $m[1], $m[2]);
+  return '';
+}
+// A sheet's kind: one of the seven, as its words or its short name.
+function ev_sheet_kind(string $v): string {
+  $v = strtolower(trim(str_replace('’', "'", $v)));
+  foreach (EVENT_KINDS as $id => $w) if ($v === $id || $v === strtolower(str_replace('’', "'", $w))) return $id;
+  $short = array('open house' => 'open-house', 'trial' => 'trial', 'trial class' => 'trial', 'show' => 'show', 'performance' => 'show', 'workshop' => 'workshop', 'one-day class' => 'workshop', 'parents night out' => 'night-out', "parents' night out" => 'night-out', 'family' => 'family', 'info' => 'info', 'info night' => 'info', 'information session' => 'info');
+  return isset($short[$v]) ? $short[$v] : '';
+}
+// Why a sheet's row wasn't taken, in the manager's words.
+function ev_sheet_why(string $why): string {
+  $w = array('empty' => 'it’s empty, and every cell is needed', 'date' => 'write the date with its year, like 3/14/2027', 'time' => 'write the time like 4:00 PM', 'end' => 'write the time it ends, after it starts', 'kind' => 'use one of the kinds in the template',
+    'address' => 'write the street address with its number, or “Online”', 'yesno' => 'write Yes or No', 'link' => 'paste the whole link, starting https://', 'host' => 'the link has to be on your own website or a sign-up service we know (Eventbrite, Sawyer, Google Forms and others)',
+    'gone' => 'that page didn’t open', 'closed' => 'that page asks for a sign-in', 'not-on-page' => 'that page doesn’t show the event’s date', 'long' => 'it’s too long for the bulletin', 'words' => 'something in it can’t go on the bulletin (a link, contact details, or words to an AI)',
+    'many' => 'past the 12 rows we take at once', 'unread' => 'we couldn’t read it', 'kind' => 'use one of the kinds in the template', 'past' => 'it’s over', 'soon' => 'it starts in less than a day', 'far' => 'it’s more than 120 days away', 'no-date' => 'we couldn’t read its date and time');
+  return isset($w[$why]) ? $w[$why] : 'we couldn’t read it';
+}
+// Every hour, while bringing events in is on: the sheets due a read (once a day), a few at a time.
+function events_sheets_run(): int {
+  if (!events_import_on() || ev_sheets_key() === '') return 0;
+  $n = 0;
+  foreach (q("SELECT s.* FROM event_sources s JOIN claims c ON c.id = s.claim_id WHERE s.kind = 'sheet' AND s.ok = 1 AND c.status = 'ok' AND s.read < ? ORDER BY s.read LIMIT 5", array(now() - EVENT_SHEET_HOURS * 3600))->fetchAll() as $s) {
+    if (!events_import_for((string) $s['listing'])) continue;
+    ev_sheet_read($s); $n++;
+  }
+  return $n;
+}
+// Where a source stands, for its manager's tab.
+function ev_source_out(array $s): array {
+  $said = ev_open($s['said']) ?: array(); $now = now();
+  $o = array('kind' => $s['kind'], 'url' => $s['url'], 'ok' => (int) $s['ok'], 'read' => (int) $s['read'], 'state' => isset($said['state']) ? (string) $said['state'] : '', 'found' => isset($said['found']) ? (int) $said['found'] : 0,
+    'check' => $s['kind'] === 'page' ? ((int) $s['asked'] <= $now - 86400 && (int) $s['asked'] <= (int) $s['read']) : true, 'asked' => (int) $s['asked'] > (int) $s['read']);
+  if (isset($said['missing'])) $o['missing'] = $said['missing'];
+  if (isset($said['left'])) $o['left'] = array_map(function ($x) { return array('t' => $x['t'], 'why' => isset(EVENT_LEFT[$x['why']]) ? EVENT_LEFT[$x['why']] : EVENT_LEFT['unread']); }, $said['left']);
+  if (isset($said['bad'])) $o['bad'] = array_map(function ($x) { return array('row' => (int) $x['row'], 'cell' => (string) $x['cell'], 't' => (string) $x['t'], 'why' => ev_sheet_why((string) $x['why'])); }, $said['bad']);
+  return $o;
+}
+// What a found event's manager sees of it.
+function ev_found_out(array $r): array {
+  $e = ev_entry(ev_open($r['entry']) ?: array()); $f = ev_open($r['found']) ?: array();
+  $need = array(); foreach (isset($f['need']) ? $f['need'] : array() as $n) if (isset(EVENT_NEEDS[$n])) $need[] = EVENT_NEEDS[$n];
+  $look = !empty($f['skip']) ? 'skipped' : ($need ? 'needs' : (($f['say'] ?? '') === 'hold' || !empty($f['held']) ? 'look' : 'ready'));
+  return array('id' => $r['id'], 'entry' => $e, 'when' => ev_when($e), 'where' => ev_where($e), 'price' => $e['cost'] === '' ? '' : ev_price($e), 'kind' => ev_kind($e), 'need' => $need, 'look' => $look,
+    'say' => $look === 'look' ? (($f['say'] ?? '') === 'hold' ? event_hold_words((string) ($f['rule'] ?? 'other')) . ' A person looks at it before it goes up.' : 'A person looks at it before it goes up.') : '');
+}
+// A question about an approved event, in its manager's words: what the source says now, or that it's gone from it.
+function ev_ask_out(array $r, string $kind): ?array {
+  $a = ev_open($r['ask']); if (!$a || !isset($a['k'])) return null;
+  $where = $kind === 'sheet' ? 'Your sheet' : 'Your page';
+  if ($a['k'] === 'gone') return array('k' => 'gone', 'say' => $where . ' doesn’t have this event any more. Is it still on?');
+  $e = ev_entry(array_merge(ev_entry(ev_open($r['entry']) ?: array()), isset($a['e']) && is_array($a['e']) ? $a['e'] : array()));
+  $what = array(); $f = isset($a['f']) && is_array($a['f']) ? $a['f'] : array();
+  if (in_array('start', $f, true) || in_array('end', $f, true)) $what[] = ev_time($e);
+  if (in_array('place', $f, true)) $what[] = ev_where($e) !== '' ? ev_where($e) : 'no place';
+  if (in_array('cost', $f, true) || in_array('price', $f, true)) $what[] = ev_price($e);
+  return array('k' => 'change', 'say' => $where . ' says ' . implode(', ', array_filter($what, 'strlen')) . ' now. Update the event?');
+}
+// Cancels an event (the Events tab's Cancel, and "No, cancel it" on a question): marked cancelled on the site at once
+// when it is there, and taken back when it never was.
+function event_cancel_row(array $r, string $key): void {
+  if ((int) $r['pr'] > 0 && event_pull_state((int) $r['pr']) === 'merged') { event_pull_merged((int) $r['pr']); $r = row('SELECT * FROM events WHERE id = ?', array($r['id'])); }
+  $e = ev_entry(ev_open($r['entry']) ?: array());
+  if ($r['live'] === '') {
+    q("UPDATE events SET state = 'off', hold = '', ask = '', changed = ?, decided = ? WHERE id = ?", array(now(), now(), $r['id']));
+    if ((int) $r['pr'] > 0) event_pull_drop((int) $r['pr']);
+  } elseif ($e['status'] === 'live') {
+    // Cancelled with the words it has on the site: anything waiting to be read isn't needed now.
+    $good = ev_open($r['good']); $e = ev_entry(array_merge($e, $good ?: array(), array('status' => 'cancelled')));
+    q("UPDATE events SET entry = ?, state = 'live', hold = '', say = '', ask = '', ver = ver + 1, changed = ? WHERE id = ?", array(ev_json($e), now(), $r['id']));
+  }
+  q('UPDATE queue_items SET told = -7 WHERE id = ? AND told = 0', array($r['id']));   // never told it is live after it was cancelled
+  bump('event_cancelled');
+  events_publish($key);
 }
 
 // ---------- payments through Stripe, and the Sponsored page (step P7) ----------
@@ -5152,6 +5594,12 @@ if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') {
   // the managers' page opening on the listing (step M3): off or on for one request
   $tl = isset($in['test_lp']) && is_string($in['test_lp']) ? $in['test_lp'] : (isset($_GET['test_lp']) && is_string($_GET['test_lp']) ? $_GET['test_lp'] : (isset($_SERVER['HTTP_X_PAS_TEST_LP']) ? (string) $_SERVER['HTTP_X_PAS_TEST_LP'] : ''));
   if ($tl === 'on' || $tl === 'off') $GLOBALS['PAS_LP'] = $tl === 'on';
+  // bringing events in from a page or a sheet (step B2): off or on for one request
+  $ti = isset($in['test_import']) && is_string($in['test_import']) ? $in['test_import'] : (isset($_GET['test_import']) && is_string($_GET['test_import']) ? $_GET['test_import'] : (isset($_SERVER['HTTP_X_PAS_TEST_IMPORT']) ? (string) $_SERVER['HTTP_X_PAS_TEST_IMPORT'] : ''));
+  if ($ti === 'on' || $ti === 'off') $GLOBALS['PAS_IMPORT'] = $ti === 'on';
+  // and a template sheet's link for one request (the tests' copy has none in eventsSheet)
+  $ts = isset($_SERVER['HTTP_X_PAS_TEST_SHEET']) ? (string) $_SERVER['HTTP_X_PAS_TEST_SHEET'] : (isset($in['test_sheet']) && is_string($in['test_sheet']) ? $in['test_sheet'] : (isset($_GET['test_sheet']) && is_string($_GET['test_sheet']) ? $_GET['test_sheet'] : ''));
+  if (ev_sheet_id($ts) !== '') $GLOBALS['PAS_SHEET'] = $ts;
   $tk =isset($in['test_clock']) && is_int($in['test_clock']) ? $in['test_clock'] : (isset($_GET['test_clock']) && ctype_digit((string) $_GET['test_clock']) ? (int) $_GET['test_clock'] : (isset($_SERVER['HTTP_X_PAS_TEST_CLOCK']) && ctype_digit((string) $_SERVER['HTTP_X_PAS_TEST_CLOCK']) ? (int) $_SERVER['HTTP_X_PAS_TEST_CLOCK'] : 0));
   if ($tk > 0) $GLOBALS['PAS_CL_NOW'] = $tk;
 }
@@ -6294,7 +6742,7 @@ switch ($method . ' ' . $action) {
       if ($words0 && (int) $was['pr'] > 0) event_pull_drop((int) $was['pr']);
       $again = !($state === 'sent' && $was['state'] === 'sent' && $was['say'] === 'ok' && $same);   // a run has passed these words, and only the date, time, place or price is different
       if ($words0) q("UPDATE events SET good = '' WHERE id = ?", array($id));
-      q("UPDATE events SET claim_id = ?, entry = ?, state = ?, hold = ?, ver = ver + 1, rated = CASE WHEN ? THEN 0 ELSE rated END, say = CASE WHEN ? THEN '' ELSE say END, changed = ? WHERE id = ?", array($c['id'], ev_json($entry), $state, $hold, $again ? 1 : 0, $again ? 1 : 0, $now, $id));
+      q("UPDATE events SET claim_id = ?, entry = ?, state = ?, hold = ?, ask = '', ver = ver + 1, rated = CASE WHEN ? THEN 0 ELSE rated END, say = CASE WHEN ? THEN '' ELSE say END, changed = ? WHERE id = ?", array($c['id'], ev_json($entry), $state, $hold, $again ? 1 : 0, $again ? 1 : 0, $now, $id));   // (a question about it from its page or sheet is answered by the change)
       bump('event_changed');
     }
     if ($was && !$test) events_publish($key);   // what needs no reading goes to the data now
@@ -6308,19 +6756,169 @@ switch ($method . ' ' . $action) {
     if (!holds($u, $key)) fail('claim', 'You can do this once your claim on this listing stands.', 403);
     $r = preg_match(EVENT_ID, $id) ? row('SELECT * FROM events WHERE id = ? AND listing = ?', array($id, $key)) : null;
     if (!$r || in_array($r['state'], array('off', 'found'), true)) fail('gone', 'That event isn’t here any more. Reload the page.', 404);
-    if ((int) $r['pr'] > 0 && event_pull_state((int) $r['pr']) === 'merged') { event_pull_merged((int) $r['pr']); $r = row('SELECT * FROM events WHERE id = ?', array($id)); }
-    $e = ev_entry(ev_open($r['entry']) ?: array());
-    if ($r['live'] === '') {
-      q("UPDATE events SET state = 'off', hold = '', changed = ?, decided = ? WHERE id = ?", array(now(), now(), $id));
-      if ((int) $r['pr'] > 0) event_pull_drop((int) $r['pr']);
-    } elseif ($e['status'] === 'live') {
-      // Cancelled with the words it has on the site: anything waiting to be read isn't needed now.
-      $good = ev_open($r['good']); $e = ev_entry(array_merge($e, $good ?: array(), array('status' => 'cancelled')));
-      q("UPDATE events SET entry = ?, state = 'live', hold = '', say = '', ver = ver + 1, changed = ? WHERE id = ?", array(ev_json($e), now(), $id));
+    event_cancel_row($r, $key);
+    out(array('ok' => true, 'claims' => my_claims($u['id'])));
+  }
+
+  // Bringing events in (step B2): a listing's events page or sheet, set, changed or taken away (url ''). A page on the
+  // listing's own website is read at the next queue run; one anywhere else waits for the owner's one-time yes. A sheet
+  // is read at once, so the manager sees what was found.
+  case 'POST event_source': {
+    $u = need_user();
+    if (!events_import_on()) fail('off', 'Bringing events in isn’t available yet.', 403);
+    $key = str($in, 'listing', 90); $kind = str($in, 'kind', 6); $l = listings();
+    $c = row("SELECT id FROM claims WHERE user_id = ? AND listing = ? AND status = 'ok'", array($u['id'], $key));
+    if (!$c) fail('claim', 'You can do this once your claim on this listing stands.', 403);
+    if (!isset($l[$key]['ev'])) fail('listing', 'That listing isn’t on the site any more.', 404);
+    if (!in_array($kind, array('page', 'sheet'), true)) fail('kind', 'Pick a page or a sheet.');
+    if (!events_import_for($key)) fail('premium', 'Bringing events in from a page or a sheet comes with paid premium.', 403);
+    if ($kind === 'sheet' && !events_sheet_on()) fail('off', 'Reading sheets isn’t set up yet. Give us your events page, or type your events in.', 403);
+    $url = trim(str($in, 'url', 500));
+    if ($url === '') {   // taken away: what it found and nobody approved goes; what was approved stays, with no more questions
+      $s = row('SELECT id FROM event_sources WHERE listing = ? AND kind = ?', array($key, $kind));
+      if ($s) {
+        q("DELETE FROM events WHERE src = ? AND state = 'found'", array((int) $s['id']));
+        q("UPDATE events SET ask = '' WHERE src = ?", array((int) $s['id']));
+        q('DELETE FROM event_sources WHERE id = ?', array((int) $s['id']));
+      }
+      bump('event_source_off');
+      out(array('ok' => true, 'claims' => my_claims($u['id'])));
     }
-    q('UPDATE queue_items SET told = -7 WHERE id = ? AND told = 0', array($id));   // never told it is live after it was cancelled
-    bump('event_cancelled');
-    events_publish($key);
+    if (too_many('evsrc:' . $u['id'], 10, 86400)) fail('slow', 'That’s a lot of changes for one day. Try again tomorrow.', 429);
+    note('evsrc:' . $u['id']);
+    if (!preg_match('~^https://[^\s<>"\']+$~i', $url)) fail('url', 'Paste the whole link. It starts with https://');
+    $ok = 1;
+    if ($kind === 'sheet') {
+      if (ev_sheet_id($url) === '') fail('url', 'That isn’t a Google Sheets link. Open your sheet, press Share, and copy its link.');
+    } else {
+      $host = rb_host($url);
+      $own = $host !== '' && isset($l[$key]['d']) && (string) $l[$key]['d'] !== '' && base_domain($host) === (string) $l[$key]['d'];
+      $opens = lf_link_opens($url);
+      if ($opens === 'gone') fail('url', 'That page didn’t open. Check the link.');
+      if ($opens === 'closed') fail('url', 'That page asks for a sign-in. Give us one that anyone can open.');
+      if (!$own) $ok = 0;   // another site: the owner's one-time yes first
+    }
+    $was = row('SELECT * FROM event_sources WHERE listing = ? AND kind = ?', array($key, $kind));
+    if ($was && $was['url'] === $url) $ok = (int) $was['ok'] === -1 ? -1 : max($ok, (int) $was['ok']);   // the same address again keeps the owner's word on it
+    if ($was && $was['url'] !== $url) { q("DELETE FROM events WHERE src = ? AND state = 'found'", array((int) $was['id'])); q("UPDATE events SET ask = '', src = 0 WHERE src = ?", array((int) $was['id'])); q('DELETE FROM event_sources WHERE id = ?', array((int) $was['id'])); $was = null; }
+    if (!$was) q('INSERT INTO event_sources (listing, kind, url, claim_id, ok, created) VALUES (?, ?, ?, ?, ?, ?)', array($key, $kind, $url, (int) $c['id'], $ok, now()));
+    else q('UPDATE event_sources SET claim_id = ?, ok = ? WHERE id = ?', array((int) $c['id'], $ok, (int) $was['id']));
+    bump('event_source_' . $kind);
+    if ($kind === 'sheet') {
+      $s = row('SELECT * FROM event_sources WHERE listing = ? AND kind = ?', array($key, $kind));
+      $said = ev_sheet_read($s, false);
+      if ($said['state'] === 'closed') fail('url', 'We couldn’t open that sheet. In the sheet, press Share, set it to “Anyone with the link: Viewer”, and paste its link again.');
+    }
+    out(array('ok' => true, 'claims' => my_claims($u['id'])));
+  }
+  // "Check my page now" (read at the next queue run, once a day at most) and "Check my sheet now" (read at once).
+  case 'POST event_source_check': {
+    $u = need_user();
+    if (!events_import_on()) fail('off', 'Bringing events in isn’t available yet.', 403);
+    $key = str($in, 'listing', 90); $kind = str($in, 'kind', 6);
+    if (!holds($u, $key)) fail('claim', 'You can do this once your claim on this listing stands.', 403);
+    if (!events_import_for($key)) fail('premium', 'Bringing events in from a page or a sheet comes with paid premium.', 403);
+    $s = row('SELECT * FROM event_sources WHERE listing = ? AND kind = ?', array($key, $kind));
+    if (!$s) fail('gone', 'There’s nothing to check. Reload the page.', 404);
+    if ((int) $s['ok'] !== 1) fail('waiting', $s['ok'] < 0 ? 'We can’t read that page. Type your events in instead.' : 'That page waits for a person’s yes before we read it.', 403);
+    if ($kind === 'page') {
+      if ((int) $s['asked'] > now() - 86400) fail('slow', 'It’s already on the list for the next read. You can ask once a day.', 429);
+      q('UPDATE event_sources SET asked = ? WHERE id = ?', array(max(now(), (int) $s['read'] + 1), (int) $s['id']));   // (after its last read, even in the same second)
+    } else {
+      if (too_many('evsheet:' . $u['id'], EVENT_SHEET_CHECKS, 86400)) fail('slow', 'That’s a lot of checks for one day. Try again tomorrow.', 429);
+      note('evsheet:' . $u['id']);
+      ev_sheet_read($s, false);
+    }
+    out(array('ok' => true, 'claims' => my_claims($u['id'])));
+  }
+  // "Approve all" (the found events ticked, "ids"), or one changed first ("edit", with the form's fields). Approved,
+  // an event goes down step B1's path, up to the listing's limit of upcoming events: a page's event approved as found,
+  // which a run has already rated, goes straight to publishing; a changed one, and every sheet's row, is rated by the
+  // next run.
+  case 'POST event_approve': {
+    $u = need_user();
+    if (!events_import_on()) fail('off', 'Bringing events in isn’t available yet.', 403);
+    $key = str($in, 'listing', 90); $l = listings();
+    $c = row("SELECT id, via, decided FROM claims WHERE user_id = ? AND listing = ? AND status = 'ok'", array($u['id'], $key));
+    if (!$c) fail('claim', 'You can do this once your claim on this listing stands.', 403);
+    if (!isset($l[$key]['ev'])) fail('listing', 'That listing isn’t on the site any more.', 404);
+    if (!events_import_for($key)) fail('premium', 'Bringing events in from a page or a sheet comes with paid premium.', 403);
+    if (too_many('evsave:' . $u['id'], EVENT_SAVES_A_DAY, 86400)) fail('slow', 'That’s a lot of events for one day. Try again tomorrow.', 429);
+    note('evsave:' . $u['id']);
+    $now = now(); $test = !empty($l[$key]['h']); $fresh = $c['via'] === 'code' && (int) $c['decided'] > $now - 86400;
+    $take = function (array $r, array $entry, array $held, bool $rated) use ($key, $l, $c, $test, $fresh, $now) {
+      $f = ev_open($r['found']) ?: array();
+      $entry['id'] = (string) $r['id']; $entry['slug'] = event_slug($entry['title'], (string) $l[$key]['n'], $entry['id']); $entry['from'] = ev_entry(ev_open($r['entry']) ?: array())['from'];
+      $say = $rated ? (string) ($f['say'] ?? '') : ''; $rule = $rated ? (string) ($f['rule'] ?? '') : '';
+      $state = $test ? 'test' : ($fresh ? 'held' : ($say === 'hold' ? 'held' : ($held ? 'held' : 'sent')));
+      $hold = $test ? '' : ($fresh ? 'new-claim' : ($say === 'hold' ? ($rule !== '' ? $rule : 'other') : ($held ? $held[0] : '')));
+      unset($f['skip']); $f['approved'] = $now;
+      q("UPDATE events SET claim_id = ?, entry = ?, state = ?, hold = ?, say = ?, rated = ?, found = ?, ver = ver + 1, changed = ? WHERE id = ? AND state = 'found'",
+        array($c['id'], ev_json($entry), $state, $hold, $say, $say !== '' ? $now : 0, ev_json($f), $now, $r['id']));
+      bump('event_approved');
+      if ($state === 'sent' && $say === 'ok' && content_mode() === 'on') { $r2 = row('SELECT * FROM events WHERE id = ?', array($r['id'])); if ($r2) event_pass($r2); }
+    };
+    if (!empty($in['edit'])) {   // one, changed first: its form's fields, checked as a typed event's are
+      $id = str($in, 'id', 12);
+      $r = preg_match(EVENT_ID, $id) ? row("SELECT * FROM events WHERE id = ? AND listing = ? AND state = 'found'", array($id, $key)) : null;
+      if (!$r) fail('gone', 'That event isn’t waiting any more. Reload the page.', 404);
+      if (events_used($key) >= events_limit($key)) fail('limit', 'You have ' . events_limit($key) . ' events up or on their way, the most a listing can have at once. When one passes or is cancelled, you can approve the next.', 403);
+      list($entry, $held) = event_from_form($in, $key, null);
+      $take($r, $entry, $held, false);
+      out(array('ok' => true, 'approved' => 1, 'claims' => my_claims($u['id'])));
+    }
+    $ids = isset($in['ids']) && is_array($in['ids']) ? array_values(array_filter($in['ids'], function ($x) { return is_string($x) && preg_match(EVENT_ID, $x); })) : array();
+    if (!$ids) fail('ids', 'Tick the events to approve.');
+    $rows = array(); foreach (array_slice($ids, 0, 40) as $id) { $r = row("SELECT * FROM events WHERE id = ? AND listing = ? AND state = 'found'", array($id, $key)); if ($r) $rows[] = $r; }
+    usort($rows, function ($a, $b) { $x = ev_entry(ev_open($a['entry']) ?: array()); $y = ev_entry(ev_open($b['entry']) ?: array()); return strcmp($x['date'] . $x['start'], $y['date'] . $y['start']); });
+    $done = 0; $needs = 0; $full = 0;
+    foreach ($rows as $r) {
+      $f = ev_open($r['found']) ?: array(); $e = ev_entry(ev_open($r['entry']) ?: array());
+      if (!empty($f['need'])) { $needs++; continue; }
+      if (ev_past($e, today_ny())) continue;
+      if (events_used($key) >= events_limit($key)) { $full++; continue; }
+      $take($r, $e, isset($f['held']) && is_array($f['held']) ? $f['held'] : array(), $e['from'] === 'page');
+      $done++;
+    }
+    out(array('ok' => true, 'approved' => $done, 'needs' => $needs, 'full' => $full, 'claims' => my_claims($u['id'])));
+  }
+  // "Skip": a found event its manager doesn't want. It stays skipped, whatever later reads say.
+  case 'POST event_skip': {
+    $u = need_user();
+    if (!events_import_on()) fail('off', 'Bringing events in isn’t available yet.', 403);
+    $key = str($in, 'listing', 90); $id = str($in, 'id', 12);
+    if (!holds($u, $key)) fail('claim', 'You can do this once your claim on this listing stands.', 403);
+    $r = preg_match(EVENT_ID, $id) ? row("SELECT * FROM events WHERE id = ? AND listing = ? AND state = 'found'", array($id, $key)) : null;
+    if (!$r) fail('gone', 'That event isn’t waiting any more. Reload the page.', 404);
+    $f = ev_open($r['found']) ?: array(); $f['skip'] = empty($in['back']) ? 1 : 0;
+    q('UPDATE events SET found = ? WHERE id = ?', array(ev_json($f), $id));
+    bump(empty($in['back']) ? 'event_skipped' : 'event_unskipped');
+    out(array('ok' => true, 'claims' => my_claims($u['id'])));
+  }
+  // A question about an approved event: "update" takes what the source says now (the facts only: a time, the place, the
+  // price), "keep" leaves it and isn't asked about that again, "on" says it's still on, "cancel" cancels it.
+  case 'POST event_answer': {
+    $u = need_user();
+    if (!events_on()) fail('off', 'Events aren’t available yet.', 403);
+    $key = str($in, 'listing', 90); $id = str($in, 'id', 12); $a = str($in, 'answer', 8);
+    if (!holds($u, $key)) fail('claim', 'You can do this once your claim on this listing stands.', 403);
+    $r = preg_match(EVENT_ID, $id) ? row('SELECT * FROM events WHERE id = ? AND listing = ?', array($id, $key)) : null;
+    $ask = $r ? ev_open($r['ask']) : null;
+    if (!$r || !$ask || !isset($ask['k']) || in_array($r['state'], array('off', 'found'), true)) fail('gone', 'That question was answered already. Reload the page.', 404);
+    if (!in_array($a, $ask['k'] === 'gone' ? array('on', 'cancel') : array('update', 'keep'), true)) fail('answer', 'Pick one of the answers.');
+    $f = ev_open($r['found']) ?: array(); $e = ev_entry(ev_open($r['entry']) ?: array());
+    if ($a === 'cancel') { event_cancel_row($r, $key); bump('event_answer_cancel'); out(array('ok' => true, 'claims' => my_claims($u['id']))); }
+    if ($a === 'on') { $f['on'] = 1; q("UPDATE events SET ask = '', found = ? WHERE id = ?", array(ev_json($f), $id)); }
+    elseif ($a === 'keep') { $f['keep'] = ev_asked_sum(array_merge($e, $ask['e'])); q("UPDATE events SET ask = '', found = ? WHERE id = ?", array(ev_json($f), $id)); }
+    else {   // the source's facts, as a change of only the date, time, place or price is: shown at once, nothing to read again
+      if (ev_past($e, today_ny()) || $e['status'] !== 'live') fail('gone', 'That event is over or cancelled.');
+      $new = ev_entry(array_merge($e, array_intersect_key(is_array($ask['e']) ? $ask['e'] : array(), array_flip(EVENT_ASKED))));
+      list($bad) = event_text_check($new, listing_names(), mod_cfg(), mod_private());
+      if ($bad) fail('answer', 'What the source says now can’t go on the bulletin as it is. Change the event yourself instead.');
+      q("UPDATE events SET entry = ?, ask = '', ver = ver + 1, changed = ? WHERE id = ?", array(ev_json($new), now(), $id));
+      events_publish($key);
+    }
+    bump('event_answer_' . $a);
     out(array('ok' => true, 'claims' => my_claims($u['id'])));
   }
 

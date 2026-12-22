@@ -215,6 +215,17 @@ function http_get(string $url): string { return ''; }
 function lf_link_opens(string $url): string { return ''; }
 // Nor is the Census asked where an event's address is (step B1): the event is saved without its place on the map.
 function event_geocode(string $address): ?array { return null; }
+// Bringing events in (step B2): no page is fetched for a sheet's link ("can't tell": the row is taken for the run to
+// confirm), and no sheet is read through the Sheets API. Any sheet's link reads as these two made-up rows, dated a few
+// weeks ahead, once the template's link is in eventsSheet (the key is never needed here).
+function event_link_page(string $url): array { return array('', ''); }
+function ev_sheets_key(): string { return 'staging-has-no-sheets-key'; }
+function ev_sheet_fetch(string $id, string $key): array {
+  $d = function ($n) { return (new DateTime('now', new DateTimeZone('America/New_York')))->modify('+' . $n . ' days')->format('n/j/Y'); };
+  return array(200, array(array('Event name', 'Date', 'Start time', 'End time', 'Kind', 'Place', 'Street address', 'Ages', 'Cost', 'Sign-up needed', 'Link', 'About'),
+    array('Made-up Open Studio', $d(16), '4:00 PM', '5:30 PM', 'Open house', 'Online', 'Online', 'All ages', 'Free', 'No', 'https://www.eventbrite.com/e/made-up-open-studio', 'A made-up event from the staging sheet.'),
+    array('Made-up Winter Show', $d(23), '6:00 PM', '7:00 PM', 'Show or performance', 'The made-up hall', '1234 Made Up St', 'Ages 5 to 12', '$10 a child', 'Yes', 'https://www.eventbrite.com/e/made-up-winter-show', '')));
+}
 // The first time the empty staging database is opened, it gets the four made-up accounts (pas_staging_people()): a
 // parent with a school saved and a child's week planned; a manager holding three listings, the first premium (two
 // claimed with an address at the program's own website, which publishes by itself, and a summer camp given by hand,
@@ -252,6 +263,21 @@ function staging_seed(PDO $db): void {
       $l = listings();
       foreach ($mine as $i => $k) $claim->execute(array($ids['manager'], $k, $i < 2 ? (string) $l[$k]['d'] : 'by hand', $t, $t));
       if ($mine) $db->prepare("INSERT OR IGNORE INTO premium (listing, since, via, events) VALUES (?, ?, 'hand', 1)")->execute(array($mine[0], $t));   // and can have up to 10 events up at once (step B1)
+      // Its events page (step B2), read once, with two made-up events waiting for the manager's OK: one ready, one that
+      // still needs who it's for.
+      if ($mine && !empty($CFG['eventsImport']) && isset($l[$mine[0]]['d'])) {
+        $db->prepare("INSERT OR IGNORE INTO event_sources (listing, kind, url, claim_id, ok, n, read, said, created) VALUES (?, 'page', ?, (SELECT id FROM claims WHERE listing = ? AND user_id = ?), 1, 2, ?, ?, ?)")
+          ->execute(array($mine[0], 'https://' . $l[$mine[0]]['d'] . '/events', $mine[0], $ids['manager'], $t, ev_json(array('state' => 'read', 't' => $t, 'found' => 2, 'new' => 2, 'left' => array(array('t' => 'Made-up Grown-ups Night', 'why' => 'adults')))), $t));
+        $sid = (int) $db->query('SELECT id FROM event_sources ORDER BY id DESC LIMIT 1')->fetchColumn(); $cid = (int) $db->query("SELECT id FROM claims WHERE user_id = " . (int) $ids['manager'] . " ORDER BY id LIMIT 1")->fetchColumn();
+        $ty = isset($l[$mine[0]]['ev']['ty'][0]) ? (string) $l[$mine[0]]['ev']['ty'][0] : 'art';
+        foreach (array(array('Made-up Open Studio Saturday', 'open-house', 18, '10:00', '12:00', 'All ages', 'free', ''), array('Made-up Family Showcase', 'show', 25, '17:00', '18:30', '', 'paid', '$5 a family')) as $x) {
+          $day = (new DateTime('now', new DateTimeZone('America/New_York')))->modify('+' . $x[2] . ' days')->format('Y-m-d');
+          $e = ev_entry(array('id' => 'b' . bin2hex(random_bytes(5)), 'host' => $mine[0], 'title' => $x[0], 'kind' => $x[1], 'topics' => array($ty), 'date' => $day, 'start' => $x[3], 'end' => $x[4], 'place' => array('onSignup' => true),
+            'ages' => $x[5], 'cost' => $x[6], 'price' => $x[7], 'signup' => 'none', 'link' => 'https://' . $l[$mine[0]]['d'] . '/events', 'note' => '', 'from' => 'page', 'status' => 'live'));
+          $db->prepare("INSERT INTO events (id, listing, claim_id, entry, state, src, found, created, changed) VALUES (?, ?, ?, ?, 'found', ?, ?, ?, ?)")
+            ->execute(array($e['id'], $mine[0], $cid, ev_json($e), $sid, ev_json(array('k' => ev_match_key($e), 'say' => 'ok', 'rule' => '', 'held' => array(), 'need' => $x[5] === '' ? array('ages') : array(), 'quote' => '', 'check' => 0)), $t, $t));
+        }
+      }
       // someone on the team, with the Marketing preset (the editors table is the admin pages' own: made here as edit_db() makes it)
       $db->exec("CREATE TABLE IF NOT EXISTS editors (email TEXT PRIMARY KEY, name TEXT NOT NULL, added INTEGER NOT NULL, added_by TEXT NOT NULL DEFAULT '', can TEXT NOT NULL DEFAULT '', preset TEXT NOT NULL DEFAULT '')");
       $team = null; foreach (pas_staging_people() as $p) if ($p['role'] === 'team') $team = $p;

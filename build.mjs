@@ -79,6 +79,11 @@ const SWITCHES = [
     on: 'The people who run a claimed listing can post events on /managers/: an open house, a trial class, a show, a parents’ night out. One at a time for any claimed listing, up to 10 with paid premium (the “Events: up to 10” button on Claims, or a payment through Stripe). Each is checked by the site and read by the queue run; what they hold waits for you on Needs you and Updates to approve. An event gets a page of its own, shows on its program’s listing, and goes on the bulletin at /bulletin/, which stays out of the menu and out of Google until it has 10 events coming up.',
     off: 'No Events tab for managers, no event pages, no bulletin, and nothing about events anywhere. Events already posted are kept, and come back if you turn it on again.',
     cost: 'Nothing new: two emails to a manager for an event at most, through Postmark. The queue run reads up to 20 events each time.' },
+  // Bringing events in from a page or a sheet (step B2; docs/events.md, "Bringing events in"). Only with "events" on.
+  { id: 'eventsImport', key: 'eventsImport', name: 'Bring events in from a page or a sheet', part: 'Step B2',
+    on: 'A paid premium listing’s manager can give the site its events page, which the queue run reads once a week, or a Google Sheet made from the template, which the site reads once a day. What is found waits under Events for the manager, who approves it all in one tap, or changes or skips any first; nothing is public before that. When the page or the sheet later says something else about an approved event, or no longer has it, the manager is asked. A page on another site waits for your one-time yes on Needs you. The sheet needs the Sheets API key and the template’s link in eventsSheet.',
+    off: 'No “Bring in your events”: managers type their events in, as before. Pages and sheets already given are kept and not read, and what was found waits until it is on again.',
+    cost: 'Nothing new each month: the Sheets API is free at this size, a few emails to managers through Postmark, and the queue run reads up to 5 pages each time.' },
   // The managers' page opening on the listing (step M3; docs/program-managers.md, "The managers page, opening on the
   // listing"). Step M4 puts premium inside it under the same switch.
   { id: 'listingPage', key: 'listingPage', name: 'The managers page opens on the listing', part: 'Step M3 and step M4',
@@ -4268,6 +4273,16 @@ const testListings = (fs.existsSync(path.join(ROOT, 'data/test-listings.json')) 
 // program's card, and a calendar file. Its page is built until its day has passed; then the address goes to the listing
 // for good (.htaccess). One that is paused has no page, and its address goes to the listing for now.
 const EVENTS = !!GROUPS && cfg.groups.events === true;
+// Bringing events in from a page or a sheet (step B2): "eventsImport" on /edit/switches/, only with events on. The
+// sheet's template is "eventsSheet" under "groups" in site.config.json, a Google Sheets link; without it, and without
+// the Sheets API key on the host (phillyafterschool-sheets.key), only a page can be given.
+const EVENTS_IMPORT = EVENTS && cfg.groups.eventsImport === true;
+const EVENTS_SHEET = (() => {
+  const v = cfg.groups && cfg.groups.eventsSheet;
+  if (v === undefined || v === '') return '';
+  if (typeof v !== 'string' || !/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]{20,80}(\/[A-Za-z0-9_#=?&\/.-]*)?$/.test(v)) { console.error('\nsite.config.json: groups.eventsSheet must be a Google Sheets link, https://docs.google.com/spreadsheets/d/…\n'); process.exit(1); }
+  return v;
+})();
 // The managers' page opening on the listing (step M3): "listingPage" on /edit/switches/. The menu's account button
 // carries it (data-lp), so site.js draws a manager's button and groups.js the managers page and the account tabs from
 // it; the API has it as "listingPage" for "What now?".
@@ -4410,6 +4425,7 @@ function eventPage(e) {
   <p class="flag ev-flag"${off ? '' : ' hidden'} data-ev-gone><b>${T(`Cancelled.`)}</b> ${T(`The program has cancelled this event. Its listing has what else it runs.`)}</p>
   <p class="flag ev-flag" data-ev-changed hidden><b>${T(`Changed.`)}</b> ${T(`The program changed the details below in the last few hours. If you saved it to a calendar, check it against this page.`)}</p>
   <p class="flag ev-flag" data-ev-over hidden><b>${T(`This event is over.`)}</b> ${T(`The program’s listing has what else it runs.`)}</p>
+  <p class="flag ev-flag" data-ev-maybe hidden><b>${T(`Its details may have changed.`)}</b> ${T(`The program’s own page says something different now. Check with the program before you go.`)}</p>
   ${snapshot}
   <section class="section">
     ${e.note ? `<p class="ev-note">${esc(e.note)}</p>` : ''}
@@ -4475,7 +4491,7 @@ ${list.filter(e => e.date === d).map(e => eventRow(e, D, { filters: true })).joi
 // What the API knows of the events on the pages (by id: its host, address, title, day, the facts' sum, and what a later
 // step matches a follow on), and of each listing that can post one: its own street addresses and its types.
 const builtEvents = () => Object.fromEntries(shownEvents.map(e => [e.id, { h: e.host, s: e.slug, t: e.title, k: e.kind, o: e.topics, d: e.date, b: e.start, e: e.end, f: evFactsSum(e), r: e.rev, ...(e.status === 'live' ? {} : { x: e.status }), ...(e.place.ll ? { ll: e.place.ll } : {}) }]));
-const EVENTS_CONF = () => !EVENTS ? { eventsOn: false } : { eventsOn: true, eventsRules: EVENT_RULES, events: builtEvents(), eventTypes: TYPES.map(t => [t.id, t.label]) };
+const EVENTS_CONF = () => !EVENTS ? { eventsOn: false } : { eventsOn: true, eventsRules: EVENT_RULES, events: builtEvents(), eventTypes: TYPES.map(t => [t.id, t.label]), eventsImport: EVENTS_IMPORT, eventsSheet: EVENTS_SHEET };
 
 // What a program told us itself ("told" on the listing) is its word, not its site's, and it goes stale: after TOLD_DAYS
 // the morning job asks the listing's managers, once, whether it still holds. A later told entry covering the same
@@ -5768,7 +5784,7 @@ function groupsApiPhp() {
   // A staging copy (step S1): the database starts with four made-up accounts, and a notification, a commit, Google and a
   // manager's sign-up link never leave the site (src/server/staging.php, its "api" part, added at the end of the file), nor
   // does an event's address (the Census lookup, step B1).
-  if (STAGING) src = stagingSwap(src, ['db', 'offsite_gh', 'push_send', 'owner_push', 'http_get', 'lf_link_opens', 'event_geocode'], 'src/server/groups-api.php') + '\n' + stagingPart('api');
+  if (STAGING) src = stagingSwap(src, ['db', 'offsite_gh', 'push_send', 'owner_push', 'http_get', 'lf_link_opens', 'event_geocode', 'event_link_page', 'ev_sheet_fetch', 'ev_sheets_key'], 'src/server/groups-api.php') + '\n' + stagingPart('api');
   if (!src.includes(`'/*CONFIG*/'`)) throw new Error('src/server/groups-api.php has lost its /*CONFIG*/ marker');
   if (!src.includes('/*MAILER*/')) throw new Error('src/server/groups-api.php has lost its /*MAILER*/ marker');
   if (!src.includes('/*QUEUE*/')) throw new Error('src/server/groups-api.php has lost its /*QUEUE*/ marker');
@@ -7344,6 +7360,7 @@ $OPS = ${JSON.stringify(OPS_REPO)};
 $REVIEW_FRESH = ${JSON.stringify(REVIEW_NEW_ACCOUNT)};
 $PEOPLE_MAIL = ${JSON.stringify(PEOPLE_MAIL)};
 $EVENTS_ON = ${EVENTS ? 'true' : 'false'};
+$EVENTS_IMPORT = ${EVENTS_IMPORT ? 'true' : 'false'};
 $NAMES = json_decode('${names}', true);
 $CITY = json_decode('${city}', true);`;
   const logic = src.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace('/*EVENTS*/', () => eventsPhp());
@@ -7429,6 +7446,7 @@ $SITE_URL = ${JSON.stringify(cfg.siteUrl)};
 $REPO = ${JSON.stringify(/^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '')};
 $AP = json_decode('${php(AP_CONF)}', true);
 $EVENTS_ON = ${EVENTS ? 'true' : 'false'};
+$EVENTS_IMPORT = ${EVENTS_IMPORT ? 'true' : 'false'};
 $LABELS = json_decode('${php(labels)}', true);
 $SCHOOLS = json_decode('${php(Object.fromEntries(schools.map(s => [s.id, s.shortName])))}', true);${extra ? '\n' + extra : ''}`;
   const page = adminLayout({ title, description, pathName, hero, body: body.split('<!--CLAIM-WHY-->').join(claimWhyOptions()) });

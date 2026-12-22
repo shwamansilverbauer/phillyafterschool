@@ -269,6 +269,25 @@ function queue_events(?PDO $db, array $names): array {
   } catch (Exception $e) { /* a database from before events */ }
   return $out;
 }
+// Managers' events pages due a read (step B2): never read, read more than a week ago, or asked for with "Check my page
+// now" since. Each is an item of kind "events-page", w<source>-<n>: the run reads the page and writes what it found to
+// events/<run>.json, and the site takes it only for that version (n goes up once it is read). $for: whether a listing
+// can bring events in (paid premium), when the caller knows. EVENT_PAGES_A_RUN at most, the longest waiting first.
+function queue_event_pages(?PDO $db, array $names, ?callable $for = null): array {
+  $out = array();
+  if ($db === null) return $out;
+  try {
+    $st = $db->prepare("SELECT s.* FROM event_sources s JOIN claims c ON c.id = s.claim_id WHERE s.kind = 'page' AND s.ok = 1 AND c.status = 'ok' AND (s.read = 0 OR s.read < ? OR s.asked > s.read) ORDER BY CASE WHEN s.asked > s.read THEN 0 ELSE 1 END, s.read, s.id LIMIT 20");
+    $st->execute(array(time() - 7 * 86400));
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $s) {
+      if ($for !== null && !$for((string) $s['listing'])) continue;
+      $out[] = array('id' => 'w' . (int) $s['id'] . '-' . (int) $s['n'], 'kind' => 'events-page', 'when' => gmdate('Y-m-d', max((int) $s['asked'], (int) $s['read'], (int) $s['created'])), 'listing' => (string) $s['listing'],
+        'program' => isset($names[$s['listing']]) ? (string) $names[$s['listing']] : (string) $s['listing'], 'url' => (string) $s['url']);
+      if (count($out) >= 5) break;
+    }
+  } catch (Exception $e) { /* a database from before step B2 */ }
+  return $out;
+}
 // An event's words against the text rules. The listing's own name is left out first ("Mister John's Music" reads like a
 // person's). Gives array(refused, held): refused is array(field, code) for what the form sends straight back (a link,
 // contact details, strong language, text that talks to an AI, and anything at all in the place or the price, which are

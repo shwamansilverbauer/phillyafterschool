@@ -8,7 +8,9 @@
 // An item already answered in any outcomes/*.json is left out, unless its answer was "failed" (it goes back in the
 // queue); so is a manager's item ("x…", "f…", and an event, "b…-<version>", step B1) already rated in any
 // decisions/*.json (scaling plan, Phase 6). Research items (suggestions, proposals, notes, emails) are limited to the
-// gate's limit for a queue run; reviews, managers' items and events, which change no listing, to 20 of each on top. With --json it prints { written, total, left, branch, todo:
+// gate's limit for a queue run; reviews, managers' items and events, which change no listing, to 20 of each on top.
+// A manager's events page ("w…-<version>", step B2) answered in any events/*.json is left out too, and 5 are taken a
+// run (PAGES). With --json it prints { written, total, left, branch, todo:
 // [items as queue/open.json has them], schoolsAsked }. Without, a line per item. Exit code 0 either way; "Nothing to
 // do." is the signal to stop.
 // Tests: tests/cases/09-queue-work.mjs.
@@ -20,6 +22,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/gate.config.json'), 'utf8'));
 const LIMIT = (CFG.limits && CFG.limits['queue-'] && CFG.limits['queue-'].listings) || 15;
 const OTHER = 20;   // reviews, managers' items, and events, taken in one run on top of the research items, 20 of each
+const PAGES = 5;    // managers' events pages read in one run (step B2)
 
 // The branch a queue run opens its pull request on: queue-YYYY-MM-DD-HHMM, Philadelphia time.
 export function branchName(now = new Date()) {
@@ -41,11 +44,16 @@ export function work(ops, max = LIMIT) {
     const doc = read(path.join(decDir, f));
     for (const x of doc && Array.isArray(doc.items) ? doc.items : []) if (x && typeof x.item === 'string' && (x.decision === 'ok' || x.decision === 'hold')) answered.add(x.item);
   }
+  const evDir = path.join(ops, 'events');
+  for (const f of fs.existsSync(evDir) ? fs.readdirSync(evDir).filter(x => x.endsWith('.json')).sort() : []) {
+    const doc = read(path.join(evDir, f));
+    for (const x of doc && Array.isArray(doc.items) ? doc.items : []) if (x && typeof x.item === 'string') answered.add(x.item);
+  }
   const items = queue && Array.isArray(queue.items) ? queue.items.filter(x => x && typeof x.id === 'string') : [];
   const open = items.filter(x => !answered.has(x.id)).sort((a, b) => String(a.when || '').localeCompare(String(b.when || '')) || a.id.localeCompare(b.id));
-  const sort = x => /^v/.test(x.id) ? 'review' : /^[xf]/.test(x.id) ? 'content' : /^b/.test(x.id) ? 'event' : 'research';
-  const research = open.filter(x => sort(x) === 'research'), reviews = open.filter(x => sort(x) === 'review'), content = open.filter(x => sort(x) === 'content'), events = open.filter(x => sort(x) === 'event');
-  const todo = [...research.slice(0, max), ...reviews.slice(0, OTHER), ...content.slice(0, OTHER), ...events.slice(0, OTHER)];
+  const sort = x => /^v/.test(x.id) ? 'review' : /^[xf]/.test(x.id) ? 'content' : /^b/.test(x.id) ? 'event' : /^w/.test(x.id) ? 'page' : 'research';
+  const research = open.filter(x => sort(x) === 'research'), reviews = open.filter(x => sort(x) === 'review'), content = open.filter(x => sort(x) === 'content'), events = open.filter(x => sort(x) === 'event'), pages = open.filter(x => sort(x) === 'page');
+  const todo = [...research.slice(0, max), ...reviews.slice(0, OTHER), ...content.slice(0, OTHER), ...events.slice(0, OTHER), ...pages.slice(0, PAGES)];
   return { written: queue && queue.written || null, total: open.length, left: open.length - todo.length, branch: branchName(), todo, schoolsAsked: queue && Array.isArray(queue.schoolsAsked) ? queue.schoolsAsked : [], missing: !queue };
 }
 
@@ -60,6 +68,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!w.todo.length) { console.log('Nothing to do.'); process.exit(0); }
   console.log(`${w.total} item(s) to work${w.left ? `; this run takes the oldest ${w.todo.length}, and ${w.left} wait for the next run` : ''}. Queue written ${w.written || '(unknown)'}. Branch: ${w.branch}`);
   for (const x of w.todo) console.log(`  ${x.id}  ${x.kind}  ${x.when || ''}  ${x.listing || x.program || x.website || x.subject || ''}`.slice(0, 160));
-  const rv = w.todo.filter(x => /^v/.test(x.id)).length, mg = w.todo.filter(x => /^[xf]/.test(x.id)).length, ev = w.todo.filter(x => /^b/.test(x.id)).length;
+  const rv = w.todo.filter(x => /^v/.test(x.id)).length, mg = w.todo.filter(x => /^[xf]/.test(x.id)).length, ev = w.todo.filter(x => /^b/.test(x.id)).length, pg = w.todo.filter(x => /^w/.test(x.id)).length;
   if (rv || mg || ev) console.log(`Of these, ${rv} review(s) (answer in outcomes/), ${mg} manager item(s) and ${ev} event(s) (answer both in decisions/).`);
+  if (pg) console.log(`And ${pg} events page(s) to read (answer in events/).`);
 }
