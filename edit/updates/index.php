@@ -2237,7 +2237,7 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '12 of 12', '12 of 12 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '13 of 13', '13 of 13 on.', false);
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
   if (isset($open['edit/premium/'])) { $n = $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')'); $put('edit/premium/', (string) $n, $n . ' ' . ($n === 1 ? 'listing has' : 'listings have') . ' premium on.', false); }
   // what managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins
@@ -2288,7 +2288,8 @@ function admin_side($here, $up) {
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css?v=98053147">
-<link rel="stylesheet" href="../../assets/admin.css?v=2377d60d">
+<link rel="stylesheet" href="../../assets/frame.css?v=181d3b63">
+<link rel="stylesheet" href="../../assets/admin.css?v=7e1e994f">
 </head>
 <body>
 <div class="staging-bar" role="note" style="background:#F3C613;color:#0B2140;font-weight:700;font-size:15px;line-height:1.35;text-align:center;padding:8px 14px;border-bottom:3px solid #0B2140">Staging: not the real site. Emails, notifications and changes go to <a href="/outbox/" style="color:inherit;text-decoration:underline">the outbox</a>.</div>

@@ -1,0 +1,124 @@
+/* The frame (steps A10 and M5 of the master plan): a bar across the top, a menu down the left in groups, and the page
+   beside it with all the width that is left. Two places sit in it, from this one set of rules so they don't drift: every
+   admin page (adminLayout() in build.mjs; docs/setup.md, "The admin's own frame") and, while "listingFrame" is on, the
+   managers' page for someone with a listing (groups.js draws it; docs/program-managers.md, "The managers page in a frame
+   of its own"). The site's own colours, type and mark, set plainer and tighter than a public page: this is where work
+   gets done. Loaded after site.css, by those pages alone. On a phone the menu folds behind "Menu" in the top bar: a
+   <details>, so it opens without scripts. */
+
+html.adm body,html.mf body{background:var(--bg)}
+
+/* skip straight to the page, for a keyboard */
+.adm-skip{position:absolute;left:10px;top:-64px;z-index:30;background:var(--yellow);color:var(--yellow-ink);padding:9px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.adm-skip:focus{top:10px}
+
+/* ---------- the top bar ---------- */
+.adm-top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;min-height:56px;padding:8px clamp(12px,2.4vw,24px);background:var(--foot);color:var(--foot-ink)}
+.adm-brand{display:inline-flex;align-items:center;gap:10px;color:var(--foot-ink);text-decoration:none;font-family:var(--title);font-size:1.3rem;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.adm-brand img{width:34px;height:34px;border-radius:9px;flex:none}
+.adm-acct{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.adm-acct a,.adm-acct button{color:var(--foot-ink);font:inherit;font-weight:700;font-size:.95rem;line-height:inherit;text-decoration:none;padding:4px 0;border:0;background:none;cursor:pointer}
+.adm-acct a:hover,.adm-acct button:hover{text-decoration:underline}
+.adm-top a:focus-visible,.adm-top button:focus-visible,.adm-menu > summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* ---------- the side menu ---------- */
+.adm-frame{display:grid;grid-template-columns:248px minmax(0,1fr);align-items:start;min-height:calc(100vh - 56px)}
+.adm-side{position:sticky;top:56px;max-height:calc(100vh - 56px);overflow-y:auto;padding:18px 10px 48px;background:var(--surface);border-right:1px solid var(--line);min-height:calc(100vh - 56px)}
+.adm-group + .adm-group{margin-top:16px}
+.adm-gh{padding:0 10px 4px;font-family:var(--display);font-weight:800;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.adm-group ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.adm-group a{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.97rem;line-height:1.25}
+.adm-group a:hover{background:var(--sky-bg);color:var(--sky-ink)}
+.adm-group a[aria-current="page"]{background:var(--blue);color:#fff;font-weight:700}
+.adm-name{flex:1;min-width:0}
+/* a count beside a page's name, where the admin home has one on its card: grey for a number, yellow for something waiting */
+.adm-n{flex:none;min-width:1.7em;padding:1px 8px;border-radius:999px;background:var(--cell-off);color:var(--muted);font-size:.8rem;font-weight:700;text-align:center;line-height:1.5}
+.adm-n.adm-wait{background:var(--yellow);color:var(--yellow-ink)}
+.adm-group a[aria-current="page"] .adm-n:not(.adm-wait){background:rgba(255,255,255,.22);color:#fff}
+/* or where it stands, in a few words on a line of its own under the name */
+.adm-group a:has(.adm-say){flex-wrap:wrap;row-gap:0}
+.adm-say{flex:0 0 100%;color:var(--muted);font-size:.86rem;line-height:1.3}
+.adm-group a:hover .adm-say{color:inherit}
+.adm-group a[aria-current="page"] .adm-say{color:#DCEBFF;font-weight:400}
+
+/* ---------- the page ---------- */
+.adm-main{min-width:0;display:flex;flex-direction:column;gap:28px;padding:26px clamp(16px,3vw,44px) 72px}
+.adm-main:focus{outline:none}
+.adm-head{display:flex;flex-direction:column;gap:8px;max-width:80ch}
+.adm-head h1{font-size:clamp(1.7rem,3vw,2.3rem);color:var(--ink)}
+.adm-head .lede{font-size:1.05rem;color:var(--muted);max-width:none}
+.adm-head .lede a{color:var(--link)}
+/* a page's own column was the public page's width; here it may use the room, while a paragraph stays easy to read */
+.adm-main .prose{max-width:none}
+.adm-main .prose > p,.adm-main .prose > ol,.adm-main .prose > ul,.adm-main .prose > .hint{max-width:84ch}
+
+/* ---------- a phone: the menu folds behind "Menu" ---------- */
+.adm-menu{display:none}
+@media (max-width:899px){
+  .adm-frame{display:block;min-height:0}
+  .adm-side{display:none}
+  .adm-menu{display:block}
+  .adm-menu > summary{list-style:none;cursor:pointer;padding:6px 14px;border:1.5px solid rgba(255,255,255,.55);border-radius:8px;font-weight:700;font-size:.95rem}
+  .adm-menu > summary::-webkit-details-marker{display:none}
+  .adm-menu[open] > summary{background:var(--foot-ink);color:var(--foot)}
+  .adm-menu > nav{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 56px);overflow-y:auto;padding:14px 12px 22px;background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(11,33,64,.18)}
+  .adm-main{padding-top:20px}
+}
+@media (max-width:520px){
+  .adm-acct{margin-left:0;width:100%;gap:2px 16px}
+  .adm-brand{font-size:1.15rem}
+}
+
+/* ---------- the managers' page in the frame (step M5) ---------- */
+/* Decided before anything is drawn, from what the device knows (html.mf, a few lines in the page's head): the public
+   menu, the page's band and the footer never flash by. groups.js then takes them out of the page. */
+html.mf .topstrip,html.mf .sitebar,html.mf .pagehead,html.mf footer.foot{display:none}
+html.mf .acct-main:not(:has(> #claims.about-open)) ~ section{display:none}   /* what claiming is: under "How claiming works" */
+.adm-main.wrap{max-width:none;margin:0}
+.lf-name{margin:0;color:var(--muted);line-height:1.35}
+.lf-name b{color:var(--ink)}
+/* the listings, for someone with several: their names, one open at a time */
+.adm-group .lp-pick{flex-direction:column;flex-wrap:nowrap;gap:4px}
+.adm-group .lp-pick-btn{width:100%;justify-content:flex-start;text-align:left;line-height:1.25;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface);color:var(--ink)}
+.adm-group .lp-pick-btn:hover{border-color:var(--blue)}
+.adm-group .lp-dot{margin-left:auto}
+.adm-group .lp-pick-btn[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+/* one part open at a time */
+#claims .claim.lf{gap:18px}
+.lf-sec{align-self:stretch;display:flex;flex-direction:column;gap:14px;max-width:920px;min-width:0}
+.lf-sec[hidden]{display:none}
+.lf-h{margin:0;font-size:clamp(1.7rem,3vw,2.3rem);color:var(--ink)}
+.lf-h:focus{outline:none}
+.lf-sec .lp-part{padding:18px 22px}
+.lf-sec .lp-part .lp-body{padding:0;border:0}
+.lf-sec .lp-look{max-width:560px;padding:18px 22px}
+.lf-sec > .lp-foot{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;gap:16px}
+.lf-sec > .lp-foot .claim-billing{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 16px}
+.lf-sec > .lp-foot > .claim-mail{border-top:0;padding-top:0}
+/* on a phone: the parts under "What now?", each with where it stands, and a way back from an open one */
+.lf-list,.lf-back{display:none}
+@media (max-width:899px){
+  .lf-top .adm-group a{min-height:44px;align-content:center}
+  .lf-back{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;margin:-8px 0 -10px;font-weight:700;color:var(--link);text-decoration:none}
+  .lf-back::before{content:"";width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+  .lf-list{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .lf-list ul{list-style:none;margin:0;padding:0}
+  .lf-list li + li{border-top:1px solid var(--line)}
+  .lf-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:14px 40px 14px 18px;color:var(--ink);text-decoration:none;position:relative}
+  .lf-list a::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+  .lf-list a:hover{background:var(--bg)}
+  .lf-list .adm-name{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.1rem}
+  .lf-list .adm-say{grid-column:1;font-size:.95rem}
+  .lf-list .adm-n{grid-column:2;grid-row:1 / span 2}
+}
+@media (max-width:520px){   /* Sign out sits beside Menu, so the bar keeps to two lines with Parent Portal in it too */
+  .lf-top{column-gap:12px;row-gap:2px}
+  .lf-top .adm-acct{display:contents}
+  .lf-top .adm-acct a{order:2;font-size:.9rem}
+  .lf-top .adm-acct button{order:1;margin-left:auto;font-size:.9rem}
+  .lf-top::after{content:"";order:1;flex:0 0 100%}   /* the links start the second line */
+}
+@media (max-width:380px){.lf-top{column-gap:9px}.lf-top .adm-acct a{font-size:.85rem}}
+@media (max-width:759px){
+  .lf-sec .lp-part,.lf-sec .lp-now,.lf-sec .lp-look,.lf-sec > .lp-foot{padding:16px 18px}
+}
