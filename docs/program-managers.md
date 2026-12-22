@@ -5,7 +5,9 @@
 With the switch `listingPage` on (`/edit/switches/`, `data/switches.json`; off when built, and M4 uses the same one), a
 manager's way in and their page are about their listing, whether or not they pay. Off, everything below is as it was:
 the tabs on each listing's box, the Premium tab, the strip of account tabs and the menu's "Go premium". Nothing anyone
-could do is gone, and nobody gains or loses anything: the same tools move to new places, with the same rules.
+could do is gone, and nobody gains or loses anything: the same tools move to new places, with the same rules. With a
+second switch, `listingFrame`, the same parts sit in a frame with a side menu, one open at a time: "The managers page in a
+frame of its own (step M5)", below.
 
 - **The menu's button** (`navRole()` in `site.js`, from the mark `data-lp` the build puts on the menu's account button).
   A manager with a listing gets a yellow "Your listing" ("Your listings" for more than one, from `me.claims`, kept on
@@ -51,7 +53,7 @@ could do is gone, and nobody gains or loses anything: the same tools move to new
   stop saying "tab" while the switch is on.
 - **Counted** as before (`docs/search-and-analytics.md`): opening a part sends the `pas_claim` step its tab sent
   (`tab_update` for Days, hours and price, and so on), and a "What now?" button `now_<id>`. Nothing about which listing.
-- **Tests** read a part through `openPart()` in `tests/lib/managers.mjs`, which works in both layouts; `lpOff()` there
+- **Tests** read a part through `openPart()` in `tests/lib/managers.mjs`, which works in every layout; `lpOff()` there
   turns the page off for one browser.
 
 ### Premium inside the page (step M4)
@@ -73,7 +75,8 @@ free for families. Nothing about what premium includes, its price or how it is p
   Who's looking's spot needs its numbers there. The spots are written from the master plan's table "Free, claimed,
   premium": a step that adds to premium adds to its spot, and to `premiumTease()` too while the switch can be off.
 - **"How families see you."** The listing as a family sees it, beside the parts on a computer (`.lp-side`, which stays
-  in view as the page scrolls) and right after "What now?" on a phone, with "Only you see this." Two choices, Now and
+  in view as the page scrolls) and right after "What now?" on a phone (an item of the side menu in step M5's frame),
+  with "Only you see this." Two choices, Now and
   With premium, starting on Now. Now: the name, what it is (the listing's own first sentence), its grades or a camp's
   ages, its next event, and its days (a camp's weeks), hours and price, each "Not posted yet" when it isn't. With
   premium: the same, with labeled blanks for photos, the logo, an offer line, its own words and the question button. It
@@ -102,6 +105,69 @@ free for families. Nothing about what premium includes, its price or how it is p
   premium", "Finish signing up", or a free program's button) and `premium_hide`. They use the step field Tag Manager
   already sends.
 - **Tests:** 80 (the site's side) and 81 (a browser).
+
+### The managers page in a frame of its own (step M5)
+
+With the switch `listingFrame` on as well (`/edit/switches/`; off when built, and it does nothing while `listingPage` is
+off), `/managers/` becomes a place of its own for someone with a listing, the way `/edit/` is for the team: a bar across
+the top, a menu down the side in groups, and one part of the listing open beside it. The parts, what is in them, the
+spots, the preview, the price, every permission and every email are steps M3's and M4's, unchanged. Off, the page is the
+one column described above.
+
+- **The same address.** The frame is drawn by `groups.js` on `/managers/` (`lfFrame()`, `lfFinish()` and the rest, after
+  `lpBand()`), from the mark `data-frame` the build puts on the page's box (`LISTING_FRAME` in `build.mjs`). So every
+  link already sent in an email opens the same thing, and the page keeps counting its steps, which a new signed-in page,
+  a quiet one, couldn't.
+- **Who gets it.** Someone signed in with a claim that stands. Signed out, with no claim, or with claims that only wait
+  or were declined, `/managers/` is the public page (or the claim's own page), as before. While the owner edits the
+  site's wording (`pas-edit`) there is no frame either, since that needs the page's own words.
+- **No flash of the public menu.** A few lines in the page's head (`listingFrameHead()`) read what the device already
+  knows (`pas-in`, `pas-role`, `pas-claims`, and `pas-lf`, which is `0` while none of the account's claims stands)
+  before anything is drawn, and put `mf` on the page, which hides the public menu, the band and the footer. Until the
+  site has answered, the bar shows with "Opening your listing…". If the script never arrives, the public page shows. A
+  first visit on a new device starts public and changes once the site has answered.
+- **Nothing of the public site in it.** The strip above the menu, the menu, the band and the footer are taken out of the
+  page, not only hidden, so a keyboard and a screen reader never land in them. Signing out, or giving up the last claim,
+  puts each back where it was.
+- **The top bar.** The site's mark and "Your listing" ("Your listings" for several), which opens "What now?"; "See your
+  public page"; "View the site"; Parent Portal, for a manager who is also a parent; and Sign out. On a narrow phone Sign
+  out sits beside Menu, so the bar keeps to two lines.
+- **The side menu** (`LF_GROUPS`), with the open item marked (`aria-current="page"`). An item with nothing in it for the
+  listing, and a group with no items, isn't shown. A step that adds a part gives it a group there.
+
+  | Group | Items | What it is |
+  |---|---|---|
+  | (no heading, first) | What now? | "What now?", with the space question as its last row |
+  | Your listing | How families see you | The preview, with Now and With premium, the price and the button (step M4) |
+  | | Days, hours and price; Photos and words; Your events | The parts of those names |
+  | Families | Families asking; Who's looking | The parts of those names |
+  | Spread the word | Spread the word | The part of that name, with the Sponsored tile |
+  | Your account | Billing and your claim | The foot: billing, the emails about the listing, claiming another, how claiming works, giving the claim up |
+
+  Beside a name is a yellow count where families are waiting (Families asking), or where the part stands in a few words,
+  from the lines a phone's rows had (`LP_SAY`). There is no line for premium: it shows as a spot beside what it extends,
+  and under the preview.
+- **Several listings.** Their names are at the top of the side menu, one open at a time, with the dot on a name that has
+  something waiting. Picking one opens its "What now?". The last one opened is kept as before (`pas-lp-open`).
+- **One part open at a time,** "What now?" first. The others stay in the page, hidden, so something half typed is still
+  there after a look at another part. An item opened goes into the address (`#dates`), so a reload and the browser's Back
+  come back to it, and the cursor goes to its heading. An update waiting for the manager's yes stays above whichever is
+  open.
+- **"How families see you" is an item,** not a column beside the parts. A spot's "See how it looks" opens it, turned to
+  With premium. "Hide the premium extras on this page" takes the spots and that choice away, and the item stays, showing
+  the listing as it is; "See what premium adds" is under Billing and your claim.
+- **On a phone** (under 900 pixels, as in the admin) the side menu is behind "Menu" in the bar. "What now?" has the list
+  of parts under it, each with where it stands. A part opens as the page, with "Back to What now?" above it.
+- **Links.** Everything under "Links to a part" above opens the same thing, as an item, and in the frame `#dates` works
+  without `?l=` too. `goPart()` knows the frame, so every "What now?" button, "Not quite" and "We pick up there now"
+  still land in their fields.
+- **The look** is the admin's frame: one set of rules, `src/frame.css`, that both load, so the two don't drift (see "The
+  admin's own frame" in `docs/setup.md`). Only the last part of that file is this page's.
+- **Counted.** Opening an item sends the step its part sends on a phone (`docs/search-and-analytics.md`), once each time
+  it is opened. "What now?", "How families see you" and "Billing and your claim" send none, as before. On a computer the
+  parts used to be open without a tap, so their steps rise there once the frame is on.
+- **Tests:** 84 (the build) and 85 (a browser). `openPart()` in `tests/lib/managers.mjs` opens a part in all three
+  layouts; `frameOff()` and `column()` there turn the frame off for one browser, and `lpOff()` both.
 
 ## Your listing this month
 

@@ -162,7 +162,9 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   `event_changed` and `event_cancel`, never the event's words; with `listingPage` on, step M3, opening a part of the
   listing's page sends the step its tab sent, `tab_over` for Families asking, Who's looking and the space row,
   `tab_events`, `tab_photos`, `tab_update` for Days, hours and price, `tab_word` for Spread the word and `tab_premium`,
-  and a "What now?" button `now_asks`, `now_event`, `now_date` or `now_review`; and with it on, step M4, premium inside
+  and a "What now?" button `now_asks`, `now_event`, `now_date` or `now_review`; with `listingFrame` on too, step M5, each
+  item of the side menu sends its part's step when it's opened, on a computer as on a phone, so those counts rise on a
+  computer, where the parts used to be open without a tap; and with `listingPage` on, step M4, premium inside
   the page: `spot_events`, `spot_photos`, `spot_numbers` and `spot_share` ("See how it looks" in a spot),
   `preview_premium` ("With premium" on "How families see you"), `premium_open` ("Turn on premium", "Finish signing up"
   or a free program's "Turn premium on, at no charge") and `premium_hide`; and with `eventsImport` on, step B2,
