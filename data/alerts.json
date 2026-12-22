@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3300,141 +3300,6 @@
       "button": "See the camp"
     },
     {
-      "id": "off-belmont-academy-2026-12-21",
-      "kind": "dayoff",
-      "date": "2026-12-21",
-      "sendOn": "2026-12-06",
-      "schools": [
-        "belmont-academy"
-      ],
-      "programs": [],
-      "when": "Monday, December 21 to Friday, January 1",
-      "title": "No school at Belmont Academy: Winter break",
-      "text": "From Belmont Academy’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/belmont-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Belmont Academy’s week"
-    },
-    {
-      "id": "off-belmont-charter-2026-12-21",
-      "kind": "dayoff",
-      "date": "2026-12-21",
-      "sendOn": "2026-12-06",
-      "schools": [
-        "belmont-charter"
-      ],
-      "programs": [],
-      "when": "Monday, December 21 to Friday, January 1",
-      "title": "No school at Belmont Charter: Winter break",
-      "text": "From Belmont Charter’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/belmont-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Belmont Charter’s week"
-    },
-    {
-      "id": "off-byers-2026-12-21",
-      "kind": "dayoff",
-      "date": "2026-12-21",
-      "sendOn": "2026-12-06",
-      "schools": [
-        "byers"
-      ],
-      "programs": [],
-      "when": "Monday, December 21",
-      "title": "No school at Russell Byers: Interim conferences",
-      "text": "From Russell Byers’s own calendar. 3 listed programs have posted a camp: Camp TPS at The Philadelphia School, NLArts and Philly Art Center, Queen Village.",
-      "url": "https://phillyafterschool.org/byers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Russell Byers’s week"
-    },
-    {
-      "id": "off-community-academy-2026-12-21",
-      "kind": "dayoff",
-      "date": "2026-12-21",
-      "sendOn": "2026-12-06",
-      "schools": [
-        "community-academy"
-      ],
-      "programs": [],
-      "when": "Monday, December 21 to Friday, January 1",
-      "title": "No school at Community Academy: Winter break",
-      "text": "From Community Academy’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/community-academy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Community Academy’s week"
-    },
-    {
-      "id": "off-gla-southwest-2026-12-21",
-      "kind": "dayoff",
-      "date": "2026-12-21",
-      "sendOn": "2026-12-06",
-      "schools": [
-        "gla-southwest"
-      ],
-      "programs": [],
-      "when": "Monday, December 21 to Friday, January 1",
-      "title": "No school at GLA Southwest: Winter recess",
-      "text": "From GLA Southwest’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See GLA Southwest’s week"
-    },
-    {
-      "id": "off-hostos-2026-12-21",
-      "kind": "dayoff",
-      "date": "2026-12-21",
-      "sendOn": "2026-12-06",
-      "schools": [
-        "hostos"
-      ],
-      "programs": [],
-      "when": "Monday, December 21 to Wednesday, January 6",
-      "title": "No school at Hostos: Winter break",
-      "text": "From Hostos’s own calendar. 15 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank, The NeighborHub and The Schuylkill Center for Environmental Education.",
-      "url": "https://phillyafterschool.org/hostos/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Hostos’s week"
-    },
-    {
-      "id": "off-independence-charter-2026-12-21",
-      "kind": "dayoff",
-      "date": "2026-12-21",
-      "sendOn": "2026-12-06",
-      "schools": [
-        "independence-charter"
-      ],
-      "programs": [],
-      "when": "Monday, December 21 to Friday, January 1",
-      "title": "No school at Independence Charter: Winter break",
-      "text": "From Independence Charter’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/independence-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Independence Charter’s week"
-    },
-    {
-      "id": "off-wissahickon-charter-awbury-2026-12-21",
-      "kind": "dayoff",
-      "date": "2026-12-21",
-      "sendOn": "2026-12-06",
-      "schools": [
-        "wissahickon-charter-awbury"
-      ],
-      "programs": [],
-      "when": "Monday, December 21 to Friday, January 1",
-      "title": "No school at Wissahickon Charter (Awbury): Winter recess",
-      "text": "From Wissahickon Charter (Awbury)’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/wissahickon-charter-awbury/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Wissahickon Charter (Awbury)’s week"
-    },
-    {
-      "id": "off-wissahickon-charter-fernhill-2026-12-21",
-      "kind": "dayoff",
-      "date": "2026-12-21",
-      "sendOn": "2026-12-06",
-      "schools": [
-        "wissahickon-charter-fernhill"
-      ],
-      "programs": [],
-      "when": "Monday, December 21 to Friday, January 1",
-      "title": "No school at Wissahickon Charter (Fernhill): Winter recess",
-      "text": "From Wissahickon Charter (Fernhill)’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/wissahickon-charter-fernhill/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Wissahickon Charter (Fernhill)’s week"
-    },
-    {
       "id": "off-byers-2026-12-22",
       "kind": "dayoff",
       "date": "2026-12-22",
@@ -4541,12 +4406,8 @@
       ],
       "when": "Week of December 21",
       "title": "This week at Russell Byers",
-      "text": "Monday: No school: Interim conferences. Tuesday: No school: Winter break. Wednesday: No school: Winter break. Thursday: No school: Winter break. Friday: No school: Winter break.",
+      "text": "Tuesday: No school: Winter break. Wednesday: No school: Winter break. Thursday: No school: Winter break. Friday: No school: Winter break.",
       "lines": [
-        {
-          "when": "Monday",
-          "what": "No school: Interim conferences"
-        },
         {
           "when": "Tuesday",
           "what": "No school: Winter break"
@@ -4564,7 +4425,7 @@
           "what": "No school: Winter break"
         }
       ],
-      "first": "Monday: no school, Interim conferences; Tuesday: no school, Winter break",
+      "first": "Tuesday: no school, Winter break; Wednesday: no school, Winter break",
       "url": "https://phillyafterschool.org/byers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Russell Byers’s week"
     },
