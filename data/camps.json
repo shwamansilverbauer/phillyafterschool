@@ -2754,8 +2754,8 @@
    "phone": "215-542-7974",
    "website": "https://collegesettlement.org/",
    "registerUrl": "https://summercampsatcollegesettlement.campbrainregistration.com/",
-   "signup": "Summer 2026 registration is closed; the page doesn’t say yet when next summer’s opens.",
-   "note": "Prices are in a PDF on the camp’s Pricing & Discounts page. The bus goes only to the stops listed, and the stops a camper can use depend on the session.",
+   "signup": "Summer 2027 registration opens February 1, 2027.",
+   "note": "The sessions shown are summer 2026’s; the 2027 ones aren’t posted yet. Prices are in a PDF on the camp’s Pricing & Discounts page. The bus goes only to the stops listed, and the stops a camper can use depend on the session.",
    "vouch": {
     "kind": "nonprofit",
     "ein": "231381440"
@@ -2770,13 +2770,20 @@
      "url": "https://collegesettlement.org/pricing-and-discounts"
     }
    ],
-   "checked": "2026-12-15",
+   "checked": "2026-12-23",
    "check": {
     "url": "https://collegesettlement.org/day-camp",
     "how": "browser",
     "look": "Session dates, ages, the daily schedule and the Philadelphia bus stops are in the Day Camp page text. Prices are a PDF on /pricing-and-discounts.",
-    "notes": "Read in a headless browser on 2026-12-10; plain curl failed with TLS errors through the proxy that day. A donation pop-up covers the page buttons, so read the text or the links in the HTML."
-   }
+    "notes": "The next summer’s registration day sits above the last summer’s session dates. The site sometimes answers with an error on the first try, so try again. A donation pop-up covers the page buttons, so read the text or the links in the HTML."
+   },
+   "dates": [
+    {
+     "date": "2027-02-01",
+     "label": "Summer 2027 day camp registration opens",
+     "kind": "open"
+    }
+   ]
   },
   {
    "id": "ensemble-arts-summer-arts-sessions",
@@ -3633,6 +3640,138 @@
     "how": "browser",
     "look": "“Quick Facts for Families” has ages and the weekly price; “Camp Hours” and “Schedule & Fees” list the hours and each week’s dates. Registration days are in capitals under the intro.",
     "notes": "Read in a headless browser on 2026-12-21; a plain fetch was not tried. The heading says 2026 while the weekdays fit 2027: check which year the page names next time."
+   }
+  },
+  {
+   "id": "northeast-family-ymca-day-camp",
+   "name": "Northeast Family YMCA summer camp",
+   "what": "Age-grouped day camp at the Northeast Family Y and at Holy Family University in Northeast Philadelphia, with a sports camp for ages 9 to 12.",
+   "types": [
+    "daycamp",
+    "movement"
+   ],
+   "ages": "Ages 4–11 at the Y; 6–14 at Holy Family University",
+   "ageMin": 4,
+   "ageMax": 14,
+   "season": 2027,
+   "weeks": "June 14 to August 20, 2027, booked by the week; the Holy Family University site runs the week of June 21 and from July 5 to August 6",
+   "hours": "7 am to 6 pm",
+   "extended": "Before and after care are included in the price.",
+   "cost": "$315 a week for members and $395 for non-members; Sports Combo is $330 and $415. $10 off each week when you register before April 1.",
+   "weekly": 315,
+   "price": "paid",
+   "aid": "The Y’s Financial Assistance Program is available to members who qualify. The Northeast Family Y accepts subsidy.",
+   "address": "11088 Knights Rd; 9801 Frankford Ave",
+   "neighborhoods": [],
+   "phone": "215-608-5823",
+   "website": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+   "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+   "note": "Ages 4 and 5 start the week of June 21 and end August 13. The phone number is the Greater Philadelphia YMCA’s main line.",
+   "dates": [
+    {
+     "date": "2027-01-06",
+     "label": "Summer 2027 day camp sign-ups open for family memberships",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-13",
+     "label": "Summer 2027 day camp sign-ups open for members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-20",
+     "label": "Summer 2027 day camp sign-ups open for non-members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-03-31",
+     "label": "Last day for $10 off each week of camp",
+     "kind": "early"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Northeast Family YMCA summer camp",
+     "url": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/"
+    },
+    {
+     "label": "Northeast Family YMCA 2027 camp planner",
+     "url": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf"
+    }
+   ],
+   "checked": "2026-12-23",
+   "check": {
+    "url": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+    "how": "browser",
+    "look": "Registration dates, addresses, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+    "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text."
+   }
+  },
+  {
+   "id": "willow-grove-ymca-day-camp",
+   "name": "Willow Grove YMCA summer camp",
+   "what": "Age-grouped day camp at the Willow Grove Y in Hatboro and at elementary schools in Glenside and Huntingdon Valley, plus gymnastics, basketball, theater and creative arts camps.",
+   "types": [
+    "daycamp",
+    "movement",
+    "art",
+    "theater"
+   ],
+   "ages": "Ages 4–15, depending on the camp and site",
+   "ageMin": 4,
+   "ageMax": 15,
+   "season": 2027,
+   "weeks": "June 7 to September 3, 2027, booked by the week; most camps end by August 20, and the two school sites run June 21 to August 13",
+   "hours": "7 am to 6 pm",
+   "extended": "Before and after care are included in the price.",
+   "cost": "$350 a week for members and $400 for non-members; one-week specialty camps are $385 to $455 for members and $485 to $570 for non-members. $10 off each week when you register before April 1.",
+   "weekly": 350,
+   "price": "paid",
+   "aid": "The Y’s Financial Assistance Program is available to members who qualify. The two school sites accept subsidy.",
+   "town": "Hatboro, PA",
+   "address": "3300 Davisville Rd, Hatboro, PA 19040",
+   "phone": "215-608-5823",
+   "website": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+   "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+   "note": "The other sites are Copper Beech Elementary in Glenside and Rydal East Elementary in Huntingdon Valley. Each camp runs only some weeks; the camp planner shows which. The last two weeks have one specialty camp each. The phone number is the Greater Philadelphia YMCA’s main line.",
+   "dates": [
+    {
+     "date": "2027-01-06",
+     "label": "Summer 2027 day camp sign-ups open for family memberships",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-13",
+     "label": "Summer 2027 day camp sign-ups open for members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-20",
+     "label": "Summer 2027 day camp sign-ups open for non-members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-03-31",
+     "label": "Last day for $10 off each week of camp",
+     "kind": "early"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Willow Grove YMCA summer camp",
+     "url": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/"
+    },
+    {
+     "label": "Willow Grove YMCA 2027 camp planner",
+     "url": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf"
+    }
+   ],
+   "checked": "2026-12-23",
+   "check": {
+    "url": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+    "how": "browser",
+    "look": "Registration dates, addresses, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+    "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text."
    }
   }
  ],
