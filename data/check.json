@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 510,
+    "pages": 514,
     "pagesNeedingABrowser": 111,
-    "pagesNeedingAPerson": 27,
-    "links": 520,
+    "pagesNeedingAPerson": 28,
+    "links": 522,
     "pickupLinks": 138,
     "pickupOnAStoredList": 116,
     "pickupFromAThirdPartyList": 0,
@@ -3923,6 +3923,18 @@
       "school": "vare-washington",
       "relation": "nearby",
       "checked": "2026-12-19"
+    },
+    {
+      "program": "allens-lane-art-center",
+      "school": "henry",
+      "relation": "nearby",
+      "checked": "2026-12-23"
+    },
+    {
+      "program": "allens-lane-art-center",
+      "school": "houston",
+      "relation": "nearby",
+      "checked": "2026-12-23"
     }
   ],
   "pages": [
@@ -5141,6 +5153,30 @@
       "lists": []
     },
     {
+      "url": "https://allenslane.org/",
+      "how": "fetch",
+      "programs": [
+        "allens-lane-art-center"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://allenslane.org/about/",
+      "how": "fetch",
+      "programs": [
+        "allens-lane-art-center"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://allenslane.org/about/membership/",
+      "how": "fetch",
+      "programs": [
+        "allens-lane-art-center"
+      ],
+      "lists": []
+    },
+    {
       "url": "https://anderson.philasd.org/",
       "how": "fetch",
       "programs": [
@@ -5352,6 +5388,15 @@
       "why": "A JavaScript app: a plain fetch is redirected to an Active.com loader that returns no text, so Phield House’s vacation-day dates and prices were not read.",
       "programs": [
         "phield-house"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://canvas.allenslane.org/classes?level=Children",
+      "how": "person",
+      "why": "Allens Lane Art Center’s class sign-up site answers a plain fetch with a “We’re verifying your browser” check (HTTP 429, a Vercel Security Checkpoint). A person reads each class’s days, times and price. Its main site, allenslane.org, reads normally.",
+      "programs": [
+        "allens-lane-art-center"
       ],
       "lists": []
     },
