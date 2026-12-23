@@ -128,7 +128,7 @@ test('events (step B1): the runs rate it; in shadow it waits with “would publi
 });
 
 test('events (step B1): the rules and a run hold one for the owner, who publishes it as one commit or declines it with a reason its manager is emailed; only Decide sees who sent it', async ({ api, site, github, mail }) => {
-  const t = Date.now().toString(36), email = `evheld${t}@phillyartcenter.com`, m = api().as(email, 'Robin', 'Vale');
+  const t = Date.now().toString(36), email = `evheld${t}@phillyartcenter.com`, m = api().as(email, 'Robin', 'Vale'), m2 = api().as(`evheld${t}@made-institute.com`, 'Robin', 'Vale');
   withKey(site); github.repo.put('data/events.json', asFile([])); setSwitch(site, github, 'on');
   try {
     await m.okay('POST', 'claim_add', { listing: PAC_CAMP });
@@ -151,14 +151,25 @@ test('events (step B1): the rules and a run hold one for the owner, who publishe
     // Its pull request closed without a merge, or its entry taken off main by hand: it waits for the owner again.
     await m.okay('POST', 'event_save', form(PAC_CAMP, { topics: ['art'], title: 'Clay Day', note: 'Make a pot.', id: x.id, date: plus(today(), 20) })); let r = row(site, x.id); ok(+r.pr > 0);
     Object.assign(github.pulls[r.pr], { state: 'closed' }); github.repo.put('data/events.json', asFile([])); await hourly(api); r = row(site, x.id); eq(r.state, 'held'); eq(r.hold, 'pr-closed');
-    // Someone on the team with Listings and not Decide (Marketing) sees the event, not who sent it, and has no buttons.
+    // Someone on the team with Listings and not Decide (Marketing) sees which listing, the event's kind, its day and why it
+    // waits, and nothing its manager wrote, who sent it or a button. This one was published and has no page on the site.
     const owner = edPage(site, 'people'), jo = `evhelp${t}@example.test`; fs.rmSync(path.join(site.dir, 'phillyafterschool-people-write.json'), { force: true });
     await fetch(`${site.base}/edit/people/`, { method: 'POST', headers: { Cookie: site.adminCookie(), 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: owner.csrf(await owner.get()), do: 'add', email: jo, name: 'Jo Admin', preset: 'marketing' }).toString(), redirect: 'manual' });
     const as = edPage(site, 'updates', 'pas_s=' + site.seed(jo, 'Jo', 'Admin').sid), seen = await as.get();
-    includes(panel(seen, x.id), 'Clay Day'); excludes(panel(seen, x.id), email); excludes(panel(seen, x.id), 'event_ok'); includes(panel(await up.get(), x.id), email);
+    const long = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    const box1 = (html, id) => { const i = html.indexOf(`data-event="${id}"`); ok(i > 0, 'its panel is there'); return html.slice(html.indexOf('>', i) + 1, html.indexOf('</div>', i)); }, says = h => h.replace(/<\/(h3|p)>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const mine = box1(seen, x.id); eq(says(mine), `Philly Art Center (summer camp) Event: new words Open house, ${long(plus(today(), 20))}. Its pull request was closed without a merge. Waiting for a decision.`);
+    includes(mine, `../listings/?l=${encodeURIComponent(PAC_CAMP)}`); for (const s of ['Clay Day', 'clay-day', 'Make a pot', 'Ages 5', email, 'Robin', 'event_ok', 'event_no']) excludes(seen, s);
+    html = await up.get(); for (const s of ['Clay Day', 'Make a pot.', 'Ages 5 to 10', email, 'value="event_ok"', 'value="event_no"']) includes(panel(html, x.id), s);
+    // One that is on the site, with new words waiting: the title and kind families see there, and none of the new ones.
+    await m2.okay('POST', 'claim_add', { listing: MADE }); site.eventLive(LATE); github.repo.put('data/events.json', asFile([LATE])); github.repo.put(`links/www.made-institute.com/zipper-${t}`, '<p>Zipper Club</p>');
+    await m2.okay('POST', 'event_save', form(MADE, { id: LATE.id, title: 'Zipper Club', kind: 'night-out', topics: ['art'], date: LATE.date, start: LATE.start, end: LATE.end, where: 'else', place: 'The Button Loft', ages: 'Ages 9 to 12', cost: 'paid', price: '$12 a person', link: `https://www.made-institute.com/zipper-${t}`, note: 'Bring a jacket.' }));
+    const theirs = ['Zipper Club', 'Parents’ night out', 'The Button Loft', 'Ages 9 to 12', '$12 a person', `zipper-${t}`, 'Bring a jacket.', 'On the site meanwhile'], jos = await as.get();
+    eq(says(box1(jos, LATE.id)), `MADE Institute: Sunday Sewing Event: new words ${LATE.title} (Free trial class), ${long(LATE.date)}, 1 to 3 pm. The queue run hasn’t read it yet. Waiting for a decision.`); for (const s of theirs) excludes(box1(jos, LATE.id), s);
+    html = await up.get(); for (const s of [...theirs, `On the site meanwhile: “${LATE.title}”`]) includes(panel(html, LATE.id), s);
     await as.post({ csrf: up.csrf(await up.get()), event: x.id, ver: row(site, x.id).ver, do: 'event_no', why: 'other' }); eq(row(site, x.id).state, 'held', 'and a button pressed anyway does nothing');
     site.dropEditors('evhelp');
-  } finally { noKey(site); setSwitch(site, github, 'shadow'); await drop(m, PAC_CAMP); }
+  } finally { noKey(site); setSwitch(site, github, 'shadow'); await drop(m, PAC_CAMP); await drop(m2, MADE); site.eventLive(LATE); github.repo.put('data/events.json', asFile([])); }
 });
 
 test('events (step B1): an event on the site that its manager moves or cancels says so in the public answer at once, as the words the page shows; ten for a listing that pays, one for a free premium one', async ({ api, site, github }) => {

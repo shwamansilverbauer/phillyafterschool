@@ -41,7 +41,9 @@ Nothing paid changes an order: the bulletin is by date, and only distance moves 
 4. **It publishes.** With the autopilot `on`, a run's `ok` puts the event in a pull request the site opens itself,
    `manager-event-<listing>-<batch>`, and the hourly merge takes it once the gate has checked it (`event_check`). In
    `shadow` or `off`, or held, it waits on Needs you and on Updates to approve: Publish (needs `publish`) is one commit to
-   `data/events.json` on `main`, and Decline (needs `decide`) picks the reason its manager is emailed.
+   `data/events.json` on `main`, and Decline (needs `decide`) picks the reason its manager is emailed. Without `decide`,
+   Updates to approve shows one as its listing's page on Listings does (`ev_waiting_html()`): the listing, its kind, its
+   day and why it waits, with the title the site has when it is on the site, and nothing else its manager wrote.
 5. **After.** Its manager gets "Your event is live" once, when it is on the site, or "We couldn't post this one yet"
    with the reason when the owner declined it. Both are on `/edit/emails/`, and both send the manager "under Events in
    your listing's tools", which is right on the tabs and on the listing's page (step M3 reworded the sentence that said
