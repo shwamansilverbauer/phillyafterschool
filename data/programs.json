@@ -31672,5 +31672,117 @@
         "checked": "2026-12-23"
       }
     }
+  },
+  {
+    "id": "yalc-pollock",
+    "name": "Young Achievers Learning Center at Pollock",
+    "what": "Before and after care inside Pollock from Young Achievers Learning Center: a snack, homework help and project-based activities",
+    "types": [
+      "aftercare"
+    ],
+    "keywords": [
+      "aftercare",
+      "after school",
+      "before care",
+      "homework help",
+      "YALC",
+      "Young Achievers",
+      "Pollock"
+    ],
+    "address": "2875 Welsh Rd",
+    "grades": "K-8",
+    "gradeNote": "Young Achievers’ site says it serves kindergarten to 8th grade; ask which grades it takes at Pollock",
+    "hours": "Young Achievers’ site says it takes children from school dismissal until about 5:45 pm, including early dismissals, and runs a before-school program from 7:15 am.",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "pickupBy": "5:45 pm",
+    "cost": "Not posted. Young Achievers’ site says to call 215-698-2347 for current fees, and that fees may vary due to funding.",
+    "phone": "215-698-2347",
+    "email": "",
+    "website": "https://yalcpa.org/",
+    "register": {
+      "how": "phone",
+      "note": "Call Young Achievers. Its online enrollment form doesn’t offer Pollock as a location yet."
+    },
+    "note": "Young Achievers’ own site lists Pollock Elementary among its locations, but its times are for all its schools: it gives after care as starting at about 2:45 pm. Its About page still names only four of its schools, without Pollock. Call to confirm the days, times and price at Pollock.",
+    "sources": [
+      {
+        "label": "Young Achievers Learning Center",
+        "url": "https://yalcpa.org/"
+      },
+      {
+        "label": "Young Achievers: about us and questions",
+        "url": "https://yalcpa.org/about/"
+      }
+    ],
+    "lastVerified": "2026-12-23",
+    "schools": {
+      "pollock": {
+        "relation": "onsite",
+        "note": "Young Achievers’ own site lists Pollock Elementary among its locations. Call to confirm the times for Pollock.",
+        "sources": [
+          {
+            "label": "Young Achievers Learning Center",
+            "url": "https://yalcpa.org/"
+          }
+        ],
+        "checked": "2026-12-23"
+      }
+    }
+  },
+  {
+    "id": "pollock-clubs",
+    "name": "School after-school activities",
+    "what": "After-school activities Pollock runs for its own students, set by grade",
+    "types": [
+      "clubs"
+    ],
+    "keywords": [
+      "clubs",
+      "after-school activities",
+      "extracurricular",
+      "Pollock"
+    ],
+    "address": "",
+    "grades": null,
+    "gradeNote": "Set by grade; ask the school",
+    "hours": "Not published; ask the school office",
+    "cost": "Not published",
+    "notPosted": [
+      "days",
+      "hours",
+      "cost",
+      "grades"
+    ],
+    "phone": "215-400-3210",
+    "email": "",
+    "website": "https://pollock.philasd.org/",
+    "register": {
+      "how": "school",
+      "note": "Ask the school office (215-400-3210). The handbook says space is limited, first come, first served."
+    },
+    "note": "The school’s 2026/2027 family handbook says students are offered a variety of after-school activities by grade, with the list out by October 1st. The list isn’t on the school’s site; ask the office what runs and what still has room.",
+    "sources": [
+      {
+        "label": "Pollock Family Handbook 2026/2027",
+        "url": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view"
+      },
+      {
+        "label": "Robert B. Pollock School",
+        "url": "https://pollock.philasd.org/"
+      }
+    ],
+    "lastVerified": "2026-12-23",
+    "schools": {
+      "pollock": {
+        "relation": "onsite",
+        "checked": "2026-12-23"
+      }
+    }
   }
 ]

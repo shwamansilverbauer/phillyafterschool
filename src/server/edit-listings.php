@@ -77,8 +77,13 @@ if ($one) {
       if (ev_past($e, $today)) $say = 'Over';
       elseif (in_array($r['state'], array('sent', 'held'), true)) $say = ($r['live'] !== '' ? 'Live, with its earlier words. The new ones wait: ' : 'Waiting: ') . ev_why($r, CONTENT_RULES, $mode);
       else { list(, $say) = event_state_words($r, time()); $say = str_replace('your change', 'its manager’s change', $say); }
+      // Its title is its manager's words. One turned down for naming a child or a person shows to nobody. Without Decide,
+      // only a title families can read now shows, as the site has it: an event that isn't on the site, or new words that
+      // wait on one that is, never do. With no title an event is its kind, its day and where it stands, and has no link.
       $b = event_built((string) $r['id']);
-      $events[] = array('title' => $e['title'], 'kind' => ev_kind($e), 'when' => ev_when($e), 'date' => $e['date'], 'say' => $say, 'url' => $b ? '../../bulletin/' . $b['s'] . '/' : '');
+      $named = $r['state'] === 'off' && $r['hold'] === 'child-named';
+      $title = $named ? '' : ($decide ? $e['title'] : ($b ? $b['t'] : ''));
+      $events[] = array('title' => $title, 'kind' => ev_kind($b && !$decide ? array('kind' => $b['k']) : $e), 'when' => $title !== '' ? ev_when($e) : ev_day($e['date']), 'date' => $e['date'], 'say' => $say, 'url' => $b && $title !== '' ? '../../bulletin/' . $b['s'] . '/' : '');
     }
     usort($events, function ($a, $b) use ($today) { $pa = $a['date'] < $today; $pb = $b['date'] < $today; return $pa <=> $pb ?: ($pa ? strcmp($b['date'], $a['date']) : strcmp($a['date'], $b['date'])); });
     $limit = (int) $try(function () use ($key) { return events_limit($key); }, 0);
@@ -246,7 +251,7 @@ $btn = function ($do, $label, $cls = 'btn') { return '<button class="' . $cls . 
 
   <?php if ($EVENTS_ON) { ?><section id="events">
     <h2>Events<?php if ($events) echo ' (' . count($events) . ')'; ?></h2>
-    <?php if (!$events) { ?><p>None in the last 60 days or ahead.</p><?php } else { ?><ul><?php foreach ($events as $e) { ?><li><?php if ($e['url'] !== '') { ?><a href="<?php echo le($e['url']); ?>"><?php echo le($e['title']); ?></a><?php } else { ?><b><?php echo le($e['title']); ?></b><?php } ?> (<?php echo le($e['kind']); ?>), <?php echo le($e['when']); ?>. <?php echo le(rtrim($e['say'], '.')); ?>.</li><?php } ?></ul><?php } ?>
+    <?php if (!$events) { ?><p>None in the last 60 days or ahead.</p><?php } else { ?><ul><?php foreach ($events as $e) { ?><li><?php if ($e['title'] === '') { ?><b><?php echo le($e['kind']); ?></b><?php } else { if ($e['url'] !== '') { ?><a href="<?php echo le($e['url']); ?>"><?php echo le($e['title']); ?></a><?php } else { ?><b><?php echo le($e['title']); ?></b><?php } ?> (<?php echo le($e['kind']); ?>)<?php } ?>, <?php echo le($e['when']); ?>. <?php echo le(rtrim($e['say'], '.')); ?>.</li><?php } ?></ul><?php } ?>
     <?php if ($s['claim'] === 'ok') { ?><p class="hint"><?php echo (int) $used; ?> of the <?php echo $limit === 1 ? 'one it' : (int) $limit . ' it'; ?> can have up at once.</p><?php } ?>
     <?php foreach ($sources as $x) { ?><p>Brings events in from <?php if ($x['kind'] === 'page') { ?>its events page, <a href="<?php echo le($x['url']); ?>" rel="noopener noreferrer" target="_blank"><?php echo le($x['url']); ?></a><?php } else { ?>a Google Sheet<?php } ?>: <?php echo (int) $x['ok'] === 0 ? 'waiting for a yes, since the page is on another site' : ((int) $x['ok'] < 0 ? 'turned down, since the page is on another site' : ((int) $x['read'] > 0 ? 'last read ' . le(lst_day($x['read'])) : 'not read yet')); ?>.</p><?php } ?>
     <?php if ($found) { ?><p class="hint"><?php echo lplural($found, 'event found there', 'events found there'); ?>, waiting for its manager’s OK or skipped.</p><?php } ?>

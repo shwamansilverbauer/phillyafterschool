@@ -7569,7 +7569,7 @@ $HOODS = json_decode('${php(Object.fromEntries([...teamHoods].filter(([h]) => us
 $SCHOOLS_AZ = json_decode('${php(Object.fromEntries(schools.map(s => [s.id, s.shortName]).sort(byName)))}', true);
 $TESTS = json_decode('${php(Object.fromEntries(testListings.map(p => ['p:' + p.id, p.name])))}', true);
 $PREMIUM_ON = ${GROUPS.premium !== 'off' ? 'true' : 'false'};
-$CFG = json_decode('${php({ premium: GROUPS.premium, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), requests: REQUESTS, eventsOn: EVENTS, eventsRules: EVENT_RULES, events: EVENTS ? Object.fromEntries(shownEvents.map(e => [e.id, { s: e.slug }])) : {} })}', true);
+$CFG = json_decode('${php({ premium: GROUPS.premium, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), requests: REQUESTS, eventsOn: EVENTS, eventsRules: EVENT_RULES, events: EVENTS ? Object.fromEntries(shownEvents.map(e => [e.id, { s: e.slug, t: e.title, k: e.kind }])) : {} })}', true);
 $RB = array('days' => ${READ_BACK.readBackDays}, 'runs' => array(${READ_BACK.queueRunTimes.map(t => `'${t}'`).join(', ')}), 'now' => time(), 'wait' => 1200);`;
   return editAutopilotPage('src/server/edit-listings.php', { title: 'Listings', description: 'Every program and camp, who has claimed theirs, and one page for each.', pathName: 'edit/listings/', extra, need: ['/*CONTENT*/', '/*EVENTS*/', '/*READBACK*/', '/*LISTINGS*/', '/*API*/'] })
     .replace('/*LISTINGS*/', () => listingsPhp())

@@ -2,13 +2,14 @@
 // when a manager last did anything, what it has and how many families ask; the filters and the download as filtered;
 // one page for each listing, with the claims page's own buttons, which come back to it; the listing names on Claims,
 // Premium listings and Updates to approve linking there; and the search on the admin home. Someone with Listings and
-// not Decide never sees a manager's name or address, what a manager wrote, or a button, on the page or in the file.
+// not Decide never sees a manager's name or address, what a manager wrote (an event's title too, until the site has
+// it), or a button, on the page or in the file.
 // Made-up people only.
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, ok, eq, deepEq, includes, excludes, matches, person, someone, ROOT } from '../lib/harness.mjs';
 import { programs, camps, schools } from '../lib/data.mjs';
-import { LATE, MADE } from '../lib/events.mjs';
+import { LATE, MADE, asFile, event, plus, today } from '../lib/events.mjs';
 
 const form = o => new URLSearchParams(o).toString();
 const sid = (site, email, first) => 'pas_s=' + site.seed(email, first).sid;
@@ -210,6 +211,52 @@ test('a listing’s events are on its page with where each stands', async (ctx) 
     const h = part((await owner.get(`listings/?l=${MADE}`)).html, 'events');
     includes(h, `<a href="../../bulletin/${LATE.slug}/">${ent(LATE.title)}</a>`); includes(words(h), 'Live.'); includes(h, 'can have up at once');
   } finally { if (made) await m.post('claim_drop', { listing: MADE }); }
+});
+
+test('someone without Decide sees an event that isn’t on the site by its kind, day and state only, and one that is under the title the site has; a title turned down for naming a child or a person shows to nobody', async (ctx) => {
+  const { site, github } = ctx, t = Date.now().toString(36), owner = pages(site, site.adminCookie()), mkt = `lst-ev-${t}@example.test`;
+  const file = github.repo.read('data/events.json'); github.repo.put('data/events.json', asFile([LATE]));   // main has the one that is on the site, whatever an earlier test left there
+  const email = someone('lstevm'), m = ctx.api().as(email, 'Robin', 'Vale'); let made = false;
+  const day = n => plus(today(), n), long = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const send = o => m.okay('POST', 'event_save', { listing: MADE, id: '', topics: ['art'], start: '10:00', end: '12:00', where: 'signup', at: 0, place: '', address: '', ages: 'Ages 5 to 10', cost: 'free', price: '', signup: 'none', link: '', note: '', ...o });
+  const of = title => site.sql(`SELECT id, ver, state, hold, entry FROM events WHERE listing = '${MADE}'`).find(r => JSON.parse(r.entry).title === title);
+  const decline = async (title, why) => { const r = of(title); includes(decodeURIComponent((await owner.post('updates/', { csrf: csrf((await owner.get('updates/')).html), event: r.id, ver: String(r.ver), do: 'event_no', why })).to), 'Declined'); const now = of(title); eq(now.state, 'off'); eq(now.hold, why); };
+  const press = async does => owner.post('claims/', { csrf: csrf((await owner.get('claims/')).html), id: String(site.sql(`SELECT id FROM claims WHERE listing = '${MADE}' AND status = 'ok'`)[0].id), do: does });
+  // The page as someone sees it: all of it, and the line for the event on one day.
+  const see = async who => { const r = await who.get(`listings/?l=${MADE}`); eq(r.status, 200); const li = [...part(r.html, 'events').matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x => x[1]); return { html: r.html, on: d => { const a = li.filter(x => x.includes(long(d))); eq(a.length, 1, 'one event on ' + d); return { raw: a[0], says: words(a[0]).trim() }; } }; };
+  try {
+    if (!site.sql(`SELECT 1 FROM claims WHERE listing = '${MADE}' AND status = 'ok'`).length) { site.seed(email, 'Robin', 'Vale'); await give(owner, email, MADE); made = true; }
+    ok(made, 'nobody else holds it, so its manager here can post');
+    await press('premium_on'); await press('events_on');   // room for all of them at once
+    await add(site, owner, mkt, 'Sam', 'marketing'); const M = pages(site, sid(site, mkt, 'Sam'));
+    // One turned down for a claim; then one that names someone, first while it waits and then turned down for it.
+    const best = `Best Quilts ${t}`, named = `Sewing with Miss Quillfeather ${t}`, wait = `Button Day ${t}`, fresh = `Zipper Club ${t}`, past = `Thread Fair ${t}`;
+    await send({ title: best, kind: 'workshop', date: day(31), note: 'The best sewing in Philadelphia, guaranteed.' }); await decline(best, 'claim');
+    await send({ title: named, kind: 'show', date: day(32) }); eq(of(named).state, 'held'); eq(of(named).hold, 'child-named');
+    let o = await see(owner), k = await see(M);
+    includes(o.on(day(32)).says, `${named} (Show or performance), ${long(day(32))}, 10 am to noon. Waiting: It names a child.`, 'whoever decides on it reads it first');
+    eq(k.on(day(32)).says, `Show or performance, ${long(day(32))}. Waiting: It names a child.`); excludes(k.html, 'Quillfeather');
+    await decline(named, 'child-named');
+    // One that waits for the queue run; one on the site, whose new title waits; and one that was up and is over.
+    await send({ title: wait, kind: 'family', date: day(33) }); eq(of(wait).state, 'sent');
+    site.eventLive(LATE); site.eventLive(event(86, { host: MADE, title: past, kind: 'info', date: day(-3) }));
+    o = await see(owner); k = await see(M);
+    const onSite = `<a href="../../bulletin/${LATE.slug}/">${ent(LATE.title)}</a>`;
+    for (const x of [o, k]) { includes(x.on(LATE.date).raw, onSite); includes(x.on(LATE.date).says, '(Free trial class)'); includes(x.on(LATE.date).says, 'Live.'); }
+    await send({ id: LATE.id, title: fresh, kind: 'night-out', topics: LATE.topics, date: LATE.date, start: LATE.start, end: LATE.end, ages: LATE.ages });
+    o = await see(owner); k = await see(M);
+    // An owner reads every title but the one that named someone: that one is its kind, day and state, with no link.
+    includes(o.on(day(31)).says, `${best} (Workshop or one-day class), ${long(day(31))}, 10 am to noon. Not posted:`); includes(o.on(day(33)).says, `${wait} (Family event)`); includes(o.on(LATE.date).says, `${fresh} (Parents’ night out)`); includes(o.on(day(-3)).says, `${past} (Info session)`);
+    // Marketing: the kind, the day and the state of each that isn't on the site, and the title the site has for the one that is.
+    eq(k.on(day(31)).says, `Workshop or one-day class, ${long(day(31))}. Not posted: It makes a guarantee or a “best” claim.`);
+    eq(k.on(day(33)).says, `Family event, ${long(day(33))}. Waiting: The queue run hasn’t read it yet.`);
+    eq(k.on(day(-3)).says, `Info session, ${long(day(-3))}. Over.`);
+    includes(k.on(LATE.date).raw, onSite); includes(k.on(LATE.date).says, '(Free trial class)'); includes(k.on(LATE.date).says, 'Live, with its earlier words. The new ones wait: The queue run hasn’t read it yet.');
+    for (const x of [best, wait, fresh, past, 'guaranteed']) for (const y of [x, slug(x)]) excludes(k.html, y);
+    for (const x of [o, k]) {
+      const li = x.on(day(32)); eq(li.says, `Show or performance, ${long(day(32))}. Not posted: It names a child.`); excludes(li.raw, 'href'); for (const y of [named, slug(named), 'Quillfeather']) excludes(x.html, y);
+    }
+  } finally { if (file) github.repo.put('data/events.json', file); site.eventLive(LATE); if (made) { await press('premium_off'); await m.post('claim_drop', { listing: MADE }); } site.dropEditors('lst-'); }
 });
 
 test('when a manager last did anything: space, an answer to families, an event, a change or an offer line count; their own words don’t; and only for someone who holds the listing now', async (ctx) => {
