@@ -3475,7 +3475,7 @@
         has: function (c) { return !!c.events && (c.premium ? c.events.more : !c.free && c.events.max > c.events.limit); } }
     ];
     var pmGets = function (c, tab) {   // the lines for this listing, on the old tab or in the frame
-      return PM_GETS.filter(function (g) { return tab ? g.tab !== false : !g.has || g.has(c); }).map(function (g) { return { say: typeof g.say === 'function' ? g.say(c) : g.say, part: g.part, at: g.at }; });
+      return PM_GETS.filter(function (g) { return !(tab && g.tab === false) && (!g.has || g.has(c)); }).map(function (g) { return { say: typeof g.say === 'function' ? g.say(c) : g.say, part: g.part, at: g.at }; });
     };
     // The item in the frame: "What you get with premium", with the price and the way to turn it on, or "Your premium", the
     // same list as what the listing has, with neither. Each line opens the part it lives in, on a premium listing at the
