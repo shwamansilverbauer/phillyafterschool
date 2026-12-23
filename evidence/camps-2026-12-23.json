@@ -1,0 +1,295 @@
+{
+  "run": "camps-2026-12-23",
+  "items": [
+    {
+      "item": "camp:butchers-sew-shop-camp",
+      "kind": "update",
+      "listing": "c:butchers-sew-shop-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "check.notes",
+          "old": "Details live on the shop’s Jumbula registration site.",
+          "new": "Details live on the shop’s Jumbula registration site. It now refuses a plain fetch, but a headless browser reads it.",
+          "source": "https://butcher-s-sew-shop-junior.jumbula.com/summer-camp",
+          "quote": "Summer Camp at Butcher's Sew Shop Junior 2026",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "check.how",
+          "old": "fetch",
+          "new": "browser",
+          "source": "https://butcher-s-sew-shop-junior.jumbula.com/summer-camp",
+          "quote": "Summer Camp at Butcher's Sew Shop Junior 2026",
+          "read": "2026-12-23",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:play-on-philly-summer",
+      "kind": "update",
+      "listing": "c:play-on-philly-summer",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "signup",
+          "old": "The page says to complete the application to add your student to the waitlist.",
+          "new": "The page says applications will open starting in mid-January and to come back then. It also links an application form.",
+          "source": "https://playonphilly.org/programs/summer-program/",
+          "quote": "Applications will open starting in mid-January. Be sure to come back then!",
+          "read": "2026-12-23",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:bala-house-montessori-summer-camp",
+      "kind": "new-listing",
+      "listing": "c:bala-house-montessori-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Bala House Montessori summer camp",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Bala House’s preschool Montessori summer camp runs for 8 weeks, from June 14, 2027 – August 6, 2027.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A preschool Montessori camp with weekly themes, gardening, art, music, cooking, water play, outdoor games and visiting storytellers and petting zoos.",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "A fun, yet stimulating experience for preschoolers (2.9 – 6 years old) and first-time campers. (2.9 by June 15th)",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "nature",
+            "art"
+          ],
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "A fun, yet stimulating experience for preschoolers (2.9 – 6 years old) and first-time campers. (2.9 by June 15th)",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 2.9 (by June 15) to 6",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "A fun, yet stimulating experience for preschoolers (2.9 – 6 years old) and first-time campers. (2.9 by June 15th)",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 2.9 (by June 15) to 6",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Montessori Morning (3 – 6 years)",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 3,
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Montessori Morning (3 – 6 years)",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 6,
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Montessori Morning (3 – 6 years)",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "2027 Camp Tuition Schedule",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 6, 2027, in two four-week sessions: June 14 to July 9 and July 12 to August 6; closed June 18 and July 5",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Bala House’s preschool Montessori summer camp runs for 8 weeks, from June 14, 2027 – August 6, 2027.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 6, 2027, in two four-week sessions: June 14 to July 9 and July 12 to August 6; closed June 18 and July 5",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Session 1 June 14-July 9 (4 weeks, Closed Jun 18 & Jul 5) Session 2 July 12-Aug 6 (4 weeks) 8:30 a.m.-12 p.m. $1,577 $1,752 8:30 a.m.-3 p.m. $2,133 $2,368",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8:30 am to 3 pm; a half day ends at 12 pm",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Session 1 June 14-July 9 (4 weeks, Closed Jun 18 & Jul 5) Session 2 July 12-Aug 6 (4 weeks) 8:30 a.m.-12 p.m. $1,577 $1,752 8:30 a.m.-3 p.m. $2,133 $2,368",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Longer days end at 5 pm or 5:45 pm. Drop-off at 8 am adds $155 for the first session or $172 for the second.",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Session 1 June 14-July 9 (4 weeks, Closed Jun 18 & Jul 5) Session 2 July 12-Aug 6 (4 weeks) 8:30 a.m.-12 p.m. $1,577 $1,752 8:30 a.m.-3 p.m. $2,133 $2,368",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Longer days end at 5 pm or 5:45 pm. Drop-off at 8 am adds $155 for the first session or $172 for the second.",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "8:30 a.m.-3 p.m. $2,133 $2,368 8:30 a.m.-5 p.m. $2,614 $2,904 8:30 a.m.-5:45 p.m. $2,726 $3,028 To add 8:00 a.m. drop off $155 $172 *10% tuition discount if you enroll in more than one session by 2/26/2027.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "8:30 am to 3 pm: $2,133 for the first four-week session and $2,368 for the second. Half days are $1,577 and $1,752; days to 5:45 pm are $2,726 and $3,028. 10% off when you enroll in more than one session by February 26, 2027.",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Session 1 June 14-July 9 (4 weeks, Closed Jun 18 & Jul 5) Session 2 July 12-Aug 6 (4 weeks) 8:30 a.m.-12 p.m. $1,577 $1,752 8:30 a.m.-3 p.m. $2,133 $2,368",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "8:30 am to 3 pm: $2,133 for the first four-week session and $2,368 for the second. Half days are $1,577 and $1,752; days to 5:45 pm are $2,726 and $3,028. 10% off when you enroll in more than one session by February 26, 2027.",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "8:30 a.m.-3 p.m. $2,133 $2,368 8:30 a.m.-5 p.m. $2,614 $2,904 8:30 a.m.-5:45 p.m. $2,726 $3,028 To add 8:00 a.m. drop off $155 $172 *10% tuition discount if you enroll in more than one session by 2/26/2027.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Session 1 June 14-July 9 (4 weeks, Closed Jun 18 & Jul 5) Session 2 July 12-Aug 6 (4 weeks) 8:30 a.m.-12 p.m. $1,577 $1,752 8:30 a.m.-3 p.m. $2,133 $2,368",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Bala Cynwyd, PA",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "27 Conshohocken State Road Bala Cynwyd, PA 19004 Phone: (610) 664-6767",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "27 Conshohocken State Rd, Bala Cynwyd, PA 19004",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "27 Conshohocken State Road Bala Cynwyd, PA 19004 Phone: (610) 664-6767",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-664-6767",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "27 Conshohocken State Road Bala Cynwyd, PA 19004 Phone: (610) 664-6767",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://balahouse.org/programs/summer-camp/",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Bala House’s preschool Montessori summer camp runs for 8 weeks, from June 14, 2027 – August 6, 2027.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page says parents can choose individual weeks, but gives prices only by the four-week session, so ask for the price of a week.",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Parents can choose individual weeks as needed.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page says parents can choose individual weeks, but gives prices only by the four-week session, so ask for the price of a week.",
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Session 1 June 14-July 9 (4 weeks, Closed Jun 18 & Jul 5) Session 2 July 12-Aug 6 (4 weeks) 8:30 a.m.-12 p.m. $1,577 $1,752 8:30 a.m.-3 p.m. $2,133 $2,368",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-02-26]",
+          "old": null,
+          "new": {
+            "date": "2027-02-26",
+            "label": "Last day for 10% off when you enroll in more than one session",
+            "kind": "early"
+          },
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "*10% tuition discount if you enroll in more than one session by 2/26/2027.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch",
+          "old": null,
+          "new": {
+            "kind": "nonprofit",
+            "ein": "231720026"
+          },
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "27 Conshohocken State Road Bala Cynwyd, PA 19004 Phone: (610) 664-6767",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://balahouse.org/programs/summer-camp/]",
+          "old": null,
+          "new": {
+            "label": "Bala House Montessori summer camp",
+            "url": "https://balahouse.org/programs/summer-camp/"
+          },
+          "source": "https://balahouse.org/programs/summer-camp/",
+          "quote": "Bala House’s preschool Montessori summer camp runs for 8 weeks, from June 14, 2027 – August 6, 2027.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
