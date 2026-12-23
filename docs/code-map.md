@@ -6,68 +6,68 @@ Don't edit it or commit it from a branch: that copy would conflict. For a branch
 
 Use it to open only the lines you need: find the function here, then read from its line.
 
-## build.mjs (9350 lines)
+## build.mjs (9359 lines)
 
 Run as `node build.mjs`. Reads `data/` and `src/`, writes the finished site to `dist/`.
 
 | Lines | Section | Functions (line) |
 |---|---|---|
 | 1–36 | (top of the file) | `readJson` 20, `STAGING_URL` 36 |
-| 37–191 | switches | `switchOn` 121, `ageStep` 139, `gradesToAges` 141, `agesBetween` 142, `notPosted` 156, `typeIcon` 190 |
-| 192–263 | site copy | `copyId` 198, `emailId` 204, `isRemoved` 215, `T` 216, `copyNow` 229, `emailCopy` 234, `dropEmpty` 247, `stamp` 255, `sharePagePath` 259, `sharePageStamp` 261 |
-| 264–285 | helpers | `esc` 265, `link` 266, `expandGrades` 272, `longDate` 279, `checkedOn` 282, `checkedLine` 283, `telHref` 284 |
-| 286–310 | validation | `isUrl` 310 |
-| 311–705 | links out to programs | `outUrl` 319, `bareHost` 327, `ownHosts` 329, `howToRead` 415, `flat` 417, `namesSchool` 418, `checkList` 421, `isIso` 515, `okDays` 516, `kindError` 565, `reachMiles` 606, `CAMP_GUIDES` 611, `guideOf` 612 |
-| 706–755 | events from listings | — |
-| 756–1094 | page shell | `correctionHref` 771, `dayScene` 776, `weekendScene` 807, `summerScene` 840, `street` 866, `getAppDialog` 905, `layout` 929 |
-| 1095–1100 | calendar files for registration dates | — |
-| 1101–1181 | ↳ days of the week, and days off | `daysText` 1102, `daysLine` 1103, `pickyDays` 1104, `isoAdd` 1105, `weekday` 1106, `dayDate` 1107, `closedDays` 1109, `schoolOff` 1117, `schoolLastDay` 1118, `campsOn` 1121, `nextOff` 1130, `ordinal` 1137, `ordDate` 1138, `offSpan` 1139, `lowerSeason` 1140, `offAsk` 1141, `nextOffBar` 1142, `ymd` 1145, `nextDay` 1146, `shortDate` 1147, `upcomingDates` 1148, `dateKind` 1151, `kindTag` 1153, `calTitle` 1154, `calDetails` 1155, `gcalUrl` 1156, `icsText` 1161, `icsLines` 1162, `icsFile` 1163 |
-| 1182–1193 | reviews | `stars` 1183, `allReviewsFor` 1184, `reviewsFor` 1185, `kidReviewsFor` 1186, `gradeWord` 1187, `kidBy` 1189, `monthYear` 1190, `schoolShort` 1191 |
-| 1194–1210 | pieces shared by the program card and the program page | `gradeText` 1195, `gradeStrip` 1196, `phoneLink` 1201, `contactHtml` 1202, `registerText` 1203 |
-| 1211–1269 | ↳ sign-up dates for someone signed in ("datesNeedAccount"; docs/pages.md… | `dateLocked` 1218, `gatedCls` 1219, `lockLinks` 1221, `datesLock` 1224, `gatedLd` 1233, `withGatedLd` 1234, `datesHtml` 1240, `nextTermHtml` 1244, `average` 1251, `reviewItems` 1252, `reviewsBlock` 1254, `sourceLinks` 1262, `programPath` 1263, `fullName` 1265 |
-| 1270–1306 | neighborhoods | `hoodSlug` 1273, `dayLabel` 1275, `daySlug` 1276, `dayPath` 1277, `schoolHoods` 1278, `programHoods` 1279, `hoods` 1281, `hoodPath` 1288, `hoodLinks` 1289, `plural` 1290, `schoolRow` 1293, `haystack` 1303 |
-| 1307–1424 | where things are | `coordsOf` 1313, `milesApart` 1320, `placesOf` 1323, `NEAR_HOODS` 1333, `milesFrom` 1377, `milesText` 1378, `kindsOf` 1379, `saysHelp` 1384, `offersHelp` 1385, `costKinds` 1386, `freeOnlyFor` 1390, `schoolRun` 1393, `campOnly` 1398, `clubGrades` 1400, `clubsOfType` 1401, `clubDays` 1403, `clubBrief` 1404, `clubsByType` 1405, `itemAttrs` 1407, `typeTags` 1408, `mini` 1411, `servedLines` 1413, `programRow` 1417 |
-| 1425–1593 | one row for every list | `offBreaks` 1433, `campAgeList` 1439, `shapeFor` 1440, `listRow` 1444, `heroGo` 1477, `planLine` 1480, `nearRow` 1491, `nearMap` 1492, `sortedSchools` 1501, `focusOn` 1502, `schoolSelect` 1503, `focusCard` 1504, `filterBar` 1530, `bulb` 1591, `noMatch` 1592 |
-| 1594–1629 | program card | `card` 1595 |
-| 1630–1632 | a page per program | `listNames` 1631 |
-| 1633–1646 | dates by email | `longDay` 1644, `sendOn` 1646 |
-| 1647–1681 | ↳ this week at a school | `weekMonday` 1651, `earlyWhat` 1656, `schoolWeek` 1662, `weekLabel` 1678, `thisMonday` 1680 |
-| 1682–1992 | ↳ when did each date reach the site? | `phillyDay` 1688, `firstSeen` 1689, `postedOn` 1712, `dayAfter` 1713, `signupItems` 1724, `noteDays` 1738, `mailUrl` 1740, `mailLink` 1742, `leadPart` 1756, `lateAlertItems` 1802, `alertsFeed` 1832, `alertsBox` 1843, `followBox` 1879, `datesBox` 1903, `stopPage` 1906, `alertsPage` 1918, `servedBy` 1942, `servedSummary` 1944, `servedPills` 1953, `programAddress` 1957, `programTitle` 1967, `fold` 1988 |
-| 1993–2224 | a program's page | `campOf` 1998, `partsOf` 2000, `runsStrip` 2002, `kindSection` 2003, `offDatesHtml` 2009, `spotItem` 2034, `spotlight` 2036, `programPage` 2045, `programsPage` 2203 |
-| 2225–2314 | program types | `KIND_LIST` 2230, `ofKind` 2232, `typeCount` 2233, `liveTypes` 2234, `typeChips` 2235, `kindSections` 2238, `shapedAll` 2245, `typeSections` 2250, `pageNav` 2263, `typesPage` 2264, `typePage` 2274 |
-| 2315–2340 | by day of the week | `byDayPage` 2317 |
-| 2341–2349 | pages | `forSchool` 2342, `schoolChecked` 2345, `tally` 2346, `clock` 2347, `gradeSpan` 2348 |
-| 2350–2400 | the school finder | `streetKey` 2352, `milesBetween` 2353, `finderData` 2358, `finderBox` 2372, `schoolsPage` 2380 |
-| 2401–2888 | a page for each school that isn't covered yet | `uncoveredPath` 2410, `nearTo` 2411, `milesPill` 2412, `nearbyFor` 2413, `askPanel` 2425, `uncoveredSchoolPage` 2438, `uncoveredIndexed` 2495, `schoolRequestPage` 2498, `schoolRequestPhp` 2522, `schoolWeekSection` 2534, `schoolPage` 2572, `placeData` 2666, `placeInput` 2667, `heroNames` 2673, `offOption` 2687, `heroSearch` 2688, `homePage` 2713, `neighborhoodsPage` 2791, `neighborhoodPage` 2819 |
-| 2889–3497 | terms of use | `termsPage` 2893, `privacyPage` 2989, `supportPage` 3148, `aboutPage` 3176, `suggestPage` 3249, `ideasPage` 3337, `ideasThanksPage` 3376, `thanksPage` 3382, `sendPhp` 3390, `fail` 3397, `field` 3403, `one_line` 3408 |
-| 3498–3615 | contact | `contactPage` 3499, `contactThanksPage` 3549, `contactPhp` 3554, `fail` 3561, `field` 3567, `one_line` 3572 |
-| 3616 | days off | — |
-| 3617–3874 | a page for each day, or break, that school is closed | `fullDay` 3622, `monthDay` 3623, `dayOffPage` 3624, `daysOffBits` 3700, `offFacts` 3730, `headsUpBox` 3737, `dayCampsPage` 3741, `daysOffPage` 3783 |
-| 3875–3976 | share groups (accounts, class codes) | `premiumMode` 3880, `REQUESTS` 3888, `REQUEST_RULES` 3895, `CLOSURES` 3906, `clDistrict` 3914, `clSchools` 3917, `clOff` 3918, `closuresConf` 3919, `closuresPhp` 3920, `PM_PRICE` 3929, `PM_PAY` 3939, `STRIPE_CONF` 3954 |
-| 3977–4035 | what each planner looks like, for someone who hasn't signed in | `planExample` 3982 |
-| 4036–4250 | the planners, for someone who hasn't signed in | `showIcon` 4057, `miniArt` 4079, `heroCta` 4081, `showExample` 4084, `planShow` 4183, `groupsAttrs` 4250 |
-| 4251–4275 | directors | `baseDomain` 4257, `claimMode` 4259 |
-| 4276–4625 | events from listings | `EVENTS_SHEET` 4286, `listingFrameHead` 4303, `EVENT_RULES` 4306, `eventPath` 4312, `eventHost` 4315, `stagingEvents` 4324, `eventOrder` 4334, `eventsOf` 4338, `evClock` 4343, `evTime` 4344, `evDay` 4345, `evWhen` 4346, `evWhere` 4347, `evPrice` 4348, `evFactsSum` 4351, `evAges` 4354, `evOffset` 4363, `evIso` 4364, `evUtc` 4365, `evEndUtc` 4366, `evDetails` 4367, `eventGcal` 4368, `eventIcsPath` 4369, `eventIcs` 4370, `evData` 4382, `evGone` 4383, `eventRow` 4385, `eventShape` 4395, `eventsSection` 4398, `eventLine` 4406, `hoodEvents` 4408, `eventPage` 4422, `bulletinPage` 4479, `builtEvents` 4509, `EVENTS_CONF` 4510, `daysSince` 4518, `staleTold` 4519, `asksFor` 4520, `programTile` 4526, `claimListings` 4532, `lookWhat` 4536, `lookFacts` 4537, `claimListingsBare` 4541, `moreFields` 4552, `campMoreFields` 4559, `moreDates` 4560, `listingFields` 4563, `notPostedWords` 4572, `listingTools` 4573, `photoSlot` 4582, `premiumSlot` 4585, `closureWords` 4590, `closureSlot` 4591, `closureStrip` 4594, `spaceSlot` 4596, `askSlot` 4601, `askRowSlot` 4609, `claimedMark` 4616, `jumpNav` 4618, `accountHoods` 4620, `groupsScript` 4625 |
-| 4626–4880 | small drawings for the account and managers pages, in the site's colors | `artWeek` 4630, `artChip` 4632, `artBox` 4633, `artKid` 4635, `artYearRibbon` 4638, `artPencil` 4648, `artListingKept` 4650, `artStar` 4686, `artBulb` 4687, `artPin` 4688, `artCloudQ` 4689, `artRow` 4691, `accountArt` 4694, `accountPage` 4776, `profilePage` 4861, `movedPage` 4873 |
-| 4881–6432 | for the people who manage a program | `CLAIM_GETS` 4883, `CLAIM_GETS_ALL` 4884, `claimDemo` 4892, `directorsPage` 4932, `premiumPage` 5013, `claimWhyOptions` 5159, `claimWords` 5160, `editClaimsPhp` 5190, `cl_pager` 5361, `tell` 5409, `groupsInfo` 5765, `joinPage` 5770, `groupPage` 5789, `groupsApiPhp` 5801, `queuePhp` 5823, `mailPhp` 5826, `readbackPhp` 5830, `contentPhp` 5849, `eventsPhp` 5852, `MODERATION` 5855, `emailHidden` 5870, `phpCopy` 5879, `phpCallArgs` 5913, `checkSendIds` 5937, `boardPage` 5942, `rvNames` 6155, `reviewPage` 6156, `reviewPolicyPage` 6243, `reviewThanksPage` 6289, `reviewNoScriptPhp` 6301, `reviewPhp` 6311, `fail` 6323, `field` 6329, `one_line` 6334 |
-| 6433–6553 | sending mail | `pas_mail_key` 6439, `pas_mail_via` 6447, `pas_mail_note` 6449, `pas_mail_state` 6462, `pas_mail_week` 6467, `pas_mail_kind` 6475, `pas_postmark` 6478, `pas_mail_via` 6507, `pas_mail_note` 6508, `pas_mail_state` 6509, `pas_mail_week` 6510, `pas_mail_kind` 6511, `pas_postmark` 6512, `mailerPhp` 6514, `apiFunctionsPhp` 6520, `apiConstsPhp` 6534, `sentCountPhp` 6545 |
-| 6554–6606 | a staging copy's server code (step S1 of the master plan;… | `STAGING_PARTS` 6558, `stagingPart` 6572, `stagingSwap` 6575, `stagingFile` 6596 |
-| 6607–6831 | edit mode | `teamGroups` 6683, `editAuthPhp` 6688, `edit_key` 6693, `edit_db` 6709, `edit_account` 6737, `edit_admin` 6760, `edit_row_can` 6768, `edit_editor` 6777, `edit_signed_in` 6794, `edit_owner` 6798, `edit_can` 6802, `edit_can_any` 6810, `edit_pages` 6817, `edit_open` 6825 |
-| 6832–7384 | the admin's own frame (step A10 of the master plan; docs/setup.md, "Site… | `adminFramePhp` 6839, `admin_groups` 6843, `admin_counts` 6851, `admin_side` 6880, `adminLayout` 6903, `editSignInPage` 6955, `editIndexPhp` 6969, `editStatsPhp` 6992, `editRequestsPhp` 7131, `editEmails` 7212, `emailTestLines` 7214, `editEmailsPage` 7215, `editEmailsPhp` 7228, `email_test_allowed` 7243, `email_test_send` 7255, `editSentPhp` 7292, `editPage` 7310, `editPhp` 7369, `ghPhp` 7383 |
-| 7385–7461 | the research runs' queue | `editQueuePhp` 7386 |
-| 7462–7579 | the autopilot as the owner sees it (scaling plan, Phase 3) | `autopilotPhp` 7468, `editAutopilotPage` 7471, `editNeedsPhp` 7492, `editClosuresPhp` 7496, `editAutopilotPhp` 7501, `switchesConfig` 7504, `editSwitchesPhp` 7512, `editHomePhp` 7513, `homeSearchConfig` 7516, `hoodNameOf` 7527, `teamListings` 7529, `listingsPhp` 7549, `editListingsPhp` 7553, `editPeoplePhp` 7572 |
-| 7580–7613 | summer camps | `OUTSIDE_AREA` 7602, `campAreas` 7603, `travelLine` 7606, `vouchLine` 7612, `seasonPill` 7613 |
-| 7614–7680 | summer schedule | `lowCost` 7628, `utcDay` 7636, `plusDays` 7637, `mondayOf` 7638, `campWeeks` 7639, `summerPlan` 7666 |
-| 7681–7686 | my kids' calendar | — |
-| 7687–8103 | Kids' Playground | `mapHood` 7709, `HOOD_AREA` 7769, `mapArea` 7781, `mapAreas` 7782, `surpriseHoods` 7799, `kidsStar` 7836, `kidsDot` 7837, `kidsIcon` 7928, `bingoCard` 7937, `actHits` 7994, `kidsData` 8008, `kidsDataV` 8041, `kidsShowcase` 8046, `kidsHow` 8074, `kidsPage` 8085 |
-| 8104–8222 | Account Features | `FEATS` 8108, `featArt` 8111, `featPage` 8143 |
-| 8223–8649 | the planners in one place | `schedulesPage` 8225, `todoPage` 8293, `calendarPage` 8346, `summerSchedulePage` 8478, `summerWeeksPage` 8598 |
-| 8650–8892 | a page per summer camp | `campPath` 8652, `campLink` 8654, `campAsListing` 8656, `campAges` 8657, `campPrice` 8658, `campHoursShort` 8659, `campWeeksShort` 8660, `summerBlock` 8664, `campPage` 8704, `campMovedPage` 8766, `summerCampsPage` 8780, `sponsoredPage` 8831, `freeCampsPage` 8860 |
-| 8893–8931 | school closings (step P8 of the master plan; docs/closures.md) | `closuresPage` 8900, `closuresAnswerPage` 8924 |
-| 8932–9010 | the sign-up calendar (Phase 14, Part 2; docs/pages.md "The sign-up calendar") | `signupDateRows` 8939, `followMini` 8945, `datesPage` 8951 |
-| 9011–9046 | weekend classes | `weekendAreas` 9016, `weekendByArea` 9017, `weekendRow` 9018, `weekendPage` 9023 |
-| 9047–9139 | all programs | `allProgramsPage` 9052, `notFoundPage` 9130 |
-| 9140–9350 | write | `write` 9142 |
+| 37–197 | switches | `switchOn` 127, `ageStep` 145, `gradesToAges` 147, `agesBetween` 148, `notPosted` 162, `typeIcon` 196 |
+| 198–269 | site copy | `copyId` 204, `emailId` 210, `isRemoved` 221, `T` 222, `copyNow` 235, `emailCopy` 240, `dropEmpty` 253, `stamp` 261, `sharePagePath` 265, `sharePageStamp` 267 |
+| 270–291 | helpers | `esc` 271, `link` 272, `expandGrades` 278, `longDate` 285, `checkedOn` 288, `checkedLine` 289, `telHref` 290 |
+| 292–316 | validation | `isUrl` 316 |
+| 317–711 | links out to programs | `outUrl` 325, `bareHost` 333, `ownHosts` 335, `howToRead` 421, `flat` 423, `namesSchool` 424, `checkList` 427, `isIso` 521, `okDays` 522, `kindError` 571, `reachMiles` 612, `CAMP_GUIDES` 617, `guideOf` 618 |
+| 712–761 | events from listings | — |
+| 762–1100 | page shell | `correctionHref` 777, `dayScene` 782, `weekendScene` 813, `summerScene` 846, `street` 872, `getAppDialog` 911, `layout` 935 |
+| 1101–1106 | calendar files for registration dates | — |
+| 1107–1187 | ↳ days of the week, and days off | `daysText` 1108, `daysLine` 1109, `pickyDays` 1110, `isoAdd` 1111, `weekday` 1112, `dayDate` 1113, `closedDays` 1115, `schoolOff` 1123, `schoolLastDay` 1124, `campsOn` 1127, `nextOff` 1136, `ordinal` 1143, `ordDate` 1144, `offSpan` 1145, `lowerSeason` 1146, `offAsk` 1147, `nextOffBar` 1148, `ymd` 1151, `nextDay` 1152, `shortDate` 1153, `upcomingDates` 1154, `dateKind` 1157, `kindTag` 1159, `calTitle` 1160, `calDetails` 1161, `gcalUrl` 1162, `icsText` 1167, `icsLines` 1168, `icsFile` 1169 |
+| 1188–1199 | reviews | `stars` 1189, `allReviewsFor` 1190, `reviewsFor` 1191, `kidReviewsFor` 1192, `gradeWord` 1193, `kidBy` 1195, `monthYear` 1196, `schoolShort` 1197 |
+| 1200–1216 | pieces shared by the program card and the program page | `gradeText` 1201, `gradeStrip` 1202, `phoneLink` 1207, `contactHtml` 1208, `registerText` 1209 |
+| 1217–1275 | ↳ sign-up dates for someone signed in ("datesNeedAccount"; docs/pages.md… | `dateLocked` 1224, `gatedCls` 1225, `lockLinks` 1227, `datesLock` 1230, `gatedLd` 1239, `withGatedLd` 1240, `datesHtml` 1246, `nextTermHtml` 1250, `average` 1257, `reviewItems` 1258, `reviewsBlock` 1260, `sourceLinks` 1268, `programPath` 1269, `fullName` 1271 |
+| 1276–1312 | neighborhoods | `hoodSlug` 1279, `dayLabel` 1281, `daySlug` 1282, `dayPath` 1283, `schoolHoods` 1284, `programHoods` 1285, `hoods` 1287, `hoodPath` 1294, `hoodLinks` 1295, `plural` 1296, `schoolRow` 1299, `haystack` 1309 |
+| 1313–1430 | where things are | `coordsOf` 1319, `milesApart` 1326, `placesOf` 1329, `NEAR_HOODS` 1339, `milesFrom` 1383, `milesText` 1384, `kindsOf` 1385, `saysHelp` 1390, `offersHelp` 1391, `costKinds` 1392, `freeOnlyFor` 1396, `schoolRun` 1399, `campOnly` 1404, `clubGrades` 1406, `clubsOfType` 1407, `clubDays` 1409, `clubBrief` 1410, `clubsByType` 1411, `itemAttrs` 1413, `typeTags` 1414, `mini` 1417, `servedLines` 1419, `programRow` 1423 |
+| 1431–1599 | one row for every list | `offBreaks` 1439, `campAgeList` 1445, `shapeFor` 1446, `listRow` 1450, `heroGo` 1483, `planLine` 1486, `nearRow` 1497, `nearMap` 1498, `sortedSchools` 1507, `focusOn` 1508, `schoolSelect` 1509, `focusCard` 1510, `filterBar` 1536, `bulb` 1597, `noMatch` 1598 |
+| 1600–1635 | program card | `card` 1601 |
+| 1636–1638 | a page per program | `listNames` 1637 |
+| 1639–1652 | dates by email | `longDay` 1650, `sendOn` 1652 |
+| 1653–1687 | ↳ this week at a school | `weekMonday` 1657, `earlyWhat` 1662, `schoolWeek` 1668, `weekLabel` 1684, `thisMonday` 1686 |
+| 1688–1998 | ↳ when did each date reach the site? | `phillyDay` 1694, `firstSeen` 1695, `postedOn` 1718, `dayAfter` 1719, `signupItems` 1730, `noteDays` 1744, `mailUrl` 1746, `mailLink` 1748, `leadPart` 1762, `lateAlertItems` 1808, `alertsFeed` 1838, `alertsBox` 1849, `followBox` 1885, `datesBox` 1909, `stopPage` 1912, `alertsPage` 1924, `servedBy` 1948, `servedSummary` 1950, `servedPills` 1959, `programAddress` 1963, `programTitle` 1973, `fold` 1994 |
+| 1999–2230 | a program's page | `campOf` 2004, `partsOf` 2006, `runsStrip` 2008, `kindSection` 2009, `offDatesHtml` 2015, `spotItem` 2040, `spotlight` 2042, `programPage` 2051, `programsPage` 2209 |
+| 2231–2320 | program types | `KIND_LIST` 2236, `ofKind` 2238, `typeCount` 2239, `liveTypes` 2240, `typeChips` 2241, `kindSections` 2244, `shapedAll` 2251, `typeSections` 2256, `pageNav` 2269, `typesPage` 2270, `typePage` 2280 |
+| 2321–2346 | by day of the week | `byDayPage` 2323 |
+| 2347–2355 | pages | `forSchool` 2348, `schoolChecked` 2351, `tally` 2352, `clock` 2353, `gradeSpan` 2354 |
+| 2356–2406 | the school finder | `streetKey` 2358, `milesBetween` 2359, `finderData` 2364, `finderBox` 2378, `schoolsPage` 2386 |
+| 2407–2894 | a page for each school that isn't covered yet | `uncoveredPath` 2416, `nearTo` 2417, `milesPill` 2418, `nearbyFor` 2419, `askPanel` 2431, `uncoveredSchoolPage` 2444, `uncoveredIndexed` 2501, `schoolRequestPage` 2504, `schoolRequestPhp` 2528, `schoolWeekSection` 2540, `schoolPage` 2578, `placeData` 2672, `placeInput` 2673, `heroNames` 2679, `offOption` 2693, `heroSearch` 2694, `homePage` 2719, `neighborhoodsPage` 2797, `neighborhoodPage` 2825 |
+| 2895–3503 | terms of use | `termsPage` 2899, `privacyPage` 2995, `supportPage` 3154, `aboutPage` 3182, `suggestPage` 3255, `ideasPage` 3343, `ideasThanksPage` 3382, `thanksPage` 3388, `sendPhp` 3396, `fail` 3403, `field` 3409, `one_line` 3414 |
+| 3504–3621 | contact | `contactPage` 3505, `contactThanksPage` 3555, `contactPhp` 3560, `fail` 3567, `field` 3573, `one_line` 3578 |
+| 3622 | days off | — |
+| 3623–3880 | a page for each day, or break, that school is closed | `fullDay` 3628, `monthDay` 3629, `dayOffPage` 3630, `daysOffBits` 3706, `offFacts` 3736, `headsUpBox` 3743, `dayCampsPage` 3747, `daysOffPage` 3789 |
+| 3881–3982 | share groups (accounts, class codes) | `premiumMode` 3886, `REQUESTS` 3894, `REQUEST_RULES` 3901, `CLOSURES` 3912, `clDistrict` 3920, `clSchools` 3923, `clOff` 3924, `closuresConf` 3925, `closuresPhp` 3926, `PM_PRICE` 3935, `PM_PAY` 3945, `STRIPE_CONF` 3960 |
+| 3983–4041 | what each planner looks like, for someone who hasn't signed in | `planExample` 3988 |
+| 4042–4256 | the planners, for someone who hasn't signed in | `showIcon` 4063, `miniArt` 4085, `heroCta` 4087, `showExample` 4090, `planShow` 4189, `groupsAttrs` 4256 |
+| 4257–4281 | directors | `baseDomain` 4263, `claimMode` 4265 |
+| 4282–4634 | events from listings | `EVENTS_SHEET` 4292, `listingFrameHead` 4309, `EVENT_RULES` 4315, `eventPath` 4321, `eventHost` 4324, `stagingEvents` 4333, `eventOrder` 4343, `eventsOf` 4347, `evClock` 4352, `evTime` 4353, `evDay` 4354, `evWhen` 4355, `evWhere` 4356, `evPrice` 4357, `evFactsSum` 4360, `evAges` 4363, `evOffset` 4372, `evIso` 4373, `evUtc` 4374, `evEndUtc` 4375, `evDetails` 4376, `eventGcal` 4377, `eventIcsPath` 4378, `eventIcs` 4379, `evData` 4391, `evGone` 4392, `eventRow` 4394, `eventShape` 4404, `eventsSection` 4407, `eventLine` 4415, `hoodEvents` 4417, `eventPage` 4431, `bulletinPage` 4488, `builtEvents` 4518, `EVENTS_CONF` 4519, `daysSince` 4527, `staleTold` 4528, `asksFor` 4529, `programTile` 4535, `claimListings` 4541, `lookWhat` 4545, `lookFacts` 4546, `claimListingsBare` 4550, `moreFields` 4561, `campMoreFields` 4568, `moreDates` 4569, `listingFields` 4572, `notPostedWords` 4581, `listingTools` 4582, `photoSlot` 4591, `premiumSlot` 4594, `closureWords` 4599, `closureSlot` 4600, `closureStrip` 4603, `spaceSlot` 4605, `askSlot` 4610, `askRowSlot` 4618, `claimedMark` 4625, `jumpNav` 4627, `accountHoods` 4629, `groupsScript` 4634 |
+| 4635–4889 | small drawings for the account and managers pages, in the site's colors | `artWeek` 4639, `artChip` 4641, `artBox` 4642, `artKid` 4644, `artYearRibbon` 4647, `artPencil` 4657, `artListingKept` 4659, `artStar` 4695, `artBulb` 4696, `artPin` 4697, `artCloudQ` 4698, `artRow` 4700, `accountArt` 4703, `accountPage` 4785, `profilePage` 4870, `movedPage` 4882 |
+| 4890–6441 | for the people who manage a program | `CLAIM_GETS` 4892, `CLAIM_GETS_ALL` 4893, `claimDemo` 4901, `directorsPage` 4941, `premiumPage` 5022, `claimWhyOptions` 5168, `claimWords` 5169, `editClaimsPhp` 5199, `cl_pager` 5370, `tell` 5418, `groupsInfo` 5774, `joinPage` 5779, `groupPage` 5798, `groupsApiPhp` 5810, `queuePhp` 5832, `mailPhp` 5835, `readbackPhp` 5839, `contentPhp` 5858, `eventsPhp` 5861, `MODERATION` 5864, `emailHidden` 5879, `phpCopy` 5888, `phpCallArgs` 5922, `checkSendIds` 5946, `boardPage` 5951, `rvNames` 6164, `reviewPage` 6165, `reviewPolicyPage` 6252, `reviewThanksPage` 6298, `reviewNoScriptPhp` 6310, `reviewPhp` 6320, `fail` 6332, `field` 6338, `one_line` 6343 |
+| 6442–6562 | sending mail | `pas_mail_key` 6448, `pas_mail_via` 6456, `pas_mail_note` 6458, `pas_mail_state` 6471, `pas_mail_week` 6476, `pas_mail_kind` 6484, `pas_postmark` 6487, `pas_mail_via` 6516, `pas_mail_note` 6517, `pas_mail_state` 6518, `pas_mail_week` 6519, `pas_mail_kind` 6520, `pas_postmark` 6521, `mailerPhp` 6523, `apiFunctionsPhp` 6529, `apiConstsPhp` 6543, `sentCountPhp` 6554 |
+| 6563–6615 | a staging copy's server code (step S1 of the master plan;… | `STAGING_PARTS` 6567, `stagingPart` 6581, `stagingSwap` 6584, `stagingFile` 6605 |
+| 6616–6840 | edit mode | `teamGroups` 6692, `editAuthPhp` 6697, `edit_key` 6702, `edit_db` 6718, `edit_account` 6746, `edit_admin` 6769, `edit_row_can` 6777, `edit_editor` 6786, `edit_signed_in` 6803, `edit_owner` 6807, `edit_can` 6811, `edit_can_any` 6819, `edit_pages` 6826, `edit_open` 6834 |
+| 6841–7393 | the admin's own frame (step A10 of the master plan; docs/setup.md, "Site… | `adminFramePhp` 6848, `admin_groups` 6852, `admin_counts` 6860, `admin_side` 6889, `adminLayout` 6912, `editSignInPage` 6964, `editIndexPhp` 6978, `editStatsPhp` 7001, `editRequestsPhp` 7140, `editEmails` 7221, `emailTestLines` 7223, `editEmailsPage` 7224, `editEmailsPhp` 7237, `email_test_allowed` 7252, `email_test_send` 7264, `editSentPhp` 7301, `editPage` 7319, `editPhp` 7378, `ghPhp` 7392 |
+| 7394–7470 | the research runs' queue | `editQueuePhp` 7395 |
+| 7471–7588 | the autopilot as the owner sees it (scaling plan, Phase 3) | `autopilotPhp` 7477, `editAutopilotPage` 7480, `editNeedsPhp` 7501, `editClosuresPhp` 7505, `editAutopilotPhp` 7510, `switchesConfig` 7513, `editSwitchesPhp` 7521, `editHomePhp` 7522, `homeSearchConfig` 7525, `hoodNameOf` 7536, `teamListings` 7538, `listingsPhp` 7558, `editListingsPhp` 7562, `editPeoplePhp` 7581 |
+| 7589–7622 | summer camps | `OUTSIDE_AREA` 7611, `campAreas` 7612, `travelLine` 7615, `vouchLine` 7621, `seasonPill` 7622 |
+| 7623–7689 | summer schedule | `lowCost` 7637, `utcDay` 7645, `plusDays` 7646, `mondayOf` 7647, `campWeeks` 7648, `summerPlan` 7675 |
+| 7690–7695 | my kids' calendar | — |
+| 7696–8112 | Kids' Playground | `mapHood` 7718, `HOOD_AREA` 7778, `mapArea` 7790, `mapAreas` 7791, `surpriseHoods` 7808, `kidsStar` 7845, `kidsDot` 7846, `kidsIcon` 7937, `bingoCard` 7946, `actHits` 8003, `kidsData` 8017, `kidsDataV` 8050, `kidsShowcase` 8055, `kidsHow` 8083, `kidsPage` 8094 |
+| 8113–8231 | Account Features | `FEATS` 8117, `featArt` 8120, `featPage` 8152 |
+| 8232–8658 | the planners in one place | `schedulesPage` 8234, `todoPage` 8302, `calendarPage` 8355, `summerSchedulePage` 8487, `summerWeeksPage` 8607 |
+| 8659–8901 | a page per summer camp | `campPath` 8661, `campLink` 8663, `campAsListing` 8665, `campAges` 8666, `campPrice` 8667, `campHoursShort` 8668, `campWeeksShort` 8669, `summerBlock` 8673, `campPage` 8713, `campMovedPage` 8775, `summerCampsPage` 8789, `sponsoredPage` 8840, `freeCampsPage` 8869 |
+| 8902–8940 | school closings (step P8 of the master plan; docs/closures.md) | `closuresPage` 8909, `closuresAnswerPage` 8933 |
+| 8941–9019 | the sign-up calendar (Phase 14, Part 2; docs/pages.md "The sign-up calendar") | `signupDateRows` 8948, `followMini` 8954, `datesPage` 8960 |
+| 9020–9055 | weekend classes | `weekendAreas` 9025, `weekendByArea` 9026, `weekendRow` 9027, `weekendPage` 9032 |
+| 9056–9148 | all programs | `allProgramsPage` 9061, `notFoundPage` 9139 |
+| 9149–9359 | write | `write` 9151 |
 
 ## src/server/groups-api.php (7943 lines)
 
