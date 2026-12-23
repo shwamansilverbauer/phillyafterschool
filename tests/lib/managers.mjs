@@ -7,6 +7,7 @@
 //   photos  Photos and words           (Photo, Photos & logo)   words    the same part          (Words & offer)
 //   share   Spread the word            (Spread the word)        tile     the same part          (Sponsored tile)
 //   premium Premium                    (Premium)                space    the last row of "What now?" (Overview)
+// ("premium" is the tab, or in the frame "What you get with premium" or "Your premium" with step M6's switch on.)
 const TAB = { asking: 'over', events: 'events', photos: 'photos', words: 'words', dates: 'update', numbers: 'over', share: 'word', tile: 'sponsor', premium: 'premium', space: 'over' };
 const PART = { words: 'photos', tile: 'share' };
 
@@ -50,6 +51,13 @@ export async function frameOff(t) {
 
 // A browser with the frame off, for a test of the one column.
 export async function column(b, site, opts) { const t = await b.context(site, opts); await frameOff(t); return t; }
+
+// "Get premium" switched off for one browser (step M6): its mark on the page's box goes the same way, so the frame is as
+// step M5 built it. plainFrame() is a browser with it off, for a test of that frame.
+export async function ctaOff(t) {
+  await t.ctx.addInitScript(() => { new MutationObserver(() => { const a = document.querySelector('#claims[data-pm-cta]'); if (a) a.removeAttribute('data-pm-cta'); }).observe(document, { childList: true, subtree: true }); });
+}
+export async function plainFrame(b, site, opts) { const t = await b.context(site, opts); await ctaOff(t); return t; }
 
 // The listing's page switched off for one browser (and the frame with it, which needs it): the mark the build puts on
 // the menu's account button goes before the page's scripts read it, so the page draws the tabs, the account strip and

@@ -6,10 +6,11 @@
 // part, marked, counted, in the address, and Back; the counts and words beside the names; every link, with and without
 // ?l=; each "What now?" button in its field; "See how it looks" and Hide; every tool the one column has; what was typed
 // kept; Sign out, and signing in on a new device; and switched off, the column, and the tabs. Real listings given by hand
-// to made-up accounts, in the test database only.
+// to made-up accounts, in the test database only. Every browser here has "Get premium" (step M6) off (plainFrame()), so
+// this is the frame as step M5 built it; 89-web-get-premium.mjs has it on.
 import { test, ok, eq, deepEq, includes, excludes, matches, person, someone } from '../lib/harness.mjs';
 import { programs, camps, schools } from '../lib/data.mjs';
-import { openPart, column, lpOff, inventory } from '../lib/managers.mjs';
+import { openPart, column, plainFrame, lpOff, inventory } from '../lib/managers.mjs';
 
 const flat = s => s.replace(/\s+/g, ' ').trim();
 async function admin(site, data) {   // a form on /edit/claims/, as the owner
@@ -53,7 +54,7 @@ test('the frame, on a computer and on a phone: the bar, the side menu’s groups
   for (const phone of [false, true]) {
     for (const name of Object.keys(who)) {
       const at = name + (phone ? ', phone' : ', computer');
-      const t = await b.context(site, { sid: who[name].sid, ...(phone ? { mobile: true } : { width: 1280 }) });
+      const t = await plainFrame(b, site, { sid: who[name].sid, ...(phone ? { mobile: true } : { width: 1280 }) });
       const page = await t.open('/managers/'); await up(page);
       // nothing of the public site: taken out, not only hidden
       eq(await page.locator(PUBLIC).count(), 0, at + ': no public menu, band or footer');
@@ -89,7 +90,7 @@ test('the frame, on a computer and on a phone: the bar, the side menu’s groups
 test('the counts and words beside the names, from the lines a phone’s rows had; the keyboard goes skip link, bar, menu, page, and never into the public site', async (ctx) => {
   const { site } = ctx, b = await ctx.browser();
   const p = freshProgram(site), m = await manager(ctx, 'lfsay', ['p:' + p.id]); await askFor(ctx, p);
-  const t = await b.context(site, { sid: m.sid, width: 1280 });
+  const t = await plainFrame(b, site, { sid: m.sid, width: 1280 });
   const page = await t.open('/managers/'); await up(page);
   const item = id => page.locator(`.adm-side a[data-item="${id}"]`);
   eq(flat(await item('asking').locator('.adm-n').innerText()), '1'); includes(await item('asking').locator('.adm-n').getAttribute('class'), 'adm-wait');
@@ -114,7 +115,7 @@ test('the counts and words beside the names, from the lines a phone’s rows had
 test('a returning manager never sees the public menu, not even while the page’s script is on its way; if it never comes, the public page shows; signed out, with no claim, with a claim that waits, or while the wording is edited, the public page and no frame', async (ctx) => {
   const { site } = ctx, b = await ctx.browser();
   const p = freshProgram(site), m = await manager(ctx, 'lfback', ['p:' + p.id]);
-  const t = await b.context(site, { sid: m.sid, width: 1280 });
+  const t = await plainFrame(b, site, { sid: m.sid, width: 1280 });
   let page = await t.open('/managers/'); await up(page);   // the first visit on this device: the switch comes once the site has answered
   let let_go; const held = new Promise(r => { let_go = r; });
   await t.ctx.route(/assets\/groups\.js/, async r => { await held; await r.continue(); });
@@ -135,16 +136,16 @@ test('a returning manager never sees the public menu, not even while the page’
   await page.locator('header.sitebar').waitFor(); ok(await page.locator('footer.foot').isVisible());
   await t.close();
   // signed out
-  const out = await b.context(site, { width: 1280 }); page = await out.open('/managers/');
+  const out = await plainFrame(b, site, { width: 1280 }); page = await out.open('/managers/');
   await page.locator('#claim-search').waitFor(); ok(await page.locator('header.sitebar').isVisible()); eq(await page.locator('.adm-top, .adm-side').count(), 0); eq(out.errors.length, 0, out.errors.join(' | ')); await out.close();
   // no claim yet, twice (the second time the device knows the role)
-  const none = await manager(ctx, 'lfnone', []), tn = await b.context(site, { sid: none.sid, width: 1280 });
+  const none = await manager(ctx, 'lfnone', []), tn = await plainFrame(b, site, { sid: none.sid, width: 1280 });
   for (let i = 0; i < 2; i++) { page = await tn.open('/managers/'); await page.locator('#claim-who').waitFor(); eq(await page.locator('.adm-top').count(), 0, 'no claim: no frame'); ok(await page.locator('header.sitebar').isVisible()); }
   await tn.close();
   // a claim that waits for a person: its page as before, and the next visit doesn't start in the frame either
   const pw = freshProgram(site), wait = await manager(ctx, 'lfwait', []);
   eq((await wait.api.okay('POST', 'claim_add', { listing: 'p:' + pw.id, ask: true })).status, 'pending');
-  const tw = await b.context(site, { sid: wait.sid, width: 1280 });
+  const tw = await plainFrame(b, site, { sid: wait.sid, width: 1280 });
   for (let i = 0; i < 2; i++) { page = await tw.open('/managers/'); await page.locator('#claims .claim.lp').waitFor(); eq(await page.locator('.adm-top').count(), 0, 'a claim that waits: no frame'); }
   await page.goto(site.base + '/managers/', { waitUntil: 'commit' }); await page.locator('#claims').waitFor({ state: 'attached' });
   eq(await page.evaluate(() => document.documentElement.classList.contains('mf')), false, 'nor for a moment');
@@ -165,7 +166,7 @@ test('each item opens its part, one at a time, marked, counted as a phone’s ro
   const { site } = ctx, b = await ctx.browser();
   const p = freshProgram(site), m = await manager(ctx, 'lfopen', ['p:' + p.id]); await askFor(ctx, p);
   const STEP = { asking: 'tab_over', events: 'tab_events', photos: 'tab_photos', dates: 'tab_update', numbers: 'tab_over', share: 'tab_word' };
-  let t = await b.context(site, { sid: m.sid, width: 1280 }), page = await t.open('/managers/'); await up(page);
+  let t = await plainFrame(b, site, { sid: m.sid, width: 1280 }), page = await t.open('/managers/'); await up(page);
   deepEq(await steps(page), [], 'nothing is counted for just landing');
   const ids = await page.locator('.adm-side a[data-item]').evaluateAll(l => l.map(a => a.getAttribute('data-item')));
   for (const id of ids.filter(x => x !== 'now')) {
@@ -192,7 +193,7 @@ test('each item opens its part, one at a time, marked, counted as a phone’s ro
   eq(await page.locator('#dates textarea[id^="cd-"]').inputValue(), 'Spring starts March 1', 'a phone turned sideways keeps it too');
   eq(t.errors.length, 0, t.errors.join(' | ')); await t.close();
   // On a phone.
-  t = await b.context(site, { sid: m.sid, mobile: true }); page = await t.open('/managers/'); await up(page);
+  t = await plainFrame(b, site, { sid: m.sid, mobile: true }); page = await t.open('/managers/'); await up(page);
   const rows = page.locator('.lf-list a');
   deepEq(await rows.evaluateAll(l => l.map(a => a.getAttribute('href'))), ids.filter(x => x !== 'now').map(x => '#' + x), 'every part in the list');
   const ask = page.locator('.lf-list a[href="#asking"]'); includes(flat(await ask.innerText()), '1 family waiting'); ok(await ask.locator('.adm-n').isVisible());
@@ -209,7 +210,7 @@ test('every link opens the same thing it did, with ?l= and without; several list
   const m = await manager(ctx, 'lflinks', [key, ckey]); await askFor(ctx, p);
   const ITEM = { now: 'now', space: 'now', look: 'look', premium: 'look', asking: 'asking', events: 'events', photos: 'photos', dates: 'dates', numbers: 'numbers', share: 'share', foot: 'foot' };
   for (const phone of [false, true]) {
-    const t = await b.context(site, { sid: m.sid, ...(phone ? { mobile: true } : { width: 1280 }) });
+    const t = await plainFrame(b, site, { sid: m.sid, ...(phone ? { mobile: true } : { width: 1280 }) });
     let page;
     const name = async () => flat(await page.locator('.lf-name b').innerText());
     for (const l of [key, '']) for (const [hash, item] of Object.entries(ITEM)) {   // the listing named first, then remembered
@@ -240,7 +241,7 @@ test('every link opens the same thing it did, with ?l= and without; several list
 test('“See how it looks” opens “How families see you” on With premium; Hide takes the spots and that choice, leaves the item, and “See what premium adds” is under Billing and your claim; a premium listing has its real one', async (ctx) => {
   const { site } = ctx, b = await ctx.browser();
   const p = freshProgram(site), m = await manager(ctx, 'lfspot', ['p:' + p.id]);
-  let t = await b.context(site, { sid: m.sid, width: 1280 }), page = await t.open('/managers/'); await up(page);
+  let t = await plainFrame(b, site, { sid: m.sid, width: 1280 }), page = await t.open('/managers/'); await up(page);
   const from = await page.locator('#claims').getAttribute('data-pm-from');
   eq(await page.locator('#now .lp-spot').count(), 0); excludes(await page.locator('body').innerText(), `$${from} a month`, 'no price until With premium');
   await openPart(page, 'photos'); await page.locator('#photos .lp-spot-see').click();
@@ -255,7 +256,7 @@ test('“See how it looks” opens “How families see you” on With premium; H
   await page.locator('.lp-look-btn[data-view="premium"][aria-pressed="true"]').waitFor(); deepEq(await open(page), ['look']);
   eq(t.errors.length, 0, t.errors.join(' | ')); await t.close();
   const pp = freshProgram(site), mp = await manager(ctx, 'lfspotp', ['p:' + pp.id]); await premiumOn(site, 'p:' + pp.id);
-  t = await b.context(site, { sid: mp.sid, width: 1280 }); page = await t.open('/managers/'); await up(page);
+  t = await plainFrame(b, site, { sid: mp.sid, width: 1280 }); page = await t.open('/managers/'); await up(page);
   await openPart(page, 'look'); eq(await page.locator('.lp-spot, .lp-look-pick').count(), 0); includes(flat(await page.locator('#look').innerText()), 'with premium on');
   await openPart(page, 'photos'); ok(await page.locator('#photos .claim-premium').first().isVisible(), 'its real tools');
   eq(t.errors.length, 0, t.errors.join(' | ')); await t.close();
@@ -274,14 +275,14 @@ test('every tool the one column has is in the frame, for a program, a premium on
     const col = await column(b, site, { sid: m.sid, width: 1280 }), p0 = await col.open('/managers/'); await p0.locator('#claims .claim.lp #now').waitFor();
     eq(await p0.locator('.adm-top, .lf-sec').count(), 0, what + ', off: no frame'); ok(await p0.locator('header.sitebar').isVisible() && await p0.locator('.lp-side #look').isVisible(), what + ', off: the site’s menu, and the preview beside the parts');
     const before = await inventory(p0), parts = await p0.locator('.lp-part').evaluateAll(l => l.map(e => e.id).sort()); await col.close();
-    const on = await b.context(site, { sid: m.sid, width: 1280 }), p1 = await on.open('/managers/'); await up(p1);
+    const on = await plainFrame(b, site, { sid: m.sid, width: 1280 }), p1 = await on.open('/managers/'); await up(p1);
     deepEq(await inventory(p1), before, what + ': the same tools'); deepEq(await p1.locator('.lp-part').evaluateAll(l => l.map(e => e.id).sort()), parts, what + ': the same parts');
     // each of them can be got to: every part's item opens it
     for (const id of parts) { await openPart(p1, id); ok(await p1.locator('#' + id).isVisible(), `${what}: ${id}`); }
     if (key[0] === 'c') ok(!parts.includes('asking'), 'a camp has no Families asking');
     eq(on.errors.length + col.errors.length, 0, what + ': ' + on.errors.concat(col.errors).join(' | ')); await on.close();
     if (what === 'a program') {
-      const off = await b.context(site, { sid: m.sid, width: 1280 }); await lpOff(off); const p2 = await off.open('/managers/');
+      const off = await plainFrame(b, site, { sid: m.sid, width: 1280 }); await lpOff(off); const p2 = await off.open('/managers/');
       await p2.locator('#claims .tabs-bar').waitFor(); eq(await p2.locator('.adm-top').count(), 0, '“The managers page opens on the listing” off: the tabs, and no frame'); ok(await p2.locator('header.sitebar').isVisible());
       eq(off.errors.length, 0, off.errors.join(' | ')); await off.close();
     }
@@ -291,7 +292,7 @@ test('every tool the one column has is in the frame, for a program, a premium on
 test('Billing and your claim: claiming another and how claiming works open there and nowhere else; giving up the last claim, and Sign out, bring the public page back with its own menu; signing in on a new device ends in the frame', async (ctx) => {
   const { site } = ctx, b = await ctx.browser();
   const p = freshProgram(site), m = await manager(ctx, 'lffoot', ['p:' + p.id]);
-  let t = await b.context(site, { sid: m.sid, width: 1280 }), page = await t.open('/managers/'); await up(page);
+  let t = await plainFrame(b, site, { sid: m.sid, width: 1280 }), page = await t.open('/managers/'); await up(page);
   await openPart(page, 'foot');
   eq(await page.locator('#why').isVisible(), false); await page.getByRole('button', { name: 'How claiming works' }).click(); await page.locator('#why').waitFor(); deepEq(await open(page), ['foot']);
   await page.getByRole('button', { name: 'Claim another listing' }).click(); ok(await page.locator('#claim-find').isVisible() && await page.locator('#claim-find').evaluate(e => e === document.activeElement), 'the search, with the cursor in it');
@@ -302,13 +303,13 @@ test('Billing and your claim: claiming another and how claiming works open there
   ok(await page.locator('footer.foot').isVisible() && await page.locator('.hero h1').isVisible(), 'the band and the footer are back'); includes(flat(await page.locator('header.sitebar nav a.nav-cta.when-in').innerText()), 'Claim your listing');
   eq(t.errors.length, 0, t.errors.join(' | ')); await t.close();
   // Sign out, from the bar
-  const p2 = freshProgram(site), m2 = await manager(ctx, 'lfout', ['p:' + p2.id]); t = await b.context(site, { sid: m2.sid, mobile: true }); page = await t.open('/managers/#dates'); await up(page);
+  const p2 = freshProgram(site), m2 = await manager(ctx, 'lfout', ['p:' + p2.id]); t = await plainFrame(b, site, { sid: m2.sid, mobile: true }); page = await t.open('/managers/#dates'); await up(page);
   await page.locator('.adm-acct button', { hasText: 'Sign out' }).click(); await page.locator('header.sitebar').waitFor();
   eq(await page.locator('.adm-top').count(), 0); ok(await page.locator('#claim-search').isVisible(), 'the public search'); ok(await page.locator('a', { hasText: 'Create a free account' }).count() > 0); eq(new URL(page.url()).hash, '');
   deepEq(await page.locator('body > header, body > main, body > footer, body > .pagehead, body > .topstrip').evaluateAll(l => l.map(e => e.tagName + (e.classList.contains('pagehead') ? '.pagehead' : e.classList.contains('topstrip') ? '.topstrip' : ''))), ['DIV.topstrip', 'HEADER', 'DIV.pagehead', 'MAIN', 'FOOTER'], 'each back in its place');
   eq(t.errors.length, 0, t.errors.join(' | ')); await t.close();
   // A device that has never seen this account: public until the site answers, then the frame, with no reload.
-  t = await b.context(site, { sid: m2.sid, width: 1280 }); page = t.page; let seen = false; await t.ctx.route(/action=me\b/, async r => { seen = await page.locator('header.sitebar').isVisible(); await r.continue(); });
+  t = await plainFrame(b, site, { sid: m2.sid, width: 1280 }); page = t.page; let seen = false; await t.ctx.route(/action=me\b/, async r => { seen = await page.locator('header.sitebar').isVisible(); await r.continue(); });
   const s3 = site.seed(m2.email, 'Pat', 'Lee', 'managers'); await t.ctx.addCookies([{ name: 'pas_s', value: s3.sid, domain: '127.0.0.1', path: '/' }]);
   await t.open('/managers/'); await up(page); ok(seen, 'the public page first'); eq(await page.locator(PUBLIC).count(), 0);
   eq(t.errors.length, 0, t.errors.join(' | ')); await t.close();

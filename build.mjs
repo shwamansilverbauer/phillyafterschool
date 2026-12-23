@@ -96,6 +96,12 @@ const SWITCHES = [
     on: 'For someone with a claimed listing, /managers/ becomes a place of its own, like the admin section: a bar across the top (“Your listing”, “See your public page”, “View the site”, Parent Portal for a manager who is also a parent, and Sign out), a menu down the side in groups, and one part of the listing open beside it, starting with “What now?”. The public menu and the footer are gone from it. Someone with several listings has their names at the top of the side menu. On a phone the side menu is behind “Menu”, “What now?” comes first with the list of parts under it, and an open part has a way back. The address stays the same, so every link in an email still opens the right part. Someone signed out, or with no claim yet, sees the public page as before. What is in each part, the premium spots, the price and every email stay as they are. On a computer a part is now counted when it is opened, as on a phone, so the tab_… steps rise there. It needs “The managers page opens on the listing” on.',
     off: 'One long page under the site’s own menu: “What now?”, then every part as a card (a row on a phone), with “How families see you” beside them.',
     cost: 'Nothing.' },
+  // "Get premium" in the managers' frame, and what premium includes as an item there (step M6; docs/program-managers.md,
+  // "“Get premium”, and what premium includes"). Only with "listingFrame" on.
+  { id: 'premiumCta', key: 'premiumCta', name: '“Get premium” in the managers’ frame', part: 'Step M6',
+    on: 'For a listing that isn’t premium, the bar across the top of the managers’ frame gets one yellow button, “Get premium”, one tap from any part of the listing. It opens a new item, last in the side menu: “What you get with premium”, everything premium includes on one screen, each line opening the part where it lives, then the price, “Turn on premium” and “See how it looks on your listing”. A listing that has signed up and not paid yet sees “Finish signing up” on the button. A program that is free for families sees the same with no price, and without the ten events and the Sponsored tile, which its premium doesn’t come with. A premium listing has no button and no price: the item is “Your premium”, what it has and where to use each thing. A link to #premium opens the item in place of the preview. “Hide the premium extras on this page” takes the button and the item away with the rest. What premium includes, its price and how it is paid for stay as they are. It needs “The managers page in a frame of its own” on.',
+    off: 'No button in the bar and no item for premium: it shows as a spot beside each thing it extends, and under “How families see you”, with the price in that one place.',
+    cost: 'Nothing.' },
   { id: 'datesNeedAccount', key: 'datesNeedAccount', name: 'Sign-up dates need an account', part: 'Dec 2026',
     on: 'When sign-ups open stays open to everyone (it’s what parents search for). When an early price ends, when aid is due and the last day to enroll show only to someone signed in: on /sign-up-dates/, on every program and camp page, on a school’s list and in its “This week”. Signed out, each spot says what is posted (“When the price goes up is posted.”) with “Log in to see it” and “Create a free account”, which bring the person back to the same page. The Sign-up dates box on the home page shows only signed in. The pages stay in Google.',
     off: 'Everyone sees every date, as before, and the home page shows Sign-up dates to everyone. Date emails and update emails need an account (a follow) either way.',
@@ -4303,6 +4309,9 @@ const LISTING_FRAME = LISTING_PAGE && cfg.groups.listingFrame === true;
 const listingFrameHead = depth => `
 <link rel="stylesheet" href="${link('assets/frame.css', depth)}${stamp('src/frame.css')}">
 <script>(function(h){try{var s=localStorage;if(s.getItem('pas-in')==='1'&&s.getItem('pas-role')==='manager'&&+s.getItem('pas-claims')>0&&s.getItem('pas-lf')!=='0'&&s.getItem('pas-edit')!=='1')h.className+=' mf'}catch(e){}addEventListener('load',function(){if(!document.querySelector('.lf-top'))h.classList.remove('mf')})})(document.documentElement)</script>`;
+// "Get premium" in the frame's bar, and what premium includes as an item (step M6): "premiumCta" on /edit/switches/, only
+// with the frame on. A mark on the page's own box too (data-pm-cta), which groups.js goes by.
+const PREMIUM_CTA = LISTING_FRAME && cfg.groups.premiumCta === true;
 const EVENT_RULES = (() => {
   const d = { free: 1, max: 10, graceDays: 14, remindDays: 3, nearMiles: 1, daysAhead: 120, bulletinMin: 10 }, r = (cfg.groups && cfg.groups.eventsRules) || {};
   for (const [k, v] of Object.entries(r)) if (k !== 'about' && (!(k in d) || !Number.isInteger(v) || v < 1)) { console.error(`\nsite.config.json: groups.eventsRules.${k} must be one of ${Object.keys(d).join(', ')}, as a whole number of 1 or more\n`); process.exit(1); }
@@ -4937,7 +4946,7 @@ function directorsPage() {
   // search moves down the page and the listing's own tools take its place (groups.js).
   const hero = `    <h1>${T(`Run a program or camp? Claim your listing.`)}</h1>
     <p class="lede">${T(`Find your program below and claim it with your work email. Then keep its dates, costs and hours up to date yourself. It’s free, and it takes a couple of minutes.`)}</p>`;
-  const page = `<div class="g-page" id="claims" data-clarity-mask="true"${CLAIM_BY_CODE ? ' data-claim-code="1"' : ''}${CLOSURES.families ? ' data-closures="1"' : ''}${GROUPS.photos ? ' data-photos="1"' : ''}${GROUPS.premium !== 'off' ? ` data-qr="${link('assets/qr.js', 1)}${stamp('src/qr.js')}"` : ''}${PM_LISTED ? ` data-pm-from="${PM_PRICE.month}" data-pm-year="${PM_PRICE.year}"` : ''}${LISTING_FRAME ? ' data-frame="1"' : ''}></div>`;
+  const page = `<div class="g-page" id="claims" data-clarity-mask="true"${CLAIM_BY_CODE ? ' data-claim-code="1"' : ''}${CLOSURES.families ? ' data-closures="1"' : ''}${GROUPS.photos ? ' data-photos="1"' : ''}${GROUPS.premium !== 'off' ? ` data-qr="${link('assets/qr.js', 1)}${stamp('src/qr.js')}"` : ''}${PM_LISTED ? ` data-pm-from="${PM_PRICE.month}" data-pm-year="${PM_PRICE.year}"` : ''}${LISTING_FRAME ? ' data-frame="1"' : ''}${PREMIUM_CTA ? ' data-pm-cta="1"' : ''}></div>`;
   const heroGrid = `    <div class="acct-hero-text">
 ${hero}
     </div>

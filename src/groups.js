@@ -2962,7 +2962,7 @@
       },
       numbers: function (c) { var st = c.stats; if (!st) return ''; var n = st.now.view || 0; return 'opened ' + (n === 1 ? 'once' : lpNum(n) + ' times') + (!st.since || st.since > st.from ? ' so far' : ' in 30 days'); },
       share: function (c) { return c.listing.charAt(0) === 'p' ? 'your review link and badge' : c.premium ? 'your flyer' : ''; },
-      premium: function (c) { return c.free ? 'free for you' : c.asked ? 'signed up' : 'not on yet'; }
+      premium: function (c) { return c.premium ? '' : c.free ? 'free for you' : c.asked ? 'signed up' : 'not on yet'; }
     };
     // Is anything waiting on this listing? Its name in the band gets a dot.
     var lpWaiting = function (c) { return c.status === 'ok' && !c.gone && (!!(c.readings && c.readings.length) || (c.next || []).some(function (id) { return !!LP_NOW[id]; })); };
@@ -3006,7 +3006,7 @@
     window.addEventListener('hashchange', function () {
       var part = (location.hash || '').replace(/^#/, '') || (lfOn ? 'now' : ''), it = claimsBox.querySelector('.claim.lp');
       var cc = cClaims.filter(function (c) { return c.listing === lpCur; })[0];
-      if (it && part === 'premium' && lpSpotsOn(cc)) { lpSee(cc); return; }   // (step M4: premium is in the page)
+      if (it && part === 'premium' && lpSpotsOn(cc) && !pmItem(cc)) { lpSee(cc); return; }   // (step M4: premium is in the page; from step M6 it has an item in the frame)
       if (it && LP_HASH.indexOf(part) > -1) goPart(it, { listing: lpCur }, part);
     });
     // "What now?": up to three things from the server's list, then the space question as its last row. In the frame
@@ -3112,14 +3112,16 @@
     // items hidden, so nothing half typed is lost by looking at another part. Not while the owner edits the site's
     // wording ("pas-edit"), which needs the page's own words.
     var LF = LP && claimsBox.getAttribute('data-frame') === '1';
+    var LC = LF && claimsBox.getAttribute('data-pm-cta') === '1';   // "Get premium" in the bar, and what premium includes as an item (step M6, while "premiumCta" is on too)
     var lfOn = false;    // the frame is up
     var lfWait = LF && signedInHint() && document.documentElement.classList.contains('mf');   // drawn from what the device knows, until the site has answered
     var lfPart = 'now';  // the item open
     var lfSecs = {};     // each item's section, by id
     var lfUp = null;     // the frame's own pieces while it is up, and the public ones it took out of the page
     // The side menu's groups, each a heading and its items in order. A step that adds a part gives it a group here.
-    var LF_GROUPS = [['', ['now']], ['Your listing', ['look', 'dates', 'photos', 'events']], ['Families', ['asking', 'numbers']], ['Spread the word', ['share']], ['Your account', ['foot']]];
+    var LF_GROUPS = [['', ['now']], ['Your listing', ['look', 'dates', 'photos', 'events']], ['Families', ['asking', 'numbers']], ['Spread the word', ['share']], ['Your account', ['foot']], ['Premium', ['premium']]];
     var LF_NAME = { now: 'What now?', look: 'How families see you', foot: 'Billing and your claim' }; LP_PARTS.forEach(function (p) { LF_NAME[p[0]] = p[1]; });
+    var lfName = function (c, id) { return id === 'premium' ? (c && c.premium ? 'Your premium' : 'What you get with premium') : LF_NAME[id]; };
     var lfFresh = function () {   // back to "What now?", with the address saying nothing about another listing
       lfPart = 'now';
       try { history.replaceState(null, '', location.pathname); } catch (e) { /* the address stays as it was */ }
@@ -3129,7 +3131,7 @@
     var lfFinish = function (item, c, T) {
       item.classList.add('lf'); lfSecs = {};
       var add = function (id, box) {
-        var sec = el('section', 'lf-sec'), h = el('h1', 'lf-h', LF_NAME[id]);
+        var sec = el('section', 'lf-sec'), h = el('h1', 'lf-h', lfName(c, id));
         h.id = id === 'look' ? 'look-h' : 'lf-h-' + id; h.tabIndex = -1; sec.setAttribute('aria-labelledby', h.id); sec.setAttribute('data-item', id);
         if (id !== 'now' && T) { var back = el('a', 'lf-back', 'Back to What now?'); lfDoor(back, c, 'now'); sec.appendChild(back); }   // on a phone
         sec.appendChild(h); sec.appendChild(box); item.appendChild(sec); lfSecs[id] = sec;
@@ -3140,6 +3142,7 @@
           else if (!T) return;   // a claim that doesn't stand has its status and the foot
           else if (id === 'now') add(id, lpNow(item, c, T));
           else if (id === 'look') add(id, lpLook(c));
+          else if (id === 'premium') { if (pmItem(c)) add(id, pmAll(c)); }   // (step M6; last, so the parts its lines open are here)
           else { var kids = lpKids(T, id); if (kids.length) add(id, lpPart(id, kids)); }
         });
       });
@@ -3150,13 +3153,14 @@
       }
       return item;
     };
-    // A link that opens an item in place; with a key held down it is a plain link to that part.
-    var lfDoor = function (a, c, id) {
+    // A link that opens an item in place; with a key held down it is a plain link to that part. focus: what in it to put
+    // the cursor on, as goPart() takes it (its heading, without one).
+    var lfDoor = function (a, c, id, focus) {
       a.href = '#' + id;
       a.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
         e.preventDefault();
-        var it = claimsBox.querySelector('.claim.lf'); if (it) goPart(it, c, id); else window.scrollTo(0, 0);
+        var it = claimsBox.querySelector('.claim.lf'); if (it) goPart(it, c, id, focus); else window.scrollTo(0, 0);
       });
       return a;
     };
@@ -3165,7 +3169,7 @@
     var lfItem = function (c, id, rows) {
       var a = lfDoor(el('a'), c, id), say = LP_SAY[id] ? LP_SAY[id](c) : '', n = 0;
       if (id === 'asking') (c.requests || []).forEach(function (r) { n += r.n; });
-      a.appendChild(el('span', 'adm-name', LF_NAME[id]));
+      a.appendChild(el('span', 'adm-name', lfName(c, id)));
       if (n) { var b = el('span', 'adm-n adm-wait', lpNum(n)); b.setAttribute('aria-hidden', 'true'); a.appendChild(b); }
       if (say) {
         var w = el('span', n && !rows ? 'vh' : 'adm-say'); w.appendChild(el('span', 'vh', ': ')); w.appendChild(document.createTextNode(say)); a.appendChild(w);
@@ -3204,7 +3208,7 @@
     };
     // Open an item: counted as its part is when it's opened on a phone, in the address (so the browser's Back and a
     // reload come back to it), with the cursor on its heading.
-    var lfAt = function () { var h = (location.hash || '').replace(/^#/, ''); return h === '' || h === 'space' ? 'now' : h === 'premium' ? 'look' : h; };
+    var lfAt = function () { var h = (location.hash || '').replace(/^#/, ''); return h === '' || h === 'space' ? 'now' : h === 'premium' && !lfSecs.premium ? 'look' : h; };
     var lfOpen = function (part) {
       var id = part === 'space' ? 'now' : part;
       if (!lfSecs[id]) return;
@@ -3215,11 +3219,24 @@
     };
     var lfOut = function () { call('logout', {}).then(function () { set('pas-in', null); cMe = null; cClaims = []; cDomain = ''; cState = 'out'; said = ''; if (lfOn) lfFresh(); render(); }); };
     // The top bar: the site's mark and "Your listing", which opens "What now?", the listing's public page, the site,
-    // Parent Portal for a manager who is also a parent, and Sign out.
+    // Parent Portal for a manager who is also a parent, and Sign out. With step M6's switch on, "Get premium" too, the
+    // frame's one yellow button, for the listing that is open while it isn't premium, on the spots' own conditions (so
+    // Hide takes it away with them): it opens "What you get with premium", or, once signed up and not paid yet, the
+    // sign-up box.
     var lfBar = function (cur) {
       lfUp.name.textContent = (cur ? cClaims.length : +(get('pas-claims') || 0)) > 1 ? 'Your listings' : 'Your listing';
       lfUp.fold.hidden = !cur;
       lfUp.acct.textContent = '';
+      if (lfUp.cta) {
+        lfUp.cta.textContent = '';
+        if (pmItem(cur) && !cur.premium) {
+          var signed = !!cur.asked && !cur.free, cta = el('a', null, signed ? 'Finish signing up' : 'Get premium');
+          cta.addEventListener('click', function () { pushStep('premium_cta'); if (signed) pushStep('premium_open'); });
+          if (signed) cta.href = pmSignUp(cur); else lfDoor(cta, cur, 'premium');
+          lfUp.cta.appendChild(cta);
+        }
+        lfUp.cta.hidden = !lfUp.cta.firstChild;
+      }
       var link = function (text, href) { var a = el('a', null, text); a.href = href; lfUp.acct.appendChild(a); };
       if (cur && cur.status === 'ok' && !cur.gone) link('See your public page', lpHref(cur));
       link('View the site', ROOT + INDEX || './');
@@ -3244,7 +3261,9 @@
         up.fold = el('details', 'adm-menu'); up.fold.appendChild(el('summary', null, 'Menu'));
         up.menu = el('nav'); up.menu.setAttribute('aria-label', 'Your listing'); up.fold.appendChild(up.menu);
         up.acct = el('nav', 'adm-acct'); up.acct.setAttribute('aria-label', 'The site and your account');
-        up.top.appendChild(up.brand); up.top.appendChild(up.fold); up.top.appendChild(up.acct);
+        up.top.appendChild(up.brand); up.top.appendChild(up.fold);
+        if (LC) { up.cta = el('div', 'lf-cta'); up.cta.hidden = true; up.top.appendChild(up.cta); }   // (step M6)
+        up.top.appendChild(up.acct);
         up.frame = el('div', 'adm-frame'); up.side = el('nav', 'adm-side'); up.side.setAttribute('aria-label', 'Your listing'); up.side.setAttribute('data-clarity-mask', 'true');
         [up.skip, up.top, up.frame].forEach(function (x) { main.parentNode.insertBefore(x, main); });
         up.frame.appendChild(up.side); up.frame.appendChild(main);
@@ -3277,11 +3296,16 @@
     // price, and its spots leave out the ten events and the Sponsored tile, which its premium doesn't come with. "Hide
     // the premium extras on this page" takes all of it away for the account, on every device; "See what premium adds",
     // at the foot, brings it back. A premium listing has none of it: its tools are in the parts, and the preview is its
-    // real listing. Nothing here is in "What now?", and nothing paid changes any order.
+    // real listing. Nothing here is in "What now?", and nothing paid changes any order. In the frame, step M6 adds the
+    // whole list in one place, with the price a second time (pmAll(), below).
     var PM_YEAR = claimsBox.getAttribute('data-pm-year') || '';
     var lpView = {};   // the preview's choice, by listing: 'now' (the start) or 'premium'
     var lpOffered = function (c) { return !!c && c.status === 'ok' && !c.gone && !c.premium && (!!c.free || !!PM_FROM); };
     var lpSpotsOn = function (c) { return lpOffered(c) && !cSpotsOff; };
+    // Whether the frame has an item for premium (step M6): "What you get with premium" while the spots show, and "Your
+    // premium" for a premium listing, which isn't an extra, so Hide leaves it.
+    var pmItem = function (c) { return LC && lfOn && !!c && (c.premium ? c.status === 'ok' && !c.gone : lpSpotsOn(c)); };
+    var pmSignUp = function (c) { return page('premium/') + '?l=' + encodeURIComponent(c.listing) + '#signup'; };   // the sign-up box, with this listing first
     var lpDay = function (iso) { var d = new Date(iso + 'T12:00:00Z'); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }); };
     // The preview turned to With premium, in view, with the cursor on its choice (a spot's "See how it looks", #premium).
     var lpSee = function (c, step) {
@@ -3350,6 +3374,33 @@
       card.appendChild(body);
       return card;
     };
+    // The price and the way to turn premium on, under the preview (With premium) and on "What you get with premium" (step
+    // M6): the sign-up box that exists, or, for a program that is free for families, one button and no price. lead: the
+    // words the price finishes, if any.
+    var lpBuy = function (c, lead) {
+      var buy = el('div', 'lp-look-buy'), acts = el('div', 'actions');
+      if (c.free) {
+        buy.appendChild(el('p', null, 'Your program is free for families, so premium is free for you too.'));
+        var fgo = btn('btn primary', 'Turn premium on, at no charge');
+        fgo.addEventListener('click', function () {
+          fgo.disabled = true; pushStep('premium_open');
+          call('premium_free', { listing: c.listing }).then(function (r) {
+            fgo.disabled = false;
+            if (!r.ok) { said = r.message || 'That didn’t go through. Try again.'; saidBad = true; render(); return; }
+            pushStep('premium_free'); cClaims = r.claims || cClaims; said = c.name + ' is premium now. ' + (lfOn ? 'Its tools are in each part of your listing.' : 'Its tools are in the parts of this page.'); saidBad = false; render();
+          });
+        });
+        acts.appendChild(fgo); buy.appendChild(acts);
+      } else {
+        buy.appendChild(el('p', 'lp-price', (lead || '') + '$' + PM_FROM + ' a month' + (PM_YEAR ? ' or $' + PM_YEAR + ' a year' : '') + '.'));
+        var go = el('a', 'btn primary', c.asked ? 'Finish signing up' : 'Turn on premium');
+        go.href = pmSignUp(c);
+        go.addEventListener('click', function () { pushStep('premium_open'); });
+        acts.appendChild(go); buy.appendChild(acts);
+        buy.appendChild(el('p', 'hint', 'Your place in every list stays the same either way.'));
+      }
+      return buy;
+    };
     // "How families see you": beside the parts on a computer, right after "What now?" on a phone, an item of its own in
     // the frame (step M5).
     var lpLook = function (c) {
@@ -3372,29 +3423,8 @@
         sec.appendChild(pick);
       }
       sec.appendChild(lpCard(c, view === 'premium'));
-      if (spots && view === 'premium') {   // the price, in this one place, and the way to turn it on
-        var buy = el('div', 'lp-look-buy'), acts = el('div', 'actions');
-        if (c.free) {
-          buy.appendChild(el('p', null, 'Your program is free for families, so premium is free for you too.'));
-          var fgo = btn('btn primary', 'Turn premium on, at no charge');
-          fgo.addEventListener('click', function () {
-            fgo.disabled = true; pushStep('premium_open');
-            call('premium_free', { listing: c.listing }).then(function (r) {
-              fgo.disabled = false;
-              if (!r.ok) { said = r.message || 'That didn’t go through. Try again.'; saidBad = true; render(); return; }
-              pushStep('premium_free'); cClaims = r.claims || cClaims; said = c.name + ' is premium now. ' + (lfOn ? 'Its tools are in each part of your listing.' : 'Its tools are in the parts of this page.'); saidBad = false; render();
-            });
-          });
-          acts.appendChild(fgo); buy.appendChild(acts);
-        } else {
-          buy.appendChild(el('p', null, 'This, plus ' + (c.events ? 'up to ' + c.events.max + ' events and ' : '') + 'month-by-month numbers, is $' + PM_FROM + ' a month' + (PM_YEAR ? ' or $' + PM_YEAR + ' a year' : '') + '.'));
-          var go = el('a', 'btn primary', c.asked ? 'Finish signing up' : 'Turn on premium');
-          go.href = page('premium/') + '?l=' + encodeURIComponent(c.listing) + '#signup';
-          go.addEventListener('click', function () { pushStep('premium_open'); });
-          acts.appendChild(go); buy.appendChild(acts);
-          buy.appendChild(el('p', 'hint', 'Your place in every list stays the same either way.'));
-        }
-        sec.appendChild(buy);
+      if (spots && view === 'premium') {   // the price, and the way to turn it on
+        sec.appendChild(lpBuy(c, 'This, plus ' + (c.events ? 'up to ' + c.events.max + ' events and ' : '') + 'month-by-month numbers, is '));
       } else if (spots) sec.appendChild(el('p', 'hint', 'This is your listing today. Tap “With premium” to see yours with it on.'));
       if (spots) {
         var hide = btn('linklike lp-look-hide', 'Hide the premium extras on this page');
@@ -3422,6 +3452,49 @@
         });
       });
       p.appendChild(b); return p;
+    };
+    // ----- what premium includes, in one list (step M6) -----
+    // Written from the master plan's table "Free, claimed, premium". The frame's item (pmAll()) and the old Premium tab
+    // (premiumTease()) both draw it, so a step that adds something to premium adds one line here. say: a few words, or a
+    // function that gives them for a listing; part: the part of the listing's page it lives in; at: its tool there, on a
+    // premium listing (data-pm-tool, on the tool's heading); has: whether this listing has it, or would (every one,
+    // without it); tab: false keeps it off the old tab, which has never named the tile or the events (step B4 adds them).
+    var PM_GETS = [
+      { say: 'Up to six photos and your logo', part: 'photos', at: 'photos' },
+      { say: 'A section in your own words', part: 'photos', at: 'words' },
+      { say: 'An offer or event line', part: 'photos', at: 'offer' },
+      { say: 'Your social links, and up to three Instagram posts', part: 'photos', at: 'social' },
+      { say: 'A button parents use to send you a question', part: 'photos', at: 'ask' },
+      { say: 'Month-by-month numbers, and the schools families come from', part: 'numbers', at: 'numbers' },
+      { say: 'A flyer to print', part: 'share', at: 'flyer' },
+      { say: 'A pin of your own in Kids’ Playground', part: 'photos', at: 'pin' },
+      // A free program's no-charge premium has neither of these two.
+      { say: function (c) { return 'A tile on the Sponsored page, from ' + (c.listing.charAt(0) === 'c' ? 'January to April' : 'May to December'); }, part: 'share', at: 'tile', tab: false,
+        has: function (c) { return c.premium ? !!(c.sponsor && c.sponsor.paid) : !c.free && !!(c.look && c.look.tile); } },
+      { say: function (c) { return 'Up to ' + c.events.max + ' events at once' + (c.events.import !== undefined ? ', and bringing them in from a page or a sheet' : ''); }, part: 'events', tab: false,
+        has: function (c) { return !!c.events && (c.premium ? c.events.more : !c.free && c.events.max > c.events.limit); } }
+    ];
+    var pmGets = function (c, tab) {   // the lines for this listing, on the old tab or in the frame
+      return PM_GETS.filter(function (g) { return tab ? g.tab !== false : !g.has || g.has(c); }).map(function (g) { return { say: typeof g.say === 'function' ? g.say(c) : g.say, part: g.part, at: g.at }; });
+    };
+    // The item in the frame: "What you get with premium", with the price and the way to turn it on, or "Your premium", the
+    // same list as what the listing has, with neither. Each line opens the part it lives in, on a premium listing at the
+    // tool itself.
+    var pmAll = function (c) {
+      var P = !!c.premium, box = el('section', 'lf-get' + (P ? ' has' : '')), ul = el('ul', 'lf-get-list'); box.id = 'premium'; box.setAttribute('aria-labelledby', 'lf-h-premium');
+      box.appendChild(el('p', null, P ? 'This is everything your premium listing has, and where each thing is.' : 'Premium is the extras on top of your listing, which is free and stays free.'));
+      pmGets(c).forEach(function (g) {
+        var li = el('li'); li.appendChild(el('span', 'lf-get-say', g.say));
+        if (lfSecs[g.part]) { li.appendChild(document.createTextNode(' ')); li.appendChild(lfDoor(el('a', null, LF_NAME[g.part]), c, g.part, P && g.at ? '[data-pm-tool="' + g.at + '"]' : '')); }
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      if (P) return box;
+      box.appendChild(lpBuy(c));
+      var see = btn('linklike lf-get-see', 'See how it looks on your listing');
+      see.addEventListener('click', function () { lpSee(c); });
+      box.appendChild(see);
+      return box;
     };
     var premiumTease = function (panel, c, lp) {
       // A program that is free for families gets premium at no charge, with one button (step P7).
@@ -3452,7 +3525,7 @@
           : 'Premium gives the families who open your listing more to go on:'));
       if (!c.asked) {
         var ul = el('ul', 'pm-locks');
-        ['Up to six photos and your logo', 'A section in your own words', 'An offer or event line', 'Your social links, and up to three Instagram posts', 'A button parents use to send you a question', 'Month-by-month numbers, and the schools families come from', 'A flyer to print', 'A pin of your own in Kids’ Playground'].forEach(function (x) { ul.appendChild(el('li', null, x)); });
+        pmGets(c, true).forEach(function (g) { ul.appendChild(el('li', null, g.say)); });
         box.appendChild(ul);
       }
       var row = el('div', 'actions'), go = el('a', 'btn primary', c.asked ? 'Open the premium page' : 'See what premium adds'); go.href = url;
@@ -3461,6 +3534,8 @@
       if (!c.asked) row.appendChild(el('span', 'hint', 'From $' + PM_FROM + ' a month.'));
       box.appendChild(row); panel.appendChild(box);
     };
+    // A premium tool's heading, marked so its line in "Your premium" (step M6) can put the cursor there.
+    var pmTool = function (h, tool) { if (tool && LC) { h.setAttribute('data-pm-tool', tool); h.tabIndex = -1; } return h; };
     // ----- how premium is paid for, on the Overview (step P7): through Stripe with a link to Stripe's billing page, at
     // no charge for a free program, or turned on by the site; and whether it is cancelled or a payment failed. -----
     var billingBox = function (panel, b) {
@@ -3486,7 +3561,7 @@
       var S = c.sponsor, key = c.listing, slug = key.replace(/[^a-z0-9]+/g, '-'), camp = S.kind === 'c';
       var when = camp ? 'from January 1 to April 30, while families choose summer camps' : 'from May to December, while families choose after-school programs';
       var box = el('div', 'claim-sponsor');
-      box.appendChild(el('h4', null, 'Your tile on the Sponsored page'));
+      box.appendChild(pmTool(el('h4', null, 'Your tile on the Sponsored page'), 'tile'));
       var intro = el('p', 'hint', 'It comes with premium. One labeled page shows ' + (camp ? 'camps' : 'after-school programs') + ' ' + when + '. Every tile says Sponsored, the tiles come in a new order on every visit, and nothing paid shows anywhere else on the site. ');
       var see = el('a', null, 'See the page'); see.href = page('sponsored/'); intro.appendChild(see);
       box.appendChild(intro);
@@ -3553,7 +3628,7 @@
         return b;
       };
       var after = function (okText) { return function (r) { if (!r.ok) { said = r.message; saidBad = true; } else { said = okText; saidBad = false; cClaims = r.claims || cClaims; } render(); }; };
-      var sub = function (where, title, hint) { var d = el('div', 'pm-part'); d.appendChild(el('h5', null, title)); if (hint) d.appendChild(el('p', 'hint', hint)); boxIn(where).appendChild(d); return d; };
+      var sub = function (where, title, hint, tool) { var d = el('div', 'pm-part'); d.appendChild(pmTool(el('h5', null, title), tool)); if (hint) d.appendChild(el('p', 'hint', hint)); boxIn(where).appendChild(d); return d; };
       var src = function (id) { return API + '?action=photo&l=' + encodeURIComponent(key) + '&id=' + id; };
       // --- photos and the logo: the same form, twice
       var pictures = function (kind, part, list, room) {
@@ -3606,7 +3681,7 @@
         part.appendChild(f);
       };
       var shots = P.photos.filter(function (x) { return x.kind === 'photo'; }), logos = P.photos.filter(function (x) { return x.kind === 'logo'; });
-      pictures('photo', sub('photos', 'Photos (' + shots.length + ' of ' + P.max + ')', 'Your space, an activity, the room at pickup. The newest one sits at the top of your listing and the rest make a gallery. Each is shrunk on your device before it’s sent.'), shots, shots.length < P.max);
+      pictures('photo', sub('photos', 'Photos (' + shots.length + ' of ' + P.max + ')', 'Your space, an activity, the room at pickup. The newest one sits at the top of your listing and the rest make a gallery. Each is shrunk on your device before it’s sent.', 'photos'), shots, shots.length < P.max);
       pictures('logo', sub('photos', 'Your logo', 'Shown beside what you write about your program.'), logos.slice(0, 2), true);
       // --- in their own words, and the offer line: text that waits for a look
       // what a person looks for, said when the last one sent wasn't published (no email is sent about it)
@@ -3638,13 +3713,13 @@
         part.appendChild(f);
       };
       var when2 = function (iso) { var d = new Date(iso + 'T12:00:00Z'); return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
-      texts('words', sub('words', 'In your own words', 'What a day looks like, who runs it, what makes it yours. It appears on your listing marked as written by you. Plain text, up to 900 characters.'), P.texts.words, function (f, t) {
+      texts('words', sub('words', 'In your own words', 'What a day looks like, who runs it, what makes it yours. It appears on your listing marked as written by you. Plain text, up to 900 characters.', 'words'), P.texts.words, function (f, t) {
         var ta = field(f, 'pw-' + slug, 'About ' + c.name, 'textarea', { rows: 7, maxLength: 900, placeholder: 'We’ve run after-school at the corner of 4th and Pine since 2009. Afternoons start with a snack and homework help, then…' });
         ta.value = t['new'] || t.live || '';
         var left = el('span', 'hint'); var count = function () { left.textContent = (900 - ta.value.length) + ' characters left'; }; ta.addEventListener('input', count); count(); f.appendChild(left);
         return { body: ta };
       });
-      texts('offer', sub('words', 'An offer or event line', 'One line near the top of your listing: an open house, a trial class, a sibling discount, financial aid. It comes down by itself after the last day you pick.'), P.texts.offer, function (f, t) {
+      texts('offer', sub('words', 'An offer or event line', 'One line near the top of your listing: an open house, a trial class, a sibling discount, financial aid. It comes down by itself after the last day you pick.', 'offer'), P.texts.offer, function (f, t) {
         var inp = field(f, 'po-' + slug, 'The line', 'input', { type: 'text', maxLength: 140, placeholder: 'Open house on November 12 at 6 pm. Come see the space.' });
         inp.value = t['new'] || t.live || '';
         var until = field(f, 'pu-' + slug, 'Show it until', 'input', { type: 'date' });
@@ -3653,7 +3728,7 @@
         return { body: inp, until: until };
       });
       // --- the program's own social accounts, and up to three Instagram posts it picks (parents tap to load them)
-      if (P.texts.social) texts('social', sub('words', 'Your social accounts', 'Links to your own accounts, shown on your listing under “Follow ' + c.name + '”. Paste an address or a handle; leave out any you don’t use.'), P.texts.social, function (f, t) {
+      if (P.texts.social) texts('social', sub('words', 'Your social accounts', 'Links to your own accounts, shown on your listing under “Follow ' + c.name + '”. Paste an address or a handle; leave out any you don’t use.', 'social'), P.texts.social, function (f, t) {
         var cur = {}; try { cur = JSON.parse(t['new'] || t.live || '{}') || {}; } catch (e) { cur = {}; }
         var ins = [['ig', 'Instagram', 'instagram.com/yourprogram'], ['fb', 'Facebook', 'facebook.com/yourprogram'], ['tt', 'TikTok', 'tiktok.com/@yourprogram'], ['yt', 'YouTube', 'youtube.com/@yourprogram']].map(function (x) {
           var i = field(f, 'ps-' + x[0] + '-' + slug, x[1], 'input', { type: 'text', maxLength: 200, placeholder: x[2], autocomplete: 'off', spellcheck: false }); i.value = cur[x[0]] || ''; i.setAttribute('data-site', x[0]); return i;
@@ -3673,7 +3748,7 @@
       });
       // --- the program's own pin in Kids' Playground: a name, a color and a picture, drawn the way Kids' Playground draws it
       var KJS = host.getAttribute('data-kids'), KDATA = host.getAttribute('data-kids-data');
-      if (KJS && KDATA && P.texts.pin) texts('pin', sub('words', 'Your pin in Kids’ Playground', 'Kids’ Playground is where children earn pins for the classes their parents confirm. Your listing can have a pin of its own: a child gets it only after going to ' + c.name + ', and it levels up from bronze to diamond as they keep going. It never shows to a child as something to go and get, and it carries no link or offer.'), P.texts.pin, function (f, t) {
+      if (KJS && KDATA && P.texts.pin) texts('pin', sub('words', 'Your pin in Kids’ Playground', 'Kids’ Playground is where children earn pins for the classes their parents confirm. Your listing can have a pin of its own: a child gets it only after going to ' + c.name + ', and it levels up from bronze to diamond as they keep going. It never shows to a child as something to go and get, and it carries no link or offer.', 'pin'), P.texts.pin, function (f, t) {
         var cur = {}; try { cur = JSON.parse(t['new'] || t.live || '{}') || {}; } catch (e) { cur = {}; }
         var name = field(f, 'pn-' + slug, 'The pin’s name', 'input', { type: 'text', maxLength: 28, placeholder: 'Dance Star' }); name.value = cur.n || '';
         var cs = el('fieldset', 'pm-pin-colors'); cs.appendChild(el('legend', null, 'Its color'));
@@ -3703,9 +3778,9 @@
         return { body: body };
       });
       // --- questions
-      sub('words', 'Questions from parents', 'Your listing has an “Ask a question” button. A parent’s question comes by email to ' + (cMe ? cMe.email : 'you') + (P.mode === 'preview' ? ' (for now only you can see the button)' : '') + ', and to anyone else who holds this listing. Reply to that email to answer them. We pass it along and don’t keep a copy.');
+      sub('words', 'Questions from parents', 'Your listing has an “Ask a question” button. A parent’s question comes by email to ' + (cMe ? cMe.email : 'you') + (P.mode === 'preview' ? ' (for now only you can see the button)' : '') + ', and to anyone else who holds this listing. Reply to that email to answer them. We pass it along and don’t keep a copy.', 'ask');
       // --- fuller numbers
-      var M = P.more, nums = sub('over', 'More numbers', 'Month by month for as long as we’ve counted, up to a year. Numbers only: nothing about who.');
+      var M = P.more, nums = sub('over', 'More numbers', 'Month by month for as long as we’ve counted, up to a year. Numbers only: nothing about who.', 'numbers');
       var tiles = el('div', 'claim-nums');
       [[M.follows, 'person follows it for sign-up emails', 'people follow it for sign-up emails'], [M.favs, 'family saved it as a favorite', 'families saved it as a favorite']].forEach(function (t) {
         var tile = el('div', 'claim-num'); tile.appendChild(el('b', null, String(t[0]))); tile.appendChild(el('span', null, t[0] === 1 ? t[1] : t[2])); tiles.appendChild(tile);
@@ -3731,7 +3806,7 @@
         nums.appendChild(el('p', 'hint', 'Only visits from a browser that has a school saved are counted here, so this is a share of the whole.'));
       }
       // --- a flyer with a code to scan (the badge for their website comes with every claimed listing)
-      var kit = sub('word', 'A flyer', 'A page to print or post that sends families to your listing.');
+      var kit = sub('word', 'A flyer', 'A page to print or post that sends families to your listing.', 'flyer');
       var pageUrl = ''; try { pageUrl = new URL(listingUrl, location.href).href.split('#')[0].split('?')[0]; } catch (e) { pageUrl = ''; }
       var flyAct = el('div', 'actions'), flyBtn = btn('btn', 'Make the flyer'), flySay = el('span', 'hint'); flySay.setAttribute('aria-live', 'polite');
       var flyBox = el('div', 'pm-flyer'); flyBox.hidden = true;
@@ -3832,7 +3907,7 @@
           lpUrl.done = true;
           if (held[lpUrl.l]) {
             lpCur = lpUrl.l; set('pas-lp-open', lpCur); if (LP_HASH.indexOf(lpUrl.part) > -1) lpWant = { listing: lpCur, part: lpUrl.part };
-            if (lpUrl.part === 'premium' && lpSpotsOn(held[lpCur])) { lpView[lpCur] = 'premium'; lpWant = { listing: lpCur, part: 'look' }; }   // (step M4: premium is in the page)
+            if (lpUrl.part === 'premium' && lpSpotsOn(held[lpCur]) && !pmItem(held[lpCur])) { lpView[lpCur] = 'premium'; lpWant = { listing: lpCur, part: 'look' }; }   // (step M4: premium is in the page; from step M6 it has an item in the frame)
           }
           if (wanted && held[wanted]) { sset('pas-claim', null); wanted = ''; }   // a link to a listing they hold opens it, and isn't a claim to make
         }
@@ -3841,7 +3916,7 @@
         // In the frame the open item is in the address, so #part alone opens it too: a reload, or Back from another page.
         if (plain && LP_HASH.indexOf(lpUrl.part) > -1) {
           lpWant = { listing: lpCur, part: lpUrl.part };
-          if (lpUrl.part === 'premium' && lpSpotsOn(cur)) { lpView[lpCur] = 'premium'; lpWant.part = 'look'; }
+          if (lpUrl.part === 'premium' && lpSpotsOn(cur) && !pmItem(cur)) { lpView[lpCur] = 'premium'; lpWant.part = 'look'; }
         }
       }
       if (!lfOn) seatClaims(!holder && !(cState === 'out' && !cMe && signedInHint()));   // while a signed-in person is still being looked up, stay down: their listings may be about to show
