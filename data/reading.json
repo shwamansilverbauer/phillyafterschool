@@ -460,5 +460,11 @@
     "how": "browser",
     "why": "On 2026-12-21 a plain fetch from a script was served a “Please wait while your request is being verified” page, while a headless browser read the summer camp page.",
     "seen": "2026-12-21"
+  },
+  {
+    "match": "canvas.allenslane.org",
+    "how": "person",
+    "why": "Allens Lane Art Center’s class sign-up site answers a plain fetch with a “We’re verifying your browser” check (HTTP 429, a Vercel Security Checkpoint). A person reads each class’s days, times and price. Its main site, allenslane.org, reads normally.",
+    "seen": "2026-12-23"
   }
 ]
