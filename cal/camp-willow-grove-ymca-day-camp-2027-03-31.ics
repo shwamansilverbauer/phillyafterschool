@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-willow-grove-ymca-day-camp-2027-03-31@phillyaftersc
+ hool.org
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Willow Grove YMCA summer camp: Last day for $10 off 
+ each week of camp
+DESCRIPTION:https://www.philaymca.org/camps/summer-day-camp/
+ willow-grove-ymca-summer-camp/?utm_source=staging.phillyafte
+ rschool.org&utm_medium=referral&utm_campaign=directory&utm_c
+ ontent=calendar\n\nFrom Philly After School: https://staging
+ .phillyafterschool.org/
+URL:https://www.philaymca.org/camps/summer-day-camp/willow-g
+ rove-ymca-summer-camp/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Willow Grove YMCA summer camp: Last day for $10 
+ off each week of camp
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-college-settlement-day-camp-2027-02-01@phillyafters
+ chool.org
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Day Camp at the Summer Camps at College Settlement: 
+ Summer 2027 day camp registration opens
+DESCRIPTION:https://summercampsatcollegesettlement.campbrain
+ registration.com/?utm_source=staging.phillyafterschool.org&u
+ tm_medium=referral&utm_campaign=directory&utm_content=calend
+ ar\n\nFrom Philly After School: https://staging.phillyafters
+ chool.org/
+URL:https://summercampsatcollegesettlement.campbrainregistra
+ tion.com/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Day Camp at the Summer Camps at College Settleme
+ nt: Summer 2027 day camp registration opens
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

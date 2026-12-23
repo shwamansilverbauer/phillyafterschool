@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-northeast-family-ymca-day-camp-2027-01-06@phillyaft
+ erschool.org
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Northeast Family YMCA summer camp: Summer 2027 day c
+ amp sign-ups open for family memberships
+DESCRIPTION:https://www.philaymca.org/camps/summer-day-camp/
+ northeast-family-ymca-summer-camp/?utm_source=staging.philly
+ afterschool.org&utm_medium=referral&utm_campaign=directory&u
+ tm_content=calendar\n\nFrom Philly After School: https://sta
+ ging.phillyafterschool.org/
+URL:https://www.philaymca.org/camps/summer-day-camp/northeas
+ t-family-ymca-summer-camp/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Northeast Family YMCA summer camp: Summer 2027 d
+ ay camp sign-ups open for family memberships
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
