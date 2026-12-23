@@ -9252,9 +9252,9 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 76,
-      "showingNextSummer": 39,
-      "needingABrowser": 40,
+      "camps": 77,
+      "showingNextSummer": 40,
+      "needingABrowser": 41,
       "needingAPerson": 2,
       "notReadYet": 28
     },
@@ -9956,6 +9956,17 @@
         "look": "Weeks, hours and the weekly fee are in collapsed sections (Summer Dates and Hours, 2027 Camp Fees) on the Info & Registration page; read the page text rather than what shows on screen.",
         "notes": "On 2026-12-07 the camp’s other pages (After Camp Care, Transportation, Contact) showed a Cloudflare bot check to a headless browser; only Info & Registration opened.",
         "signup": "Registration for summer 2027 opens January 4, 2027, through the camp’s CampSite accounts."
+      },
+      {
+        "camp": "mpfs-summer-friends",
+        "name": "Summer Friends at Media-Providence Friends School",
+        "season": 2027,
+        "checked": "2026-12-21",
+        "url": "https://www.mpfs.org/school-life/summer-friends-camp",
+        "how": "browser",
+        "look": "“Quick Facts for Families” has ages and the weekly price; “Camp Hours” and “Schedule & Fees” list the hours and each week’s dates. Registration days are in capitals under the intro.",
+        "notes": "Read in a headless browser on 2026-12-21; a plain fetch was not tried. The heading says 2026 while the weekdays fit 2027: check which year the page names next time.",
+        "signup": "Registration opens to MPFS families January 11 and to the public January 15."
       },
       {
         "camp": "philly-pack-summer-camp",
