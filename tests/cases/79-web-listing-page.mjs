@@ -1,5 +1,6 @@
-// The managers page opening on the listing (step M3), in a browser, with the switch on as the tests' copy has it and off
-// for one browser (lpOff() in tests/lib/managers.mjs): the menu's button for a manager who hasn't paid, a premium one,
+// The managers page opening on the listing (step M3), in a browser, as one column: with the frame around it off for each
+// browser (column() in tests/lib/managers.mjs; step M5's frame is 85-web-managers-frame.mjs), and with the switch itself
+// off for one browser (lpOff()): the menu's button for a manager who hasn't paid, a premium one,
 // one with no listing yet, one with several, one who is also a parent, and a parent, on a phone and on a computer;
 // "What now?" in the server's order with its buttons putting the cursor in the field, the space question as its last
 // row, when the answer ran out, and "You're all set"; every tool the tabs have found on the listing's page, for a
@@ -8,7 +9,7 @@
 // accounts, in the test database only.
 import { test, ok, eq, deepEq, includes, excludes, matches, person, someone } from '../lib/harness.mjs';
 import { programs, camps, schools } from '../lib/data.mjs';
-import { openPart, lpOff } from '../lib/managers.mjs';
+import { column, lpOff, inventory } from '../lib/managers.mjs';
 
 const flat = s => s.replace(/\s+/g, ' ').trim();
 async function admin(site, data) {   // a form on /edit/claims/, as the owner
@@ -43,7 +44,7 @@ test('the menu’s button: “Your listing” for a manager who hasn’t paid an
   const b = await ctx.browser();
   for (const phone of [false, true]) {
     for (const name of ['free', 'prem', 'none', 'several', 'both', 'parent']) {
-      const t = await b.context(site, { sid: who[name].sid, ...(phone ? { mobile: true } : { width: 1280 }) });
+      const t = await column(b, site, { sid: who[name].sid, ...(phone ? { mobile: true } : { width: 1280 }) });
       const page = await t.open('/account/');   // the account pages ask the server who this is, and the device keeps it
       if (name !== 'parent') await page.waitForFunction(() => !!document.querySelector('.nav-mgr-lp, .nav-cta-mgr'), null, { timeout: 8000 });
       await t.open('/about/');   // a page that asks nobody: the menu from what the device kept
@@ -92,7 +93,7 @@ test('“What now?”: up to three things in the server’s order, each button p
   const m = ctx.api().as(email, 'Pat', 'Lee');
   const next = (await m.okay('GET', 'claims')).claims.find(c => c.listing === key).next;
   const want = next.filter(id => ['asks', 'event', 'date', 'review'].includes(id)).slice(0, 3);
-  const b = await ctx.browser(), t = await b.context(site, { sid: s.sid });
+  const b = await ctx.browser(), t = await column(b, site, { sid: s.sid });
   try {
     const page = await t.open('/managers/');
     await page.locator('#now').waitFor();
@@ -135,7 +136,7 @@ test('“What now?”: up to three things in the server’s order, each button p
   const c = freshCamp(site), ckey = 'c:' + c.id, cemail = someone('lpallset');
   const cs = site.seed(cemail, 'Sam', 'Reed', 'managers'); await grant(site, cemail, ckey);
   await ctx.api().as(cemail, 'Sam', 'Reed').okay('POST', 'space_set', { listing: ckey, state: 'waitlist' });
-  const t2 = await b.context(site, { sid: cs.sid });
+  const t2 = await column(b, site, { sid: cs.sid });
   try {
     await t2.ctx.setExtraHTTPHeaders({ 'X-PAS-Test-Events': 'off' });
     const page = await t2.open('/managers/');
@@ -146,19 +147,6 @@ test('“What now?”: up to three things in the server’s order, each button p
     eq(t2.errors.length, 0, t2.errors.join(' | '));
   } finally { await t2.close(); }
 });
-
-// What a listing's tabs hold, and the same on its page: nothing anyone could do before is gone. (The Premium tab's
-// offer, .pm-tease with "See what premium adds" and a free program's "Turn premium on, at no charge", is shown inside the
-// listing's page from step M4: test 81 has it.)
-const TOOLS = ['.claim-stats', '.claim-req', '.claim-space:not(.claim-closure)', '.claim-closure', '.claim-ask:not(.claim-badge)', '.claim-badge', 'form.claim-fields', 'form.more-weekend', 'form.more-dates', 'form.more-link', 'form.more-next', 'form.more-camp', 'form.claim-edit', '.claim-edits', '.ev-count', '.claim-premium', '.claim-billing', 'form.claim-photo', '#claim-mail', 'button.btn[aria-label^="Cancel"]'];
-const BUTTONS = ['Give up this claim', 'Claim another listing', 'How claiming works', 'Send the update', 'Post an event', 'Make the flyer'];
-const inventory = page => page.evaluate(([tools, buttons]) => {
-  const box = document.getElementById('claims'), out = {};
-  tools.forEach(s => { out[s] = box.querySelectorAll(s).length; });
-  buttons.forEach(w => { out['“' + w + '”'] = Array.from(box.querySelectorAll('button, a')).filter(x => x.textContent.trim() === w && !x.closest('#now')).length; });
-  out.signedIn = /Signed in as/.test(box.textContent);
-  return out;
-}, [TOOLS, BUTTONS]);
 
 test('every tool on the tabs is on the listing’s page, for a program, a premium one, a free program’s and a camp’s; the strip of account tabs goes; and switched off, the tabs, the strip and the menu as they were', async (ctx) => {
   const { site } = ctx;
@@ -179,7 +167,7 @@ test('every tool on the tabs is on the listing’s page, for a program, a premiu
     ok(await p0.locator('#claims .acct-tabs').count() === 1, what + ', off: the strip of account tabs');
     eq(await p0.locator('#claims .lp-now').count(), 0, what + ', off: no “What now?”');
     await off.close();
-    const on = await b.context(site, { sid: s.sid });
+    const on = await column(b, site, { sid: s.sid });
     const p1 = await on.open('/managers/'); await p1.locator('#claims .claim.lp #now').waitFor();
     const after = await inventory(p1);
     deepEq(after, before, what + ': the same tools');
@@ -204,7 +192,7 @@ test('a link to each part opens that listing and that part; with two listings th
   const s = site.seed(email, 'Pat', 'Lee', 'managers'); await grant(site, email, key); await grant(site, email, ckey); await premiumOn(site, key);
   await askFor(ctx, p);
   const b = await ctx.browser();
-  const t = await b.context(site, { sid: s.sid, mobile: true });
+  const t = await column(b, site, { sid: s.sid, mobile: true });
   try {
     for (const part of ['dates', 'events', 'asking', 'space', 'photos', 'numbers']) {
       const page = await t.open(`/managers/?l=${encodeURIComponent(key)}#${part}`);

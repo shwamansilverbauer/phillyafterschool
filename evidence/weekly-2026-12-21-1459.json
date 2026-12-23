@@ -1,0 +1,173 @@
+{
+  "run": "weekly-2026-12-21-1459",
+  "items": [
+    {
+      "item": "link:ela-willard",
+      "kind": "link",
+      "listing": "p:ela-willard",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "website",
+          "old": "https://www.earlylifeacademy.org/school-age-program",
+          "new": "https://www.elayouth.com/enrollment",
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.earlylifeacademy.org/school-age-program].label",
+          "old": "Early Life Academy: school age program",
+          "new": null,
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.earlylifeacademy.org/school-age-program].url",
+          "old": "https://www.earlylifeacademy.org/school-age-program",
+          "new": null,
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.elayouth.com/enrollment].label",
+          "old": null,
+          "new": "Early Life Academy: enrollment",
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.elayouth.com/enrollment].url",
+          "old": null,
+          "new": "https://www.elayouth.com/enrollment",
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "link:ela-richmond",
+      "kind": "link",
+      "listing": "p:ela-richmond",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "website",
+          "old": "https://www.earlylifeacademy.org/school-age-program",
+          "new": "https://www.elayouth.com/enrollment",
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.earlylifeacademy.org/school-age-program].label",
+          "old": "Early Life Academy: school age program",
+          "new": null,
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.earlylifeacademy.org/school-age-program].url",
+          "old": "https://www.earlylifeacademy.org/school-age-program",
+          "new": null,
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.elayouth.com/enrollment].label",
+          "old": null,
+          "new": "Early Life Academy: enrollment",
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.elayouth.com/enrollment].url",
+          "old": null,
+          "new": "https://www.elayouth.com/enrollment",
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "link:ela-webster",
+      "kind": "link",
+      "listing": "p:ela-webster",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "website",
+          "old": "https://www.earlylifeacademy.org/school-age-program",
+          "new": "https://www.elayouth.com/enrollment",
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "register.url",
+          "old": "https://www.earlylifeacademy.org/school-age-program",
+          "new": "https://www.elayouth.com/enrollment",
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.earlylifeacademy.org/school-age-program].label",
+          "old": "Early Life Academy: school age program",
+          "new": null,
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.earlylifeacademy.org/school-age-program].url",
+          "old": "https://www.earlylifeacademy.org/school-age-program",
+          "new": null,
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.elayouth.com/enrollment].label",
+          "old": null,
+          "new": "Early Life Academy: enrollment",
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.elayouth.com/enrollment].url",
+          "old": null,
+          "new": "https://www.elayouth.com/enrollment",
+          "source": "https://www.elayouth.com/enrollment",
+          "quote": "To enroll your child at Early Life Academy, please first complete our online registration form; once your child has been accepted you may then download, complete, and print out our paper application",
+          "read": "2026-12-21",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}

@@ -88,12 +88,12 @@
      "url": "https://fleisher.org/children-and-youth-programs-2/"
     }
    ],
-   "checked": "2026-12-17",
+   "checked": "2026-12-22",
    "check": {
     "url": "https://fleisher.org/children-and-youth-programs-2/",
     "how": "fetch",
-    "look": "Session dates are listed week by week and prices appear as member and non-member rates per age group in the page body.",
-    "notes": "The street address is not on the camp page; it is Fleisher’s own building."
+    "look": "The page describes summer camp by age group. The dates come in a news post on the same site, headed “Summer Camp Registration is Open!”.",
+    "notes": "The page itself showed no dates or prices at the last read, and its “Summer Camp” link led to a page not found. The street address is Fleisher’s own building."
    }
   },
   {
@@ -581,12 +581,12 @@
      "url": "https://moore.edu/academics/youth-education/youth-programs-academic-calendar/"
     }
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-22",
    "check": {
     "url": "https://moore.edu/academics/youth-education/",
     "how": "fetch",
     "look": "Dates, the daily schedule and the price per course are in the Program Details text.",
-    "notes": "The camp page has the year in its address, so next summer is a new page. Start from the youth-education page to find it."
+    "notes": "The camp page lags behind: the youth programs calendar page gives next summer’s dates first. Read both."
    },
    "note": "The 2027 dates are from the program calendar; the course list and the $700 price are still from summer 2026.",
    "updates": [
@@ -687,7 +687,7 @@
      "url": "https://ardentheatre.org/wp-content/uploads/2026/02/FY27_Summer-Camp-Kids-Digital-Brochure-compressed.pdf"
     }
    ],
-   "checked": "2026-12-15",
+   "checked": "2026-12-22",
    "check": {
     "url": "https://ardentheatre.org/arden-drama-school",
     "how": "browser",
@@ -799,9 +799,9 @@
    "types": [
     "movement"
    ],
-   "ages": "Ages 4½ and up, in three groups",
+   "ages": "Ages 4½ to 13, in three groups",
    "ageMin": 4,
-   "season": 2026,
+   "season": 2027,
    "address": "2757 Frankford Ave",
    "neighborhoods": [
     "Kensington"
@@ -809,7 +809,7 @@
    "phone": "215-350-6575",
    "website": "https://www.flipoutproductions.com/summer-camp",
    "signup": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings.",
-   "note": "Dates and prices weren’t readable when we checked, so ask the gym.",
+   "note": "The camp page says $25 off for registering before March 1, while its booking list takes $30 off until February 1; ask the gym which applies. No session is listed for the weeks of June 21 and June 28.",
    "program": "flipout-productions",
    "sources": [
     {
@@ -817,11 +817,12 @@
      "url": "https://www.flipoutproductions.com/summer-camp"
     }
    ],
-   "checked": "2026-12-17",
+   "checked": "2026-12-22",
    "check": {
     "url": "https://www.flipoutproductions.com/summer-camp",
     "how": "browser",
-    "look": "The Summer Camp page shows age groups and activities. Weeks and prices are probably inside an embedded registration widget."
+    "look": "Ages, activities and the opening day are in the page text. The weeks and prices are in the booking list at the bottom, an embedded care.com frame that takes a few seconds to load.",
+    "notes": "Read the frame’s own text (care.com/connect/flipoutproductions/embed), as it isn’t in the page’s. Opening a week there shows the full price beside the early-bird one."
    },
    "dates": [
     {
@@ -833,6 +834,29 @@
      "date": "2027-02-28",
      "label": "Last day for $25 off summer camp (register before March 1)",
      "kind": "early"
+    }
+   ],
+   "ageMax": 13,
+   "weeks": "June 7 to August 20, 2027, in nine one-week sessions; none listed from June 21 to July 2",
+   "runs": [
+    [
+     "2027-06-07",
+     "2027-06-18"
+    ],
+    [
+     "2027-07-05",
+     "2027-08-20"
+    ]
+   ],
+   "hours": "9 am to 3 pm",
+   "extended": "Extended care is offered; the page doesn’t give its hours or price.",
+   "cost": "$465 a week, or $435 with the $30 early-bird discount. 10% off for siblings.",
+   "weekly": 465,
+   "price": "paid",
+   "updates": [
+    {
+     "date": "2026-12-22",
+     "text": "Summer 2027 is posted: 9 weeks from June 7, $465 a week."
     }
    ]
   },
@@ -1351,7 +1375,7 @@
      "url": "https://www.phillyseaport.org/camp"
     }
    ],
-   "checked": "2026-12-17",
+   "checked": "2026-12-22",
    "check": {
     "url": "https://www.phillyseaport.org/camp",
     "how": "fetch",
@@ -1389,10 +1413,10 @@
      "url": "https://tallerpr.org/education/summer-camp/"
     }
    ],
-   "checked": "2026-12-15",
+   "checked": "2026-12-22",
    "check": {
     "url": "https://tallerpr.org/education/summer-camp/",
-    "how": "fetch",
+    "how": "browser",
     "look": "The Summer Camp page now says “Enrollment is Closed” and no longer shows dates, hours, ages or the weekly rate; look there for next summer’s details. Sign-up is a linked interest form when open.",
     "notes": "The site sits behind Cloudflare: a plain curl got HTTP 403 on 2026-11-01 while a headless browser read the page; the Camp Info section is in the page text."
    }
@@ -1641,7 +1665,7 @@
      "url": "https://www.nlarts.org/summer-art-camp"
     }
    ],
-   "checked": "2026-12-17",
+   "checked": "2026-12-22",
    "check": {
     "url": "https://www.nlarts.org/summer-art-camp",
     "how": "browser",
@@ -1955,7 +1979,7 @@
      "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/"
     }
    ],
-   "checked": "2026-12-15",
+   "checked": "2026-12-22",
    "check": {
     "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
     "how": "browser",
@@ -1966,10 +1990,10 @@
    "hours": "9 am to 3 pm",
    "cost": "$639 to $999 a week, depending on the camp",
    "price": "paid",
-   "signup": "Sign-ups for 2027 are open. Enroll by December 15, 2026 for $75 off a second week and $200 off each week after that.",
+   "signup": "Sign-ups for 2027 are open. Enroll by December 31, 2026 for $75 off a second week and $200 off each week after that.",
    "dates": [
     {
-     "date": "2026-12-15",
+     "date": "2026-12-31",
      "label": "Last day to save $75 on a second week and $200 on each later week",
      "kind": "early"
     }
@@ -2012,7 +2036,7 @@
      "url": "https://philarockgym.com/youth-camps/"
     }
    ],
-   "checked": "2026-12-07",
+   "checked": "2026-12-22",
    "check": {
     "url": "https://philarockgym.com/youth-camps/",
     "how": "browser",
@@ -2243,7 +2267,7 @@
      "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp"
     }
    ],
-   "checked": "2026-12-16",
+   "checked": "2026-12-22",
    "check": {
     "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp",
     "how": "browser",
@@ -2378,7 +2402,7 @@
      "url": "https://stempreparatory.org/programs"
     }
    ],
-   "checked": "2026-12-16",
+   "checked": "2026-12-22",
    "check": {
     "url": "https://stempreparatory.org/programs",
     "how": "browser",
@@ -3386,6 +3410,179 @@
    }
   },
   {
+   "id": "tyler-arboretum-summer-camp",
+   "name": "Tyler Arboretum summer camp",
+   "what": "An outdoor nature camp on Tyler Arboretum’s 650 acres of creeks, meadows, treehouses and gardens, with hiking, crafts, garden cooking, wilderness skills and games, in three groups by grade.",
+   "types": [
+    "nature",
+    "daycamp"
+   ],
+   "ages": "Rising kindergarten to 5th grade, in three groups",
+   "ageMin": 5,
+   "ageMax": 10,
+   "season": 2027,
+   "weeks": "June 14 to August 27, 2027, in weekly sessions",
+   "hours": "9 am to 4 pm, Monday to Friday",
+   "extended": "Before care 8 to 9 am and after care 4 to 5 pm, each $54 a week or $16 a day ($49 or $14 for members), half price with Access or EBT.",
+   "cost": "$517 a week at the standard rate. Families choose a rate: $461 reduced, $572 or $629 for those who can pay more, and $167 for PA Access or EBT/SNAP cardholders. Family-level members pay 10% less.",
+   "weekly": 517,
+   "price": "paid",
+   "aid": "Tiered pricing: families select the rate that fits their finances, no questions asked, including $167 a week for PA Access or EBT/SNAP cardholders. The two lowest rates are for a limited number of families.",
+   "town": "Media, PA",
+   "address": "515 Painter Rd, Media, PA 19063",
+   "phone": "610-566-9134",
+   "website": "https://tylerarboretum.org/summer-camp/",
+   "signup": "Registration for summer 2027 opens January 12, 2027 at 10 am for family-level members and returning campers, and January 13 at 10 am for everyone.",
+   "note": "Families can register each camper for up to four weeks. Campers are outside all day and may walk up to two miles.",
+   "dates": [
+    {
+     "date": "2027-01-12",
+     "label": "Priority registration opens at 10 am for members and returning campers",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-13",
+     "label": "Registration opens to everyone at 10 am",
+     "kind": "open"
+    }
+   ],
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "231417540"
+   },
+   "sources": [
+    {
+     "label": "Tyler Arboretum summer camp",
+     "url": "https://tylerarboretum.org/summer-camp/"
+    },
+    {
+     "label": "Tyler Arboretum history",
+     "url": "https://tylerarboretum.org/history/"
+    }
+   ],
+   "checked": "2026-12-22",
+   "check": {
+    "url": "https://tylerarboretum.org/summer-camp/",
+    "how": "fetch",
+    "look": "The registration timeline is at the top; dates, hours and care prices are under “Camp Details”, and the price tiers in the table below.",
+    "notes": "The camp dates have no year beside them; the registration timeline above them says 2027. The nonprofit’s full name, John J. Tyler Arboretum, is on the history page."
+   }
+  },
+  {
+   "id": "playarts-summer-camp",
+   "name": "PlayArts Summer Camp",
+   "what": "Weekly themes in visual and performing arts at the Maas Building, with projects, walks to murals and libraries, a daily trip to a park and water play. Each week is limited to 35 campers.",
+   "types": [
+    "art",
+    "daycamp"
+   ],
+   "ages": "Ages 5–10",
+   "ageMin": 5,
+   "ageMax": 10,
+   "season": 2027,
+   "weeks": "June 14 to August 13, 2027, in nine one-week sessions",
+   "hours": "9 am to 3 pm, with drop-off from 8:30 am",
+   "extended": "Aftercare 3 to 6 pm, $125 a week or $30 for a single day.",
+   "cost": "$450 a week, or $410 before April 1; $100 for a single day. 5% off orders over $1,200 and 10% off orders over $2,000. Paying by credit card adds 3%.",
+   "weekly": 450,
+   "price": "paid",
+   "address": "1320 N 5th St (Maas Building)",
+   "neighborhoods": [
+    "South Kensington"
+   ],
+   "phone": "267-225-8434",
+   "website": "https://www.playartsphilly.com/summer-camp",
+   "registerUrl": "https://form.jotform.com/260015052157344",
+   "signup": "Registration for full weeks in summer 2027 is open. Single days open in June if there is space.",
+   "note": "The weeks come from PlayArts’ registration form, as the camp page shows them only in pictures. Children must be 5 by the time they attend.",
+   "dates": [
+    {
+     "date": "2027-03-31",
+     "label": "Last day for the $410 early-bird week ($450 from April 1)",
+     "kind": "early"
+    }
+   ],
+   "sources": [
+    {
+     "label": "PlayArts Summer Camp",
+     "url": "https://www.playartsphilly.com/summer-camp"
+    }
+   ],
+   "checked": "2026-12-22",
+   "check": {
+    "url": "https://www.playartsphilly.com/summer-camp",
+    "how": "fetch",
+    "look": "Prices, aftercare and the cancellation date are in the drop-down sections, which a plain fetch returns. The weeks are on the registration form (jotform.com) linked as “Full-Week Registration”.",
+    "notes": "The weekly themes are pictures. The form’s first screen says “Summer Camp 2027 Registration”; the weeks are on its second screen, in the page’s source without filling anything in."
+   }
+  },
+  {
+   "id": "haverford-ymca-day-camp",
+   "name": "Haverford YMCA summer camp",
+   "what": "Age-grouped day camp at the Haverford Y and Torah Academy in Wynnewood, plus gymnastics, dance, sports, soccer and creative arts camps.",
+   "types": [
+    "daycamp",
+    "movement",
+    "art"
+   ],
+   "ages": "Ages 4–15, depending on the camp and site",
+   "ageMin": 4,
+   "ageMax": 15,
+   "season": 2027,
+   "weeks": "June 14 to September 3, 2027, booked by the week; most camps end by August 20",
+   "hours": "7 am to 6 pm at the Y and Torah Academy; 9 am to 4 pm at the gymnastics center",
+   "extended": "Before and after care are included in the price, except at the gymnastics center.",
+   "cost": "$380 a week for members and $475 for non-members; specialty camps are $395 to $510 for members and $495 to $640 for non-members. $10 off each week when you register before April 1.",
+   "weekly": 380,
+   "price": "paid",
+   "aid": "The Y’s Financial Assistance Program is available to members who qualify.",
+   "town": "Havertown, PA",
+   "address": "891 N Eagle Rd, Havertown, PA 19083",
+   "phone": "215-608-5823",
+   "website": "https://www.philaymca.org/camps/summer-day-camp/haverford-ymca-summer-camp/",
+   "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+   "note": "Camps run at four sites, and each camp runs only some weeks; the camp planner shows which. The phone number is the Greater Philadelphia YMCA’s main line.",
+   "dates": [
+    {
+     "date": "2027-01-06",
+     "label": "Summer 2027 day camp sign-ups open for family memberships",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-13",
+     "label": "Summer 2027 day camp sign-ups open for members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-20",
+     "label": "Summer 2027 day camp sign-ups open for non-members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-03-31",
+     "label": "Last day for $10 off each week of camp",
+     "kind": "early"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Haverford YMCA summer camp",
+     "url": "https://www.philaymca.org/camps/summer-day-camp/haverford-ymca-summer-camp/"
+    },
+    {
+     "label": "Haverford YMCA 2027 camp planner",
+     "url": "https://www.philaymca.org/app/uploads/2026/12/Haverford-YMCA-Day-Camp-2027-Summer-Planner.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "check": {
+    "url": "https://www.philaymca.org/camps/summer-day-camp/haverford-ymca-summer-camp/",
+    "how": "browser",
+    "look": "Registration dates, addresses, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+    "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text."
+   }
+  },
+  {
    "id": "mpfs-summer-friends",
    "name": "Summer Friends at Media-Providence Friends School",
    "what": "A day camp on Media-Providence Friends School’s campus in downtown Media, with a new theme each week, instructional and recreational swimming twice a week at Knowlton Swim Club for campers 5 and up, and yoga on Monday mornings.",
@@ -3443,37 +3640,37 @@
   {
    "name": "University City Arts League art day camps",
    "url": "http://www.ucartsleague.org/",
-   "why": "Not read yet: the site could not be opened on 2026-10-07 or 2026-11-09 (the browser got an error page), and a search turned up no other site for it. The site’s address did not resolve on 2026-12-07 either. Still the same on 2026-12-14."
+   "why": "Not read yet: the site could not be opened on 2026-10-07 or 2026-11-09 (the browser got an error page), and a search turned up no other site for it. The site’s address did not resolve on 2026-12-07 either. Still the same on 2026-12-14. The address still did not resolve on 2026-12-22."
   },
   {
    "name": "PlayArts summer camp",
-   "url": "https://www.playartsphilly.com/",
-   "why": "Still no summer camp on 2026-11-01: the site’s Day Camps page lists only 2026–27 school-year day camps at the Maas Building, 1320 N 5th St. Still no summer camp on its home page on 2026-12-07. Still the same on 2026-12-14."
+   "url": "https://www.playartsphilly.com/summer-camp",
+   "why": "Read on 2026-12-22: summer 2027 is posted (nine weeks from June 14, ages 5–10, $450 a week or $410 before April 1), on a camp page of its own. It waits for Josh in the held half of that night’s camp run, because its weeks are only on its registration form at jotform.com."
   },
   {
    "name": "Philadelphia Girls Choir choral camp",
    "url": "https://www.phillygirlschoir.org/choral-camp/",
-   "why": "The camp address still leads to the Philadelphia Youth Choral Ensembles home page (pycemusic.org), with no camp on it (2026-11-01). The camp address returned an error (502) on 2026-12-07. Still the same on 2026-12-14."
+   "why": "The camp address still leads to the Philadelphia Youth Choral Ensembles home page (pycemusic.org), with no camp on it (2026-11-01). The camp address returned an error (502) on 2026-12-07. Still the same on 2026-12-14. On 2026-12-22 the camp address led to a bot check."
   },
   {
    "name": "Girls Rock Philly",
-   "url": "https://www.girlsrockphilly.org/",
-   "why": "Its Summer Camp link still points to a 2022 camp page on 2026-11-01; the home page gives no camp dates. Still no camp dates on its home page on 2026-12-07. Still the same on 2026-12-14."
+   "url": "https://www.girlsrockphilly.org/summercamp",
+   "why": "Its Summer Camp link still points to a 2022 camp page on 2026-11-01; the home page gives no camp dates. Still no camp dates on its home page on 2026-12-07. Still the same on 2026-12-14. On 2026-12-22 its summer camp page said applications are not yet open and gave only 2019 dates."
   },
   {
    "name": "Move It Kidz 4 Fitness",
    "url": "https://moveitkidz4fitness.com/k4f-summer-camp",
-   "why": "Its camp page still returned “page not found” on 2026-11-01. The camp page still returned 404 on 2026-12-07. Still the same on 2026-12-14."
+   "why": "Its camp page still returned “page not found” on 2026-11-01. The camp page still returned 404 on 2026-12-07. Still the same on 2026-12-14. Still 404 on 2026-12-22."
   },
   {
    "name": "Ed Snider Youth Hockey & Education camps",
    "url": "https://sniderhockey.org/hockey/",
-   "why": "Read in a browser on 2026-11-01: the hockey page has a Summer Camps tab, but its dates, ages, cost and rinks are still not in the page text. Still no summer camp dates on the hockey page on 2026-12-07. Still the same on 2026-12-14."
+   "why": "Read in a browser on 2026-11-01: the hockey page has a Summer Camps tab, but its dates, ages, cost and rinks are still not in the page text. Still no summer camp dates on the hockey page on 2026-12-07. Still the same on 2026-12-14. Still no summer camp dates on 2026-12-22."
   },
   {
    "name": "Wissahickon Skating Club hockey camp",
    "url": "https://www.wissskating.com/camps/",
-   "why": "The camps page returned a 404 on 2026-11-01. Still 404 on 2026-12-07. Still the same on 2026-12-14."
+   "why": "The camps page returned a 404 on 2026-11-01. Still 404 on 2026-12-07. Still the same on 2026-12-14. Still 404 on 2026-12-22."
   },
   {
    "name": "CORA Early Years at Huntingdon Mills",
@@ -3495,13 +3692,13 @@
   },
   {
    "name": "Girl Scouts day camp at Shelly Ridge",
-   "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. Read on 2026-12-08: the page says camp 2027 registration opens December 16, 2026, and lists day camp weeks (June 28 to August 20) and hours with no year beside them, while other parts of the page are from an older summer; the 2027 camp guide is a flipbook with no readable text, so it needs a person. Still the same on 2026-12-16: the page says camp registration opens December 16, and the 2027 camp guide is still a flipbook.",
+   "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. Read on 2026-12-08: the page says camp 2027 registration opens December 16, 2026, and lists day camp weeks (June 28 to August 20) and hours with no year beside them, while other parts of the page are from an older summer; the 2027 camp guide is a flipbook with no readable text, so it needs a person. Still the same on 2026-12-16: the page says camp registration opens December 16, and the 2027 camp guide is still a flipbook. On 2026-12-22 the page said 2027 summer camp registration is open, still with no year beside the day camp weeks.",
    "url": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html"
   },
   {
    "name": "Kroctastic Day Camp at the Salvation Army Kroc Center",
    "url": "https://easternusa.salvationarmy.org/philadelphia-kroc/camp",
-   "why": "Found on 2026-12-07 as a day camp at the Kroc Center in North Philadelphia; its camp page returned 404 to a browser that day, so it could not be read. Still the same on 2026-12-14."
+   "why": "Found on 2026-12-07 as a day camp at the Kroc Center in North Philadelphia; its camp page returned 404 to a browser that day, so it could not be read. Still the same on 2026-12-14. Still 404 on 2026-12-22."
   },
   {
    "name": "Penn Charter summer camps",
@@ -4080,8 +4277,8 @@
    "website": "https://www.camdencc.edu/",
    "town": "Blackwood, NJ",
    "camp": null,
-   "checked": null,
-   "note": "Runs youth summer camps for students entering grades 3 to 12 in Blackwood and Camden, according to a search."
+   "checked": "2026-12-22",
+   "note": "Its youth summer camps page still lists summer 2026: short sports camps, nearly all canceled, and one four-day career program for grades 6 to 9 in Camden. Nothing for summer 2027 on 2026-12-22."
   },
   {
    "name": "Media-Providence Friends School",
@@ -4116,8 +4313,53 @@
    "website": "https://www.dccs.org/",
    "town": "Newtown Square, PA",
    "camp": null,
+   "checked": "2026-12-22",
+   "note": "A private school that runs summer programs by age group, according to a search; its site answered with a bot check (HTTP 403) to a browser on 2026-12-22."
+  },
+  {
+   "name": "Tyler Arboretum",
+   "kind": "nature",
+   "website": "https://tylerarboretum.org/",
+   "town": "Media, PA",
+   "camp": null,
+   "checked": "2026-12-22",
+   "note": "A public garden of 650 acres that runs a nature day camp for rising kindergarten to 5th grade; the camp waits for Josh because the site turned the gate’s reader away."
+  },
+  {
+   "name": "Newlin Grist Mill",
+   "kind": "nature",
+   "website": "https://newlingristmill.org/",
+   "town": "Glen Mills, PA",
+   "camp": null,
+   "checked": "2026-12-22",
+   "note": "Runs Summer Discovery, a half-day camp for ages 4 to 12, in Glen Mills; its page still shows summer 2026, and it appears to be more than 15 miles from City Hall."
+  },
+  {
+   "name": "Greater Philadelphia YMCA",
+   "kind": "community",
+   "website": "https://www.philaymca.org/",
+   "town": "Philadelphia",
+   "camp": "ymca-day-camps",
+   "checked": "2026-12-22",
+   "note": "Runs day camps at many branches. The Haverford branch’s camp waits for Josh, Rocky Run in Media is 15.6 miles from City Hall and stays out, and Willow Grove hasn’t been added."
+  },
+  {
+   "name": "Haverford Township Parks and Recreation",
+   "kind": "community",
+   "website": "https://www.havtwp.org/",
+   "town": "Havertown, PA",
+   "camp": null,
    "checked": null,
-   "note": "A private school that runs summer programs by age group, according to a search."
+   "note": "A township department that runs summer camps at its recreation center, for residents only according to a search."
+  },
+  {
+   "name": "Radnor Township Parks and Recreation",
+   "kind": "community",
+   "website": "https://www.radnor.com/",
+   "town": "Wayne, PA",
+   "camp": null,
+   "checked": null,
+   "note": "A township department that runs Radnor Day Camp, according to a search; its site answered “Access Denied” to a browser on 2026-12-22."
   }
  ],
  "sweeps": [
@@ -4224,12 +4466,12 @@
   {
    "kind": "nature",
    "area": "Delaware County, PA",
-   "done": null
+   "done": "2026-12-22"
   },
   {
    "kind": "community",
    "area": "Delaware County, PA",
-   "done": null
+   "done": "2026-12-22"
   },
   {
    "kind": "arts",

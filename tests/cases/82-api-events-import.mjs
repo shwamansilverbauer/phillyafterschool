@@ -17,7 +17,8 @@ import { plus, today, LATE } from '../lib/events.mjs';
 import { work } from '../../scripts/queue-work.mjs';
 
 const withKey = site => fs.writeFileSync(path.join(site.dir, 'phillyafterschool-github.key'), ['github', 'pat', 'e'.repeat(48)].join('_') + '\n');
-const sheetsKey = site => fs.writeFileSync(path.join(site.dir, 'phillyafterschool-sheets.key'), 'AIza' + 'x'.repeat(35) + '\n');
+const sheetsKeyFile = site => path.join(site.dir, 'phillyafterschool-sheets.key');
+const sheetsKey = site => fs.writeFileSync(sheetsKeyFile(site), 'AIza' + 'x'.repeat(35) + '\n');
 const hourly = async api => (await api().okay('POST', 'push_run', { queue_force: true })).queue;
 const openItems = github => JSON.parse(github.ops.read('queue/open.json') || '{"items":[]}').items;
 const row = (site, id) => site.sql(`SELECT * FROM events WHERE id = '${id}'`)[0];
@@ -160,10 +161,12 @@ test('found events (step B2): “Approve all” sends what’s ready down step B
 
 test('a sheet (step B2): read through the Sheets API at once; a row is taken only with every cell filled in and a link that opens, on an allowed site, showing the date; each row not taken says which cell and why; not shared, it says so; taken rows are rated by the next run', async (ctx) => {
   const { site, api, github } = ctx;
-  withKey(site); sheetsKey(site);
+  withKey(site);
   const x = await premiumManager(ctx, 'b2sheet'), { m, key } = x;
   const TPL = 'https://docs.google.com/spreadsheets/d/' + 'T'.repeat(30) + '/edit', q = 'test_sheet=' + encodeURIComponent(TPL);
-  ok(!(await tab(m, key)).sheet, 'no template, no sheet');
+  fs.rmSync(sheetsKeyFile(site), { force: true });   // left by an earlier run
+  ok(!(await tab(m, key, q)).sheet, 'no Sheets key on the host, no sheet');   // (whatever "eventsSheet" is set to)
+  sheetsKey(site);
   eq((await tab(m, key, q)).sheet, TPL);
   const sheet = 'S' + Date.now().toString(36).padEnd(28, '0'), url = `https://docs.google.com/spreadsheets/d/${sheet}/edit#gid=0`;
   const d = plus(today(), 18), [Y, M, D] = d.split('-').map(Number), us = `${M}/${D}/${Y}`, long = new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });

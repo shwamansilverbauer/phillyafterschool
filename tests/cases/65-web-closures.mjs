@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, ok, eq, includes, ROOT, NOW } from '../lib/harness.mjs';
+import { openPart } from '../lib/managers.mjs';
 
 const SRC = 'links/www.philasd.org/wp-json/wp/v2/posts';
 const PAC = 'p:philly-art-center-qv';
@@ -60,6 +61,7 @@ test('closings in a browser: the strip on a school’s page, the answer page fro
     const mg = await b.context(site, { sid: mAcct.sid });
     await mg.ctx.setExtraHTTPHeaders({ 'X-PAS-Test-Clock': String(CLOCK + 700) });
     const mp = await mg.open('/managers/');
+    await openPart(mp, 'dates');
     const box = mp.locator('.claim-closure').first();
     await box.waitFor();
     await box.locator('button', { hasText: 'Open all day' }).click();

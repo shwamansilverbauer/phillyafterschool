@@ -10,5 +10,6 @@
   "closures": ["families","watch"],
   "events": true,
   "listingPage": true,
-  "eventsImport": false
+  "listingFrame": true,
+  "eventsImport": true
 }

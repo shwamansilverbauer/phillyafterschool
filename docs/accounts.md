@@ -361,7 +361,11 @@ None of the three signed-in pages is a long scroll. The code is in `groups.js`.
   listing, with "What now?" and its tools as parts of one page ("The managers page, opening on the listing" in
   `docs/program-managers.md`). For a listing that isn't premium, premium is shown inside that page (step M4): a quiet
   spot in each part it would extend, and "How families see you", with the price only under it on "With premium"; "Hide
-  the premium extras on this page" is kept with the account (`users.spots_off`) and deleted with it. With it off, someone who already holds a listing gets a page about the listing: the heading becomes
+  the premium extras on this page" is kept with the account (`users.spots_off`) and deleted with it. With `listingFrame`
+  on as well (step M5), someone whose claim stands has that page in a frame of its own: a bar with Parent Portal and Sign
+  out in it, a side menu, one part open at a time, and no public menu or footer ("The managers page in a frame of its
+  own" in the same doc). The device keeps `pas-lf` as `0` while none of the account's claims stands, so the page doesn't
+  start in the frame. With `listingPage` off, someone who already holds a listing gets a page about the listing: the heading becomes
   "Your listing", the strip is across the top, and each listing's box has its own small set of tabs (`tabset()`,
   a real `tablist` with arrow keys): Overview (the numbers, "Is there space", and a premium listing's fuller
   numbers), Update (the form and what has been sent), Spread the word (the review link, the badge, a premium
