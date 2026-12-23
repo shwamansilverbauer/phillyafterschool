@@ -33079,5 +33079,69 @@
       "thu",
       "fri"
     ]
+  },
+  {
+    "id": "allens-lane-art-center",
+    "name": "Allens Lane Art Center",
+    "what": "Art classes for kids ages 5 to 12, along with classes for teens and adults, at a Mount Airy community arts center that opened in 1953",
+    "types": [
+      "art"
+    ],
+    "keywords": [
+      "art classes",
+      "winter classes",
+      "Mt. Airy"
+    ],
+    "address": "601 W Allens Ln",
+    "neighborhoods": [
+      "Mount Airy"
+    ],
+    "grades": null,
+    "gradeNote": "Ages 5 to 12",
+    "hours": "Class times are on its sign-up page.",
+    "cost": "Prices are on its sign-up page. Members get a discount.",
+    "price": "paid",
+    "daysNote": "Its sign-up page shows each class’s days.",
+    "notPosted": [
+      "pickup"
+    ],
+    "phone": "215-248-0546",
+    "email": "info@allenslane.org",
+    "website": "https://allenslane.org/",
+    "register": {
+      "how": "online",
+      "url": "https://canvas.allenslane.org/classes?level=Children",
+      "note": "Sign-ups for winter classes and mini workshops were open when we checked on December 23, 2026."
+    },
+    "note": "Look up the class you want on its sign-up page before you plan around it. It also runs a summer art camp.",
+    "sources": [
+      {
+        "label": "Allens Lane Art Center: home page",
+        "url": "https://allenslane.org/"
+      },
+      {
+        "label": "Allens Lane Art Center: about",
+        "url": "https://allenslane.org/about/"
+      },
+      {
+        "label": "Allens Lane Art Center: membership",
+        "url": "https://allenslane.org/about/membership/"
+      }
+    ],
+    "lastVerified": "2026-12-23",
+    "schools": {
+      "henry": {
+        "relation": "nearby",
+        "distance": "about half a mile northwest",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-23"
+      },
+      "houston": {
+        "relation": "nearby",
+        "distance": "about half a mile southwest",
+        "note": "Doesn’t say it picks up.",
+        "checked": "2026-12-23"
+      }
+    }
   }
 ]
