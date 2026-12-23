@@ -945,13 +945,21 @@ function ev_why(array $row, array $rules, string $mode): string {
 const EVENT_DECLINE = array('not-family' => 'It isn’t for kids or families', 'not-event' => 'It’s a class, a camp or a sign-up date', 'not-on-page' => 'Its link doesn’t show it', 'private-place' => 'The place is someone’s home',
   'claim' => 'A “best” or guarantee claim', 'licensing' => 'A license or accreditation claim', 'child-named' => 'It names a child or a person', 'other-program' => 'It names another program', 'unsuitable' => 'It isn’t suitable for the site', 'other' => 'Something else');
 // One waiting event, as both pages show it: what it says, why it waits, and Publish and Decline. $o: name (the
-// listing's), href (its page on Listings, or none), why, decide, publish, ready (the key is on the host), csrf, action (where the form posts), back, day.
+// listing's), href (its page on Listings, or none), why, decide, publish, ready (the key is on the host), csrf, action (where the form posts), back, day,
+// built (the title and kind the site has for it, as t and k, or none when it isn't on the site). Someone without Decide
+// reads none of its manager's words, as on Listings (step A3): the kind, the day and why it waits, with the title
+// families can read now when it is on the site.
 function ev_waiting_html(array $row, array $o): string {
   $e = function ($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); };
   $x = ev_entry(ev_open($row['entry']) ?: array()); $live = ev_open($row['live']);
   $who = trim((string) ($row['first'] ?? '') . ' ' . (string) ($row['last'] ?? ''));
   $h = '<div class="panel" data-event="' . $e($row['id']) . '"><h3>' . (!empty($o['href']) ? '<a href="' . $e($o['href']) . '">' . $e($o['name']) . '</a>' : $e($o['name'])) . ' <span class="hint">' . ($live ? 'Event: new words' : 'Event') . '</span></h3>';
-  $h .= '<p class="hint">' . (!empty($o['decide']) ? 'From ' . $e($who) . ' &lt;' . $e($row['email'] ?? '') . '&gt;, ' . $e($o['day']) : 'Sent ' . $e($o['day'])) . '.</p>';
+  if (empty($o['decide'])) {
+    $b = isset($o['built']) && is_array($o['built']) ? $o['built'] : null;
+    $h .= '<p>' . ($b ? '<b>' . $e($b['t']) . '</b> (' . $e(ev_kind(array('kind' => $b['k']))) . '), ' . $e(ev_when($x)) : '<b>' . $e(ev_kind($x)) . '</b>, ' . $e(ev_day($x['date']))) . '.</p>';
+    return $h . '<p><b>' . $e($o['why']) . '</b></p><p class="hint">Waiting for a decision.</p></div>';
+  }
+  $h .= '<p class="hint">From ' . $e($who) . ' &lt;' . $e($row['email'] ?? '') . '&gt;, ' . $e($o['day']) . '.</p>';
   $rows = array(array('What', $x['title'] . ' (' . ev_kind($x) . ')'), array('About', implode(', ', $x['topics'])), array('When', ev_when($x)), array('Where', ev_where($x)), array('Ages', $x['ages']), array('Cost', ev_price($x)), array('Sign-up', $x['signup'] === 'required' ? 'Needed' : 'Not needed'), array('Note', $x['note']));
   $h .= '<dl class="ev-facts">';
   foreach ($rows as $r) if ((string) $r[1] !== '') $h .= '<dt>' . $r[0] . '</dt><dd>' . $e($r[1]) . '</dd>';
@@ -959,7 +967,6 @@ function ev_waiting_html(array $row, array $o): string {
   $h .= '</dl>';
   if ($live) { $w = ev_entry($live); $was = array(); if ($w['title'] !== $x['title']) $was[] = '“' . $w['title'] . '”'; if ($w['note'] !== $x['note']) $was[] = $w['note'] === '' ? 'no note' : '“' . $w['note'] . '”'; if ($was) $h .= '<p class="hint">On the site meanwhile: ' . $e(implode(', ', $was)) . '</p>'; }
   $h .= '<p><b>' . $e($o['why']) . '</b></p>';
-  if (empty($o['decide'])) return $h . '<p class="hint">Waiting for a decision.</p></div>';
   $hid = '<input type="hidden" name="csrf" value="' . $e($o['csrf']) . '"><input type="hidden" name="event" value="' . $e($row['id']) . '"><input type="hidden" name="ver" value="' . (int) $row['ver'] . '">' . (!empty($o['back']) ? '<input type="hidden" name="back" value="' . $e($o['back']) . '">' : '');
   if (!empty($o['publish'])) $h .= empty($o['ready']) ? '<p class="hint">Publish needs the GitHub key file on the server.</p>' : '<form method="post" action="' . $e($o['action']) . '" class="actions">' . $hid . '<button class="btn primary" type="submit" name="do" value="event_ok">Publish it</button></form>';
   else $h .= '<p class="hint">Publishing it is a commit to the site, which needs Publish.</p>';
