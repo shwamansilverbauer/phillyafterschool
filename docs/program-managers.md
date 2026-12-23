@@ -73,7 +73,8 @@ free for families. Nothing about what premium includes, its price or how it is p
   the spot does. A free program's spots leave out the ten events and the Sponsored tile, which its no-charge premium
   doesn't come with. Photos and words and Spread the word show for their spot alone when nothing else is in them;
   Who's looking's spot needs its numbers there. The spots are written from the master plan's table "Free, claimed,
-  premium": a step that adds to premium adds to its spot, and to `premiumTease()` too while the switch can be off.
+  premium": a step that adds to premium adds to its spot, and one line to the list `premiumTease()` and step M6's item
+  both draw (`PM_GETS`, below).
 - **"How families see you."** The listing as a family sees it, beside the parts on a computer (`.lp-side`, which stays
   in view as the page scrolls) and right after "What now?" on a phone (an item of the side menu in step M5's frame),
   with "Only you see this." Two choices, Now and
@@ -83,8 +84,10 @@ free for families. Nothing about what premium includes, its price or how it is p
   never shows words, photos, offers or reviews the manager or the site didn't supply. The facts come with each claim as
   `look` (`listing_look()` in the API, from what the build gives the API: `k`, the listing's own first sentence, and
   `dl`, a program's days as its page says them, both only while the switch is on). A spot's "See how it looks", and a
-  link to `#premium`, turn it to With premium and put the cursor on that choice; `#look` opens it as it is.
-- **The price and the button**, under the preview and only on With premium, the one place on the page with a price:
+  link to `#premium`, turn it to With premium and put the cursor on that choice; `#look` opens it as it is. (With step
+  M6's switch on, `#premium` opens "What you get with premium" instead.)
+- **The price and the button** (`lpBuy()`), under the preview and only on With premium, the one place on the page with a
+  price until step M6's item, which has it too:
   "This, plus up to 10 events and month-by-month numbers, is $19 a month or $190 a year." (the numbers from
   `premiumPrice`: the page's `data-pm-from` and `data-pm-year`), "Turn on premium", and "Your place in every list stays
   the same either way." The button opens the sign-up box that exists (`/premium/?l=<listing>#signup`), with that
@@ -146,7 +149,7 @@ one column described above.
 
   Beside a name is a yellow count where families are waiting (Families asking), or where the part stands in a few words,
   from the lines a phone's rows had (`LP_SAY`). There is no line for premium: it shows as a spot beside what it extends,
-  and under the preview.
+  and under the preview. (Step M6, below, adds one, last, under a heading of its own.)
 - **Several listings.** Their names are at the top of the side menu, one open at a time, with the dot on a name that has
   something waiting. Picking one opens its "What now?". The last one opened is kept as before (`pas-lp-open`).
 - **One part open at a time,** "What now?" first. The others stay in the page, hidden, so something half typed is still
@@ -166,8 +169,50 @@ one column described above.
 - **Counted.** Opening an item sends the step its part sends on a phone (`docs/search-and-analytics.md`), once each time
   it is opened. "What now?", "How families see you" and "Billing and your claim" send none, as before. On a computer the
   parts used to be open without a tap, so their steps rise there once the frame is on.
-- **Tests:** 84 (the build) and 85 (a browser). `openPart()` in `tests/lib/managers.mjs` opens a part in all three
-  layouts; `frameOff()` and `column()` there turn the frame off for one browser, and `lpOff()` both.
+- **Tests:** 84 (the build) and 85 (a browser, with step M6 off). `openPart()` in `tests/lib/managers.mjs` opens a part
+  in all three layouts; `frameOff()` and `column()` there turn the frame off for one browser, and `lpOff()` both.
+
+### "Get premium", and what premium includes (step M6)
+
+With the switch `premiumCta` on as well (`/edit/switches/`; off when built, and it does nothing while `listingFrame` is
+off), the frame has one button for premium and one place that lists everything premium includes. What premium includes,
+its price, how it is paid for, the spots, the preview and every email stay as they are. Off, the frame is as step M5
+built it. The build puts the mark `data-pm-cta` on the page's box (`PREMIUM_CTA` in `build.mjs`), and `groups.js` goes by
+it (`LC`).
+
+- **The button,** "Get premium", in the top bar, yellow: the frame's one yellow button (`lfBar()`). It follows the listing
+  that is open, and is there from every part, on a phone too. It shows on the spots' own conditions: a claim that stands
+  on a listing that isn't premium, while premium is open to everyone or the program is free for families, and while the
+  account hasn't hidden the extras. A listing signed up and not paid yet has "Finish signing up" there, to the sign-up
+  box (`/premium/?l=<listing>#signup`). A premium listing has no button. On a phone 480 pixels wide or less the bar shows
+  the site's mark without "Your listing" beside it while the button is there, its name kept for screen readers, so the bar
+  keeps to two lines.
+- **What it opens** is an item in the frame, "What you get with premium" (`pmAll()`), last in the side menu under a
+  heading of its own, "Premium". Its address is `#premium`, with `?l=` and without; "See how it looks" in a spot still
+  opens the preview. In order: one sentence (premium is the extras, and the listing stays free); the list; the price
+  ("$19 a month or $190 a year.", from `premiumPrice`), "Turn on premium" or "Finish signing up", and "Your place in every
+  list stays the same either way."; and "See how it looks on your listing", which opens the preview turned to With premium.
+- **The list** is `PM_GETS` in `groups.js`, written from the master plan's table "Free, claimed, premium": each line is a
+  few words, the part it lives in, and which listings have it. The whole line is the link to its part. The old Premium
+  tab (`premiumTease()`) draws the same list, so **a step that adds something to premium adds one line there**. Two
+  lines are the item's alone (`tab: false`), so the old tab lists the eight things it always has: a tile on the Sponsored
+  page (January to April for a camp, May to December for a program, while that page is on) and up to 10 events at once
+  (while events are on; "and bringing them in from a page or a sheet" while `eventsImport` is). Step B4 puts events on the
+  old tab, `/premium/` and `CLAIM_GETS`.
+- **A program free for families** has the same item with no price: "Your program is free for families, so premium is free
+  for you too" and "Turn premium on, at no charge" (`premium_free`). Its list leaves out the tile and the ten events.
+- **A premium listing** has the item as "Your premium": the same list as what it has, with no price and no button. Each
+  line opens the part at the tool itself, with the cursor on its heading (`data-pm-tool`). A listing without the tile or
+  the ten events (a free program's no-charge premium, or one made premium by hand without "Events: up to 10") doesn't
+  have those lines.
+- **Hide.** "Hide the premium extras on this page", still the one link, under the preview, takes the button and the item
+  away with the spots, and "See what premium adds" brings them back. "Your premium" isn't an extra, so it stays. While
+  they are hidden a link to `#premium` opens "What now?".
+- **Never in "What now?",** which still sells nothing. On a phone the item is the last row of the list of parts under it.
+- **Counted** (`docs/search-and-analytics.md`): `premium_cta` when the button is pressed, `tab_premium` when the item
+  opens (the step the old Premium tab sent; "Your premium" sends it too), and `premium_open` on "Turn on premium",
+  "Finish signing up" (the bar's as well) and a free program's button.
+- **Tests:** 88 (the build) and 89 (a browser). `plainFrame()` in `tests/lib/managers.mjs` opens a browser with it off.
 
 ## Your listing this month
 
@@ -466,7 +511,8 @@ a listing that pays for it can also have up to 10 events up at once, where any c
     inside the listing's page instead: the spots and "How families see you", in "Premium inside the page (step M4)"
     above), on a tab of its own
     called "Premium", after the listing's own tabs: one dashed box that leads with the listing's own number of
-    visits when there are at least 20, lists the eight things premium adds, and gives the price. The tab is always
+    visits when there are at least 20, lists eight things premium adds (from `PM_GETS`, the list step M6's item in the
+    managers' frame draws too), and gives the price. The tab is always
     there and never in the way, so there is nothing to dismiss. A listing that has signed up sees where to finish;
     a premium listing has no such tab and sees its tools on the other tabs instead. Nothing pops up, and with the
     switch off nothing is repeated elsewhere on the page.

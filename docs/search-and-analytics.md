@@ -167,7 +167,10 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   computer, where the parts used to be open without a tap; and with `listingPage` on, step M4, premium inside
   the page: `spot_events`, `spot_photos`, `spot_numbers` and `spot_share` ("See how it looks" in a spot),
   `preview_premium` ("With premium" on "How families see you"), `premium_open` ("Turn on premium", "Finish signing up"
-  or a free program's "Turn premium on, at no charge") and `premium_hide`; and with `eventsImport` on, step B2,
+  or a free program's "Turn premium on, at no charge") and `premium_hide`; with `premiumCta` on too, step M6,
+  `premium_cta` ("Get premium" or "Finish signing up" in the frame's bar; the second goes to the sign-up box, so it sends
+  `premium_open` after it) and `tab_premium` when "What you get with premium" opens, the step the old Premium tab sent (a
+  premium listing's "Your premium" sends it too, which the old tab never did); and with `eventsImport` on, step B2,
   bringing events in: `import_page_set`, `import_sheet_set`, `import_check_page`, `import_check_sheet`,
   `import_stop_page`, `import_stop_sheet`, `import_edit`, `import_approve`, `import_approve_all`, `import_skip`,
   `import_unskip` and `import_answer_update`, `_keep`, `_on` or `_cancel`, never a page's address or an event's words:

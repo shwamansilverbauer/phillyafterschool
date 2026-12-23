@@ -95,6 +95,29 @@ html.mf .acct-main:not(:has(> #claims.about-open)) ~ section{display:none}   /* 
 .lf-sec > .lp-foot{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;gap:16px}
 .lf-sec > .lp-foot .claim-billing{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 16px}
 .lf-sec > .lp-foot > .claim-mail{border-top:0;padding-top:0}
+/* "Get premium" in the bar (step M6, while "premiumCta" is on): the frame's one yellow button, one tap from any part */
+.lf-cta[hidden]{display:none}
+.lf-cta a{display:block;padding:7px 17px;border-radius:999px;background:var(--yellow);color:var(--yellow-ink);font-weight:700;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.lf-cta a:hover{background:#E0B400}
+@media (min-width:900px){.lf-cta:not([hidden]){margin-left:auto}.lf-cta:not([hidden]) + .adm-acct{margin-left:0}}
+/* what it opens, "What you get with premium" (or "Your premium"): what premium includes, a line each, the whole line
+   opening the part it lives in; then the price and the button */
+.lf-get{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:14px;max-width:720px}
+.lf-get p{margin:0}
+.lf-get-list{list-style:none;margin:0;padding:0}
+.lf-get-list li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 18px;min-height:44px;padding:8px 6px 8px 38px;border-top:1px solid var(--line);line-height:1.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23DAEDFE'/%3E%3Cpath d='M12 6.5v11M6.5 12h11' stroke='%230F4D90' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 4px 11px/22px 22px}
+.lf-get.has .lf-get-list li{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23D6F3D2'/%3E%3Cpath d='M7 12.4l3.4 3.4L17 8.8' fill='none' stroke='%231F5A22' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.lf-get-list a{font-size:.95rem;font-weight:700;color:var(--link)}
+.lf-get-list a::after{content:"";position:absolute;inset:0}
+.lf-get-list li:hover{background-color:var(--bg)}
+.lf-get .lp-price{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.25rem}
+.lf-get .lp-look-buy{border-top:1px solid var(--line);padding-top:16px}
+.lf-get-see{align-self:flex-start}
+@media (max-width:620px){
+  .lf-get-list li{display:block;padding:8px 0 8px 32px;background-position:0 10px;font-size:.98rem;line-height:1.3}
+  .lf-get-say{margin-right:6px}
+  .lf-get-list a{font-size:.9rem;white-space:nowrap}
+}
 /* on a phone: the parts under "What now?", each with where it stands, and a way back from an open one */
 .lf-list,.lf-back{display:none}
 @media (max-width:899px){
@@ -118,7 +141,11 @@ html.mf .acct-main:not(:has(> #claims.about-open)) ~ section{display:none}   /* 
   .lf-top .adm-acct button{order:1;margin-left:auto;font-size:.9rem}
   .lf-top::after{content:"";order:1;flex:0 0 100%}   /* the links start the second line */
 }
+@media (max-width:480px){   /* with "Get premium" in the bar there is room for the mark alone; its name is still said */
+  .lf-top:has(.lf-cta:not([hidden])) .adm-brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-width:400px){.lf-top:has(.lf-cta:not([hidden])) .adm-menu > summary{padding:6px 10px}.lf-cta a{padding:7px 12px;font-size:.92rem}}
 @media (max-width:380px){.lf-top{column-gap:9px}.lf-top .adm-acct a{font-size:.85rem}}
 @media (max-width:759px){
-  .lf-sec .lp-part,.lf-sec .lp-now,.lf-sec .lp-look,.lf-sec > .lp-foot{padding:16px 18px}
+  .lf-sec .lp-part,.lf-sec .lp-now,.lf-sec .lp-look,.lf-sec > .lp-foot,.lf-get{padding:16px 18px}
 }

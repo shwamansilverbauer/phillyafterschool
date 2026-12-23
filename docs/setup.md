@@ -306,7 +306,8 @@ from the admin's side menu and the admin home.
   listing" (`"listingPage"`, built off, and step M4's too, premium inside that page; see "The managers page, opening on
   the listing" and "Premium inside the page (step M4)" in `docs/program-managers.md`); and step M5's "The managers page in
   a frame of its own" (`"listingFrame"`, built off, nothing while `"listingPage"` is off; see the section of that name in
-  `docs/program-managers.md`); and step B2's "Bring events in
+  `docs/program-managers.md`); and step M6's "“Get premium” in the managers’ frame" (`"premiumCta"`, built off, nothing
+  while `"listingFrame"` is off; see "“Get premium”, and what premium includes" there); and step B2's "Bring events in
   from a page or a sheet" (`"eventsImport"`, built off, nothing while `"events"` is off; see "Bringing events in" in
   `docs/events.md`; its template sheet is `"eventsSheet"` in `site.config.json`, and the Sheets API key is the key
   file `phillyafterschool-sheets.key`). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
