@@ -829,5 +829,11 @@ by hand, Make it premium, Turn premium off, and "Events: up to 10". Each posts t
 it as always, and comes back to the listing's page with what it said (`back`). Without `decide`, names, addresses and
 words aren't read from the database at all.
 
+**An event's title** is a manager's words too. Without `decide`, an event that isn't on the site (waiting, held, declined,
+taken back, on its way, or over, when its page has come down) shows only its kind, its day and where it stands; one that
+is on the site shows the title and kind families see there, from the build, even while new words for it wait. A title
+declined for naming a child or a person (`child-named`) shows to nobody, an owner included: that event is its kind, day
+and state. While one like that still waits, someone with `decide` reads it, because they decide on it.
+
 **Things are still decided where they were:** Claims, Updates to approve and Premium listings. Every listing name on those
 three opens its page here, and its page links to each of them.
