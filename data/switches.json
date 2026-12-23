@@ -11,5 +11,5 @@
   "events": true,
   "listingPage": true,
   "listingFrame": false,
-  "eventsImport": false
+  "eventsImport": true
 }
