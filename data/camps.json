@@ -443,12 +443,12 @@
           "url": "https://butcher-s-sew-shop-junior.jumbula.com/summer-camp"
         }
       ],
-      "checked": "2026-12-17",
+      "checked": "2026-12-23",
       "check": {
         "url": "https://butcher-s-sew-shop-junior.jumbula.com/summer-camp",
-        "how": "fetch",
+        "how": "browser",
         "look": "The Jumbula summer-camp page lists each themed week as a row with dates, age group and price, with hours, extended care and discounts in the page text.",
-        "notes": "Details live on the shop’s Jumbula registration site."
+        "notes": "Details live on the shop’s Jumbula registration site. It now refuses a plain fetch, but a headless browser reads it."
       }
     },
     {
@@ -943,7 +943,7 @@
           "url": "https://www.wissskating.com/index.php/new-figure-skating-schedules-general-info-2026/get-the-edge-summer-figure-skating-camp-save-the-date/"
         }
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-23",
       "check": {
         "url": "https://www.wissskating.com/index.php/new-figure-skating-schedules-general-info-2026/get-the-edge-summer-figure-skating-camp-save-the-date/",
         "how": "fetch",
@@ -1087,7 +1087,7 @@
           "url": "https://www.phieldhouse.com/youth/summer-camp/"
         }
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-23",
       "check": {
         "url": "https://www.phieldhouse.com/youth/summer-camp/",
         "how": "fetch",
@@ -1296,7 +1296,7 @@
           "url": "https://phillycircus.com/camp/"
         }
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-23",
       "check": {
         "url": "https://phillycircus.com/camp/",
         "how": "browser",
@@ -1333,7 +1333,7 @@
           "url": "https://worktoride.net/summer-camp/"
         }
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-23",
       "check": {
         "url": "https://worktoride.net/summer-camp/",
         "how": "fetch",
@@ -1939,7 +1939,7 @@
           "url": "https://www.skatethefoundry.com/camp/"
         }
       ],
-      "checked": "2026-12-17",
+      "checked": "2026-12-23",
       "check": {
         "url": "https://www.skatethefoundry.com/camp/",
         "how": "browser",
@@ -2524,7 +2524,7 @@
           "url": "https://www.naturalcreativity.org/summercamp"
         }
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-23",
       "check": {
         "url": "https://www.naturalcreativity.org/summercamp",
         "how": "fetch",
@@ -2567,7 +2567,7 @@
           "url": "https://oldpinecommunitycenter.org/summer/"
         }
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-23",
       "check": {
         "url": "https://oldpinecommunitycenter.org/summer/",
         "how": "fetch",
@@ -2841,7 +2841,7 @@
       ],
       "website": "https://playonphilly.org/programs/summer-program/",
       "registerUrl": "https://airtable.com/appQJcZVVdCgHlFXa/shr6kqXPahnfhsN4T",
-      "signup": "The page says to complete the application to add your student to the waitlist.",
+      "signup": "The page says applications will open starting in mid-January and to come back then. It also links an application form.",
       "note": "No guitar or piano. Students may miss no more than 4 days. The page gives next summer’s dates, but its tuition, fee waiver and payment deadline still describe last summer.",
       "vouch": {
         "kind": "nonprofit",
@@ -2853,7 +2853,7 @@
           "url": "https://playonphilly.org/programs/summer-program/"
         }
       ],
-      "checked": "2026-12-16",
+      "checked": "2026-12-23",
       "check": {
         "url": "https://playonphilly.org/programs/summer-program/",
         "how": "browser",
@@ -2899,7 +2899,7 @@
           "url": "https://www.lasalle.edu/summer-camp/"
         }
       ],
-      "checked": "2026-12-17",
+      "checked": "2026-12-23",
       "check": {
         "url": "https://www.lasalle.edu/summer-camp/",
         "how": "fetch",
@@ -3634,6 +3634,54 @@
         "look": "“Quick Facts for Families” has ages and the weekly price; “Camp Hours” and “Schedule & Fees” list the hours and each week’s dates. Registration days are in capitals under the intro.",
         "notes": "Read in a headless browser on 2026-12-21; a plain fetch was not tried. The heading says 2026 while the weekdays fit 2027: check which year the page names next time."
       }
+    },
+    {
+      "id": "bala-house-montessori-summer-camp",
+      "name": "Bala House Montessori summer camp",
+      "what": "A preschool Montessori camp with weekly themes, gardening, art, music, cooking, water play, outdoor games and visiting storytellers and petting zoos.",
+      "types": [
+        "daycamp",
+        "nature",
+        "art"
+      ],
+      "ages": "Ages 2.9 (by June 15) to 6",
+      "ageMin": 3,
+      "ageMax": 6,
+      "season": 2027,
+      "weeks": "June 14 to August 6, 2027, in two four-week sessions: June 14 to July 9 and July 12 to August 6; closed June 18 and July 5",
+      "hours": "8:30 am to 3 pm; a half day ends at 12 pm",
+      "extended": "Longer days end at 5 pm or 5:45 pm. Drop-off at 8 am adds $155 for the first session or $172 for the second.",
+      "cost": "8:30 am to 3 pm: $2,133 for the first four-week session and $2,368 for the second. Half days are $1,577 and $1,752; days to 5:45 pm are $2,726 and $3,028. 10% off when you enroll in more than one session by February 26, 2027.",
+      "price": "paid",
+      "town": "Bala Cynwyd, PA",
+      "address": "27 Conshohocken State Rd, Bala Cynwyd, PA 19004",
+      "phone": "610-664-6767",
+      "website": "https://balahouse.org/programs/summer-camp/",
+      "note": "The page says parents can choose individual weeks, but gives prices only by the four-week session, so ask for the price of a week.",
+      "dates": [
+        {
+          "date": "2027-02-26",
+          "label": "Last day for 10% off when you enroll in more than one session",
+          "kind": "early"
+        }
+      ],
+      "vouch": {
+        "kind": "nonprofit",
+        "ein": "231720026"
+      },
+      "sources": [
+        {
+          "label": "Bala House Montessori summer camp",
+          "url": "https://balahouse.org/programs/summer-camp/"
+        }
+      ],
+      "checked": "2026-12-23",
+      "check": {
+        "url": "https://balahouse.org/programs/summer-camp/",
+        "how": "fetch",
+        "look": "The season is in the first line. Session dates, prices by length of day and the early discount are in the “2027 Camp Tuition Schedule” table near the bottom.",
+        "notes": "Read with a plain fetch on 2026-12-23. The page gives no day when enrollment opens. The school’s tuition assistance page is about the school year, so it isn’t listed as aid for camp."
+      }
     }
   ],
   "todo": [
@@ -3641,11 +3689,6 @@
       "name": "University City Arts League art day camps",
       "url": "http://www.ucartsleague.org/",
       "why": "Not read yet: the site could not be opened on 2026-10-07 or 2026-11-09 (the browser got an error page), and a search turned up no other site for it. The site’s address did not resolve on 2026-12-07 either. Still the same on 2026-12-14. The address still did not resolve on 2026-12-22."
-    },
-    {
-      "name": "PlayArts summer camp",
-      "url": "https://www.playartsphilly.com/summer-camp",
-      "why": "Read on 2026-12-22: summer 2027 is posted (nine weeks from June 14, ages 5–10, $450 a week or $410 before April 1), on a camp page of its own. It waits for Josh in the held half of that night’s camp run, because its weeks are only on its registration form at jotform.com."
     },
     {
       "name": "Philadelphia Girls Choir choral camp",
@@ -3680,7 +3723,7 @@
     {
       "name": "Code Ninjas South Philadelphia camps",
       "url": "https://www.codeninjas.com/pa-south-philadelphia",
-      "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading. On 2026-12-08 its camps page listed only winter break camps. On 2026-12-16 its camps page still listed only winter break camps."
+      "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading. On 2026-12-08 its camps page listed only winter break camps. On 2026-12-16 its camps page still listed only winter break camps. On 2026-12-23 it still listed only winter break camps."
     },
     {
       "name": "Snapology of Philadelphia",
@@ -3703,17 +3746,17 @@
     {
       "name": "Penn Charter summer camps",
       "url": "https://www.penncharter.com/",
-      "why": "Found on 2026-12-08: its old camp pages are gone after a 2026 redesign, and the site answered with a Cloudflare bot check to a browser and HTTP 403 to a plain fetch, so it needs a person. On 2026-12-16 a browser read the home page, but it links no summer camp page."
+      "why": "Found on 2026-12-08: its old camp pages are gone after a 2026 redesign, and the site answered with a Cloudflare bot check to a browser and HTTP 403 to a plain fetch, so it needs a person. On 2026-12-16 a browser read the home page, but it links no summer camp page. On 2026-12-23 its home page still linked no summer camp page."
     },
     {
       "name": "ESF Dream Camp",
       "url": "https://www.esfdreamcamp.org/dream-camp-foundation/programs/foundation-summer-camp/",
-      "why": "Read on 2026-12-08: a free five-week summer camp for grades 1–12 from under-resourced communities, run by the ESF Dream Camp Foundation (EIN 23-3045020), but its site gives no Philadelphia location, dates or way to apply. Still no Philadelphia location, dates or way to apply on 2026-12-16."
+      "why": "Read on 2026-12-08: a free five-week summer camp for grades 1–12 from under-resourced communities, run by the ESF Dream Camp Foundation (EIN 23-3045020), but its site gives no Philadelphia location, dates or way to apply. Still no Philadelphia location, dates or way to apply on 2026-12-16. Still the same on 2026-12-23."
     },
     {
       "name": "Summers@Smith at Smith Memorial Playground",
       "url": "https://www.smithplayground.org/impact",
-      "why": "Read on 2026-12-08: a free six-week full-day camp for 30 children with breakfast and lunch, but the page gives no ages or dates and says to email camp@smithplayground.org. Still the same on 2026-12-16."
+      "why": "Read on 2026-12-08: a free six-week full-day camp for 30 children with breakfast and lunch, but the page gives no ages or dates and says to email camp@smithplayground.org. Still the same on 2026-12-16. Still the same on 2026-12-23."
     },
     {
       "name": "KleinLife Summer Day Camp",
@@ -3768,12 +3811,17 @@
     {
       "name": "Perkins Center for the Arts Summer Arts Camp (Moorestown)",
       "url": "https://perkinsarts.org/education/summer-camp/",
-      "why": "Read on 2026-12-19: summer 2027 is posted (four two-week sessions from June 21 to August 13, 2027, 9 am to 4 pm, ages 6–14 at 395 Kings Highway, Moorestown, NJ, about 11 miles from City Hall), and the nonprofit Perkins Center For The Arts (EIN 22-2132838) runs it, but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which could not be read on 2026-12-19. Its price wasn’t on the page."
+      "why": "Read on 2026-12-19: summer 2027 is posted (four two-week sessions from June 21 to August 13, 2027, 9 am to 4 pm, ages 6–14 at 395 Kings Highway, Moorestown, NJ, about 11 miles from City Hall), and the nonprofit Perkins Center For The Arts (EIN 22-2132838) runs it, but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which could not be read on 2026-12-19. Its price wasn’t on the page. The state’s list opened in a browser on 2026-12-23, and neither the center’s name nor its Moorestown address was on it, so it waits for Josh."
     },
     {
       "name": "Markeim Summer Arts Camp (Haddonfield)",
       "url": "https://markeimartscenter.org/event/markeim-summer-arts-camp-2027/",
-      "why": "Read on 2026-12-21: summer 2027 is posted (eleven weeks from June 21 to September 3, 2027, grades K–5, $250 to $575 a week at 104 Walnut St, Haddonfield, NJ), run by the nonprofit Markeim Art Center (EIN 21-0732590), but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser on 2026-12-21."
+      "why": "Read on 2026-12-21: summer 2027 is posted (eleven weeks from June 21 to September 3, 2027, grades K–5, $250 to $575 a week at 104 Walnut St, Haddonfield, NJ), run by the nonprofit Markeim Art Center (EIN 21-0732590), but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser on 2026-12-21. The state’s list opened on 2026-12-23, and neither the center’s name nor its Walnut Street address was on it, so it waits for Josh."
+    },
+    {
+      "name": "ESF Summer Camps at Moorestown",
+      "url": "https://www.esfcamps.com/moorestown/",
+      "why": "Read on 2026-12-23: summer 2027 is posted (June 21 to August 20, 2027, rising preschool to 10th grade, at William Allen Middle School and Moorestown High School in Moorestown, NJ), and ESF Summer Camps is on New Jersey’s list of licensed youth camps, but nothing outside it stands behind it yet."
     }
   ],
   "dropped": [
@@ -4349,8 +4397,8 @@
       "website": "https://www.havtwp.org/",
       "town": "Havertown, PA",
       "camp": null,
-      "checked": null,
-      "note": "A township department that runs summer camps at its recreation center, for residents only according to a search."
+      "checked": "2026-12-23",
+      "note": "A township department whose full-day and playground camps are only for Haverford Township residents, so they stay out (its page still showed summer 2026 on 2026-12-23)."
     },
     {
       "name": "Radnor Township Parks and Recreation",
@@ -4358,8 +4406,62 @@
       "website": "https://www.radnor.com/",
       "town": "Wayne, PA",
       "camp": null,
+      "checked": "2026-12-23",
+      "note": "A township department that runs Radnor Day Camp, according to a search; its site refused a browser on 2026-12-22 and 2026-12-23 (HTTP 403)."
+    },
+    {
+      "name": "Bala House Montessori",
+      "kind": "school",
+      "website": "https://balahouse.org/",
+      "town": "Bala Cynwyd, PA",
+      "camp": "bala-house-montessori-summer-camp",
+      "checked": "2026-12-23",
+      "note": "A Montessori preschool and kindergarten that runs a summer camp for ages 2.9 to 6, added on 2026-12-23."
+    },
+    {
+      "name": "The Media Theatre",
+      "kind": "arts",
+      "website": "https://www.mediatheatre.org/",
+      "town": "Media, PA",
+      "camp": null,
+      "checked": "2026-12-23",
+      "note": "Runs Camp Media Theatre, musical theater camps for ages 6 to 15; on 2026-12-23 its camp page said to check back for 2027."
+    },
+    {
+      "name": "Community Arts Center",
+      "kind": "arts",
+      "website": "https://communityartscenter.org/",
+      "town": "Wallingford, PA",
+      "camp": null,
       "checked": null,
-      "note": "A township department that runs Radnor Day Camp, according to a search; its site answered “Access Denied” to a browser on 2026-12-22."
+      "note": "Runs a summer art camp, according to a search; its site gave no page to automated reading on 2026-12-23."
+    },
+    {
+      "name": "Hedgerow Theatre",
+      "kind": "arts",
+      "website": "https://hedgerowtheatre.org/",
+      "town": "Rose Valley, PA",
+      "camp": null,
+      "checked": null,
+      "note": "Runs a summer theatre camp, according to a search; its site answered HTTP 429 on 2026-12-23."
+    },
+    {
+      "name": "Darlington Arts Center",
+      "kind": "arts",
+      "website": "https://www.darlingtonarts.org/",
+      "town": "Garnet Valley, PA",
+      "camp": null,
+      "checked": null,
+      "note": "Its home page links a Summer Arts Camp, still headed 2026 on 2026-12-23; how far it is from City Hall is not checked yet."
+    },
+    {
+      "name": "JCC Camps at Medford",
+      "kind": "community",
+      "website": "https://jcccampsatmedford.org/",
+      "town": "Medford, NJ",
+      "camp": null,
+      "checked": null,
+      "note": "A day camp for ages 3 to 14 in the New Jersey Pinelands, on the state’s list of licensed youth camps; whether its bus stops in Philadelphia is not checked yet."
     }
   ],
   "sweeps": [
@@ -4476,7 +4578,7 @@
     {
       "kind": "arts",
       "area": "Delaware County, PA",
-      "done": null
+      "done": "2026-12-23"
     },
     {
       "kind": "college",

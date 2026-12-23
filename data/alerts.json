@@ -3273,6 +3273,10 @@
     {
       "id": "mpfs-summer-friends",
       "name": "Summer Friends at Media-Providence Friends School"
+    },
+    {
+      "id": "bala-house-montessori-summer-camp",
+      "name": "Bala House Montessori summer camp"
     }
   ],
   "added": {
@@ -17068,6 +17072,61 @@
       "expires": "2027-02-20",
       "when": "Tomorrow, Sunday, February 21 · Price goes up",
       "text": "Last day for $15 off a camp registration with the early-bird code."
+    },
+    {
+      "id": "campreg-bala-house-montessori-summer-camp-2027-02-26",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "bala-house-montessori-summer-camp"
+      ],
+      "title": "Bala House Montessori summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/bala-house-montessori-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Bala House Montessori summer camp",
+      "kind": "register",
+      "date": "2027-02-26",
+      "sendOn": "2027-02-21",
+      "when": "Friday, February 26 · Price goes up",
+      "text": "Last day for 10% off when you enroll in more than one session."
+    },
+    {
+      "id": "campreg-bala-house-montessori-summer-camp-2027-02-26-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "bala-house-montessori-summer-camp"
+      ],
+      "title": "Bala House Montessori summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/bala-house-montessori-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Bala House Montessori summer camp",
+      "kind": "today",
+      "date": "2027-02-26",
+      "sendOn": "2027-02-26",
+      "when": "Today, Friday, February 26 · Price goes up",
+      "text": "Last day for 10% off when you enroll in more than one session."
+    },
+    {
+      "id": "campreg-bala-house-montessori-summer-camp-2027-02-26-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "bala-house-montessori-summer-camp"
+      ],
+      "title": "Bala House Montessori summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/bala-house-montessori-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Bala House Montessori summer camp",
+      "kind": "soon",
+      "date": "2027-02-26",
+      "sendOn": "2027-02-25",
+      "expires": "2027-02-25",
+      "when": "Tomorrow, Friday, February 26 · Price goes up",
+      "text": "Last day for 10% off when you enroll in more than one session."
     },
     {
       "id": "off-mastery-cleveland-2027-02-26",
