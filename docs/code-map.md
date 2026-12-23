@@ -6,7 +6,7 @@ Don't edit it or commit it from a branch: that copy would conflict. For a branch
 
 Use it to open only the lines you need: find the function here, then read from its line.
 
-## build.mjs (9273 lines)
+## build.mjs (9350 lines)
 
 Run as `node build.mjs`. Reads `data/` and `src/`, writes the finished site to `dist/`.
 
@@ -49,25 +49,25 @@ Run as `node build.mjs`. Reads `data/` and `src/`, writes the finished site to `
 | 4251–4275 | directors | `baseDomain` 4257, `claimMode` 4259 |
 | 4276–4625 | events from listings | `EVENTS_SHEET` 4286, `listingFrameHead` 4303, `EVENT_RULES` 4306, `eventPath` 4312, `eventHost` 4315, `stagingEvents` 4324, `eventOrder` 4334, `eventsOf` 4338, `evClock` 4343, `evTime` 4344, `evDay` 4345, `evWhen` 4346, `evWhere` 4347, `evPrice` 4348, `evFactsSum` 4351, `evAges` 4354, `evOffset` 4363, `evIso` 4364, `evUtc` 4365, `evEndUtc` 4366, `evDetails` 4367, `eventGcal` 4368, `eventIcsPath` 4369, `eventIcs` 4370, `evData` 4382, `evGone` 4383, `eventRow` 4385, `eventShape` 4395, `eventsSection` 4398, `eventLine` 4406, `hoodEvents` 4408, `eventPage` 4422, `bulletinPage` 4479, `builtEvents` 4509, `EVENTS_CONF` 4510, `daysSince` 4518, `staleTold` 4519, `asksFor` 4520, `programTile` 4526, `claimListings` 4532, `lookWhat` 4536, `lookFacts` 4537, `claimListingsBare` 4541, `moreFields` 4552, `campMoreFields` 4559, `moreDates` 4560, `listingFields` 4563, `notPostedWords` 4572, `listingTools` 4573, `photoSlot` 4582, `premiumSlot` 4585, `closureWords` 4590, `closureSlot` 4591, `closureStrip` 4594, `spaceSlot` 4596, `askSlot` 4601, `askRowSlot` 4609, `claimedMark` 4616, `jumpNav` 4618, `accountHoods` 4620, `groupsScript` 4625 |
 | 4626–4880 | small drawings for the account and managers pages, in the site's colors | `artWeek` 4630, `artChip` 4632, `artBox` 4633, `artKid` 4635, `artYearRibbon` 4638, `artPencil` 4648, `artListingKept` 4650, `artStar` 4686, `artBulb` 4687, `artPin` 4688, `artCloudQ` 4689, `artRow` 4691, `accountArt` 4694, `accountPage` 4776, `profilePage` 4861, `movedPage` 4873 |
-| 4881–6426 | for the people who manage a program | `CLAIM_GETS` 4883, `CLAIM_GETS_ALL` 4884, `claimDemo` 4892, `directorsPage` 4932, `premiumPage` 5013, `claimWhyOptions` 5159, `claimWords` 5160, `editClaimsPhp` 5190, `cl_pager` 5357, `tell` 5405, `groupsInfo` 5759, `joinPage` 5764, `groupPage` 5783, `groupsApiPhp` 5795, `queuePhp` 5817, `mailPhp` 5820, `readbackPhp` 5824, `contentPhp` 5843, `eventsPhp` 5846, `MODERATION` 5849, `emailHidden` 5864, `phpCopy` 5873, `phpCallArgs` 5907, `checkSendIds` 5931, `boardPage` 5936, `rvNames` 6149, `reviewPage` 6150, `reviewPolicyPage` 6237, `reviewThanksPage` 6283, `reviewNoScriptPhp` 6295, `reviewPhp` 6305, `fail` 6317, `field` 6323, `one_line` 6328 |
-| 6427–6536 | sending mail | `pas_mail_key` 6433, `pas_mail_via` 6441, `pas_mail_note` 6443, `pas_mail_state` 6456, `pas_mail_week` 6461, `pas_mail_kind` 6469, `pas_postmark` 6472, `pas_mail_via` 6501, `pas_mail_note` 6502, `pas_mail_state` 6503, `pas_mail_week` 6504, `pas_mail_kind` 6505, `pas_postmark` 6506, `mailerPhp` 6508, `apiFunctionsPhp` 6514, `sentCountPhp` 6528 |
-| 6537–6589 | a staging copy's server code (step S1 of the master plan;… | `STAGING_PARTS` 6541, `stagingPart` 6555, `stagingSwap` 6558, `stagingFile` 6579 |
-| 6590–6813 | edit mode | `teamGroups` 6665, `editAuthPhp` 6670, `edit_key` 6675, `edit_db` 6691, `edit_account` 6719, `edit_admin` 6742, `edit_row_can` 6750, `edit_editor` 6759, `edit_signed_in` 6776, `edit_owner` 6780, `edit_can` 6784, `edit_can_any` 6792, `edit_pages` 6799, `edit_open` 6807 |
-| 6814–7364 | the admin's own frame (step A10 of the master plan; docs/setup.md, "Site… | `adminFramePhp` 6821, `admin_groups` 6825, `admin_counts` 6833, `admin_side` 6860, `adminLayout` 6883, `editSignInPage` 6935, `editIndexPhp` 6949, `editStatsPhp` 6972, `editRequestsPhp` 7111, `editEmails` 7192, `emailTestLines` 7194, `editEmailsPage` 7195, `editEmailsPhp` 7208, `email_test_allowed` 7223, `email_test_send` 7235, `editSentPhp` 7272, `editPage` 7290, `editPhp` 7349, `ghPhp` 7363 |
-| 7365–7441 | the research runs' queue | `editQueuePhp` 7366 |
-| 7442–7503 | the autopilot as the owner sees it (scaling plan, Phase 3) | `autopilotPhp` 7448, `editAutopilotPage` 7451, `editNeedsPhp` 7472, `editClosuresPhp` 7476, `editAutopilotPhp` 7481, `switchesConfig` 7484, `editSwitchesPhp` 7492, `editHomePhp` 7493, `editPeoplePhp` 7496 |
-| 7504–7537 | summer camps | `OUTSIDE_AREA` 7526, `campAreas` 7527, `travelLine` 7530, `vouchLine` 7536, `seasonPill` 7537 |
-| 7538–7604 | summer schedule | `lowCost` 7552, `utcDay` 7560, `plusDays` 7561, `mondayOf` 7562, `campWeeks` 7563, `summerPlan` 7590 |
-| 7605–7610 | my kids' calendar | — |
-| 7611–8027 | Kids' Playground | `mapHood` 7633, `HOOD_AREA` 7693, `mapArea` 7705, `mapAreas` 7706, `surpriseHoods` 7723, `kidsStar` 7760, `kidsDot` 7761, `kidsIcon` 7852, `bingoCard` 7861, `actHits` 7918, `kidsData` 7932, `kidsDataV` 7965, `kidsShowcase` 7970, `kidsHow` 7998, `kidsPage` 8009 |
-| 8028–8146 | Account Features | `FEATS` 8032, `featArt` 8035, `featPage` 8067 |
-| 8147–8573 | the planners in one place | `schedulesPage` 8149, `todoPage` 8217, `calendarPage` 8270, `summerSchedulePage` 8402, `summerWeeksPage` 8522 |
-| 8574–8816 | a page per summer camp | `campPath` 8576, `campLink` 8578, `campAsListing` 8580, `campAges` 8581, `campPrice` 8582, `campHoursShort` 8583, `campWeeksShort` 8584, `summerBlock` 8588, `campPage` 8628, `campMovedPage` 8690, `summerCampsPage` 8704, `sponsoredPage` 8755, `freeCampsPage` 8784 |
-| 8817–8855 | school closings (step P8 of the master plan; docs/closures.md) | `closuresPage` 8824, `closuresAnswerPage` 8848 |
-| 8856–8934 | the sign-up calendar (Phase 14, Part 2; docs/pages.md "The sign-up calendar") | `signupDateRows` 8863, `followMini` 8869, `datesPage` 8875 |
-| 8935–8970 | weekend classes | `weekendAreas` 8940, `weekendByArea` 8941, `weekendRow` 8942, `weekendPage` 8947 |
-| 8971–9063 | all programs | `allProgramsPage` 8976, `notFoundPage` 9054 |
-| 9064–9273 | write | `write` 9066 |
+| 4881–6432 | for the people who manage a program | `CLAIM_GETS` 4883, `CLAIM_GETS_ALL` 4884, `claimDemo` 4892, `directorsPage` 4932, `premiumPage` 5013, `claimWhyOptions` 5159, `claimWords` 5160, `editClaimsPhp` 5190, `cl_pager` 5361, `tell` 5409, `groupsInfo` 5765, `joinPage` 5770, `groupPage` 5789, `groupsApiPhp` 5801, `queuePhp` 5823, `mailPhp` 5826, `readbackPhp` 5830, `contentPhp` 5849, `eventsPhp` 5852, `MODERATION` 5855, `emailHidden` 5870, `phpCopy` 5879, `phpCallArgs` 5913, `checkSendIds` 5937, `boardPage` 5942, `rvNames` 6155, `reviewPage` 6156, `reviewPolicyPage` 6243, `reviewThanksPage` 6289, `reviewNoScriptPhp` 6301, `reviewPhp` 6311, `fail` 6323, `field` 6329, `one_line` 6334 |
+| 6433–6553 | sending mail | `pas_mail_key` 6439, `pas_mail_via` 6447, `pas_mail_note` 6449, `pas_mail_state` 6462, `pas_mail_week` 6467, `pas_mail_kind` 6475, `pas_postmark` 6478, `pas_mail_via` 6507, `pas_mail_note` 6508, `pas_mail_state` 6509, `pas_mail_week` 6510, `pas_mail_kind` 6511, `pas_postmark` 6512, `mailerPhp` 6514, `apiFunctionsPhp` 6520, `apiConstsPhp` 6534, `sentCountPhp` 6545 |
+| 6554–6606 | a staging copy's server code (step S1 of the master plan;… | `STAGING_PARTS` 6558, `stagingPart` 6572, `stagingSwap` 6575, `stagingFile` 6596 |
+| 6607–6831 | edit mode | `teamGroups` 6683, `editAuthPhp` 6688, `edit_key` 6693, `edit_db` 6709, `edit_account` 6737, `edit_admin` 6760, `edit_row_can` 6768, `edit_editor` 6777, `edit_signed_in` 6794, `edit_owner` 6798, `edit_can` 6802, `edit_can_any` 6810, `edit_pages` 6817, `edit_open` 6825 |
+| 6832–7384 | the admin's own frame (step A10 of the master plan; docs/setup.md, "Site… | `adminFramePhp` 6839, `admin_groups` 6843, `admin_counts` 6851, `admin_side` 6880, `adminLayout` 6903, `editSignInPage` 6955, `editIndexPhp` 6969, `editStatsPhp` 6992, `editRequestsPhp` 7131, `editEmails` 7212, `emailTestLines` 7214, `editEmailsPage` 7215, `editEmailsPhp` 7228, `email_test_allowed` 7243, `email_test_send` 7255, `editSentPhp` 7292, `editPage` 7310, `editPhp` 7369, `ghPhp` 7383 |
+| 7385–7461 | the research runs' queue | `editQueuePhp` 7386 |
+| 7462–7579 | the autopilot as the owner sees it (scaling plan, Phase 3) | `autopilotPhp` 7468, `editAutopilotPage` 7471, `editNeedsPhp` 7492, `editClosuresPhp` 7496, `editAutopilotPhp` 7501, `switchesConfig` 7504, `editSwitchesPhp` 7512, `editHomePhp` 7513, `homeSearchConfig` 7516, `hoodNameOf` 7527, `teamListings` 7529, `listingsPhp` 7549, `editListingsPhp` 7553, `editPeoplePhp` 7572 |
+| 7580–7613 | summer camps | `OUTSIDE_AREA` 7602, `campAreas` 7603, `travelLine` 7606, `vouchLine` 7612, `seasonPill` 7613 |
+| 7614–7680 | summer schedule | `lowCost` 7628, `utcDay` 7636, `plusDays` 7637, `mondayOf` 7638, `campWeeks` 7639, `summerPlan` 7666 |
+| 7681–7686 | my kids' calendar | — |
+| 7687–8103 | Kids' Playground | `mapHood` 7709, `HOOD_AREA` 7769, `mapArea` 7781, `mapAreas` 7782, `surpriseHoods` 7799, `kidsStar` 7836, `kidsDot` 7837, `kidsIcon` 7928, `bingoCard` 7937, `actHits` 7994, `kidsData` 8008, `kidsDataV` 8041, `kidsShowcase` 8046, `kidsHow` 8074, `kidsPage` 8085 |
+| 8104–8222 | Account Features | `FEATS` 8108, `featArt` 8111, `featPage` 8143 |
+| 8223–8649 | the planners in one place | `schedulesPage` 8225, `todoPage` 8293, `calendarPage` 8346, `summerSchedulePage` 8478, `summerWeeksPage` 8598 |
+| 8650–8892 | a page per summer camp | `campPath` 8652, `campLink` 8654, `campAsListing` 8656, `campAges` 8657, `campPrice` 8658, `campHoursShort` 8659, `campWeeksShort` 8660, `summerBlock` 8664, `campPage` 8704, `campMovedPage` 8766, `summerCampsPage` 8780, `sponsoredPage` 8831, `freeCampsPage` 8860 |
+| 8893–8931 | school closings (step P8 of the master plan; docs/closures.md) | `closuresPage` 8900, `closuresAnswerPage` 8924 |
+| 8932–9010 | the sign-up calendar (Phase 14, Part 2; docs/pages.md "The sign-up calendar") | `signupDateRows` 8939, `followMini` 8945, `datesPage` 8951 |
+| 9011–9046 | weekend classes | `weekendAreas` 9016, `weekendByArea` 9017, `weekendRow` 9018, `weekendPage` 9023 |
+| 9047–9139 | all programs | `allProgramsPage` 9052, `notFoundPage` 9130 |
+| 9140–9350 | write | `write` 9142 |
 
 ## src/server/groups-api.php (7943 lines)
 

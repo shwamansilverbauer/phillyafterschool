@@ -117,6 +117,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [The way in for program managers](docs/program-managers.md#the-way-in-for-program-managers)
   - [Emails to program managers about their listing](docs/program-managers.md#emails-to-program-managers-about-their-listing)
   - [Giving a listing by hand](docs/program-managers.md#giving-a-listing-by-hand)
+  - [Listings, for the team (step A3)](docs/program-managers.md#listings-for-the-team)
 - [`docs/closures.md`](docs/closures.md)
   - [Closings at a glance](docs/closures.md#closings-at-a-glance)
   - [What the watch reads](docs/closures.md#what-the-watch-reads)

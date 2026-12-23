@@ -140,7 +140,7 @@ or Google, like any account). There is no shared password.
 | `wording` | Edit and publish the site's wording and the emails' wording; leave and close notes on sentences |
 | `emails` | Open The site's emails (with "Send it to me") and Emails out |
 | `numbers` | Open Site numbers |
-| `listings` | See every listing's state on Claims, Premium listings, Updates to approve and Families asking: claimed or not, since when, premium or not, what waits. No manager's name or address, and no buttons |
+| `listings` | See every listing's state on Listings, Claims, Premium listings, Updates to approve and Families asking: claimed or not, since when, premium or not, what waits, and its numbers. No manager's name or address, and no buttons |
 | `decide` | Decide claims, photos, words, offers and queue items; decline a held review; give a listing to an account by hand; make one premium. Sees managers' names and addresses. Includes `listings` |
 | `publish`, `mail`, `switches`, `accounts` | Approving run pull requests, Undo and publishing a review; Mail for you; turning a switch, the autopilot's mode and "Code merges by itself"; looking up an account. **Not offered yet**: they come with a second step at sign-in (step A5). Until then only owners have them, and a row that lists one is ignored (`TEAM_OFFERED`) |
 | `publish-code` | Approve and Decline on a code pull request ("Code waiting for you" on Needs you), and Undo on a code merge (step W1). **Owners only**: it is marked `owners: true` in `TEAM_PERMS`, is never in `TEAM_OFFERED`, and People shows it as for owners. Who else may have it is Josh's call |
@@ -164,6 +164,7 @@ below).
 | The site's emails, `/edit/emails/` | `emails` | Changing a sentence: `wording`. "Send it to me" (step A2): `emails` |
 | Emails out, `/edit/sent/` (step A2) | `emails` | |
 | Site numbers, `/edit/stats/` | `numbers` | |
+| Listings, `/edit/listings/` (step A3) | `listings`, to read and to download | Managers' names and addresses, on the page and in the download, what a manager wrote, the photos, and every button (they post to `/edit/claims/`): `decide` |
 | Families asking, `/edit/requests/` | `listings` | |
 | Claims, `/edit/claims/` | `listings`, to read | Every button ("Events: up to 10" among them), the "Who" column and the grant form: `decide` |
 | Premium listings, `/edit/premium/` | `listings`, to read | Turn premium off, the tile buttons and the "Who runs it" column: `decide`. Not built while premium is `off` |
@@ -200,7 +201,10 @@ below).
   about it and its count where there is one, under the side menu's headings in its order. Counts only. The "Admin"
   link opens it, and the frame's top bar links back to it from every admin page. Since step S2 it also has a line on
   staging's last build, green or red, with "Open staging", for everyone on the team ("Putting staging up" in
-  `docs/staging.md`).
+  `docs/staging.md`). Since step A3 it has **Find a listing or a school**, for anyone who opens Listings: every listing
+  and school with a word of its name starting with each word typed, in any order, from the names this build has
+  (`homeSearchConfig()` in `build.mjs`, `lst_match()` in `src/server/listings.php`). A listing opens its page on
+  Listings; a school, the listings on its page. The search is a plain form and stores nothing.
 - `/edit/claims/` also links to the hidden test listings.
 - **Every admin page brings the note up to date.** Each page in the frame writes the pages this account opens into
   `pas-team` (`teamNote` in `adminLayout()`, from `edit_pages()`), so the public site's "Admin" link follows a change on
@@ -242,7 +246,7 @@ address changed, and no permission did.
   |---|---|
   | (no heading, first) | Admin home |
   | To do | Needs you, Claims, Updates to approve, The queue |
-  | Listings | Premium listings, Families asking |
+  | Listings | Listings (step A3), Premium listings, Families asking |
   | Words and emails | Edit the site's wording, The site's emails, Emails out (step A2) |
   | Numbers | Site numbers |
   | Running the site | What the autopilot merged, School closings, Switches |
@@ -251,7 +255,7 @@ address changed, and no permission did.
 - **A new admin page** gets its row in `TEAM_PAGES` and a place in `TEAM_GROUPS`. That is all it takes to be in the
   side menu and on the admin home (with a card in `src/server/edit-home.php`).
 - **Counts** beside a page's name, wherever the admin home shows a count on that page's card: Site numbers (accounts),
-  Switches (how many are on), Premium listings, Updates to approve, Families asking (asks at unclaimed listings) and
+  Switches (how many are on), Listings (how many are claimed), Premium listings, Updates to approve, Families asking (asks at unclaimed listings) and
   People. One helper, `admin_counts()`, works them out for both, so the two never disagree; something waiting is yellow,
   a plain number grey. Needs you's count needs GitHub, so it is on the admin home only: the frame never waits on
   another service. Counts only.

@@ -189,12 +189,12 @@ function ev_why(array $row, array $rules, string $mode): string {
 const EVENT_DECLINE = array('not-family' => 'It isn’t for kids or families', 'not-event' => 'It’s a class, a camp or a sign-up date', 'not-on-page' => 'Its link doesn’t show it', 'private-place' => 'The place is someone’s home',
   'claim' => 'A “best” or guarantee claim', 'licensing' => 'A license or accreditation claim', 'child-named' => 'It names a child or a person', 'other-program' => 'It names another program', 'unsuitable' => 'It isn’t suitable for the site', 'other' => 'Something else');
 // One waiting event, as both pages show it: what it says, why it waits, and Publish and Decline. $o: name (the
-// listing's), why, decide, publish, ready (the key is on the host), csrf, action (where the form posts), back, day.
+// listing's), href (its page on Listings, or none), why, decide, publish, ready (the key is on the host), csrf, action (where the form posts), back, day.
 function ev_waiting_html(array $row, array $o): string {
   $e = function ($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); };
   $x = ev_entry(ev_open($row['entry']) ?: array()); $live = ev_open($row['live']);
   $who = trim((string) ($row['first'] ?? '') . ' ' . (string) ($row['last'] ?? ''));
-  $h = '<div class="panel" data-event="' . $e($row['id']) . '"><h3>' . $e($o['name']) . ' <span class="hint">' . ($live ? 'Event: new words' : 'Event') . '</span></h3>';
+  $h = '<div class="panel" data-event="' . $e($row['id']) . '"><h3>' . (!empty($o['href']) ? '<a href="' . $e($o['href']) . '">' . $e($o['name']) . '</a>' : $e($o['name'])) . ' <span class="hint">' . ($live ? 'Event: new words' : 'Event') . '</span></h3>';
   $h .= '<p class="hint">' . (!empty($o['decide']) ? 'From ' . $e($who) . ' &lt;' . $e($row['email'] ?? '') . '&gt;, ' . $e($o['day']) : 'Sent ' . $e($o['day'])) . '.</p>';
   $rows = array(array('What', $x['title'] . ' (' . ev_kind($x) . ')'), array('About', implode(', ', $x['topics'])), array('When', ev_when($x)), array('Where', ev_where($x)), array('Ages', $x['ages']), array('Cost', ev_price($x)), array('Sign-up', $x['signup'] === 'required' ? 'Needed' : 'Not needed'), array('Note', $x['note']));
   $h .= '<dl class="ev-facts">';
