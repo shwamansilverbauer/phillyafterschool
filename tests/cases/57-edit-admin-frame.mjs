@@ -43,13 +43,13 @@ const cards = html => html.split('<section class="ah-group">').slice(1).map(g =>
 const OWNER = [
   ['', ['Admin home']],
   ['To do', ['Needs you', 'Claims', 'Updates to approve', 'The queue']],
-  ['Listings', ['Premium listings', 'Families asking']],
+  ['Listings', ['Listings', 'Premium listings', 'Families asking']],   // Listings: step A3
   ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']],   // Emails out: step A2
   ['Numbers', ['Site numbers']],
   ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']],   // School closings: step P8
   ['People', ['People']],
 ];
-const ADDRESSES = ['home/', 'needs/', 'claims/', 'updates/', 'queue/', 'premium/', 'requests/', '', 'emails/', 'sent/', 'stats/', 'autopilot/', 'switches/', 'people/'];
+const ADDRESSES = ['home/', 'needs/', 'claims/', 'updates/', 'queue/', 'listings/', 'premium/', 'requests/', '', 'emails/', 'sent/', 'stats/', 'autopilot/', 'switches/', 'people/'];
 
 test('the frame: every admin page is in it, with a top bar and the side menu and neither the public menu nor the footer; quiet and out of search engines; the sign-in page as it was', async ({ site }) => {
   const owner = site.adminCookie();
@@ -97,9 +97,9 @@ test('the side menu, from the server: an owner gets every page in the seven grou
   let page = await get(site, 'people/', owner);
   for (const x of people) includes(await post(site, 'people/', { csrf: csrf(page.html), do: 'add', email: x.email, name: x.name, preset: x.preset }, owner), `${x.name} is on the team`);
   const want = {
-    marketing: [['', ['Admin home']], ['To do', ['Claims', 'Updates to approve']], ['Listings', ['Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording']], ['Numbers', ['Site numbers']], ['Running the site', ['Switches']]],
+    marketing: [['', ['Admin home']], ['To do', ['Claims', 'Updates to approve']], ['Listings', ['Listings', 'Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording']], ['Numbers', ['Site numbers']], ['Running the site', ['Switches']]],
     creative: [['', ['Admin home']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']], ['Running the site', ['Switches']]],
-    editor: [['', ['Admin home']], ['To do', ['Needs you', 'Claims', 'Updates to approve', 'The queue']], ['Listings', ['Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']], ['Numbers', ['Site numbers']], ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']]],   // Decide opens School closings (step P8)
+    editor: [['', ['Admin home']], ['To do', ['Needs you', 'Claims', 'Updates to approve', 'The queue']], ['Listings', ['Listings', 'Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']], ['Numbers', ['Site numbers']], ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']]],   // Decide opens School closings (step P8)
   };
   for (const x of people) {
     const cookie = 'pas_s=' + site.seed(x.email, x.name).sid;
@@ -137,10 +137,10 @@ test('counts: a page’s count in the side menu is the admin home’s, from one 
   const home = await get(site, 'home/', owner);
   const menu = side(home.html).flatMap(g => g.pages), byHref = Object.fromEntries(cards(home.html).flatMap(g => g.pages).map(c => [c.href, c]));
   const counted = menu.filter(x => x.n);
-  // Always a number: Site numbers, Switches, Premium listings and People. Updates to approve has one waiting. Families
+  // Always a number: Site numbers, Switches, Listings (step A3), Premium listings and People. Updates to approve has one waiting. Families
   // asking has one only when an ask waits at a listing nobody has claimed, which earlier tests may have left.
-  for (const name of ['People', 'Premium listings', 'Site numbers', 'Switches', 'Updates to approve']) ok(counted.some(x => x.name === name), `${name} has a count`);
-  for (const x of counted) ok(['People', 'Premium listings', 'Site numbers', 'Switches', 'Updates to approve', 'Families asking'].includes(x.name), `${x.name}: only pages whose cards carry a count`);
+  for (const name of ['Listings', 'People', 'Premium listings', 'Site numbers', 'Switches', 'Updates to approve']) ok(counted.some(x => x.name === name), `${name} has a count`);
+  for (const x of counted) ok(['Listings', 'People', 'Premium listings', 'Site numbers', 'Switches', 'Updates to approve', 'Families asking'].includes(x.name), `${x.name}: only pages whose cards carry a count`);
   for (const x of counted) eq(x.say, byHref[x.href].count, `${x.name}: the side menu says what the card says`);
   const upd = counted.find(x => x.name === 'Updates to approve');
   ok(upd.wait && Number(upd.n) >= 1, 'something waiting is marked as waiting');

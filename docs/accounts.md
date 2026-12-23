@@ -146,7 +146,8 @@ These are the only parts of the site that store anything about a child on the se
   manager is emailed each time. The three pages are one builder in `build.mjs` (`editClaimsPhp('claims')`,
   `editClaimsPhp('premium')` and `editClaimsPhp('updates')`) and share every handler, so a button posts to the page it
   is on, and the Needs-you page's buttons still post to `/edit/claims/`. Each is its own item in the admin's side menu (they
-  no longer link to each other); a button pressed on a page of listings comes back to that page. A listing is one row
+  no longer link to each other); a button pressed on a page of listings comes back to that page, and every listing's name opens its
+  own page on Listings (step A3; "Listings, for the team" in `docs/program-managers.md`). A listing is one row
   (`cl-list` in `site.css`): columns on a wide screen, a card on a phone, so nothing scrolls sideways; "Take the claim
   away" opens its reason under the row. Declining or taking a claim away needs a reason, picked from a list or
   typed, and the email says it (see "The emails" in `docs/emails.md`). A proposed change also goes to the research runs through the private

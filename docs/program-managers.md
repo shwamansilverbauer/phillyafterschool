@@ -782,3 +782,52 @@ logo, words or an offer), each with its day and state. That view has no buttons,
 address, no photos (`?photo=` answers 403) and no grant form. Every button, who sent each thing, the photos and the
 grant form need `decide`, and the page checks it again on every post, so a form copied from someone else's page is
 refused.
+
+The same form is on each listing's own page (below), where the listing is already picked.
+
+## Listings, for the team
+
+Step A3 of the master plan. `/edit/listings/` is every program and camp in one table, and one page for each. It opens
+with `listings` and only reads: nothing on it changes anything by itself, and there is no switch, as with every admin
+page. The page is `src/server/edit-listings.php`; what it knows about a listing comes from `src/server/listings.php`,
+which other pages can share, and from the build (`teamListings()` in `build.mjs`: public facts only).
+
+**The table,** A to Z whatever anyone pays, 25 to a page. For each listing:
+
+- **Claimed:** since when (the day the claim stood, and with several managers the earliest), and how: with an email
+  address at its own website, with a code sent to the address there, given by hand, or a person said yes. "A claim is
+  waiting" is one that waits for a yes, by the rule Needs you goes by.
+- **Premium:** since when and how it is paid for, in the words Claims uses. A row past its end, or a week past a failed
+  payment, doesn't count, as everywhere.
+- **Manager last active:** the last day someone who holds the listing now said whether there's space, answered families
+  asking, posted or changed an event, sent a change (from the listing tools or written), or sent an offer line.
+  `mgr_last_did()` is that definition, written once: step C4's count of active managers uses it too. Signing in, a photo
+  and their own words aren't on the list, and nothing the site or a run did is.
+- **What it has:** the space answer while it is up, approved photos, logo, own words, an offer until its last day, social
+  links, posts and pin, and how many things wait for a look.
+- **Families asking:** how many households wait on it about pickup. Never who.
+
+**The filters** (name, claimed, premium, kind, neighborhood, the school whose page it is on) work together and stay in
+the address, so a filtered table can be bookmarked. "Kind" is the part of the year: after school, weekend classes, day
+camps, summer camps. **Download these** is the table as filtered, every page of it, as a CSV file a spreadsheet opens
+(`&download=1`), with a few more columns: the schools it runs at and picks up from, the days as `2026-12-23`, and its
+page. A cell that starts like a formula gets an apostrophe in front, since a manager types their own name. The hidden
+test listings are in neither, and are linked under the count.
+
+**One listing,** `/edit/listings/?l=<key>` (`p:` or `c:` and its id): its page on the site, "Open on GitHub" (the line its
+record starts on in the data file, as of the last publish), the day its facts were last checked and what isn't posted; its
+claim; premium, with a sign-up nobody has paid for; the space answer, or when the last one ran out; asks by school, with
+the answer given; its numbers for 30 days, and month by month with the schools its visitors saved while it is premium;
+its words, offer and photos, approved or waiting; its events and where each stands, how many it can have, and where they
+are brought in from; what its managers sent, in the words Updates to approve uses; and reviews on the site, being checked
+or held. The numbers, space, asks and events are worked out by the API's own functions, pasted into the page by the
+build (`apiFunctionsPhp()` and `apiConstsPhp()`), so the team and the listing's manager are given one answer.
+
+**With `decide`** the same pages also show each manager's name and address (in the download too), what a manager wrote,
+the photos, a payment held for it, and the buttons Claims has: Take the claim away with its reason, Give it to an account
+by hand, Make it premium, Turn premium off, and "Events: up to 10". Each posts to `/edit/claims/`, which checks and does
+it as always, and comes back to the listing's page with what it said (`back`). Without `decide`, names, addresses and
+words aren't read from the database at all.
+
+**Things are still decided where they were:** Claims, Updates to approve and Premium listings. Every listing name on those
+three opens its page here, and its page links to each of them.

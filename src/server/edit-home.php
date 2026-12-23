@@ -6,11 +6,12 @@
 // Generated into edit/home/index.php by build.mjs, which fills in the marked lines (the config with the switches as the
 // published site has them, the sign-in check, the GitHub helpers and the autopilot's shared code, which counts what
 // waits on the Needs-you page) and lays out the page from the parts after /*HERO*/ and /*BODY*/; edit this file, not
-// the copy in dist/. Since step S2 it also says how staging's last build went, for everyone who opens it.
+// the copy in dist/. Since step A3 it has a search for a listing or a school by name. Since step S2 it also says how staging's last build went, for everyone who opens it.
 /*CONFIG*/
 /*AUTH*/
 /*GH*/
 /*AUTOPILOT*/
+/*LISTINGS*/
 edit_open(array());
 $owner = edit_owner();
 $open = array(); foreach (edit_pages() as $p) $open[$p[0]] = true;   // the pages this person can open
@@ -33,12 +34,26 @@ foreach (array(array($code, 'code pull request', 'code pull requests'), array(co
 // page), so the two never disagree.
 $counts = admin_counts();
 $say = function ($to) use ($counts) { return isset($counts[$to]) ? $counts[$to]['say'] : ''; };
+// The search (step A3), for someone who opens Listings: every listing and school whose name, or a school's full one, has
+// every word typed at the start of a word, by the names the site was built with. A listing goes to its page on Listings, a school to the
+// listings on its page. A to Z, and nothing about anyone.
+$FIND_MAX = 30;
+$findOn = isset($open['edit/listings/']);
+$findQ = $findOn && isset($_GET['q']) && is_string($_GET['q']) ? mb_substr(trim((string) preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $_GET['q'])), 0, 80) : '';
+$foundL = array(); $foundS = array();
+if (lst_plain($findQ) !== '') {
+  foreach ($FIND_SCHOOLS as $x) if (lst_match($findQ, $x[1]) || lst_match($findQ, $x[2])) $foundS[] = $x;
+  foreach ($FIND as $x) if (lst_match($findQ, $x[1])) $foundL[] = $x;
+  usort($foundS, function ($a, $b) { return strcasecmp($a[1], $b[1]); });
+  usort($foundL, function ($a, $b) { return strcasecmp($a[1], $b[1]); });
+}
 // Each page's card: the line with its count, where it has one, and what the page is for. They are drawn under the side
 // menu's headings, in its order (admin_groups()).
 $PAGES = array(
   'edit/needs/' => array($waiting ? ($waiting . ' waiting: ' . implode(', ', $parts) . '.') : 'Nothing is waiting for you.', 'Run pull requests the gate held, claims, reviews, managers’ photos and words, premium sign-ups, held queue items and mail, and the autopilot switch.'),
   'edit/stats/' => array($say('edit/stats/'), 'Accounts, plans, follows, asks and the share of accounts that follow something. Counts only.'),
   'edit/switches/' => array($say('edit/switches/'), 'Turn features on and off. Each change publishes the site again.'),
+  'edit/listings/' => array($say('edit/listings/'), 'Every program and camp: claimed or not, premium, what each has and who’s asking, with filters and a download, and one page for each.'),
   'edit/claims/' => array('', 'The claims waiting for a yes, every claimed listing ten at a time with its premium, giving a listing by hand, and the hidden test listings.'),
   'edit/premium/' => array($say('edit/premium/'), 'Every premium listing ten at a time: who runs it, how it’s paid for, and its tile on the Sponsored page this season, with Take the tile off.'),
   'edit/updates/' => array($say('edit/updates/'), 'What managers sent for their listings: proposed changes with Push it live, photos and logos, words, offer lines and pins.'),
@@ -79,6 +94,16 @@ else $stagingLine = array('bad', 'Failed', 'Staging: the last build failed, ' . 
     <h2><?php echo $waiting ? he($waiting . ' ' . ($waiting === 1 ? 'thing needs' : 'things need') . ' you') : 'Nothing needs you right now'; ?></h2>
     <?php if ($waiting) { ?><p><?php echo he(implode(', ', $parts)); ?>.</p><p><a class="btn primary" href="../needs/">Open Needs you</a></p><?php } ?>
     <?php if (!$ready && (edit_can('decide') || edit_can('publish'))) { ?><p class="hint">GitHub can’t be read from here, so held run pull requests aren’t counted.</p><?php } ?>
+  </section><?php } ?>
+  <?php if ($findOn) { ?><section class="panel ah-find" id="find">
+    <h2>Find a listing or a school</h2>
+    <form method="get" action="./#find" role="search" class="ah-find-form"><label class="vh" for="ah-q">Name of a listing or a school</label><input id="ah-q" type="search" name="q" value="<?php echo he($findQ); ?>" maxlength="80" autocomplete="off" placeholder="Part of its name"><button type="submit" class="btn primary">Find</button></form>
+    <?php if ($findQ !== '') { ?><?php if (!$foundL && !$foundS) { ?><p role="status">Nothing on the site has “<?php echo he($findQ); ?>” in its name.</p><?php } ?>
+    <?php if ($foundS) { ?><h3>Schools</h3>
+    <ul class="ah-found"><?php foreach (array_slice($foundS, 0, $FIND_MAX) as $x) { ?><li><a href="../listings/?school=<?php echo he(rawurlencode($x[0])); ?>"><?php echo he($x[1]); ?></a> <span class="hint">the listings on its page · <a href="<?php echo he('../../' . $x[0] . '/'); ?>">see it on the site</a></span></li><?php } ?></ul><?php } ?>
+    <?php if ($foundL) { ?><h3>Listings</h3>
+    <ul class="ah-found"><?php foreach (array_slice($foundL, 0, $FIND_MAX) as $x) { ?><li><a href="../listings/?l=<?php echo he(rawurlencode($x[0])); ?>"><?php echo he($x[1]); ?></a><?php if ($x[2] !== '') { ?> <span class="hint"><?php echo he($x[2]); ?></span><?php } ?></li><?php } ?></ul>
+    <?php if (count($foundL) > $FIND_MAX) { ?><p><a href="../listings/?q=<?php echo he(rawurlencode($findQ)); ?>">All <?php echo count($foundL); ?> on Listings</a></p><?php } ?><?php } ?><?php } ?>
   </section><?php } ?>
   <section class="panel ah-staging<?php echo $stagingLine[0] !== '' ? ' ' . $stagingLine[0] : ''; ?>" id="staging">
     <p><span class="sw-state<?php echo $stagingLine[0] === 'ok' ? ' on' : ($stagingLine[0] === 'bad' ? ' bad' : ''); ?>"><?php echo he($stagingLine[1]); ?></span> <?php echo he($stagingLine[2]); ?></p>

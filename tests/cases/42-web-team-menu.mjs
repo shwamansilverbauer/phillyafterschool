@@ -41,7 +41,7 @@ test('the way in: one "Admin" link for someone on the team and none for a parent
   await Promise.all([pg.waitForURL(/\/edit\/home\/$/), pg.click('#admin-link')]);
   eq(await pg.locator('#site-nav').count(), 0, 'no public menu'); eq(await pg.locator('footer.foot').count(), 0, 'no footer');
   ok(await pg.locator('.adm-side').isVisible(), 'the side menu');
-  deepEq(await sideMenu(pg), [['', ['Admin home']], ['To do', ['Claims', 'Updates to approve']], ['Listings', ['Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording']], ['Numbers', ['Site numbers']], ['Running the site', ['Switches']]]);
+  deepEq(await sideMenu(pg), [['', ['Admin home']], ['To do', ['Claims', 'Updates to approve']], ['Listings', ['Listings', 'Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording']], ['Numbers', ['Site numbers']], ['Running the site', ['Switches']]]);
   eq(await pg.locator('.adm-side a[aria-current="page"] .adm-name').textContent(), 'Admin home');
   // From one admin page to another by the side menu: still in the frame, and the new page is the one marked.
   await Promise.all([pg.waitForURL(/\/edit\/stats\/$/), pg.click('.adm-side a:has-text("Site numbers")')]);
@@ -73,9 +73,9 @@ test('the way in: one "Admin" link for someone on the team and none for a parent
   await to.open('/');
   eq(await op.locator('#admin-link').count(), 1, 'a stale note still draws the one door');
   await to.open('/edit/switches/');
-  eq(await op.evaluate(() => localStorage.getItem('pas-team').split(',').length), 15, 'the note is brought up to date');   // 15 pages since step A2's Emails out
+  eq(await op.evaluate(() => localStorage.getItem('pas-team').split(',').length), 16, 'the note is brought up to date');   // 16 pages since step A3's Listings
   const all = await sideMenu(op);
-  eq(all.flatMap(g => g[1]).length, 15); deepEq(all.map(g => g[0]), ['', 'To do', 'Listings', 'Words and emails', 'Numbers', 'Running the site', 'People']);
+  eq(all.flatMap(g => g[1]).length, 16); deepEq(all.map(g => g[0]), ['', 'To do', 'Listings', 'Words and emails', 'Numbers', 'Running the site', 'People']);
   eq(to.errors.length, 0, to.errors.join('\n'));
   await to.close();
 

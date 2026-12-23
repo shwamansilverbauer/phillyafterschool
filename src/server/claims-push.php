@@ -187,6 +187,8 @@ function cp_apply($p, $was, $now, $today) {
 }
 // ----- what the page shows -----
 function cp_h($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
+// A listing's name, linking to its page on Listings (step A3) when the page gives the address.
+function cp_link($name, $href) { return $href === '' ? cp_h($name) : '<a href="' . cp_h($href) . '">' . cp_h($name) . '</a>'; }
 const CP_KIND_WORDS = array('open' => 'Sign-ups open', 'early' => 'A lower price ends', 'aid' => 'Aid applications due', 'last' => 'Last day to enroll');
 // The form under a waiting update: the listing's fields as main has them, to change and push.
 function cp_form_html($id, $v, $csrf) {
@@ -234,10 +236,10 @@ function cp_form_html($id, $v, $csrf) {
 }
 // One settled update: what it was, how it ended, and for one pushed or applied from here, each field before and after.
 // $state is its line in the words the page uses (rb_state_line), and $r its reading, if the queue run made one.
-function cp_handled_html($x, $name, $day, $decide, $state = '', $r = null) {
+function cp_handled_html($x, $name, $day, $decide, $state = '', $r = null, $href = '') {
   $pd = isset($x['pushed']) && $x['pushed'] !== '' ? json_decode($x['pushed'], true) : null;
   $how = $state !== '' ? $state : ($x['status'] === 'declined' ? 'Declined' : (is_array($pd) ? 'Pushed live from here' : 'Done (marked here, or settled by the queue run)'));
-  $o = '<details class="panel handled" data-edit="' . (int) $x['id'] . '"><summary><b>' . cp_h($name) . '</b> · ' . cp_h($how) . ' · ' . cp_h($day) . '</summary>';
+  $o = '<details class="panel handled" data-edit="' . (int) $x['id'] . '"><summary><b>' . cp_link($name, $href) . '</b> · ' . cp_h($how) . ' · ' . cp_h($day) . '</summary>';
   if ($decide && $r && !is_array($pd)) $o .= cp_reading_table($r);
   if ($decide) {
     $o .= '<p class="hint">From ' . cp_h($x['first'] . ' ' . $x['last']) . ' &lt;' . cp_h($x['email']) . '&gt;</p>'
@@ -366,10 +368,10 @@ function cp_reading_post($key, $r, $f, $ctx) {
 }
 // One waiting update on Updates to approve. $o: 'decide', 'push' (Publish), 'csrf', 'page', 'name', 'day', 'state'
 // (its line), 'form' (Push it live's values, or why there is no form: 'camp', 'unread', 'missing', 'nokey'),
-// 'reading' (the reading, or null). Someone with Listings and not Decide sees its line and nothing else.
+// 'reading' (the reading, or null), 'href' (the listing's page on Listings, or ''). Someone with Listings and not Decide sees its line and nothing else.
 function cp_update_html($x, $o) {
   $id = (int) $x['id']; $r = $o['reading'];
-  $h = '<div class="panel upd" id="upd-' . $id . '" data-edit="' . $id . '"><h3>' . cp_h($o['name']) . ' <span class="hint">' . cp_h($x['listing']) . '</span></h3>'
+  $h = '<div class="panel upd" id="upd-' . $id . '" data-edit="' . $id . '"><h3>' . cp_link($o['name'], isset($o['href']) ? $o['href'] : '') . ' <span class="hint">' . cp_h($x['listing']) . '</span></h3>'
     . '<p class="upd-state"><b>' . cp_h($o['state']) . '</b></p>';
   if (!$o['decide']) return $h . '<p class="hint">A change to the listing, sent ' . cp_h($o['day']) . '.</p></div>';
   $h .= '<p class="hint">From ' . cp_h($x['first'] . ' ' . $x['last']) . ' &lt;' . cp_h($x['email']) . '&gt;, ' . cp_h($o['day']) . '. In their words:</p>'
