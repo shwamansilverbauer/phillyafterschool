@@ -3269,6 +3269,10 @@
     {
       "id": "haverford-ymca-day-camp",
       "name": "Haverford YMCA summer camp"
+    },
+    {
+      "id": "mpfs-summer-friends",
+      "name": "Summer Friends at Media-Providence Friends School"
     }
   ],
   "added": {
@@ -13957,6 +13961,42 @@
       "text": "Registration for summer 2027 opens."
     },
     {
+      "id": "campreg-mpfs-summer-friends-2027-01-11",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "mpfs-summer-friends"
+      ],
+      "title": "Summer Friends at Media-Providence Friends School",
+      "url": "https://phillyafterschool.org/summer-camps/mpfs-summer-friends/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Summer Friends at Media-Providence Friends School",
+      "kind": "register",
+      "date": "2027-01-11",
+      "sendOn": "2027-01-10",
+      "when": "Monday, January 11 · Opens",
+      "text": "Registration opens to MPFS families."
+    },
+    {
+      "id": "campreg-mpfs-summer-friends-2027-01-11-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "mpfs-summer-friends"
+      ],
+      "title": "Summer Friends at Media-Providence Friends School",
+      "url": "https://phillyafterschool.org/summer-camps/mpfs-summer-friends/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Summer Friends at Media-Providence Friends School",
+      "kind": "today",
+      "date": "2027-01-11",
+      "sendOn": "2027-01-11",
+      "when": "Today, Monday, January 11 · Opens",
+      "text": "Registration opens to MPFS families."
+    },
+    {
       "id": "campreg-tyler-arboretum-summer-camp-2027-01-12",
       "schools": [],
       "programs": [],
@@ -14311,6 +14351,61 @@
       "text": "School is closed (Staff professional development). The Schuylkill Center for Environmental Education has posted a camp.",
       "url": "https://phillyafterschool.org/programs/schuylkill-center/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the listing"
+    },
+    {
+      "id": "campreg-mpfs-summer-friends-2027-01-15",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "mpfs-summer-friends"
+      ],
+      "title": "Summer Friends at Media-Providence Friends School",
+      "url": "https://phillyafterschool.org/summer-camps/mpfs-summer-friends/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Summer Friends at Media-Providence Friends School",
+      "kind": "register",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "when": "Friday, January 15 · Opens",
+      "text": "Public registration opens."
+    },
+    {
+      "id": "campreg-mpfs-summer-friends-2027-01-15-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "mpfs-summer-friends"
+      ],
+      "title": "Summer Friends at Media-Providence Friends School",
+      "url": "https://phillyafterschool.org/summer-camps/mpfs-summer-friends/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Summer Friends at Media-Providence Friends School",
+      "kind": "today",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-15",
+      "when": "Today, Friday, January 15 · Opens",
+      "text": "Public registration opens."
+    },
+    {
+      "id": "campreg-mpfs-summer-friends-2027-01-15-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "mpfs-summer-friends"
+      ],
+      "title": "Summer Friends at Media-Providence Friends School",
+      "url": "https://phillyafterschool.org/summer-camps/mpfs-summer-friends/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Summer Friends at Media-Providence Friends School",
+      "kind": "soon",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-14",
+      "expires": "2027-01-14",
+      "when": "Tomorrow, Friday, January 15 · Opens",
+      "text": "Public registration opens."
     },
     {
       "id": "campreg-philly-pack-summer-camp-2027-01-15",
