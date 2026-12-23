@@ -1,0 +1,809 @@
+{
+  "run": "new-schools-2026-12-23",
+  "items": [
+    {
+      "item": "school:pollock",
+      "kind": "new-listing",
+      "listing": "p:yalc-pollock",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Young Achievers Learning Center at Pollock",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Before and after care inside Pollock from Young Achievers Learning Center: a snack, homework help and project-based activities",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Before and after care inside Pollock from Young Achievers Learning Center: a snack, homework help and project-based activities",
+          "source": "https://yalcpa.org/",
+          "quote": "Youth Development professionals are on site to receive youth upon school dismissal from approximately 2:45 – 5:45pm. Hours of service include scheduled Early Dismissals. Youth will receive a daily snack prior to engaging in homework and other activities.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Before and after care inside Pollock from Young Achievers Learning Center: a snack, homework help and project-based activities",
+          "source": "https://yalcpa.org/",
+          "quote": "The Before School program provides a service in the morning from 7:15 AM for parents that need to be at work bright and early.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Before and after care inside Pollock from Young Achievers Learning Center: a snack, homework help and project-based activities",
+          "source": "https://yalcpa.org/",
+          "quote": "hands-on, service learning project curriculum implemented weekly, Monday thru Friday according to the Philadelphia Public School District Calendar.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "aftercare"
+          ],
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "aftercare",
+            "after school",
+            "before care",
+            "homework help",
+            "YALC",
+            "Young Achievers",
+            "Pollock"
+          ],
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "aftercare",
+            "after school",
+            "before care",
+            "homework help",
+            "YALC",
+            "Young Achievers",
+            "Pollock"
+          ],
+          "source": "https://yalcpa.org/",
+          "quote": "The Before School program provides a service in the morning from 7:15 AM for parents that need to be at work bright and early.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "aftercare",
+            "after school",
+            "before care",
+            "homework help",
+            "YALC",
+            "Young Achievers",
+            "Pollock"
+          ],
+          "source": "https://yalcpa.org/",
+          "quote": "Youth Development professionals are on site to receive youth upon school dismissal from approximately 2:45 – 5:45pm. Hours of service include scheduled Early Dismissals. Youth will receive a daily snack prior to engaging in homework and other activities.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "2875 Welsh Rd",
+          "source": "https://pollock.philasd.org/",
+          "quote": "2875 Welsh Road Philadelphia, PA 19152",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-8",
+          "source": "https://yalcpa.org/about/",
+          "quote": "Before/After School & Summer Programming for youth grades K-8, in the City of Philadelphia",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "Young Achievers’ site says it serves kindergarten to 8th grade; ask which grades it takes at Pollock",
+          "source": "https://yalcpa.org/about/",
+          "quote": "Before/After School & Summer Programming for youth grades K-8, in the City of Philadelphia",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Young Achievers’ site says it takes children from school dismissal until about 5:45 pm, including early dismissals, and runs a before-school program from 7:15 am.",
+          "source": "https://yalcpa.org/",
+          "quote": "Youth Development professionals are on site to receive youth upon school dismissal from approximately 2:45 – 5:45pm. Hours of service include scheduled Early Dismissals. Youth will receive a daily snack prior to engaging in homework and other activities.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Young Achievers’ site says it takes children from school dismissal until about 5:45 pm, including early dismissals, and runs a before-school program from 7:15 am.",
+          "source": "https://yalcpa.org/",
+          "quote": "The Before School program provides a service in the morning from 7:15 AM for parents that need to be at work bright and early.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "days",
+          "old": null,
+          "new": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "source": "https://yalcpa.org/",
+          "quote": "hands-on, service learning project curriculum implemented weekly, Monday thru Friday according to the Philadelphia Public School District Calendar.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "pickupBy",
+          "old": null,
+          "new": "5:45 pm",
+          "source": "https://yalcpa.org/",
+          "quote": "Youth Development professionals are on site to receive youth upon school dismissal from approximately 2:45 – 5:45pm. Hours of service include scheduled Early Dismissals. Youth will receive a daily snack prior to engaging in homework and other activities.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not posted. Young Achievers’ site says to call 215-698-2347 for current fees, and that fees may vary due to funding.",
+          "source": "https://yalcpa.org/about/",
+          "quote": "Please call office at 215-698-2347 for current fees",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not posted. Young Achievers’ site says to call 215-698-2347 for current fees, and that fees may vary due to funding.",
+          "source": "https://yalcpa.org/about/",
+          "quote": "Fees may vary due to funding",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-698-2347",
+          "source": "https://yalcpa.org/",
+          "quote": "Phone: (215) 698-2347",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://yalcpa.org/",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "phone",
+          "source": "https://yalcpa.org/about/",
+          "quote": "Please call office at 215-698-2347 for current fees",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Call Young Achievers. Its online enrollment form doesn’t offer Pollock as a location yet.",
+          "source": "https://yalcpa.org/enroll-form/",
+          "quote": "Fill out this form if you’re interested in enrolling in one of our 6 locations!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Young Achievers’ own site lists Pollock Elementary among its locations, but its times are for all its schools: it gives after care as starting at about 2:45 pm. Its About page still names only four of its schools, without Pollock. Call to confirm the days, times and price at Pollock.",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Young Achievers’ own site lists Pollock Elementary among its locations, but its times are for all its schools: it gives after care as starting at about 2:45 pm. Its About page still names only four of its schools, without Pollock. Call to confirm the days, times and price at Pollock.",
+          "source": "https://yalcpa.org/",
+          "quote": "Youth Development professionals are on site to receive youth upon school dismissal from approximately 2:45 – 5:45pm. Hours of service include scheduled Early Dismissals. Youth will receive a daily snack prior to engaging in homework and other activities.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Young Achievers’ own site lists Pollock Elementary among its locations, but its times are for all its schools: it gives after care as starting at about 2:45 pm. Its About page still names only four of its schools, without Pollock. Call to confirm the days, times and price at Pollock.",
+          "source": "https://yalcpa.org/about/",
+          "quote": "YALC currently operates Before/After School programming from Carnell, Universal Creighton, Lowell & Ellwood Elementary.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://yalcpa.org/].label",
+          "old": null,
+          "new": "Young Achievers Learning Center",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://yalcpa.org/].url",
+          "old": null,
+          "new": "https://yalcpa.org/",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://yalcpa.org/about/].label",
+          "old": null,
+          "new": "Young Achievers: about us and questions",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://yalcpa.org/about/].url",
+          "old": null,
+          "new": "https://yalcpa.org/about/",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.pollock.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.pollock.note",
+          "old": null,
+          "new": "Young Achievers’ own site lists Pollock Elementary among its locations. Call to confirm the times for Pollock.",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.pollock.sources[https://yalcpa.org/].label",
+          "old": null,
+          "new": "Young Achievers Learning Center",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.pollock.sources[https://yalcpa.org/].url",
+          "old": null,
+          "new": "https://yalcpa.org/",
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:pollock",
+      "kind": "new-listing",
+      "listing": "p:pollock-clubs",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "School after-school activities",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "After-school activities Pollock runs for its own students, set by grade",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "clubs"
+          ],
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "clubs",
+            "after-school activities",
+            "extracurricular",
+            "Pollock"
+          ],
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "keywords",
+          "old": null,
+          "new": [
+            "clubs",
+            "after-school activities",
+            "extracurricular",
+            "Pollock"
+          ],
+          "source": "https://pollock.philasd.org/",
+          "quote": "Welcome to Robert B. Pollock School!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "gradeNote",
+          "old": null,
+          "new": "Set by grade; ask the school",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Not published; ask the school office",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not published",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "notPosted",
+          "old": null,
+          "new": [
+            "days",
+            "hours",
+            "cost",
+            "grades"
+          ],
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-400-3210",
+          "source": "https://pollock.philasd.org/",
+          "quote": "215-400-3210 Grades: K-8",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "email",
+          "old": null,
+          "new": "",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://pollock.philasd.org/",
+          "source": "https://pollock.philasd.org/",
+          "quote": "Welcome to Robert B. Pollock School!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "register.how",
+          "old": null,
+          "new": "school",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Ask the school office (215-400-3210). The handbook says space is limited, first come, first served.",
+          "source": "https://pollock.philasd.org/",
+          "quote": "215-400-3210 Grades: K-8",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "register.note",
+          "old": null,
+          "new": "Ask the school office (215-400-3210). The handbook says space is limited, first come, first served.",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The school’s 2026/2027 family handbook says students are offered a variety of after-school activities by grade, with the list out by October 1st. The list isn’t on the school’s site; ask the office what runs and what still has room.",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "POLLOCK FAMILY HANDBOOK SY 2026/2027",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The school’s 2026/2027 family handbook says students are offered a variety of after-school activities by grade, with the list out by October 1st. The list isn’t on the school’s site; ask the office what runs and what still has room.",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view].label",
+          "old": null,
+          "new": "Pollock Family Handbook 2026/2027",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view].url",
+          "old": null,
+          "new": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://pollock.philasd.org/].label",
+          "old": null,
+          "new": "Robert B. Pollock School",
+          "source": "https://pollock.philasd.org/",
+          "quote": "Welcome to Robert B. Pollock School!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://pollock.philasd.org/].url",
+          "old": null,
+          "new": "https://pollock.philasd.org/",
+          "source": "https://pollock.philasd.org/",
+          "quote": "Welcome to Robert B. Pollock School!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.pollock.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://pollock.philasd.org/",
+          "quote": "Welcome to Robert B. Pollock School!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "schools.pollock.relation",
+          "old": null,
+          "new": "onsite",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "school:pollock",
+      "kind": "new-school",
+      "listing": "s:pollock",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Robert B. Pollock School",
+          "source": "https://pollock.philasd.org/",
+          "quote": "Welcome to Robert B. Pollock School!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "shortName",
+          "old": null,
+          "new": "Pollock",
+          "source": "https://pollock.philasd.org/",
+          "quote": "Welcome to Robert B. Pollock School!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "aliases",
+          "old": null,
+          "new": [
+            "Robert B. Pollock",
+            "Robert Pollock",
+            "Pollock Elementary",
+            "Pollock Elementary School",
+            "Robert B. Pollock Elementary",
+            "Robert B. Pollock Elementary School",
+            "Pollack Elementary",
+            "Pollock, Robert B."
+          ],
+          "source": "https://pollock.philasd.org/",
+          "quote": "Welcome to Robert B. Pollock School!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "aliases",
+          "old": null,
+          "new": [
+            "Robert B. Pollock",
+            "Robert Pollock",
+            "Pollock Elementary",
+            "Pollock Elementary School",
+            "Robert B. Pollock Elementary",
+            "Robert B. Pollock Elementary School",
+            "Pollack Elementary",
+            "Pollock, Robert B."
+          ],
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "2875 Welsh Rd, Philadelphia, PA 19152",
+          "source": "https://pollock.philasd.org/",
+          "quote": "2875 Welsh Road Philadelphia, PA 19152",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhood",
+          "old": null,
+          "new": "Pennypack",
+          "source": "https://pollock.philasd.org/",
+          "quote": "2875 Welsh Road Philadelphia, PA 19152",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "grades",
+          "old": null,
+          "new": "K-8",
+          "source": "https://pollock.philasd.org/",
+          "quote": "215-400-3210 Grades: K-8",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissal",
+          "old": null,
+          "new": "2:09 pm",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "School hours are 7:30 a.m. to 2:09 p.m. Early dismissal hours are 7:30 a.m. to 11:09 a.m.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "dismissalNote",
+          "old": null,
+          "new": "the school’s bell schedule gives the day as 7:30 am to 2:09 pm; half days end at 11:09 am",
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "School hours are 7:30 a.m. to 2:09 p.m. Early dismissal hours are 7:30 a.m. to 11:09 a.m.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-400-3210",
+          "source": "https://pollock.philasd.org/",
+          "quote": "215-400-3210 Grades: K-8",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://pollock.philasd.org/",
+          "source": "https://pollock.philasd.org/",
+          "quote": "Welcome to Robert B. Pollock School!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Young Achievers Learning Center lists Pollock among the schools where it runs before and after care. It has a listing here; call it to confirm the times and price for Pollock.",
+            "The school’s 2026/2027 family handbook says students are offered after-school activities by grade, with limited space, first come, first served. The list isn’t on the school’s site, so ask the office.",
+            "School ends at 2:09 pm, and at 11:09 am on half days. Ask a program whether it starts then.",
+            "If you know a program that serves Pollock and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://yalcpa.org/",
+          "quote": "HA Brown Elementary Barton Elementary School Pollock Elementary",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Young Achievers Learning Center lists Pollock among the schools where it runs before and after care. It has a listing here; call it to confirm the times and price for Pollock.",
+            "The school’s 2026/2027 family handbook says students are offered after-school activities by grade, with limited space, first come, first served. The list isn’t on the school’s site, so ask the office.",
+            "School ends at 2:09 pm, and at 11:09 am on half days. Ask a program whether it starts then.",
+            "If you know a program that serves Pollock and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "POLLOCK FAMILY HANDBOOK SY 2026/2027",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Young Achievers Learning Center lists Pollock among the schools where it runs before and after care. It has a listing here; call it to confirm the times and price for Pollock.",
+            "The school’s 2026/2027 family handbook says students are offered after-school activities by grade, with limited space, first come, first served. The list isn’t on the school’s site, so ask the office.",
+            "School ends at 2:09 pm, and at 11:09 am on half days. Ask a program whether it starts then.",
+            "If you know a program that serves Pollock and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "Students will be offered a variety of after-school activities that are grade specific. The list will be available by October 1st and students will be invited to join. There is limited space and it is on a first come, first serve basis.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "notes",
+          "old": null,
+          "new": [
+            "Young Achievers Learning Center lists Pollock among the schools where it runs before and after care. It has a listing here; call it to confirm the times and price for Pollock.",
+            "The school’s 2026/2027 family handbook says students are offered after-school activities by grade, with limited space, first come, first served. The list isn’t on the school’s site, so ask the office.",
+            "School ends at 2:09 pm, and at 11:09 am on half days. Ask a program whether it starts then.",
+            "If you know a program that serves Pollock and isn’t here, send it in and it goes on this page."
+          ],
+          "source": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+          "quote": "School hours are 7:30 a.m. to 2:09 p.m. Early dismissal hours are 7:30 a.m. to 11:09 a.m.",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "alsoListed.title",
+          "old": null,
+          "new": "Also named for Pollock",
+          "source": "https://zhangsah.org/after-school-program/",
+          "quote": "Robert Pollock",
+          "read": "2026-11-12",
+          "how": "person"
+        },
+        {
+          "path": "alsoListed.intro",
+          "old": null,
+          "new": "This one is named for Pollock, but we couldn’t confirm it on the program’s own page this time.",
+          "source": "https://zhangsah.org/after-school-program/",
+          "quote": "Robert Pollock",
+          "read": "2026-11-12",
+          "how": "person"
+        },
+        {
+          "path": "alsoListed.items",
+          "old": null,
+          "new": [
+            "Zhang Sah School-Based Programs: Zhang Sah’s after-school page has listed “Robert Pollock” among its school-based martial arts programs. zhangsah.org"
+          ],
+          "source": "https://zhangsah.org/after-school-program/",
+          "quote": "Robert Pollock",
+          "read": "2026-11-12",
+          "how": "person"
+        }
+      ]
+    },
+    {
+      "item": "school:pollock",
+      "kind": "news",
+      "listing": "n:2026-12-23|One more school: Pollock",
+      "outcome": "held",
+      "fields": []
+    }
+  ]
+}
