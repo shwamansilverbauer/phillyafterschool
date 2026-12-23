@@ -109,7 +109,7 @@ mail (`staging_seed()`, once: a `staging_seeded` mark in `meta`):
 
 | Address | Who |
 |---|---|
-| `parent@example.com` | A parent with a school saved (Nebinger) and a child's week planned at a program there |
+| `parent@example.com` | A parent with a school saved (Nebinger) and a child's week planned at a program there. Follows every event near the test listings, added to the calendar by themselves (step B3), with the first one on it |
 | `manager@example.com` | A manager holding three listings, the first premium: the first two programs whose claim stands by the program's own website (so their own edits go through by themselves, to the outbox), and the first summer camp, given by hand (its edits wait for an owner). The premium one can have 10 events up at once, the others one (step B1) |
 | `team@example.com` | Someone on the team with the Marketing preset |
 | `owner@example.com` | An owner: the address on staging's `admins` |

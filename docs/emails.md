@@ -268,15 +268,24 @@ The pieces:
   (`when`) ends with the kind's label ("Tomorrow, Thursday, December 31 · Price goes up"), so the welcome email and
   an email with several dates say what each one is. The words are on `/edit/emails/` under "Sign-up dates by kind";
   the Klaviyo template doesn't change. Off, none of this is in the feed and the emails read as before.
+- **Events** (step B3, with `"eventsFollow"` on): `event`, the morning after an event went live, and `event-soon`,
+  `remindDays` before it, for whoever follows that listing's events or a kind of event near a neighborhood
+  (`eventFits()`; the `events` property on the Klaviyo profile). They go in the same one email. An email with only
+  events in it has its own heading, intro and reason ("you follow music near Bella Vista"), and a stop link for the
+  follow and for that program's events. The words are in the feed (`events.words`), from "Events you follow" on
+  `/edit/emails/`; the Klaviyo template doesn't change. Before it sends, the job asks the site what programs changed
+  since the build (`changedEvents()`, `withChanges()`); if the site can't say, the emails go with what the build knew.
+  See "Following events and adding them" in `docs/events.md`.
 - **"Posted" is read from the repository's history.** The build looks at every commit on the main line that
-  touched `data/programs.json` or `data/camps.json` and notes the day each date (and each note in `updates`)
+  touched `data/programs.json`, `data/camps.json` or `data/events.json` and notes the day each date (and each note in `updates`)
   first appeared (`firstSeen` in `build.mjs`), in Philadelphia time. So a date from the monthly check is announced
   the morning after its pull request is merged, however long the pull request sat, and nobody writes the day
   down. An entry can still say `"posted": "YYYY-MM-DD"` to override it. Changing a date's day makes it a new date,
   announced again; changing only its label does not. This needs the whole history, so `alerts.yml` checks out
   with `fetch-depth: 0`. A shallow copy (the publishing job) can't tell, and falls back to the older timing, the
-  last send day (`alerts.sendDay`, 0 for Sunday) at least `alerts.lead.register` days ahead; that only affects
-  the `sendOn` shown in the published `data/alerts.json`, which nothing reads. `PAS_NO_HISTORY=1` forces the
+  last send day (`alerts.sendDay`, 0 for Sunday) at least `alerts.lead.register` days ahead; that affects
+  the `sendOn` in the published `data/alerts.json`, which the emails don't read but the notifications do (`push_run`), so
+  the news of a sign-up date can reach a phone on a different morning from the email. Its reminders are the same. `PAS_NO_HISTORY=1` forces the
   fallback.
 - **Days off** are not news, so they stay in the weekly round-up: the last send day that still leaves
   `alerts.lead.dayoff` days (10).
@@ -335,8 +344,10 @@ The things a family has to remember that aren't on the district calendar: pictur
   things (skipped on a day off) and sign-up dates at the programs that serve the school. From Saturday it shows the
   coming week. The nightly rebuild keeps it current. A sign-up date reads "Sign-ups, {program}: {label}"; with the
   sign-up calendar on (`"signupDates"`), the other kinds name themselves: "Price goes up", "Aid due", "Last day".
-  The bulletin's weekend events (up to three that weekend within `nearMiles` of the school) aren't in it yet: they
-  were left out of Phase 14, Part 2 because `data/events.json` doesn't exist until Bulletin Part 1.
+  With `"eventsFollow"` on (step B3), up to three events from the bulletin on that Saturday and Sunday within
+  `nearMiles` of the school are in it (`weekendEvents()`), in date order, with a link to the bulletin. In the email each
+  is a line of its own, then where every event is; one cancelled or moved since the build is left out as it goes, and a
+  week with only events counts as having something in it.
 - **Kept small on purpose.** Only what runs itself is promised: district days off and sign-up dates. A school's
   own dates appear when a parent sends one in and it is approved; nobody keeps a school's calendar by hand. Reading
   schools' Google calendars automatically was looked at and dropped: Google marks those feeds off-limits to

@@ -265,6 +265,12 @@ wide box on a school page, the home page, the days-off page and `/alerts/` (thos
   part it is about (`part`: a program's sign-up dates and notes belong to its main part, a camp day to the days
   off) and `withoutStopped()` in `scripts/send-alerts.mjs` tries each way of choosing some of the program's parts
   to read the entry back (`person.only`), which `dueFor()` then honors. A listing with one part asks nothing.
+- **Events** (step B3, with `"eventsFollow"` on). A follow of its own beside the listing's, with the key
+  `e:p:<program>` or `e:c:<camp>`, from the "Events" tick in the follow box of a listing that has one coming up; or
+  `e:<type>@<neighborhood>`, from "Get events like these" on the bulletin. Nobody who follows a listing gets its events
+  without ticking it. Under the tick, "Put them on my calendar automatically" is `follows.auto`. The browser tells
+  Klaviyo in the `events` property (`p:<program>`, `music@bella-vista`). See "Following events and adding them" in
+  `docs/events.md`.
 - **Signed out.** Tapping Follow or Save fetches `assets/groups.js` (listing pages don't carry it otherwise) and
   shows its sign-in form in the box. The sign-in is started with `next` set to `f:<key>` or `v:<key>`, and the
   server does the follow or the save itself when the sign-in finishes (`sign_in()`), so it also works when
@@ -287,7 +293,7 @@ wide box on a school page, the home page, the days-off page and `/alerts/` (thos
   set up in Klaviyo (a sending number and its registration), the consent wording and Terms read by a lawyer, and a
   step added that passes consenting numbers across. `/edit/stats/` counts how many people have agreed.
 - **Where it is kept.** Tables `follows` and `favs` in the accounts database, keyed `p:<program>`, `c:<camp>` or
-  `s:<school>` (`s:all` is every school). `GET marks` paints the buttons; `POST follow` and `POST fav` change them.
+  `s:<school>` (`s:all` is every school), and `e:…` for events. `GET marks` paints the buttons; `POST follow` and `POST fav` change them.
   `GET plan_keys` gives the household the listings on its own plans, by plan (`after`, `weekend`, `off`, `summer`),
   and nothing else, for the sign-up calendar's "On my plans" (see "The sign-up calendar" in `docs/pages.md`).
   While asks are on, `GET marks` also carries the household's asks (`requests`), so a program's page paints its Follow
@@ -343,7 +349,8 @@ no account.
 None of the three signed-in pages is a long scroll. The code is in `groups.js`.
 
 - **One strip across all four** (`acctStrip()`, `nav.jump.acct-tabs`): Overview · To do · Profile · Account ·
-  Kids' Playground · Favorites · Plans & sharing, and Listings for an account that holds a listing (with the switch
+  Kids' Playground · Favorites · Upcoming events · Upcoming notifications (both step B3, with `"eventsFollow"` on, and not
+  for a program manager with no kids or plans) · Plans & sharing, and Listings for an account that holds a listing (with the switch
   `listingPage` on, step M3, it says "Your listing" and comes first for a program manager with no kids or plans). To do wears the
   call-to-action color (`a.tab-cta`) only while camp days or camp weeks wait on it, with their count, once the profile is read
   (`nav.pasTodo(left)`, from `todoLeft()`); otherwise it looks like the other tabs. It is a link to `/to-do/`, which

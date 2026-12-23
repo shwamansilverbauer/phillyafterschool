@@ -251,6 +251,19 @@ function staging_seed(PDO $db): void {
         $week = array('mon' => array($pick), 'wed' => array($pick), 'fri' => array($pick));
         $db->prepare('INSERT INTO weeks (user_id, name, now_json, next_json, updated) VALUES (?, ?, ?, ?, ?)')->execute(array($ids['parent'], seal('Sam'), seal(clean_week_full($week)), seal(clean_week_full($week)), $t));
       }
+      // the parent hears about events near one neighborhood, with new ones on the calendar by themselves, and has the
+      // first event coming up on it (step B3), so the account's two tabs and My kids' calendar have something to show
+      if (!empty($CFG['eventsFollow']) && !empty($CFG['events'])) {
+        $hood = '';
+        foreach ($CFG['events'] as $e) if ($hood === '' && empty($e['x']) && !empty($e['g'])) $hood = in_array('newbold', $e['g'], true) ? 'newbold' : (string) $e['g'][0];
+        if ($hood !== '') $db->prepare('INSERT OR IGNORE INTO follows (user_id, k, live, synced, created, auto) VALUES (?, ?, 1, 1, ?, 1)')->execute(array($ids['parent'], 'e:all@' . $hood, $t));
+        foreach ($CFG['events'] as $eid => $e) {
+          if (!empty($e['x'])) continue;
+          $facts = ev_json(array('d' => $e['d'], 'b' => $e['b'], 'e' => $e['e'], 'w' => isset($e['w']) ? $e['w'] : '', 'x' => false));
+          $db->prepare("INSERT OR IGNORE INTO event_adds (home, event, user_id, how, live, day, was, told, made) VALUES (?, ?, ?, '', 1, ?, ?, ?, ?)")->execute(array($ids['parent'], (string) $eid, $ids['parent'], $e['d'], $facts, $facts, $t));
+          break;
+        }
+      }
       // the manager's three listings: the first two programs a claim at their own website stands for, and the first
       // summer camp, given by hand; the first is premium
       $progs = array(); $camps = array();
