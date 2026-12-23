@@ -1,10 +1,10 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 514,
+    "pages": 517,
     "pagesNeedingABrowser": 111,
     "pagesNeedingAPerson": 28,
-    "links": 522,
+    "links": 524,
     "pickupLinks": 138,
     "pickupOnAStoredList": 116,
     "pickupFromAThirdPartyList": 0,
@@ -3935,6 +3935,18 @@
       "school": "houston",
       "relation": "nearby",
       "checked": "2026-12-23"
+    },
+    {
+      "program": "pollock-clubs",
+      "school": "pollock",
+      "relation": "onsite",
+      "checked": "2026-12-23"
+    },
+    {
+      "program": "yalc-pollock",
+      "school": "pollock",
+      "relation": "onsite",
+      "checked": "2026-12-23"
     }
   ],
   "pages": [
@@ -4419,6 +4431,16 @@
         "pyn-conwell",
         "pyn-fitzpatrick",
         "pyn-cooke"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://yalcpa.org/",
+      "how": "fetch",
+      "programs": [
+        "yalc-ellwood",
+        "yalc-carnell",
+        "yalc-pollock"
       ],
       "lists": []
     },
@@ -5093,15 +5115,6 @@
       "lists": []
     },
     {
-      "url": "https://yalcpa.org/",
-      "how": "fetch",
-      "programs": [
-        "yalc-ellwood",
-        "yalc-carnell"
-      ],
-      "lists": []
-    },
-    {
       "url": "https://yalcpa.org/enroll-form/",
       "how": "fetch",
       "programs": [
@@ -5574,6 +5587,14 @@
       "how": "fetch",
       "programs": [
         "meredith-clubs"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://drive.google.com/file/d/1aeWXN4EYThhwis66NSfYTGQOn8nVKppu/view",
+      "how": "fetch",
+      "programs": [
+        "pollock-clubs"
       ],
       "lists": []
     },
@@ -6525,6 +6546,14 @@
       "why": "A JavaScript app: a plain fetch returns only 'LeagueApps Member Portal', so PYB’s clinic prices were not read.",
       "programs": [
         "philadelphia-youth-basketball"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://pollock.philasd.org/",
+      "how": "fetch",
+      "programs": [
+        "pollock-clubs"
       ],
       "lists": []
     },
@@ -8669,6 +8698,14 @@
       "how": "fetch",
       "programs": [
         "xiente-moffet"
+      ],
+      "lists": []
+    },
+    {
+      "url": "https://yalcpa.org/about/",
+      "how": "fetch",
+      "programs": [
+        "yalc-pollock"
       ],
       "lists": []
     },

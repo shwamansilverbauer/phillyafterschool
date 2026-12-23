@@ -5357,5 +5357,42 @@
       "Wissahickon Charter has a second campus, Awbury, at 815 E Washington Ln. This page is for the Fernhill campus on Wissahickon Avenue.",
       "If you know a program that serves Wissahickon Charter (Fernhill) and isn’t here, send it in and it goes on this page."
     ]
+  },
+  {
+    "id": "pollock",
+    "name": "Robert B. Pollock School",
+    "shortName": "Pollock",
+    "aliases": [
+      "Robert B. Pollock",
+      "Robert Pollock",
+      "Pollock Elementary",
+      "Pollock Elementary School",
+      "Robert B. Pollock Elementary",
+      "Robert B. Pollock Elementary School",
+      "Pollack Elementary",
+      "Pollock, Robert B."
+    ],
+    "address": "2875 Welsh Rd, Philadelphia, PA 19152",
+    "neighborhood": "Pennypack",
+    "grades": "K-8",
+    "dismissal": "2:09 pm",
+    "dismissalNote": "the school’s bell schedule gives the day as 7:30 am to 2:09 pm; half days end at 11:09 am",
+    "phone": "215-400-3210",
+    "website": "https://pollock.philasd.org/",
+    "lastReviewed": "2026-12-23",
+    "added": "2026-12-23",
+    "notes": [
+      "Young Achievers Learning Center lists Pollock among the schools where it runs before and after care. It has a listing here; call it to confirm the times and price for Pollock.",
+      "The school’s 2026/2027 family handbook says students are offered after-school activities by grade, with limited space, first come, first served. The list isn’t on the school’s site, so ask the office.",
+      "School ends at 2:09 pm, and at 11:09 am on half days. Ask a program whether it starts then.",
+      "If you know a program that serves Pollock and isn’t here, send it in and it goes on this page."
+    ],
+    "alsoListed": {
+      "title": "Also named for Pollock",
+      "intro": "This one is named for Pollock, but we couldn’t confirm it on the program’s own page this time.",
+      "items": [
+        "Zhang Sah School-Based Programs: Zhang Sah’s after-school page has listed “Robert Pollock” among its school-based martial arts programs. zhangsah.org"
+      ]
+    }
   }
 ]
