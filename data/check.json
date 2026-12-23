@@ -9252,9 +9252,9 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 78,
-      "showingNextSummer": 41,
-      "needingABrowser": 42,
+      "camps": 80,
+      "showingNextSummer": 43,
+      "needingABrowser": 44,
       "needingAPerson": 2,
       "notReadYet": 28
     },
@@ -9311,17 +9311,6 @@
         "how": "browser",
         "look": "The page lists each summer week by its theme and dates. Price, hours and ages for summer are on the page each week links to.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
-      },
-      {
-        "camp": "college-settlement-day-camp",
-        "name": "Day Camp at the Summer Camps at College Settlement",
-        "season": 2026,
-        "checked": "2026-12-15",
-        "url": "https://collegesettlement.org/day-camp",
-        "how": "browser",
-        "look": "Session dates, ages, the daily schedule and the Philadelphia bus stops are in the Day Camp page text. Prices are a PDF on /pricing-and-discounts.",
-        "notes": "Read in a headless browser on 2026-12-10; plain curl failed with TLS errors through the proxy that day. A donation pop-up covers the page buttons, so read the text or the links in the HTML.",
-        "signup": "Summer 2026 registration is closed; the page doesn’t say yet when next summer’s opens."
       },
       {
         "camp": "dandelion-summer-camp",
@@ -9594,6 +9583,17 @@
         "url": "https://phillycircus.com/camp/",
         "how": "browser",
         "look": "Price, hours, age groups and care fees are in the camp page text. The week dates sit behind the enrollment link."
+      },
+      {
+        "camp": "college-settlement-day-camp",
+        "name": "Day Camp at the Summer Camps at College Settlement",
+        "season": 2026,
+        "checked": "2026-12-23",
+        "url": "https://collegesettlement.org/day-camp",
+        "how": "browser",
+        "look": "Session dates, ages, the daily schedule and the Philadelphia bus stops are in the Day Camp page text. Prices are a PDF on /pricing-and-discounts.",
+        "notes": "The next summer’s registration day sits above the last summer’s session dates. The site sometimes answers with an error on the first try, so try again. A donation pop-up covers the page buttons, so read the text or the links in the HTML.",
+        "signup": "Summer 2027 registration opens February 1, 2027."
       },
       {
         "camp": "la-salle-steam-summer-camp",
@@ -10075,6 +10075,17 @@
         "notes": "Read with a plain fetch on 2026-12-23. The page gives no day when enrollment opens. The school’s tuition assistance page is about the school year, so it isn’t listed as aid for camp."
       },
       {
+        "camp": "northeast-family-ymca-day-camp",
+        "name": "Northeast Family YMCA summer camp",
+        "season": 2027,
+        "checked": "2026-12-23",
+        "url": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+        "how": "browser",
+        "look": "Registration dates, addresses, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+        "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text.",
+        "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members."
+      },
+      {
         "camp": "play-on-philly-summer",
         "name": "Play On Philly Summer Program",
         "season": 2027,
@@ -10084,6 +10095,17 @@
         "look": "Dates, times, location, eligibility, tuition and financial aid are in the page text; “Program Sessions”, “Meals” and the rest open on a click under “Important Information For Summer”.",
         "notes": "A plain fetch got HTTP 403 on 2026-12-11; a headless browser read it. The “Location” section was empty, so the street address isn’t posted. Details are also in a summer handbook PDF.",
         "signup": "The page says applications will open starting in mid-January and to come back then. It also links an application form."
+      },
+      {
+        "camp": "willow-grove-ymca-day-camp",
+        "name": "Willow Grove YMCA summer camp",
+        "season": 2027,
+        "checked": "2026-12-23",
+        "url": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+        "how": "browser",
+        "look": "Registration dates, addresses, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+        "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text.",
+        "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members."
       }
     ],
     "todo": [

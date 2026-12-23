@@ -3277,6 +3277,14 @@
     {
       "id": "bala-house-montessori-summer-camp",
       "name": "Bala House Montessori summer camp"
+    },
+    {
+      "id": "northeast-family-ymca-day-camp",
+      "name": "Northeast Family YMCA summer camp"
+    },
+    {
+      "id": "willow-grove-ymca-day-camp",
+      "name": "Willow Grove YMCA summer camp"
     }
   ],
   "added": {
@@ -13508,6 +13516,61 @@
       "text": "Summer 2027 day camp sign-ups open for family memberships."
     },
     {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-01-06",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Northeast Family YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-03",
+      "when": "Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
+    },
+    {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-01-06-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Northeast Family YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-06",
+      "when": "Today, Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
+    },
+    {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-01-06-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Northeast Family YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-05",
+      "expires": "2027-01-05",
+      "when": "Tomorrow, Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
+    },
+    {
       "id": "campreg-philly-art-center-2027-01-06",
       "schools": [],
       "programs": [],
@@ -13561,6 +13624,61 @@
       "expires": "2027-01-05",
       "when": "Tomorrow, Wednesday, January 6 · Opens",
       "text": "Summer 2027 registration opens at 10 am."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-01-06",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Willow Grove YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-03",
+      "when": "Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-01-06-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Willow Grove YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-06",
+      "when": "Today, Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-01-06-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Willow Grove YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-05",
+      "expires": "2027-01-05",
+      "when": "Tomorrow, Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
     },
     {
       "id": "campreg-ymca-day-camps-2027-01-06",
@@ -14111,6 +14229,61 @@
       "text": "Summer 2027 day camp sign-ups open for members."
     },
     {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-01-13",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Northeast Family YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-10",
+      "when": "Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
+    },
+    {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-01-13-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Northeast Family YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-13",
+      "when": "Today, Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
+    },
+    {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-01-13-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Northeast Family YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-12",
+      "expires": "2027-01-12",
+      "when": "Tomorrow, Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
+    },
+    {
       "id": "campreg-tyler-arboretum-summer-camp-2027-01-13",
       "schools": [],
       "programs": [],
@@ -14164,6 +14337,61 @@
       "expires": "2027-01-12",
       "when": "Tomorrow, Wednesday, January 13 · Opens",
       "text": "Registration opens to everyone at 10 am."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-01-13",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Willow Grove YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-10",
+      "when": "Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-01-13-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Willow Grove YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-13",
+      "when": "Today, Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-01-13-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Willow Grove YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-12",
+      "expires": "2027-01-12",
+      "when": "Tomorrow, Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
     },
     {
       "id": "campreg-ymca-day-camps-2027-01-13",
@@ -15208,6 +15436,116 @@
       "text": "Summer 2027 day camp sign-ups open for non-members."
     },
     {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-01-20",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Northeast Family YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-17",
+      "when": "Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-01-20-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Northeast Family YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-20",
+      "when": "Today, Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-01-20-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Northeast Family YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-19",
+      "expires": "2027-01-19",
+      "when": "Tomorrow, Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-01-20",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Willow Grove YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-17",
+      "when": "Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-01-20-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Willow Grove YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-20",
+      "when": "Today, Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-01-20-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Willow Grove YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-19",
+      "expires": "2027-01-19",
+      "when": "Tomorrow, Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
       "id": "campreg-ymca-day-camps-2027-01-20",
       "schools": [],
       "programs": [],
@@ -16011,6 +16349,42 @@
       "sendOn": "2027-02-01",
       "when": "Today, Monday, February 1 · Opens",
       "text": "Registration for summer 2027 opens at 9 am."
+    },
+    {
+      "id": "campreg-college-settlement-day-camp-2027-02-01",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "college-settlement-day-camp"
+      ],
+      "title": "Day Camp at the Summer Camps at College Settlement",
+      "url": "https://phillyafterschool.org/summer-camps/college-settlement-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Day Camp at the Summer Camps at College Settlement",
+      "kind": "register",
+      "date": "2027-02-01",
+      "sendOn": "2027-01-31",
+      "when": "Monday, February 1 · Opens",
+      "text": "Summer 2027 day camp registration opens."
+    },
+    {
+      "id": "campreg-college-settlement-day-camp-2027-02-01-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "college-settlement-day-camp"
+      ],
+      "title": "Day Camp at the Summer Camps at College Settlement",
+      "url": "https://phillyafterschool.org/summer-camps/college-settlement-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Day Camp at the Summer Camps at College Settlement",
+      "kind": "today",
+      "date": "2027-02-01",
+      "sendOn": "2027-02-01",
+      "when": "Today, Monday, February 1 · Opens",
+      "text": "Summer 2027 day camp registration opens."
     },
     {
       "id": "campreg-esf-camps-2027-02-01",
@@ -19091,6 +19465,61 @@
       "text": "Last day for $10 off each week of camp."
     },
     {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-03-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Northeast Family YMCA summer camp",
+      "kind": "register",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-28",
+      "when": "Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
+    },
+    {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-03-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Northeast Family YMCA summer camp",
+      "kind": "today",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-31",
+      "when": "Today, Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
+    },
+    {
+      "id": "campreg-northeast-family-ymca-day-camp-2027-03-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "northeast-family-ymca-day-camp"
+      ],
+      "title": "Northeast Family YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/northeast-family-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Northeast Family YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-30",
+      "expires": "2027-03-30",
+      "when": "Tomorrow, Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
+    },
+    {
       "id": "campreg-playarts-summer-camp-2027-03-31",
       "schools": [],
       "programs": [],
@@ -19199,6 +19628,61 @@
       "expires": "2027-03-30",
       "when": "Tomorrow, Wednesday, March 31 · Price goes up",
       "text": "Last day for the second early-bird price ($475 a week; $495 for Wonder Studios)."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-03-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Willow Grove YMCA summer camp",
+      "kind": "register",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-28",
+      "when": "Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-03-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Willow Grove YMCA summer camp",
+      "kind": "today",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-31",
+      "when": "Today, Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
+    },
+    {
+      "id": "campreg-willow-grove-ymca-day-camp-2027-03-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "willow-grove-ymca-day-camp"
+      ],
+      "title": "Willow Grove YMCA summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/willow-grove-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Willow Grove YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-30",
+      "expires": "2027-03-30",
+      "when": "Tomorrow, Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
     },
     {
       "id": "off-byers-2027-04-09",
