@@ -496,6 +496,10 @@
     {
       "id": "wissahickon-charter-fernhill",
       "name": "Wissahickon Charter (Fernhill)"
+    },
+    {
+      "id": "pollock",
+      "name": "Pollock"
     }
   ],
   "programs": [
@@ -2970,6 +2974,20 @@
       "parts": [
         "after"
       ]
+    },
+    {
+      "id": "yalc-pollock",
+      "name": "Young Achievers Learning Center at Pollock",
+      "parts": [
+        "after"
+      ]
+    },
+    {
+      "id": "pollock-clubs",
+      "name": "School after-school activities at Pollock",
+      "parts": [
+        "after"
+      ]
     }
   ],
   "camps": [
@@ -3350,6 +3368,23 @@
       "text": "Summer 2027 is posted: 9 weeks from June 7, $465 a week.",
       "url": "https://staging.phillyafterschool.org/programs/flipout-productions/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp"
+    },
+    {
+      "id": "added-pollock",
+      "kind": "added",
+      "date": "2026-12-23",
+      "sendOn": "2026-12-23",
+      "expires": "2026-12-25",
+      "schools": [],
+      "programs": [],
+      "waiting": [
+        "robert-b-pollock-school"
+      ],
+      "when": "New",
+      "title": "Pollock now has a page",
+      "text": "You asked to be told. 2 programs are listed for Pollock so far: the ones at the school, the ones that pick up from it and the ones close by.",
+      "url": "https://staging.phillyafterschool.org/pollock/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the page"
     },
     {
       "id": "camp-ace-locke-2026-12-23",
@@ -7113,6 +7148,38 @@
       "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
       "url": "https://staging.phillyafterschool.org/penrose/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Penrose’s week"
+    },
+    {
+      "id": "week-pollock-2026-12-21",
+      "kind": "week",
+      "date": "2026-12-25",
+      "sendOn": "2026-12-20",
+      "expires": "2026-12-23",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "pollock"
+      ],
+      "when": "Week of December 21",
+      "title": "This week at Pollock",
+      "text": "Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Wednesday: no school, Winter recess; Thursday: no school, Winter recess",
+      "url": "https://staging.phillyafterschool.org/pollock/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Pollock’s week"
     },
     {
       "id": "week-potter-thomas-2026-12-21",
@@ -12191,6 +12258,46 @@
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
       "url": "https://staging.phillyafterschool.org/penrose/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Penrose’s week"
+    },
+    {
+      "id": "week-pollock-2026-12-28",
+      "kind": "week",
+      "date": "2027-01-01",
+      "sendOn": "2026-12-27",
+      "expires": "2026-12-30",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "pollock"
+      ],
+      "when": "Week of December 28",
+      "title": "This week at Pollock",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
+      "lines": [
+        {
+          "when": "Monday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Tuesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Wednesday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Thursday",
+          "what": "No school: Winter recess"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Winter recess"
+        }
+      ],
+      "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
+      "url": "https://staging.phillyafterschool.org/pollock/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Pollock’s week"
     },
     {
       "id": "week-potter-thomas-2026-12-28",
