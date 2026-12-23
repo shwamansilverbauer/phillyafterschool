@@ -12,5 +12,5 @@
   "listingPage": true,
   "listingFrame": true,
   "eventsImport": true,
-  "premiumCta": false
+  "premiumCta": true
 }
