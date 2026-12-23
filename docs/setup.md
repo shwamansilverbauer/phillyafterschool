@@ -168,7 +168,7 @@ below).
 | Families asking, `/edit/requests/` | `listings` | |
 | Claims, `/edit/claims/` | `listings`, to read | Every button ("Events: up to 10" among them), the "Who" column and the grant form: `decide` |
 | Premium listings, `/edit/premium/` | `listings`, to read | Turn premium off, the tile buttons and the "Who runs it" column: `decide`. Not built while premium is `off` |
-| Updates to approve, `/edit/updates/` | `listings`, to read | Every button, who sent each thing and the photos: `decide`; Push it live, and Publish on an event: `publish` |
+| Updates to approve, `/edit/updates/` | `listings`, to read | Every button, who sent each thing, what a manager wrote and the photos: `decide`; Push it live, and Publish on an event: `publish` |
 | The queue, `/edit/queue/` | `decide` | |
 | Needs you, `/edit/needs/` | `decide`, `publish` or `mail` | Claims, photos, words, events, premium and queue items, and declining a review: `decide`. Approve, Decline, Undo and publishing a review or an event: `publish`. Mail: `mail` (anyone else sees a count). The autopilot's mode and "Code merges by itself": `switches`. Code waiting for you, with Approve and Decline: `publish-code` (owners) |
 | What the autopilot merged, `/edit/autopilot/` | `decide` or `publish` | Undo on a run's merge: `publish`. Undo on a code merge: `publish-code` (owners) |

@@ -5227,7 +5227,7 @@ ${UPD ? `
 
 ${EVENTS ? `  <h2 id="events">Events waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($eventsNew); ?>)</h2>
   <?php if (!$eventsNew) { ?><p class="hint">None waiting. An event a manager posts is checked by the site, then read by the queue run. With the autopilot on, one that passes publishes by itself, and what either of them holds waits here and on Needs you.</p><?php } ?>
-  <?php foreach ($eventsNew as $x) echo ev_waiting_html($x, array('name' => $name($x['listing']), 'href' => $listingHref($x['listing']), 'why' => ev_why($x, CONTENT_RULES, $AP_MODE), 'decide' => $decide, 'publish' => $push, 'ready' => $ready, 'csrf' => $csrf, 'action' => './', 'day' => $day($x['changed']))); ?>
+  <?php foreach ($eventsNew as $x) echo ev_waiting_html($x, array('name' => $name($x['listing']), 'href' => $listingHref($x['listing']), 'why' => ev_why($x, CONTENT_RULES, $AP_MODE), 'decide' => $decide, 'publish' => $push, 'ready' => $ready, 'csrf' => $csrf, 'action' => './', 'day' => $day($x['changed']), 'built' => isset($eventsBuilt[$x['id']]) ? $eventsBuilt[$x['id']] : null)); ?>
 
 ` : ''}  <h2>Photos waiting<?php echo $decide ? ' for you' : ''; ?> (<?php echo count($photosNew); ?>)</h2>
   <?php if (!$photosNew) { ?><p class="hint">None waiting. A photo shows on a listing only once it’s published: here, or by the autopilot when it’s on and a run has passed it.</p><?php } ?>
@@ -5690,6 +5690,8 @@ if ($have) {
   try { foreach ($db->query("SELECT id, state, outcome, reason FROM queue_items WHERE substr(id, 1, 1) = 'e'") as $r) $qitems[$r['id']] = $r; } catch (Exception $e) { /* no queue yet */ }
 ${UPD && EVENTS ? `  // The events managers sent that nobody has passed yet (step B1), oldest first, each with why it waits.
   $eventsNew = ev_waiting($db, true);
+  // For someone without Decide: the title and kind the site has for each event on it, as on Listings (editListingsPhp).
+  $eventsBuilt = json_decode('${JSON.stringify(Object.fromEntries(shownEvents.map(x => [x.id, { t: x.title, k: x.kind }]))).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}', true);
   try { $mq = $db->query("SELECT v FROM meta WHERE k = 'ap_mode'"); $AP_MODE = (string) $mq->fetchColumn(); } catch (Exception $e) { $AP_MODE = ''; }
 ` : ''}  // Updates settled in the last 90 days, newest first, so what a manager asked for stays on this page once it's done.
   try {

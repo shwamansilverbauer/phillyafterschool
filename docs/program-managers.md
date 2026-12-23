@@ -879,7 +879,8 @@ words aren't read from the database at all.
 taken back, on its way, or over, when its page has come down) shows only its kind, its day and where it stands; one that
 is on the site shows the title and kind families see there, from the build, even while new words for it wait. A title
 declined for naming a child or a person (`child-named`) shows to nobody, an owner included: that event is its kind, day
-and state. While one like that still waits, someone with `decide` reads it, because they decide on it.
+and state. While one like that still waits, someone with `decide` reads it, because they decide on it. Updates to approve
+shows someone without `decide` a waiting event the same way.
 
 **Things are still decided where they were:** Claims, Updates to approve and Premium listings. Every listing name on those
 three opens its page here, and its page links to each of them.
