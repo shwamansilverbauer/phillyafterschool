@@ -4623,6 +4623,7 @@ function events_mine(array $u): array {
   $today = events_today(); $until = (new DateTime($today . ' +' . EVENT_LIST_DAYS . ' days'))->format('Y-m-d');
   $adds = array(); foreach (q('SELECT event, live, how, was FROM event_adds WHERE home = ?', array(home_id($u))) as $r) $adds[(string) $r['event']] = $r;
   $follows = array(); foreach (q("SELECT k FROM follows WHERE user_id = ? AND live = 1 AND k LIKE 'e:%'", array($u['id'])) as $r) $follows[] = (string) $r['k'];
+  if (!$adds && !$follows) return array();
   $muted = $follows ? muted_keys((int) $u['id']) : array(); $out = array();
   $utc = function (string $d, string $hm, int $plus = 0): string { $t = strtotime($d . ' ' . $hm . ' America/New_York'); return $t ? gmdate('Ymd\THis\Z', $t + $plus) : ''; };
   foreach (events_now() as $id => $f) {
@@ -4666,10 +4667,10 @@ function push_why(array $follows, array $mutedKeys, array $a): array {
 // gone by from 7:50. An account with no device gets these by email, and the emails differ in two ways: the news of a
 // date already up has gone out (only its reminders are ahead), and a follow for some parts of a program is kept to them.
 function events_ahead(array $u): array {
-  $feed = events_feed(); $out = array();
-  $follows = array(); $only = array();
+  $out = array(); $follows = array(); $only = array();
   foreach (q('SELECT k, kinds FROM follows WHERE user_id = ? AND live = 1', array($u['id'])) as $r) { $follows[] = (string) $r['k']; if ((string) $r['kinds'] !== '') $only[(string) $r['k']] = explode(',', (string) $r['kinds']); }
-  if (!$feed || !$follows) return $out;
+  $feed = $follows ? events_feed() : null;   // the feed is a big file: read only for an account that follows something
+  if (!$feed) return $out;
   $today = events_today(); $clock = (new DateTime('now', new DateTimeZone('America/New_York')))->format('H:i');
   $from = isset($GLOBALS['PAS_EVDAY']) || $clock < PUSH_WINDOW[0] ? $today : (new DateTime($today . ' +1 day'))->format('Y-m-d');
   $to = (new DateTime($from . ' +' . (EVENT_AHEAD_DAYS - 1) . ' days'))->format('Y-m-d');
