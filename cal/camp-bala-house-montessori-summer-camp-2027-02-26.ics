@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-bala-house-montessori-summer-camp-2027-02-26@philly
+ afterschool.org
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Bala House Montessori summer camp: Last day for 10% 
+ off when you enroll in more than one session
+DESCRIPTION:https://balahouse.org/programs/summer-camp/?utm_
+ source=staging.phillyafterschool.org&utm_medium=referral&utm
+ _campaign=directory&utm_content=calendar\n\nFrom Philly Afte
+ r School: https://staging.phillyafterschool.org/
+URL:https://balahouse.org/programs/summer-camp/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bala House Montessori summer camp: Last day for 
+ 10% off when you enroll in more than one session
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
