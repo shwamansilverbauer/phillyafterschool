@@ -1,0 +1,341 @@
+{
+  "run": "camps-2026-12-21-held",
+  "items": [
+    {
+      "item": "camp:mpfs-summer-friends",
+      "kind": "new-listing",
+      "listing": "c:mpfs-summer-friends",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Summer Friends at Media-Providence Friends School",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Summer Friends at MPFS",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp on Media-Providence Friends School’s campus in downtown Media, with a new theme each week, instructional and recreational swimming twice a week at Knowlton Swim Club for campers 5 and up, and yoga on Monday mornings.",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Every week is a new adventure rooted in our school's values and held on our beautiful campus in downtown Media.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp on Media-Providence Friends School’s campus in downtown Media, with a new theme each week, instructional and recreational swimming twice a week at Knowlton Swim Club for campers 5 and up, and yoga on Monday mornings.",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Swimming: Twice weekly, on Wednesdays & Fridays, campers ages 5+ participate in instructional and recreational swimming at Knowlton Swim Club with certified water safety instructors.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp on Media-Providence Friends School’s campus in downtown Media, with a new theme each week, instructional and recreational swimming twice a week at Knowlton Swim Club for campers 5 and up, and yoga on Monday mornings.",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Mindful Movement Mondays: Every Monday morning, all camp groups participate in Yoga",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp"
+          ],
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Every week is a new adventure rooted in our school's values and held on our beautiful campus in downtown Media.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 3 to 10; children must be fully potty trained",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Ages: 3 – 10 years old. Requirement: All children must be fully potty trained to attend camp.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 3,
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Ages: 3 – 10 years old. Requirement: All children must be fully potty trained to attend camp.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 10,
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Ages: 3 – 10 years old. Requirement: All children must be fully potty trained to attend camp.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Join us for 10 weeks of exploration, creativity, and community! Summer Friends 2026 runs June 14 - August 20",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Week 1: June 14 – June 17* (No camp Friday, June 18, in observance of Juneteenth)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, ten weeks; no camp Friday, June 18 (Juneteenth) or Friday, July 2 (Independence Day)",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Join us for 10 weeks of exploration, creativity, and community! Summer Friends 2026 runs June 14 - August 20",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, ten weeks; no camp Friday, June 18 (Juneteenth) or Friday, July 2 (Independence Day)",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Week 1: June 14 – June 17* (No camp Friday, June 18, in observance of Juneteenth)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, ten weeks; no camp Friday, June 18 (Juneteenth) or Friday, July 2 (Independence Day)",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Week 3: June 28 – July 1* (No camp Friday, July 2, in observance of Independence Day)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, ten weeks; no camp Friday, June 18 (Juneteenth) or Friday, July 2 (Independence Day)",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Week 10: August 16 – August 20",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8:30 am to 4 pm, full days only",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Camp Hours Morning Drop-off begins: 8 AM Camp Day: 8:30 AM - 4:00 PM (Full days only)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Morning drop-off begins at 8 am.",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Camp Hours Morning Drop-off begins: 8 AM Camp Day: 8:30 AM - 4:00 PM (Full days only)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$450 a week; 10% off for all 10 weeks, and 20% off weeks 1 and 3, the four-day weeks",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Pricing: One week registration is available for the cost of $450 per week.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$450 a week; 10% off for all 10 weeks, and 20% off weeks 1 and 3, the four-day weeks",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Full Summer Savings: Receive a 10% discount when you register for all 10 weeks!",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$450 a week; 10% off for all 10 weeks, and 20% off weeks 1 and 3, the four-day weeks",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "*Families who register for Week 1 & Week 3 will receive a 20% discount.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$450 a week; 10% off for all 10 weeks, and 20% off weeks 1 and 3, the four-day weeks",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Week 1: June 14 – June 17* (No camp Friday, June 18, in observance of Juneteenth)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$450 a week; 10% off for all 10 weeks, and 20% off weeks 1 and 3, the four-day weeks",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Week 3: June 28 – July 1* (No camp Friday, July 2, in observance of Independence Day)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 450,
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Pricing: One week registration is available for the cost of $450 per week.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Pricing: One week registration is available for the cost of $450 per week.",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "125 W Third St, Media, PA 19063",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "If you have any questions about Summer Friends, please contact our front office at 610-565-1960 or via email at camp@mpfs.org. 125 West Third Street, Media, Pa 19063",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Media, PA",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "If you have any questions about Summer Friends, please contact our front office at 610-565-1960 or via email at camp@mpfs.org. 125 West Third Street, Media, Pa 19063",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-565-1960",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "If you have any questions about Summer Friends, please contact our front office at 610-565-1960 or via email at camp@mpfs.org. 125 West Third Street, Media, Pa 19063",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Summer Friends at MPFS",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration opens to MPFS families January 11 and to the public January 15.",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "REGISTRATION OPENS TO MPFS FAMILIES JANUARY 11 PUBLIC REGISTRATION OPENS JANUARY 15",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-11]",
+          "old": null,
+          "new": {
+            "date": "2027-01-11",
+            "label": "Registration opens to MPFS families",
+            "kind": "open"
+          },
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "REGISTRATION OPENS TO MPFS FAMILIES JANUARY 11",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-15]",
+          "old": null,
+          "new": {
+            "date": "2027-01-15",
+            "label": "Public registration opens",
+            "kind": "open"
+          },
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "PUBLIC REGISTRATION OPENS JANUARY 15",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231386177",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page heads the camp “Summer Friends 2026”, but its days of the week (Monday, June 14; no camp Friday, June 18, for Juneteenth) fall in 2027, so the weeks and registration days are read as summer 2027’s.",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Join us for 10 weeks of exploration, creativity, and community! Summer Friends 2026 runs June 14 - August 20",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page heads the camp “Summer Friends 2026”, but its days of the week (Monday, June 14; no camp Friday, June 18, for Juneteenth) fall in 2027, so the weeks and registration days are read as summer 2027’s.",
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Week 1: June 14 – June 17* (No camp Friday, June 18, in observance of Juneteenth)",
+          "read": "2026-12-21",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.mpfs.org/school-life/summer-friends-camp]",
+          "old": null,
+          "new": {
+            "label": "Summer Friends at MPFS",
+            "url": "https://www.mpfs.org/school-life/summer-friends-camp"
+          },
+          "source": "https://www.mpfs.org/school-life/summer-friends-camp",
+          "quote": "Summer Friends at MPFS",
+          "read": "2026-12-21",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}

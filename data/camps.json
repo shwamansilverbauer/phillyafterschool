@@ -3581,6 +3581,59 @@
     "look": "Registration dates, addresses, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
     "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text."
    }
+  },
+  {
+   "id": "mpfs-summer-friends",
+   "name": "Summer Friends at Media-Providence Friends School",
+   "what": "A day camp on Media-Providence Friends School’s campus in downtown Media, with a new theme each week, instructional and recreational swimming twice a week at Knowlton Swim Club for campers 5 and up, and yoga on Monday mornings.",
+   "types": [
+    "daycamp"
+   ],
+   "ages": "Ages 3 to 10; children must be fully potty trained",
+   "ageMin": 3,
+   "ageMax": 10,
+   "season": 2027,
+   "weeks": "June 14 to August 20, 2027, ten weeks; no camp Friday, June 18 (Juneteenth) or Friday, July 2 (Independence Day)",
+   "hours": "8:30 am to 4 pm, full days only",
+   "extended": "Morning drop-off begins at 8 am.",
+   "cost": "$450 a week; 10% off for all 10 weeks, and 20% off weeks 1 and 3, the four-day weeks",
+   "weekly": 450,
+   "price": "paid",
+   "address": "125 W Third St, Media, PA 19063",
+   "town": "Media, PA",
+   "phone": "610-565-1960",
+   "website": "https://www.mpfs.org/school-life/summer-friends-camp",
+   "signup": "Registration opens to MPFS families January 11 and to the public January 15.",
+   "dates": [
+    {
+     "date": "2027-01-11",
+     "label": "Registration opens to MPFS families",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-15",
+     "label": "Public registration opens",
+     "kind": "open"
+    }
+   ],
+   "note": "The page heads the camp “Summer Friends 2026”, but its days of the week (Monday, June 14; no camp Friday, June 18, for Juneteenth) fall in 2027, so the weeks and registration days are read as summer 2027’s.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "231386177"
+   },
+   "sources": [
+    {
+     "label": "Summer Friends at MPFS",
+     "url": "https://www.mpfs.org/school-life/summer-friends-camp"
+    }
+   ],
+   "checked": "2026-12-21",
+   "check": {
+    "url": "https://www.mpfs.org/school-life/summer-friends-camp",
+    "how": "browser",
+    "look": "“Quick Facts for Families” has ages and the weekly price; “Camp Hours” and “Schedule & Fees” list the hours and each week’s dates. Registration days are in capitals under the intro.",
+    "notes": "Read in a headless browser on 2026-12-21; a plain fetch was not tried. The heading says 2026 while the weekdays fit 2027: check which year the page names next time."
+   }
   }
  ],
  "todo": [
