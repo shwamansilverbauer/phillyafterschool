@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "site": "https://staging.phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3327,21 +3327,6 @@
       "text": "Summer 2027 is posted: 9 weeks from June 7, $465 a week.",
       "url": "https://staging.phillyafterschool.org/programs/flipout-productions/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp"
-    },
-    {
-      "id": "off-byers-2026-12-22",
-      "kind": "dayoff",
-      "date": "2026-12-22",
-      "sendOn": "2026-12-06",
-      "schools": [
-        "byers"
-      ],
-      "programs": [],
-      "when": "Tuesday, December 22 to Friday, January 1",
-      "title": "No school at Russell Byers: Winter break",
-      "text": "From Russell Byers’s own calendar. 14 listed programs have posted a camp: Arden Drama School, Butcher’s Sew Shop Junior, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Kids on 12th, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://staging.phillyafterschool.org/byers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Russell Byers’s week"
     },
     {
       "id": "camp-ace-locke-2026-12-23",
