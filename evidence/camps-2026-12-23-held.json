@@ -1,0 +1,892 @@
+{
+  "run": "camps-2026-12-23-held",
+  "items": [
+    {
+      "item": "camp:college-settlement-day-camp",
+      "kind": "update",
+      "listing": "c:college-settlement-day-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "check.notes",
+          "old": "Read in a headless browser on 2026-12-10; plain curl failed with TLS errors through the proxy that day. A donation pop-up covers the page buttons, so read the text or the links in the HTML.",
+          "new": "The next summer’s registration day sits above the last summer’s session dates. The site sometimes answers with an error on the first try, so try again. A donation pop-up covers the page buttons, so read the text or the links in the HTML.",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "SUMMER 2027 REGISTRATION OPENS FEBRUARY 1ST",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "Summer 2026 registration is closed; the page doesn’t say yet when next summer’s opens.",
+          "new": "Summer 2027 registration opens February 1, 2027.",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "SUMMER 2027 REGISTRATION OPENS FEBRUARY 1ST",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-02-01]",
+          "old": null,
+          "new": {
+            "date": "2027-02-01",
+            "label": "Summer 2027 day camp registration opens",
+            "kind": "open"
+          },
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "SUMMER 2027 REGISTRATION OPENS FEBRUARY 1ST",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "Prices are in a PDF on the camp’s Pricing & Discounts page. The bus goes only to the stops listed, and the stops a camper can use depend on the session.",
+          "new": "The sessions shown are summer 2026’s; the 2027 ones aren’t posted yet. Prices are in a PDF on the camp’s Pricing & Discounts page. The bus goes only to the stops listed, and the stops a camper can use depend on the session.",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "2026 Day Camp Session Dates Day Camp operates Monday – Friday only. Session 1: Monday, June 22 - Friday, July 3",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "Prices are in a PDF on the camp’s Pricing & Discounts page. The bus goes only to the stops listed, and the stops a camper can use depend on the session.",
+          "new": "The sessions shown are summer 2026’s; the 2027 ones aren’t posted yet. Prices are in a PDF on the camp’s Pricing & Discounts page. The bus goes only to the stops listed, and the stops a camper can use depend on the session.",
+          "source": "https://collegesettlement.org/day-camp",
+          "quote": "SUMMER 2027 REGISTRATION OPENS FEBRUARY 1ST",
+          "read": "2026-12-23",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:northeast-family-ymca-day-camp",
+      "kind": "new-listing",
+      "listing": "c:northeast-family-ymca-day-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Northeast Family YMCA summer camp",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Age-grouped day camp at the Northeast Family Y and at Holy Family University in Northeast Philadelphia, with a sports camp for ages 9 to 12.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "9801 Frankford Avenue, Philadelphia, PA 19114",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Age-grouped day camp at the Northeast Family Y and at Holy Family University in Northeast Philadelphia, with a sports camp for ages 9 to 12.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "NORTHEAST FAMILY YMCA* Small Feet 4-5 $315 $395 Pioneers 6-7 $315 $395 Explorers 8-9 $315 $395 Pathfinders 10-11 $315 $395 Trailblazers 12-14 $315 $395 Sports Combo 9-12 $330 $415",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "movement"
+          ],
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 4–11 at the Y; 6–14 at Holy Family University",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "Northeast Family YMCA location_on 11088 Knights Road, Philadelphia, PA 19154 schedule 7:00am - 6:00pm child_care 4 - 11 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 4–11 at the Y; 6–14 at Holy Family University",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "6 - 14 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 4,
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "Northeast Family YMCA location_on 11088 Knights Road, Philadelphia, PA 19154 schedule 7:00am - 6:00pm child_care 4 - 11 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 14,
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "6 - 14 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "2027 CAMP PLANNER",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, booked by the week; the Holy Family University site runs the week of June 21 and from July 5 to August 6",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "START YOUR ENGINES 06/14 - 06/18 WILD & WACKY 06/21 - 06/25 SUPERHEROES 06/28 - 07/02 HOLIDAY EXTRAVAGANZA 07/05 - 07/09",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, booked by the week; the Holy Family University site runs the week of June 21 and from July 5 to August 6",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "PIRATES & MERMAIDS 08/02 - 08/06 ABRA-CAMP-DABRA! 08/09 - 08/13 TIME TRAVELERS 08/16 - 08/20",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, booked by the week; the Holy Family University site runs the week of June 21 and from July 5 to August 6",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "NORTHEAST FAMILY YMCA* Small Feet 4-5 $315 $395 Pioneers 6-7 $315 $395 Explorers 8-9 $315 $395 Pathfinders 10-11 $315 $395 Trailblazers 12-14 $315 $395 Sports Combo 9-12 $330 $415",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "7 am to 6 pm",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "Northeast Family YMCA location_on 11088 Knights Road, Philadelphia, PA 19154 schedule 7:00am - 6:00pm child_care 4 - 11 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Before and after care are included in the price.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "Before and After Care is included in the price of Day Camp. No additional registration is required.",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$315 a week for members and $395 for non-members; Sports Combo is $330 and $415. $10 off each week when you register before April 1.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "NORTHEAST FAMILY YMCA* Small Feet 4-5 $315 $395 Pioneers 6-7 $315 $395 Explorers 8-9 $315 $395 Pathfinders 10-11 $315 $395 Trailblazers 12-14 $315 $395 Sports Combo 9-12 $330 $415",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$315 a week for members and $395 for non-members; Sports Combo is $330 and $415. $10 off each week when you register before April 1.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "EARLY BIRDS, SAVE $10 PER WEEK OF CAMP WHEN YOU REGISTER BEFORE APRIL 1!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 315,
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "NORTHEAST FAMILY YMCA* Small Feet 4-5 $315 $395 Pioneers 6-7 $315 $395 Explorers 8-9 $315 $395 Pathfinders 10-11 $315 $395 Trailblazers 12-14 $315 $395 Sports Combo 9-12 $330 $415",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "NORTHEAST FAMILY YMCA* Small Feet 4-5 $315 $395 Pioneers 6-7 $315 $395 Explorers 8-9 $315 $395 Pathfinders 10-11 $315 $395 Trailblazers 12-14 $315 $395 Sports Combo 9-12 $330 $415",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "The Y’s Financial Assistance Program is available to members who qualify. The Northeast Family Y accepts subsidy.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "The Y's Financial Assistance Program provides options for families to make camp more affordable.",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "11088 Knights Rd; 9801 Frankford Ave",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "Northeast Family YMCA location_on 11088 Knights Road, Philadelphia, PA 19154 schedule 7:00am - 6:00pm child_care 4 - 11 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "11088 Knights Rd; 9801 Frankford Ave",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "9801 Frankford Avenue, Philadelphia, PA 19114",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [],
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-608-5823",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "(215) 608-5823",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 13, 2027 for Members",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 20, 2027 for Non-members",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "2027 Day Camp Handbook is coming soon!",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Ages 4 and 5 start the week of June 21 and end August 13. The phone number is the Greater Philadelphia YMCA’s main line.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "NORTHEAST FAMILY YMCA* Small Feet 4-5 $315 $395 Pioneers 6-7 $315 $395 Explorers 8-9 $315 $395 Pathfinders 10-11 $315 $395 Trailblazers 12-14 $315 $395 Sports Combo 9-12 $330 $415",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Ages 4 and 5 start the week of June 21 and end August 13. The phone number is the Greater Philadelphia YMCA’s main line.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "(215) 608-5823",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Ages 4 and 5 start the week of June 21 and end August 13. The phone number is the Greater Philadelphia YMCA’s main line.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "START YOUR ENGINES 06/14 - 06/18 WILD & WACKY 06/21 - 06/25 SUPERHEROES 06/28 - 07/02 HOLIDAY EXTRAVAGANZA 07/05 - 07/09",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Ages 4 and 5 start the week of June 21 and end August 13. The phone number is the Greater Philadelphia YMCA’s main line.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "PIRATES & MERMAIDS 08/02 - 08/06 ABRA-CAMP-DABRA! 08/09 - 08/13 TIME TRAVELERS 08/16 - 08/20",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-01-06]",
+          "old": null,
+          "new": {
+            "date": "2027-01-06",
+            "label": "Summer 2027 day camp sign-ups open for family memberships",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-06]",
+          "old": null,
+          "new": {
+            "date": "2027-01-06",
+            "label": "Summer 2027 day camp sign-ups open for family memberships",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "2027 Day Camp Handbook is coming soon!",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-13]",
+          "old": null,
+          "new": {
+            "date": "2027-01-13",
+            "label": "Summer 2027 day camp sign-ups open for members",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 13, 2027 for Members",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-13]",
+          "old": null,
+          "new": {
+            "date": "2027-01-13",
+            "label": "Summer 2027 day camp sign-ups open for members",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "2027 Day Camp Handbook is coming soon!",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-20]",
+          "old": null,
+          "new": {
+            "date": "2027-01-20",
+            "label": "Summer 2027 day camp sign-ups open for non-members",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 20, 2027 for Non-members",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-20]",
+          "old": null,
+          "new": {
+            "date": "2027-01-20",
+            "label": "Summer 2027 day camp sign-ups open for non-members",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "2027 Day Camp Handbook is coming soon!",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-03-31]",
+          "old": null,
+          "new": {
+            "date": "2027-03-31",
+            "label": "Last day for $10 off each week of camp",
+            "kind": "early"
+          },
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "EARLY BIRDS, SAVE $10 PER WEEK OF CAMP WHEN YOU REGISTER BEFORE APRIL 1!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/]",
+          "old": null,
+          "new": {
+            "label": "Northeast Family YMCA summer camp",
+            "url": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf]",
+          "old": null,
+          "new": {
+            "label": "Northeast Family YMCA 2027 camp planner",
+            "url": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:willow-grove-ymca-day-camp",
+      "kind": "new-listing",
+      "listing": "c:willow-grove-ymca-day-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Willow Grove YMCA summer camp",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Age-grouped day camp at the Willow Grove Y in Hatboro and at elementary schools in Glenside and Huntingdon Valley, plus gymnastics, basketball, theater and creative arts camps.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "Willow Grove YMCA location_on 3300 Davisville Road, Hatboro, PA 19040 schedule 7:00am - 6:00pm child_care 4 - 15 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Age-grouped day camp at the Willow Grove Y in Hatboro and at elementary schools in Glenside and Huntingdon Valley, plus gymnastics, basketball, theater and creative arts camps.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "825 Easton Road, Glenside, PA 19038",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Age-grouped day camp at the Willow Grove Y in Hatboro and at elementary schools in Glenside and Huntingdon Valley, plus gymnastics, basketball, theater and creative arts camps.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "1160 Huntingdon Pike, Huntingdon Valley, PA 19006",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "movement",
+            "art",
+            "theater"
+          ],
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 4–15, depending on the camp and site",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "Willow Grove YMCA location_on 3300 Davisville Road, Hatboro, PA 19040 schedule 7:00am - 6:00pm child_care 4 - 15 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 4,
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "Willow Grove YMCA location_on 3300 Davisville Road, Hatboro, PA 19040 schedule 7:00am - 6:00pm child_care 4 - 15 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 15,
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "Willow Grove YMCA location_on 3300 Davisville Road, Hatboro, PA 19040 schedule 7:00am - 6:00pm child_care 4 - 15 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "2027 CAMP PLANNER",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 7 to September 3, 2027, booked by the week; most camps end by August 20, and the two school sites run June 21 to August 13",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "START YOUR ENGINES 06/14 - 06/18 WILD & WACKY 06/21 - 06/25 SUPERHEROES 06/28 - 07/02 HOLIDAY EXTRAVAGANZA 07/05 - 07/09",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 7 to September 3, 2027, booked by the week; most camps end by August 20, and the two school sites run June 21 to August 13",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "PIRATES & MERMAIDS 08/02 - 08/06 ABRA-CAMP-DABRA! 08/09 - 08/13 TIME TRAVELERS 08/16 - 08/20",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 7 to September 3, 2027, booked by the week; most camps end by August 20, and the two school sites run June 21 to August 13",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "THIS PLACE IS A ZOO 06/07 - 06/11",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 7 to September 3, 2027, booked by the week; most camps end by August 20, and the two school sites run June 21 to August 13",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "THIS PLACE IS A ZOO 08/30 - 09/03",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "7 am to 6 pm",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "Willow Grove YMCA location_on 3300 Davisville Road, Hatboro, PA 19040 schedule 7:00am - 6:00pm child_care 4 - 15 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Before and after care are included in the price.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "Before and After Care is included in the price of Day Camp. No additional registration is required.",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$350 a week for members and $400 for non-members; one-week specialty camps are $385 to $455 for members and $485 to $570 for non-members. $10 off each week when you register before April 1.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "WILLOW GROVE YMCA Small Feet 4-5 $350 $400 Pioneers 6-7 $350 $400 Explorers 8-9 $350 $400 Pathfinders 10-11 $350 $400 Trailblazers 12-14 $350 $400 Gymnastics 6-14 $415 $520 Adventure (trip) 8-14 $455 $570",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$350 a week for members and $400 for non-members; one-week specialty camps are $385 to $455 for members and $485 to $570 for non-members. $10 off each week when you register before April 1.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "Creative Arts Camp 6-9 $385 $485",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$350 a week for members and $400 for non-members; one-week specialty camps are $385 to $455 for members and $485 to $570 for non-members. $10 off each week when you register before April 1.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "EARLY BIRDS, SAVE $10 PER WEEK OF CAMP WHEN YOU REGISTER BEFORE APRIL 1!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 350,
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "WILLOW GROVE YMCA Small Feet 4-5 $350 $400 Pioneers 6-7 $350 $400 Explorers 8-9 $350 $400 Pathfinders 10-11 $350 $400 Trailblazers 12-14 $350 $400 Gymnastics 6-14 $415 $520 Adventure (trip) 8-14 $455 $570",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "WILLOW GROVE YMCA Small Feet 4-5 $350 $400 Pioneers 6-7 $350 $400 Explorers 8-9 $350 $400 Pathfinders 10-11 $350 $400 Trailblazers 12-14 $350 $400 Gymnastics 6-14 $415 $520 Adventure (trip) 8-14 $455 $570",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "The Y’s Financial Assistance Program is available to members who qualify. The two school sites accept subsidy.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "The Y's Financial Assistance Program provides options for families to make camp more affordable.",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Hatboro, PA",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "Willow Grove YMCA location_on 3300 Davisville Road, Hatboro, PA 19040 schedule 7:00am - 6:00pm child_care 4 - 15 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "3300 Davisville Rd, Hatboro, PA 19040",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "Willow Grove YMCA location_on 3300 Davisville Road, Hatboro, PA 19040 schedule 7:00am - 6:00pm child_care 4 - 15 years old",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-608-5823",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "(215) 608-5823",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "January 13, 2027 for Members",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "January 20, 2027 for Non-members",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "2027 Day Camp Handbook is coming soon!",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The other sites are Copper Beech Elementary in Glenside and Rydal East Elementary in Huntingdon Valley. Each camp runs only some weeks; the camp planner shows which. The last two weeks have one specialty camp each. The phone number is the Greater Philadelphia YMCA’s main line.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "825 Easton Road, Glenside, PA 19038",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The other sites are Copper Beech Elementary in Glenside and Rydal East Elementary in Huntingdon Valley. Each camp runs only some weeks; the camp planner shows which. The last two weeks have one specialty camp each. The phone number is the Greater Philadelphia YMCA’s main line.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "1160 Huntingdon Pike, Huntingdon Valley, PA 19006",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The other sites are Copper Beech Elementary in Glenside and Rydal East Elementary in Huntingdon Valley. Each camp runs only some weeks; the camp planner shows which. The last two weeks have one specialty camp each. The phone number is the Greater Philadelphia YMCA’s main line.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "(215) 608-5823",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-06]",
+          "old": null,
+          "new": {
+            "date": "2027-01-06",
+            "label": "Summer 2027 day camp sign-ups open for family memberships",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-06]",
+          "old": null,
+          "new": {
+            "date": "2027-01-06",
+            "label": "Summer 2027 day camp sign-ups open for family memberships",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "2027 Day Camp Handbook is coming soon!",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-13]",
+          "old": null,
+          "new": {
+            "date": "2027-01-13",
+            "label": "Summer 2027 day camp sign-ups open for members",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "January 13, 2027 for Members",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-13]",
+          "old": null,
+          "new": {
+            "date": "2027-01-13",
+            "label": "Summer 2027 day camp sign-ups open for members",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "2027 Day Camp Handbook is coming soon!",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-20]",
+          "old": null,
+          "new": {
+            "date": "2027-01-20",
+            "label": "Summer 2027 day camp sign-ups open for non-members",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "January 20, 2027 for Non-members",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-20]",
+          "old": null,
+          "new": {
+            "date": "2027-01-20",
+            "label": "Summer 2027 day camp sign-ups open for non-members",
+            "kind": "open"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "2027 Day Camp Handbook is coming soon!",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-03-31]",
+          "old": null,
+          "new": {
+            "date": "2027-03-31",
+            "label": "Last day for $10 off each week of camp",
+            "kind": "early"
+          },
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "EARLY BIRDS, SAVE $10 PER WEEK OF CAMP WHEN YOU REGISTER BEFORE APRIL 1!",
+          "read": "2026-12-23",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/]",
+          "old": null,
+          "new": {
+            "label": "Willow Grove YMCA summer camp",
+            "url": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf]",
+          "old": null,
+          "new": {
+            "label": "Willow Grove YMCA 2027 camp planner",
+            "url": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf"
+          },
+          "source": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships",
+          "read": "2026-12-23",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
