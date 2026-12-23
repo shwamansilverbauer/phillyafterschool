@@ -28,3 +28,48 @@
 .sent-pick select{max-width:100%;min-height:44px}
 .sent-due ul{margin:6px 0 10px}
 .email-test{margin:12px 0 0}
+
+/* Listings (step A3): the table is the claims pages' list (cl-list in site.css), a row a listing and never scrolling
+   sideways; its filters; one listing's page. The search on the admin home. */
+.lst{--cl-cols:minmax(0,1.7fr) minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) 4.6rem}
+.adm-main .prose > .lst{max-width:none}
+.lst.lst-no-prem{--cl-cols:minmax(0,1.7fr) minmax(0,1.35fr) minmax(0,1fr) minmax(0,1.2fr) 4.6rem}
+.lst .lst-mgr{margin-top:4px}
+.lst .cl-mail{display:block}
+.lst-wait{color:#8A5200}
+.claims-page > .lst-filter{max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 16px;align-items:end}
+.lst-filter label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+.lst-filter select,.lst-filter input[type="search"],.ah-find-form input,.lst-give input[type="email"]{font:inherit;width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.lst-act{margin:0;display:flex;align-items:center;gap:14px;min-height:44px}
+.lst-go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.claims-page > section{display:flex;flex-direction:column;gap:10px;max-width:920px;padding-top:18px;border-top:1px solid var(--line)}
+.claims-page > section > *{margin:0}
+.claims-page > section .panel{padding:14px 18px}
+.claims-page > section .actions{align-items:center}
+.claims-page > section > .actions{align-self:flex-start}
+.claims-page > section button.btn:not(.primary){background:var(--surface);cursor:pointer}
+.lst-nums{max-width:460px}
+.lst-who p{margin:0 0 8px}
+.lst-more > summary{cursor:pointer;font-weight:700}
+.lst-give{margin-top:8px}
+.lst-give label{font-weight:700}
+.lst-give input[type="email"]{flex:1 1 240px;width:auto;min-width:0}
+.lst-has li,.lst-edits li{margin-bottom:10px}
+.lst-has .edit-ask{margin:6px 0 0}
+.lst-has .review-photo{max-width:220px;height:auto;margin-top:6px}
+.ah-find-form{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.ah-find-form input{flex:1 1 220px;width:auto;min-width:0;max-width:460px}
+.ah-find h3{margin:14px 0 4px;font-size:1rem}
+.ah-found{margin:0}
+@media (max-width:1240px){   /* with the side menu beside it, six columns are too narrow before this */
+  .lst .cl-head{display:none}
+  .lst .cl-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px}
+  .lst .cl-name{grid-column:1/-1}
+  .lst .cl-k{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:normal;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .lst .cl-name .cl-k{display:none}
+}
+@media (max-width:760px){
+  .lst .cl-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .claims-page > .lst-filter{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}
+  .lst-filter .lst-q{grid-column:1/-1}
+}
