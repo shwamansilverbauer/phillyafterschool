@@ -67,7 +67,9 @@ who run a listing, see `docs/requests.md`; and since step B1, "Your event is liv
 which since step M3 send the manager "under Events in your listing's tools", right whether their tools are on tabs or
 on the listing's page; and since step C10, with `groupWho` on, "Someone joined a group you're in", to a group's other
 members, and "Everyone in a group can see who's in it", the one notice to the people already in groups, which an owner
-sends from Needs you, see "Who's in a group" in `docs/accounts.md`) are edited the same way. None of the answers carries small print at the bottom. Nothing is emailed when a manager's words, offer, pin,
+sends from Needs you, see "Who's in a group" in `docs/accounts.md`; and since step P9b, with `shareKit` on, the line for a program's families
+in the two emails that say a claim stands, see "A line for a program's families" in `docs/program-managers.md`) are
+edited the same way. None of the answers carries small print at the bottom. Nothing is emailed when a manager's words, offer, pin,
 photo or logo goes up or is turned down: their listing tools show "On your listing", or that the last one wasn't
 published and what it should be.
 

@@ -35,11 +35,11 @@ the account they make, once, as a word and a school. It answers one question: wh
   | `utm_source` | A link shared |
   |---|---|
   | `captain` | by a school's captain (step P9c) |
-  | `school` | on a school's own page or in its newsletter |
-  | `provider` | by a program, to its families |
-  | `flyer` | as a flyer's QR code (the premium flyer's, in `flyer()`, says so already) |
+  | `school` | on a school's own page or in its newsletter (the share kit's newsletter message) |
+  | `provider` | by a program, to its families (the line under Spread the word and in the claim emails) |
+  | `flyer` | as a flyer's QR code (the premium flyer's, in `flyer()`, and the share kit's, `utm_medium=qr`) |
   | `social` | in a social post |
-  | `group` | in a class chat or a parent group |
+  | `group` | in a class chat or a parent group ("Send to your class chat", and the share kit's chat and Facebook messages) |
   | `press` | in a news story |
   | `email` | in an email. The date emails say `klaviyo` (`mailUrl()` in `build.mjs`), which counts as `email` |
   | `paid` | in an ad |
@@ -227,6 +227,11 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   `pas_dayoff_pick` (program_id, day, method), `pas_dayoff` (action, days_planned, children), `pas_summer` (action,
   weeks_covered, children), `pas_todo` (action, and days or weeks: how many camp days or camp weeks were ticked as signed up on the To do page),
   `pas_group_share` (method), `pas_cheer` (what: a milestone celebrated once).
+- **Passing a school's page on** (step P9b, with `shareKit` on). `pas_share` (method: `sheet`, the phone's share sheet;
+  `copy`, copied where there is none; `copy_chat`, `copy_facebook` and `copy_newsletter`; `flyer`, `flyer_sheet` and
+  `picture`, saved; place: `school`, `kit`, `saved` or `planned`, where the button was). Never which school. It reaches
+  Clarity like every `pas_` event. No GA4 tag was made for it: what a share brings in is counted by the link's own tag,
+  in GA4's traffic source and on By school.
 - **Accounts and asking.** `pas_signup` (step, method, role, account, and signup_source on a new account's last step: see "Where a sign-up came from"), `pas_plan_tour` (planner, view: a signed-out
   visitor flipping through a planner's tour), `pas_plan_cta` (place, next; with sign-up dates needing an account the
   place is also `dates-listing`, `dates-week` or `dates-page`, from a lock, or the sign-up calendar's line or a locked row, and next is
@@ -245,7 +250,7 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   Dimensions tab; `program_type`, `method` and `step` are there already.
 - **Reviews.** `pas_review_nudge` (nudge_action, program_id, nudge_place) and `pas_review_submit` (program_id, school,
   stars). `pas_suggest_submit` (suggest_kind, school).
-- **Managers only.** `pas_claim` (step; since Phase 14 also `ask_looking`, `ask_no`, `ask_answer_cleared` and
+- **Managers only.** `pas_claim` (step; with `shareKit` on, `kit_line`, the line for families copied; since Phase 14 also `ask_looking`, `ask_no`, `ask_answer_cleared` and
   `ask_pickup_now`, the answers under "Families asking", and since step B1 `event_start`, `event_sent`, `event_change`,
   `event_changed` and `event_cancel`, never the event's words; with `listingPage` on, step M3, opening a part of the
   listing's page sends the step its tab sent, `tab_over` for Families asking, Who's looking and the space row,

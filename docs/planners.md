@@ -490,6 +490,8 @@ It comes once for each of those on a visit, takes no taps, leaves by itself afte
 and the planner's status line says the same words for a screen reader. For someone whose device asks for less
 motion he stands still at the foot of the screen, shades on, with a Close button. Opening a page, or a plan put back
 from a profile, brings no Eddie. Analytics gets `pas_cheer` with which kind, and nothing else.
+With the share kit on, a card about passing the school's page on may follow once he has gone ("The share kit" in
+`docs/pages.md`).
 
 ## The planners in one place
 

@@ -38,8 +38,8 @@ frame of its own (step M5)", below.
   on: `eventTools()`); Photos and words (a premium listing's photos, logo, words, offer, social links, Instagram posts
   and Kids' Playground pin; the single photo while `photos` is set); Days, hours and price (`fieldsForm()`, step M2's
   forms, "When schools close", "Send an update" and "What you've sent"); Who's looking (the 30 days and the daily bars,
-  and a premium listing's months and schools); Spread the word (the review link and message, the badge, the flyer, the
-  Sponsored tile); and the foot (how premium is billed with "Manage billing",
+  and a premium listing's months and schools); Spread the word (with the share kit on, the line for families first; then
+  the review link and message, the badge, the flyer, the Sponsored tile); and the foot (how premium is billed with "Manage billing",
   "Email me about my listing", "Claim another listing", "How claiming works", "Give up this claim", "Signed in as" and
   Sign out). A camp has no Families asking and no "When schools close", as before. `lpFinish()` in `groups.js` puts the
   parts together; `claimItem()` fills the same boxes for both layouts.
@@ -485,6 +485,21 @@ about it is sent anywhere.
 - **Counting.** `pas_review_nudge` goes to the data layer with `nudge_action` (shown, open, later, never),
   `program_id` and `nudge_place` (week or profile). The profile loads no analytics, so only Build your week is
   counted.
+
+### A line for a program's families
+
+Step P9b, with the switch `shareKit` on. Programs already hold the parents' addresses, so every listing, free or premium,
+gets a sentence ready to paste into its own email or newsletter: "Our sign-up dates and reminders are on our Philly
+After School page:" and the listing's link, tagged `utm_source=provider` with no school, since a program serves several.
+
+- **On `/managers/`**, first under Spread the word: "A line for your families", with "Copy the line". A listing with no
+  sign-up date ahead says so first, because the line promises dates. Copying is counted as the `pas_claim` step
+  `kit_line`.
+- **In the email that says a claim stands**, both of them (`claimWords()` in `build.mjs`, "Approved" and "Given by hand"),
+  edited on `/edit/emails/`. A claim that stands by itself, from the program's own address or its code, sends no such
+  email, so those managers meet the line on the page.
+- **A camp shown on its program's page** gets that page's address and `#summer` (`KIT_AT()`): its old address forwards
+  there and would lose the tag.
 
 ## Premium listings
 

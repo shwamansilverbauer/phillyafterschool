@@ -2223,7 +2223,7 @@ html:not(.js) .pshow-panel + .pshow-panel{border-top:1px solid var(--line)}
 .tabs-bar .tab[aria-selected=true]:hover{background:var(--blue)}
 .tabs-bar .tab[aria-selected=true]{background:var(--blue);color:#FFFFFF}
 .tab-panel{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
-.tab-panel > .claim-space:first-child,.tab-panel > .claim-ask:first-child,.tab-panel > .claim-photo:first-child{border-top:0;padding-top:0;margin-top:0}
+.tab-panel > .claim-space:first-child,.tab-panel > .claim-ask:first-child,.tab-panel > .claim-kit:first-child,.tab-panel > .claim-photo:first-child{border-top:0;padding-top:0;margin-top:0}
 .tab-panel > :first-child{margin-top:0}
 .tab-panel > .claim-edit:first-child > h4:first-child{margin-top:0}
 .claim-premium > .pm-part:first-child{border-top:0;padding-top:0;margin-top:0}
@@ -2441,7 +2441,7 @@ dialog.pas-dialog::backdrop{background:rgba(11,33,64,.45)}
 .kid-form .actions{align-items:center}
 .kid-form > .hint{margin:0}
 /* a claimed listing: the link a program sends its families */
-.claim-ask{border-top:1px solid var(--line);padding-top:12px;margin-top:6px;display:flex;flex-direction:column;gap:8px;align-self:stretch}
+.claim-ask,.claim-kit{border-top:1px solid var(--line);padding-top:12px;margin-top:6px;display:flex;flex-direction:column;gap:8px;align-self:stretch}
 .claim-ask input{font:inherit;font-size:.95rem;width:100%;max-width:560px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 
 /* ----- premium listings: what a program adds to its own page ----- */
@@ -3705,7 +3705,7 @@ details.sw-row[open]>summary.sw-top{padding-bottom:6px}
 .lp-space .claim-space{border-top:0;margin-top:0}
 .lp-body{display:flex;flex-direction:column;gap:10px;min-width:0}
 .lp-in{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
-.lp-in > .claim-space:first-child,.lp-in > .claim-ask:first-child,.lp-in > .claim-photo:first-child,.lp-in > .claim-more:first-child{border-top:0;padding-top:0;margin-top:0}
+.lp-in > .claim-space:first-child,.lp-in > .claim-ask:first-child,.lp-in > .claim-kit:first-child,.lp-in > .claim-photo:first-child,.lp-in > .claim-more:first-child{border-top:0;padding-top:0;margin-top:0}
 .lp-in > :first-child{margin-top:0}
 .lp-in > .claim-premium:not(:first-child){margin-top:14px}
 .lp-fold{align-self:stretch;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
@@ -3782,3 +3782,21 @@ details.sw-row[open]>summary.sw-top{padding-bottom:6px}
   .lp-look{padding:16px}
   .lp-look-btn{font-size:.95rem}
 }
+
+/* ---------- the share kit (step P9b): the block on a school's page, its share page, and the two questions ---------- */
+.kit-hero{align-self:flex-start}
+.kit-ask .btn:not(.primary),.kit-card .btn,.kit-after .btn,[data-kit-page] .btn:not(.primary),.claim-kit .btn{background:var(--surface)}
+.kit-ask{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.kit-ask b{color:var(--ink)}
+.kit-ask .hint:empty,.kit-card .hint:empty,.kit-hero-say:empty,.kit-after .hint:empty,.kit-plan .homecard-p:empty{display:none}
+.kit-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;align-items:start}
+.kit-card{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kit-msg{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:1rem}
+.kit-url{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.kit-flyer-pic{display:block;width:100%;max-width:300px;height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(7,21,39,.12)}
+.kit-pic{display:block;width:100%;max-width:520px;height:auto;border:1px solid var(--line);border-radius:12px}
+.kit-after{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-top:1px dashed currentColor;padding-top:12px;margin-top:4px}
+.kit-after p{margin:0;font-weight:700}
+.kit-after .hint{flex-basis:100%;font-weight:400}
+.claim-kit-line{font:inherit;font-size:.95rem;width:100%;max-width:640px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+@media print{.kit-ask,.kit-after,.kit-plan{display:none!important}}

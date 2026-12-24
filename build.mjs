@@ -112,6 +112,11 @@ const SWITCHES = [
     on: 'In a share group, a parent can always see who can see their child’s week. A group’s page, and the places where a week goes into one, say how many adults can see it and name them (first and last name, “made this group” or “viewing only”), with how many are invited and haven’t joined. Never an email address, and never whose child is whose. New members are told so before they join. People already in a group joined when the site said the others wouldn’t see their name, so each is asked once per group, “Show my name” or “Leave this group”, and until then is counted and not named. Everyone in a group is emailed when someone joins, at most once a group a day. A group holds 20 adults, counting invitations not used yet; a bigger one keeps everyone it has and can’t add more (Site numbers says how many are over). Turning this on emails nobody: Needs you then has one email to send to the people already in groups, when you’re ready. Thirty days after that, a group closes to anyone who hasn’t answered, until they do. A week shared with one person stays as it is.',
     off: 'Only the person who made a group sees who is in it and is told when someone joins, and a group takes 80 people, as before. Answers already given are kept, and nobody is shut out.',
     cost: 'Nothing new: emails through Postmark, inside the ones already paid for.' },
+  // The share kit (step P9b; docs/pages.md, "The share kit").
+  { id: 'shareKit', key: 'shareKit', name: 'The share kit on every school’s page', part: 'Step P9b',
+    on: 'Every school’s page gets “Send to your class chat”, one tap to a phone’s share sheet with a short message and the school’s link (on a computer it copies them), and a page of its own at /<school>/share/: three messages ready to paste (a class chat, a Facebook group, a newsletter), a half-page flyer with a code to scan, and the picture the link shows in a chat. A parent is asked once whether they know another parent there, right after saving a school and after finishing a plan. Program managers get a line ready to paste for their own families under “Spread the word” and in the email that says a claim is confirmed. A school that isn’t covered yet says “Know a program here? Tell us”, which opens the suggestion form on that school. Each link says where it was shared, so By school counts the accounts it brings. Nothing about a parent or a child is in any of them.',
+    off: 'None of that: no share pages, no button or question, no line for managers, and the claim emails as they were. A flyer or a link already out there still opens the school’s page.',
+    cost: 'Nothing: no new email, and nothing outside the site.' },
   { id: 'datesNeedAccount', key: 'datesNeedAccount', name: 'Sign-up dates need an account', part: 'Dec 2026',
     on: 'When sign-ups open stays open to everyone (it’s what parents search for). When an early price ends, when aid is due and the last day to enroll show only to someone signed in: on /sign-up-dates/, on every program and camp page, on a school’s list and in its “This week”. Signed out, each spot says what is posted (“When the price goes up is posted.”) with “Log in to see it” and “Create a free account”, which bring the person back to the same page. The Sign-up dates box on the home page shows only signed in. The pages stay in Google.',
     off: 'Everyone sees every date, as before, and the home page shows Sign-up dates to everyone. Date emails and update emails need an account (a follow) either way.',
@@ -576,6 +581,8 @@ if (daysOff) {
 // true under "groups" in site.config.json shows the kinds: the /sign-up-dates/ page, the label beside each date, and
 // the emails' wording. Off, the kinds are still checked here but nothing shows them.
 const DATE_KINDS = ['open', 'early', 'aid', 'last'];
+// The share kit on every school's page (step P9b): "shareKit" on /edit/switches/. sharePage() and what is beside it have it.
+const SHARE_KIT = !!(cfg.groups && cfg.groups.shareKit === true);
 const SIGNUP_DATES = !!(cfg.groups && cfg.groups.signupDates === true);
 const datesPath = 'sign-up-dates/';   // the sign-up calendar: every date ahead on one page (datesPage)
 const kindError = (d, where) => d.kind !== undefined && !DATE_KINDS.includes(d.kind) ? `${where}: "kind" on a date is one of ${DATE_KINDS.map(k => `"${k}"`).join(', ')} (it says "${d.kind}" for ${d.date || '?'})` : '';
@@ -2249,7 +2256,7 @@ ${planLine(T(`Found one? Put it on the week and see how the afternoons line up.`
   return layout({
     title: 'All after-school programs in Philadelphia, by type',
     description: `All ${citywide.length} after-school programs listed on ${cfg.siteName}, sorted by what they are: aftercare, music, art, sports and more, with hours, cost, pickup and reviews.`,
-    pathName: 'programs/', depth: 1, current: null, hero, body, showStreet: 'out',
+    pathName: 'programs/', depth: 1, current: null, hero, body, showStreet: 'out', scripts: kitScript(1),
     jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: fullName(p), url: `${cfg.siteUrl}/${programPath(p)}` })) },
   });
 }
@@ -2464,8 +2471,9 @@ function askPanel(D, x) {
     <p class="hint" id="req-status" aria-live="polite"></p>
     <p class="hint">${T(`No password: we email you a 6-digit code. Making an account adds you to our email list, for occasional news about the site; every email has an unsubscribe link.`)} <a href="${link('privacy/', D)}#email">${T(`How we handle your email.`)}</a></p>
     <noscript><p class="hint">${T(`Asking needs JavaScript.`)}</p></noscript>
-    <p>${T(`Know which programs pick up from this school?`)} <a href="${link('suggest/', D)}?kind=school${x ? `&amp;newschool=${encodeURIComponent(x.name)}` : ''}">${T(`Tell us, and it gets covered faster.`)}</a></p>
-  </div>`;
+    <p>${SHARE_KIT && x ? `${T(`Know a program here?`)} <a href="${link('suggest/', D)}?kind=program&amp;newschool=${encodeURIComponent(x.name)}">${T(`Tell us.`)}</a></p>
+  </div>` : `${T(`Know which programs pick up from this school?`)} <a href="${link('suggest/', D)}?kind=school${x ? `&amp;newschool=${encodeURIComponent(x.name)}` : ''}">${T(`Tell us, and it gets covered faster.`)}</a></p>
+  </div>`}`;
 }
 function uncoveredSchoolPage(x) {
   const D = 2, row = finderData.schools.find(y => y[0] === x.id), near = nearbyFor(x);
@@ -2648,7 +2656,12 @@ ${groups}
   </div>
   <p class="ask roll-ask needs-js-block"><span>${T(`Can’t decide? Let a theme pick for you.`)}</span> <a class="btn" href="${link('board/', 1)}?roll=${esc(s.id)}">${T(`Roll a themed week for {school}`, { school: s.shortName })}</a></p>
   <p class="ask">${T(`Know a program that serves {school} and isn’t here?`, { school: s.shortName })} <a href="${link('suggest/', 1)}">${T(`Add it to the list.`)}</a></p>
-  ${schoolWeekSection(s)}
+  ${SHARE_KIT ? `<div class="ask kit-ask" id="send">
+    <p><b>${T(`Know other {school} parents?`, { school: s.shortName })}</b> ${T(`Send them this page.`)}</p>
+    <div class="actions">${kitButton(s, 'school')}<a class="btn" href="${link(kitPath(s), 1)}">${T(`A flyer, and messages to paste`)}</a></div>
+    <p class="hint" data-kit-say aria-live="polite"></p>
+  </div>
+  ` : ''}${schoolWeekSection(s)}
   ${datesBox(1, { key: 's:' + s.id, name: s.shortName, place: 'school', cls: 'wide', title: T(`Get {school} dates by email`, { school: s.shortName }), lede: T(`Sign-up openings and deadlines for these programs, and a heads-up before each day off.`), hint: T(`Sign-up dates reach you the morning after they’re posted here, then again the day before and at about 8 that morning. Days off come in a {day} round-up.`, { day: SEND_DAY_NAME }), old: { school: s, place: 'school', title: T(`Get {school} dates by email`, { school: s.shortName }), lede: T(`Sign-up openings and deadlines for these programs, and a heads-up before each day off.`) } })}
   ${s.checkedNoPickup?.length ? `<section class="notes">
     <h2>${T(`Checked, and not listing {school} pickup`, { school: s.shortName })}</h2>
@@ -2678,9 +2691,79 @@ ${groups}
       { '@type': 'ItemList', name: `After-school programs for ${s.name}`, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: fullName(p), url: `${cfg.siteUrl}/${programPath(p)}` })) },
       { '@type': 'BreadcrumbList', itemListElement: [[cfg.siteName, cfg.siteUrl + '/'], [s.name, `${cfg.siteUrl}/${s.id}/`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     ] },
-    pathName: s.id + '/', depth: 1, current: null, hero, body,
+    pathName: s.id + '/', depth: 1, current: null, hero, body, scripts: kitScript(1),
   });
 }
+
+// ---------- the share kit (step P9b; docs/pages.md, "The share kit") ----------
+// Parents hear about school things in class group chats, so sharing a school's page is one tap: "Send to your class
+// chat" on the page itself, and a page of its own at /<school>/share/ with three messages to paste, a half-page flyer
+// and the picture the link shows. Every link says where it was shared (utm_source, one of SOURCES in src/site.js) and
+// which school it was for (utm_campaign), and nothing else: never anything about a parent or a child. The buttons, the
+// flyer and the two questions ("Know another parent there?", after a school is saved and after a plan is finished) are
+// src/share-kit.js, loaded only by the pages that have them (kitScript()).
+const kitPath = s => `${s.id}/share/`;
+const kitLink = (s, source, medium = '') => `${cfg.siteUrl}/${s.id}/?utm_source=${source}${medium ? '&utm_medium=' + medium : ''}&utm_campaign=${s.id}`;
+const kitButton = (s, place, cls = 'btn primary') => `<button type="button" class="${cls} needs-js" data-kit-send="${place}" data-school="${esc(s.id)}" data-name="${esc(s.shortName)}">Send to your class chat</button>`;
+// The message for a class chat: a sentence of the share page, editable there, that the button sends from every page. It
+// says only what is true of every school's page (most have no program that picks up).
+const KIT_CHAT = `Anyone else sorting out after-school for {school}? This page has the programs in one place, with hours and costs. It’s free.`;
+const kitScript = depth => SHARE_KIT ? `<script src="${link('assets/share-kit.js', depth)}${stamp('src/share-kit.js')}" data-site="${esc(cfg.siteUrl)}" data-msg="${esc(copyNow(KIT_CHAT))}"></script>` : '';
+// What this school's page really shows, in words: only the kinds of program it has.
+const kitWhat = s => { const t = tally(s), has = [t.onsite && 'what runs at the school', t.pickup && 'who picks up', t.nearby && 'what’s close by'].filter(Boolean); return has.length ? listNames(has) : 'the programs near it'; };
+// picture: the school page's own link-preview picture, as its og:image has it (share/<school>.png and its stamp).
+function sharePage(s, picture) {
+  const D = 2, v = { school: s.shortName }, w = { ...v, what: kitWhat(s) };
+  const hero = `    <p class="where"><a href="${link(s.id + '/', D)}">${T(`{school}’s page`, v)}</a></p>
+    <h1>${T(`The {school} class chat will thank you`, v)}</h1>
+    <p class="lede">${T(`Send other {school} parents the page that shows {what}. It’s free, and nobody needs an account to look.`, w)}</p>
+    <div class="actions kit-hero needs-js-block">${kitButton(s, 'kit', 'btn primary big')}</div>
+    <p class="hint kit-hero-say" data-kit-say aria-live="polite"></p>
+    <p class="hint">${T(`Only the school’s page is sent. Nothing about you or your child goes with it.`)}</p>`;
+  const card = (id, name, paras, source) => `<article class="panel kit-card" id="${id}">
+      <h3>${name}</h3>
+      <div class="kit-msg" data-kit-msg>${paras.map(p => `<p>${p}</p>`).join('')}<p class="kit-url">${esc(kitLink(s, source))}</p></div>
+      <div class="actions"><button type="button" class="btn needs-js" data-kit-copy="${id}">Copy it</button></div>
+      <p class="hint" data-kit-say aria-live="polite"></p>
+    </article>`;
+  const body = `<div data-kit-page data-school="${esc(s.id)}" data-name="${esc(s.shortName)}" data-head="${esc((s.dismissal ? copyNow(`It’s {time} at {school}. What now?`) : copyNow(`School’s out at {school}. What now?`)).replace('{time}', clock(s)).replace('{school}', s.shortName))}" data-line="${esc(`After-school programs for ${s.shortName} families: ${kitWhat(s)}.`)}" data-code="${esc(kitLink(s, 'flyer', 'qr'))}" data-qr="${link('assets/qr.js', D)}${stamp('src/qr.js')}" data-logo="${link('logo-sky.png', D)}${stamp('src/static/logo-sky.png')}" style="display:contents">
+  <section class="section" id="messages">
+    <h2>${T(`Ready to paste`)}</h2>
+    <p>${T(`Three ways to say it. Change anything you like before you send it.`)}</p>
+    <div class="kit-cards">
+    ${card('chat', T(`For the class chat`), [T(KIT_CHAT, v)], 'group')}
+    ${card('facebook', T(`For a Facebook group`), [
+      T(`{school} parents: if you’re still working out what happens after the bell, this might save you a night of open tabs.`, v),
+      T(`Philly After School is a free site run by two Philly parents. The {school} page shows {what}, with hours and costs. There are pages for days off, weekend classes and summer camps too.`, w),
+      T(`Know a program that isn’t on it? You can send it in from the page.`)], 'group')}
+    ${card('newsletter', T(`For a newsletter`), [
+      T(`After-school programs for {school} families`, v),
+      T(`Philly After School, a free website run by two Philadelphia parents, has a page for {school}. It shows {what}, with grades, hours and costs. The site also lists day camps for days off, weekend classes and summer camps. It’s independent, and isn’t part of the school or the School District.`, w)], 'school')}
+    </div>
+  </section>
+  <section class="section" id="flyer">
+    <h2>${T(`A flyer to print`)}</h2>
+    <p>${T(`Half a page, with a code that opens {school}’s page. The sheet has two side by side: print it, cut it down the middle, and there’s one for the bulletin board and one for a backpack.`, v)}</p>
+    <div class="kit-flyer" data-kit-flyer></div>
+    <div class="actions needs-js-block"><button type="button" class="btn primary" data-kit-save="two" disabled>Save a sheet of two</button> <button type="button" class="btn" data-kit-save="one" disabled>Save one flyer</button></div>
+    <p class="hint" data-kit-say aria-live="polite"></p>
+    <noscript><p class="ask">${T(`Drawing the flyer needs JavaScript.`)}</p></noscript>
+  </section>${picture ? `
+  <section class="section" id="picture" data-kit-picture>
+    <h2>${T(`What the link looks like`)}</h2>
+    <p>${T(`Most chat apps show this picture with the link by themselves. For a newsletter, save it and put it beside the words.`)}</p>
+    <img class="kit-pic" src="${esc(link(picture, D))}" width="1200" height="630" loading="lazy" alt="${esc(`The picture ${s.shortName}’s link shows: the page’s headline over a drawing of the street`)}">
+    <p class="actions"><a class="btn" href="${esc(link(picture, D))}" download="${esc(s.id)}-philly-after-school.png">${T(`Save the picture`)}</a></p>
+  </section>` : ''}
+</div>`;
+  return layout({ title: `Share ${s.shortName}’s page`, description: `Messages to paste, a flyer to print and one tap to the class chat, for ${s.shortName} parents telling other parents about ${cfg.siteName}.`,
+    pathName: kitPath(s), depth: D, current: null, hero, body, noindex: true, scripts: kitScript(D) });
+}
+// The link a program sends its own families (the line under "Spread the word", and in the email that says a claim is
+// confirmed): its listing, tagged as shared by the program. A summer camp shown on its program's page has its address
+// there, since the camp's old one only sends a visitor on, without the tag. KIT_AT is those camps.
+const kitListing = key => { const c = key[0] === 'c' && summerCamps.find(x => 'c:' + x.id === key), p = c && c.program ? programs.find(x => x.id === c.program) : null; return p ? `${programPath(p)}?utm_source=provider#summer` : `${key[0] === 'c' ? 'summer-camps/' : 'programs/'}${key.slice(2)}/?utm_source=provider`; };
+const KIT_AT = () => Object.fromEntries(summerCamps.filter(c => c.program && programs.some(p => p.id === c.program)).map(c => ['c:' + c.id, kitListing('c:' + c.id)]));
 
 // The home page's search: four tabs above one box, one for each part of a family's year. After-School is the school
 // or program finder; the other three ask where you live (a ZIP code or a neighborhood) and open that list with the
@@ -3908,7 +3991,7 @@ ${chartSection}
   return layout({
     title: `Plan the days off school`,
     description: `A free planner for the days School District of Philadelphia schools are closed in ${daysOff.schoolYear}: where each child will be, who’s open, and what’s left to sign up for.`,
-    pathName: offPath, depth: D, current: offPath, hero, body, next: GATE ? 'daysoff' : '', showStreet: 'dayoff', scripts: GROUPS ? groupsScript(D) : '',
+    pathName: offPath, depth: D, current: offPath, hero, body, next: GATE ? 'daysoff' : '', showStreet: 'dayoff', scripts: (GROUPS ? groupsScript(D) : '') + kitScript(D),
     shareImage: { file: 'share-days-off.png', alt: `${cfg.siteName} day-off programs: a park on a morning with no school, a kite going up and a school bus parked` },
   });
 }
@@ -5118,7 +5201,7 @@ function directorsPage() {
   // search moves down the page and the listing's own tools take its place (groups.js).
   const hero = `    <h1>${T(`Run a program or camp? Claim your listing.`)}</h1>
     <p class="lede">${T(`Find your program below and claim it with your work email. Then keep its dates, costs and hours up to date yourself. It’s free, and it takes a couple of minutes.`)}</p>`;
-  const page = `<div class="g-page" id="claims" data-clarity-mask="true"${CLAIM_BY_CODE ? ' data-claim-code="1"' : ''}${CLOSURES.families ? ' data-closures="1"' : ''}${GROUPS.photos ? ' data-photos="1"' : ''}${GROUPS.premium !== 'off' ? ` data-qr="${link('assets/qr.js', 1)}${stamp('src/qr.js')}"` : ''}${PM_LISTED ? ` data-pm-from="${PM_PRICE.month}" data-pm-year="${PM_PRICE.year}"` : ''}${LISTING_FRAME ? ' data-frame="1"' : ''}${PREMIUM_CTA ? ' data-pm-cta="1"' : ''}></div>`;
+  const page = `<div class="g-page" id="claims" data-clarity-mask="true"${CLAIM_BY_CODE ? ' data-claim-code="1"' : ''}${CLOSURES.families ? ' data-closures="1"' : ''}${GROUPS.photos ? ' data-photos="1"' : ''}${GROUPS.premium !== 'off' ? ` data-qr="${link('assets/qr.js', 1)}${stamp('src/qr.js')}"` : ''}${PM_LISTED ? ` data-pm-from="${PM_PRICE.month}" data-pm-year="${PM_PRICE.year}"` : ''}${LISTING_FRAME ? ' data-frame="1"' : ''}${PREMIUM_CTA ? ' data-pm-cta="1"' : ''}${SHARE_KIT ? ` data-kit-at="${esc(JSON.stringify(KIT_AT()))}"` : ''}></div>`;
   const heroGrid = `    <div class="acct-hero-text">
 ${hero}
     </div>
@@ -5343,16 +5426,18 @@ function claimWords() {
   const w = (k, t) => pq(emailCopy(CLAIM_EMAILS[k], t));
   const hi = Object.keys(CLAIM_EMAILS).map(k => w(k, 'Hi {first},'))[0];   // the greeting, listed in each
   for (const k of Object.keys(CLAIM_EMAILS)) SENT_IDS.set(emailId(CLAIM_EMAILS[k]), CLAIM_EMAILS[k]);   // all six are the site's own (step A2)
+  // The line for their own families (step P9b), in the two emails that say a claim stands; the listing's link goes under it.
+  const kit = k => SHARE_KIT ? { ask: w(k, 'Once your sign-up dates are on it, here’s a line ready to paste into your next email to families:'), line: w(k, 'Our sign-up dates and reminders are on our Philly After School page:') } : null;
   return {
     hi,
     id: Object.fromEntries(Object.keys(CLAIM_EMAILS).map(k => [k, emailId(CLAIM_EMAILS[k])])),
-    ok: { subject: w('ok', 'Your claim on {name} is approved'), line: w('ok', 'Your claim on “{name}” at {site} is approved. The listing now shows as claimed, and you can send changes to it here:') },
+    ok: { subject: w('ok', 'Your claim on {name} is approved'), line: w('ok', 'Your claim on “{name}” at {site} is approved. The listing now shows as claimed, and you can send changes to it here:'), kit: kit('ok') },
     no: { subject: w('no', 'About your claim on {name}'),
       declined: w('no', 'Thanks so much for claiming “{name}” on {site}! Unfortunately, we weren’t able to confirm that you run it, so the claim has been declined for now.'),
       removed: w('no', 'Thanks so much for claiming “{name}” on {site}! Unfortunately, we weren’t able to confirm that you run it, so the claim has been removed for now.'),
       again: w('no', 'If we got this wrong, please reach out to {contact} or just reply to this email, tell us how you’re connected to the program, and we’ll take another look.') },
     reasons: Object.fromEntries(CLAIM_REASONS.map(([k, , t]) => [k, w('no', t)])),
-    given: { subject: w('given', 'You now manage {name} on {site}'), line: w('given', 'We’ve given your account the listing “{name}” on {site}. It now shows as claimed. Sign in with this email address to send changes to it, say whether there’s space and see its numbers:') },
+    given: { subject: w('given', 'You now manage {name} on {site}'), line: w('given', 'We’ve given your account the listing “{name}” on {site}. It now shows as claimed. Sign in with this email address to send changes to it, say whether there’s space and see its numbers:'), kit: kit('given') },
     done: { subject: w('done', 'Your change to {name} is published'), line: w('done', 'The change you sent for “{name}” is on the site now. Have a look, and send another if anything is off:') },
     notMade: { subject: w('notMade', 'About the change you sent for {name}'), line: w('notMade', 'Thanks so much for sending a change for “{name}”! Unfortunately, we weren’t able to make it this time.'),
       again: w('notMade', 'Please reach out to {contact} or just reply to this email if you’d like to talk it through. We’re happy to help.') },
@@ -5370,6 +5455,7 @@ function claimWords() {
 const CLAIMS_PER_PAGE = 10;
 function editClaimsPhp(part = 'claims') {
   const W = claimWords();
+  const kitParas = (k, key) => W[k].kit ? `, $fill(${W[k].kit.ask}, $vv), $fill(${W[k].kit.line}, $vv) . "\\n" . $kitLink(${key})` : '';   // the line for their families (step P9b), nothing while its switch is off
   const UPD = part === 'updates', PREM = part === 'premium';
   const PREM_ON = GROUPS.premium !== 'off';
   const hero = UPD ? `    <h1>Updates to approve</h1>
@@ -5598,7 +5684,10 @@ ${sentCountPhp()}
 // The emails' words, as edited at /edit/emails/: {words} filled in, and an emptied sentence left out.
 $fill = function ($s, $v) { $m = array(); foreach ($v as $k => $x) $m['{' . $k . '}'] = (string) $x; return strtr($s, $m); };
 $paras = function ($p) { return implode("\\n\\n", array_values(array_filter($p, function ($x) { return trim($x) !== ''; }))); };
-$REASONS = array(${Object.entries(W.reasons).map(([k, v]) => `'${k}' => ${v}`).join(', ')});
+${SHARE_KIT ? `// The listing's link for a program to send its own families (kitListing()), tagged as shared by the program (step P9b).
+$KIT_AT = json_decode('${JSON.stringify(KIT_AT()).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}', true);
+$kitLink = function ($key) use ($SITE_URL, $KIT_AT) { return $SITE_URL . '/' . (isset($KIT_AT[$key]) ? $KIT_AT[$key] : ($key[0] === 'c' ? 'summer-camps/' : 'programs/') . substr($key, 2) . '/?utm_source=provider'); };
+` : ''}$REASONS = array(${Object.entries(W.reasons).map(([k, v]) => `'${k}' => ${v}`).join(', ')});
 if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
   $ok = isset($_POST['csrf']) && is_string($_POST['csrf']) && hash_equals($csrf, $_POST['csrf']);
   $do = isset($_POST['do']) && is_string($_POST['do']) ? $_POST['do'] : '';
@@ -5623,7 +5712,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
         try { $db->prepare('UPDATE users SET told = 2 WHERE id = ?')->execute(array($u['id'])); } catch (Exception $e) { /* a database from before that column */ }
         $n = $name($key);
         $vv = array('name' => $n, 'site' => $SITE, 'first' => $u['first']);
-        tell($u['email'], $fill(${W.given.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.given.line}, $vv) . "\\n" . $SITE_URL . '/managers/')), '${W.id.given}');
+        tell($u['email'], $fill(${W.given.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.given.line}, $vv) . "\\n" . $SITE_URL . '/managers/'${kitParas('given', '$key')})), '${W.id.given}');
         $msg = 'Done. ' . $u['first'] . ' ' . $u['last'] . ' now holds ' . $n . ', and they’ve been told.';
       }
     }
@@ -5640,7 +5729,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $db->prepare('UPDATE claims SET status = ?, decided = ? WHERE id = ?')->execute(array($to, time(), $id));
       $n = $name($c['listing']);
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first'], 'contact' => $FROM);
-      if ($to === 'ok') tell($c['email'], $fill(${W.ok.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.ok.line}, $vv) . "\\n" . $SITE_URL . '/managers/')), '${W.id.ok}');
+      if ($to === 'ok') tell($c['email'], $fill(${W.ok.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.ok.line}, $vv) . "\\n" . $SITE_URL . '/managers/'${kitParas('ok', "$c['listing']")})), '${W.id.ok}');
       else tell($c['email'], $fill(${W.no.subject}, $vv), $paras(array($fill(${W.hi}, $vv), trim($fill($do === 'claim_remove' ? ${W.no.removed} : ${W.no.declined}, $vv) . ' ' . $why), $fill(${W.no.again}, $vv))), '${W.id.no}');
       $msg = $to === 'ok' ? 'Approved, and they’ve been told.' : 'Done, and they’ve been told.';
     }
@@ -6331,7 +6420,7 @@ function boardPage() {
   return layout({ title: 'Build your week', description: `Put together a Monday to Friday after-school roster for each child from ${cfg.siteName} listings and turn it into a card to share.`, pathName: 'board/', depth: 1, current: 'board/', hero, body, next: GATE ? 'board' : '',
     // An old shared-roster link carries a child's first name after the #. Those links are retired, but one may still be
     // opened. This runs before any analytics loads: it notes that one arrived and takes it out of the address.
-    scripts: GROUPS ? groupsScript(1) : '',
+    scripts: (GROUPS ? groupsScript(1) : '') + kitScript(1),
     first: `<script>(function(){var h=location.hash;if(!/(^#|&)(mon|tue|wed|thu|fri)=/.test(h))return;window.__pasShared=h;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>\n` });
 }
 
@@ -8808,7 +8897,7 @@ ${chartRows}
   return layout({
     title: `Plan summer ${year}, week by week`,
     description: `A free planner for summer ${year} in Philadelphia: a camp for each of the ${P.weeks.length} weeks between the last day of school and Labor Day, for each child, with what it adds up to.`,
-    pathName: summerPath, depth: D, current: null, hero, body, next: GATE ? 'summer' : '', showStreet: 'summer', scripts: GROUPS ? groupsScript(D) : '',
+    pathName: summerPath, depth: D, current: null, hero, body, next: GATE ? 'summer' : '', showStreet: 'summer', scripts: (GROUPS ? groupsScript(D) : '') + kitScript(D),
   });
 }
 // /summer-camps/weeks/: which camp runs which week, as a chart, for everyone. The planner keeps the same chart as
@@ -9359,7 +9448,11 @@ finderData.kinds = heroNames();
 fs.rmSync(OUT, { recursive: true, force: true });
 const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); if (STAGING && /\.(html|php)$/.test(rel) && typeof content === 'string') content = stagingFile(rel, content); fs.writeFileSync(f, /\.(html|php)$/.test(rel) && typeof content === 'string' ? dropEmpty(content) : content); };
 write('index.html', homePage());
-for (const s of schools) write(`${s.id}/index.html`, schoolPage(s));
+for (const s of schools) {
+  const html = schoolPage(s);
+  write(`${s.id}/index.html`, html);
+  if (SHARE_KIT) write(`${kitPath(s)}index.html`, sharePage(s, (/<meta property="og:image" content="[^"]*?\/(share\/[^"]+)"/.exec(html) || [])[1] || ''));
+}
 write('schools/index.html', schoolsPage());
 write('schools/request/index.html', schoolRequestPage());
 if (SCHOOL_PAGES) for (const x of uncovered) write(uncoveredPath(x) + 'index.html', uncoveredSchoolPage(x));
@@ -9423,6 +9516,7 @@ write('assets/admin.css', fs.readFileSync(path.join(ROOT, 'src/admin.css')));   
 for (const f of fs.readdirSync(path.join(ROOT, 'src/fonts'))) write('assets/fonts/' + f, fs.readFileSync(path.join(ROOT, 'src/fonts', f)));
 write('assets/site.js', fs.readFileSync(path.join(ROOT, 'src/site.js')));
 write('assets/edit.js', fs.readFileSync(path.join(ROOT, 'src/edit.js')));
+if (SHARE_KIT) write('assets/share-kit.js', fs.readFileSync(path.join(ROOT, 'src/share-kit.js')));
 // Notifications without an app: a service worker at the top of the site (it shows a notification and opens a page,
 // nothing else), and the short description a phone needs before the site can sit on its Home Screen, which is what
 // an iPhone asks for before it will deliver them.
@@ -9432,7 +9526,7 @@ if (GROUPS && !PREVIEW) {
     id: '/?utm_source=homescreen&utm_medium=app', start_url: '/?utm_source=homescreen&utm_medium=app', scope: '/', display: 'standalone', background_color: '#96C9FF', theme_color: '#96C9FF',
     icons: [{ src: '/icon-192.png' + stamp('src/static/icon-192.png'), sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png' + stamp('src/static/icon-512.png'), sizes: '512x512', type: 'image/png' }] }, null, 2) + '\n');
 }
-if (GROUPS && GROUPS.premium !== 'off') write('assets/qr.js', fs.readFileSync(path.join(ROOT, 'src/qr.js')));   // draws the code on a premium listing's flyer; loaded only when one is asked for
+if (SHARE_KIT || (GROUPS && GROUPS.premium !== 'off')) write('assets/qr.js', fs.readFileSync(path.join(ROOT, 'src/qr.js')));   // draws the code on a premium listing's flyer and a school's (step P9b); loaded only when one is drawn
 if (GROUPS) {
   write('assets/groups.js', fs.readFileSync(path.join(ROOT, 'src/groups.js')));
   write('account/index.html', accountPage());

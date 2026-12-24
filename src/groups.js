@@ -2884,6 +2884,25 @@
           clBox.appendChild(clSay);
           T.closures.appendChild(clBox);
         }
+        // the line for their own families (step P9b, while "shareKit" is on: the page carries the camps whose place is on
+        // their program's page): ready to paste, with the listing's link tagged as shared by the program
+        if (KIT) {
+          var kBox = el('div', 'claim-kit'), kUrl = '';
+          try { kUrl = new URL(ROOT + (KIT[c.listing] || (c.listing.charAt(0) === 'c' ? 'summer-camps/' : 'programs/') + c.listing.slice(2) + '/?utm_source=provider'), location.href).href; } catch (e) { kUrl = ''; }
+          kBox.appendChild(el('h4', null, 'A line for your families'));
+          kBox.appendChild(el('p', 'hint', 'Paste it into your next email or newsletter. Families who follow your listing get your sign-up dates by email, so you don’t have to chase them.'));
+          if ((c.next || []).indexOf('date') > -1) kBox.appendChild(el('p', 'hint claim-kit-date', 'No sign-up date is on your listing yet. Add one first, so there’s something for them to find.'));
+          var kText = el('textarea', 'claim-kit-line'); kText.readOnly = true; kText.rows = 5; kText.value = 'Our sign-up dates and reminders are on our Philly After School page: ' + kUrl;
+          kText.setAttribute('aria-label', 'A line for ' + c.name + '’s families'); kText.addEventListener('focus', function () { kText.select(); });
+          var kAct = el('div', 'actions'), kBtn = btn('btn', 'Copy the line'), kSay = el('span', 'hint'); kSay.setAttribute('aria-live', 'polite');
+          kBtn.addEventListener('click', function () {
+            var no = function () { kText.focus(); kText.select(); kSay.textContent = 'Couldn’t copy here. The line is selected: copy it from the box.'; };
+            var ok = function () { kSay.textContent = 'Copied. Paste it into an email or a newsletter to your families.'; pushStep('kit_line'); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(kText.value).then(ok, no); else no();
+          });
+          kAct.appendChild(kBtn); kAct.appendChild(kSay); kBox.appendChild(kText); kBox.appendChild(kAct);
+          if (kUrl) T.word.appendChild(kBox);
+        }
         // asking their own families for a review: a link that opens the form with the program already chosen
         if (c.listing.charAt(0) === 'p') {
           var askBox = el('div', 'claim-ask');
@@ -3128,7 +3147,7 @@
         return np.length ? np.length + ' not posted yet' : going ? 'an update on its way' : 'change what’s different';
       },
       numbers: function (c) { var st = c.stats; if (!st) return ''; var n = st.now.view || 0; return 'opened ' + (n === 1 ? 'once' : lpNum(n) + ' times') + (!st.since || st.since > st.from ? ' so far' : ' in 30 days'); },
-      share: function (c) { return c.listing.charAt(0) === 'p' ? 'your review link and badge' : c.premium ? 'your flyer' : ''; },
+      share: function (c) { var p = c.listing.charAt(0) === 'p'; return KIT ? (p ? 'your line, review link and badge' : c.premium ? 'your line and flyer' : 'a line for your families') : p ? 'your review link and badge' : c.premium ? 'your flyer' : ''; },
       premium: function (c) { return c.premium ? '' : c.free ? 'free for you' : c.asked ? 'signed up' : 'not on yet'; }
     };
     // Is anything waiting on this listing? Its name in the band gets a dot.
@@ -3280,6 +3299,7 @@
     // wording ("pas-edit"), which needs the page's own words.
     var LF = LP && claimsBox.getAttribute('data-frame') === '1';
     var LC = LF && claimsBox.getAttribute('data-pm-cta') === '1';   // "Get premium" in the bar, and what premium includes as an item (step M6, while "premiumCta" is on too)
+    var KIT = null; try { KIT = JSON.parse(claimsBox.getAttribute('data-kit-at') || 'null'); } catch (e) { KIT = null; }   // the line for their families under "Spread the word" (step P9b, while "shareKit" is on), and the camps whose place is on a program's page
     var lfOn = false;    // the frame is up
     var lfWait = LF && signedInHint() && document.documentElement.classList.contains('mf');   // drawn from what the device knows, until the site has answered
     var lfPart = 'now';  // the item open

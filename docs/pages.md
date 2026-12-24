@@ -22,6 +22,10 @@ emails everyone waiting for it, once ("you asked to be told when this school was
 `schools/request/send.php`, answers 410. `GET …?action=school_ask&s=<id>` says whether this account asked and how many
 have; the page shows the count.
 
+Under the button, "Know which programs pick up from this school? Tell us" opens the suggestion form. With the share kit
+on it reads "Know a program here? Tell us." and the form opens on a missing program with that school chosen ("The share
+kit", below).
+
 ## Terms of use
 
 `termsPage()` in `build.mjs` writes `/terms/`, linked from the footer and from the account page, because
@@ -126,6 +130,44 @@ District's announcement (its words, link and time), then which programs that ser
 post about their own one-off events, by day, with filters and distances. Unlisted until ten are coming up. A listing's
 page, a program's card and a neighborhood's page show the ones that belong there. Everything about it is in
 `docs/events.md`.
+
+## The share kit
+
+Step P9b of the master plan, behind the switch `shareKit` (`/edit/switches/`, built off; off, none of this is in any
+page or email and the pages are as they were). It gives a parent something to pass on, and a program something to send
+its own families.
+
+- **`/<school>/share/`** (`sharePage()` in `build.mjs`), one for every covered school, reached from a block low on the
+  school's page (`#send`, "Know other Nebinger parents?"). It has:
+  - **"Send to your class chat"**: the phone's share sheet with a short message and the school's link. A browser with no
+    share sheet copies both. Closing the sheet says nothing.
+  - **Three messages to paste**: the class chat, a Facebook group and a newsletter, each with its own "Copy it".
+  - **A flyer**, half a letter page with a QR code, drawn in the browser (`drawFlyer()` in `src/share-kit.js`) and saved
+    as a picture: one, or a sheet of two to cut down the middle.
+  - **The picture the link shows** in a chat, to save for a newsletter: the one drawn for the school's page when the site
+    publishes. A copy without it (staging, a build on a desk) leaves that part out.
+
+  The page is `noindex` and not in the sitemap: it says nothing the school's page doesn't.
+- **The words** are edited on `/edit/` like any other, one template for every school: `{school}` is the school's short
+  name, and `{what}` is what that school's page has, worked out by `kitWhat()`. Most schools have nobody who picks up, so
+  "who picks up" is only said where someone does. The words the button sends are the chat message's (`KIT_CHAT`): change
+  that message once and the button, the card and the question below all send the new one.
+- **The links** (`kitLink()`) say how they were shared and which school they were for, and nothing else. The chat, the
+  button and Facebook say `utm_source=group`; the newsletter `school`; the flyer `flyer` with `utm_medium=qr`; each with
+  the school's id as `utm_campaign`. See "Where a sign-up came from" in `docs/search-and-analytics.md`. Nothing about the
+  parent, the child or a plan is ever in one.
+- **When it asks** (`src/share-kit.js`, on the school pages, the after-school list, Build your
+  week, Plan days off and Plan summer):
+  - right after a school is saved, one line in the box that saved it: "Know another Nebinger parent?" It goes if the
+    school is taken off again, and isn't there on the next visit.
+  - once a plan is finished and Eddie has gone ("Eddie in his sunglasses" in `docs/planners.md`), a small card along the
+    bottom, for someone with a school saved. Once a visit; after "No thanks", or once it has been sent, never again on
+    that device (`pas-kit` in the browser). It waits for the home-screen card, so there is never one on top of the other.
+- **On a school that isn't covered yet**, the line about programs is "Know a program here? Tell us." and opens the
+  suggestion form on a missing program with that school chosen ("The suggestion form", below).
+- **For programs**: "A line for your families" under Spread the word, and the same line in the email that says a claim
+  stands ("A line for a program's families" in `docs/program-managers.md`).
+- **Counted** as `pas_share` (method, place), never the school: see "Analytics" in `docs/search-and-analytics.md`.
 
 ## The sign-up calendar
 
@@ -445,6 +487,8 @@ card has a "Suggest an update" button that opens the form on that listing (`?kin
 summer planner has "Don't see your camp? Suggest it" under each week's camps and, under a week with a camp written in,
 "Is it a camp? Suggest it": that one carries the written-in name to the form in `sessionStorage`
 (`pas-suggest-camp`), never in the address, since analytics sees addresses. `?program=` fills the name too.
+`?kind=program&newschool=<name>` (from a school that isn't covered yet, with the share kit on) adds that school to
+"Which school?" and chooses it, so the email's `School:` line names it.
 
 ## The contact page
 
