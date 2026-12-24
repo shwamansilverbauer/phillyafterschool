@@ -12,6 +12,6 @@
   "listingPage": true,
   "listingFrame": true,
   "eventsImport": true,
-  "eventsFollow": false,
+  "eventsFollow": true,
   "premiumCta": true
 }
