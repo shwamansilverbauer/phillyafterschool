@@ -3318,6 +3318,14 @@
     {
       "id": "camp-beehive",
       "name": "Beehive summer crafting camps"
+    },
+    {
+      "id": "made-institute-summer-camp",
+      "name": "Made Institute Fashion Summer Camp"
+    },
+    {
+      "id": "camp-kef",
+      "name": "Camp Kef at the Kaiserman JCC"
     }
   ],
   "added": {
@@ -3583,6 +3591,23 @@
       "text": "You asked to be told. 2 programs are listed for Pollock so far: the ones at the school, the ones that pick up from it and the ones close by.",
       "url": "https://phillyafterschool.org/pollock/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the page"
+    },
+    {
+      "id": "campnews-camp-tps-2026-12-24",
+      "kind": "update",
+      "date": "2026-12-24",
+      "sendOn": "2026-12-25",
+      "expires": "2026-12-27",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-tps"
+      ],
+      "when": "Update",
+      "title": "Camp TPS at The Philadelphia School",
+      "text": "Summer 2027 sign-ups are open.",
+      "url": "https://phillyafterschool.org/programs/the-philadelphia-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp"
     },
     {
       "id": "off-mastery-cleveland-2026-12-24",
@@ -15869,6 +15894,61 @@
       "button": "See Esperanza Elementary’s week"
     },
     {
+      "id": "campreg-camp-kef-2027-04-15",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-kef"
+      ],
+      "title": "Camp Kef at the Kaiserman JCC",
+      "url": "https://phillyafterschool.org/summer-camps/camp-kef/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "aid",
+      "say": "aid applications due at Camp Kef at the Kaiserman JCC",
+      "kind": "register",
+      "date": "2027-04-15",
+      "sendOn": "2027-04-11",
+      "when": "Thursday, April 15 · Aid due",
+      "text": "Camp Kef financial aid applications due."
+    },
+    {
+      "id": "campreg-camp-kef-2027-04-15-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-kef"
+      ],
+      "title": "Camp Kef at the Kaiserman JCC",
+      "url": "https://phillyafterschool.org/summer-camps/camp-kef/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "aid",
+      "say": "aid applications due at Camp Kef at the Kaiserman JCC",
+      "kind": "today",
+      "date": "2027-04-15",
+      "sendOn": "2027-04-15",
+      "when": "Today, Thursday, April 15 · Aid due",
+      "text": "Camp Kef financial aid applications due."
+    },
+    {
+      "id": "campreg-camp-kef-2027-04-15-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-kef"
+      ],
+      "title": "Camp Kef at the Kaiserman JCC",
+      "url": "https://phillyafterschool.org/summer-camps/camp-kef/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "aid",
+      "say": "aid applications due at Camp Kef at the Kaiserman JCC",
+      "kind": "soon",
+      "date": "2027-04-15",
+      "sendOn": "2027-04-14",
+      "expires": "2027-04-14",
+      "when": "Tomorrow, Thursday, April 15 · Aid due",
+      "text": "Camp Kef financial aid applications due."
+    },
+    {
       "id": "camp-butchers-sew-shop-2027-04-16",
       "kind": "camp",
       "part": "off",
@@ -17352,6 +17432,42 @@
       "button": "See Wissahickon Charter (Fernhill)’s week"
     },
     {
+      "id": "campreg-made-institute-summer-camp-2027-06-07",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "made-institute-summer-camp"
+      ],
+      "title": "Made Institute Fashion Summer Camp",
+      "url": "https://phillyafterschool.org/summer-camps/made-institute-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "last",
+      "say": "last day to enroll at Made Institute Fashion Summer Camp",
+      "kind": "register",
+      "date": "2027-06-07",
+      "sendOn": "2027-06-06",
+      "when": "Monday, June 7 · Last day",
+      "text": "Registration closes for the June 14 kids’ session."
+    },
+    {
+      "id": "campreg-made-institute-summer-camp-2027-06-07-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "made-institute-summer-camp"
+      ],
+      "title": "Made Institute Fashion Summer Camp",
+      "url": "https://phillyafterschool.org/summer-camps/made-institute-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "last",
+      "say": "last day to enroll at Made Institute Fashion Summer Camp",
+      "kind": "today",
+      "date": "2027-06-07",
+      "sendOn": "2027-06-07",
+      "when": "Today, Monday, June 7 · Last day",
+      "text": "Registration closes for the June 14 kids’ session."
+    },
+    {
       "id": "off-gla-southwest-2027-06-11",
       "kind": "dayoff",
       "date": "2027-06-11",
@@ -17380,6 +17496,114 @@
       "text": "From GLA Southwest’s own calendar. No listed program has posted a camp for it yet.",
       "url": "https://phillyafterschool.org/gla-southwest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See GLA Southwest’s week"
+    },
+    {
+      "id": "campreg-made-institute-summer-camp-2027-07-05",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "made-institute-summer-camp"
+      ],
+      "title": "Made Institute Fashion Summer Camp",
+      "url": "https://phillyafterschool.org/summer-camps/made-institute-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "last",
+      "say": "last day to enroll at Made Institute Fashion Summer Camp",
+      "kind": "register",
+      "date": "2027-07-05",
+      "sendOn": "2027-07-04",
+      "when": "Monday, July 5 · Last day",
+      "text": "Registration closes for the July 12 kids’ session."
+    },
+    {
+      "id": "campreg-made-institute-summer-camp-2027-07-05-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "made-institute-summer-camp"
+      ],
+      "title": "Made Institute Fashion Summer Camp",
+      "url": "https://phillyafterschool.org/summer-camps/made-institute-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "last",
+      "say": "last day to enroll at Made Institute Fashion Summer Camp",
+      "kind": "today",
+      "date": "2027-07-05",
+      "sendOn": "2027-07-05",
+      "when": "Today, Monday, July 5 · Last day",
+      "text": "Registration closes for the July 12 kids’ session."
+    },
+    {
+      "id": "campreg-made-institute-summer-camp-2027-07-19",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "made-institute-summer-camp"
+      ],
+      "title": "Made Institute Fashion Summer Camp",
+      "url": "https://phillyafterschool.org/summer-camps/made-institute-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "last",
+      "say": "last day to enroll at Made Institute Fashion Summer Camp",
+      "kind": "register",
+      "date": "2027-07-19",
+      "sendOn": "2027-07-18",
+      "when": "Monday, July 19 · Last day",
+      "text": "Registration closes for the July 26 kids’ session."
+    },
+    {
+      "id": "campreg-made-institute-summer-camp-2027-07-19-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "made-institute-summer-camp"
+      ],
+      "title": "Made Institute Fashion Summer Camp",
+      "url": "https://phillyafterschool.org/summer-camps/made-institute-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "last",
+      "say": "last day to enroll at Made Institute Fashion Summer Camp",
+      "kind": "today",
+      "date": "2027-07-19",
+      "sendOn": "2027-07-19",
+      "when": "Today, Monday, July 19 · Last day",
+      "text": "Registration closes for the July 26 kids’ session."
+    },
+    {
+      "id": "campreg-made-institute-summer-camp-2027-08-02",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "made-institute-summer-camp"
+      ],
+      "title": "Made Institute Fashion Summer Camp",
+      "url": "https://phillyafterschool.org/summer-camps/made-institute-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "last",
+      "say": "last day to enroll at Made Institute Fashion Summer Camp",
+      "kind": "register",
+      "date": "2027-08-02",
+      "sendOn": "2027-08-01",
+      "when": "Monday, August 2 · Last day",
+      "text": "Registration closes for the August 9 tween and teen session."
+    },
+    {
+      "id": "campreg-made-institute-summer-camp-2027-08-02-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "made-institute-summer-camp"
+      ],
+      "title": "Made Institute Fashion Summer Camp",
+      "url": "https://phillyafterschool.org/summer-camps/made-institute-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "last",
+      "say": "last day to enroll at Made Institute Fashion Summer Camp",
+      "kind": "today",
+      "date": "2027-08-02",
+      "sendOn": "2027-08-02",
+      "when": "Today, Monday, August 2 · Last day",
+      "text": "Registration closes for the August 9 tween and teen session."
     }
   ]
 }

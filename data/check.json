@@ -9334,9 +9334,9 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 82,
-      "showingNextSummer": 45,
-      "needingABrowser": 46,
+      "camps": 84,
+      "showingNextSummer": 47,
+      "needingABrowser": 48,
       "needingAPerson": 2,
       "notReadYet": 29
     },
@@ -9848,17 +9848,6 @@
         "signup": "Registration for 2027 was open on PAFA’s CourseStorm site when we checked on November 1, 2026; the page gives no opening date."
       },
       {
-        "camp": "camp-tps",
-        "name": "Camp TPS at The Philadelphia School",
-        "season": 2027,
-        "checked": "2026-12-17",
-        "url": "https://www.tpschool.org/tps-experience/camptps",
-        "how": "browser",
-        "look": "Season dates are in the intro of the Camp TPS page. The price range and daily hours are on the linked Rates & Info page, and per-camp weeks are in the linked catalog.",
-        "notes": "A plain fetch got HTTP 403 on 2026-12-17; a browser read the page.",
-        "signup": "The page says registration for each camp will open soon; families outside TPS can join its mailing list to hear the registration dates."
-      },
-      {
         "camp": "macguffin-camps",
         "name": "MacGuffin Theatre & Film Company",
         "season": 2027,
@@ -10177,6 +10166,39 @@
         "look": "The Ethical Society page gives the number of weeks, the price and the early-bird date in two short paragraphs. The Bok page (/summer-camp-1) gives the ages, daily schedule and refund dates.",
         "notes": "The week dates are only on Bookeo, which a person reads (see data/reading.json). The site answers HTTP 429 after a few pages, so open only these two.",
         "signup": "Booking for the Ethical Society camp is open. The Bok page says 2027 information and booking are coming soon."
+      },
+      {
+        "camp": "camp-kef",
+        "name": "Camp Kef at the Kaiserman JCC",
+        "season": 2027,
+        "checked": "2026-12-24",
+        "url": "https://www.campkefjcc.com/register",
+        "how": "browser",
+        "look": "The register page gives the hours, the eight weeks and, in a “Table Master” frame under “RATES AND FEES (2027)”, the weekly price by unit. Care fees are on /faqs, the aid deadline on /financialaid and the bus plan on /explore.",
+        "notes": "Read in a browser on 2026-12-24. The price table is a frame that loads only once scrolled to, so the page’s own text leaves it out. phillyjcc.com answers HTTP 403.",
+        "signup": "Registration for 2027 is open."
+      },
+      {
+        "camp": "camp-tps",
+        "name": "Camp TPS at The Philadelphia School",
+        "season": 2027,
+        "checked": "2026-12-24",
+        "url": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+        "how": "browser",
+        "look": "The season is at the top of the Summer Camp page, with the 2027 catalog by week and grade below it. The price range, hours and holidays are under “Summer Camp FAQs”, and the grant’s application dates are under “Summer Programming Scholarship Opportunity”.",
+        "notes": "The FAQ answers sit in closed accordions, so a browser’s visible text leaves them out; they are in the page’s own text. A plain fetch got HTTP 403 on 2026-12-17. The old Rates & Info page is gone.",
+        "signup": "Registration for summer 2027 is open online."
+      },
+      {
+        "camp": "made-institute-summer-camp",
+        "name": "Made Institute Fashion Summer Camp",
+        "season": 2027,
+        "checked": "2026-12-24",
+        "url": "https://made-institute.com/summer-camp",
+        "how": "browser",
+        "look": "Two blocks, Kids and T(w)een, each with a price, dates, hours and registration deadlines; the year is beside each session in the date picker.",
+        "notes": "Read in a browser on 2026-12-24. The registration deadlines are printed without a year.",
+        "signup": "The 2027 sessions are on sale on the page. Each closes a week before it starts: June 7, July 5 and July 19 for the kids’ sessions, and August 2 for the tween and teen session."
       },
       {
         "camp": "music-theatre-philly-camp",

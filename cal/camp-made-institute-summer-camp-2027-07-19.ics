@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-made-institute-summer-camp-2027-07-19@phillyaftersc
+ hool.org
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270720
+SUMMARY:Made Institute Fashion Summer Camp: Registration clo
+ ses for the July 26 kids’ session
+DESCRIPTION:https://made-institute.com/summer-camp?utm_sourc
+ e=phillyafterschool.org&utm_medium=referral&utm_campaign=dir
+ ectory&utm_content=calendar\n\nFrom Philly After School: htt
+ ps://phillyafterschool.org/
+URL:https://made-institute.com/summer-camp
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Made Institute Fashion Summer Camp: Registration
+  closes for the July 26 kids’ session
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

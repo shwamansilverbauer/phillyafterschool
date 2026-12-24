@@ -1424,7 +1424,7 @@
     {
       "id": "camp-tps",
       "name": "Camp TPS at The Philadelphia School",
-      "what": "City Country Day Camps with water play for younger kids, plus about 35 one-week enrichment camps up to 8th grade.",
+      "what": "City Country Day Camps with water play for younger kids and pool swimming for older ones, plus one-week enrichment camps for kindergarten to 8th grade.",
       "types": [
         "daycamp"
       ],
@@ -1433,10 +1433,10 @@
       "ageMax": 14,
       "season": 2027,
       "weeks": "June 21 to August 27, 2027",
-      "hours": "9:30 am to 3:30 pm, with drop-off from 8:30 and pick-up to 4",
-      "cost": "$250 to $575 a week, depending on the camp",
-      "weekly": 250,
-      "aid": "Links to the Youth Access to Opportunities Grant.",
+      "hours": "9:30 am to 4 pm, with drop-off from 8:30 am and pick-up to 4:30 pm",
+      "cost": "$385 to $600 a week, depending on the camp; one overnight option is $800",
+      "weekly": 385,
+      "aid": "Takes part in the Youth Access to Opportunities Grant, a scholarship for Philadelphia families. Applications open February 8, 2027 and stay open through the end of April.",
       "address": "2501 Lombard St",
       "neighborhoods": [
         "Fitler Square"
@@ -1444,7 +1444,7 @@
       "phone": "215-545-5323",
       "website": "https://www.tpschool.org/tps-experience/camptps",
       "price": "paid",
-      "note": "The 2027 dates are posted, but the price range comes from the Rates & Info page, which doesn’t name a year, and the camp list shown is still 2026’s. The price is a range across many camps; the low end may be a shorter or particular camp.",
+      "note": "Camp TPS closes for Juneteenth and Independence Day. New enrollments after April 12 must be paid in full and may have a $50 late fee.",
       "program": "the-philadelphia-school",
       "sources": [
         {
@@ -1456,18 +1456,18 @@
           "url": "https://www.tpschool.org/tps-experience/camptps/summer-camp"
         }
       ],
-      "checked": "2026-12-17",
+      "checked": "2026-12-24",
       "check": {
-        "url": "https://www.tpschool.org/tps-experience/camptps",
+        "url": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
         "how": "browser",
-        "look": "Season dates are in the intro of the Camp TPS page. The price range and daily hours are on the linked Rates & Info page, and per-camp weeks are in the linked catalog.",
-        "notes": "A plain fetch got HTTP 403 on 2026-12-17; a browser read the page."
+        "look": "The season is at the top of the Summer Camp page, with the 2027 catalog by week and grade below it. The price range, hours and holidays are under “Summer Camp FAQs”, and the grant’s application dates are under “Summer Programming Scholarship Opportunity”.",
+        "notes": "The FAQ answers sit in closed accordions, so a browser’s visible text leaves them out; they are in the page’s own text. A plain fetch got HTTP 403 on 2026-12-17. The old Rates & Info page is gone."
       },
-      "signup": "The page says registration for each camp will open soon; families outside TPS can join its mailing list to hear the registration dates.",
+      "signup": "Registration for summer 2027 is open online.",
       "updates": [
         {
-          "date": "2026-11-01",
-          "text": "Summer 2027 dates are posted: camps run June 21 to August 27, 2027 for ages 4–14. Registration opens in early December. Prices for 2027 are not posted yet; last summer’s range was $250 to $575 a week."
+          "date": "2026-12-24",
+          "text": "Summer 2027 sign-ups are open."
         }
       ]
     },
@@ -3918,6 +3918,149 @@
         "how": "browser",
         "look": "The Ethical Society page gives the number of weeks, the price and the early-bird date in two short paragraphs. The Bok page (/summer-camp-1) gives the ages, daily schedule and refund dates.",
         "notes": "The week dates are only on Bookeo, which a person reads (see data/reading.json). The site answers HTTP 429 after a few pages, so open only these two."
+      }
+    },
+    {
+      "id": "made-institute-summer-camp",
+      "name": "Made Institute Fashion Summer Camp",
+      "what": "Two-week fashion day camps in West Philadelphia where kids and teens make mood boards, sketch, learn to sew and finish with their own outfits and a styled photoshoot.",
+      "types": [
+        "art"
+      ],
+      "ages": "Ages 6–10 for the kids’ camp; ages 11 and up for the tween and teen camp",
+      "ageMin": 6,
+      "season": 2027,
+      "weeks": "June 14 to August 20, 2027, in four two-week sessions: June 14 to 25, July 12 to 23 and July 26 to August 6 for ages 6–10, and August 9 to 20 for ages 11 and up",
+      "runs": [
+        [
+          "2027-06-14",
+          "2027-06-25"
+        ],
+        [
+          "2027-07-12",
+          "2027-07-23"
+        ],
+        [
+          "2027-07-26",
+          "2027-08-06"
+        ],
+        [
+          "2027-08-09",
+          "2027-08-20"
+        ]
+      ],
+      "hours": "9 am to 3 pm",
+      "extended": "Aftercare 3 to 5:30 pm, $300 a session.",
+      "cost": "From $950 for a two-week session",
+      "price": "paid",
+      "address": "4719 Pine St",
+      "neighborhoods": [
+        "West Philadelphia"
+      ],
+      "phone": "855-623-3745",
+      "website": "https://made-institute.com/summer-camp",
+      "signup": "The 2027 sessions are on sale on the page. Each closes a week before it starts: June 7, July 5 and July 19 for the kids’ sessions, and August 2 for the tween and teen session.",
+      "dates": [
+        {
+          "date": "2027-06-07",
+          "label": "Registration closes for the June 14 kids’ session",
+          "kind": "last"
+        },
+        {
+          "date": "2027-07-05",
+          "label": "Registration closes for the July 12 kids’ session",
+          "kind": "last"
+        },
+        {
+          "date": "2027-07-19",
+          "label": "Registration closes for the July 26 kids’ session",
+          "kind": "last"
+        },
+        {
+          "date": "2027-08-02",
+          "label": "Registration closes for the August 9 tween and teen session",
+          "kind": "last"
+        }
+      ],
+      "note": "The page gives the first session’s last day as June 24 in one place and June 25 in another. Supplies are included for the kids’ camp; the tween and teen camp has a list to bring.",
+      "sources": [
+        {
+          "label": "Made Institute summer camp",
+          "url": "https://made-institute.com/summer-camp"
+        }
+      ],
+      "checked": "2026-12-24",
+      "check": {
+        "url": "https://made-institute.com/summer-camp",
+        "how": "browser",
+        "look": "Two blocks, Kids and T(w)een, each with a price, dates, hours and registration deadlines; the year is beside each session in the date picker.",
+        "notes": "Read in a browser on 2026-12-24. The registration deadlines are printed without a year."
+      }
+    },
+    {
+      "id": "camp-kef",
+      "name": "Camp Kef at the Kaiserman JCC",
+      "what": "A Jewish day camp on the Kaiserman JCC’s campus in Wynnewood, with daily swimming or water play, sports, arts, music, STEM and weekly Shabbat, in seven units by age.",
+      "types": [
+        "daycamp"
+      ],
+      "ages": "Infants to 10th grade",
+      "ageMin": 0,
+      "ageMax": 15,
+      "season": 2027,
+      "weeks": "June 21 to August 13, 2027, in eight one-week sessions; no camp July 5",
+      "hours": "8:45 am to 3:30 pm",
+      "extended": "Early care from 7:30 am, $50 a week. Late care 4 to 6 pm, $80 a week.",
+      "cost": "$655 a week through 7th grade; $350 a week for grades 8–10",
+      "weekly": 655,
+      "price": "paid",
+      "aid": "The Kaiserman JCC offers financial aid to families who qualify; many awards are 5% to 15% of tuition. Applications are due April 15, 2027.",
+      "town": "Wynnewood, PA",
+      "address": "45 Haverford Rd, Wynnewood, PA 19096",
+      "phone": "610-896-7770",
+      "website": "https://www.campkefjcc.com/",
+      "registerUrl": "https://www.campkefjcc.com/register",
+      "signup": "Registration for 2027 is open.",
+      "dates": [
+        {
+          "date": "2027-04-15",
+          "label": "Camp Kef financial aid applications due",
+          "kind": "aid"
+        }
+      ],
+      "note": "The camp says it will pilot a bus in summer 2027, for an extra fee, with pickups planned in Center City and Northwest Philadelphia; the routes and price aren’t posted yet.",
+      "vouch": {
+        "kind": "nonprofit",
+        "ein": "270841715"
+      },
+      "sources": [
+        {
+          "label": "Camp Kef",
+          "url": "https://www.campkefjcc.com/"
+        },
+        {
+          "label": "Camp Kef: dates and rates",
+          "url": "https://www.campkefjcc.com/register"
+        },
+        {
+          "label": "Camp Kef FAQs",
+          "url": "https://www.campkefjcc.com/faqs"
+        },
+        {
+          "label": "Camp Kef financial aid",
+          "url": "https://www.campkefjcc.com/financialaid"
+        },
+        {
+          "label": "Explore Camp Kef",
+          "url": "https://www.campkefjcc.com/explore"
+        }
+      ],
+      "checked": "2026-12-24",
+      "check": {
+        "url": "https://www.campkefjcc.com/register",
+        "how": "browser",
+        "look": "The register page gives the hours, the eight weeks and, in a “Table Master” frame under “RATES AND FEES (2027)”, the weekly price by unit. Care fees are on /faqs, the aid deadline on /financialaid and the bus plan on /explore.",
+        "notes": "Read in a browser on 2026-12-24. The price table is a frame that loads only once scrolled to, so the page’s own text leaves it out. phillyjcc.com answers HTTP 403."
       }
     }
   ],
