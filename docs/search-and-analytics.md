@@ -58,8 +58,11 @@ the account they make, once, as a word and a school. It answers one question: wh
   `direct`, and `users.source_school`. Nothing changes it afterwards, and it is deleted with the account. An account from
   before this was built has `''` and is in none of the counts.
 - **In GA4.** `pas_signup`'s last step (`signed_in`, for a new account) carries `signup_source`, the word the account
-  keeps and never the school: the server's answer gives it, so the two splits agree. One new dimension, a row to add on
-  the Dimensions tab of the GA4 Admin sheet, and the Tag Manager file to import again.
+  keeps and never the school: the server's answer gives it. The two splits don't agree, and By school is the one to go
+  by. GA4 only hears about a sign-up finished on the sign-up page or the managers' page, by the code or with Google
+  (`signupStep()` in `src/groups.js`), so it counts fewer: not one finished from the email's link, in the review form or
+  in the sign-in box of any other page. One new dimension, a row to add on the Dimensions tab of the GA4 Admin sheet, and
+  the Tag Manager file to import again.
 
 ## Numbers by school
 
@@ -72,10 +75,24 @@ the account they make, once, as a word and a school. It answers one question: wh
   plan kept or changed, or an event put on My kids' calendar, in those days.
 - **How planning is counted.** Families' kept plans are never read to count them (rule 6 in the master plan's "Rules for
   every step"). When a plan is saved, `planned_today()` writes that day in `users.planned`, over the one before it: a
-  date, nothing about the plan. The Build your week page sends its kept weeks along when it is only opened, so it says
-  itself whether one is really different (`changed` on `sync`, worked out in `src/groups.js`): looking at a plan isn't
-  planning. Counting starts the day this went live (`numbers_since` in `meta`, which the page shows), and a plan kept
-  before then counts once it is changed.
+  date, nothing about the plan. Looking at a plan isn't planning, and all three planners save when they are only opened,
+  so the page says itself whether the family changed anything: `changed`, worked out in `src/groups.js`.
+  - **Build your week** sends its kept weeks along on `sync`, which counts only when `changed` is true. A week changed
+    with no connection is found at the next visit, by comparing it with the profile's copy. Only picks the site still
+    lists are compared (`listed()`), because the server drops a program at a school it has left, or a weekend class on a
+    day it no longer meets, and the page keeps it.
+  - **Days off and summer** (`keepPlan()`) send `changed` with `daysoff_save` and `summer_save`, which count unless it is
+    exactly `false`. As the page opens it compares its plan with the profile's copy (`samePicks()`), by the picks and
+    ticks it can still show: a day gone by, a camp no longer listed, a child added with nothing planned or a child's name
+    is no change. When those are the same, everything the page sends says `false` until the family changes something on
+    it: the save as it opens, a second one because the first was slow, and the one as the page is left. If the profile can't
+    be read there is nothing to compare, so nothing is sent until the family changes something, and the next visit looks
+    again.
+  - **A save that doesn't say** counts: a tick on the To do page or My kids' calendar, and an older copy of the script.
+    So do a first save and a change made with no connection or signed out, once it reaches the profile.
+
+  Counting starts the day this went live (`numbers_since` in `meta`, which the page shows), and a plan kept before then
+  counts once it is changed.
 - **The ladder** each school climbs, five steps in order: its page is live; ten accounts have saved it as their school;
   it has a captain; a program that serves it has claimed its listing; its programs have three reviews between them. A
   school stands on the last step it reached with none missed below (`school_ladder()`, with what each step asks for in

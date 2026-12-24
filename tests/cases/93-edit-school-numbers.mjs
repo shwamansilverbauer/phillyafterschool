@@ -159,3 +159,14 @@ test('By school opens with Numbers and nothing else, is quiet and out of search 
   ok(m.TextBody.indexOf('The number to watch') < m.TextBody.indexOf('Published yesterday'), 'before everything else');
   site.unmeta('summary_day');
 });
+
+test('a days-off plan or a summer that says it hasn’t changed is saved and leaves the day alone; only a plain false does, so a page that doesn’t say, and a tick on the To do page, count as they did', async ({ api, site }) => {
+  const rae = api().as(someone('num'), 'Rae', 'Fox'), day = () => site.sql(`SELECT planned FROM users WHERE email = '${rae.email}'`)[0].planned, { season, ids } = twoCamps(), [d1, d2] = upcomingDaysOff();
+  const plans = [['daysoff', d => ({ y: schoolYearStart(), kids: [{ name: 'Bo', d }] }), { [d1]: 'home' }, { [d1]: 'home', [d2]: 'away' }, k => k.d], ['summer', w => ({ y: season, kids: [{ name: 'Bo', w }] }), { [`${season}-06-22`]: [ids[0]] }, { [`${season}-06-22`]: ['home'] }, k => k.w]];
+  for (const [field, plan, first, then, picks] of plans) {
+    const save = async (p, more = {}) => { const r = await rae.okay('POST', field + '_save', { [field]: plan(p), ...more }); deepEq(picks(r[field].kids[0]), p, field + ': saved either way'); return day(); };
+    if (field === 'daysoff') eq(await save(first, { changed: false }), '', 'nothing planned yet, and still nothing');
+    const today = await save(first); matches(today, /^\d{4}-\d\d-\d\d$/);
+    for (const more of [{ changed: false }, {}, { changed: true }, { changed: null }, { changed: 0 }, { changed: '' }, { changed: 'false' }]) { age(site, rae.email, 40); const was = day(); eq(await save(then, more), more.changed === false ? was : today, field + ' ' + JSON.stringify(more)); }
+  }
+});

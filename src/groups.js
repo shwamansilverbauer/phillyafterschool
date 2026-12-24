@@ -5000,29 +5000,50 @@
     });
     r.kids.forEach(function (k, j) { if (used.indexOf(j) < 0) clear(k); });   // the profile's copy is the whole plan
   }
+  // Whether two copies of a plan have the same picks, of the ones this page can still show (shown: one child's, as text).
+  // A day that has gone by, a camp the site no longer lists and a child with nothing planned are no difference. Children
+  // are told apart by first name; one whose name the other copy doesn't have (a child named since) is taken in order.
+  function samePicks(a, b, shown) {
+    var all = function (copy) { return ((copy && copy.kids) || []).map(function (k) { return { n: firstWord(k.name).toLowerCase(), p: shown(k) }; }); };
+    var named = function (list) { return function (k) { return !!k.n && list.some(function (x) { return x.n === k.n; }); }; };
+    var picks = function (list) { return list.map(function (k) { return k.p; }).join('\n'); };
+    var A = all(a), B = all(b), restB = B.filter(function (k) { return k.p; });
+    var restA = A.filter(function (k) {
+      if (!k.p) return false;
+      for (var i = 0; i < restB.length; i++) if (restB[i].n === k.n && restB[i].p === k.p) { restB.splice(i, 1); return false; }
+      return true;
+    });
+    if (restA.some(named(B)) || restB.some(named(A))) return false;   // the same child, with other picks
+    return picks(restA) === picks(restB);
+  }
   // K: box (where the panel is drawn), plan (what site.js exposes), field (the profile's name for it: its actions are
   // field_save and field_delete), flag (set on this device while it is kept), next (where signing in comes back to),
-  // event (the analytics event), n (the words for it), has(), body(), apply(copy), line(copy), empty and gets (two hints).
+  // event (the analytics event), n (the words for it), has(), body(), shown(kid) (that child's picks the page can still
+  // show, ticks too, as text; '' for none), apply(copy), line(copy), empty and gets (two hints).
   function keepPlan(K) {
     var box = K.box, plan = K.plan, n = K.n;
     var me = null, kept = null, loaded = false, note = '', bad = false, timer = null, sent = '', sending = '', busy = false, failed = false;
     var OFF = K.flag + 'Off';   // set on this device while the plan is taken out of the profile
+    // The plan as the profile is known to have it, in the words a save sends. A save goes out when the page is only opened
+    // too, so each one says whether the family changed anything ("changed"): the account notes the day unless it says no
+    // (step P9a). '' until that is known, so a first save, and a change made offline or signed out, counts.
+    var asKept = '';
     var ros = function () { return plan.rosters(); };
     var tell = function (action) { var o = { event: K.event, action: action }; plan.track(o); };
     var push = function (then) {
-      var body = K.body(), text = JSON.stringify(body), data = {}; data[K.field] = body;
+      var body = K.body(), text = JSON.stringify(body), data = { changed: text !== asKept }; data[K.field] = body;
       busy = true; sending = text;
       call(K.field + '_save', data, '', true).then(function (d) {   // finished even if the page is left while it is on its way
         busy = false;
         if (d.http === 401) { me = null; note = 'Sign in again to keep ' + n.your + ' up to date in your profile.'; bad = true; draw(); return; }
         if (!d.ok) { failed = true; note = d.message || 'That didn’t save. Try again.'; bad = true; draw(); return; }
-        failed = false; sent = text; kept = d[K.field]; ros()[K.flag] = { u: kept.updated }; delete ros()[OFF]; plan.save();
+        failed = false; sent = asKept = text; kept = d[K.field]; ros()[K.flag] = { u: kept.updated }; delete ros()[OFF]; plan.save();
         if (K.after) K.after();
         if (then) then();
         if (JSON.stringify(K.body()) !== sent) plan.onSave();   // changed again while that was on its way
       });
     };
-    var apply = function (copy) { K.apply(copy); ros()[K.flag] = { u: copy.updated }; delete ros()[OFF]; sent = JSON.stringify(K.body()); plan.save(); plan.redraw(); };
+    var apply = function (copy) { K.apply(copy); ros()[K.flag] = { u: copy.updated }; delete ros()[OFF]; sent = asKept = JSON.stringify(K.body()); plan.save(); plan.redraw(); };
     // Signed in, the plan keeps itself. A plan here and none in the profile is sent; one in the profile and none here
     // is put on this device. Both, never tied together, is left for the parent to choose between.
     var auto = function () {
@@ -5055,7 +5076,7 @@
       if (linked) {
         box.appendChild(el('p', null, n.It + ' is kept in your profile. Changes you make here save themselves, and show up on your other devices.'));
         var stop = btn('clear', 'Take it out of my profile');
-        twoTap(stop, 'Tap again to take it out', function () { call(K.field + '_delete', {}).then(function (d) { if (!d.ok) return; kept = null; ros()[K.flag] = null; ros()[OFF] = 1; plan.save(); note = 'Taken out of your profile. It’s still on this device.'; bad = false; tell('profile_stop'); draw(); }); });
+        twoTap(stop, 'Tap again to take it out', function () { call(K.field + '_delete', {}).then(function (d) { if (!d.ok) return; kept = null; asKept = ''; ros()[K.flag] = null; ros()[OFF] = 1; plan.save(); note = 'Taken out of your profile. It’s still on this device.'; bad = false; tell('profile_stop'); draw(); }); });
         acts.appendChild(stop);
       } else if (there) {
         box.appendChild(el('p', null, 'Your profile already has ' + n.a + ': ' + K.line(there) + '.'));
@@ -5100,7 +5121,7 @@
       var data = {}; data[K.field] = K.body();
       var text = JSON.stringify(data[K.field]);
       if (text === (busy ? sending : sent)) return;
-      sent = sending = text;
+      sent = sending = text; data.changed = text !== asKept;
       call(K.field + '_save', data, '', true);
     };
     window.addEventListener('pagehide', flush);
@@ -5111,14 +5132,19 @@
       set('pas-in', '1'); me = d.user; draw();
       call('profile').then(function (p) {
         loaded = true;
-        if (!p.ok) { note = 'Couldn’t reach your profile just now.'; bad = true; draw(); return; }
+        if (!p.ok) { sent = JSON.stringify(K.body()); note = 'Couldn’t reach your profile just now.'; bad = true; draw(); return; }   // nothing to compare with: only a change on the page is sent, and the next visit looks again
         seedKids(p.kids, plan);
         if (plan.favorites) plan.favorites(p.favorites || []);
         kept = p[K.field] || null;
         var link = ros()[K.flag];
         if (link && !kept) { ros()[K.flag] = null; ros()[OFF] = 1; plan.save(); }                   // taken out of the profile somewhere else: it stays out here too
         else if (link && kept.y === plan.year && kept.updated > link.u) apply(kept);             // changed on another device since
-        else if (link) { sent = ''; if (JSON.stringify(K.body()) !== JSON.stringify({ y: kept.y, kids: kept.kids })) push(); }   // changed here while signed out or offline
+        else if (link) {
+          sent = '';
+          var here = K.body();
+          if (samePicks(here, kept, K.shown)) asKept = JSON.stringify(here);   // only opened: whatever this visit sends before a change on the page says so
+          if (JSON.stringify(here) !== JSON.stringify({ y: kept.y, kids: kept.kids })) push();   // changed here while signed out or offline, or a day has gone by, or a child was added since
+        }
         was = ''; plan.onSave();
       });
     });
@@ -5139,6 +5165,12 @@
     has: function () { return summer.rosters().kids.some(function (k) { return k.sum && k.sum.y === summer.year && Object.keys(k.sum.w || {}).length > 0; }); },
     // ok: the camp weeks ticked "signed up", only where the camp is on that week
     body: function () { return { y: summer.year, kids: summer.rosters().kids.map(function (k) { var s = k.sum && k.sum.y === summer.year ? k.sum : {}, w = s.w || {}; return { name: firstWord(k.name), w: w, ok: summer.cleanOk(s.ok, w) }; }) }; },
+    shown: function (k) {
+      return summer.weeks.map(function (d) {
+        var ids = ((k.w && k.w[d]) || []).filter(function (id) { return summer.camps[id]; }).sort(), ok = (k.ok && k.ok[d]) || [];
+        return ids.length ? d + ' ' + ids.map(function (id) { return id + (ok.indexOf(id) > -1 ? ' ok' : ''); }).join(', ') : '';
+      }).filter(Boolean).join('; ');
+    },
     apply: function (sm) {
       matchKids(summer, sm, function (k, sk) {
         var w = {};
@@ -5172,6 +5204,7 @@
       has: function () { return daysOff.rosters().kids.some(function (k) { return Object.keys(offPicks(k)).length > 0; }); },
       // the days ticked "signed up": only days that have a program on them, in date order
       body: function () { return { y: daysOff.year, kids: daysOff.rosters().kids.map(function (k) { var d = offPicks(k); return { name: firstWord(k.name), d: d, ok: Object.keys(d).filter(function (day) { return !OWN_DAY.test(d[day]) && k.offOk && k.offOk[day]; }).sort() }; }) }; },
+      shown: function (k) { var d = offPicks({ off: k.d }), ok = k.ok || []; return daysOff.days.filter(function (day) { return d[day]; }).map(function (day) { return day + ' ' + d[day] + (ok.indexOf(day) > -1 ? ' ok' : ''); }).join('; '); },
       apply: function (copy) {
         // Only the days still to come are replaced: a day that has gone by keeps whatever this device had.
         var wipe = function (k) { daysOff.days.forEach(function (day) { if (k.off) delete k.off[day]; if (k.offOk) delete k.offOk[day]; }); };
@@ -5265,6 +5298,15 @@
     var weekText = function (k) { return JSON.stringify([firstWord(k.name), toFull(k.now), toFull(k.next)]); };
     board.rosters().kids.forEach(function (k) { if (k.prof) asKept[k.prof.id] = weekText(k); });
     var sameWeek = function (a, b) { a = a || {}; b = b || {}; return Object.keys(a).concat(Object.keys(b)).every(function (d) { return (a[d] || []).join('|') === (b[d] || []).join('|'); }); };
+    // The picks of a week that the site still lists. The server keeps no others, so when a program leaves a school, or a
+    // class moves off a Saturday, the pick stays on this page and goes from the profile's copy. That is the site's change,
+    // not the family's.
+    var listed = function (w) {
+      var full = toFull({ days: w, wk: w }), id = function (e) { return e.split('~')[0]; };
+      DAYS.forEach(function (d) { full[d[0]] = full[d[0]].filter(function (e) { var at = id(e).split('.'); return !!(P[at[0]].schools || {})[at[1]]; }); });
+      WKDAYS.forEach(function (d) { full[d[0]] = full[d[0]].filter(function (e) { return (((weekendOf || {})[id(e)] || {}).days || []).indexOf(d[0]) > -1; }); });
+      return full;
+    };
     var timer = null, lastSent = '';
     var syncNow = function (leaving) {
       timer = null;
@@ -5352,7 +5394,7 @@
         var w = (p.weeks || []).filter(function (x) { return x.id === k.prof.id; })[0];
         if (!w) { k.prof = null; k.profOff = 1; changed = true; return; }   // taken out of the profile somewhere else: it stays out here too
         if (w.updated > k.prof.u) { applyWeek(k, w); changed = true; }
-        else if (w.updated === k.prof.u && !(sameWeek(toFull(k.now), w.now) && sameWeek(toFull(k.next), w.next))) asKept[w.id] = '';   // changed here while signed out or offline: the next sync takes it, as a change
+        else if (w.updated === k.prof.u && !(sameWeek(listed(toFull(k.now)), listed(w.now)) && sameWeek(listed(toFull(k.next)), listed(w.next)))) asKept[w.id] = '';   // changed here while signed out or offline: the next sync takes it, as a change
       });
       if (changed) { board.save(); board.redraw(); }
     };
