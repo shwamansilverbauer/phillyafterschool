@@ -1,14 +1,16 @@
 // Following events and adding them (step B3) on the site's side: the follow keys and what each is called, signing in from
 // a tick, "Put them on my calendar automatically", an event put on My kids' calendar and taken off for both co-parents
 // with nothing counted but a number, the profile's Upcoming events and Upcoming notifications and what stopping one does
-// to them, the morning's notification, stop links, the one email when an event on a calendar is cancelled or changed
+// to them, the morning's notification, stop links, a listing stopped on the site taking its events with it (for the email
+// job and the notifications too), the one email when an event on a calendar is cancelled or changed
 // (after ten minutes, not at night, once), the account deleted, and the switch off. The tests' pages are built for a day
 // of their own, so most requests here say which day it is (test_evday). No real inbox, device or program is touched.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, ok, eq, deepEq, includes, excludes, matches, person, someone, TODAY } from '../lib/harness.mjs';
-import { OPEN, NIGHT, OFF, ONLINE, LATE, PAC, MADE, plus } from '../lib/events.mjs';
+import { OPEN, NIGHT, OFF, ONLINE, LATE, PAC, MADE, MJ_CAMP, plus } from '../lib/events.mjs';
+import { dueFor, withoutStopped } from '../../scripts/send-alerts.mjs';
 
 const DAY = 'test_evday=' + TODAY, on = (key, o = {}) => ({ key, on: true, test_evday: TODAY, ...o });
 const prof = (who, day = DAY) => who.okay('GET', 'profile', day);
@@ -94,6 +96,37 @@ test('following events (step B3): the stop link stops one follow; stopping a pro
   r = await stop('e:' + PAC, 'look'); matches(r.name, /^Events from/); eq(r.on, true); r = await stop('e:' + PAC, 'stop'); eq(r.muted, true); ok(r.left.some(x => x.k === PAC), 'its dates carry on'); p = await prof(pat); ok(!names(p.events).includes(OPEN.id));
   const m = await pat.okay('GET', 'marks'); ok(m.muted.some(x => x.k === 'e:' + PAC && /^Events from/.test(x.n))); await pat.okay('POST', 'unmute', { key: 'e:' + PAC }); ok(names((await prof(pat)).events).includes(OPEN.id), 'allowed again, by way of the neighborhood');
   r = await stop(`e:all@${hood}`, 'stop'); deepEq(r.left.map(x => x.k), [PAC]); await stop('*', 'stop'); eq((await pat.okay('GET', 'marks')).follows.length, 0); await api().fails('POST', 'stop', { c: 'a'.repeat(32), k: 'e:' + PAC, do: 'look' }, 'gone', 404);
+});
+
+test('following events (step B3): stopping only the listing on the site, whatever page that is done from, stops its events too; both are for the email list to be told, and neither the email job nor the morning’s notifications bring anything from it again; the same for a camp', async ctx => {
+  const { site, standin, api, push } = ctx, built = site.read('data/alerts.json'), feed = JSON.parse(built), SOON = '2026-11-11';
+  // The made-up camp's only event is cancelled, so the feed gets one from the camp while this runs: the open house's two entries, under its name.
+  feed.alerts.push(...feed.alerts.filter(a => a.events && a.events.id === OPEN.id).map(a => ({ ...a, id: a.id.replace(OPEN.id, 'b0000000098'), events: { ...a.events, id: 'b0000000098', host: MJ_CAMP, hoods: [] } })));
+  // What the email job would send over the next weeks to an address the email list still has both follows for, as when no browser has told it yet.
+  const emailed = async (who, key) => {
+    const stops = new Set((await api().okay('GET', 'stopped')).list), id = key.slice(2), at = { email: who.email, school: '', schools: [], programs: key[0] === 'p' ? [id] : [], camps: key[0] === 'c' ? [id] : [], waiting: [], weeks: [], events: [key], muted: [], only: {}, stopCode: (await who.okay('GET', 'marks')).stop, joined: '2026-10-01' };
+    const p = withoutStopped(at, stops, feed); return [...Array(45)].flatMap((_, i) => dueFor(p, feed, plus(TODAY, i)).flatMap(d => d.items.map(a => a.id)));
+  };
+  const posts = tag => push.posts.filter(x => x.path.endsWith('/' + tag)).length, people = [];
+  try {
+    fs.writeFileSync(path.join(site.pub, 'data/alerts.json'), JSON.stringify(feed));
+    for (const [key, event, t] of [[PAC, OPEN.id, 'prog'], [MJ_CAMP, 'b0000000098', 'camp']]) {
+      const pat = person(ctx), lee = person(ctx, 'Lee', 'Roe', 'l'), soon = `ev-${event}-soon-2026-11-14`; people.push(pat, lee);
+      for (const [who, tag] of [[pat, 'stop-' + t], [lee, 'keep-' + t]]) { await device(who, standin, tag); await who.okay('POST', 'follow', on(key)); const m = await who.okay('POST', 'follow', on('e:' + key, { auto: true })); await who.okay('POST', 'follow_synced', { keys: m.sync }); }
+      ok((await emailed(pat, key)).includes(soon), 'before: the email job has its event'); ok((await prof(pat)).ahead.some(d => d.items.some(i => i.id === soon)));
+      const m = await pat.okay('POST', 'follow', { key, on: false, test_evday: TODAY });
+      eq(m.follows.length, 0, 'both are off'); deepEq([...m.sync].sort((a, b) => a.k.length - b.k.length), [{ k: key, on: false }, { k: 'e:' + key, on: false }], 'both are for the email list to be told');
+      deepEq(await emailed(pat, key), [], 'nothing from it by email, even before the email list has been told'); ok((await emailed(lee, key)).includes(soon), 'someone who didn’t stop it still has it');
+      const p = await prof(pat); eq(p.ahead.length, 0); eq(p.eventFollows.length, 0); ok(!p.events.some(e => e.why.length));
+      await api().okay('POST', 'push_run', { any: true, today: SOON }); eq(posts('stop-' + t), 0, 'no notification from it'); eq(posts('keep-' + t), 1, 'and one for who still follows it');
+      eq((await pat.okay('POST', 'follow_synced', { keys: m.sync })).sync.length, 0); ok(!(await pat.okay('GET', 'marks')).muted.length, 'stopped, not muted, like the listing');
+    }
+    // following a listing without its events, there is only the one to stop; stopping the events leaves the listing
+    const kim = person(ctx, 'Kim', 'Roe', 'k'); await kim.okay('POST', 'follow', on(PAC)); deepEq((await kim.okay('POST', 'follow', { key: PAC, on: false })).sync, [{ k: PAC, on: false }]);
+    await kim.okay('POST', 'follow', on(PAC)); await kim.okay('POST', 'follow', on('e:' + PAC)); deepEq((await kim.okay('POST', 'follow', { key: 'e:' + PAC, on: false })).follows.map(x => x.k), [PAC]);
+    // with the switch off an event follow is kept as it was, whatever is stopped meanwhile
+    await kim.okay('POST', 'follow', on('e:' + PAC)); deepEq((await kim.okay('POST', 'follow', { key: PAC, on: false, test_ef: 'off' })).follows, []); deepEq((await kim.okay('GET', 'marks')).follows.map(x => x.k), ['e:' + PAC]);
+  } finally { fs.writeFileSync(path.join(site.pub, 'data/alerts.json'), built); for (const who of people) await who.okay('POST', 'push_off', { all: true }).catch(() => {}); }
 });
 
 test('following events (step B3): an event on a calendar that its program moves or cancels: one email and one notification to whoever added it, after ten minutes, not at night, once for each change; the page and the calendar say so at once', async ctx => {

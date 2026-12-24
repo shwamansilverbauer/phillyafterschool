@@ -269,8 +269,9 @@ wide box on a school page, the home page, the days-off page and `/alerts/` (thos
   `e:p:<program>` or `e:c:<camp>`, from the "Events" tick in the follow box of a listing that has one coming up; or
   `e:<type>@<neighborhood>`, from "Get events like these" on the bulletin. Nobody who follows a listing gets its events
   without ticking it. Under the tick, "Put them on my calendar automatically" is `follows.auto`. The browser tells
-  Klaviyo in the `events` property (`p:<program>`, `music@bella-vista`). See "Following events and adding them" in
-  `docs/events.md`.
+  Klaviyo in the `events` property (`p:<program>`, `music@bella-vista`). Turning a listing's follow off, on any page
+  or from an email, turns its events' follow off with it (`POST follow`, `POST stop`). See "Following events and adding
+  them" in `docs/events.md`.
 - **Signed out.** Tapping Follow or Save fetches `assets/groups.js` (listing pages don't carry it otherwise) and
   shows its sign-in form in the box. The sign-in is started with `next` set to `f:<key>` or `v:<key>`, and the
   server does the follow or the save itself when the sign-in finishes (`sign_in()`), so it also works when
@@ -333,8 +334,8 @@ each school that brought it, and "See everything you follow".
   isn't signed in. If the list can't be fetched the job fails without sending, and the next hourly run tries
   again. The owner's own browser still tells Klaviyo (`unappend`) the next time they visit signed in.
 - **Muted.** Stopping from an email mutes the listing: nothing about it is sent to that person, even when it
-  serves a school they follow. Unfollowing on the site only drops the direct follow. The account page lists muted
-  listings under "Stopped from an email" with "Allow emails again" (`POST unmute`); following the listing again
+  serves a school they follow. Unfollowing on the site only drops the direct follow, and its events' follow with it.
+  The account page lists muted listings under "Stopped from an email" with "Allow emails again" (`POST unmute`); following the listing again
   also clears it.
 - Tally keys `stop_one` and `stop_all` count the stops.
 

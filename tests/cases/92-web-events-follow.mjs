@@ -2,7 +2,8 @@
 // someone who already follows it, and the sign-in form in place for someone signed out), "Put them on my calendar
 // automatically", "Get events like these" on the bulletin with its calendar address, "Add to my calendar" on an event's
 // page signed in and signed out, the overview's "Coming up" and the account's two tabs with Remove, Add and Stop these,
-// and My kids' calendar with the event in its month, its list and its file; what analytics hears, what the email list
+// and My kids' calendar with the event in its month, its list and its file; a listing stopped from the sign-up calendar or
+// the profile, where there is no "Events" tick, taking its events with it; what analytics hears, what the email list
 // is told, and the account and the calendar asking no other site for anything. Made-up events and accounts only.
 import fs from 'node:fs';
 import { test, ok, eq, deepEq, includes, excludes, matches, someone, TODAY, codeIn } from '../lib/harness.mjs';
@@ -39,6 +40,27 @@ test('following events in a browser (step B3): on a phone, the Events tick on a 
   } finally { await t.close(); }
 });
 
+test('following events in a browser (step B3): a listing with nothing coming up, stopped from its row on the sign-up calendar or from the profile’s Following row, stops its events with it; the email list is told about both', async (ctx) => {
+  const { site, api } = ctx, pat = api().as(someone('evd'), 'Pat', 'Lee'), b = await ctx.browser(), t = await b.context(site, { sid: pat.cookie, mobile: true });
+  // two listings on the calendar, a program and a camp, whose own pages have no Events tick
+  const rows = [...site.read('sign-up-dates/index.html').matchAll(/class="follow follow-mini" data-follow="([pc]):([a-z0-9-]+)"/g)].map(m => ({ key: m[1] + ':' + m[2], id: m[2], prop: m[1] === 'p' ? 'programs' : 'camps' }));
+  const prog = rows.find(r => r.prop === 'programs' && !site.read(`programs/${r.id}/index.html`).includes('data-follow-events')), camp = rows.find(r => r.prop === 'camps'); ok(prog && camp, 'a program and a camp with a date ahead');
+  const told = (prop, value) => klaviyo(t).some(x => { const patch = ((JSON.parse(x).data || {}).meta || {}).patch_properties; return !!patch && !!patch.unappend && patch.unappend[prop] === value; });
+  const both = async r => { for (let i = 0; i < 100 && !(told(r.prop, r.id) && told('events', r.key)); i++) await new Promise(go => setTimeout(go, 50)); ok(told(r.prop, r.id), 'told the listing stopped'); ok(told('events', r.key), 'and its events'); };
+  try {
+    await listAnswers(t); await t.ctx.setExtraHTTPHeaders(EV);
+    for (const r of [prog, camp]) { await pat.okay('POST', 'follow', { key: r.key, on: true }); await pat.okay('POST', 'follow', { key: 'e:' + r.key, on: true }); } await pat.okay('POST', 'follow_synced', { keys: (await pat.okay('GET', 'marks')).sync });
+    // the row's own button on the sign-up calendar
+    const page = await t.open('/sign-up-dates/'), row = page.locator(`.follow-mini[data-follow="${prog.key}"]`).first(), button = row.locator('[data-follow-btn]'); await row.locator('[data-follow-btn].following').waitFor(); eq(await row.locator('[data-follow-ev]').count(), 0, 'no Events tick here');
+    await button.click(); await page.waitForFunction(k => [...document.querySelectorAll('.follow-mini')].some(x => x.getAttribute('data-follow') === k && /^Stopped\. No more emails about /.test(x.querySelector('[data-follow-status]').textContent)), prog.key);
+    deepEq((await pat.okay('GET', 'marks')).follows.map(x => x.k).sort(), [camp.key, 'e:' + camp.key].sort(), 'both are off, and the other listing is left alone'); await both(prog);
+    // the profile's Following row
+    await t.open('/profile/'); const following = page.locator('#following'); await following.locator('.pc-go').click(); const list = following.locator('.pc-editor li'); eq(await list.count(), 2); await list.getByRole('button', { name: /^Stop following (?!Events from)/ }).click();
+    await page.waitForFunction(() => document.querySelectorAll('#following .pc-editor li').length === 0); deepEq((await pat.okay('GET', 'marks')).follows, []); await both(camp);
+    eq(t.errors.length, 0, t.errors.join(' | '));
+  } finally { await t.close(); }
+});
+
 test('following events in a browser (step B3): signed out, the tick opens the sign-in form in place and is on once signed in; the bulletin’s box follows a kind near a neighborhood, and its calendar address says the same', async (ctx) => {
   const { site, standin } = ctx, b = await ctx.browser(), t = await b.context(site, { mobile: true }); site.unthrottleIp();
   try {
@@ -61,7 +83,7 @@ test('following events in a browser (step B3): “Add to my calendar” signed i
   const { site, api } = ctx, mail = someone('eva'), pat = api().as(mail, 'Pat', 'Lee'), b = await ctx.browser(), t = await b.context(site, { sid: pat.cookie, mobile: true });
   try {
     await t.ctx.setExtraHTTPHeaders(EV); const page = await t.open(`/bulletin/${OPEN.slug}/`), add = page.locator('[data-ev-add]'); eq(await add.innerText(), 'Add to my calendar'); ok(await page.getByRole('link', { name: 'Save it to my phone' }).isVisible()); ok(!(await page.locator('a.when-out[data-event-file]').isVisible()));
-    await add.click(); await page.waitForFunction(() => document.querySelector('[data-ev-add]').getAttribute('aria-pressed') === 'true'); includes(flat(await page.locator('[data-ev-said]').innerText()), 'It’s on My kids’ calendar. We’ll tell you if it moves or is cancelled. See the calendar'); deepEq(await layer(page, 'pas_event_add'), [{ event: 'pas_event_add', method: 'calendar' }]); ok(await fits(page));
+    await add.click(); await page.waitForFunction(() => document.querySelector('[data-ev-add]').getAttribute('aria-pressed') === 'true'); for (const x of [add, page.locator('[data-ev-said]')]) eq(await x.getAttribute('data-clarity-mask'), 'true', 'hidden from recordings'); includes(flat(await page.locator('[data-ev-said]').innerText()), 'It’s on My kids’ calendar. We’ll tell you if it moves or is cancelled. See the calendar'); deepEq(await layer(page, 'pas_event_add'), [{ event: 'pas_event_add', method: 'calendar' }]); ok(await fits(page));
     await shot(page, '3-event', { fullPage: false });
     await page.reload(); await page.waitForFunction(() => document.querySelector('[data-ev-add]').getAttribute('aria-pressed') === 'true'); await add.click(); await page.waitForFunction(() => document.querySelector('[data-ev-add]').getAttribute('aria-pressed') === 'false'); await add.click(); await page.waitForFunction(() => document.querySelector('[data-ev-add]').getAttribute('aria-pressed') === 'true');
     await pat.okay('POST', 'follow', { key: 'e:' + PAC, on: true }); await pat.okay('POST', 'follow', { key: 's:nebinger', on: true }); await pat.okay('POST', 'follow_synced', { keys: [{ k: 'e:' + PAC, on: true }, { k: 's:nebinger', on: true }] });

@@ -6187,6 +6187,10 @@ switch ($method . ' ' . $action) {
     if (!empty($in['on'])) {
       if (!follow_on($u['id'], $k, $k[0] === 'e' ? '' : follow_kinds(isset($in['kinds']) ? $in['kinds'] : null))) fail('full', 'That’s the most one account can follow (' . MAX_FOLLOWS . '). Stop following something first.');
     } else {
+      // Stopping a listing stops its events too, when they are followed (step B3), as POST stop does: here and not in the
+      // page, because most places that stop a listing have no "Events" tick (nothing coming up, the sign-up calendar, the
+      // profile). Both come back in "sync", so the browser tells the email list about both.
+      if (preg_match('~^[pc]:~', $k) && events_follow_on() && val('SELECT live FROM follows WHERE user_id = ? AND k = ?', array($u['id'], 'e:' . $k))) follow_off($u['id'], 'e:' . $k);
       follow_off($u['id'], $k);
     }
     // "Put them on my calendar automatically" on an events follow (step B3): what is coming up goes on at once
