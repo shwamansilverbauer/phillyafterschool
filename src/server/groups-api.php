@@ -1549,7 +1549,8 @@ function signup_source(string $raw): array {
   return array($m[1], isset($m[2]) && in_array($m[2], schools(), true) ? $m[2] : '');
 }
 // Someone kept or changed a plan just now: the day goes on their account. It is noted when it happens, so nothing ever
-// has to read the plans families keep to count them (rule 6 of the master plan's "Rules for every step").
+// has to read the plans families keep to count them (rule 6 of the master plan's "Rules for every step"). The planners
+// save when they are only opened too, so a save says whether the family changed anything ("changed").
 function planned_today(int $uid): void {
   try { q('UPDATE users SET planned = ? WHERE id = ? AND planned != ?', array(today_ny(), $uid, today_ny())); } catch (Exception $e) { /* counting never gets in the way */ }
 }
@@ -8199,7 +8200,7 @@ switch ($method . ' ' . $action) {
     $had = (bool) row('SELECT user_id FROM summers WHERE user_id = ?', array(home_id($u)));
     q('INSERT INTO summers (user_id, year, json, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET year = excluded.year, json = excluded.json, updated = excluded.updated', array(home_id($u), $s[0], seal($s[1]), now()));
     if (!$had) bump('summer_saved');
-    planned_today($u['id']);
+    if (($in['changed'] ?? null) !== false) planned_today($u['id']);   // false only from a planner that was just opened; a save that doesn't say (the To do page, My kids' calendar) counts
     out(array('ok' => true, 'summer' => summer_out(home_id($u))));
   }
 
@@ -8217,7 +8218,7 @@ switch ($method . ' ' . $action) {
     $had = (bool) row('SELECT user_id FROM daysoffs WHERE user_id = ?', array(home_id($u)));
     q('INSERT INTO daysoffs (user_id, year, json, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET year = excluded.year, json = excluded.json, updated = excluded.updated', array(home_id($u), $s[0], seal($s[1]), now()));
     if (!$had) bump('daysoff_saved');
-    planned_today($u['id']);
+    if (($in['changed'] ?? null) !== false) planned_today($u['id']);   // as for the summer
     out(array('ok' => true, 'daysoff' => daysoff_out(home_id($u))));
   }
 
