@@ -576,8 +576,11 @@ function ap_emailed(PDO $db, array $row): array {
 // /edit/queue/ show with buttons today. A table from a later version that isn't there yet counts as none.
 // $mode: the autopilot's switch. While it is "on", a manager's item no run has held is with the runs (it publishes when
 // one passes it), so only held ones are here; a claim whose code was sent and is still good waits for the claimant.
+// The memberships of a share group from before step C10 (nobody has agreed yet that the others see their name): the
+// notice goes to these people, and Needs you counts them. "m" is members, "g" is grp, and the one ? is the time now.
+const WHO_UNTOLD = "g.solo = 0 AND g.expires > ? AND m.status = 'approved' AND m.named = 0";
 function needs_held(?PDO $db, string $mode = ''): array {
-  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'payments' => array(), 'updates' => array(), 'events' => array(), 'sources' => array(), 'queue' => array(), 'mail' => array());
+  $out = array('claims' => array(), 'reviews' => array(), 'photos' => array(), 'extras' => array(), 'premium' => array(), 'payments' => array(), 'updates' => array(), 'events' => array(), 'sources' => array(), 'groups' => array(), 'queue' => array(), 'mail' => array());
   if ($db === null) return $out;
   $rows = function ($sql) use ($db) { try { return $db->query($sql)->fetchAll(PDO::FETCH_ASSOC); } catch (Exception $e) { return array(); } };
   try {
@@ -606,6 +609,14 @@ function needs_held(?PDO $db, string $mode = ''): array {
   // Events managers posted (step B1), while events are on: the ones the site's checks, a run or a closed pull request held,
   // and, while the autopilot isn't on, the ones a run passed. Shown with the event itself, not with the queue's items.
   if (function_exists('events_on') ? events_on() : !empty($GLOBALS['EVENTS_ON'])) $out['events'] = $rows("SELECT e.*, u.email, u.first, u.last FROM events e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE c.status = 'ok' AND (e.state = 'held'" . ($mode === 'on' ? '' : " OR (e.state = 'sent' AND e.say = 'ok')") . ") ORDER BY e.changed LIMIT 60");
+  // The one notice to everyone already in a share group (step C10), while "groupWho" is on and nobody has pressed Send:
+  // how many adults it would go to. One item, and none when there is nobody to tell.
+  if ((function_exists('group_who_on') ? group_who_on() : !empty($GLOBALS['GROUP_WHO'])) && ap_meta($db, 'who_notice_at') === '') {
+    try {
+      $st = $db->prepare('SELECT COUNT(DISTINCT m.user_id) FROM members m JOIN grp g ON g.id = m.group_id WHERE ' . WHO_UNTOLD); $st->execute(array(time()));
+      $n = (int) $st->fetchColumn(); if ($n > 0) $out['groups'][] = array('n' => $n);
+    } catch (Exception $e) { /* a database from before step C10 */ }
+  }
   // An events page on another site than the listing's own (step B2): the run reads it only after the owner's one-time yes.
   if (function_exists('events_import_on') ? events_import_on() : !empty($GLOBALS['EVENTS_IMPORT'])) $out['sources'] = $rows("SELECT s.*, u.email, u.first, u.last FROM event_sources s JOIN claims c ON c.id = s.claim_id JOIN users u ON u.id = c.user_id WHERE s.ok = 0 AND s.kind = 'page' AND c.status = 'ok' ORDER BY s.created LIMIT 60");
   $out['queue'] = $rows("SELECT id, kind, listing, what, pr, reason, decided FROM queue_items WHERE state = 'held' AND substr(id, 1, 1) NOT IN ('m', 'v', 'b') AND NOT EXISTS (SELECT 1 FROM edit_readings r WHERE 'e' || r.edit_id = queue_items.id) ORDER BY decided DESC");
@@ -617,11 +628,13 @@ function needs_held(?PDO $db, string $mode = ''): array {
 function needs_count(array $held, array $prs): int { $n = count($prs); foreach ($held as $list) $n += count($list); return $n; }
 // What one person on the team is shown of that (step A1): only the blocks their permissions cover. Claims, photos,
 // words, premium sign-ups, held payments, managers' updates waiting (step M1), events (step B1) and held queue items are for Decide; reviews, run pull requests, the shadow report and the
-// spot-check for Decide or Publish; mail for Mail. Gives array($held, $prs) with the rest left empty.
-function needs_for(array $held, array $prs, bool $decide, bool $publish, bool $mail): array {
+// spot-check for Decide or Publish; mail for Mail; the notice to people in share groups (step C10) for an owner alone.
+// Gives array($held, $prs) with the rest left empty.
+function needs_for(array $held, array $prs, bool $decide, bool $publish, bool $mail, bool $owner = false): array {
   if (!$decide) foreach (array('claims', 'photos', 'extras', 'premium', 'payments', 'updates', 'events', 'sources', 'queue') as $k) $held[$k] = array();
   if (!$decide && !$publish) { $held['reviews'] = array(); $prs = array(); }
   if (!$mail) $held['mail'] = array();
+  if (!$owner) $held['groups'] = array();
   return array($held, $prs);
 }
 

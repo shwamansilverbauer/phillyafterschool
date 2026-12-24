@@ -109,6 +109,46 @@ These are the only parts of the site that store anything about a child on the se
   group invitation, or already being in a group). Groups are invitation only: the creator types addresses, each gets a link to `/join/#CODE`
   and the code, and joining needs both an invited address and the code. There is no asking to join; the
   creator is emailed when someone comes in and can remove anyone, which also removes their invitation.
+- **Who's in a group** (step C10), behind the switch `groupWho` (`/edit/switches/`, built off; off, groups are as the
+  bullet above says). The rule: in a group, a parent can always see who can see their child's plans.
+  - **What a member sees.** "Who can see this group", above the children on the group's page: how many adults can see
+    it, their first and last names (the creator first, then A to Z) with "made this group" or "viewing only", how many
+    are invited and haven't joined, and how many haven't answered. Never an address, and never whose child is whose:
+    the creator's own list ("Who's in", with addresses and children) is still the creator's alone. `who_out()` in the
+    API makes it, in `GET group` as `who` and on its own at `GET group_who`; `whoBox()` in `groups.js` draws it, the
+    same box where a week is about to go into a group (the join page with `?g=`, and under "Add it to" on the account
+    page).
+  - **Joining.** The invitation and the join form say that everyone in the group will see the name. Before joining a
+    person sees how many adults there are (`adults` in `POST group_peek`), and the names after. The form sends `named`,
+    and `members.named` keeps the time they agreed. A join without it (a page left open from before) counts as before.
+  - **People already in a group** joined when the site said the other members wouldn't see their name. Each is asked
+    once for each group (`whoAsk()`): "Show my name" (`POST group_named`) or "Leave this group" (`POST group_leave` with
+    `asked`). Until then they are in the number and not in the names. A group's creator is named from the start, since
+    their name is on every invitation, and isn't asked.
+  - **The notice.** Turning the switch on emails nobody. Needs you then has one item, for an owner: how many adults the
+    notice goes to, its words, a box to tick and Send. It goes to each adult in a group who hasn't agreed yet, the
+    groups' creators included (they are told, and asked nothing), one email each however many groups they are in. Send
+    only sets `who_notice_at` in `meta`; `who_notice()` sends 40 on each run of the ten-minute job, moving
+    `who_notice_upto` before each one so nobody is ever written to twice, and sets `who_notice_done` after the last. It
+    can't be sent again. An email the mail service refuses isn't tried again: Emails out counts it, and the question is
+    on the group's page all the same.
+  - **Thirty days on** (`WHO_DAYS`, from `who_notice_done`, or from the day someone joined if that was later), a member who
+    still hasn't answered can't open the group: they get the question and nothing else (`shut`), and can't add a week to
+    it. Nothing of theirs is deleted, their children stay in it for the others, they still hear when someone joins, and
+    "Show my name" lets them straight back in. If the notice is never sent, nobody is shut out.
+  - **Someone joined.** Every other member is emailed, with no address in it, at most once a group a day: the first join
+    of the day at once, any after it together the next morning (from 8 am, by the ten-minute job). A join after a
+    morning's email waits for the next one. A join that waits is a `throttle` row (`whowait:<group>:<member>`), gone once
+    it is told. Each member hears only of people who came after them. The creator's own email is as it was. There is no
+    way to turn it off but leaving the group.
+  - **The size.** 20 adults (`WHO_MAX`), counting invitations nobody has used. An invitation has its place already, so
+    the person it was sent to can always take it up to 20. A group over 20, from before, keeps everyone; no new
+    invitation goes out, and one already sent doesn't open, until there are 20 or fewer. Its creator sees why in place
+    of the invitation form. Someone who left keeps their invitation, so their place, until the creator takes it back.
+  - **A week shared with one person** has none of this.
+  - **Counts.** On Site numbers: groups over 20 (with the switch off too, to look at before turning it on), adults who
+    haven't answered, and from `tally` how many said "Show my name" (`who_named`), left when asked (`who_left`) or
+    hadn't answered at thirty days (`who_shut`, by membership, counted once). Never who.
 - **Program managers: claiming a listing.** The site calls the people who run a program "program managers". Parents
   and managers use the same account; a manager is simply an account that holds a claim. The page first lived at
   `/directors/`, which now forwards (`movedPage()` in `build.mjs`). `/managers/` explains it and holds the tool. A claim needs an account whose email
@@ -213,7 +253,7 @@ These are the only parts of the site that store anything about a child on the se
 - **Limits and expiry.** Sign-in links and codes last 10 minutes and work once; five wrong codes kill a code;
   three sign-in emails per address per 15 minutes. A device stays signed in until it goes 14 days without a visit
   (`SESSION_DAYS`), and 90 days at most from signing in (`SESSION_MAX_DAYS`). Up to 60 invited addresses
-  per group, 60 invitation emails a day per person and 3 a day per address. A profile holds 6 weeks. Every
+  per group (20 adults a group, counting them, with `groupWho` on), 60 invitation emails a day per person and 3 a day per address. A profile holds 6 weeks. Every
   shared week and group is deleted two weeks after `lastDay` in `data/days-off.json`; profiles stay.
 - **The email list.** `"klaviyoList"` under `groups` names a Klaviyo list ("Account holders"). When an account
   first has a name, the browser subscribes that email, first name and last name to it with the public key,

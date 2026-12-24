@@ -65,7 +65,9 @@ review is on the site, and the code to claim a listing, sent to the address its 
 "Your ask was answered" to a family that asked a program for pickup, and "Families asking about pickup" to the people
 who run a listing, see `docs/requests.md`; and since step B1, "Your event is live" and "We couldn't post this one yet",
 which since step M3 send the manager "under Events in your listing's tools", right whether their tools are on tabs or
-on the listing's page) are edited the same way. None of the answers carries small print at the bottom. Nothing is emailed when a manager's words, offer, pin,
+on the listing's page; and since step C10, with `groupWho` on, "Someone joined a group you're in", to a group's other
+members, and "Everyone in a group can see who's in it", the one notice to the people already in groups, which an owner
+sends from Needs you, see "Who's in a group" in `docs/accounts.md`) are edited the same way. None of the answers carries small print at the bottom. Nothing is emailed when a manager's words, offer, pin,
 photo or logo goes up or is turned down: their listing tools show "On your listing", or that the last one wasn't
 published and what it should be.
 
@@ -423,7 +425,7 @@ in `site.config.json` turns it on (it is); `"off"` stops it, and the sign-up dig
   (from its evidence file), the answers emailed to senders, managers' photos and words published, and anything undone;
   and (step P7) listings that went premium through Stripe, free programs that turned premium on, and cancellations,
   failed payments and premiums that ended.
-- **Waiting for you:** how many things the Needs-you page holds, by kind (held mail, payments that match no listing and
+- **Waiting for you:** how many things the Needs-you page holds, by kind (held mail, payments that match no listing, the notice to people in share groups and
   code pull requests waiting for you included), with its link, and the autopilot's mode. One line for code (step W1),
   when there is any: how many code pull requests merged yesterday, by title, and how many wait for you, with how long
   the oldest has waited, linking to Needs you's "Code waiting for you" ("Code: 1 merged yesterday (#123 Step M2: …);
