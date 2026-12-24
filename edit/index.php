@@ -339,7 +339,7 @@ if (!edit_signed_in()) {
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1813479b">
+<link rel="stylesheet" href="../assets/site.css?v=7484d23d">
 </head>
 <body>
 <div class="staging-bar" role="note" style="background:#F3C613;color:#0B2140;font-weight:700;font-size:15px;line-height:1.35;text-align:center;padding:8px 14px;border-bottom:3px solid #0B2140">Staging: not the real site. Emails, notifications and changes go to <a href="/outbox/" style="color:inherit;text-decoration:underline">the outbox</a>.</div>
@@ -492,7 +492,7 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '15 of 15', '15 of 15 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '16 of 16', '16 of 16 on.', false);
   // how many listings are claimed, of all of them (step A3), the hidden test ones left out of both
   if (isset($open['edit/listings/'])) { $n = $num("SELECT COUNT(DISTINCT listing) FROM claims WHERE status = 'ok' AND listing NOT IN ('p:test-listing-premium', 'p:test-listing-free')"); $put('edit/listings/', (string) $n, $n . ' of 427 claimed.', false); }
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
@@ -544,7 +544,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1813479b">
+<link rel="stylesheet" href="../assets/site.css?v=7484d23d">
 <link rel="stylesheet" href="../assets/frame.css?v=00085c66">
 <link rel="stylesheet" href="../assets/admin.css?v=e6ac2851">
 </head>
