@@ -645,7 +645,7 @@ document.addEventListener('click', function (e) {
       all(document, '[data-event]').forEach(function (box) {
         var ev = d.events && d.events[box.getAttribute('data-event')];
         if (!ev) return;
-        if (ev.x) { box.classList.add('ev-off'); all(box, '[data-ev-gone]').forEach(function (x) { x.hidden = false; }); all(box, '[data-ev-live]').forEach(function (x) { x.hidden = true; }); return; }
+        if (ev.x) { box.classList.add('ev-off'); all(box, '[data-ev-gone]').forEach(function (x) { x.hidden = false; }); all(box, '[data-ev-live]').forEach(function (x) { x.hidden = true; }); all(box, '[data-ev-add][aria-pressed="false"]').forEach(function (x) { x.hidden = true; }); return; }   // (one on My kids' calendar can still be taken off)
         // Its page or sheet says something else now and the program hasn't said which is right (step B2): say so.
         if (ev.m) all(box, '[data-ev-maybe]').forEach(function (x) { x.hidden = false; });
         if (!ev.when) return;
@@ -973,6 +973,7 @@ document.addEventListener('click', function (e) {
     var API = marksHost.getAttribute('data-api') || '', KEY = marksHost.getAttribute('data-dates-key') || '', LIST = marksHost.getAttribute('data-dates-list') || '';
     var state = { user: null, follows: [], favs: [], lists: null, requests: [], loaded: false };
     var PROP = { p: 'programs', c: 'camps', s: 'schools', w: 'weeks' };
+    if (marksHost.getAttribute('data-events-follow') === '1') PROP.e = 'events';   // events (step B3): "e:p:<program>", or "e:<type>@<neighborhood>"
     function api(action, body) {
       if (!API) return Promise.resolve({ ok: false, message: 'This is the preview, so nothing was saved. It works on the live site.' });
       var o = { credentials: 'same-origin', headers: { 'X-PAS': '1' } };
@@ -1018,6 +1019,7 @@ document.addEventListener('click', function (e) {
       state.named = { follows: d.follows || [], favs: d.favs || [], muted: d.muted || [] };
       if (d.lists) state.lists = d.lists;
       if (d.requests) state.requests = d.requests;   // the household's own asks, while asks are on
+      if (d.adds) state.adds = d.adds;   // the events on My kids' calendar, by id (step B3)
       state.stop = d.stop || '';
       state.loaded = true;
       if (state.user) sync(d.sync);
@@ -1033,7 +1035,9 @@ document.addEventListener('click', function (e) {
       state: state, api: api, sync: sync,
       load: function () { return api('marks').then(take); },
       once: function () { return first || (first = api('marks').then(take)); },   // one request for every part of the page that paints from it
-      follow: function (k, on, kinds) { var body = { key: k, on: !!on }; if (on && kinds && kinds.length) body.kinds = kinds; return api('follow', body).then(take); },
+      follow: function (k, on, kinds, auto) { var body = { key: k, on: !!on }; if (on && kinds && kinds.length) body.kinds = kinds; if (on && auto !== undefined) body.auto = !!auto; return api('follow', body).then(take); },
+      autoOf: function (k) { return (state.named && state.named.follows || []).some(function (x) { return x.k === k && x.auto; }); },   // an events follow that puts them on the calendar by itself
+      event: function (id, on, mine) { var body = { id: id }; if (mine) body.mine = true; return api(on ? 'event_add' : 'event_remove', body).then(function (d) { if (d.ok && d.adds) state.adds = d.adds; return d; }); },
       kindsOf: function (k) { var f = (state.named && state.named.follows || []).filter(function (x) { return x.k === k; })[0]; return f && f.kinds ? f.kinds : null; },
       fav: function (k, on) { return api('fav', { key: k, on: !!on }).then(take); },
       unmute: function (k) { return api('unmute', { key: k }).then(take); },
@@ -1060,7 +1064,7 @@ document.addEventListener('click', function (e) {
     var raw = (location.hash || '').replace(/^#/, '') || (location.search || '').replace(/^\?/, ''), got = {};
     raw.split('&').forEach(function (p) { var i = p.indexOf('='); if (i > 0) { try { got[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); } catch (e) { /* not ours */ } } });
     try { history.replaceState(null, '', location.pathname); } catch (e) { /* the address stays as it was */ }
-    var c = /^[a-f0-9]{32}$/.test(got.c || '') ? got.c : '', k = /^(p|c|s|w):[a-z0-9-]{1,80}$/.test(got.k || '') || got.k === 'm:listing' ? got.k : '';
+    var c = /^[a-f0-9]{32}$/.test(got.c || '') ? got.c : '', k = /^(p|c|s|w):[a-z0-9-]{1,80}$/.test(got.k || '') || /^e:([pc]:[a-z0-9-]{1,80}|[a-z-]{2,20}@[a-z0-9-]{2,80})$/.test(got.k || '') || got.k === 'm:listing' ? got.k : '';
     var account = (stopEl.getAttribute('data-root') || '') + 'account/' + (stopEl.getAttribute('data-index') || '') + '#following';
     var btn = function (cls, text, go) { var b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', function () { go(b); }); return b; };
     var paint = function (parts) { box.textContent = ''; parts.forEach(function (x) { if (x) box.appendChild(x); }); };
@@ -1072,21 +1076,22 @@ document.addEventListener('click', function (e) {
     };
     var ask = function (action, key) { return MK.api('stop', { c: c, k: key, 'do': action }); };
     var failed = function (d) { paint([el('h2', null, 'That didn’t work'), el('p', null, d.message || 'Something went wrong. Please try again.'), signIn()]); };
+    var isEv = k.charAt(0) === 'e';   // events from one program, or a kind near a neighborhood (step B3)
     var done = function (d, name, was) {
       var acts = el('div', 'actions');
-      acts.appendChild(btn('btn', 'Undo', function (b) { b.disabled = true; MK.api('stop', { c: c, k: k, 'do': 'undo', follow: was }).then(function (r) { if (!r.ok) return failed(r); paint([el('h2', null, 'Undone. Emails about ' + name + ' will keep coming.'), still(r.left.filter(function (x) { return x.k !== k; }))]); }); }));
-      paint([el('h2', null, k.charAt(0) === 'w' ? 'Done. “' + name + '” is off.' : 'Done. No more emails about ' + name + '.'), el('p', null, k.charAt(0) === 'w' ? 'The Sunday email is off. You can turn it back on in your profile.' : k.charAt(0) === 's' ? 'You won’t get this school’s dates or its days off.' : k === 'm:listing' ? 'The monthly numbers and the notes about new reviews and followers have stopped. Emails about your claim and about things you send in still come. You can turn these back on on the managers page.' : 'That includes its dates that would have reached you through a school you follow.'), still(d.left), acts]);
+      acts.appendChild(btn('btn', 'Undo', function (b) { b.disabled = true; MK.api('stop', { c: c, k: k, 'do': 'undo', follow: was, events: !!d.events }).then(function (r) { if (!r.ok) return failed(r); paint([el('h2', null, 'Undone. Emails about ' + name + ' will keep coming.'), still(r.left.filter(function (x) { return x.k !== k; }))]); }); }));
+      paint([el('h2', null, k.charAt(0) === 'w' ? 'Done. “' + name + '” is off.' : 'Done. No more emails about ' + name + '.'), el('p', null, k.charAt(0) === 'w' ? 'The Sunday email is off. You can turn it back on in your profile.' : k.charAt(0) === 's' ? 'You won’t get this school’s dates or its days off.' : k === 'm:listing' ? 'The monthly numbers and the notes about new reviews and followers have stopped. Emails about your claim and about things you send in still come. You can turn these back on on the managers page.' : isEv ? 'Events already on My kids’ calendar stay there. Anything else you follow stays as it is.' : 'That includes its dates that would have reached you through a school you follow.'), still(d.left), acts]);
       MK.load();   // if this browser is signed in, the email list is told straight away
     };
     if (!c || !k) { paint([el('h2', null, 'This link is missing something'), el('p', null, 'It may have been cut off on its way from the email. You can stop following from your profile instead.'), signIn()]); return; }
     ask('look', k).then(function (d) {
       if (!d.ok) return failed(d);
-      var name = d.name;
+      var name = isEv && !/^STEM/.test(d.name) ? d.name.charAt(0).toLowerCase() + d.name.slice(1) : d.name;
       if (d.muted && !d.on) { paint([el('h2', null, 'Emails about ' + name + ' are already stopped'), still(d.left), signIn()]); return; }
       var acts = el('div', 'actions');
       acts.appendChild(btn('btn primary', 'Stop these emails', function (b) { b.disabled = true; ask('stop', k).then(function (r) { if (!r.ok) return failed(r); done(r, name, d.on); }); }));
       var keep = el('a', 'btn', 'Keep them'); keep.href = stopEl.getAttribute('data-root') || './'; acts.appendChild(keep);
-      var parts = [el('h2', null, k.charAt(0) === 'w' ? 'Stop “' + name + '”?' : 'Stop emails about ' + name + '?'), el('p', null, k.charAt(0) === 'w' ? 'The Sunday email about the week ahead will stop. Anything else you follow stays as it is.' : k === 'm:listing' ? 'These are the monthly numbers and the notes about new reviews and new followers. Your listing and your claim stay as they are.' : 'You’ll stop getting its sign-up dates and reminders. Anything else you follow stays as it is.'), acts];
+      var parts = [el('h2', null, k.charAt(0) === 'w' ? 'Stop “' + name + '”?' : 'Stop emails about ' + name + '?'), el('p', null, k.charAt(0) === 'w' ? 'The Sunday email about the week ahead will stop. Anything else you follow stays as it is.' : k === 'm:listing' ? 'These are the monthly numbers and the notes about new reviews and new followers. Your listing and your claim stay as they are.' : isEv ? 'No more emails or notifications when one is posted or coming up. Anything else you follow stays as it is.' : 'You’ll stop getting its sign-up dates and reminders. Anything else you follow stays as it is.'), acts];
       if (d.left.length > 1) {
         var armed = false;
         parts.push(btn('clear', 'Stop every date email instead', function (b) {
@@ -1099,20 +1104,33 @@ document.addEventListener('click', function (e) {
     });
   })();
 
+  // The sign-in form lives in the accounts script, which listing pages don't carry until someone needs it.
+  var accountsFrom = function (src, then) {
+    if (window.pasAccount) { then(window.pasAccount); return; }
+    if (!src) { then(null); return; }
+    var t = document.createElement('script'); t.src = src;
+    t.onload = function () { then(window.pasAccount || null); };
+    t.onerror = function () { then(null); };
+    document.body.appendChild(t);
+  };
+  // One thing done and a place to sign in first, when nobody is: opens the form in "spot", for "next", and calls
+  // done() once the marks are loaded again.
+  var signInAt = function (spot, src, next, lede, bad, done) {
+    spot.hidden = false; spot.textContent = 'Loading…';
+    accountsFrom(src, function (A) {
+      if (!A) { spot.hidden = true; bad('The sign-in couldn’t load. Check your connection and try again.'); return; }
+      spot.textContent = '';
+      A.signIn(spot, next, function () { spot.hidden = true; spot.textContent = ''; document.documentElement.classList.add('signed'); MK.load().then(done); }, lede);
+      var first = spot.querySelector('input'); if (first) first.focus();
+    });
+  };
+  var signedOutNow = function (d) { if (d.http !== 401) return false; MK.state.user = null; try { window.localStorage.removeItem('pas-in'); } catch (e) { /* storage blocked */ } document.documentElement.classList.remove('signed'); return true; };
+
   (function () {
     var boxes = all(document, '[data-follow]');
     if (!boxes.length || !MK) return;
     var signedHint = function () { return store('pas-in') === '1'; };
-    // The sign-in form lives in the accounts script, which listing pages don't carry until someone needs it.
-    var accounts = function (then) {
-      if (window.pasAccount) { then(window.pasAccount); return; }
-      var src = boxes[0].getAttribute('data-accounts');
-      if (!src) { then(null); return; }
-      var t = document.createElement('script'); t.src = src;
-      t.onload = function () { then(window.pasAccount || null); };
-      t.onerror = function () { then(null); };
-      document.body.appendChild(t);
-    };
+    var accounts = function (then) { accountsFrom(boxes[0].getAttribute('data-accounts'), then); };
     var painters = [];
     var paintAll = function () { painters.forEach(function (p) { p(); }); };
     boxes.forEach(function (box) {
@@ -1124,6 +1142,8 @@ document.addEventListener('click', function (e) {
       // summer camp is a listing of its own, so "summer" follows (or stops following) that one alongside.
       var KINDS = (box.getAttribute('data-follow-kinds') || '').split('|').filter(Boolean).map(function (x) { var i = x.indexOf(':'); return { id: x.slice(0, i), label: x.slice(i + 1) }; });
       var campKey = box.getAttribute('data-camp') || '';
+      var evTick = box.querySelector('[data-follow-ev]'), evAutoRow = box.querySelector('[data-follow-auto-row]'), evAuto = box.querySelector('[data-follow-auto]');
+      var evKeys = evTick ? box.querySelector('[data-follow-events]').getAttribute('data-follow-events').split(' ') : [];
       var kindWords = function (ids) { return ids.map(function (id) { var k = KINDS.filter(function (x) { return x.id === id; })[0]; return k ? k.label.toLowerCase() : id; }); };
       var key = function () { return pick ? 's:' + pick.value : fixed; };
       var name = function () { return pick ? (pick.options[pick.selectedIndex].getAttribute('data-name') || '') : (box.getAttribute('data-name') || ''); };
@@ -1139,8 +1159,47 @@ document.addEventListener('click', function (e) {
         fb.title = on ? 'Tap to stop following' : '';
         if (vb) { var f = MK.state.favs.indexOf(key()) > -1; vb.textContent = f ? 'Saved to favorites' : favLabel; vb.className = 'btn' + (f ? ' saved' : ''); vb.setAttribute('aria-pressed', String(f)); }
         box.classList.toggle('is-following', on);
+        if (evTick) {
+          var evOn = evKeys.some(function (x) { return MK.state.follows.indexOf(x) > -1; });
+          evTick.checked = evOn; evAutoRow.hidden = !evOn; evAuto.checked = evOn && evKeys.some(MK.autoOf);
+        }
       };
       painters.push(paint);
+      // "Events" (step B3): a follow of its own beside the listing's, so nobody who follows the listing gets its events
+      // without ticking it. A program with a summer camp's listing follows both listings' events. Under it, once it is
+      // on, whether each one goes on My kids' calendar by itself.
+      var evFollow = function (on, auto) {
+        evTick.disabled = evAuto.disabled = true;
+        var last = null;
+        return evKeys.reduce(function (p, x) { return p.then(function (d) { return d && !d.ok ? d : MK.follow(x, on, null, auto).then(function (r) { last = r; return r; }); }); }, Promise.resolve(null)).then(function () {
+          evTick.disabled = evAuto.disabled = false;
+          return last;
+        });
+      };
+      var evDone = function (on, auto) {
+        paintAll();
+        if (!on) { say('Stopped. No more emails about its events.'); return; }
+        if (auto !== undefined) { say(auto ? 'Its events go on My kids’ calendar by themselves now.' : 'Off. What’s already on My kids’ calendar stays there.', auto ? 'good' : ''); if (auto) track({ event: 'pas_event_add', method: 'auto' }); return; }
+        say('You’ll hear the morning after ' + name() + ' posts an event, and again a few days before it.', 'good');
+        track({ event: 'pas_event_follow', follow_kind: 'program', program_type: box.querySelector('[data-follow-events]').getAttribute('data-ev-type') || '' });
+        basics();
+      };
+      var evAct = function (on, auto) {
+        if (box.getAttribute('data-preview')) { say('This is the preview, so nothing was saved. Following works on the live site.'); paint(); return; }
+        if (!MK.state.user) {
+          paint(); say('');
+          signInAt(signin, boxes[0].getAttribute('data-accounts'), 'f:' + evKeys[0], 'Sign in, and you get its events. If you’re new, this makes your free account. No password: we email you a 6-digit code, and you type it here.', function (m) { say(m, 'bad'); }, function () { evFollow(true).then(function (d) { if (d && !d.ok) { say(d.message, 'bad'); paintAll(); return; } evDone(true); }); });
+          return;
+        }
+        evFollow(on, auto).then(function (d) {
+          if (!d.ok) { if (signedOutNow(d)) { evAct(on, auto); return; } paint(); say(d.message, 'bad'); return; }
+          evDone(on, auto);
+        });
+      };
+      if (evTick) {
+        evTick.addEventListener('change', function () { evAct(evTick.checked); });
+        evAuto.addEventListener('change', function () { evAct(true, evAuto.checked); });
+      }
       if (pick) pick.addEventListener('change', function () { say(''); paint(); });
       var followed = function (kinds) {
         var k = key(), kind = k.charAt(0), parts = kinds ? kindWords(kinds) : [];
@@ -1241,6 +1300,8 @@ document.addEventListener('click', function (e) {
           if (!d.ok) { if (d.http === 401) { MK.state.user = null; try { window.localStorage.removeItem('pas-in'); } catch (e) { /* storage blocked */ } open(what); return; } say(d.message, 'bad'); return; }
           // stopping a program stops its summer camp's listing too, when it was followed along with it
           if (what === 'follow' && !on && campKey && MK.state.follows.indexOf(campKey) > -1) { MK.follow(campKey, false).then(paintAll); }
+          // and its events, when they were followed too (the "Events" tick)
+          if (what === 'follow' && !on && evKeys.some(function (x) { return MK.state.follows.indexOf(x) > -1; })) evFollow(false).then(paintAll);
           paintAll();
           if (what === 'fav') { say(on ? name() + ' is in your favorites. Find it on your profile.' : 'Taken out of your favorites.', on ? 'good' : ''); track({ event: 'pas_favorite', action: on ? 'save' : 'remove', listing: k, place: place }); }
           else if (on) followed();
@@ -1272,6 +1333,109 @@ document.addEventListener('click', function (e) {
     });
     if (signedHint()) MK.once().then(paintAll);
   })();
+
+  // ----- "Get events like these" on the bulletin (step B3): a kind of event, or every kind, near one neighborhood. It is
+  // a follow like any other ("e:<type>@<neighborhood>"). It starts from the neighborhood saved on this device, or the
+  // one closest to the saved school. The calendar address under it follows what is picked. -----
+  (function () {
+    var box = document.querySelector('[data-ev-like]');
+    if (!box) return;
+    var type = box.querySelector('[data-ev-like-type]'), hood = box.querySelector('[data-ev-like-hood]'), auto = box.querySelector('[data-follow-auto]'), go = box.querySelector('[data-ev-like-btn]');
+    var status = box.querySelector('[data-follow-status]'), signin = box.querySelector('[data-follow-signin]'), label = go.textContent, phone = box.querySelector('[data-ev-phone]');
+    var say = function (msg, kind) { status.textContent = msg || ''; status.className = 'follow-status' + (kind ? ' ' + kind : ''); };
+    var asked = type.options.length ? /[?&]type=([a-z-]+)/.exec(location.search) : null;
+    if (asked && all(type, 'option').some(function (o) { return o.value === asked[1]; })) type.value = asked[1];
+    (function () {
+      var near = /^hood:([a-z0-9-]+)$/.exec(store('pas-my-near') || ''), q = /[?&]near=([a-z0-9-]+)/.exec(location.search), want = q ? q[1] : near ? near[1] : '';
+      var has = function (v) { return all(hood, 'option').some(function (o) { return o.value === v; }); };
+      if (want && has(want)) { hood.value = want; return; }
+      var bar = document.querySelector('[data-near][data-schools]'), mine = mySchool(), at = null;
+      try { at = bar && mine ? JSON.parse(bar.getAttribute('data-schools'))[mine.id] : null; } catch (e) { at = null; }
+      if (!at) return;
+      var best = null;
+      all(hood, 'option').forEach(function (o) {
+        var ll = (o.getAttribute('data-ll') || '').split(',').map(Number); if (ll.length !== 2) return;
+        var d = Math.pow(ll[0] - at[0], 2) + Math.pow((ll[1] - at[1]) * 0.767, 2);   // near enough to pick the closest one
+        if (!best || d < best.d) best = { d: d, v: o.value };
+      });
+      if (best) hood.value = best.v;
+    })();
+    var key = function () { return hood.value ? 'e:' + type.value + '@' + hood.value : ''; };
+    var words = function () { var t = type.options[type.selectedIndex].textContent; return (type.value === 'all' ? 'every event' : type.value === 'stem' ? 'STEM events' : t.toLowerCase() + ' events') + ' near ' + hood.options[hood.selectedIndex].textContent; };
+    var phoneTo = function () {
+      if (!phone) return;
+      var q = [type.value === 'all' ? '' : 't=' + type.value, hood.value ? 'near=' + hood.value : ''].filter(Boolean).join('&'), a = phone.getAttribute('data-ev-phone') + (q ? '?' + q : '');
+      phone.querySelector('[data-ev-webcal]').href = 'webcal://' + a;
+      phone.querySelector('[data-ev-gcal]').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent('webcal://' + a);
+      phone.querySelector('[data-ev-address]').value = 'https://' + a;
+    };
+    var paint = function () {
+      var on = !!MK && !!key() && MK.state.follows.indexOf(key()) > -1;
+      go.textContent = on ? 'Following' : label; go.className = 'btn ' + (on ? 'following' : 'primary'); go.setAttribute('aria-pressed', String(on)); go.title = on ? 'Tap to stop' : '';
+      if (on) auto.checked = MK.autoOf(key());
+    };
+    var picked = function () { say(''); phoneTo(); paint(); };
+    type.addEventListener('change', picked); hood.addEventListener('change', picked);
+    phoneTo();
+    if (!MK) return;
+    var src = box.getAttribute('data-accounts');
+    var finish = function (d, on, what) {
+      go.disabled = auto.disabled = false;
+      if (!d.ok) { if (signedOutNow(d)) { act(on); return; } say(d.message, 'bad'); paint(); return; }
+      paint();
+      if (!on) { say('Stopped. No more emails about ' + words() + '.'); return; }
+      if (what === 'auto') { say(auto.checked ? 'They go on My kids’ calendar by themselves now.' : 'Off. What’s already on My kids’ calendar stays there.', auto.checked ? 'good' : ''); if (auto.checked) track({ event: 'pas_event_add', method: 'auto' }); return; }
+      say('You’ll hear about ' + words() + ' the morning after one is posted, and again a few days before it.' + (auto.checked ? ' They go on My kids’ calendar too.' : ''), 'good');
+      track({ event: 'pas_event_follow', follow_kind: 'near', program_type: type.value });
+      if (auto.checked) track({ event: 'pas_event_add', method: 'auto' });
+    };
+    var act = function (on, what) {
+      if (box.getAttribute('data-preview')) { say('This is the preview, so nothing was saved. It works on the live site.'); return; }
+      if (!key()) { say('Pick a neighborhood first.', 'bad'); hood.focus(); return; }
+      if (!MK.state.user) {
+        signInAt(signin, src, 'f:' + key(), 'Sign in, and you get these. If you’re new, this makes your free account. No password: we email you a 6-digit code, and you type it here.', function (m) { say(m, 'bad'); }, function () { MK.follow(key(), true, null, auto.checked).then(function (d) { finish(d, true); }); });
+        return;
+      }
+      go.disabled = auto.disabled = true;
+      MK.follow(key(), on, null, on ? auto.checked : undefined).then(function (d) { finish(d, on, what); });
+    };
+    go.addEventListener('click', function () { act(!(key() && MK.state.follows.indexOf(key()) > -1)); });
+    auto.addEventListener('change', function () { if (key() && MK.state.follows.indexOf(key()) > -1) act(true, 'auto'); });
+    if (store('pas-in') === '1') MK.once().then(paint);
+  })();
+
+  // ----- "Add to my calendar" on an event's page (step B3): signed in, it goes on My kids' calendar, for both
+  // co-parents, and the same button takes it off. Signed out it is the file, as before, with a way to sign in. -----
+  (function () {
+    var b = document.querySelector('[data-ev-add]');
+    if (!b || !MK) return;
+    var id = b.getAttribute('data-ev-add'), label = b.textContent, status = document.querySelector('[data-ev-said]'), spot = document.querySelector('[data-ev-signin]'), login = document.querySelector('[data-ev-login]');
+    var has = function () { return (MK.state.adds || []).indexOf(id) > -1; };
+    var say = function (text, kind, link) {
+      status.textContent = text; status.className = 'follow-status when-in' + (kind ? ' ' + kind : '');
+      if (link) { var a = el('a', null, 'See the calendar'); a.href = status.getAttribute('data-calendar'); status.appendChild(document.createTextNode(' ')); status.appendChild(a); }
+    };
+    var paint = function () { var on = has(); b.textContent = on ? 'On My kids’ calendar' : label; b.className = 'btn when-in ' + (on ? 'ev-on' : 'primary'); b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Tap to take it off' : ''; };
+    var signIn = function () {
+      signInAt(spot, spot.getAttribute('data-accounts'), 'account', 'Sign in, and it goes on My kids’ calendar. If you’re new, this makes your free account. No password: we email you a 6-digit code, and you type it here.', function (m) { spot.hidden = false; spot.textContent = m; }, function () { set(true); });
+    };
+    var set = function (on) {
+      b.disabled = true;
+      MK.event(id, on).then(function (d) {
+        b.disabled = false;
+        if (!d.ok) { if (signedOutNow(d)) { signIn(); return; } say(d.message, 'bad'); return; }
+        paint();
+        if (on) { say('It’s on My kids’ calendar. We’ll tell you if it moves or is cancelled.', 'good', true); track({ event: 'pas_event_add', method: 'calendar' }); }
+        else say('Taken off My kids’ calendar.');
+      });
+    };
+    b.addEventListener('click', function () { set(!has()); });
+    if (login) login.addEventListener('click', signIn);
+    if (store('pas-in') === '1') MK.once().then(function () { paint(); if (has()) say('It’s on My kids’ calendar.', 'good', true); });
+  })();
+  // "Subscribe on my phone": analytics hears that a calendar app was opened with the address, never which one.
+  all(document, '[data-ev-webcal],[data-ev-gcal]').forEach(function (a) { a.addEventListener('click', function () { track({ event: 'pas_event_add', method: 'phone' }); }); });
+  all(document, '[data-ev-address]').forEach(function (i) { i.addEventListener('focus', function () { i.select(); }); });
 
   // ----- asking a program for pickup from your school (Phase 14, Part 1; docs/requests.md) -----
   // A program that doesn't pick up from the family's school gets a button: "Ask for pickup from Nebinger", for the
@@ -1712,12 +1876,18 @@ document.addEventListener('click', function (e) {
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Philly After School//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
     events.forEach(function (e) {
-      lines.push('BEGIN:VEVENT', 'UID:' + e.uid + '@' + CAL_ID_HOST, 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(e.start), 'DTEND;VALUE=DATE:' + ymd(e.start, e.days || 1), 'SUMMARY:' + esc(e.title));
+      lines.push('BEGIN:VEVENT', 'UID:' + e.uid + '@' + CAL_ID_HOST, 'DTSTAMP:' + stamp);
+      if (e.at) lines.push('DTSTART:' + e.at[0], 'DTEND:' + e.at[1]);   // at a time of day (an event from a listing, step B3)
+      else lines.push('DTSTART;VALUE=DATE:' + ymd(e.start), 'DTEND;VALUE=DATE:' + ymd(e.start, e.days || 1));
+      lines.push('SUMMARY:' + esc(e.title));
+      if (e.place) lines.push('LOCATION:' + esc(e.place));
+      if (e.at) lines.push('STATUS:' + (e.off ? 'CANCELLED' : 'CONFIRMED'));
       if (e.text) lines.push('DESCRIPTION:' + esc(e.text));
       if (e.url) lines.push('URL:' + e.url);
       if (e.rule) lines.push('RRULE:' + e.rule);   // an entry that repeats, and the days it skips
       if (e.skip && e.skip.length) lines.push('EXDATE;VALUE=DATE:' + e.skip.map(function (d) { return ymd(d); }).join(','));
-      lines.push('TRANSP:TRANSPARENT', 'END:VEVENT');
+      if (!e.at) lines.push('TRANSP:TRANSPARENT');
+      lines.push('END:VEVENT');
     });
     lines.push('END:VCALENDAR');
     var blob = new Blob([lines.map(fold).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
@@ -5360,7 +5530,9 @@ document.addEventListener('click', function (e) {
       kids = kids.filter(function (k) { return k.week || has(k.off) || has(k.sum) || own.some(function (o) { return o.w.some(function (n) { return sameName(n, k.name); }); }); });
       if (kids.some(function (k) { return k.weekSrc === 'device'; })) src.week = 'device'; else if (kids.some(function (k) { return k.week; })) src.week = 'profile';
       kids.forEach(function (k, i) { k.label = k.name || (kids.length > 1 ? 'Child ' + (i + 1) : ''); k.key = (k.name || 'child' + (i + 1)).toLowerCase().replace(/[^a-z0-9]+/g, '-'); });
-      return { kids: kids, src: src, own: own };
+      // events from listings this family put on its calendar, and the event follows with their automatic ticks (step B3)
+      var evs = ((profile && profile.events) || []).filter(function (e) { return e.on && e.d >= today0; });
+      return { kids: kids, src: src, own: own, evs: evs, evf: (profile && profile.eventFollows) || [] };
     };
     // every day of the week that has something: the after-school picks, then anything of your own that repeats
     var allWeekLines = function (k, shortNames, noOwn) {
@@ -5408,13 +5580,14 @@ document.addEventListener('click', function (e) {
       sumWeeks.forEach(function (wk) { if (model.kids.some(function (k) { return k.sum[wk.d]; })) out.push({ t: 'week', d: wk.d, wk: wk, i: weekIndex(wk.d) }); });
       signups().forEach(function (s) { out.push({ t: 'reg', d: s.date, s: s }); });
       model.own.forEach(function (o) { if (o.r !== 'w') out.push({ t: 'own', d: o.d, o: o }); });
+      model.evs.forEach(function (e) { out.push({ t: 'ev', d: e.d, e: e }); });
       if (yd.lastDay && yd.lastDay >= today0) out.push({ t: 'mark', d: yd.lastDay, title: 'Last day of school' });
-      var order = { mark: 0, off: 1, own: 2, reg: 3, week: 4 };
+      var order = { mark: 0, off: 1, own: 2, ev: 3, reg: 4, week: 5 };
       return out.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : order[a.t] - order[b.t]; });
     };
 
     // ----- the calendar file -----
-    var optBox = { off: $y('year-o-off'), sum: $y('year-o-sum'), guide: $y('year-o-guide'), signup: $y('year-o-signup'), week: $y('year-o-week'), own: $y('year-o-own') };
+    var optBox = { off: $y('year-o-off'), sum: $y('year-o-sum'), guide: $y('year-o-guide'), signup: $y('year-o-signup'), week: $y('year-o-week'), own: $y('year-o-own'), ev: $y('year-o-ev') };
     Object.keys(optBox).forEach(function (k) { if (!optBox[k]) delete optBox[k]; });
     var readOpts = function () { var o = {}; Object.keys(optBox).forEach(function (k) { o[k] = !!optBox[k].checked; }); return o; };
     var WD = { mon: ['MO', 1], tue: ['TU', 2], wed: ['WE', 3], thu: ['TH', 4], fri: ['FR', 5], sat: ['SA', 6], sun: ['SU', 0] };
@@ -5451,6 +5624,8 @@ document.addEventListener('click', function (e) {
         out.push({ uid: 'year-own-' + x.id, start: start, days: 1, title: lead + x.t, text: 'Every week while school is in.',
           rule: 'FREQ=WEEKLY;BYDAY=' + wd[0] + (yd.lastDay ? ';UNTIL=' + yd.lastDay.replace(/-/g, '') + 'T235959Z' : ''), skip: offDays.filter(function (d) { return utc(d.d).getUTCDay() === wd[1] && d.d >= start; }).map(function (d) { return d.d; }) });
       });
+      // the event's own id, the same as the file on its page and "Subscribe on my phone" have, so a newer copy updates it
+      if (o.ev) model.evs.forEach(function (e) { out.push({ uid: e.id, start: e.d, at: [e.us, e.ue], time: e.time, off: e.x, title: (e.x ? 'Cancelled: ' : '') + e.t, text: 'From ' + e.by + '. Check with the program before you go.', place: e.w, url: yd.site + '/' + e.u }); });
       if (o.signup) signups().forEach(function (s) {
         var who = many ? s.who.map(function (i) { return model.kids[i].label; }).filter(Boolean).join(', ') : '';
         out.push({ uid: 'year-reg-' + s.kind + '-' + s.id + '-' + s.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40), start: s.date, days: 1, title: regWord(s) + ': ' + s.name + ': ' + s.label, text: who ? 'For ' + who + '.' : '', url: new URL(s.href, location.href).href });
@@ -5459,7 +5634,7 @@ document.addEventListener('click', function (e) {
     };
     // What the last downloaded file held, kept on this device, so the page can say when the file has gone out of date.
     var lastFile = function () { try { var x = JSON.parse(store('pas-year-file') || 'null'); return x && x.sig && typeof x.sig === 'object' ? x : null; } catch (e) { return null; } };
-    var sigOf = function (list) { var sig = {}; list.forEach(function (e) { sig[e.uid] = e.start + '|' + e.title; }); return sig; };
+    var sigOf = function (list) { var sig = {}; list.forEach(function (e) { sig[e.uid] = e.start + '|' + e.title + (e.time ? ', ' + e.time : ''); }); return sig; };
     var changes = function () {
       var last = lastFile(); if (!last) return null;
       var nowSig = sigOf(events(last.o || readOpts())), out = [];
@@ -5661,9 +5836,43 @@ document.addEventListener('click', function (e) {
         var mineKids = m.kids.filter(function (k) { return it.o.w.length && ownFor(it.o, k); });
         if (mineKids.length && m.kids.length > 1) mineKids.forEach(function (k) { what.appendChild(chip(k, it.o.t, 'own', '')); });
         else what.appendChild(el('span', 'year-chip own', (ownWho(it.o) && m.kids.length > 1 ? ownWho(it.o) + ': ' : '') + it.o.t));
+      } else if (it.t === 'ev') {
+        var e = it.e;
+        when.appendChild(el('b', null, longDay(it.d))); when.appendChild(el('span', 'hint', 'Event, ' + e.time));
+        var ea = el('a', e.x ? 'ev-struck' : null, e.t); ea.href = (yearEl.getAttribute('data-root') || '') + e.u; what.appendChild(ea);
+        if (e.x) what.appendChild(el('span', 'pill ev-gone', 'Cancelled')); else if (e.ch) what.appendChild(el('span', 'pill ev-new', 'Changed'));
+        what.appendChild(el('span', 'hint', 'From ' + e.by + (e.w ? '. ' + e.w : '') + (e.m && !e.x ? '. Its details may have changed: check with the program.' : '')));
+        if (MK) {
+          var off = el('button', 'clear', 'Take it off'); off.type = 'button'; off.setAttribute('aria-label', 'Take ' + e.t + ' off the calendar');
+          off.addEventListener('click', function () {
+            off.disabled = true;
+            MK.event(e.id, false, true).then(function (d) { if (!d.ok) { off.disabled = false; off.textContent = d.message; return; } lastProfile.events = d.events || []; refresh(); });
+          });
+          what.appendChild(off);
+        }
       } else { when.appendChild(el('b', null, longDay(it.d))); what.appendChild(document.createTextNode(it.title)); }
       li.appendChild(when); li.appendChild(what);
       return li;
+    };
+    // ----- "Events you follow" on the Add dates tab (step B3): each follow, and whether its events go on by themselves.
+    // This page tells only the site; the email list hears nothing new, because what is followed doesn't change here. -----
+    var drawEvf = function () {
+      var box = $y('year-evf');
+      if (!box) return;
+      var ul = box.querySelector('ul'), none = $y('year-evf-none');
+      ul.textContent = ''; none.hidden = model.evf.length > 0;
+      model.evf.forEach(function (f) {
+        var li = el('li'), l = el('label', 'g-check'), c = el('input'), said = el('span', 'hint');
+        c.type = 'checkbox'; c.checked = !!f.auto; l.appendChild(c); l.appendChild(el('span', null, f.n)); li.appendChild(l); li.appendChild(said); ul.appendChild(li);
+        c.addEventListener('change', function () {
+          c.disabled = true; said.textContent = '';
+          MK.api('follow', { key: f.k, on: true, auto: c.checked, mine: true }).then(function (d) {
+            c.disabled = false;
+            if (!d.ok) { c.checked = !c.checked; said.textContent = d.message; return; }
+            f.auto = c.checked; if (d.events) lastProfile.events = d.events; refresh();
+          });
+        });
+      });
     };
     // ----- the plan as a calendar: one month at a time. Tap a day and what's on it is listed underneath. -----
     // The page is tabs, like the planners: Calendar and List show the plan; Add dates and Share/Save are panes of their own.
@@ -5695,6 +5904,7 @@ document.addEventListener('click', function (e) {
           model.kids.forEach(function (k) { (k.sum[it.d] || []).forEach(function (id) { var ok = sumTicked(k, it.d, id); kidMark(k, (ok ? '✓ ' : '') + sumName(id, k, it.d), S.camps[id].own ? '' : ok ? 'm-ok' : 'm-need'); }); });
         } else if (it.t === 'reg') out.push({ cls: 'm-reg', text: regWord(it.s) + ': ' + it.s.name });
         else if (it.t === 'own') out.push({ cls: 'm-own', text: (ownWho(it.o) && many ? ownWho(it.o) + ': ' : '') + it.o.t });
+        else if (it.t === 'ev') out.push({ cls: 'm-ev' + (it.e.x ? ' m-gone' : ''), text: (it.e.x ? 'Cancelled: ' : '') + it.e.t });
         else out.push({ cls: 'm-mark', text: it.title });
       });
       return out;
@@ -5723,7 +5933,7 @@ document.addEventListener('click', function (e) {
       var sw = function (cls, text, ink) { var x = el('span', 'cal-sw'), dot = el('i', cls); if (ink) dot.style.setProperty('--mk', ink[1]); x.appendChild(dot); x.appendChild(document.createTextNode(text)); key.appendChild(x); };
       sw('k-off', 'No school');
       if (model.kids.length > 1) model.kids.forEach(function (k) { sw('k-kid', k.label, kidInk(k)); }); else if (model.kids.length) sw('k-kid', 'Where they’ll be', kidInk(model.kids[0]));
-      sw('k-reg', 'Sign-ups'); sw('k-own', 'Yours');
+      sw('k-reg', 'Sign-ups'); sw('k-own', 'Yours'); if (model.evs.length) sw('k-ev', 'Events');
       calBox.appendChild(key);
       var detail = el('div', 'cal-detail'); detail.id = 'year-cal-day'; detail.setAttribute('aria-live', 'polite'); calBox.appendChild(detail);
       drawCalDay();
@@ -5759,8 +5969,8 @@ document.addEventListener('click', function (e) {
       srcEl.appendChild(srcLine('After-school week', m.src.week, yd.board, 'nothing yet.', 'Build a week'));
       srcEl.appendChild(srcLine('Days off', m.src.off, yd.offPage + '#plan', 'nothing planned yet.', 'Plan the days off'));
       if (S) srcEl.appendChild(srcLine('Summer', m.src.sum, yd.sumPage + '#plan', 'nothing planned yet.', 'Plan the summer'));
-      drawOwn();
-      var none = !m.kids.length && !m.own.length, empty = $y('year-empty');
+      drawOwn(); drawEvf();
+      var none = !m.kids.length && !m.own.length && !m.evs.length, empty = $y('year-empty');
       empty.hidden = !none; $y('year-full').hidden = none; if ($y('year-full-share')) $y('year-full-share').hidden = none; empty.textContent = '';
       if (none) {   // nothing to draw: the page opens on Add dates, with the empty note on the Calendar tab for anyone who looks
         empty.appendChild(el('p', null, 'Nothing is planned yet, so there’s no calendar to show. Start with any of the three planners, or add a date of your own here, and it fills in by itself.'));
@@ -5828,7 +6038,7 @@ document.addEventListener('click', function (e) {
     var monthsWith = function () {
       var seen = {}, out = [];
       var add = function (k) { if (!seen[k]) { seen[k] = 1; out.push({ k: k, y: +k.slice(0, 4), m: +k.slice(5) - 1 }); } };
-      agenda().forEach(function (it) { if (it.t === 'own' && !picOwn()) return; add(it.d.slice(0, 7)); if (it.t === 'week') add(isoOf(utc(it.d, 4)).slice(0, 7)); });
+      agenda().forEach(function (it) { if (it.t === 'ev' || (it.t === 'own' && !picOwn())) return; add(it.d.slice(0, 7)); if (it.t === 'week') add(isoOf(utc(it.d, 4)).slice(0, 7)); });
       if (picOwn() && yd.lastDay) model.own.forEach(function (o) {   // every month a weekly one still has a school day in
         if (o.r !== 'w' || ['sat', 'sun'].indexOf(ownDayId(o)) > -1) return;
         for (var d = ownFrom(o), n = 0; d <= yd.lastDay && n < 400; d = isoOf(utc(d, 1)), n++) if (weeklyOn(o, d)) add(d.slice(0, 7));

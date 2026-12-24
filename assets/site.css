@@ -1984,6 +1984,8 @@ html:not(.js) .pshow-panel + .pshow-panel{border-top:1px solid var(--line)}
 @media print{.sum-ok input{display:none}.todo-item .actions{display:none!important}}
 .cal-m.m-reg{background:#FFFFFF;border-color:#CC3000}
 .cal-m.m-own{background:#DAEDFE;border-color:#0F4D90}
+.cal-m.m-ev{background:#F0DDF7;border-color:#6B3FA0;color:#0B2140}
+.cal-m.m-gone{text-decoration:line-through}
 .cal-m.m-mark{background:#0B2140;border-color:#0B2140;color:#FFFFFF}
 .cal-more{font-size:.72rem;color:var(--muted);padding-left:5px}
 .cal-off .cal-more{color:#5C4700}
@@ -1994,6 +1996,7 @@ html:not(.js) .pshow-panel + .pshow-panel{border-top:1px solid var(--line)}
 .cal-sw i.k-kid{background:#FFFFFF;border-left:5px solid var(--mk,#1763B8);box-shadow:0 0 0 1px var(--line)}
 .cal-sw i.k-reg{background:#FFFFFF;border-color:#CC3000;box-shadow:0 0 0 1px var(--line)}
 .cal-sw i.k-own{background:#DAEDFE;border-color:#0F4D90}
+.cal-sw i.k-ev{background:#F0DDF7;border-color:#6B3FA0}
 .cal-detail{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .cal-detail h4{margin:0;font-size:1.08rem}
 .cal-detail .year-list li:first-child{border-top:0}
@@ -2010,6 +2013,7 @@ html:not(.js) .pshow-panel + .pshow-panel{border-top:1px solid var(--line)}
   .cal-m.m-todo{height:6px;border:1px dashed #5C4700!important;background:transparent!important}
   .cal-m.m-reg{background:#CC3000}
   .cal-m.m-own{background:#0F4D90}
+  .cal-m.m-ev{background:#6B3FA0}
   .cal-m.m-off{background:#B88A00}
   .cal-more{display:none}
   .step-head{font-size:1.3rem}
@@ -3588,6 +3592,53 @@ details.sw-row[open]>summary.sw-top{padding-bottom:6px}
 .ev-facts dt{font-weight:700;color:var(--muted)}
 .ev-facts dd{margin:0;overflow-wrap:anywhere}
 @media (max-width:520px){.ev-facts{grid-template-columns:minmax(0,1fr);gap:0}.ev-facts dd{margin-bottom:6px}}
+/* ---------- following events and adding them (step B3, "eventsFollow") ---------- */
+.js .follow-events{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.follow-events .follow-check,.ev-like-pick + .follow-check{color:var(--sky-ink);font-size:1rem;cursor:pointer}
+.follow-events .follow-check[hidden]{display:none}
+.follow-auto{margin-left:0}
+.follow-events .follow-auto{margin-left:30px}
+.ev-like-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 14px;max-width:560px}
+.ev-like-pick .field{min-width:0}
+.ev-like-pick select{width:100%}
+.btn.ev-on{background:var(--green-bg);color:var(--green-ink);border-color:var(--green-ink)}
+.btn.ev-on::before{content:"";display:inline-block;width:11px;height:6px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg) translate(1px,-2px);margin-right:9px}
+.follow-signin[data-ev-signin]{max-width:560px}
+.ev-phone{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0 16px;max-width:760px;align-self:stretch}
+.ev-phone summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--link)}
+.ev-phone[open]{padding-bottom:14px}
+.ev-phone p{margin:0 0 10px}
+.ev-phone .hint{margin:0;color:var(--muted)}
+.ev-phone label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.95rem}
+.ev-phone input{width:100%;min-width:0;font:inherit;font-weight:400;font-size:.92rem;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.section > p + .ev-phone{margin-top:12px}
+.ev-struck{text-decoration:line-through;text-decoration-thickness:2px}
+.wk-event .pill{font-size:.75rem}
+.wk-event.ev-off a{text-decoration:line-through}
+.wk-events{margin:0}
+/* the account: what's ahead, and its card on the overview */
+.up .up-h{margin:14px 0 0;font-size:1.05rem}
+.up-list li{flex-wrap:nowrap;align-items:flex-start}
+.up-list .btn,.up-list li > .clear{flex:none;margin-left:auto}
+.up-say{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
+.up-say .clear{margin-left:0}
+.up-say a{font-size:1.05rem}
+.up-say .pill{margin-left:8px;vertical-align:middle}
+.up-day{font-weight:700;color:var(--muted);font-size:.93rem}
+.up-on{color:var(--green-ink);font-weight:700}
+.up-why{font-size:.93rem;color:var(--muted)}
+.up-why a{font-size:inherit;font-weight:700}
+.up .actions{grid-area:auto;align-self:flex-start}
+.ov-coming:hover{transform:none;box-shadow:none}
+.ov-links{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:6px}
+.ov-links a{font-weight:700;font-size:.93rem}
+.year-list li.y-ev .year-what{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.year-list li.y-ev .year-what .hint{flex:1 1 100%}
+.year-evf{margin-bottom:14px}
+.year-evf .g-list li{padding:8px 0}
+.year-evf .g-check{color:var(--ink);font-size:1rem}
+@media print{.follow-events,.ev-phone{display:none!important}}
+@media (max-width:520px){.up-list li{flex-wrap:wrap}.up-list .btn,.up-list li > .clear{margin-left:0}}
 /* ---------- the managers page opening on the listing (step M3, "listingPage") ---------- */
 /* the menu: a manager's "Your listing", in yellow; beside it a parent's Parent Portal is a plain button; on a phone the
    button sits in the bar beside Menu and isn't repeated in the opened menu */

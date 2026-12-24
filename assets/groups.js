@@ -9,6 +9,7 @@
   var INDEX = host.getAttribute('data-index') || '';        // "index.html" in the preview copy
   var API = host.getAttribute('data-api');                  // empty in the preview copy: nothing to talk to
   var REQUESTS = (host.getAttribute('data-requests') || '').split(',').filter(Boolean);   // the kinds of ask that are on (Phase 14)
+  var EVF = host.getAttribute('data-events-follow') === '1';   // following events, and the account's two tabs for what's ahead (step B3)
   var FIRST_FOLLOW = host.getAttribute('data-first-follow') === '1';   // ask a new account whether it wants its school's dates
   var KL_KEY = host.getAttribute('data-kl-key') || '', KL_LIST = host.getAttribute('data-kl-list') || '';   // the email list accounts are added to
   var GOOGLE = host.getAttribute('data-google') || '';      // Google's public client id for "sign in with Google"; empty turns it off
@@ -70,7 +71,7 @@
   // the tests use it, and so can anyone who would rather have the one long page.)
   // The kids, the school, the neighborhood, grades and ages, and what you follow are changed on the profile itself;
   // the emails are under Account.
-  var ACCT_TABS = [['overview', 'Overview', 'account/', ''], ['todo', 'To do', 'to-do/', ''], ['profile', 'Profile', 'profile/', ''], ['you', 'Account', 'account/', '#you'], ['kids', 'Kids’ Playground', 'account/', '#kids'], ['favorites', 'Favorites', 'account/', '#favorites'], ['plans', 'Plans & sharing', 'account/', '#plans'], ['listings', 'Listings', 'managers/', '']];
+  var ACCT_TABS = [['overview', 'Overview', 'account/', ''], ['todo', 'To do', 'to-do/', ''], ['profile', 'Profile', 'profile/', ''], ['you', 'Account', 'account/', '#you'], ['kids', 'Kids’ Playground', 'account/', '#kids'], ['favorites', 'Favorites', 'account/', '#favorites'], ['upcoming-events', 'Upcoming events', 'account/', '#upcoming-events'], ['upcoming-notifications', 'Upcoming notifications', 'account/', '#upcoming-notifications'], ['plans', 'Plans & sharing', 'account/', '#plans'], ['listings', 'Listings', 'managers/', '']];
   function tabsAll() { return sget('pas-tabs') === 'all'; }
   function acctStrip(box, active, hasListings, here, pick) {
     var nav = el('nav', 'jump acct-tabs'), links = {}; nav.setAttribute('aria-label', 'Your account');
@@ -87,6 +88,7 @@
       if (t[0] === 'listings' && !hasListings) return;
       if (t[0] === 'todo' && !yearOn) return;
       if (t[0] === 'kids' && !host.getAttribute('data-kids')) return;   // Kids' Playground is on the live site only
+      if (/^upcoming-/.test(t[0]) && (!EVF || (get('pas-role') === 'manager' && get('pas-parent') !== '1'))) return;   // what's ahead for a family (step B3)
       if (t[0] === 'overview' && get('pas-role') === 'manager' && get('pas-parent') !== '1') return;   // the overview is a parent's: a program manager with no kids or plans starts on Details
       var a = el('a', null, t[1]); a.href = page(t[2]) + t[3]; a.setAttribute('data-tab-go', t[0]);
       if (t[2] === here && pick) a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); pick(t[0]); });
@@ -481,6 +483,10 @@
   // The page a followed or saved thing lives on.
   function markHref(k) {
     var id = k.slice(2);
+    if (k.charAt(0) === 'e') {   // events: one listing's, or a kind near a neighborhood (step B3)
+      if (/^[pc]:/.test(id)) return markHref(id) + '#events';
+      var at = id.split('@'); return page('bulletin/') + '?near=' + at[1] + (at[0] === 'all' ? '' : '&type=' + at[0]);
+    }
     return k.charAt(0) === 'p' ? page('programs/' + id + '/') : k.charAt(0) === 'c' ? page('summer-camps/' + id + '/') : k.charAt(0) === 'w' ? page(id + '/') + '#this-week' : id === 'all' ? page('alerts/') : page(id + '/');
   }
 
@@ -498,15 +504,16 @@
     // plans, sharing, signing out. A link to a part that lives on the other page (/profile/#following) is sent there.
     var view = account.getAttribute('data-view') === 'profile' ? 'profile' : 'account';
     // The profile's rows that open to change in place ("#school" opens the school's), and the account page's parts.
-    var PARTS = { profile: ['card', 'new', 'add-kid', 'school', 'hood', 'grades', 'ages', 'following', 'asked'], account: ['overview', 'new', 'you', 'email', 'texts', 'emails', 'push', 'muted', 'kids', 'favorites', 'kid-favs', 'plans', 'sharing', 'listings', 'sign-out'] };
+    var PARTS = { profile: ['card', 'new', 'add-kid', 'school', 'hood', 'grades', 'ages', 'following', 'asked'], account: ['overview', 'new', 'you', 'email', 'texts', 'emails', 'push', 'muted', 'kids', 'favorites', 'kid-favs', 'upcoming-events', 'upcoming-notifications', 'plans', 'sharing', 'listings', 'sign-out'] };
     var MOVED = { profile: 'you' };   // names a part has had
     // the account page is tabs: which tab each part of it is on
     var TAB_OF = { overview: 'overview', 'new': 'overview', you: 'you', email: 'you', texts: 'you', emails: 'you', push: 'you', muted: 'you', listings: 'you', 'sign-out': 'you', kids: 'kids', favorites: 'favorites', 'kid-favs': 'favorites', plans: 'plans', sharing: 'plans' };
+    if (EVF) { TAB_OF['upcoming-events'] = 'upcoming-events'; TAB_OF['upcoming-notifications'] = 'upcoming-notifications'; }
     var onHash = null;   // set once the signed-in page is drawn
     var fresh = false;   // someone signed in on this visit, rather than arriving signed in
     // a link followed while the page is already open (the address changes, the page doesn't load again)
     window.addEventListener('hashchange', function () {
-      var h = /^#[a-z-]{2,20}$/.test(location.hash) ? location.hash.slice(1) : ''; if (MOVED[h]) h = MOVED[h];
+      var h = /^#[a-z-]{2,30}$/.test(location.hash) ? location.hash.slice(1) : ''; if (MOVED[h]) h = MOVED[h];
       var other = view === 'profile' ? 'account' : 'profile';
       if (h && signedInHint() && PARTS[view].indexOf(h) < 0 && PARTS[other].indexOf(h) > -1) { location.replace(page(other + '/') + '#' + h); return; }
       if (onHash) onHash(h);
@@ -534,6 +541,8 @@
       if (dm) { location.href = markHref(dm[1] + ':' + dm[2]) + (dm[1] === 's' ? '#this-week' : '#signup-dates'); return true; }
       var fm = /^[fv]:(p|c|s):([a-z0-9-]+)$/.exec(next || '');   // signed in from a Follow or Save button: back to that page
       if (fm) { location.href = markHref(fm[1] + ':' + fm[2]) + '#by-email'; return true; }
+      var em = /^f:(e:(?:([pc]:[a-z0-9-]+)|[a-z-]+@[a-z0-9-]+))$/.exec(next || '');   // from an "Events" tick, or "Get events like these"
+      if (em) { location.href = em[2] ? markHref(em[2]) + '#by-email' : markHref(em[1]) + '#like-these'; return true; }
       var rm = /^r:pickup:p:([a-z0-9-]+):[a-z0-9-]+(?::[a-z.]+)?$/.exec(next || '');   // signed in from "Ask for pickup": back to the program, where the ask now shows
       if (rm) { location.href = markHref('p:' + rm[1]) + '#ask-pickup'; return true; }
       var m = /^groups\?g=([A-Za-z0-9]+)$/.exec(next || '');
@@ -623,7 +632,7 @@
       // someone who has just signed in on the account page lands on their profile: that is where their things are
       if (fresh && view === 'account' && me.ready && wantNext === 'account') { location.replace(page('profile/')); return; }
       // a link to a part that lives on the other page
-      var hashPart = /^#[a-z-]{2,20}$/.test(location.hash) ? location.hash.slice(1) : '';
+      var hashPart = /^#[a-z-]{2,30}$/.test(location.hash) ? location.hash.slice(1) : '';
       if (MOVED[hashPart]) hashPart = MOVED[hashPart];
       if (hashPart && me.ready && PARTS[view].indexOf(hashPart) < 0) {
         var other = view === 'profile' ? 'account' : 'profile';
@@ -741,6 +750,23 @@
         var stt = el('span', 'ov-state'); stt.hidden = true; a.appendChild(stt); ovState[o[0]] = stt;
         ovGrid.appendChild(a);
       });
+      // "Coming up" (step B3): how many events, and the next morning something is sent, each opening its tab
+      var ovComing = null;
+      if (EVF && firstTab === 'overview') {
+        ovComing = el('div', 'ov-card ov-coming');
+        var cIc = el('span', 'ov-icon'), cSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), cP = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        cSvg.setAttribute('viewBox', '0 0 24 24'); cSvg.setAttribute('aria-hidden', 'true'); cSvg.setAttribute('focusable', 'false'); cP.setAttribute('d', 'M12 22a2.5 2.5 0 0 0 2.4-2H9.600a2.500 2.500 0 0 0 2.400 2zm7-6v-5a7 7 0 0 0-5.500-6.800v-.700a1.500 1.500 0 0 0-3 0v.700A7 7 0 0 0 5 11v5l-2 2v1h18v-1z'); cP.setAttribute('fill', 'currentColor');
+        cSvg.appendChild(cP); cIc.appendChild(cSvg); ovComing.appendChild(cIc);
+        ovComing.appendChild(el('b', null, 'Coming up')); ovComing.appendChild(el('span', 'ov-text', 'Events you’ve added or follow, and what we’ll send you, morning by morning.'));
+        var cGo = el('span', 'ov-links');
+        [['upcoming-events', 'Upcoming events'], ['upcoming-notifications', 'Upcoming notifications']].forEach(function (x) {
+          var a = el('a', null, x[1]); a.href = page('account/') + '#' + x[0]; a.setAttribute('data-coming', x[0]);
+          a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); showTab(x[0], true); });
+          cGo.appendChild(a);
+        });
+        ovComing.appendChild(cGo);
+        ovGrid.insertBefore(ovComing, ovGrid.children[1] || null);
+      }
       // how far each has got, from the plans kept in the profile (filled in again once they arrive)
       var paintOverview = function () {
         var p = lastP || {}, kidsN = (p.kids || me.kids || []).length, count = function (list, key) { var n = 0; (list || []).forEach(function (k) { Object.keys(k[key] || {}).forEach(function (d) { if (k[key][d]) n++; }); }); return n; };
@@ -1614,6 +1640,7 @@
         // what they follow (the Sunday email is counted with the emails, below): Change opens the list, to stop one
         var follows = named.follows.filter(function (x) { return x.k.charAt(0) !== 'w'; });
         var folRow = row('Following', chips(follows, 'Nothing yet. Follow a program, a camp or a school from its page to get its sign-up dates by email.'), follows.length ? 'Change' : '', '', follows.length && MK ? { id: 'following', draw: function (box) {
+          if (EVF && follows.some(function (x) { return x.k.charAt(0) === 'e'; })) box.appendChild(el('p', 'hint', 'For events, an email the morning after one is posted and another a few days before it.'));
           box.appendChild(el('p', 'hint', 'When one of these posts a sign-up date or a deadline, you get an email the next morning, then reminders the day before and at about 8 that morning. Days off come in a Sunday round-up.'));
           var ul = el('ul', 'g-list');
           follows.forEach(function (x) {
@@ -1721,7 +1748,7 @@
           paintSchool(p.school); paintGrades(p.grades || []); paintAges(p.ages || []); paintWeeks(p.weeks || []); paintSummer(p.summer || null); paintDaysOff(p.daysoff || null);
           seedKids(p.kids, null);
           if (strip.pasTodo) strip.pasTodo(todoLeft(p));
-          lastP = p; paintCard(); paintOverview(); paintKidFavs();
+          lastP = p; paintCard(); paintOverview(); paintKidFavs(); paintComing();
           paintClosures(p.closures || []);
         });
       };
@@ -1776,6 +1803,85 @@
         });
       });
       paintShareGroup([]);   // the groups, until the profile (and its weeks) arrives
+      // ----- what's ahead (step B3): "Upcoming events", the ones on My kids' calendar and the ones this account's event
+      // follows bring, for 60 days; and "Upcoming notifications", what the site will send and on which morning, for 30,
+      // from everything the account follows. Both come with the profile, worked out as it is read; nothing is kept. -----
+      var paintComing = function () {};
+      if (EVF && firstTab === 'overview') (function () {
+        var upE = part(el('section', 'panel up'), 'upcoming-events'), upN = part(el('section', 'panel up'), 'upcoming-notifications');
+        var link = function (text, href, cls) { var a = el('a', cls || null, text); a.href = href; return a; };
+        var dayOf = function (iso, long) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: long ? 'long' : 'short', month: long ? 'long' : 'short', day: 'numeric', timeZone: 'UTC' }); };
+        upE.appendChild(el('h2', null, 'Upcoming events'));
+        upE.appendChild(el('p', 'hint', 'The next 60 days: events on My kids’ calendar, and new ones from the programs and neighborhoods whose events you follow.'));
+        var eBox = el('div'), eNote = el('p', 'g-status'); eNote.setAttribute('aria-live', 'polite'); eBox.appendChild(el('p', 'hint', 'One moment…')); upE.appendChild(eNote); upE.appendChild(eBox);
+        var eGo = el('div', 'actions'); if (hasYearPage) eGo.appendChild(link('Open My kids’ calendar', page('calendar/'), 'btn')); eGo.appendChild(link('Every event coming up', page('bulletin/'), 'btn')); upE.appendChild(eGo);
+        upN.appendChild(el('h2', null, 'Upcoming notifications'));
+        upN.appendChild(el('p', 'hint', 'What we’ll send you in the next 30 days, from everything you follow: one email each morning with all of it, and a notification if you have those on. More comes as programs post new dates and events.'));
+        var nBox = el('div'), nNote = el('p', 'g-status'); nNote.setAttribute('aria-live', 'polite'); nBox.appendChild(el('p', 'hint', 'One moment…')); upN.appendChild(nNote); upN.appendChild(nBox);
+        if (host.getAttribute('data-dates-page') === '1') { var dp = el('p', 'hint', 'The sign-up dates of the programs on your plans are on the '); dp.appendChild(link('sign-up calendar', page('sign-up-dates/'))); dp.appendChild(document.createTextNode(', under “On my plans”.')); upN.appendChild(dp); }
+        var again = function (note, text) { return call('profile').then(function (p) { if (p && p.ok) { lastP = p; paintComing(); paintCard(); paintOverview(); } note.textContent = text || ''; note.className = 'g-status good'; }); };
+        paintComing = function () {
+          var evs = (lastP && lastP.events) || [], ahead = (lastP && lastP.ahead) || [];
+          if (!lastP || !lastP.events) return;
+          var soon = evs.filter(function (e) { return !e.far; }), far = evs.length - soon.length;
+          eBox.textContent = '';
+          if (!soon.length) {
+            var none = el('p', null, 'Nothing yet. Open an event and tap “Add to my calendar”, or tick “Events” on a program’s listing to hear about new ones.');
+            eBox.appendChild(none);
+          } else {
+            var ul = el('ul', 'g-list up-list');
+            soon.forEach(function (e) {
+              var li = el('li'), say = el('div', 'up-say'), t = el('b'); t.appendChild(link(e.t, page(e.u), e.x ? 'ev-struck' : null));
+              say.appendChild(el('span', 'up-day', dayOf(e.d) + ', ' + e.time)); say.appendChild(t);
+              if (e.x) t.appendChild(el('span', 'pill ev-gone', 'Cancelled')); else if (e.ch) t.appendChild(el('span', 'pill ev-new', 'Changed'));
+              say.appendChild(el('span', 'hint', 'From ' + e.by + (e.w ? '. ' + e.w : '') + (e.m && !e.x ? '. Its details may have changed: check with the program.' : '')));
+              if (e.on) say.appendChild(el('span', 'hint up-on', 'On My kids’ calendar')); 
+              li.appendChild(say);
+              var b = btn(e.on ? 'clear' : 'btn', e.on ? 'Remove' : 'Add'); b.setAttribute('aria-label', (e.on ? 'Take ' : 'Add ') + e.t + (e.on ? ' off' : ' to') + ' My kids’ calendar');
+              b.addEventListener('click', function () {
+                b.disabled = true;
+                call(e.on ? 'event_remove' : 'event_add', { id: e.id, mine: true }).then(function (r) {
+                  if (!r.ok) { b.disabled = false; eNote.textContent = r.message; eNote.className = 'g-status bad'; return; }
+                  if (!e.on) (window.dataLayer = window.dataLayer || []).push({ event: 'pas_event_add', method: 'calendar' });
+                  lastP.events = r.events || []; eNote.textContent = e.on ? 'Taken off My kids’ calendar: ' + e.t + '.' : 'On My kids’ calendar: ' + e.t + '. We’ll tell you if it moves or is cancelled.'; eNote.className = 'g-status good';
+                  paintComing();
+                });
+              });
+              li.appendChild(b); ul.appendChild(li);
+            });
+            eBox.appendChild(ul);
+          }
+          if (far) eBox.appendChild(el('p', 'hint', (far === 1 ? 'One more, further ahead, is' : far + ' more, further ahead, are') + ' on My kids’ calendar.'));
+          nBox.textContent = '';
+          if (!ahead.length) nBox.appendChild(el('p', null, 'Nothing is due in the next 30 days. Follow a program, a camp or your school from its page, and what it brings shows here.'));
+          ahead.forEach(function (d) {
+            nBox.appendChild(el('h3', 'up-h', dayOf(d.day, true)));
+            var ul = el('ul', 'g-list up-list');
+            d.items.forEach(function (it) {
+              var li = el('li'), say = el('div', 'up-say'), t = el('b'); if (it.u) t.appendChild(link(it.t, page(it.u.split('#')[0]) + (it.u.indexOf('#') > -1 ? '#' + it.u.split('#')[1] : ''))); else t.textContent = it.t;
+              say.appendChild(t); if (it.text) say.appendChild(el('span', 'hint', it.text));
+              it.why.forEach(function (w) {
+                var line = el('span', 'up-why', 'Because you follow '); line.appendChild(link(w.n, markHref(w.k))); line.appendChild(document.createTextNode('. '));
+                var st = btn('clear', 'Stop these'); st.setAttribute('aria-label', 'Stop following ' + w.n);
+                st.addEventListener('click', function () {
+                  if (!window.pasMarks) return;
+                  st.disabled = true;
+                  window.pasMarks.follow(w.k, false).then(function (r) { if (r && r.ok === false) { st.disabled = false; nNote.textContent = r.message; nNote.className = 'g-status bad'; return; } if (typeof drawMarks === 'function') drawMarks(); again(nNote, 'Stopped: ' + w.n + '. You can follow it again from its page.'); });
+                });
+                line.appendChild(st); say.appendChild(line);
+              });
+              li.appendChild(say); ul.appendChild(li);
+            });
+            nBox.appendChild(ul);
+          });
+          if (ovComing) {
+            var n1 = ovComing.querySelector('[data-coming="upcoming-events"]'), n2 = ovComing.querySelector('[data-coming="upcoming-notifications"]');
+            n1.textContent = soon.length ? soon.length + (soon.length === 1 ? ' event' : ' events') + ' in the next 60 days' : 'Upcoming events';
+            n2.textContent = ahead.length ? 'Next from us: ' + dayOf(ahead[0].day) : 'Upcoming notifications';
+          }
+        };
+        put(upE, 'account', 'upcoming-events'); put(upN, 'account', 'upcoming-notifications');
+      })();
       // the site's one ask
       var help = el('section', 'panel g-support');
       var dir = part(el('section', 'panel'), 'listings');
@@ -1886,7 +1992,9 @@
     var when = function (t) { try { return new Date(t * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } catch (e) { return ''; } };
     var STATUS = { ok: 'Claimed', pending: 'Waiting for our yes', declined: 'Not approved' };
     var EDIT = { 'new': 'Waiting to be read', pr: 'Going on the listing', sending: 'Sending', done: 'Published', declined: 'Not made' };
-    var pushStep = function (step) { (window.dataLayer = window.dataLayer || []).push({ event: 'pas_claim', step: step }); };
+    // What a manager does with events is also an event of its own (step B3), "pas_events", with one word for the step
+    var EV_STEP = { event_sent: 'posted', import_page_set: 'page', import_sheet_set: 'sheet', import_approve: 'approved', import_approve_all: 'approved', event_cancel: 'cancelled' };
+    var pushStep = function (step) { (window.dataLayer = window.dataLayer || []).push({ event: 'pas_claim', step: step }); if (EVF && EV_STEP[step]) window.dataLayer.push({ event: 'pas_events', step: EV_STEP[step] }); };
     var field = function (form, id, label, tag, attrs) {
       var l = el('label', null, label); l.htmlFor = id;
       var i = el(tag || 'input'); i.id = id;
