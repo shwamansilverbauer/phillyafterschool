@@ -73,3 +73,12 @@
   .claims-page > .lst-filter{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}
   .lst-filter .lst-q{grid-column:1/-1}
 }
+
+/* Numbers by school (step P9a): the ladder, where new accounts came from, and a row for each school */
+.ladder{display:flex;flex-direction:column;gap:6px;max-width:720px}
+.ladder-n{color:var(--muted);font-variant-numeric:tabular-nums}
+.school-stats .came{max-width:680px}
+.school-stats .came th[scope="row"]{white-space:normal}
+.school-stats .stat-grid{grid-template-columns:minmax(0,440px)}
+.school-table th:first-child{position:sticky;left:0;background:var(--surface);min-width:8rem;white-space:normal}
+.stat-table .sn-next{text-align:left}

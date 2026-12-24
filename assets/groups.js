@@ -181,8 +181,14 @@
     if (!role) return;
     var ev = { event: 'pas_signup', step: step, method: method, role: role };
     if (d) ev.account = d['new'] ? 'new' : 'returning';
+    if (d && d['new']) ev.signup_source = d.source || 'direct';   // the one word the account keeps (step P9a), never the school with it
     (window.dataLayer = window.dataLayer || []).push(ev);
   }
+
+  // Where this visitor first came from, if a link said so (step P9a; site.js keeps it as "group:nebinger"). It goes with a
+  // request to sign in, so a new account has it whichever device the sign-in finishes on, and then leaves this browser.
+  function cameFrom() { return get('pas-src') || ''; }
+  function justSignedIn() { set('pas-in', '1'); set('pas-src', null); }
 
   // Parent or program manager? The server says which, and this device keeps the one word, so the pages that count
   // visits can tell the two groups apart. The email list is told as well, once the account is on it: the word, and
@@ -260,10 +266,10 @@
       wrap.appendChild(alt);
       googleUse = function (resp) {   // whichever sign-in form is on the page gets the answer
         status.className = 'g-status'; status.textContent = 'Signing you in…';
-        call('login_google', { credential: (resp && resp.credential) || '', next: next }).then(function (d) {
+        call('login_google', { credential: (resp && resp.credential) || '', next: next, source: cameFrom() }).then(function (d) {
           if (!d.ok) { status.textContent = d.message; status.className = 'g-status bad'; return; }
           status.textContent = '';
-          set('pas-in', '1');
+          justSignedIn();
           signupStep('signed_in', 'google', d);
           done(d);
         });
@@ -284,7 +290,7 @@
       e.preventDefault();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim())) { status.textContent = 'That email address doesn’t look right.'; status.className = 'g-status bad'; return; }
       send.disabled = true; status.className = 'g-status'; status.textContent = 'Sending…';
-      call('login_start', { email: input.value.trim(), next: next }).then(function (d) {
+      call('login_start', { email: input.value.trim(), next: next, source: cameFrom() }).then(function (d) {
         send.disabled = false;
         if (!d.ok) { status.textContent = d.message; status.className = 'g-status bad'; return; }
         req = d.req;
@@ -303,7 +309,7 @@
       call('login_finish', { req: req, code: code.value }).then(function (d) {
         go.disabled = false;
         if (!d.ok) { status.textContent = d.message; status.className = 'g-status bad'; return; }
-        set('pas-in', '1');
+        justSignedIn();
         signupStep('signed_in', 'email', d);
         done(d);
       });
@@ -1932,7 +1938,7 @@
       account.appendChild(el('p', 'g-status', 'Signing you in…'));
       call('login_finish', { token: tok[1] }).then(function (d) {
         if (!d.ok) { drawSignedOut(d.message); return; }
-        set('pas-in', '1'); fresh = true;
+        justSignedIn(); fresh = true;
         if (!goNext(d.next)) drawProfile(d);
       });
     } else {
@@ -5170,6 +5176,13 @@
     var schoolName = function (id) { var x = board.data.schools && board.data.schools[id]; return x ? x.name : ''; };
 
     // ----- keeping shared and kept weeks current -----
+    // Each week kept in the profile, as it stood when this page last knew it to be there. A sync goes out when a page is
+    // only opened or a tab turned, so it says whether a kept week is really different ("changed"): the account notes the
+    // day only then (step P9a). Worked out here, so the site never has to read a kept plan to know.
+    var asKept = {};
+    var weekText = function (k) { return JSON.stringify([firstWord(k.name), toFull(k.now), toFull(k.next)]); };
+    board.rosters().kids.forEach(function (k) { if (k.prof) asKept[k.prof.id] = weekText(k); });
+    var sameWeek = function (a, b) { a = a || {}; b = b || {}; return Object.keys(a).concat(Object.keys(b)).every(function (d) { return (a[d] || []).join('|') === (b[d] || []).join('|'); }); };
     var timer = null, lastSent = '';
     var syncNow = function (leaving) {
       timer = null;
@@ -5182,10 +5195,12 @@
       if (!kids.length && !weeks.length) return;
       var body = JSON.stringify([kids, weeks]);
       if (body === lastSent) return;
-      call('sync', { kids: kids, weeks: weeks }, '', leaving === true).then(function (d) {
+      var changed = weeks.some(function (w) { return JSON.stringify([w.name, w.now, w.next]) !== asKept[w.id]; });
+      call('sync', { kids: kids, weeks: weeks, changed: changed }, '', leaving === true).then(function (d) {
         if (d.http === 401) { notice = 'Sign in again to keep your profile and shared weeks up to date.'; me = null; draw(); return; }
         if (!d.ok) return;
         lastSent = body;
+        weeks.forEach(function (w) { asKept[w.id] = JSON.stringify([w.name, w.now, w.next]); });
         var touched = false, redraw = false;
         (d.weeks || []).forEach(function (w) { board.rosters().kids.forEach(function (k) { if (k.prof && k.prof.id === w.id) { k.prof.u = w.updated; touched = true; } }); });
         if (d.weeksGone && d.weeksGone.length) {
@@ -5241,7 +5256,7 @@
         k[which] = fresh;
       });
       if (!k.name && w.name) k.name = w.name;
-      k.prof = { id: w.id, u: w.updated };
+      k.prof = { id: w.id, u: w.updated }; asKept[w.id] = weekText(k);
     };
     // What the profile holds, compared with this device: a newer copy there replaces the one here.
     var reconcile = function (p) {
@@ -5255,6 +5270,7 @@
         var w = (p.weeks || []).filter(function (x) { return x.id === k.prof.id; })[0];
         if (!w) { k.prof = null; k.profOff = 1; changed = true; return; }   // taken out of the profile somewhere else: it stays out here too
         if (w.updated > k.prof.u) { applyWeek(k, w); changed = true; }
+        else if (w.updated === k.prof.u && !(sameWeek(toFull(k.now), w.now) && sameWeek(toFull(k.next), w.next))) asKept[w.id] = '';   // changed here while signed out or offline: the next sync takes it, as a change
       });
       if (changed) { board.save(); board.redraw(); }
     };
@@ -5275,12 +5291,13 @@
       var name = firstWord(k.name);
       if (!name || keeping.indexOf(k) > -1) return;
       keeping.push(k);
+      var sentAs = weekText(k);
       call('week_save', { week: { name: name, now: toFull(k.now), next: toFull(k.next) } }, '', true).then(function (d) {   // finished even if the page is left while it is on its way
         keeping.splice(keeping.indexOf(k), 1);
         if (board.rosters().kids.indexOf(k) < 0) { if (d.ok) call('week_delete', { week: d.week.id }); return; }   // removed while it was on its way
         if (!d.ok) { if (keepFail.indexOf(k) < 0) keepFail.push(k); if (then) then(d); draw(); return; }
         if (keepFail.indexOf(k) > -1) keepFail.splice(keepFail.indexOf(k), 1);
-        k.prof = { id: d.week.id, u: d.week.updated }; delete k.profOff; board.save();
+        k.prof = { id: d.week.id, u: d.week.updated }; delete k.profOff; asKept[d.week.id] = sentAs; board.save();
         if (profile) profile.weeks = (profile.weeks || []).concat([d.week]);
         board.track({ event: 'pas_group_share', method: 'profile' });
         if (then) then(d);
@@ -5292,10 +5309,9 @@
       var r = board.rosters(), put = false;
       // A week here that the profile already has, same first name and same programs, is the same week (it was sent
       // just as the page was left, say): they are tied together rather than asked about.
-      var sameWeek = function (a, b) { a = a || {}; b = b || {}; return Object.keys(a).concat(Object.keys(b)).every(function (d) { return (a[d] || []).join('|') === (b[d] || []).join('|'); }); };
       elsewhere().forEach(function (w) {
         var twin = r.kids.filter(function (k) { return !k.prof && !k.profOff && keeping.indexOf(k) < 0 && sameName(firstWord(k.name), w.name) && sameWeek(toFull(k.now), w.now) && sameWeek(toFull(k.next), w.next); })[0];
-        if (twin) { twin.prof = { id: w.id, u: w.updated }; put = true; }
+        if (twin) { twin.prof = { id: w.id, u: w.updated }; asKept[w.id] = weekText(twin); put = true; }
       });
       elsewhere().forEach(function (w) {
         if (r.kids.some(function (k) { return !k.prof && sameName(firstWord(k.name), w.name) && (hasWeek(k) || k.profOff); })) return;   // theirs to choose
