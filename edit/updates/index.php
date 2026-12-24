@@ -2155,7 +2155,7 @@ if ($have) {
   // The events managers sent that nobody has passed yet (step B1), oldest first, each with why it waits.
   $eventsNew = ev_waiting($db, true);
   // For someone without Decide: the title and kind the site has for each event on it, as on Listings (editListingsPhp).
-  $eventsBuilt = json_decode('{"b0000000002":{"t":"Example: a parents’ night out","k":"night-out"},"b0000000001":{"t":"Example: an open house","k":"open-house"},"b0000000003":{"t":"Example: a singalong on Zoom","k":"family"}}', true);
+  $eventsBuilt = json_decode('{"b0000000001":{"t":"Example: an open house","k":"open-house"},"b0000000002":{"t":"Example: a parents’ night out","k":"night-out"},"b0000000003":{"t":"Example: a singalong on Zoom","k":"family"}}', true);
   try { $mq = $db->query("SELECT v FROM meta WHERE k = 'ap_mode'"); $AP_MODE = (string) $mq->fetchColumn(); } catch (Exception $e) { $AP_MODE = ''; }
   // Updates settled in the last 90 days, newest first, so what a manager asked for stays on this page once it's done.
   try {
@@ -2253,7 +2253,7 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '14 of 14', '14 of 14 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '15 of 15', '15 of 15 on.', false);
   // how many listings are claimed, of all of them (step A3), the hidden test ones left out of both
   if (isset($open['edit/listings/'])) { $n = $num("SELECT COUNT(DISTINCT listing) FROM claims WHERE status = 'ok' AND listing NOT IN ('p:test-listing-premium', 'p:test-listing-free')"); $put('edit/listings/', (string) $n, $n . ' of 425 claimed.', false); }
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
@@ -2305,7 +2305,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=98053147">
+<link rel="stylesheet" href="../../assets/site.css?v=1813479b">
 <link rel="stylesheet" href="../../assets/frame.css?v=00085c66">
 <link rel="stylesheet" href="../../assets/admin.css?v=45f4fdcb">
 </head>
@@ -2379,6 +2379,6 @@ function admin_side($here, $up) {
 </div>
   </main>
 </div>
-<script src="../../assets/site.js?v=e136495f" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=5aa37892" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 </body>
 </html>
