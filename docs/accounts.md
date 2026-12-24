@@ -420,8 +420,8 @@ None of the three signed-in pages is a long scroll. The code is in `groups.js`.
   start in the frame. With `listingPage` off, someone who already holds a listing gets a page about the listing: the heading becomes
   "Your listing", the strip is across the top, and each listing's box has its own small set of tabs (`tabset()`,
   a real `tablist` with arrow keys): Overview (the numbers, "Is there space", and a premium listing's fuller
-  numbers), Update (the form and what has been sent), Spread the word (the review link, the badge, a premium
-  listing's flyer), then either Photos & logo and Words & offer for a premium listing or the Premium tab for one
+  numbers), Update (the form and what has been sent), Spread the word (a line for the program's families with
+  `shareKit` on, the review link, the badge, a premium listing's flyer), then either Photos & logo and Words & offer for a premium listing or the Premium tab for one
   that isn't. The open tab is kept while the box redraws (`tabOf`). "Claim another listing" and "How claiming works"
   are two buttons under the box that open the search and the sections about claiming; the search opens by itself
   when another listing has a website at the same address. Someone signed in with nothing claimed sees the page as

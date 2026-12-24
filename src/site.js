@@ -889,6 +889,9 @@ document.addEventListener('click', function (e) {
     if (wanted > -1 && kindInputs[wanted]) kindInputs[wanted].checked = true;
     sync();
     if (asked.newschool) form.querySelector('#f-newschool').value = asked.newschool.slice(0, 120);
+    // Arriving from "Know a program here? Tell us" on a school that isn't covered yet (step P9b): that school, by name, is
+    // the one chosen, so the note says which it is for.
+    if (asked.kind === 'program' && asked.newschool) { var here = el('option', null, asked.newschool.slice(0, 80)), pickS = form.querySelector('#f-school'); pickS.insertBefore(here, pickS.firstChild); pickS.value = here.value; }
     // Arriving from "Suggest an update" on a listing: the listing is already named.
     if (asked.program) form.querySelector('#f-program').value = asked.program.slice(0, 150);
     // Arriving from "Is it a camp? Suggest it" in the summer planner: the name came on this device, not in the address.
@@ -1921,7 +1924,7 @@ document.addEventListener('click', function (e) {
   function keepSchool(id, name, done) {
     if (!id) { try { window.localStorage.removeItem('pas-my-school'); } catch (e) { /* nothing saved */ } }
     else { store('pas-my-school', JSON.stringify({ id: id, name: name })); track({ event: 'pas_school_save', school: id }); }
-    try { document.dispatchEvent(new CustomEvent('pas-school')); } catch (e) { /* an old browser: the page catches up on its next load */ }
+    try { document.dispatchEvent(new CustomEvent('pas-school', { detail: { id: id || '', name: name || '' } })); } catch (e) { /* an old browser: the page catches up on its next load */ }
     var tag = document.querySelector('script[data-api]'), api = tag ? tag.getAttribute('data-api') : '';
     if (api && window.fetch && store('pas-in') === '1' && store('pas-prof-school') === '1') {
       window.fetch(api + '?action=school_save', { method: 'POST', credentials: 'same-origin', headers: { 'X-PAS': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ school: id || '' }) })
@@ -2792,6 +2795,7 @@ document.addEventListener('click', function (e) {
     if (cheered[key] || !document.body) return;
     cheered[key] = 1;
     track({ event: 'pas_cheer', what: kind });
+    try { document.dispatchEvent(new CustomEvent('pas-cheer', { detail: { what: kind } })); } catch (e) { /* an old browser: nothing else is asked */ }   // the share kit asks once he has gone (step P9b)
     var old = document.querySelector('.cheer'); if (old && old.parentNode) old.parentNode.removeChild(old);
     var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var box = el('div', 'cheer' + (calm ? ' calm' : '')), train = el('div', 'cheer-train'), bob = el('div', 'cheer-bob'), say = el('div', 'cheer-say'), art = el('div', 'cheer-eddie');
