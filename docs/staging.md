@@ -110,9 +110,13 @@ mail (`staging_seed()`, once: a `staging_seeded` mark in `meta`):
 | Address | Who |
 |---|---|
 | `parent@example.com` | A parent with a school saved (Nebinger) and a child's week planned at a program there, who came by a class chat's link for it (step P9a). Follows every event near the test listings, added to the calendar by themselves (step B3), with the first one on it |
-| `manager@example.com` | A manager holding three listings, the first premium: the first two programs whose claim stands by the program's own website (so their own edits go through by themselves, to the outbox), and the first summer camp, given by hand (its edits wait for an owner). The premium one can have 10 events up at once, the others one (step B1) |
+| `manager@example.com` | A manager holding three listings, the first premium: the first two programs whose claim stands by the program's own website (so their own edits go through by themselves, to the outbox), and the first summer camp, given by hand (its edits wait for an owner). The premium one can have 10 events up at once, the others one (step B1). Made the share group "Made-up Tuesday crew" (step C10): the parent is in it with Sam's week and hasn't said whether their name can show, the team member only views it and hasn't either, the owner has, and one invitation is unused |
 | `team@example.com` | Someone on the team with the Marketing preset |
 | `owner@example.com` | An owner: the address on staging's `admins` |
+
+**The notice to people in share groups** (step C10) is on Needs you for the owner. Pressing Send there only marks it: the
+ten-minute job sends it, and nothing runs that job on staging. "Send it to me" on The site's emails puts the same words
+in the outbox.
 
 **Signing in** is by the emailed code, read from the outbox: type the address on the site, then open `/outbox/`. Google
 sign-in is off on staging.

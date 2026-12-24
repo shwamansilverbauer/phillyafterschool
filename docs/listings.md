@@ -730,7 +730,7 @@ more in the read-only job; then it is squash-merged at the commit the gate check
 (#123)"), and `publish.yml` is started, which builds and tests a third time before anything is live. A failed build or
 test labels it `needs-josh` with the reason in the gate's comment; one that no longer merges cleanly is held for a
 session to bring up to date; one that moved loses its label and the gate looks again. A pull request whose title names a
-step in `code.emailSteps` (M2, P8, B3, C3, C4, C5: they change what parents are emailed) isn't taken on a day, in New
+step in `code.emailSteps` (M2, P8, B3, C10, C3, C4, C5: they change what parents are emailed) isn't taken on a day, in New
 York, that another of them merged: it waits for the next day, whatever its label. Code pull requests judged while the
 mode was off go back to the gate, five an hour, once it is on.
 
@@ -834,7 +834,8 @@ count, and the admin home's, are of those blocks only. Claims, photos, words, pr
 no listing and held queue items: `decide`. Run pull requests, reviews, the shadow report and the spot-check: `decide` or `publish`. Approve, Decline,
 Undo and publishing a review: `publish`; declining a review: `decide`. Mail for you: `mail` (anyone else sees how many
 emails wait). The switch, and "Code merges by itself": `switches`. Code waiting for you, with its Approve and Decline,
-and Undo on a code merge: `publish-code`, which only an owner has (step W1). Each button checks its permission on the
+and Undo on a code merge: `publish-code`, which only an owner has (step W1). "Tell people in share groups" (step C10:
+one email to everyone already in a group, sent once; see "Who's in a group" in `docs/accounts.md`): an owner alone. Each button checks its permission on the
 server, whatever the page showed. Until step A5 only an owner has `publish`, `mail` or `switches`; the Editor preset has
 `decide`, which is what an editor could do before.
 

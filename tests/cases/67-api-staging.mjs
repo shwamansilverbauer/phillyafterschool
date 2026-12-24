@@ -49,6 +49,9 @@ test('staging: the database starts with four made-up accounts at example.com, ma
   const ed = st.sql('SELECT email, preset, can FROM editors');
   eq(ed.length, 1); eq(ed[0].email, 'team@example.com'); eq(ed[0].preset, 'marketing'); eq(ed[0].can, 'wording,numbers,listings');
   eq(st.sql("SELECT v FROM meta WHERE k = 'staging_seeded'")[0].v, '1');
+  // and a share group from before names showed in one (step C10): the parent and the team member haven't answered, the owner has
+  eq(st.sql('SELECT u.email, m.role, m.named > 0 AS yes FROM members m JOIN users u ON u.id = m.user_id ORDER BY m.id').map(x => `${x.email.split('@')[0]} ${x.role} ${+x.yes}`).join(', '), 'manager owner 0, parent member 0, team viewer 0, owner member 1');
+  eq(st.sql('SELECT COUNT(*) AS n FROM kids')[0].n, 1); eq(st.sql('SELECT COUNT(*) AS n FROM invites')[0].n, 1);
   // made once: more requests make nothing more
   for (let i = 0; i < 3; i++) await fetch(`${st.base}/groups/api.php?action=health`);
   eq(st.sql('SELECT COUNT(*) AS n FROM users')[0].n, 4); eq(st.sql('SELECT COUNT(*) AS n FROM claims')[0].n, 3);

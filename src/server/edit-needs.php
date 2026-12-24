@@ -20,6 +20,10 @@
 // and Decline (Decide) posting to Updates to approve, which checks them again; so does an event (step B1), with Publish
 // and Decline.
 //
+// The notice to people in share groups (step C10): one item, for an owner, while "groupWho" is on and it hasn't been
+// sent: how many adults it goes to, its words, and Send. Send only marks it (meta "who_notice_at"); the ten-minute job
+// (who_run() in the API) sends the emails, one to each person and never twice, so it can't go out again.
+//
 // Code waiting for you (step W1): every open code pull request, the held ones first, each with the gate's reasons or
 // "Going by itself at the next hourly merge", how much it changes, Approve, Decline and Open on GitHub. These need
 // publish-code, which only an owner has. "Code merges by itself", off and on, sits beside the autopilot's switch and
@@ -41,6 +45,7 @@ $canPublish = edit_can('publish');
 $canMail = edit_can('mail');
 $canSwitch = edit_can('switches');
 $canCode = edit_can('publish-code');   // owners only (step W1)
+$isOwner = edit_owner();   // the notice to people in share groups (step C10): an email to families, so an owner's alone
 $ctx = array('db' => $db, 'gh' => 'gh', 'repo' => $REPO, 'branches' => $AP['branches'], 'authors' => $AP['authors'], 'allow' => $AP['allow'], 'evidenceDir' => $AP['evidenceDir'], 'site' => $SITE_URL);
 $ready = $db !== null && gh_ready();
 $NY = new DateTimeZone('America/New_York');
@@ -169,6 +174,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       else { $db->prepare('UPDATE event_sources SET ok = ? WHERE id = ?')->execute(array($do === 'source_yes' ? 1 : -1, $sid)); $msg = $do === 'source_yes' ? 'Yes: the queue run reads it at its next run, and its events wait for the manager’s OK.' : 'No: it isn’t read. Its manager sees that on their Events tab and types events in instead.'; }
     } catch (Exception $e) { $msg = 'That couldn’t be done: the database isn’t ready for events pages yet.'; }
   }
+  // The notice to everyone already in a share group (step C10): once, and only while the switch is on.
+  elseif ($ok && $do === 'groups_notice' && !$isOwner) $msg = 'Your account can’t send this. It goes to families, so only an owner can.';
+  elseif ($ok && $do === 'groups_notice' && !$GROUP_WHO) $msg = 'Nothing was sent: “Who’s in a group” is off. Turn it on at Switches first.';
+  elseif ($ok && $do === 'groups_notice' && empty($_POST['sure'])) { $msg = 'Nothing was sent. Tick the box first: it says you’ve read the email.'; $jump = '#groups'; }
+  elseif ($ok && $do === 'groups_notice' && $db !== null) {
+    try {
+      $db->exec("INSERT OR IGNORE INTO meta (k, v) VALUES ('who_notice_upto', '0')");
+      $st = $db->prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('who_notice_at', ?)"); $st->execute(array((string) time()));
+      $msg = $st->rowCount() ? 'On its way: the first emails go within ten minutes, one to each person. Emails out counts them.' : 'It was already sent. It only goes once.';
+    } catch (Exception $e) { $msg = 'That couldn’t be done. Try again in a minute.'; }
+  }
   // A held payment (step P7): set aside once it is dealt with in Stripe.
   elseif ($ok && $do === 'pay_aside' && $db !== null) {
     $pid = isset($_POST['pay']) && is_string($_POST['pay']) ? $_POST['pay'] : '';
@@ -214,7 +230,7 @@ $codePrs = $db !== null && $canCode ? ap_code_open($db) : array();   // every op
 $codeWaiting = $db !== null && $canCode ? count(ap_code_waiting($db, $codeMode)) : 0;
 $held = needs_held($db, $mode);
 $mailWaiting = count($held['mail']);   // a count for anyone without Mail
-list($held, $prs) = needs_for($held, $prs, $canDecide, $canPublish, $canMail);
+list($held, $prs) = needs_for($held, $prs, $canDecide, $canPublish, $canMail, $isOwner);
 $seesRuns = $canDecide || $canPublish;   // run pull requests, reviews, the shadow report, the spot-check
 $total = needs_count($held, $prs) + $codeWaiting;
 $report = $db !== null ? ap_report($db, $today) : array('rows' => array(), 'first' => '', 'days' => 0, 'judged' => 0, 'wrong' => array(), 'passed' => false);
@@ -331,6 +347,13 @@ function code_review_html($p, $rv, $last) {
     <form method="post" action="../claims/" class="actions decline-why"><input type="hidden" name="csrf" value="<?php echo ne($claimsCsrf); ?>"><input type="hidden" name="back" value="needs"><input type="hidden" name="id" value="<?php echo (int) $c['id']; ?>"><select name="why" required aria-label="Why"><!--CLAIM-WHY--></select><input type="text" name="why_text" maxlength="300" placeholder="Your own words, if Other" aria-label="Your own words"><button class="btn" type="submit" name="do" value="claim_no">Decline</button></form>
   </div><?php } ?><?php } ?>
 
+  <?php foreach ($held['groups'] as $x) { ?><section id="groups"><h2>Tell people in share groups</h2>
+  <div class="panel needs-item">
+    <h3>One email to <?php echo $x['n'] === 1 ? 'the one adult' : 'the ' . number_format($x['n']) . ' adults'; ?> already in a group</h3>
+    <p class="hint">“Who’s in a group” is on, and they joined when the site said other members wouldn’t see their name. This tells them what changed and how to answer. It can be sent once. Thirty days after it, a group closes to anyone who hasn’t answered, until they do. Until you send it, nobody is told and nobody is shut out: each still gets the question when they open a group.</p>
+    <details><summary>Read the email</summary><blockquote><?php foreach ($WHO_WORDS as $line) { ?><p><?php echo ne($line); ?></p><?php } ?></blockquote><p class="hint">Every sentence it can have, with made-up names. Someone who only made their groups isn’t asked to pick. <a href="../emails/#email-<?php echo ne($WHO_EMAIL); ?>">Change its words, or send yourself a copy</a>.</p></details>
+    <form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="<?php echo ne($csrf); ?>"><label class="needs-anyway"><input type="checkbox" name="sure" value="1" required> I’ve read it, and it’s ready to go to families</label><button class="btn primary" type="submit" name="do" value="groups_notice">Send it to <?php echo $x['n'] === 1 ? '1 person' : number_format($x['n']) . ' people'; ?></button></form>
+  </div></section><?php } ?>
   <?php if ($held['reviews']) { ?><section id="reviews"><h2>Reviews waiting (<?php echo count($held['reviews']); ?>)</h2>
   <p class="hint">Each one waits for the reason shown. Publish puts it on the site with one commit to <code>data/reviews.json</code>, and the reviewer gets a thank-you. Decline keeps it off the site for good; nobody is emailed. Only provider pages are quoted anywhere public: a review’s words leave this page only when you publish it.</p>
   <?php foreach ($held['reviews'] as $r) { $ent = review_entry($r, $reviewKey); ?><div class="panel needs-item" id="review-<?php echo ne($r['id']); ?>">

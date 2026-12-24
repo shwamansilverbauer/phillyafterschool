@@ -254,6 +254,19 @@ function staging_seed(PDO $db): void {
         $week = array('mon' => array($pick), 'wed' => array($pick), 'fri' => array($pick));
         $db->prepare('INSERT INTO weeks (user_id, name, now_json, next_json, updated) VALUES (?, ?, ?, ?, ?)')->execute(array($ids['parent'], seal('Sam'), seal(clean_week_full($week)), seal(clean_week_full($week)), $t));
       }
+      // A share group the manager made before names showed in one (step C10), with the parent and Sam's week in it, the
+      // team member only viewing, the owner, who has said yes, and an invitation nobody has used: so the parent has the
+      // question, and the owner the notice on Needs you.
+      if (!empty($CFG['groupWho'])) {
+        $gid = substr((string) preg_replace('/[^A-Za-z0-9]/', '', b64(random_bytes(18))) . bin2hex(random_bytes(7)), 0, 14); $code = new_code();
+        $db->prepare('INSERT INTO grp (id, name, owner_id, code_mac, code_enc, created, expires) VALUES (?, ?, ?, ?, ?, ?, ?)')->execute(array($gid, seal('Made-up Tuesday crew'), $ids['manager'], code_mac($code), code_seal($code), $t, year_end()));
+        $in = $db->prepare('INSERT INTO members (group_id, user_id, role, status, created, named) VALUES (?, ?, ?, ?, ?, ?)');
+        foreach (array('manager' => 'owner', 'parent' => 'member', 'team' => 'viewer', 'owner' => 'member') as $who => $role) {
+          $in->execute(array($gid, $ids[$who], $role, 'approved', $t, $who === 'owner' ? $t : 0));
+          if ($who === 'parent' && $pick !== '') { $pid = strtok($pick, '.'); $w = seal(clean_week(array('mon' => array($pid), 'wed' => array($pid), 'fri' => array($pid)))); $db->prepare('INSERT INTO kids (member_id, name, now_json, next_json, updated, week_id) VALUES (?, ?, ?, ?, ?, (SELECT id FROM weeks WHERE user_id = ? LIMIT 1))')->execute(array((int) $db->lastInsertId(), seal('Sam'), $w, $w, $t, $ids['parent'])); }
+        }
+        $db->prepare('INSERT INTO invites (group_id, email, created) VALUES (?, ?, ?)')->execute(array($gid, 'grandparent@example.com', $t));
+      }
       // the parent hears about events near one neighborhood, with new ones on the calendar by themselves, and has the
       // first event coming up on it (step B3), so the account's two tabs and My kids' calendar have something to show
       if (!empty($CFG['eventsFollow']) && !empty($CFG['events'])) {
