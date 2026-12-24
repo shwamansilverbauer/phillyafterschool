@@ -26,7 +26,7 @@ agents: the commands, the standing rules and which file to open for a task.
 | [`docs/requests.md`](docs/requests.md) | **Asks.** A family asking a program for pickup from its school: the button, what is kept, what managers see and answer, who is told, and the owner's page of asks at unclaimed listings. |
 | [`docs/program-managers.md`](docs/program-managers.md) | **Program managers, premium listings and reviews.** What managers can do, premium listings, the monthly numbers, space, granting a claim by hand, and reviews. |
 | [`docs/emails.md`](docs/emails.md) | **Editing the wording, and emails to parents.** The /edit/ wording and email editor, date emails, push notifications, this week at your school, the owner notes, the morning summary, Emails out (what went out, and "Send it to me"), and the mailbox script with the outreach sender. |
-| [`docs/search-and-analytics.md`](docs/search-and-analytics.md) | **Search engines and analytics.** Being found by search engines, analytics, and telling parents and managers apart in it. |
+| [`docs/search-and-analytics.md`](docs/search-and-analytics.md) | **Search engines and analytics.** Being found by search engines, analytics, telling parents and managers apart in it, where sign-ups come from, and the numbers by school. |
 
 ## Every section, and where it is
 
@@ -151,6 +151,8 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [The mailbox script](docs/emails.md#the-mailbox-script)
 - [`docs/search-and-analytics.md`](docs/search-and-analytics.md)
   - [Parents and program managers, told apart](docs/search-and-analytics.md#parents-and-program-managers-told-apart)
+  - [Where a sign-up came from](docs/search-and-analytics.md#where-a-sign-up-came-from)
+  - [Numbers by school](docs/search-and-analytics.md#numbers-by-school)
   - [Being found by search engines](docs/search-and-analytics.md#being-found-by-search-engines)
   - [Analytics](docs/search-and-analytics.md#analytics)
 

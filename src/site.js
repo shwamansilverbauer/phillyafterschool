@@ -32,6 +32,20 @@ document.addEventListener('click', function (e) {
       window.localStorage.setItem(key, value);
     } catch (e) { return null; }
   }
+  // ----- where a visitor first came from (step P9a; docs/search-and-analytics.md, "Where a sign-up came from") -----
+  // A link can say where it was shared: utm_source, a word from this list, and in utm_campaign the school it was for.
+  // The first such link that brings someone here is kept in this browser as "group:nebinger", nothing else about the
+  // visit with it. The sign-in forms hand it over once, a new account keeps it, and it goes from the browser. Any other
+  // tag is left alone (the home screen's, a shared card's, an ad network's), and a visitor who is signed in leaves
+  // nothing. The site's own emails say "klaviyo". The server has the same list (SIGNUP_SOURCES); a test compares them.
+  var SOURCES = ['captain', 'school', 'provider', 'flyer', 'social', 'group', 'press', 'email', 'paid'];
+  (function () {
+    var tag = function (k) { var m = new RegExp('[?&]utm_' + k + '=([A-Za-z0-9-]{1,80})(?:&|$)').exec(location.search); return m ? m[1].toLowerCase() : ''; };
+    var src = tag('source'), school = tag('campaign');
+    if (src === 'klaviyo') src = 'email';
+    if (SOURCES.indexOf(src) < 0 || store('pas-in') === '1' || store('pas-src')) return;
+    store('pas-src', src + (school ? ':' + school : ''));
+  })();
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -1778,7 +1792,7 @@ document.addEventListener('click', function (e) {
       };
       var askCode = function (f) {
         store(RV_DRAFT, JSON.stringify({ t: Date.now(), f: f }));
-        return post('login_start', { email: f.email, next: 'review' }).then(function (d) {
+        return post('login_start', { email: f.email, next: 'review', source: store('pas-src') || '' }).then(function (d) {
           if (!d || !d.ok) { say(d && d.message ? d.message : 'The code couldn’t be sent. Please try again.', true); return; }
           req = d.req;
           if (codeBox) codeBox.hidden = false;
@@ -1805,6 +1819,7 @@ document.addEventListener('click', function (e) {
           ? post('login_finish', { req: req, code: codeIn ? codeIn.value : '' }).then(function (d) {
               if (!d || !d.ok) { say(d && d.message ? d.message : 'That code isn’t right.', true); return; }
               store('pas-in', '1'); rvIn = true; req = '';
+              try { window.localStorage.removeItem('pas-src'); } catch (e) { /* storage blocked */ }   // where they came from is the account's now
               if (codeBox) codeBox.hidden = true; if (codeIn) codeIn.required = false; if (sendBtn) sendBtn.textContent = 'Send review';
               return store1(f);
             })

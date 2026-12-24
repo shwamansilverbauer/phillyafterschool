@@ -19,6 +19,9 @@ function build(list, sw) {
   const swFile = path.join(work, 'data/switches.json'), now = JSON.parse(fs.readFileSync(swFile, 'utf8'));
   fs.writeFileSync(swFile, JSON.stringify({ ...now, signupDates: true, ...sw }, null, 2));
   fs.writeFileSync(path.join(work, 'data/events.json'), asFile(list));
+  // The privacy page's own date, fixed in this copy: the real one moves whenever the page changes, and what is checked is
+  // that the lines about events bring a date of their own only while the switch is on.
+  const cfgFile = path.join(work, 'site.config.json'); fs.writeFileSync(cfgFile, JSON.stringify({ ...JSON.parse(fs.readFileSync(cfgFile, 'utf8')), privacyUpdated: '2026-12-15' }, null, 2));
   const r = spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
   return { r, work, read: rel => fs.readFileSync(path.join(work, 'dist', rel), 'utf8'), has: rel => fs.existsSync(path.join(work, 'dist', rel)), done: () => fs.rmSync(work, { recursive: true, force: true }) };
 }

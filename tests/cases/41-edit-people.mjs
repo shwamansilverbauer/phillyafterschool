@@ -148,10 +148,10 @@ test('each preset opens only its pages: Marketing edits wording, sees numbers an
 
   // The menu: the server tells each account its own pages, and an owner every one.
   const team = async email => (await teamOf(ctx, email)).team;
-  eq((await team(sam)).join(' '), 'edit/home/ edit/stats/ edit/switches/ edit/listings/ edit/claims/ edit/premium/ edit/updates/ edit/requests/ edit/');   // Listings opens with Listings (step A3)
+  eq((await team(sam)).join(' '), 'edit/home/ edit/stats/ edit/stats/schools/ edit/switches/ edit/listings/ edit/claims/ edit/premium/ edit/updates/ edit/requests/ edit/');   // Listings opens with Listings (step A3)
   eq((await team(rae)).join(' '), 'edit/home/ edit/switches/ edit/ edit/emails/ edit/sent/');   // Emails out opens with Emails (step A2)
   const own = await teamOf(ctx, site.admins[0]);
-  ok(own.admin === true); ok(own.team.includes('edit/people/') && own.team.includes('edit/needs/') && own.team.length === 16, own.team.join(' '));   // 16 since step A3's Listings
+  ok(own.admin === true); ok(own.team.includes('edit/people/') && own.team.includes('edit/needs/') && own.team.length === 17, own.team.join(' '));   // 17 since step P9a's By school
   ok(!('team' in (await teamOf(ctx, other))), 'a parent is told nothing');
   // site.js draws its one door, "Admin", while the account opens any admin page, and forgets it on signing out; the
   // server writes each person's side menu itself (step A10).
@@ -172,7 +172,7 @@ test('ticks, presets and removal: a change reaches the next page, a person with 
   let r = await owner.post('people/', { csrf: tok, do: 'ticks', email: jo, 'can[]': ['numbers'] });
   includes(r.said, 'Jo is now Custom');
   eq(rowOf(site, jo).preset, 'custom'); eq(rowOf(site, jo).can, 'numbers');
-  for (const o of site.admins) includes((await mail.waitFor(o, /What Jo can do on the team changed/)).TextBody, 'Custom, and can open: Admin home, Site numbers, Switches.');
+  for (const o of site.admins) includes((await mail.waitFor(o, /What Jo can do on the team changed/)).TextBody, 'Custom, and can open: Admin home, Site numbers, By school, Switches.');
   eq((await J.get('stats/')).status, 200);
   const e = await J.get('');
   eq(e.status, 303); eq(e.to, 'home/', '/edit/ sends them to the admin home');
@@ -210,7 +210,7 @@ test('today’s editors keep what they could do (the Editor preset), Needs you s
   for (const rel of ['home/', '', 'emails/', 'stats/', 'listings/', 'claims/', 'requests/', 'queue/', 'needs/', 'autopilot/', 'switches/']) eq((await E.get(rel)).status, 200, rel || 'edit/');
   eq((await E.get('people/')).to, '../home/', 'People is for owners');
   includes((await E.get('claims/')).html, 'Give a listing to an account by hand');
-  eq((await teamOf(ctx, ed)).team.join(' '), 'edit/home/ edit/needs/ edit/stats/ edit/switches/ edit/listings/ edit/claims/ edit/premium/ edit/updates/ edit/requests/ edit/queue/ edit/autopilot/ edit/closures/ edit/ edit/emails/ edit/sent/');   // School closings opens with Decide (step P8); Emails out with Emails (A2)
+  eq((await teamOf(ctx, ed)).team.join(' '), 'edit/home/ edit/needs/ edit/stats/ edit/stats/schools/ edit/switches/ edit/listings/ edit/claims/ edit/premium/ edit/updates/ edit/requests/ edit/queue/ edit/autopilot/ edit/closures/ edit/ edit/emails/ edit/sent/');   // School closings opens with Decide (step P8); Emails out with Emails (A2)
   // Needs you: claims and the rest are theirs; the switch, Approve and Decline, publishing a review and the mail are not.
   const n = await E.get('needs/');
   excludes(n.html, 'value="approve"'); excludes(n.html, 'name="to" value="on"'); excludes(n.html, 'value="review_ok"');

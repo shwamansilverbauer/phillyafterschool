@@ -45,18 +45,18 @@ const OWNER = [
   ['To do', ['Needs you', 'Claims', 'Updates to approve', 'The queue']],
   ['Listings', ['Listings', 'Premium listings', 'Families asking']],   // Listings: step A3
   ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']],   // Emails out: step A2
-  ['Numbers', ['Site numbers']],
+  ['Numbers', ['Site numbers', 'By school']],
   ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']],   // School closings: step P8
   ['People', ['People']],
 ];
-const ADDRESSES = ['home/', 'needs/', 'claims/', 'updates/', 'queue/', 'listings/', 'premium/', 'requests/', '', 'emails/', 'sent/', 'stats/', 'autopilot/', 'switches/', 'people/'];
+const ADDRESSES = ['home/', 'needs/', 'claims/', 'updates/', 'queue/', 'listings/', 'premium/', 'requests/', '', 'emails/', 'sent/', 'stats/', 'stats/schools/', 'autopilot/', 'switches/', 'people/'];
 
 test('the frame: every admin page is in it, with a top bar and the side menu and neither the public menu nor the footer; quiet and out of search engines; the sign-in page as it was', async ({ site }) => {
   const owner = site.adminCookie();
   for (const rel of ADDRESSES) {
     const p = await get(site, rel, owner);
     eq(p.status, 200, rel || 'edit/');
-    const at = rel || 'edit/';
+    const at = rel || 'edit/', up = '../'.repeat(rel.split('/').filter(Boolean).length);   // By school is one level further down (step P9a)
     includes(p.html, '<header class="adm-top">', at); includes(p.html, '<nav class="adm-side" aria-label="Admin pages">', at); includes(p.html, '<main class="adm-main" id="adm-page"', at);
     includes(p.html, 'class="adm-skip" href="#adm-page"', at); includes(p.html, '<details class="adm-menu"><summary>Menu</summary>', at);
     includes(p.html, 'assets/admin.css', at); includes(p.html, '<meta name="robots" content="noindex">', at);
@@ -64,14 +64,14 @@ test('the frame: every admin page is in it, with a top bar and the side menu and
     excludes(p.html, 'googletagmanager', `${at}: quiet`); excludes(p.html, 'klaviyo', `${at}: quiet`);
     excludes(p.html, '<?php', `${at}: the server ran it all`);
     // the top bar: the mark and "Admin" to the admin home, the site, and the account's own links
-    includes(p.html, `<a class="adm-brand" href="${rel ? '../home/' : 'home/'}">`, at);
-    includes(p.html, `>View the site</a>`, at); includes(p.html, '>My Profile</a>', at); includes(p.html, `href="${rel ? '../' : ''}?out=1">Sign out</a>`, at);
+    includes(p.html, `<a class="adm-brand" href="${up}home/">`, at);
+    includes(p.html, `>View the site</a>`, at); includes(p.html, '>My Profile</a>', at); includes(p.html, `href="${up}?out=1">Sign out</a>`, at);
     // the page's own "Admin home" button is gone: the frame has one
     excludes(p.html, '<a class="btn" href="../home/">Admin home</a>', at);
     // the open page is marked, once, in the side menu
     const s = side(p.html), here = s.flatMap(g => g.pages).filter(x => x.here);
     eq(here.length, 1, `${at}: one page marked`);
-    eq(here[0].href, rel ? '../' + rel : './', `${at}: the open page is the one marked`);
+    eq(here[0].href, up + rel || './', `${at}: the open page is the one marked`);
     // the same menu, folded behind "Menu" for a phone
     const fold = p.html.slice(p.html.indexOf('<details class="adm-menu">'), p.html.indexOf('</details>', p.html.indexOf('<details class="adm-menu">')));
     eq((fold.match(/<li>/g) || []).length, s.flatMap(g => g.pages).length, `${at}: the phone's menu has the same pages`);
@@ -97,9 +97,9 @@ test('the side menu, from the server: an owner gets every page in the seven grou
   let page = await get(site, 'people/', owner);
   for (const x of people) includes(await post(site, 'people/', { csrf: csrf(page.html), do: 'add', email: x.email, name: x.name, preset: x.preset }, owner), `${x.name} is on the team`);
   const want = {
-    marketing: [['', ['Admin home']], ['To do', ['Claims', 'Updates to approve']], ['Listings', ['Listings', 'Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording']], ['Numbers', ['Site numbers']], ['Running the site', ['Switches']]],
+    marketing: [['', ['Admin home']], ['To do', ['Claims', 'Updates to approve']], ['Listings', ['Listings', 'Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording']], ['Numbers', ['Site numbers', 'By school']], ['Running the site', ['Switches']]],
     creative: [['', ['Admin home']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']], ['Running the site', ['Switches']]],
-    editor: [['', ['Admin home']], ['To do', ['Needs you', 'Claims', 'Updates to approve', 'The queue']], ['Listings', ['Listings', 'Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']], ['Numbers', ['Site numbers']], ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']]],   // Decide opens School closings (step P8)
+    editor: [['', ['Admin home']], ['To do', ['Needs you', 'Claims', 'Updates to approve', 'The queue']], ['Listings', ['Listings', 'Premium listings', 'Families asking']], ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']], ['Numbers', ['Site numbers', 'By school']], ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']]],   // Decide opens School closings (step P8)
   };
   for (const x of people) {
     const cookie = 'pas_s=' + site.seed(x.email, x.name).sid;
@@ -192,7 +192,7 @@ test('the build stops on an admin page in no group, or in two; and the preview�
     ok(none.changed, 'TEAM_GROUPS has the To do group as the test expects');
     ok(!none.ok, 'the build stopped'); includes(none.out, 'The admin page edit/queue/ (The queue) is in no group in TEAM_GROUPS');
   } finally { none.done(); }
-  const two = buildWith(src => src.replace("['Numbers', ['edit/stats/']]", "['Numbers', ['edit/stats/', 'edit/claims/']]"));
+  const two = buildWith(src => src.replace("['Numbers', ['edit/stats/', 'edit/stats/schools/']]", "['Numbers', ['edit/stats/', 'edit/stats/schools/', 'edit/claims/']]"));
   try {
     ok(two.changed); ok(!two.ok, 'the build stopped'); includes(two.out, 'The admin page edit/claims/ (Claims) is in 2 groups');
   } finally { two.done(); }
