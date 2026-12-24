@@ -1,0 +1,1022 @@
+{
+  "run": "camps-2026-12-24-held",
+  "items": [
+    {
+      "item": "camp:camp-tps",
+      "kind": "update",
+      "listing": "c:camp-tps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "what",
+          "old": "City Country Day Camps with water play for younger kids, plus about 35 one-week enrichment camps up to 8th grade.",
+          "new": "City Country Day Camps with water play for younger kids and pool swimming for older ones, plus one-week enrichment camps for kindergarten to 8th grade.",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Enrichment Camps: Kindergarten-8th Grade",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": "9:30 am to 3:30 pm, with drop-off from 8:30 and pick-up to 4",
+          "new": "9:30 am to 4 pm, with drop-off from 8:30 am and pick-up to 4:30 pm",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Camps take place from 9:30am - 4:00pm, with drop-off from 8:30 - 9:30am and pick-up from 4:00 - 4:30pm.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": "$250 to $575 a week, depending on the camp",
+          "new": "$385 to $600 a week, depending on the camp; one overnight option is $800",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Costs range from $385 - $600 per week with one overnight option for $800.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": 250,
+          "new": 385,
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Costs range from $385 - $600 per week with one overnight option for $800.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": "Links to the Youth Access to Opportunities Grant.",
+          "new": "Takes part in the Youth Access to Opportunities Grant, a scholarship for Philadelphia families. Applications open February 8, 2027 and stay open through the end of April.",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "The application will open on Monday, February 8, 2027 and will remain open through the end of April 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "The 2027 dates are posted, but the price range comes from the Rates & Info page, which doesn’t name a year, and the camp list shown is still 2026’s. The price is a range across many camps; the low end may be a shorter or particular camp.",
+          "new": "Camp TPS closes for Juneteenth and Independence Day. New enrollments after April 12 must be paid in full and may have a $50 late fee.",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Camp TPS closes in observance of Juneteenth & Independence Day.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "The 2027 dates are posted, but the price range comes from the Rates & Info page, which doesn’t name a year, and the camp list shown is still 2026’s. The price is a range across many camps; the low end may be a shorter or particular camp.",
+          "new": "Camp TPS closes for Juneteenth and Independence Day. New enrollments after April 12 must be paid in full and may have a $50 late fee.",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Any new enrollments after April 12 must be paid in full at the time of registration and could incur a $50 late registration fee.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "check.url",
+          "old": "https://www.tpschool.org/tps-experience/camptps",
+          "new": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "The 2027 summer camp season will run from June 21-August 27 for ages 4-14!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "check.look",
+          "old": "Season dates are in the intro of the Camp TPS page. The price range and daily hours are on the linked Rates & Info page, and per-camp weeks are in the linked catalog.",
+          "new": "The season is at the top of the Summer Camp page, with the 2027 catalog by week and grade below it. The price range, hours and holidays are under “Summer Camp FAQs”, and the grant’s application dates are under “Summer Programming Scholarship Opportunity”.",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "The 2027 summer camp season will run from June 21-August 27 for ages 4-14!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "check.notes",
+          "old": "A plain fetch got HTTP 403 on 2026-12-17; a browser read the page.",
+          "new": "The FAQ answers sit in closed accordions, so a browser’s visible text leaves them out; they are in the page’s own text. A plain fetch got HTTP 403 on 2026-12-17. The old Rates & Info page is gone.",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "The 2027 summer camp season will run from June 21-August 27 for ages 4-14!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "The page says registration for each camp will open soon; families outside TPS can join its mailing list to hear the registration dates.",
+          "new": "Registration for summer 2027 is open online.",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Explore 2027 Summer Camp Offerings",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "The page says registration for each camp will open soon; families outside TPS can join its mailing list to hear the registration dates.",
+          "new": "Registration for summer 2027 is open online.",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Find a camp you like? Register today!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-11-01].date",
+          "old": "2026-11-01",
+          "new": null,
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Explore 2027 Summer Camp Offerings",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-11-01].date",
+          "old": "2026-11-01",
+          "new": null,
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Find a camp you like? Register today!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-11-01].text",
+          "old": "Summer 2027 dates are posted: camps run June 21 to August 27, 2027 for ages 4–14. Registration opens in early December. Prices for 2027 are not posted yet; last summer’s range was $250 to $575 a week.",
+          "new": null,
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Explore 2027 Summer Camp Offerings",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-11-01].text",
+          "old": "Summer 2027 dates are posted: camps run June 21 to August 27, 2027 for ages 4–14. Registration opens in early December. Prices for 2027 are not posted yet; last summer’s range was $250 to $575 a week.",
+          "new": null,
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Find a camp you like? Register today!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-24].date",
+          "old": null,
+          "new": "2026-12-24",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Explore 2027 Summer Camp Offerings",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-24].date",
+          "old": null,
+          "new": "2026-12-24",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Find a camp you like? Register today!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-24].text",
+          "old": null,
+          "new": "Summer 2027 sign-ups are open.",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Explore 2027 Summer Camp Offerings",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-24].text",
+          "old": null,
+          "new": "Summer 2027 sign-ups are open.",
+          "source": "https://www.tpschool.org/tps-experience/camptps/summer-camp",
+          "quote": "Find a camp you like? Register today!",
+          "read": "2026-12-24",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:made-institute-summer-camp",
+      "kind": "new-listing",
+      "listing": "c:made-institute-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Made Institute Fashion Summer Camp",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "from $950.00 A two-week fashion day camp for kids!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Two-week fashion day camps in West Philadelphia where kids and teens make mood boards, sketch, learn to sew and finish with their own outfits and a styled photoshoot.",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "from $950.00 A two-week fashion day camp for kids!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "art"
+          ],
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "from $950.00 A two-week fashion day camp for kids!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 6–10 for the kids’ camp; ages 11 and up for the tween and teen camp",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "For kids ages 6-10.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 6–10 for the kids’ camp; ages 11 and up for the tween and teen camp",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "For students ages 11 and up.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 6,
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "For kids ages 6-10.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: June 14th-25th (2027) Session 1: June 14th-25th + Aftercare Add-On (+$300) Session 2: July 12th-23rd (2027) Session 2: July 12th-23rd + Aftercare Add-On (+$300) Session 3: July 26th-Aug 6th (2027)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, in four two-week sessions: June 14 to 25, July 12 to 23 and July 26 to August 6 for ages 6–10, and August 9 to 20 for ages 11 and up",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: June 14th-25th (2027) Session 1: June 14th-25th + Aftercare Add-On (+$300) Session 2: July 12th-23rd (2027) Session 2: July 12th-23rd + Aftercare Add-On (+$300) Session 3: July 26th-Aug 6th (2027)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, in four two-week sessions: June 14 to 25, July 12 to 23 and July 26 to August 6 for ages 6–10, and August 9 to 20 for ages 11 and up",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: August 9th - August 20th (Registration deadline: Aug 2nd)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, in four two-week sessions: June 14 to 25, July 12 to 23 and July 26 to August 6 for ages 6–10, and August 9 to 20 for ages 11 and up",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: Aug 9th-20th (2027)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, in four two-week sessions: June 14 to 25, July 12 to 23 and July 26 to August 6 for ages 6–10, and August 9 to 20 for ages 11 and up",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "For kids ages 6-10.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, in four two-week sessions: June 14 to 25, July 12 to 23 and July 26 to August 6 for ages 6–10, and August 9 to 20 for ages 11 and up",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "For students ages 11 and up.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-06-25"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-23"
+            ],
+            [
+              "2027-07-26",
+              "2027-08-06"
+            ],
+            [
+              "2027-08-09",
+              "2027-08-20"
+            ]
+          ],
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: June 14th-25th (2027) Session 1: June 14th-25th + Aftercare Add-On (+$300) Session 2: July 12th-23rd (2027) Session 2: July 12th-23rd + Aftercare Add-On (+$300) Session 3: July 26th-Aug 6th (2027)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-06-25"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-23"
+            ],
+            [
+              "2027-07-26",
+              "2027-08-06"
+            ],
+            [
+              "2027-08-09",
+              "2027-08-20"
+            ]
+          ],
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: August 9th - August 20th (Registration deadline: Aug 2nd)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-06-25"
+            ],
+            [
+              "2027-07-12",
+              "2027-07-23"
+            ],
+            [
+              "2027-07-26",
+              "2027-08-06"
+            ],
+            [
+              "2027-08-09",
+              "2027-08-20"
+            ]
+          ],
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: Aug 9th-20th (2027)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3 pm",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Monday through Friday 9:00am - 3:00pm Aftercare option 3-5:30pm REGISTRATION DEADLINES: Session 1: June 7th Session 2: July 5th Session 3: July 19th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Aftercare 3 to 5:30 pm, $300 a session.",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Monday through Friday 9:00am - 3:00pm Aftercare option 3-5:30pm REGISTRATION DEADLINES: Session 1: June 7th Session 2: July 5th Session 3: July 19th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Aftercare 3 to 5:30 pm, $300 a session.",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: June 14th-25th (2027) Session 1: June 14th-25th + Aftercare Add-On (+$300) Session 2: July 12th-23rd (2027) Session 2: July 12th-23rd + Aftercare Add-On (+$300) Session 3: July 26th-Aug 6th (2027)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "From $950 for a two-week session",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "from $950.00 A two-week fashion day camp for kids!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "from $950.00 A two-week fashion day camp for kids!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "4719 Pine St",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "MADE WEST PHILLY: 4719 Pine St, Philadelphia, PA 19143",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "West Philadelphia"
+          ],
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "MADE WEST PHILLY: 4719 Pine St, Philadelphia, PA 19143",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "855-623-3745",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "(855) 623-3745",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://made-institute.com/summer-camp",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "from $950.00 A two-week fashion day camp for kids!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The 2027 sessions are on sale on the page. Each closes a week before it starts: June 7, July 5 and July 19 for the kids’ sessions, and August 2 for the tween and teen session.",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Monday through Friday 9:00am - 3:00pm Aftercare option 3-5:30pm REGISTRATION DEADLINES: Session 1: June 7th Session 2: July 5th Session 3: July 19th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The 2027 sessions are on sale on the page. Each closes a week before it starts: June 7, July 5 and July 19 for the kids’ sessions, and August 2 for the tween and teen session.",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: August 9th - August 20th (Registration deadline: Aug 2nd)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The 2027 sessions are on sale on the page. Each closes a week before it starts: June 7, July 5 and July 19 for the kids’ sessions, and August 2 for the tween and teen session.",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: June 14th-25th (2027) Session 1: June 14th-25th + Aftercare Add-On (+$300) Session 2: July 12th-23rd (2027) Session 2: July 12th-23rd + Aftercare Add-On (+$300) Session 3: July 26th-Aug 6th (2027)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-06-07].date",
+          "old": null,
+          "new": "2027-06-07",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "REGISTRATION DEADLINES: Session 1: June 7th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-06-07].label",
+          "old": null,
+          "new": "Registration closes for the June 14 kids’ session",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "REGISTRATION DEADLINES: Session 1: June 7th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-06-07].kind",
+          "old": null,
+          "new": "last",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "REGISTRATION DEADLINES: Session 1: June 7th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-07-05].date",
+          "old": null,
+          "new": "2027-07-05",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 2: July 5th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-07-05].label",
+          "old": null,
+          "new": "Registration closes for the July 12 kids’ session",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 2: July 5th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-07-05].kind",
+          "old": null,
+          "new": "last",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 2: July 5th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-07-19].date",
+          "old": null,
+          "new": "2027-07-19",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 3: July 19th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-07-19].label",
+          "old": null,
+          "new": "Registration closes for the July 26 kids’ session",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 3: July 19th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-07-19].kind",
+          "old": null,
+          "new": "last",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 3: July 19th",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-08-02].date",
+          "old": null,
+          "new": "2027-08-02",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Registration deadline: Aug 2nd",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-08-02].label",
+          "old": null,
+          "new": "Registration closes for the August 9 tween and teen session",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Registration deadline: Aug 2nd",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-08-02].kind",
+          "old": null,
+          "new": "last",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Registration deadline: Aug 2nd",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page gives the first session’s last day as June 24 in one place and June 25 in another. Supplies are included for the kids’ camp; the tween and teen camp has a list to bring.",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: June 14th - 24th (2027)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page gives the first session’s last day as June 24 in one place and June 25 in another. Supplies are included for the kids’ camp; the tween and teen camp has a list to bring.",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "Session 1: June 14th-25th (2027) Session 1: June 14th-25th + Aftercare Add-On (+$300) Session 2: July 12th-23rd (2027) Session 2: July 12th-23rd + Aftercare Add-On (+$300) Session 3: July 26th-Aug 6th (2027)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://made-institute.com/summer-camp].label",
+          "old": null,
+          "new": "Made Institute summer camp",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "from $950.00 A two-week fashion day camp for kids!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://made-institute.com/summer-camp].url",
+          "old": null,
+          "new": "https://made-institute.com/summer-camp",
+          "source": "https://made-institute.com/summer-camp",
+          "quote": "from $950.00 A two-week fashion day camp for kids!",
+          "read": "2026-12-24",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:camp-kef",
+      "kind": "new-listing",
+      "listing": "c:camp-kef",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Camp Kef at the Kaiserman JCC",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A Jewish day camp on the Kaiserman JCC’s campus in Wynnewood, with daily swimming or water play, sports, arts, music, STEM and weekly Shabbat, in seven units by age.",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp"
+          ],
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Infants to 10th grade",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "We offer weekly options for children 6 weeks old through 10th grade.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 0,
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 15,
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Registration for 2027 is now open!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to August 13, 2027, in eight one-week sessions; no camp July 5",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to August 13, 2027, in eight one-week sessions; no camp July 5",
+          "source": "https://www.campkefjcc.com/register",
+          "quote": "Week 3: Tuesday, July 6 – Friday, July 9 (No Camp July 5)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8:45 am to 3:30 pm",
+          "source": "https://www.campkefjcc.com/register",
+          "quote": "Camp Hours: 8:45am-3:30pm",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Early care from 7:30 am, $50 a week. Late care 4 to 6 pm, $80 a week.",
+          "source": "https://www.campkefjcc.com/faqs",
+          "quote": "Early care is available from 7:30 AM to 8:30 AM and is offered at a rate of $50 per week. Late care is available from 4:00 PM to 6:00 PM and is offered at a rate of $80 per week.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$655 a week through 7th grade; $350 a week for grades 8–10",
+          "source": "https://www.campkefjcc.com/register",
+          "quote": "Gan (Grades K & 1) $655",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$655 a week through 7th grade; $350 a week for grades 8–10",
+          "source": "https://www.campkefjcc.com/register",
+          "quote": "Keshet (Grades 6 & 7) $655",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$655 a week through 7th grade; $350 a week for grades 8–10",
+          "source": "https://www.campkefjcc.com/register",
+          "quote": "Chalutzim (Grades 8, 9 & 10) $350",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 655,
+          "source": "https://www.campkefjcc.com/register",
+          "quote": "Gan (Grades K & 1) $655",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.campkefjcc.com/register",
+          "quote": "Gan (Grades K & 1) $655",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "The Kaiserman JCC offers financial aid to families who qualify; many awards are 5% to 15% of tuition. Applications are due April 15, 2027.",
+          "source": "https://www.campkefjcc.com/financialaid",
+          "quote": "Camp Kef Financial Aid | Deadline: April 15, 2027",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "The Kaiserman JCC offers financial aid to families who qualify; many awards are 5% to 15% of tuition. Applications are due April 15, 2027.",
+          "source": "https://www.campkefjcc.com/financialaid",
+          "quote": "Many awards fall between 5% and 15% of tuition, but we encourage you to tell us honestly what your family needs to make camp work.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Wynnewood, PA",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "45 Haverford Rd Wynnewood, PA 19096",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "45 Haverford Rd, Wynnewood, PA 19096",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "45 Haverford Rd Wynnewood, PA 19096",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-896-7770",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "(610) 896-7770",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.campkefjcc.com/",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://www.campkefjcc.com/register",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Registration for 2027 is now open!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration for 2027 is open.",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Registration for 2027 is now open!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-04-15].date",
+          "old": null,
+          "new": "2027-04-15",
+          "source": "https://www.campkefjcc.com/financialaid",
+          "quote": "Camp Kef Financial Aid | Deadline: April 15, 2027",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-04-15].label",
+          "old": null,
+          "new": "Camp Kef financial aid applications due",
+          "source": "https://www.campkefjcc.com/financialaid",
+          "quote": "Camp Kef Financial Aid | Deadline: April 15, 2027",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-04-15].kind",
+          "old": null,
+          "new": "aid",
+          "source": "https://www.campkefjcc.com/financialaid",
+          "quote": "Camp Kef Financial Aid | Deadline: April 15, 2027",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp says it will pilot a bus in summer 2027, for an extra fee, with pickups planned in Center City and Northwest Philadelphia; the routes and price aren’t posted yet.",
+          "source": "https://www.campkefjcc.com/explore",
+          "quote": "We’re excited to announce that Camp Kef will pilot bus transportation for summer 2027!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp says it will pilot a bus in summer 2027, for an extra fee, with pickups planned in Center City and Northwest Philadelphia; the routes and price aren’t posted yet.",
+          "source": "https://www.campkefjcc.com/explore",
+          "quote": "Transportation will be available for an additional fee (details coming soon).",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "270841715",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.campkefjcc.com/].label",
+          "old": null,
+          "new": "Camp Kef",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.campkefjcc.com/].url",
+          "old": null,
+          "new": "https://www.campkefjcc.com/",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.campkefjcc.com/register].label",
+          "old": null,
+          "new": "Camp Kef: dates and rates",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.campkefjcc.com/register].url",
+          "old": null,
+          "new": "https://www.campkefjcc.com/register",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.campkefjcc.com/faqs].label",
+          "old": null,
+          "new": "Camp Kef FAQs",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.campkefjcc.com/faqs].url",
+          "old": null,
+          "new": "https://www.campkefjcc.com/faqs",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.campkefjcc.com/financialaid].label",
+          "old": null,
+          "new": "Camp Kef financial aid",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.campkefjcc.com/financialaid].url",
+          "old": null,
+          "new": "https://www.campkefjcc.com/financialaid",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.campkefjcc.com/explore].label",
+          "old": null,
+          "new": "Explore Camp Kef",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.campkefjcc.com/explore].url",
+          "old": null,
+          "new": "https://www.campkefjcc.com/explore",
+          "source": "https://www.campkefjcc.com/",
+          "quote": "Camp Kef offers a full-day summer-camp for ages 0-15 on the campus of the Kaiserman JCC in Wynnewood, PA, about 6 miles from Philadelphia. Camp runs for 8 weeks from Monday, June 21 to Friday, August 13, 2027.",
+          "read": "2026-12-24",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
