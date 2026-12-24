@@ -84,11 +84,13 @@ test('the share kit: built with a reworded message, the button sends the new wor
   try {
     for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
     const swFile = path.join(work, 'data/switches.json'), sw = JSON.parse(fs.readFileSync(swFile, 'utf8')), copyFile = path.join(work, 'data/copy.json'), copy = JSON.parse(fs.readFileSync(copyFile, 'utf8'));
-    const was = /const KIT_CHAT = `([^`]+)`/.exec(fs.readFileSync(path.join(ROOT, 'build.mjs'), 'utf8'))[1], id = crypto.createHash('sha1').update(was).digest('hex').slice(0, 10);
+    const was = /const KIT_CHAT = `([^`]+)`/.exec(fs.readFileSync(path.join(ROOT, 'build.mjs'), 'utf8'))[1], sha = x => crypto.createHash('sha1').update(x).digest('hex').slice(0, 10), id = sha(was), send = 'Send to other parents at your school', more = 'or get materials to share';
     const build = () => { const r = spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 }); eq(r.status, 0, r.stderr); return rel => fs.readFileSync(path.join(work, 'dist', rel), 'utf8'); };
-    fs.writeFileSync(copyFile, JSON.stringify({ ...copy, [id]: { was, now: 'Hello {school} people, look at this.', on: TODAY } })); fs.writeFileSync(swFile, JSON.stringify({ ...sw, shareKit: true }));
+    fs.writeFileSync(copyFile, JSON.stringify({ ...copy, [id]: { was, now: 'Hello {school} people, look at this.', on: TODAY }, [sha(send)]: { was: send, now: 'Pass it on', on: TODAY }, [sha(more)]: { was: more, now: 'or print a flyer', on: TODAY } })); fs.writeFileSync(swFile, JSON.stringify({ ...sw, shareKit: true }));
     let read = build();
     includes(flat(read('nebinger/share/index.html')), 'Hello Nebinger people, look at this.'); includes(read('nebinger/index.html'), 'data-msg="Hello {school} people, look at this."');
+    // The button's words and the link's too: one edit changes the pages and what the script draws the two questions with.
+    includes(flat(read('nebinger/share/index.html')), 'Pass it on'); includes(flat(read('nebinger/index.html')), 'Pass it on or print a flyer'); for (const rel of ['nebinger/index.html', 'board/index.html']) includes(read(rel), 'data-send="Pass it on" data-more="or print a flyer"', rel);
     fs.writeFileSync(copyFile, JSON.stringify(copy)); fs.writeFileSync(swFile, JSON.stringify({ ...sw, shareKit: false })); read = build();
     ok(!fs.existsSync(path.join(work, 'dist/nebinger/share')), 'no share page'); ok(!fs.existsSync(path.join(work, 'dist/assets/share-kit.js')), 'no script');
     for (const rel of ['nebinger/index.html', 'programs/index.html', 'board/index.html', 'days-off/index.html', 'summer-schedule/index.html', 'managers/index.html']) { excludes(read(rel), 'share-kit', rel); excludes(read(rel), 'data-kit', rel); }

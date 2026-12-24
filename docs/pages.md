@@ -137,10 +137,11 @@ Step P9b of the master plan, behind the switch `shareKit` (`/edit/switches/`, bu
 page or email and the pages are as they were). It gives a parent something to pass on, and a program something to send
 its own families.
 
-- **`/<school>/share/`** (`sharePage()` in `build.mjs`), one for every covered school, reached from a block low on the
-  school's page (`#send`, "Know other Nebinger parents?"). It has:
-  - **"Send to your class chat"**: the phone's share sheet with a short message and the school's link. A browser with no
-    share sheet copies both. Closing the sheet says nothing.
+- **`/<school>/share/`** (`sharePage()` in `build.mjs`), one for every covered school, reached by "or get materials to share",
+  the link beside the button in the block low on the school's page (`#send`, "Know other Nebinger parents?") and in both
+  questions below. It has:
+  - **"Send to other parents at your school"**: the phone's share sheet with a short message and the school's link. A
+    browser with no share sheet copies both. Closing the sheet says nothing.
   - **Three messages to paste**: the class chat, a Facebook group and a newsletter, each with its own "Copy it".
   - **A flyer**, half a letter page with a QR code, drawn in the browser (`drawFlyer()` in `src/share-kit.js`) and saved
     as a picture: one, or a sheet of two to cut down the middle.
@@ -151,7 +152,8 @@ its own families.
 - **The words** are edited on `/edit/` like any other, one template for every school: `{school}` is the school's short
   name, and `{what}` is what that school's page has, worked out by `kitWhat()`. Most schools have nobody who picks up, so
   "who picks up" is only said where someone does. The words the button sends are the chat message's (`KIT_CHAT`): change
-  that message once and the button, the card and the question below all send the new one.
+  that message once and the button, the card and the question below all send the new one. The button's own words and
+  the link's (`KIT_SEND`, `KIT_MORE`) work the same way: one edit on a school's page changes them everywhere.
 - **The links** (`kitLink()`) say how they were shared and which school they were for, and nothing else. The chat, the
   button and Facebook say `utm_source=group`; the newsletter `school`; the flyer `flyer` with `utm_medium=qr`; each with
   the school's id as `utm_campaign`. See "Where a sign-up came from" in `docs/search-and-analytics.md`. Nothing about the
@@ -161,8 +163,9 @@ its own families.
   - right after a school is saved, one line in the box that saved it: "Know another Nebinger parent?" It goes if the
     school is taken off again, and isn't there on the next visit.
   - once a plan is finished and Eddie has gone ("Eddie in his sunglasses" in `docs/planners.md`), a small card along the
-    bottom, for someone with a school saved. Once a visit; after "No thanks", or once it has been sent, never again on
-    that device (`pas-kit` in the browser). It waits for the home-screen card, so there is never one on top of the other.
+    bottom, for someone with a school saved. Once a visit; after "No thanks", or once it has been sent or the share
+    page opened from it, never again on that device (`pas-kit` in the browser). It waits for the home-screen card, so
+    there is never one on top of the other.
 - **On a school that isn't covered yet**, the line about programs is "Know a program here? Tell us." and opens the
   suggestion form on a missing program with that school chosen ("The suggestion form", below).
 - **For programs**: "A line for your families" under Spread the word, and the same line in the email that says a claim

@@ -39,7 +39,7 @@ the account they make, once, as a word and a school. It answers one question: wh
   | `provider` | by a program, to its families (the line under Spread the word and in the claim emails) |
   | `flyer` | as a flyer's QR code (the premium flyer's, in `flyer()`, and the share kit's, `utm_medium=qr`) |
   | `social` | in a social post |
-  | `group` | in a class chat or a parent group ("Send to your class chat", and the share kit's chat and Facebook messages) |
+  | `group` | in a class chat or a parent group ("Send to other parents at your school", and the share kit's chat and Facebook messages) |
   | `press` | in a news story |
   | `email` | in an email. The date emails say `klaviyo` (`mailUrl()` in `build.mjs`), which counts as `email` |
   | `paid` | in an ad |

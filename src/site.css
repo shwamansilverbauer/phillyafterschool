@@ -3787,6 +3787,9 @@ details.sw-row[open]>summary.sw-top{padding-bottom:6px}
 .kit-hero{align-self:flex-start}
 .kit-ask .btn:not(.primary),.kit-card .btn,.kit-after .btn,[data-kit-page] .btn:not(.primary),.claim-kit .btn{background:var(--surface)}
 .kit-ask{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.kit-ask .actions{align-self:flex-start;align-items:center;gap:8px 14px}
+[data-kit-send],.kit-after .btn,.kit-plan .btn{text-wrap:balance}
+.kit-plan .homecard-acts a{font-size:.95rem}
 .kit-ask b{color:var(--ink)}
 .kit-ask .hint:empty,.kit-card .hint:empty,.kit-hero-say:empty,.kit-after .hint:empty,.kit-plan .homecard-p:empty{display:none}
 .kit-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;align-items:start}

@@ -114,7 +114,7 @@ const SWITCHES = [
     cost: 'Nothing new: emails through Postmark, inside the ones already paid for.' },
   // The share kit (step P9b; docs/pages.md, "The share kit").
   { id: 'shareKit', key: 'shareKit', name: 'The share kit on every school’s page', part: 'Step P9b',
-    on: 'Every school’s page gets “Send to your class chat”, one tap to a phone’s share sheet with a short message and the school’s link (on a computer it copies them), and a page of its own at /<school>/share/: three messages ready to paste (a class chat, a Facebook group, a newsletter), a half-page flyer with a code to scan, and the picture the link shows in a chat. A parent is asked once whether they know another parent there, right after saving a school and after finishing a plan. Program managers get a line ready to paste for their own families under “Spread the word” and in the email that says a claim is confirmed. A school that isn’t covered yet says “Know a program here? Tell us”, which opens the suggestion form on that school. Each link says where it was shared, so By school counts the accounts it brings. Nothing about a parent or a child is in any of them.',
+    on: 'Every school’s page gets “Send to other parents at your school”, one tap to a phone’s share sheet with a short message and the school’s link (on a computer it copies them), and a page of its own at /<school>/share/: three messages ready to paste (a class chat, a Facebook group, a newsletter), a half-page flyer with a code to scan, and the picture the link shows in a chat. A parent is asked once whether they know another parent there, right after saving a school and after finishing a plan. Program managers get a line ready to paste for their own families under “Spread the word” and in the email that says a claim is confirmed. A school that isn’t covered yet says “Know a program here? Tell us”, which opens the suggestion form on that school. Each link says where it was shared, so By school counts the accounts it brings. Nothing about a parent or a child is in any of them.',
     off: 'None of that: no share pages, no button or question, no line for managers, and the claim emails as they were. A flyer or a link already out there still opens the school’s page.',
     cost: 'Nothing: no new email, and nothing outside the site.' },
   { id: 'datesNeedAccount', key: 'datesNeedAccount', name: 'Sign-up dates need an account', part: 'Dec 2026',
@@ -2658,7 +2658,7 @@ ${groups}
   <p class="ask">${T(`Know a program that serves {school} and isn’t here?`, { school: s.shortName })} <a href="${link('suggest/', 1)}">${T(`Add it to the list.`)}</a></p>
   ${SHARE_KIT ? `<div class="ask kit-ask" id="send">
     <p><b>${T(`Know other {school} parents?`, { school: s.shortName })}</b> ${T(`Send them this page.`)}</p>
-    <div class="actions">${kitButton(s, 'school')}<a class="btn" href="${link(kitPath(s), 1)}">${T(`A flyer, and messages to paste`)}</a></div>
+    <div class="actions">${kitButton(s, 'school')} <a href="${link(kitPath(s), 1)}">${T(KIT_MORE)}</a></div>
     <p class="hint" data-kit-say aria-live="polite"></p>
   </div>
   ` : ''}${schoolWeekSection(s)}
@@ -2696,19 +2696,22 @@ ${groups}
 }
 
 // ---------- the share kit (step P9b; docs/pages.md, "The share kit") ----------
-// Parents hear about school things in class group chats, so sharing a school's page is one tap: "Send to your class
-// chat" on the page itself, and a page of its own at /<school>/share/ with three messages to paste, a half-page flyer
+// Parents hear about school things in class group chats, so sharing a school's page is one tap: "Send to other
+// parents at your school" on the page itself, and a page of its own at /<school>/share/ with three messages to paste, a half-page flyer
 // and the picture the link shows. Every link says where it was shared (utm_source, one of SOURCES in src/site.js) and
 // which school it was for (utm_campaign), and nothing else: never anything about a parent or a child. The buttons, the
 // flyer and the two questions ("Know another parent there?", after a school is saved and after a plan is finished) are
 // src/share-kit.js, loaded only by the pages that have them (kitScript()).
 const kitPath = s => `${s.id}/share/`;
 const kitLink = (s, source, medium = '') => `${cfg.siteUrl}/${s.id}/?utm_source=${source}${medium ? '&utm_medium=' + medium : ''}&utm_campaign=${s.id}`;
-const kitButton = (s, place, cls = 'btn primary') => `<button type="button" class="${cls} needs-js" data-kit-send="${place}" data-school="${esc(s.id)}" data-name="${esc(s.shortName)}">Send to your class chat</button>`;
+const kitButton = (s, place, cls = 'btn primary') => `<button type="button" class="${cls} needs-js" data-kit-send="${place}" data-school="${esc(s.id)}" data-name="${esc(s.shortName)}">${T(KIT_SEND)}</button>`;
+// The button's words and the link's beside it, wherever they show: the pages have them from here, and share-kit.js draws
+// the two questions with the same ones (data-send, data-more), so one edit on /edit/ changes them all.
+const KIT_SEND = `Send to other parents at your school`, KIT_MORE = `or get materials to share`;
 // The message for a class chat: a sentence of the share page, editable there, that the button sends from every page. It
 // says only what is true of every school's page (most have no program that picks up).
 const KIT_CHAT = `Anyone else sorting out after-school for {school}? This page has the programs in one place, with hours and costs. It’s free.`;
-const kitScript = depth => SHARE_KIT ? `<script src="${link('assets/share-kit.js', depth)}${stamp('src/share-kit.js')}" data-site="${esc(cfg.siteUrl)}" data-msg="${esc(copyNow(KIT_CHAT))}"></script>` : '';
+const kitScript = depth => SHARE_KIT ? `<script src="${link('assets/share-kit.js', depth)}${stamp('src/share-kit.js')}" data-site="${esc(cfg.siteUrl)}" data-msg="${esc(copyNow(KIT_CHAT))}" data-send="${esc(copyNow(KIT_SEND))}" data-more="${esc(copyNow(KIT_MORE))}"${PREVIEW ? ' data-end="index.html"' : ''}></script>` : '';
 // What this school's page really shows, in words: only the kinds of program it has.
 const kitWhat = s => { const t = tally(s), has = [t.onsite && 'what runs at the school', t.pickup && 'who picks up', t.nearby && 'what’s close by'].filter(Boolean); return has.length ? listNames(has) : 'the programs near it'; };
 // picture: the school page's own link-preview picture, as its og:image has it (share/<school>.png and its stamp).

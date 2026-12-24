@@ -1,5 +1,5 @@
-// The share kit (step P9b; docs/pages.md, "The share kit"): "Send to your class chat" on every school's page and on its
-// share page, the messages there to copy, the half-page flyer, and the question asked once after a school is saved and
+// The share kit (step P9b; docs/pages.md, "The share kit"): "Send to other parents at your school" on every school's
+// page and on its share page, the messages there to copy, the half-page flyer, and the question asked once after a school is saved and
 // once after a plan is finished. Loaded only by the pages that have one of those, and only while "shareKit" is on
 // (kitScript() in build.mjs), after site.js, which says when a school was saved ("pas-school") or Eddie came out
 // ("pas-cheer"). What is sent is the message and a school's public address, tagged with how it was shared and the
@@ -8,6 +8,9 @@
   'use strict';
   var me = document.currentScript, SITE = (me && me.getAttribute('data-site')) || '', MSG = (me && me.getAttribute('data-msg')) || '';
   if (!SITE) return;
+  // The button's words and the link's, as they read now on /edit/ (KIT_SEND, KIT_MORE in build.mjs), and where this copy
+  // of the site starts, for the link to a school's share page.
+  var SEND = me.getAttribute('data-send'), MORE = me.getAttribute('data-more'), ROOT = me.src.replace(/assets\/share-kit\.js.*$/, ''), END = me.getAttribute('data-end') || '';
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var all = function (sel, root) { return [].slice.call((root || document).querySelectorAll(sel)); };
   var read = function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } };
@@ -37,7 +40,7 @@
     var paste = function () {
       copy(text, function (ok) {
         if (ok) heard('copy', place);
-        say(ok ? 'Copied. Paste it into your class chat.' : 'This browser wouldn’t copy it. Here it is to copy by hand: ' + text);
+        say(ok ? 'Copied. Paste it into a message to other parents.' : 'This browser wouldn’t copy it. Here it is to copy by hand: ' + text);
       });
     };
     if (!navigator.share) { paste(); return; }
@@ -50,10 +53,12 @@
     return function (text) { if (p) p.textContent = text; };
   };
   var sendButton = function (id, name, place, cls, say) {
-    var b = el('button', cls, 'Send to your class chat'); b.type = 'button';
+    var b = el('button', cls, SEND); b.type = 'button';
     b.addEventListener('click', function () { send(id, name, place, say); });
     return b;
   };
+  // "or get materials to share", after the button: the school's share page, with the flyer and the messages to paste.
+  var moreLink = function (id) { var a = el('a', null, MORE); a.href = ROOT + id + '/share/' + END; return a; };
   all('[data-kit-send]').forEach(function (b) {
     b.addEventListener('click', function () { send(b.getAttribute('data-school'), b.getAttribute('data-name'), b.getAttribute('data-kit-send'), sayNear(b)); });
   });
@@ -80,12 +85,12 @@
     if (!host) host = document.querySelector('.focus[data-focus="school"], #board-focus');
     if (!host) return;
     var box = el('div', 'kit-after'), line = el('p', null, 'Know another ' + s.name + ' parent?'), said = el('p', 'hint'); said.setAttribute('data-kit-say', ''); said.setAttribute('aria-live', 'polite');
-    box.appendChild(line); box.appendChild(sendButton(s.id, s.name, 'saved', 'btn', function (t) { said.textContent = t; })); box.appendChild(said);
+    box.appendChild(line); box.appendChild(sendButton(s.id, s.name, 'saved', 'btn', function (t) { said.textContent = t; })); box.appendChild(moreLink(s.id)); box.appendChild(said);
     host.appendChild(box);
   });
   // After a plan is finished (a week, a month or the year of days off, the summer), once Eddie has gone: a small card
   // along the bottom, for a family with a school saved. Once a visit, and never again on this device after "No thanks"
-  // or once it has been sent from here. It waits for the home-screen card, so there is never one on top of the other.
+  // or once it has been sent, or the share page opened, from here. It waits for the home-screen card, so there is never one on top of the other.
   var asked = false;
   var mySchool = function () { try { var m = JSON.parse(read('pas-my-school') || 'null'); return m && /^[a-z0-9-]+$/.test(m.id || '') && typeof m.name === 'string' ? { id: m.id, name: m.name.slice(0, 60) } : null; } catch (e) { return null; } };
   document.addEventListener('pas-cheer', function () {
@@ -100,6 +105,7 @@
       var acts = el('p', 'homecard-acts'), said = el('p', 'homecard-p'); said.setAttribute('aria-live', 'polite');
       var close = function () { if (card.parentNode) card.parentNode.removeChild(card); };
       acts.appendChild(sendButton(s.id, s.name, 'planned', 'btn primary', function (t) { said.textContent = t; keep('pas-kit', 'off'); }));
+      var more = moreLink(s.id); more.addEventListener('click', function () { keep('pas-kit', 'off'); }); acts.appendChild(more);
       var no = el('button', 'clear', 'No thanks'); no.type = 'button'; no.addEventListener('click', function () { keep('pas-kit', 'off'); close(); }); acts.appendChild(no);
       words.appendChild(acts); words.appendChild(said); inner.appendChild(words);
       var x = el('button', 'homecard-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', close); inner.appendChild(x);
