@@ -135,7 +135,7 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   `pas_home_screen` (action: shown, add, steps, dismiss, later or installed; platform: ios, android, mac or desktop; after: the event that
   brought the card) is the "Put it on your home screen" card.
 - **Leaving the site.** `pas_outbound` (link_type, program_id, school): link_type is `register`, `website`, `calendar`,
-  `review` or `camp`; school is empty on a program's own page. `pas_support_click` (plan: once or month, which of the
+  `review`, `camp` or, with `eventsFollow` on, `event` (an event's own link, with no id); school is empty on a program's own page. `pas_support_click` (plan: once or month, which of the
   Support page's two buttons), and `pas_support_thanks` (plan) once per checkout when someone comes back from paying a contribution on Stripe
   (`/support/?thanks=1&session_id={CHECKOUT_SESSION_ID}` on the Payment Link; `pas_test` marks a test-mode checkout
   and the tag skips it). The amount never reaches the page or analytics.
@@ -155,6 +155,12 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   request_kind is `pickup`; step is `asked`, `stopped` or `signin` (the sign-in form opened from the button);
   program_type is the program's first type. Never the school, the listing or who. Two new GA4 dimensions,
   `request_kind` and `program_type`, are rows on the Dimensions tab.
+- **Events** (step B3, with `eventsFollow` on). `pas_event_follow` (follow_kind: `program` or `near`; program_type: the
+  program's first type, or the kind of event followed, `all` for every kind), never the neighborhood or the listing.
+  `pas_event_add` (method: `calendar`, My kids' calendar; `phone`, a calendar address opened; `auto`, a follow told to do
+  it by itself), never which event. For managers, `pas_events` (step: `posted`, `page`, `sheet`, `approved` or
+  `cancelled`), beside the finer `pas_claim` steps. One new GA4 dimension, `follow_kind`, is a row to add on the
+  Dimensions tab; `program_type`, `method` and `step` are there already.
 - **Reviews.** `pas_review_nudge` (nudge_action, program_id, nudge_place) and `pas_review_submit` (program_id, school,
   stars). `pas_suggest_submit` (suggest_kind, school).
 - **Managers only.** `pas_claim` (step; since Phase 14 also `ask_looking`, `ask_no`, `ask_answer_cleared` and

@@ -90,6 +90,11 @@ const SWITCHES = [
     on: 'A program manager’s menu button is “Your listing” (“Your listings”, or “Claim your listing” before they have one), to /managers/ whether or not they pay, and on a phone it sits in the bar beside Menu. The page opens on the listing: its name, “What now?” with up to three things that need the manager (asks, an event to post, a sign-up date, a review) and the question about space, then the listing’s tools as parts of one page in place of tabs: Families asking, Your events, Photos and words, Days, hours and price, Who’s looking, Spread the word, and the foot. Someone with several listings sees one at a time, with their names as buttons. For a listing that isn’t premium, premium shows inside the page in place of a tab (step M4): a quiet spot in a part saying what it would add there, and “How families see you”, the listing as a family sees it, Now or With premium, with the price and “Turn on premium” under it only on With premium. One link hides all of it for that account. Nothing anyone could do before is gone, and nobody gains or loses anything.',
     off: 'The tabs on each listing’s box, the Premium tab, the strip of account tabs and the menu’s “Go premium” button, as before.',
     cost: 'Nothing.' },
+  // Follow events, add them, see them (step B3; docs/events.md, "Following events and adding them"). Only with "events" on.
+  { id: 'eventsFollow', key: 'eventsFollow', name: 'Follow events and add them to a calendar', part: 'Step B3',
+    on: 'A listing with an event coming up has an “Events” tick in its follow box, and the bulletin has “Get events like these”: a kind of event, or every kind, near one neighborhood. Whoever follows one gets an email or a notification the morning after an event goes live and again three days before it, in the same one-a-morning email as their dates. Nobody who follows a listing today starts getting its events without ticking it. “Add to my calendar” on an event puts it on My kids’ calendar for someone signed in, for both co-parents, and they are told if it is cancelled or its date, time or place changes. The account gets “Coming up”, with the tabs Upcoming events and Upcoming notifications (what the site will send and which morning, for the next 30 days). A listing’s events and the bulletin have “Subscribe on my phone”, a calendar address that keeps itself up to date. The Sunday email and a school’s “This week” show up to three weekend events within a mile. It needs “Events” on.',
+    off: 'None of that: no Events tick, no emails or notifications about events, and “Add to my calendar” saves a file for everyone, as before. What families follow and have added is kept, and works again when it is turned back on.',
+    cost: 'Nothing. The emails go through Klaviyo in the morning’s one date email; a notice that an added event changed goes through Postmark, inside the emails already paid for.' },
   // The managers' page in a frame of its own (step M5; docs/program-managers.md, "The managers page in a frame of its
   // own"). Only with "listingPage" on.
   { id: 'listingFrame', key: 'listingFrame', name: 'The managers page in a frame of its own', part: 'Step M5',
@@ -1677,10 +1682,14 @@ const schoolWeek = (s, monday) => {
     for (const e of sd.weekly || []) if (e.day === WEEKDAY_IDS[weekday(d) - 1] && (!e.from || e.from <= d) && (!e.until || e.until >= d)) lines.push({ d, kind: 'weekly', what: earlyWhat(e), note: e.note || '', by: e.by, ...(e.kind === 'early' ? { early: e.time || '' } : {}) });
   }
   for (const p of forSchool(s)) for (const r of p.register.dates || []) if (week.includes(r.date)) lines.push({ d: r.date, kind: 'signup', what: `${SIGNUP_DATES ? WEEK_KIND[dateKind(r)] : 'Sign-ups'}, ${p.name}: ${r.label.trim().replace(/\.$/, '')}`, href: programPath(p), rd: r });
-  const order = { off: 0, last: 1, date: 2, weekly: 3, signup: 4 };
+  for (const e of weekendEvents(s, week)) lines.push({ d: e.date, kind: 'event', what: `${e.title}, ${eventHost(e.host).name}, ${evTime(e)}`, href: eventPath(e), ev: e });
+  const order = { off: 0, last: 1, date: 2, weekly: 3, signup: 4, event: 5 };
   lines.sort((a, b) => a.d.localeCompare(b.d) || order[a.kind] - order[b.kind]);
   return { monday, lines, special: lines.some(l => l.kind !== 'weekly') };
 };
+// Up to three events on a week's Saturday and Sunday within "nearMiles" of the school, in date order (step B3). A week
+// with only those has something in it, so it is worth the Sunday email.
+const weekendEvents = (s, week) => { const at = SCHOOL_LL[s.id]; return !EVENTS_FOLLOW || !at ? [] : upcomingEvents.filter(e => week.slice(5).includes(e.date) && e.place.ll && milesApart(at, e.place.ll) <= EVENT_RULES.nearMiles).slice(0, 3); };
 const weekLabel = monday => `Week of ${new Date(monday + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })}`;
 // The weeks a school's page shows: this one (the coming one, from Saturday) and the next.
 const thisMonday = () => weekMonday(isoAdd(TODAY, weekday(TODAY) === 6 ? 2 : weekday(TODAY) === 0 ? 1 : 0));
@@ -1701,6 +1710,7 @@ const firstSeen = (() => {
     const files = [
       ['data/programs.json', d => (Array.isArray(d) ? d : []).flatMap(x => [...(x?.register?.dates || []).map(e => `p:${x.id}:${e?.date}`), ...(x?.updates || []).map(e => `pu:${x.id}:${e?.date}`)])],
       ['data/camps.json', d => (d?.camps || []).flatMap(x => [...(x?.dates || []).map(e => `c:${x.id}:${e?.date}`), ...(x?.updates || []).map(e => `cu:${x.id}:${e?.date}`)])],
+      ['data/events.json', d => (d?.events || []).map(e => `e:${e?.id}`)],   // the day an event went live (step B3)
     ];
     for (const [file, keys] of files) {
       const log = git(['log', '--first-parent', '-n', '500', '--format=%H %cI', '--', file]).trim().split('\n').filter(Boolean).reverse();   // oldest first
@@ -1809,10 +1819,15 @@ const lateAlertItems = () => [
   // "This week at your school": one entry a school a week, sent the Sunday before to the accounts that asked for it,
   // and only when the week has something out of the ordinary. Someone who turns it on by Tuesday still gets that week's.
   ...schools.flatMap(s => [-7, 0, 7, 14].map(n => schoolWeek(s, isoAdd(thisMonday(), n))).filter(w => w.special && isoAdd(w.monday, 2) >= TODAY).map(w => {
-    const byDay = [...new Set(w.lines.map(l => l.d))].map(d => ({ when: DAY_NAMES[weekday(d)], what: w.lines.filter(l => l.d === d).map(l => l.what + (l.note ? ` (${l.note})` : '')).join('; ') }));
+    const own = w.lines.filter(l => l.kind !== 'event'), evs = w.lines.filter(l => l.kind === 'event');
+    const byDay = [...new Set(own.map(l => l.d))].map(d => ({ when: DAY_NAMES[weekday(d)], what: own.filter(l => l.d === d).map(l => l.what + (l.note ? ` (${l.note})` : '')).join('; ') }));
+    // Its weekend events (step B3), a line each with the event's id, so one cancelled since is left out as the email goes,
+    // then where every event is. "only": the week has nothing else out of the ordinary.
+    if (evs.length) byDay.push(...evs.map(l => ({ when: DAY_NAMES[weekday(l.d)], what: l.what, ev: l.ev.id, at: evWhen(l.ev) })), { when: emailCopy(EVENT_EMAIL, EVENT_WORDS.weekWhen), what: emailCopy(EVENT_EMAIL, EVENT_WORDS.weekWhat, { address: `${cfg.siteUrl.replace(/^https?:\/\//, '')}/${bulletinPath}` }), ev: '*' });
     return {
       id: `week-${s.id}-${w.monday}`, kind: 'week', date: isoAdd(w.monday, 4), sendOn: isoAdd(w.monday, -1), expires: isoAdd(w.monday, 2), schools: [], programs: [], weeks: [s.id],
       when: weekLabel(w.monday), title: `This week at ${s.shortName}`, text: byDay.map(x => `${x.when}: ${x.what}.`).join(' '), lines: byDay,
+      ...(evs.length && !own.some(l => l.kind !== 'weekly') ? { only: true } : {}),
       first: w.lines.filter(l => l.kind !== 'weekly').slice(0, 2).map(l => `${DAY_NAMES[weekday(l.d)]}: ${l.what.replace(/^No school: /, 'no school, ')}`).join('; '),
       url: mailUrl(`${s.id}/`, '#this-week'), button: `See ${s.shortName}’s week`,
     };
@@ -1833,6 +1848,7 @@ const lateAlertItems = () => [
       url: mailUrl(`${s.id}/`), button: emailCopy(ADDED_EMAIL, ADDED_ITEM.button, v),
     };
   }).filter(a => a.expires >= TODAY),
+  ...(EVENTS_FOLLOW ? upcomingEvents.flatMap(eventAlerts) : []),
 ];
 
 const alertsFeed = () => ({
@@ -1842,6 +1858,7 @@ const alertsFeed = () => ({
   programs: programs.map(p => ({ id: p.id, name: fullName(p), parts: partsOf(p) })),
   camps: summerCamps.map(c => ({ id: c.id, name: c.name })),
   added: addedEmail,
+  ...(EVENTS_FOLLOW ? { events: eventsMail() } : {}),
   alerts: [...alertItems, ...lateAlertItems()].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id)),
 });
 // The sign-up box. With a school or a program it asks for a first name and an email; without either it also asks which school.
@@ -1882,7 +1899,7 @@ const alertsBox = (depth, { school = null, program = null, camp = null, place, t
 // (src/site.js draws the buttons' state; src/groups.js, fetched only when needed, draws the sign-in).
 const BELL = '<svg viewBox="0 0 24 24" focusable="false"><path d="M12 22a2.500 2.500 0 0 0 2.400-2h-4.800a2.500 2.500 0 0 0 2.400 2zm7-6v-5a7 7 0 0 0-5.500-6.800v-.700a1.500 1.500 0 0 0-3 0v.700A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>';
 const FOLLOW_KIND_LABEL = { after: 'After-school sign-ups', weekend: 'Weekend classes', off: 'Day camps', summer: 'Summer camp' };
-const followBox = (depth, { key = '', name = '', place, title, lede, hint = '', fav = false, pick = false, h = 'h2', cls = '', id = 'by-email', kinds = [], camp = '' }) => !(ALERTS && GROUPS) ? '' : `<div class="follow${cls ? ' ' + cls : ''}" id="${id}" data-follow="${esc(key)}" data-name="${esc(name)}" data-place="${place}"${kinds.length > 1 ? ` data-follow-kinds="${esc(kinds.map(k => k + ':' + FOLLOW_KIND_LABEL[k]).join('|'))}"` : ''}${camp ? ` data-camp="${esc(camp)}"` : ''} ${groupsAttrs(depth)} data-accounts="${link('assets/groups.js', depth)}${GROUPS_V}"${PREVIEW ? ' data-preview="1"' : ''} data-clarity-mask="true">
+const followBox = (depth, { key = '', name = '', place, title, lede, hint = '', fav = false, pick = false, h = 'h2', cls = '', id = 'by-email', kinds = [], camp = '', events = '' }) => !(ALERTS && GROUPS) ? '' : `<div class="follow${cls ? ' ' + cls : ''}" id="${id}" data-follow="${esc(key)}" data-name="${esc(name)}" data-place="${place}"${kinds.length > 1 ? ` data-follow-kinds="${esc(kinds.map(k => k + ':' + FOLLOW_KIND_LABEL[k]).join('|'))}"` : ''}${camp ? ` data-camp="${esc(camp)}"` : ''} ${groupsAttrs(depth)} data-accounts="${link('assets/groups.js', depth)}${GROUPS_V}"${PREVIEW ? ' data-preview="1"' : ''} data-clarity-mask="true">
   <div class="follow-top">
     <span class="follow-ic" aria-hidden="true">${BELL}</span>
     <div class="follow-say"><${h}>${title}</${h}><p>${lede}</p></div>
@@ -1899,7 +1916,11 @@ const followBox = (depth, { key = '', name = '', place, title, lede, hint = '', 
     ${fav ? `<button class="btn" type="button" data-fav-btn aria-pressed="false">${T(`Save to favorites`)}</button>` : ''}
   </div>
   ${fav ? `<p class="follow-which"><b>${T(`Follow`)}</b> ${T(`means emails when it posts a date.`)} <b>${T(`Save to favorites`)}</b> ${T(`means no emails: it’s kept on your profile so you can find it again.`)}</p>` : ''}
-  <div class="follow-signin" data-follow-signin hidden></div>
+${events ? `  <div class="follow-events needs-js-block" data-follow-events="${esc(events)}" data-ev-type="${esc((eventHost(events.split(' ')[0].slice(2))?.types || [])[0] || '')}">
+    <label class="follow-check"><input type="checkbox" data-follow-ev><span><b>${T(`Events`)}</b> ${T(`An email the morning after it posts an event, and another {n} days before. On its own: you don’t have to follow the rest.`, { n: EVENT_RULES.remindDays })}</span></label>
+    ${evAutoTick()}
+  </div>
+` : ''}  <div class="follow-signin" data-follow-signin hidden></div>
   <p class="follow-status" data-follow-status aria-live="polite"></p>
   <div class="follow-more" data-follow-more hidden></div>
   <p class="hint">${hint} ${fav ? T(`Both use a free account.`) : T(`Following uses a free account.`)}</p>
@@ -2148,7 +2169,7 @@ ${p.clubs.map(c => `      <article class="club">
   ${pageNav(jumpNav())}
   ${snapshot}
   <section class="section follow-first" id="follow">
-    ${ALERTS && GROUPS ? followBox(D, { key: 'p:' + p.id, name: fullName(p), place: 'program', fav: true, cls: 'wide', kinds, camp: tied ? 'c:' + tied.id : '', title: T(`Follow it, or save it for later`), lede: T(`One email when {program} posts a sign-up date, a deadline or a day-off camp.`, { program: fullName(p) }), hint: T(`An email the morning after it posts a date here, then reminders the day before and at about 8 on the morning sign-ups open.`) }) : alertsBox(D, { program: p, place: 'program', title: T(`Tell me when sign-ups open`), lede: T(`One email when {program} posts a sign-up date, a deadline or a day-off camp. Just this program. For every program at your school, sign up on your school’s page.`, { program: fullName(p) }) })}
+    ${ALERTS && GROUPS ? followBox(D, { key: 'p:' + p.id, name: fullName(p), place: 'program', fav: true, cls: 'wide', kinds, camp: tied ? 'c:' + tied.id : '', events: evFollowKeys('p:' + p.id, ...(tied ? ['c:' + tied.id] : [])), title: T(`Follow it, or save it for later`), lede: T(`One email when {program} posts a sign-up date, a deadline or a day-off camp.`, { program: fullName(p) }), hint: T(`An email the morning after it posts a date here, then reminders the day before and at about 8 on the morning sign-ups open.`) }) : alertsBox(D, { program: p, place: 'program', title: T(`Tell me when sign-ups open`), lede: T(`One email when {program} posts a sign-up date, a deadline or a day-off camp. Just this program. For every program at your school, sign up on your school’s page.`, { program: fullName(p) }) })}
   </section>
   ${eventsSection(['p:' + p.id, ...(tied ? ['c:' + tied.id] : [])], D)}
   ${afterSection}
@@ -2547,7 +2568,7 @@ function schoolWeekSection(s) {
     const days = [...new Set(w.lines.map(l => l.d))];
     return `<div class="wk-card">
       <h3>${title} <span class="hint">${esc(weekLabel(w.monday).replace(/^Week of /, ''))}</span></h3>
-      ${days.length ? `<dl>${days.map(d => `<dt>${esc(dayDate(d))}</dt><dd>${w.lines.filter(l => l.d === d).map(l => `<span class="wk-${l.kind}${l.kind === 'signup' ? gatedCls(l.rd) : ''}${l.early !== undefined ? ' wk-early' : ''}">${l.href ? `<a href="${link(l.href, 1)}">${esc(l.what)}</a>` : esc(l.what)}${l.note ? ` <span class="hint">${esc(l.note)}</span>` : ''}${tag(l)}</span>`).join('')}${weekLock(w.lines.filter(l => l.d === d && l.kind === 'signup'))}</dd>`).join('')}</dl>` : `<p class="hint">${T(`Nothing out of the ordinary that we know of.`)}</p>`}
+      ${days.length ? `<dl>${days.map(d => `<dt>${esc(dayDate(d))}</dt><dd>${w.lines.filter(l => l.d === d).map(l => `<span class="wk-${l.kind}${l.kind === 'signup' ? gatedCls(l.rd) : ''}${l.early !== undefined ? ' wk-early' : ''}"${l.ev ? ' ' + evData(l.ev, 1) : ''}>${l.href ? `<a href="${link(l.href, 1)}">${esc(l.what)}</a>` : esc(l.what)}${l.note ? ` <span class="hint">${esc(l.note)}</span>` : ''}${l.ev ? ' ' + evGone(l.ev) : ''}${tag(l)}</span>`).join('')}${weekLock(w.lines.filter(l => l.d === d && l.kind === 'signup'))}</dd>`).join('')}</dl>` : `<p class="hint">${T(`Nothing out of the ordinary that we know of.`)}</p>`}
     </div>`;
   };
   return `<section class="section this-week" id="this-week">
@@ -2557,7 +2578,8 @@ function schoolWeekSection(s) {
       ${show(weeks[0], weekday(TODAY) === 6 || weekday(TODAY) === 0 ? T(`This coming week`) : T(`This week`))}
       ${show(weeks[1], T(`The week after`))}
     </div>
-    ${GROUPS && ALERTS ? `<p class="wk-mail"><b>${T(`Want this on Sunday mornings?`)}</b> ${T(`It’s an email you turn on in your account, and it only comes in weeks with something out of the ordinary.`)} <a href="${link('account/', 1)}#emails">${T(`Turn it on`)}</a></p>` : ''}
+${weeks.some(w => w.lines.some(l => l.kind === 'event')) ? `    <p class="wk-events">${T(`Weekend events here are within {miles} of the school, posted by the programs that run them.`, { miles: nearMilesWords() })} <a href="${link(bulletinPath, 1)}">${T(`See every event coming up`)}</a></p>
+` : ''}    ${GROUPS && ALERTS ? `<p class="wk-mail"><b>${T(`Want this on Sunday mornings?`)}</b> ${T(`It’s an email you turn on in your account, and it only comes in weeks with something out of the ordinary.`)} <a href="${link('account/', 1)}#emails">${T(`Turn it on`)}</a></p>` : ''}
     ${cfg.contactEmail ? `<details class="wk-add">
       <summary>${T(`Know a date that’s missing?`)}</summary>
       <form class="wk-form" method="post" action="${link('suggest/send.php', 1)}" data-clarity-mask="true">
@@ -3032,7 +3054,8 @@ function privacyPage() {
     <li>${T(`If you keep your school in your profile, we store which school. If you keep your children’s grades or ages, we store the grades and ages and nothing about which child is which. An age you give a child on the summer planner is kept with your profile’s ages the same way. For a week in your profile, we store the child’s first name, the programs on their current and upcoming weeks, and the school each program was picked under, so the week can be put back on another device. Notes you type are not stored.`)}</li>
     <li>${T(`For a summer schedule in your profile, we store each child’s first name as you typed it, the camps picked for each week, and which of those you ticked as signed up, so the summer is there on your other devices. The calendar’s title and photos are not stored. A summer in your profile can’t be shared with anyone except a co-parent you’ve linked (below), and it is deleted when you take it out of your profile or delete your account. The summer schedule section is hidden in session recordings, and analytics is told only that a summer was kept, never what is in it.`)}</li>
     <li>${T(`For a days-off plan in your profile, we store each child’s first name as you typed it, the place picked for each day school is closed, and which of those days you ticked as signed up. The calendar’s title and photos are not stored. The plan can’t be shared with anyone except a co-parent you’ve linked (below), and it is deleted when you take it out of your profile or delete your account. The planner is hidden in session recordings, and analytics is never told what is in a plan.`)}</li>
-    <li>${T(`“My kids’ calendar” is drawn in your browser, for you alone, from the plans on your device and the ones in your profile. Opening it stores nothing new and sends nothing about your plans. It has no link of its own, so nobody else can open it. A picture or calendar file you save is a copy on your device that we never receive. So it can tell you when a date changes, the page remembers what your last file held, on your device only. Google Analytics and Microsoft Clarity are not loaded on it.`)}</li>
+    <li>${T(`“My kids’ calendar” is drawn in your browser, for you alone, from the plans on your device and the ones in your profile. Opening it stores nothing new and sends nothing about your plans. It has no link of its own, so nobody else can open it. A picture or calendar file you save is a copy on your device that we never receive. So it can tell you when a date changes, the page remembers what your last file held, on your device only. Google Analytics and Microsoft Clarity are not loaded on it.`)}</li>${EVENTS_FOLLOW ? `
+    <li>${T(`Events you put on My kids’ calendar are kept with your account like your other plans: which event, when you added it, and whether you added it or something you follow did. No child’s name is with it. A co-parent you’ve linked has the same ones. If the program cancels one, or changes its day, time or place, we email you about it. We count how many calendars an event went on, as a number and never who. It is deleted a couple of months after the event, or when you delete your account.`)}</li>` : ''}
     <li>${T(`Kids’ Playground is a page for each child, drawn from what you confirm they have been to. We store, encrypted like the plans, the child’s first name as you typed it, the listings you confirmed with the kind, the year and how many times, the suggestions you waved away, the favorites the child ranked, the lightbulb, color and dress-up items the child picked, and which pins and level the page has already celebrated. Nothing else: no notes, no photos, nothing typed by a child. Pins, levels and the map are worked out in your browser, and the map is drawn there too, from this site, with no outside map service. The page loads no analytics or recordings, sends nothing to the email list, and has no link to share; the picture you can save shows the pins and the level, with no name and no map.`)}</li>
     <li>${T(`Sharing a week with one person sends an invitation to the address you give. It only opens for someone signed in with that address, they can look and print but not change anything, and you can take it back at any time.`)}</li>
     <li>${T(`Making an account also adds your name and email to our email list, kept by Klaviyo, for occasional news about the site. Every email has an unsubscribe link, and unsubscribing does not affect your account.`)}</li>
@@ -3097,7 +3120,9 @@ ${GROUPS.photos || GROUPS.premium !== 'off' ? `    <li>${T(`A photo you send for
     <li>${T(`Every date email has a link for each listing in it, “Stop emails about …”. It stops that one listing without signing in, including its dates that would have reached you through a school you follow, and you can undo it on the spot or from your account page.`)}</li>
     <li>${T(`That link works because it carries a random code that belongs to your account. The code is kept with your account and on your email-list profile, and it can do one thing: stop emails. It can’t open your account or show anything in it, and the page it opens never says whose it is.`)}</li>
     <li>${T(`So that a stop always holds, we keep a list of what has been stopped in a scrambled form that can’t be read back into a person or a listing without that code. The entry for a deleted account stays on that list, so its emails stay stopped.`)}</li>
-    <li>${T(`“This week at your school” is an email you turn on in your account, for the school kept there. It is off until you tick it. It works like following: which school it is for is kept in your account and on your email-list profile, and you can turn it off there or from the link in any of those emails.`)}</li>
+    <li>${T(`“This week at your school” is an email you turn on in your account, for the school kept there. It is off until you tick it. It works like following: which school it is for is kept in your account and on your email-list profile, and you can turn it off there or from the link in any of those emails.`)}</li>${EVENTS_FOLLOW ? `
+    <li>${T(`You can follow events as well: one program’s, or a kind of event near a neighborhood you pick. That is kept in your account and on your email-list profile like anything else you follow, as the program or as the kind and the neighborhood, and it stops the same way.`)}</li>
+    <li>${T(`“Subscribe on my phone” gives your calendar app an address with the program, or the kind and the neighborhood, that you picked. Nothing about you is in it, it needs no account, and we keep no list of who uses it.`)}</li>` : ''}
     <li>${T(`A favorite is different. It is kept in your account and nowhere else: it isn’t sent to Klaviyo, and it sends no email.`)}</li>
     <li>${T(`Notifications on your phone or computer are optional, and off until you turn them on from your account page. When you do, your browser gives us an address at its own notification service (Google’s for Chrome and Android, Apple’s for Safari and iPhones, Mozilla’s for Firefox) and two keys. We keep those with your account and use them only to send you the dates for what you follow. Each notification is sealed so that the notification service carrying it can’t read it. Turning notifications off on a device removes that device, and deleting your account removes them all.`)}</li>
     <li>${T(`If you choose notifications instead of the date emails, those emails stop while one of your devices can still get notifications, and start again by themselves if none can.`)}</li>
@@ -3146,7 +3171,7 @@ ${GROUPS.photos || GROUPS.premium !== 'off' ? `    <li>${T(`A photo you send for
   <p>${T(`To have a review taken down, your email address removed from the date emails, or a suggestion and your contact details deleted, email`)} ${mail}${T(`. Say what you sent and roughly when, and it will be removed.`)}</p>${GROUPS ? `
   <p>${T(`You can delete your account, and everything kept with it, from your account page. To ask what we hold about you or your child, or for anything else about your information, write to the same address.`)}</p>` : ''}${cfg.termsOperator ? `
   <p>${T(`{site} is run by {who}, a Pennsylvania limited liability company.`, { site: cfg.siteName, who: cfg.termsOperator })}</p>` : ''}
-  <p class="hint">${T(`Last updated {date}. If this page changes in a way that matters, the date changes with it.`, { date: longDate(cfg.privacyUpdated || TODAY) })}</p>
+  <p class="hint">${T(`Last updated {date}. If this page changes in a way that matters, the date changes with it.`, { date: longDate([cfg.privacyUpdated || TODAY, EVENTS_FOLLOW ? PRIVACY_EVENTS : ''].sort().pop()) })}</p>
 </div>`;
   return layout({ title: 'Privacy', description: `What ${cfg.siteName} collects, where it goes and how to have it removed, in plain English.`, pathName: 'privacy/', depth: 1, current: null, hero, body, showStreet: 'parked' });
 }
@@ -4253,7 +4278,7 @@ function planShow(kind, depth) {
     </div>
   </div>`;
 }
-const groupsAttrs = depth => `data-groups data-root="${link('', depth) === './' ? '' : link('', depth).replace(/index\.html$/, '')}" data-index="${PREVIEW ? 'index.html' : ''}" data-api="${PREVIEW ? '' : link('groups/api.php', depth)}"${GROUPS.klaviyoList && ALERTS?.klaviyoKey ? ` data-kl-key="${esc(ALERTS.klaviyoKey)}" data-kl-list="${esc(GROUPS.klaviyoList)}"` : ''}${ALERTS ? ` data-dates-key="${esc(ALERTS.klaviyoKey)}" data-dates-list="${esc(ALERTS.listId)}"` : ''}${GROUPS.google && !PREVIEW ? ` data-google="${esc(GROUPS.google)}"` : ''} data-pilot="${GROUPS.pilot ? 1 : 0}"${YEAR_PAGE && !PREVIEW ? ' data-year="1"' : ''}${REQUESTS.length ? ` data-requests="${REQUESTS.join(',')}"` : ''}${FIRST_FOLLOW ? ' data-first-follow="1"' : ''}${KIDS && depth === 1 ? ` data-kids="${link('assets/kids-corner.js', depth)}${KIDS_V}" data-kids-data="${link('assets/kids-corner.json', depth)}${kidsDataV()}"` : ''}`;
+const groupsAttrs = depth => `data-groups data-root="${link('', depth) === './' ? '' : link('', depth).replace(/index\.html$/, '')}" data-index="${PREVIEW ? 'index.html' : ''}" data-api="${PREVIEW ? '' : link('groups/api.php', depth)}"${GROUPS.klaviyoList && ALERTS?.klaviyoKey ? ` data-kl-key="${esc(ALERTS.klaviyoKey)}" data-kl-list="${esc(GROUPS.klaviyoList)}"` : ''}${ALERTS ? ` data-dates-key="${esc(ALERTS.klaviyoKey)}" data-dates-list="${esc(ALERTS.listId)}"` : ''}${GROUPS.google && !PREVIEW ? ` data-google="${esc(GROUPS.google)}"` : ''} data-pilot="${GROUPS.pilot ? 1 : 0}"${YEAR_PAGE && !PREVIEW ? ' data-year="1"' : ''}${REQUESTS.length ? ` data-requests="${REQUESTS.join(',')}"` : ''}${FIRST_FOLLOW ? ' data-first-follow="1"' : ''}${EVENTS_FOLLOW ? ` data-events-follow="1"${SIGNUP_DATES ? ' data-dates-page="1"' : ''}` : ''}${KIDS && depth === 1 ? ` data-kids="${link('assets/kids-corner.js', depth)}${KIDS_V}" data-kids-data="${link('assets/kids-corner.json', depth)}${kidsDataV()}"` : ''}`;
 // ---------- directors: which listings can be claimed, and how ----------
 // Someone who runs a program claims its listing by signing in with an email address at the listing's own website
 // address. That is proof enough for a program with its own site ("match"). Where the address is shared by many
@@ -4312,6 +4337,10 @@ const listingFrameHead = depth => `
 // "Get premium" in the frame's bar, and what premium includes as an item (step M6): "premiumCta" on /edit/switches/, only
 // with the frame on. A mark on the page's own box too (data-pm-cta), which groups.js goes by.
 const PREMIUM_CTA = LISTING_FRAME && cfg.groups.premiumCta === true;
+// Following events, adding them, and the account's two tabs (step B3): "eventsFollow" on /edit/switches/, only with
+// events on and the date emails set up.
+const EVENTS_FOLLOW = EVENTS && !!ALERTS && cfg.groups.eventsFollow === true;
+const PRIVACY_EVENTS = '2026-12-23';   // the day the privacy page's lines about it were written: they, and this date, show only while it is on ("privacyUpdated" in site.config.json is the page's date without them)
 const EVENT_RULES = (() => {
   const d = { free: 1, max: 10, graceDays: 14, remindDays: 3, nearMiles: 1, daysAhead: 120, bulletinMin: 10 }, r = (cfg.groups && cfg.groups.eventsRules) || {};
   for (const [k, v] of Object.entries(r)) if (k !== 'about' && (!(k in d) || !Number.isInteger(v) || v < 1)) { console.error(`\nsite.config.json: groups.eventsRules.${k} must be one of ${Object.keys(d).join(', ')}, as a whole number of 1 or more\n`); process.exit(1); }
@@ -4410,7 +4439,7 @@ const eventsSection = (keys, depth) => { const list = eventsOf(...keys); return 
     <div class="schools ev-rows">
 ${list.map(e => eventRow(e, depth, { host: false })).join('\n')}
     </div>
-    <p><a href="${link(bulletinPath, depth)}">${T(`Events from every program`)}</a></p>
+    <p><a href="${link(bulletinPath, depth)}">${T(`Events from every program`)}</a></p>${evPhone('l=' + keys.join(','), depth)}
   </section>`; };
 const eventLine = (p, depth) => { const e = upcomingEvents.find(x => x.host === 'p:' + p.id); return !e ? '' : `<p class="ev-line" ${evData(e, depth)}><b>${T(`Event`)}</b> <a href="${link(eventPath(e), depth)}">${esc(e.title)}</a>, <span data-ev-when>${esc(`${dayDate(e.date)}, ${evTime(e)}`)}</span> ${evGone(e)}</p>`; };
 // On a neighborhood's page: the next events within nearMiles of its middle, and the bulletin with the closest to it first.
@@ -4424,6 +4453,129 @@ ${near.slice(0, 3).map(e => eventRow(e, depth)).join('\n')}
   </div>
   <p><a class="btn" href="${link(bulletinPath, depth)}?near=${esc(mid[0])}">${T(`Every event, with how far it is from {name}`, { name: h.name })}</a></p>
 </section>
+`;
+}
+
+// ----- following events, adding them, and a phone's own calendar (step B3; docs/events.md) -----
+// A follow is "e:p:<program>" or "e:c:<camp>" (that listing's events), or "e:<type>@<neighborhood>" (a kind of event, or
+// "all", near one of NEAR_HOODS). What an event is matched on: its host, its topics, and every neighborhood whose middle
+// is within "nearMiles" of its place. One at the listing, or with no place on the map, also takes the listing's own
+// neighborhoods; an online one takes none, so only the program's followers hear about it.
+const hoodRow = name => NEAR_HOODS.find(x => x[1] === name) || NEAR_HOODS.find(x => x[4] && ` ${x[4]} `.includes(` ${String(name).toLowerCase()} `));
+const eventHoods = e => {
+  if (e.place.online) return [];
+  const h = eventHost(e.host), out = new Set(!e.place.ll ? [] : NEAR_HOODS.filter(x => milesApart([x[2], x[3]], e.place.ll) <= EVENT_RULES.nearMiles).map(x => x[0]));
+  if (!e.place.ll || (e.place.address && h.at.some(a => addressKey(a[0]) === addressKey(e.place.address)))) for (const n of h.hoods) { const r = hoodRow(n); if (r) out.add(r[0]); }
+  return [...out].sort();
+};
+// The email about events (part of the morning's one date email, sent through Klaviyo) and the notifications: its words,
+// edited at /edit/emails/. The feed carries them as they are now. {day}, {where} and {price} are filled in as each goes
+// out, because a program can move an event after the site was last built.
+const EVENT_EMAIL = 'Events you follow (in the date emails sent through Klaviyo, and the notifications)';
+const EVENT_WORDS = {
+  sayNew: 'New: {title}, {day}', saySoon: 'Coming up: {title}, {day}', text: '{kind} from {program}. {where}. {ages}. {price}.', button: 'See the event',
+  maybe: 'Its details may have changed, so check with the program before you go.',
+  headNew: 'Just posted', headSoon: 'Coming up', headBoth: 'Events for you',
+  introNew: 'New from the programs and neighborhoods whose events you follow. The program runs the event, so check with it before you go.',
+  introSoon: 'A reminder, {days} days ahead. The program runs the event, so check with it before you go.',
+  introBoth: 'From the programs and neighborhoods whose events you follow. The program runs the event, so check with it before you go.',
+  introWelcome: 'Here are the events already coming up. After this you’ll hear from us the morning after a new one is posted, and again {days} days before it.',
+  whyProgram: 'you follow events from {program}', whyNear: 'you follow {kind} near {hood}', whyAll: 'you follow every event near {hood}',
+  stopProgram: 'events from {program}', stopNear: '{kind} events near {hood}', stopAll: 'every event near {hood}',
+  weekWhen: 'More events', weekWhat: 'Every event coming up is at {address}',
+};
+if (EVENTS_FOLLOW) for (const t of Object.values(EVENT_WORDS)) emailCopy(EVENT_EMAIL, t);   // listed for editing even before any event is up
+const nearMilesWords = () => EVENT_RULES.nearMiles === 1 ? 'a mile' : `${EVENT_RULES.nearMiles} miles`;
+const topicWord = t => t.id === 'stem' ? t.label : t.label.toLowerCase();
+const eventsMail = () => ({
+  remindDays: EVENT_RULES.remindDays, topics: Object.fromEntries(TYPES.map(t => [t.id, topicWord(t)])), hoods: Object.fromEntries(NEAR_HOODS.map(h => [h[0], h[1]])),
+  words: Object.fromEntries(Object.entries(EVENT_WORDS).filter(([k]) => !/^(say|text|button|week)/.test(k)).map(([k, t]) => [k, emailCopy(EVENT_EMAIL, t, { days: EVENT_RULES.remindDays })])),
+});
+// Two entries an event: the news, the morning after it went live, and a reminder "remindDays" before it, left out when
+// that isn't after the news. The reminder's id has its date, so an event that moves is reminded about again. "events" is
+// what a follow is matched on; its "say" and "text" are filled in here and again by whoever sends them (withChanges() in
+// scripts/send-alerts.mjs, push_events() in groups-api.php) when the program has changed something since.
+const eventAlerts = e => {
+  const h = eventHost(e.host), told = dayAfter((firstSeen && firstSeen[`e:${e.id}`]) || e.posted), soon = isoAdd(e.date, -EVENT_RULES.remindDays);
+  const clean = x => String(x).replace(/[{}]/g, ''), v = { title: clean(e.title), program: clean(h.name), kind: EVENT_KIND[e.kind], ages: clean(e.ages).replace(/\.$/, '') };
+  const fill = t => t.replace(/\{day\}/g, () => dayDate(e.date).replace(',', '')).replace(/\{where\}/g, () => evWhere(e)).replace(/\{price\}/g, () => evPrice(e));
+  const one = (kind, id, sendOn, words) => { const say = emailCopy(EVENT_EMAIL, words, v), text = emailCopy(EVENT_EMAIL, EVENT_WORDS.text, v); return {
+    id, kind, date: e.date, sendOn, schools: [], programs: [], events: { id: e.id, host: e.host, by: h.name, topics: e.topics, hoods: eventHoods(e), told, say, text },
+    when: evWhen(e), title: e.title, say: fill(say), text: fill(text), url: mailUrl(eventPath(e)), button: emailCopy(EVENT_EMAIL, EVENT_WORDS.button),
+  }; };
+  return [one('event', `ev-${e.id}`, told, EVENT_WORDS.sayNew), ...(soon > told ? [one('event-soon', `ev-${e.id}-soon-${e.date}`, soon, EVENT_WORDS.saySoon)] : [])];
+};
+// The follows an "Events" tick stands for: the listing's own, and its summer camp's when that is a listing too, while
+// either has an event coming up.
+const evFollowKeys = (...keys) => EVENTS_FOLLOW && upcomingEvents.some(e => keys.includes(e.host)) ? keys.map(k => 'e:' + k).join(' ') : '';
+const evAutoTick = (hidden = true) => `<label class="follow-check follow-auto"${hidden ? ' hidden' : ''} data-follow-auto-row><input type="checkbox" data-follow-auto><span>${T(`Put them on my calendar automatically: each one coming up goes on My kids’ calendar, and you can take any of them off.`)}</span></label>`;
+// "Subscribe on my phone": the address of bulletin/feed.php, which any calendar app can subscribe to. No account, and
+// nothing about anyone is in the address.
+const feedAddress = q => `${cfg.siteUrl.replace(/^https?:\/\//, '')}/${bulletinPath}feed.php${q ? '?' + q : ''}`;
+const evPhone = (q, depth) => !EVENTS_FOLLOW || PREVIEW ? '' : `
+    <details class="ev-phone" data-ev-phone="${esc(feedAddress(''))}">
+      <summary>${T(`Subscribe on my phone`)}</summary>
+      <p>${T(`New events show up in your phone’s own calendar by themselves, and one that moves or is cancelled changes there too. No account needed.`)}</p>
+      <p class="actions"><a class="btn primary" data-ev-webcal href="webcal://${esc(feedAddress(q))}">${T(`iPhone, iPad or Mac`)}</a><a class="btn" data-ev-gcal href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent('webcal://' + feedAddress(q))}" target="_blank" rel="noopener">${T(`Google Calendar`)}</a></p>
+      <p><label>${T(`Any other calendar app: subscribe to this address`)}<input type="text" readonly data-ev-address value="https://${esc(feedAddress(q))}"></label></p>
+      <p class="hint">${T(`A calendar app checks for changes on its own schedule, and Google’s can take 12 hours or more, so look at the event’s page here before you go.`)}</p>
+    </details>`;
+// "Get events like these" on the bulletin: a kind of event, or every kind, near a neighborhood.
+const likeTheseBox = depth => !EVENTS_FOLLOW ? '' : `<section class="section" id="like-these" data-jump-to="Get events like these">
+  <div class="follow wide" data-ev-like ${groupsAttrs(depth)} data-accounts="${link('assets/groups.js', depth)}${GROUPS_V}"${PREVIEW ? ' data-preview="1"' : ''} data-clarity-mask="true">
+    <div class="follow-top">
+      <span class="follow-ic" aria-hidden="true">${BELL}</span>
+      <div class="follow-say"><h2>${T(`Get events like these`)}</h2><p>${T(`Pick a kind and a neighborhood. You get an email the morning after one is posted within {miles} of it, and another {n} days before.`, { miles: nearMilesWords(), n: EVENT_RULES.remindDays })}</p></div>
+    </div>
+    <div class="ev-like-pick">
+      <div class="field"><label for="ev-like-type">${T(`Kind`)}</label><select id="ev-like-type" data-ev-like-type><option value="all">${T(`Every kind`)}</option>${TYPES.map(t => `<option value="${t.id}">${esc(t.label)}</option>`).join('')}</select></div>
+      <div class="field"><label for="ev-like-hood">${T(`Near`)}</label><select id="ev-like-hood" data-ev-like-hood><option value="">${T(`Pick a neighborhood`)}</option>${NEAR_HOODS.map(h => `<option value="${esc(h[0])}" data-ll="${h[2]},${h[3]}">${esc(h[1])}</option>`).join('')}</select></div>
+    </div>
+    ${evAutoTick(false)}
+    <div class="follow-acts needs-js-block"><button class="btn primary" type="button" data-ev-like-btn>${T(`Email me these`)}</button></div>
+    <div class="follow-signin" data-follow-signin hidden></div>
+    <p class="follow-status" data-follow-status aria-live="polite"></p>
+    <p class="hint">${T(`It uses a free account, where you can stop it any time. Want one program’s events only? Tick “Events” on its listing.`)} <a href="${link('privacy/', depth)}#email">${T(`How we handle your email.`)}</a></p>
+    <noscript><p class="hint">${T(`Following needs JavaScript.`)}</p></noscript>${evPhone('', depth)}
+  </div>
+</section>`;
+// The calendar address itself: a short PHP page that puts the events' own calendar files (cal/event-<id>.ics, the same
+// ones "Save it to my phone" gives) into one calendar, for a listing, for a kind near a neighborhood, or for everything.
+// It keeps no record and reads nothing but the files the build wrote.
+function eventsFeedPhp() {
+  const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const index = Object.fromEntries(shownEvents.map(e => [e.id, { h: e.host, o: e.topics, g: eventHoods(e) }]));
+  const hosts = Object.fromEntries([...new Set(shownEvents.map(e => e.host))].map(k => [k, eventHost(k).name]));
+  return String.raw`<?php
+// The events as a calendar an app can subscribe to (step B3; docs/events.md, "Subscribe on my phone"). Generated by
+// build.mjs. ?l=p:<program> or c:<camp> (or both, with a comma), ?t=<type or all>&near=<neighborhood>, or neither for
+// every event. The address says nothing about who asked, and nothing is kept.
+declare(strict_types=1);
+$EVENTS = json_decode('${php(index)}', true);
+$HOSTS = json_decode('${php(hosts)}', true);
+$HOODS = json_decode('${php(Object.fromEntries(NEAR_HOODS.map(h => [h[0], h[1]])))}', true);
+$TYPES = json_decode('${php(Object.fromEntries(TYPES.map(t => [t.id, t.label])))}', true);
+$SITE = '${php(cfg.siteName).slice(1, -1)}';
+header('X-Robots-Tag: noindex');
+$bad = function (): void { http_response_code(400); header('Content-Type: text/plain; charset=utf-8'); echo "That isn't one of this site's calendar addresses.\n"; exit; };
+$one = function (string $k) use ($bad): string { if (!isset($_GET[$k])) return ''; if (!is_string($_GET[$k])) $bad(); return $_GET[$k]; };
+$l = $one('l'); $near = $one('near'); $t = $one('t');
+if (($l !== '' && !preg_match('~^[pc]:[a-z0-9-]{1,80}(,[pc]:[a-z0-9-]{1,80})?$~D', $l)) || ($near !== '' && !isset($HOODS[$near])) || ($t !== '' && $t !== 'all' && !isset($TYPES[$t])) || ($l !== '' && ($near !== '' || $t !== ''))) $bad();
+$keys = $l === '' ? array() : explode(',', $l);
+$out = array();
+foreach ($EVENTS as $id => $e) {
+  if ($keys ? !in_array($e['h'], $keys, true) : (($near !== '' && !in_array($near, $e['g'], true)) || ($t !== '' && $t !== 'all' && !in_array($t, $e['o'], true)))) continue;
+  $file = dirname(__DIR__) . '/cal/event-' . $id . '.ics';
+  $ics = is_file($file) ? (string) file_get_contents($file) : '';
+  if (preg_match('~BEGIN:VEVENT\r\n.*?END:VEVENT\r\n~s', $ics, $m)) $out[] = $m[0];   // word for word, so a copy saved from the event's page and this one are the same entry
+}
+$named = array(); foreach ($keys as $k) if (isset($HOSTS[$k])) $named[$HOSTS[$k]] = 1;
+$name = $keys ? ($named ? 'Events from ' . implode(' and ', array_keys($named)) : $SITE . ' events') : ($near === '' && ($t === '' || $t === 'all') ? $SITE . ' events' : ($t === '' || $t === 'all' ? 'Events' : $TYPES[$t] . ' events') . ($near === '' ? '' : ' near ' . $HOODS[$near]));
+$text = str_replace(array('\\', ';', ',', "\n"), array('\\\\', '\\;', '\\,', ' '), $name);
+header('Content-Type: text/calendar; charset=utf-8');
+header('Content-Disposition: inline; filename="events.ics"');
+header('Cache-Control: public, max-age=3600');
+echo "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//" . $SITE . "//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:" . $text . "\r\nX-WR-TIMEZONE:America/New_York\r\nREFRESH-INTERVAL;VALUE=DURATION:PT12H\r\nX-PUBLISHED-TTL:PT12H\r\n" . implode('', $out) . "END:VCALENDAR\r\n";
 `;
 }
 
@@ -4454,8 +4606,11 @@ function eventPage(e) {
   ${snapshot}
   <section class="section">
     ${e.note ? `<p class="ev-note">${esc(e.note)}</p>` : ''}
-    <div class="actions">${off ? '' : `<span class="ev-cal" data-ev-live>${PREVIEW ? '' : `<a class="btn primary" href="${link(eventIcsPath(e), D)}" data-event-file="file">${T(`Add to my calendar`)}</a>`}<a class="btn" href="${esc(eventGcal(e))}" target="_blank" rel="noopener" data-event-file="google">${T(`Google Calendar`)}</a></span>`}<a class="btn" href="${h.to(D)}">${T(`See {program}’s listing`, { program: h.name })}</a><a class="btn" href="${esc(out)}" target="_blank" rel="noopener" data-event-signup>${e.signup === 'required' && !off ? T(`Sign up on the program’s page`) : T(`The program’s own page`)}</a></div>
-    <p class="hint">${T(`Posted by the program on {day}. The program runs this event, not this site, so check with it before you go.`, { day: longDate(e.posted) })}</p>
+    <div class="actions">${off ? '' : `${EVENTS_FOLLOW && !PREVIEW ? `<button type="button" class="btn primary when-in" data-ev-add="${esc(e.id)}" aria-pressed="false">${T(`Add to my calendar`)}</button>` : ''}<span class="ev-cal" data-ev-live>${PREVIEW ? '' : EVENTS_FOLLOW ? `<a class="btn primary when-out" href="${link(eventIcsPath(e), D)}" data-event-file="file">${T(`Add to my calendar`)}</a><a class="btn when-in" href="${link(eventIcsPath(e), D)}" data-event-file="file">${T(`Save it to my phone`)}</a>` : `<a class="btn primary" href="${link(eventIcsPath(e), D)}" data-event-file="file">${T(`Add to my calendar`)}</a>`}<a class="btn" href="${esc(eventGcal(e))}" target="_blank" rel="noopener" data-event-file="google">${T(`Google Calendar`)}</a></span>`}<a class="btn" href="${h.to(D)}">${T(`See {program}’s listing`, { program: h.name })}</a><a class="btn" href="${esc(out)}" target="_blank" rel="noopener" data-event-signup${EVENTS_FOLLOW ? ' data-track="event"' : ''}>${e.signup === 'required' && !off ? T(`Sign up on the program’s page`) : T(`The program’s own page`)}</a></div>
+${EVENTS_FOLLOW && !PREVIEW && !off ? `    <p class="follow-status when-in" data-ev-said aria-live="polite" data-calendar="${link(yearPath, D)}"></p>
+    <p class="hint when-out" data-ev-live>${T(`With a free account it goes on My kids’ calendar, and we tell you if it moves or is cancelled.`)} <button type="button" class="clear needs-js" data-ev-login>${T(`Log in and add it`)}</button></p>
+    <div class="follow-signin" data-ev-signin ${groupsAttrs(D)} data-accounts="${link('assets/groups.js', D)}${GROUPS_V}" data-clarity-mask="true" hidden></div>
+` : ''}    <p class="hint">${T(`Posted by the program on {day}. The program runs this event, not this site, so check with it before you go.`, { day: longDate(e.posted) })}</p>
     ${e.place.ll && !PREVIEW ? `<div class="ev-map" data-ev-map="${e.place.ll.join(',')}" data-name="${esc(e.place.name || e.title)}" data-leaflet="${link('assets/leaflet/', D)}"><button type="button" class="btn needs-js" aria-expanded="false">${T(`Show the map`)}</button><div class="mapbox" role="region" aria-label="Map of where it is" hidden></div><p class="hint" hidden>${T(`The map’s pictures come from OpenStreetMap.`)} <a href="${link('privacy/', D)}#map">${T(`What that means for your privacy.`)}</a></p></div>` : ''}
   </section>
   ${others.length ? `<section class="section" id="more">
@@ -4496,7 +4651,7 @@ function bulletinPage() {
     <p class="lede">${T(`Open houses, trial classes, shows, parents’ nights out and family events in Philadelphia, posted by the programs that run them.`)}</p>`;
   const who = `<section class="section"><p class="flag ev-who">${T(`Programs post their own events here. Any program or camp that has claimed its listing can post one at a time, and a premium listing, which is paid, can have up to {max}. It isn’t every event in the city, and being here isn’t an endorsement.`, { max: EVENT_RULES.max })} <a href="${link('managers/', D)}">${T(`Run a program? Post yours.`)}</a></p></section>
 `;
-  const body = !list.length ? `${who}<section class="section"><p class="ask">${T(`Nothing is coming up yet. Events show up here as soon as a program posts one.`)}</p></section>`
+  const body = !list.length ? `${who}<section class="section"><p class="ask">${T(`Nothing is coming up yet. Events show up here as soon as a program posts one.`)}</p></section>${likeTheseBox(D)}`
     : `${who}<section class="section ev-cal-box needs-js-block" id="ev-month" data-ev-month></section>
 ${filterBar({ list: shaped, depth: D, show: { type: true, grade: false, age: true, hood: false, cost: true, day: false }, near: true, focus: 'near', focusNoun: 'events', rows, searchLabel: `Looking for a particular event?`, placeholder: 'A name or a program, or try music, show…' }).replace('data-filters', 'data-filters data-noschool data-keep-order data-noun="event" data-nouns="events"')}
 <p class="ask" id="no-match" data-nomatch data-edit-reveal="Shown when the filters find nothing:" hidden>${bulb(D, 'ask-bulb')}<span>${T(`No event coming up matches that. Try fewer filters, or look again in a few days.`)}</span></p>
@@ -4505,7 +4660,8 @@ ${days.map(d => `<section class="section ev-day" id="day-${d}" data-group data-e
   <div class="schools ev-rows">
 ${list.filter(e => e.date === d).map(e => eventRow(e, D, { filters: true })).join('\n')}
   </div>
-</section>`).join('\n')}`;
+</section>`).join('\n')}
+${likeTheseBox(D)}`;
   return layout({
     title: 'Kids’ events in Philadelphia from local programs',
     description: `Open houses, trial classes, shows, parents’ nights out and family events from Philadelphia’s after-school programs, classes and camps, by date, with how far each one is from you.`,
@@ -4515,8 +4671,10 @@ ${list.filter(e => e.date === d).map(e => eventRow(e, D, { filters: true })).joi
 }
 // What the API knows of the events on the pages (by id: its host, address, title, day, the facts' sum, and what a later
 // step matches a follow on), and of each listing that can post one: its own street addresses and its types.
-const builtEvents = () => Object.fromEntries(shownEvents.map(e => [e.id, { h: e.host, s: e.slug, t: e.title, k: e.kind, o: e.topics, d: e.date, b: e.start, e: e.end, f: evFactsSum(e), r: e.rev, ...(e.status === 'live' ? {} : { x: e.status }), ...(e.place.ll ? { ll: e.place.ll } : {}) }]));
-const EVENTS_CONF = () => !EVENTS ? { eventsOn: false } : { eventsOn: true, eventsRules: EVENT_RULES, events: builtEvents(), eventTypes: TYPES.map(t => [t.id, t.label]), eventsImport: EVENTS_IMPORT, eventsSheet: EVENTS_SHEET };
+// With following on (step B3), also what a follow is matched on ("g", the neighborhoods it is near), and the words and
+// the moments the account and My kids' calendar show.
+const builtEvents = () => Object.fromEntries(shownEvents.map(e => [e.id, { h: e.host, s: e.slug, t: e.title, k: e.kind, o: e.topics, d: e.date, b: e.start, e: e.end, f: evFactsSum(e), r: e.rev, ...(e.status === 'live' ? {} : { x: e.status }), ...(e.place.ll ? { ll: e.place.ll } : {}), ...(EVENTS_FOLLOW ? { g: eventHoods(e), w: evWhere(e), c: evPrice(e) } : {}) }]));
+const EVENTS_CONF = () => !EVENTS ? { eventsOn: false } : { eventsOn: true, eventsRules: EVENT_RULES, events: builtEvents(), eventTypes: TYPES.map(t => [t.id, t.label]), eventsImport: EVENTS_IMPORT, eventsSheet: EVENTS_SHEET, ...(EVENTS_FOLLOW ? { eventsFollow: true, eventHoods: Object.fromEntries(NEAR_HOODS.map(h => [h[0], h[1]])) } : {}) };
 
 // What a program told us itself ("told" on the listing) is its word, not its site's, and it goes stale: after TOLD_DAYS
 // the morning job asks the listing's managers, once, whether it still holds. A later told entry covering the same
@@ -7211,7 +7369,7 @@ ${page}`;
 // The site's own emails, each rendered once with sample values so their sentences can be edited like a page's.
 // Sentences come from __T("…") in src/server/groups-api.php (see phpCopy); {words} show the sample here and are
 // filled in for real when an email is sent.
-const EMAIL_SAMPLE = { made: 'Dec 22', m: '2', families: '3 families', site: cfg.siteName, subject: 'About what you sent to ' + cfg.siteName + ': Maple Street Arts Club', outcome: 'Not added (not-a-program)', code: '123 456', minutes: '20', name: 'Sam Rivera', from: 'Sam Rivera (sam@example.com)', first: 'Sam', email: 'you@example.com', contact: cfg.contactEmail || 'contact@example.com', times: '120 times', before: '96', address: 'you@example.com', newAddress: 'new@example.com', group: 'Tuesday crew', listing: 'Maple Street Arts Club', program: 'Maple Street Arts Club', count: '3', n: '3', question: 'Is the Thursday clinic still 3:30 to 5:30?', days: '7', numbers: 'Opened 120 times, 14 clicks to your sign-up page, on 9 plans.', todo: 'Mark whether there’s space.', more: '1', school: 'Nebinger', programs: '3 programs are', what: 'Maple Street Arts Club', pr: '41', title: 'Weekly queue, 30 Nov', undo: '44', list: '2 run pull requests, 1 claim', mode: 'shadow', parents: '4', managers: '1', week: '19', run: 'Five schools a day', when: 'Mon Nov 30, 6:12 am', day: 'Monday, November 30', why: 'github 502', prs: '9', files: '12', tokens: '1,840,000', emails: '212',
+const EMAIL_SAMPLE = { event: 'Holiday Singalong', eventday: 'Sat, Dec 12', newtime: 'Saturday, December 19, 2026, 4 to 5 pm', newplace: 'The Maple Street Library', oldtime: 'Saturday, December 12, 2026, 4 to 5 pm', oldplace: 'The Maple Street Gym', made: 'Dec 22', m: '2', families: '3 families', site: cfg.siteName, subject: 'About what you sent to ' + cfg.siteName + ': Maple Street Arts Club', outcome: 'Not added (not-a-program)', code: '123 456', minutes: '20', name: 'Sam Rivera', from: 'Sam Rivera (sam@example.com)', first: 'Sam', email: 'you@example.com', contact: cfg.contactEmail || 'contact@example.com', times: '120 times', before: '96', address: 'you@example.com', newAddress: 'new@example.com', group: 'Tuesday crew', listing: 'Maple Street Arts Club', program: 'Maple Street Arts Club', count: '3', n: '3', question: 'Is the Thursday clinic still 3:30 to 5:30?', days: '7', numbers: 'Opened 120 times, 14 clicks to your sign-up page, on 9 plans.', todo: 'Mark whether there’s space.', more: '1', school: 'Nebinger', programs: '3 programs are', what: 'Maple Street Arts Club', pr: '41', title: 'Weekly queue, 30 Nov', undo: '44', list: '2 run pull requests, 1 claim', mode: 'shadow', parents: '4', managers: '1', week: '19', run: 'Five schools a day', when: 'Mon Nov 30, 6:12 am', day: 'Monday, November 30', why: 'github 502', prs: '9', files: '12', tokens: '1,840,000', emails: '212',
   // the mailbox's replies and the outreach sender's emails (scaling plan, Phase 5)
   // People (step A1): an owner adding someone to the team
   by: 'Dana', preset: 'Marketing', pages: 'Admin home, Site numbers, Switches, Claims, Updates to approve, Families asking, Edit the site’s wording', home: (cfg.siteUrl || '') + '/edit/home/', people: (cfg.siteUrl || '') + '/edit/people/',
@@ -7315,7 +7473,7 @@ function editSentPhp() {
 $OUTREACH_ON = ${OUTREACH === 'on' ? 'true' : 'false'};
 $PICK = json_decode('${php(pick)}', true);`;
   return editAutopilotPage('src/server/edit-sent.php', { title: 'Emails out', description: 'What the site sent, by which sender, and what tomorrow morning’s email will say.', pathName: 'edit/sent/', extra, need: ['/*DUE*/'] })
-    .replace('/*DUE*/', () => apiFunctionsPhp(['push_feed', 'push_due', 'push_note', 'push_ahead']));
+    .replace('/*DUE*/', () => apiFunctionsPhp(['push_feed', 'event_fits', 'push_due', 'push_note', 'push_ahead']));
 }
 
 function editPage() {
@@ -8402,7 +8560,13 @@ function calendarPage() {
     <div data-year-pane="own" hidden>
       <p class="step-say">${T(`Your calendar fills in from your planners, and from any dates you add here yourself.`)}</p>
       <ul class="year-src" id="year-src"></ul>
-    <div class="year-own" id="year-own">
+${EVENTS_FOLLOW ? `    <div class="year-own year-evf" id="year-evf">
+    <h3>${T(`Events you follow`)}</h3>
+    <p>${T(`Tick one and each event it brings goes on this calendar by itself. You can take any of them off, and one you take off stays off.`)}</p>
+    <ul class="g-list"></ul>
+    <p class="hint" id="year-evf-none">${T(`You don’t follow any events yet. Tick “Events” on a program’s listing, or pick a kind and a neighborhood`)} <a href="${link(bulletinPath, D)}#like-these">${T(`on the events page`)}</a>.</p>
+    </div>
+` : ''}    <div class="year-own" id="year-own">
     <h3>${T(`Add your own dates`)}</h3>
     <p>${T(`Picture day, pretzel day, a form that’s due, a half day: anything you need to remember, for one child or for everyone. They show up on the calendar, in the pictures and in the file for your phone. Something that happens every week needs only the day of the week.`)}</p>
     <form class="own-form" id="own-form">
@@ -8471,7 +8635,8 @@ function calendarPage() {
             <label><input type="checkbox" id="year-o-signup" checked> ${T(`Sign-up dates`)}</label>
             <label><input type="checkbox" id="year-o-week"> ${T(`The after-school week, repeating every school week`)}</label>
             <label><input type="checkbox" id="year-o-own" checked> ${T(`Dates you added yourself`)}</label>
-          </fieldset>
+${EVENTS_FOLLOW ? `            <label><input type="checkbox" id="year-o-ev" checked> ${T(`Events you put on it`)}</label>
+` : ''}          </fieldset>
           <div class="actions"><button type="button" class="btn primary" id="year-dl">Download the calendar file</button><button type="button" class="btn" id="year-print">Print this page</button></div>
           <p class="hint" id="year-status" aria-live="polite"></p>
         </div>
@@ -8737,7 +8902,7 @@ function campPage(c) {
   ${pageNav(jumpNav())}
   ${snapshot}
   <section class="section follow-first" id="follow">
-    ${ALERTS && GROUPS ? followBox(D, { key: 'c:' + c.id, name: c.name, place: 'camp', fav: true, cls: 'wide', title: T(`Follow it, or save it for later`), lede: c.season && c.season < year ? T(`One email when {camp} posts its {year} dates and prices, and one before sign-ups open if it names a day.`, { camp: c.name, year }) : T(`One email before sign-ups open at {camp}, if it names a day, and one when its dates or prices change.`, { camp: c.name }), hint: T(`An email the morning after it posts a date, and nothing else.`) }) : ''}
+    ${ALERTS && GROUPS ? followBox(D, { key: 'c:' + c.id, name: c.name, place: 'camp', fav: true, cls: 'wide', events: evFollowKeys('c:' + c.id), title: T(`Follow it, or save it for later`), lede: c.season && c.season < year ? T(`One email when {camp} posts its {year} dates and prices, and one before sign-ups open if it names a day.`, { camp: c.name, year }) : T(`One email before sign-ups open at {camp}, if it names a day, and one when its dates or prices change.`, { camp: c.name }), hint: T(`An email the morning after it posts a date, and nothing else.`) }) : ''}
   </section>
   ${eventsSection(['c:' + c.id], D)}
   ${kindSection('summer', summerBlock(c, D))}
@@ -9182,6 +9347,7 @@ if (daysOff) for (const d of offDays) write(dayPath(d) + 'index.html', dayOffPag
 if (summerCamps.length) write(campsPath + 'index.html', summerCampsPage());
 if (summerCamps.length) write(freeCampsPath + 'index.html', freeCampsPage());
 if (SIGNUP_DATES) write(datesPath + 'index.html', datesPage());
+if (EVENTS_FOLLOW && !PREVIEW) write(bulletinPath + 'feed.php', eventsFeedPhp());
 if (EVENTS) { write(bulletinPath + 'index.html', bulletinPage()); for (const e of shownEvents) write(eventPath(e) + 'index.html', eventPage(e)); }
 if (CLOSURES.families && !PREVIEW) { write(closuresPath + 'index.html', closuresPage()); write(closuresPath + 'answer/index.html', closuresAnswerPage()); }
 for (const c of summerCamps) write(campPath(c) + 'index.html', c.program ? campMovedPage(c) : campPage(c));

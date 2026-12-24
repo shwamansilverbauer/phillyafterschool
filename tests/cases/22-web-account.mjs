@@ -103,6 +103,7 @@ test('co-parents under Sharing: invite, the invitation asking whose plans to sha
   await td.page.waitForSelector('.g-coparent button:has-text("Stop sharing everything")');
   text = flat(await td.page.locator('.g-coparent').innerText());
   includes(text, 'Pat Lee', 'linked with Pat');
+  await td.page.waitForFunction(() => { const b = document.querySelector('#plans .g-list > li > b'); return b && !/^Rae/.test(b.textContent); }, null, { timeout: 8000 }).catch(() => {});   // the weeks come with the profile, read again after the answer: a moment later
   const weeks = (await td.page.locator('#plans .g-list > li > b').allInnerTexts()).map(flat);
   deepEq(weeks, ['Sam’s week'], 'Dana now sees Pat’s week, and hers is set aside');
   // Pat's page, reloaded, agrees.

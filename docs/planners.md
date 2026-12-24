@@ -18,8 +18,11 @@ analytics or recordings.
   then month by month: every day school is closed with each child's plan (or a link to plan it), camp weeks, the
   last day of school, and every upcoming sign-up date (`register.dates`, and a camp's `dates`) of a program or camp a
   child is down for. A camp still on last summer's weeks is marked as a guide.
+  With `"eventsFollow"` on (step B3), also the events from listings this family added, from the profile (`events`), in the
+  month and the list, each marked Cancelled or Changed when its program did that, with "Take it off". The Add dates tab
+  has "Events you follow", each with its "add by itself" tick. They aren't on the pictures.
 - **The calendar file** (`school-year-2026-27.ics`) holds what is ticked: days off, camp weeks, guide weeks (off by
-  default), sign-up dates, and the after-school week as entries that repeat every school week and skip the days off
+  default), sign-up dates, the events added (at their own time, with the event's own id), and the after-school week as entries that repeat every school week and skip the days off
   (off by default). Each entry has a fixed id, so opening a newer copy updates the old entries in most calendar apps.
 - **When a date changes.** A file is a copy. At each download the page keeps, in the browser (`pas-year-file`), what
   the file held; on later visits it lists what is new, moved, changed or gone since, with "Download it again".

@@ -57,7 +57,7 @@ const MAX_CLAIMANTS = 5;    // accounts that can hold a claim on one listing
 const CLAIM_CODE_HOURS = 2;   // how long a code sent to a listing's own address works
 const SPACE_DAYS = 30;      // how long "spots open", "waitlist" or "full" stays up before the manager has to say it again
 const HIT_KINDS = array('view', 'site', 'signup', 'email', 'plan', 'ask', 'request');   // what is counted for a listing, a number a day ("ask" and "request" only by the server, when a question is sent or a family asks for pickup)
-const EVENT_HIT_KINDS = array('view', 'file', 'signup');   // what is counted for an event (step B1): its page opened, saved to a phone, its sign-up link followed
+const EVENT_HIT_KINDS = array('view', 'file', 'signup');   // what is counted for an event (step B1): its page opened, saved to a phone, its sign-up link followed. Step B3 counts two more itself, never by a request: 'add' and 'auto', a family's calendar it went on
 const PUSH_SUBS = 8;         // devices one account can get notifications on
 const PUSH_WINDOW = array('07:50', '11:50');   // Philadelphia time: when the day's notifications go out, the same hours as the emails
 const PUSH_A_RUN = 400;     // notifications sent in one go before the rest wait for the next
@@ -182,6 +182,14 @@ function db(): PDO {
     // camp), as a sorted list; empty for everything. The mail job learns it from a scrambled entry in the stops list.
     $fcols = array(); foreach ($db->query('PRAGMA table_info(follows)') as $c) $fcols[] = $c['name'];
     if (!in_array('kinds', $fcols, true)) $db->exec("ALTER TABLE follows ADD COLUMN kinds TEXT NOT NULL DEFAULT ''");
+    // Following events (step B3): "auto" is 1 when each event the follow brings goes on My kids' calendar by itself.
+    if (!in_array('auto', $fcols, true)) $db->exec('ALTER TABLE follows ADD COLUMN auto INTEGER NOT NULL DEFAULT 0');
+    // The events a family has put on My kids' calendar, kept under the home account like its other plans, so a co-parent
+    // has them too: which event, who added it (they are the one told if it changes) and whether a follow did it (how:
+    // "auto"). live 0: taken off, and an automatic follow doesn't put it back. was: its day, time and place when it was
+    // added; told: as they were last told. day: its day, so the row goes some weeks after. No child's name.
+    $db->exec("CREATE TABLE IF NOT EXISTS event_adds (home INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, event TEXT NOT NULL, user_id INTEGER REFERENCES users(id) ON DELETE SET NULL, how TEXT NOT NULL DEFAULT '', live INTEGER NOT NULL DEFAULT 1, day TEXT NOT NULL DEFAULT '', was TEXT NOT NULL DEFAULT '', told TEXT NOT NULL DEFAULT '', made INTEGER NOT NULL, PRIMARY KEY (home, event))");
+    $db->exec('CREATE INDEX IF NOT EXISTS event_adds_event ON event_adds (event, live)');
     // What has been stopped, kept apart from the accounts so it outlasts them: a scrambled entry for each follow that
     // was turned off (a hash of the account's stop code and the listing). The job that sends the emails reads the
     // list and leaves those out, whether or not the email service was ever told.
@@ -335,6 +343,7 @@ function tidy(): void {
   q('DELETE FROM grp WHERE expires < ?', array($t));
   q('DELETE FROM hits WHERE day < ?', array((new DateTime('-400 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));
   q('DELETE FROM event_hits WHERE day < ?', array((new DateTime('-400 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));
+  q('DELETE FROM event_adds WHERE day < ?', array((new DateTime('-60 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));   // events long over
   q('DELETE FROM push_sent WHERE day < ?', array((new DateTime('-45 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));
   q('DELETE FROM hits_school WHERE month < ?', array((new DateTime('-400 days', new DateTimeZone('America/New_York')))->format('Y-m')));
   q("DELETE FROM extras WHERE kind = 'offer' AND until != '' AND until < ?", array((new DateTime('-30 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));   // offers long past their last day
@@ -773,6 +782,7 @@ const MAX_FOLLOWS = 60;
 const MAX_FAVS = 120;
 // Is this something that can be followed or saved? A program or camp on the site, or (to follow) a school it covers.
 function mark_name(string $k, bool $schoolsToo): ?string {
+  if (strncmp($k, 'e:', 2) === 0) return $schoolsToo ? event_mark_name($k) : null;   // events (step B3): followed, never a favorite
   if (!preg_match('~^(p|c|s|w):[a-z0-9-]{1,80}$~', $k)) return null;
   // "w:<school>" is the Sunday email, "This week at <school>": followed like anything else, for a school with a page
   if ($k[0] === 'w') { $n = school_names(); $id = substr($k, 2); return $schoolsToo && isset($n[$id]) ? 'This week at ' . $n[$id] : null; }
@@ -825,13 +835,13 @@ function follow_on(int $uid, string $k, string $kinds = ''): bool {
 }
 function follow_off(int $uid, string $k): void {
   $had = row('SELECT kinds FROM follows WHERE user_id = ? AND k = ?', array($uid, $k));
-  q("UPDATE follows SET live = 0, synced = 0, kinds = '' WHERE user_id = ? AND k = ?", array($uid, $k));
+  q("UPDATE follows SET live = 0, synced = 0, kinds = '', auto = 0 WHERE user_id = ? AND k = ?", array($uid, $k));
   if ($had && (string) $had['kinds'] !== '') only_mark($uid, $k, (string) $had['kinds'], '');
   stop_mark($uid, $k, true);
 }
 function follow_off_all(int $uid): void {
   foreach (q('SELECT k FROM follows WHERE user_id = ?', array($uid)) as $r) stop_mark($uid, $r['k'], true);
-  q('UPDATE follows SET live = 0, synced = 0 WHERE user_id = ? AND live = 1', array($uid));
+  q('UPDATE follows SET live = 0, synced = 0, auto = 0 WHERE user_id = ? AND live = 1', array($uid));
 }
 function fav_on(int $uid, string $k): bool {
   if (mark_name($k, false) === null) return false;
@@ -843,9 +853,11 @@ function fav_on(int $uid, string $k): bool {
 // Everything a page needs to paint its Follow and Save buttons, and what the email list has yet to be told.
 function marks_out(int $uid): array {
   $follows = array(); $sync = array(); $favs = array();
-  foreach (q('SELECT k, live, synced, kinds FROM follows WHERE user_id = ? ORDER BY created, k', array($uid)) as $r) {
+  $ev = events_follow_on();
+  foreach (q('SELECT k, live, synced, kinds, auto FROM follows WHERE user_id = ? ORDER BY created, k', array($uid)) as $r) {
+    if ($r['k'][0] === 'e' && !$ev) continue;   // event follows are kept while "eventsFollow" is off, and nothing is told about them
     $n = mark_name($r['k'], true);
-    if ((int) $r['live'] === 1 && $n !== null) $follows[] = array('k' => $r['k'], 'n' => $n, 'kinds' => (string) $r['kinds'] === '' ? null : explode(',', (string) $r['kinds']));
+    if ((int) $r['live'] === 1 && $n !== null) $follows[] = array('k' => $r['k'], 'n' => $n, 'kinds' => (string) $r['kinds'] === '' ? null : explode(',', (string) $r['kinds'])) + ($r['k'][0] === 'e' ? array('auto' => (int) $r['auto'] === 1) : array());
     if ((int) $r['synced'] === 0) $sync[] = array('k' => $r['k'], 'on' => (int) $r['live'] === 1 && $n !== null);
   }
   foreach (q('SELECT k FROM favs WHERE user_id = ? ORDER BY created, k', array($uid)) as $r) { $n = mark_name($r['k'], false); if ($n !== null) $favs[] = array('k' => $r['k'], 'n' => $n); }
@@ -853,7 +865,11 @@ function marks_out(int $uid): array {
   $mutes = array(); $live = array(); foreach ($follows as $f) $live[$f['k']] = 1;
   $code = stop_code($uid); $have = array();
   foreach (q('SELECT h FROM stops') as $r) $have[$r['h']] = 1;
-  if ($have) foreach (listings() as $k => $l) if (!isset($live[$k]) && isset($have[stop_hash($code, 'mute|' . $k)])) $mutes[] = array('k' => $k, 'n' => preg_replace('~ \\(summer camp\\)$~', '', (string) $l['n']));
+  if ($have) foreach (listings() as $k => $l) {
+    $n = preg_replace('~ \\(summer camp\\)$~', '', (string) $l['n']);
+    if (!isset($live[$k]) && isset($have[stop_hash($code, 'mute|' . $k)])) $mutes[] = array('k' => $k, 'n' => $n);
+    if ($ev && !isset($live['e:' . $k]) && isset($have[stop_hash($code, 'mute|e:' . $k)])) $mutes[] = array('k' => 'e:' . $k, 'n' => 'Events from ' . $n);
+  }
   return array('follows' => $follows, 'favs' => $favs, 'sync' => $sync, 'stop' => $code, 'muted' => $mutes);
 }
 function clean_week($w): string {
@@ -1226,7 +1242,7 @@ function profile_out(array $u): array {
   $h = home_id($u); $hh = household($u);
   $weeks = array();
   foreach (q('SELECT * FROM weeks WHERE user_id = ? ORDER BY id', array($h)) as $w) $weeks[] = week_out($w) + array('shares' => week_shares((int) $w['id'], $hh));
-  return array('school' => $u['school'], 'hood' => isset($u['hood']) ? (string) $u['hood'] : '', 'grades' => grade_list(isset($u['grades']) ? (string) $u['grades'] : ''), 'ages' => grade_list(isset($u['ages']) ? (string) $u['ages'] : ''), 'kids' => kids_list(home_user($u)), 'weeks' => $weeks, 'summer' => summer_out($h), 'daysoff' => daysoff_out($h), 'favorites' => passport_favs($h)) + (request_on() ? array('requests' => requests_out($u)) : array()) + (closures_families_on() ? array('closures' => closures_mine((int) $u['id'])) : array()) + marks_out((int) $u['id']);
+  return array('school' => $u['school'], 'hood' => isset($u['hood']) ? (string) $u['hood'] : '', 'grades' => grade_list(isset($u['grades']) ? (string) $u['grades'] : ''), 'ages' => grade_list(isset($u['ages']) ? (string) $u['ages'] : ''), 'kids' => kids_list(home_user($u)), 'weeks' => $weeks, 'summer' => summer_out($h), 'daysoff' => daysoff_out($h), 'favorites' => passport_favs($h)) + (events_follow_on() ? array('events' => events_mine($u), 'eventFollows' => events_followed((int) $u['id']), 'ahead' => events_ahead($u)) : array()) + (request_on() ? array('requests' => requests_out($u)) : array()) + (closures_families_on() ? array('closures' => closures_mine((int) $u['id'])) : array()) + marks_out((int) $u['id']);
 }
 // The schools this account asked to be told about when they close (step P8).
 function closures_mine(int $uid): array { $out = array(); foreach (q('SELECT school FROM closure_optins WHERE user_id = ? ORDER BY school', array($uid)) as $r) $out[] = (string) $r['school']; return $out; }
@@ -1581,6 +1597,62 @@ function push_feed(): ?array {
   $d = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
   return is_array($d) && isset($d['alerts']) && is_array($d['alerts']) ? $d : null;
 }
+// Which of an account's follows an event answers to (step B3): its host's ("e:p:<program>", "e:c:<camp>"), or a kind near
+// a neighborhood ("e:<type>@<neighborhood>", "all" for every kind). None when its host was stopped from an email: its
+// events ("e:p:…" muted), or the whole listing, unless the account follows that listing's events itself. $ev has the
+// event's "host", "topics" and "hoods". The same rule as eventFits() in scripts/send-alerts.mjs.
+function event_fits(array $follows, array $mutedKeys, array $ev): array {
+  $host = 'e:' . (string) $ev['host']; $hits = array();
+  if (in_array($host, $mutedKeys, true) || (in_array(substr($host, 2), $mutedKeys, true) && !in_array($host, $follows, true))) return $hits;
+  foreach ($follows as $k) {
+    if (strncmp($k, 'e:', 2) !== 0) continue;
+    if ($k === $host) { $hits[] = $k; continue; }
+    $at = strpos($k, '@'); if ($at === false) continue;
+    $type = substr($k, 2, $at - 2);
+    if (($type === 'all' || in_array($type, $ev['topics'], true)) && in_array(substr($k, $at + 1), $ev['hoods'], true)) $hits[] = $k;
+  }
+  return $hits;
+}
+// The feed with what programs have changed about their events since the site was built (events_changed()): a cancelled
+// event says nothing more, one that moved carries its new day, time, place and price and its reminder moves with it,
+// and one whose details may have changed says so. The Sunday email leaves out a weekend event that was cancelled or
+// moved. The same rule as withChanges() in scripts/send-alerts.mjs.
+function push_events(array $feed, array $changed): array {
+  $out = array(); $mail = isset($feed['events']) && is_array($feed['events']) ? $feed['events'] : array();
+  foreach ($feed['alerts'] as $a) {
+    if (isset($a['events']['id'])) {
+      $e = $a['events']; $c = isset($changed[$e['id']]) ? (array) $changed[$e['id']] : array();
+      if (!empty($c['x'])) continue;
+      if (isset($c['d'], $c['when'])) {
+        if ($a['kind'] === 'event-soon' && $c['d'] !== $a['date']) {
+          $on = (new DateTime($c['d'] . ' -' . (isset($mail['remindDays']) ? (int) $mail['remindDays'] : 3) . ' days'))->format('Y-m-d');
+          if ($on <= $e['told']) continue;
+          $a['sendOn'] = $on; $a['id'] = 'ev-' . $e['id'] . '-soon-' . $c['d'];
+        }
+        $a['date'] = $c['d']; $a['when'] = $c['when'];
+        $with = array('{day}' => (new DateTime($c['d']))->format('D M j'), '{where}' => (string) $c['where'], '{price}' => (string) $c['price']);
+        $a['say'] = strtr((string) $e['say'], $with); $a['text'] = strtr((string) $e['text'], $with);
+      }
+      if (!empty($c['m']) && !empty($mail['words']['maybe'])) $a['text'] = trim($a['text'] . ' ' . $mail['words']['maybe']);
+    } elseif (isset($a['kind'], $a['lines']) && $a['kind'] === 'week' && $changed) {
+      $keep = array(); $evs = 0; $gone = false;
+      foreach ($a['lines'] as $l) {
+        $c = isset($l['ev'], $changed[$l['ev']]) ? (array) $changed[$l['ev']] : array();
+        if (!empty($c['x']) || (isset($c['when'], $l['at']) && $c['when'] !== $l['at'])) { $gone = true; continue; }
+        if (isset($l['ev']) && $l['ev'] !== '*') $evs++;
+        $keep[] = $l;
+      }
+      if ($gone) {
+        if (!$evs) { if (!empty($a['only'])) continue; $keep = array_values(array_filter($keep, function ($l) { return !isset($l['ev']); })); }
+        $a['lines'] = $keep; $a['first'] = '';
+        $a['text'] = implode(' ', array_map(function ($l) { return $l['when'] . ': ' . $l['what'] . '.'; }, $keep));
+      }
+    }
+    $out[] = $a;
+  }
+  $feed['alerts'] = $out;
+  return $feed;
+}
 // What an account is due today, from what it follows. The same rules as the emails (scripts/send-alerts.mjs, dueFor):
 // a school brings its programs' dates and every day off, a program or camp brings its own, a listing stopped from an
 // email is left out, and a date with a reminder due the same day as its news is told once.
@@ -1602,10 +1674,10 @@ function push_due(array $follows, array $mutedKeys, array $feed, string $today):
     $as = $list($a, 'schools');
     // "*" is every school, less any in "notSchools" (schools that keep their own calendar get their own day-off entries)
     $bySchool = $schools && (in_array('all', $schools, true) ? count($as) > 0 : (in_array('*', $as, true) && count(array_diff($schools, $list($a, 'notSchools'))) > 0) || count(array_intersect($as, $schools)) > 0);
-    if ($bySchool || array_intersect($list($a, 'programs'), $programs) || array_intersect($list($a, 'camps'), $camps) || array_intersect($list($a, 'weeks'), $weeks)) { $wanted[] = $a; $got[$a['id']] = true; }
+    if ($bySchool || array_intersect($list($a, 'programs'), $programs) || array_intersect($list($a, 'camps'), $camps) || array_intersect($list($a, 'weeks'), $weeks) || (isset($a['events']['host']) && event_fits($follows, $mutedKeys, $a['events']))) { $wanted[] = $a; $got[$a['id']] = true; }
   }
-  $stage = function ($a) { $k = isset($a['kind']) ? $a['kind'] : ''; return $k === 'soon' ? 1 : ($k === 'today' ? 2 : 0); };
-  $base = function ($a) { return preg_replace('/-(eve|day)$/', '', $a['id']); };
+  $stage = function ($a) { $k = isset($a['kind']) ? $a['kind'] : ''; return $k === 'soon' || $k === 'event-soon' ? 1 : ($k === 'today' ? 2 : 0); };
+  $base = function ($a) { return preg_replace('/-(eve|day|soon-\d{4}-\d{2}-\d{2})$/', '', $a['id']); };
   $due = array();
   foreach ($wanted as $a) if ($a['sendOn'] === $today && !(isset($a['within']) && isset($got[$a['within']]))) $due[] = $a;   // a day off already names its camps
   $out = array();
@@ -1624,7 +1696,8 @@ function push_note(array $items, array $feed): array {
   // a sign-up date whose kind the feed words ("say", from the sign-up calendar): "Tomorrow: last day for the early price at Camp X"
   $say = isset($a['say']) && is_string($a['say']) ? trim($a['say']) : '';
   if ($say !== '' && in_array($k, array('register', 'soon', 'today'), true)) $t = $say;
-  $title = $k === 'soon' ? 'Tomorrow: ' . $t : ($k === 'today' ? 'Today: ' . $t : ($k === 'dayoff' ? 'No school ' . $short($a['date']) : ($k === 'week' || $k === 'added' ? $t : ($k === 'update' ? $t . ': an update' : ($k === 'camp' ? preg_replace('/: camp on a day off$/', '', $t) . ' camp, ' . $short($a['date']) : $short($a['date']) . ': ' . $t)))));
+  $event = in_array($k, array('event', 'event-soon'), true);   // an event (step B3): its own words say which day
+  $title = $event ? ($say !== '' ? $say : $t) : ($k === 'soon' ? 'Tomorrow: ' . $t : ($k === 'today' ? 'Today: ' . $t : ($k === 'dayoff' ? 'No school ' . $short($a['date']) : ($k === 'week' || $k === 'added' ? $t : ($k === 'update' ? $t . ': an update' : ($k === 'camp' ? preg_replace('/: camp on a day off$/', '', $t) . ' camp, ' . $short($a['date']) : $short($a['date']) . ': ' . $t))))));
   $body = $k === 'dayoff' ? preg_replace('/^No school: /', '', $t) . '. ' . (isset($a['text']) ? $a['text'] : '') : (isset($a['text']) ? (string) $a['text'] : '');
   $more = count($items) - 1;
   if ($more > 0) $body = rtrim($body) . ' Plus ' . $more . ' more ' . ($more === 1 ? 'date' : 'dates') . ' today.';
@@ -1660,10 +1733,10 @@ function alerts_tally(array $e, string $day): void {
 // The morning's notifications: every account with a device, whatever it is due today and hasn't been told. Safe to
 // ask for more than once: each date is told to each account one time, and nothing goes out outside the morning.
 function push_run(string $today, bool $dry): array {
-  $feed = push_feed();
+  $feed = events_feed();
   if (!$feed) return array('people' => 0, 'sent' => 0, 'note' => 'no feed');
   $stops = array(); foreach (q('SELECT h FROM stops') as $r) $stops[$r['h']] = true;
-  $keys = array(); foreach (listings() as $k => $l) $keys[] = $k;
+  $keys = array(); foreach (listings() as $k => $l) { $keys[] = $k; if (events_follow_on()) $keys[] = 'e:' . $k; }
   $people = 0; $sent = 0;
   foreach (q('SELECT DISTINCT user_id FROM push_subs ORDER BY user_id') as $r) {
     $uid = (int) $r['user_id'];
@@ -4449,6 +4522,235 @@ function events_run(): array {
   return $res;
 }
 
+// ---------- following events, adding them, and what is ahead (step B3; docs/events.md, "Following events and adding them") ----------
+// While "eventsFollow" is on (and events are). A follow of events is a row in "follows" like any other, with the key
+// "e:p:<program>" or "e:c:<camp>" (that listing's events), or "e:<type>@<neighborhood>" (a kind, or "all", near one of
+// the site's neighborhoods). The emails and the notifications come from the feed's own entries (eventAlerts() in
+// build.mjs), one morning email with everything due. What a family puts on My kids' calendar is in event_adds.
+function events_follow_on(): bool { global $CFG; if (isset($GLOBALS['PAS_EF'])) return events_on() && (bool) $GLOBALS['PAS_EF']; return events_on() && !empty($CFG['eventsFollow']); }   // the tests can turn it off for one request
+function events_today(): string { return isset($GLOBALS['PAS_EVDAY']) ? (string) $GLOBALS['PAS_EVDAY'] : today_ny(); }
+const MAX_EVENT_ADDS = 150;         // events on one family's calendar at once
+const EVENT_LIST_DAYS = 60;         // how far ahead Upcoming events looks for what a follow brings
+const EVENT_AHEAD_DAYS = 30;        // and Upcoming notifications
+const EVENT_TELL_WAIT = 600;        // a change is told once its program has left it alone this long, in seconds
+const EVENT_TELL_HOURS = array(7, 22);   // and between these hours, unless the event is by tomorrow
+const EVENT_TELL_A_RUN = 200;
+// "Events from Mister John's Music", "Music near Bella Vista", "Every event near Bella Vista"; null for anything else.
+function event_mark_name(string $k): ?string {
+  global $CFG;
+  if (!events_follow_on()) return null;
+  if (preg_match('~^e:([pc]:[a-z0-9-]{1,80})$~D', $k, $m)) { $n = mark_name($m[1], false); return $n === null ? null : 'Events from ' . $n; }
+  if (!preg_match('~^e:([a-z-]{2,20})@([a-z0-9-]{2,80})$~D', $k, $m) || !isset($CFG['eventHoods'][$m[2]])) return null;
+  $near = ' near ' . $CFG['eventHoods'][$m[2]];
+  if ($m[1] === 'all') return 'Every event' . $near;
+  foreach (isset($CFG['eventTypes']) && is_array($CFG['eventTypes']) ? $CFG['eventTypes'] : array() as $t) if ($t[0] === $m[1]) return $t[1] . $near;
+  return null;
+}
+// The events on the pages with their facts as they are now: as built, or as the program has set them since.
+function events_now(): array {
+  global $CFG; $out = array(); $row = array();
+  if (!events_follow_on()) return $out;
+  $built = isset($CFG['events']) && is_array($CFG['events']) ? $CFG['events'] : array(); $changed = events_changed();
+  foreach ($built as $id => $b) {
+    $f = array('id' => (string) $id, 'host' => (string) $b['h'], 'topics' => (array) $b['o'], 'hoods' => isset($b['g']) ? (array) $b['g'] : array(), 't' => (string) $b['t'], 's' => (string) $b['s'],
+      'd' => (string) $b['d'], 'b' => (string) $b['b'], 'e' => (string) $b['e'], 'w' => isset($b['w']) ? (string) $b['w'] : '', 'c' => isset($b['c']) ? (string) $b['c'] : '', 'x' => isset($b['x']) && $b['x'] === 'cancelled', 'm' => !empty($changed[$id]['m']));
+    if (isset($changed[$id]['when'])) {
+      $e = ev_entry(ev_open((string) val('SELECT entry FROM events WHERE id = ?', array((string) $id))) ?: array());
+      $f = array_merge($f, array('d' => $e['date'], 'b' => $e['start'], 'e' => $e['end'], 'w' => ev_where($e), 'c' => ev_price($e), 'x' => $e['status'] === 'cancelled'));
+    }
+    $out[(string) $id] = $f;
+  }
+  return $out;
+}
+// What a family is told about when it changes: the day, the time, the place, and whether it is still on.
+function event_told_facts(array $f): string { return ev_json(array('d' => $f['d'], 'b' => $f['b'], 'e' => $f['e'], 'w' => $f['w'], 'x' => (bool) $f['x'])); }
+function event_when(array $f): string { return ev_when(array('date' => $f['d'], 'start' => $f['b'], 'end' => $f['e'])); }
+// Put an event on a household's calendar: '' when it is on it, or why not ('gone', 'full', 'off': taken off before, and
+// only the family puts it back). Counted once for a household, as a number, and not for the listing's own managers.
+function event_put(array $u, string $id, string $how, ?array $now = null): string {
+  $now = $now === null ? events_now() : $now; $f = isset($now[$id]) ? $now[$id] : null;
+  if (!$f || $f['x'] || $f['d'] < events_today()) return 'gone';
+  $h = home_id($u); $had = row('SELECT live FROM event_adds WHERE home = ? AND event = ?', array($h, $id));
+  if ($had && (int) $had['live'] === 1) return '';
+  if ($had && $how === 'auto') return 'off';
+  if ((int) val('SELECT COUNT(*) FROM event_adds WHERE home = ? AND live = 1 AND day >= ?', array($h, events_today())) >= MAX_EVENT_ADDS) return 'full';
+  $facts = event_told_facts($f);
+  q('INSERT INTO event_adds (home, event, user_id, how, live, day, was, told, made) VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?) ON CONFLICT(home, event) DO UPDATE SET user_id = excluded.user_id, how = excluded.how, live = 1, day = excluded.day, was = excluded.was, told = excluded.told, made = excluded.made',
+    array($h, $id, $u['id'], $how, $f['d'], $facts, $facts, now()));
+  if (!$had && !holds($u, $f['host'])) q('INSERT INTO event_hits (event, k, day, n) VALUES (?, ?, ?, 1) ON CONFLICT(event, k, day) DO UPDATE SET n = n + 1', array($id, $how === 'auto' ? 'auto' : 'add', today_ny()));
+  bump($how === 'auto' ? 'event_auto' : 'event_add');
+  return '';
+}
+// The listings, and the listings' events, one account stopped from an email.
+function muted_keys(int $uid): array {
+  $code = stop_code($uid); $have = array(); $out = array();
+  foreach (q('SELECT h FROM stops') as $r) $have[$r['h']] = 1;
+  if ($have) foreach (listings() as $k => $l) foreach (array($k, 'e:' . $k) as $x) if (isset($have[stop_hash($code, 'mute|' . $x)])) $out[] = $x;
+  return $out;
+}
+// "Put them on my calendar automatically": each event coming up that a ticked follow brings goes on the household's
+// calendar. Run when a profile is read and each morning. One the family took off stays off.
+function events_autofill(array $u): void {
+  $ids = household($u); $by = array();
+  foreach (q("SELECT user_id, k FROM follows WHERE user_id IN (" . in_list($ids) . ") AND live = 1 AND auto = 1 AND k LIKE 'e:%'") as $r) $by[(int) $r['user_id']][] = (string) $r['k'];
+  if (!$by || !events_follow_on()) return;
+  $now = events_now();
+  foreach ($by as $uid => $keys) {
+    $who = row('SELECT id, home FROM users WHERE id = ?', array($uid)); if (!$who) continue;
+    $muted = muted_keys($uid);
+    foreach ($now as $id => $f) if (!$f['x'] && $f['d'] >= events_today() && event_fits($keys, $muted, $f)) event_put(array('id' => (int) $who['id'], 'home' => (int) $who['home']), (string) $id, 'auto', $now);
+  }
+}
+function events_autofill_all(): void {
+  if (!events_follow_on()) return;
+  $seen = array();
+  foreach (q("SELECT DISTINCT u.id, u.home FROM follows f JOIN users u ON u.id = f.user_id WHERE f.live = 1 AND f.auto = 1 AND f.k LIKE 'e:%' ORDER BY u.id")->fetchAll() as $r) {
+    $u = array('id' => (int) $r['id'], 'home' => (int) $r['home']); $h = home_id($u);
+    if (isset($seen[$h])) continue; $seen[$h] = 1;
+    events_autofill($u);
+  }
+}
+// Which events are on the household's calendar, for the button on an event's page: their ids and nothing else.
+function events_marks(array $u): array {
+  if (!events_follow_on()) return array();
+  $ids = array(); foreach (q('SELECT event FROM event_adds WHERE home = ? AND live = 1', array(home_id($u))) as $r) $ids[] = (string) $r['event'];
+  return array('adds' => $ids);
+}
+// The profile's events: the ones on the household's calendar, and the ones this account's event follows bring in the
+// next 60 days, in date order. "ch": its day, time or place isn't what it was when it was added.
+function events_mine(array $u): array {
+  events_autofill($u);
+  $today = events_today(); $until = (new DateTime($today . ' +' . EVENT_LIST_DAYS . ' days'))->format('Y-m-d');
+  $adds = array(); foreach (q('SELECT event, live, how, was FROM event_adds WHERE home = ?', array(home_id($u))) as $r) $adds[(string) $r['event']] = $r;
+  $follows = array(); foreach (q("SELECT k FROM follows WHERE user_id = ? AND live = 1 AND k LIKE 'e:%'", array($u['id'])) as $r) $follows[] = (string) $r['k'];
+  if (!$adds && !$follows) return array();
+  $muted = $follows ? muted_keys((int) $u['id']) : array(); $out = array();
+  $utc = function (string $d, string $hm, int $plus = 0): string { $t = strtotime($d . ' ' . $hm . ' America/New_York'); return $t ? gmdate('Ymd\THis\Z', $t + $plus) : ''; };
+  foreach (events_now() as $id => $f) {
+    if ($f['d'] < $today) continue;
+    $on = isset($adds[$id]) && (int) $adds[$id]['live'] === 1; $why = $follows ? event_fits($follows, $muted, $f) : array();
+    if (!$on && (!$why || $f['x'] || $f['d'] > $until)) continue;
+    $out[] = array('id' => (string) $id, 't' => $f['t'], 'by' => listing_plain($f['host']), 'u' => 'bulletin/' . $f['s'] . '/', 'd' => $f['d'], 'b' => $f['b'], 'when' => event_when($f), 'time' => ev_time(array('start' => $f['b'], 'end' => $f['e'])), 'w' => $f['w'], 'c' => $f['c'],
+      'x' => $f['x'], 'm' => $f['m'], 'ch' => $on && !$f['x'] && (string) $adds[$id]['was'] !== event_told_facts($f), 'on' => $on, 'auto' => $on && $adds[$id]['how'] === 'auto', 'far' => $f['d'] > $until, 'why' => $why,
+      'us' => $utc($f['d'], $f['b']), 'ue' => $f['e'] !== '' ? $utc($f['d'], $f['e']) : $utc($f['d'], $f['b'], 3600));
+  }
+  usort($out, function ($a, $b) { return strcmp($a['d'] . $a['b'] . $a['t'], $b['d'] . $b['b'] . $b['t']); });
+  return $out;
+}
+// The account's event follows, each with its automatic tick, for My kids' calendar.
+function events_followed(int $uid): array {
+  $out = array();
+  foreach (q("SELECT k, auto FROM follows WHERE user_id = ? AND live = 1 AND k LIKE 'e:%' ORDER BY created, k", array($uid)) as $r) { $n = event_mark_name((string) $r['k']); if ($n !== null) $out[] = array('k' => (string) $r['k'], 'n' => $n, 'auto' => (int) $r['auto'] === 1); }
+  return $out;
+}
+// The feed as it stands now: with what programs changed since the build, or with no word of events while this is off.
+function events_feed(): ?array {
+  $feed = push_feed();
+  if (!$feed) return null;
+  if (events_follow_on()) return push_events($feed, events_changed());
+  $feed['alerts'] = array_values(array_filter($feed['alerts'], function ($a) { return !isset($a['events']); }));
+  return $feed;
+}
+// Which follows bring an entry of the feed, so its line in Upcoming notifications can stop one of them.
+function push_why(array $follows, array $mutedKeys, array $a): array {
+  if (isset($a['events']['host'])) return event_fits($follows, $mutedKeys, $a['events']);
+  $has = function ($key, $id) use ($a) { return isset($a[$key]) && is_array($a[$key]) && in_array($id, $a[$key], true); };
+  $out = array();
+  foreach ($follows as $k) {
+    $id = substr($k, 2);
+    if ($k[0] === 'p' ? $has('programs', $id) : ($k[0] === 'c' ? $has('camps', $id) : ($k[0] === 'w' ? $has('weeks', $id) : ($k[0] === 's' && ($id === 'all' ? !empty($a['schools']) : $has('schools', $id) || ($has('schools', '*') && !$has('notSchools', $id))))))) $out[] = $k;
+  }
+  return $out;
+}
+// "Upcoming notifications": what the site will send this account and on which morning, for the next 30 days, from
+// everything it follows, worked out by push_ahead() from the feed as it stands. Nothing is stored. Today's mornings have
+// gone by from 7:50. An account with no device gets these by email, and the emails differ in two ways: the news of a
+// date already up has gone out (only its reminders are ahead), and a follow for some parts of a program is kept to them.
+function events_ahead(array $u): array {
+  $out = array(); $follows = array(); $only = array();
+  foreach (q('SELECT k, kinds FROM follows WHERE user_id = ? AND live = 1', array($u['id'])) as $r) { $follows[] = (string) $r['k']; if ((string) $r['kinds'] !== '') $only[(string) $r['k']] = explode(',', (string) $r['kinds']); }
+  $feed = $follows ? events_feed() : null;   // the feed is a big file: read only for an account that follows something
+  if (!$feed) return $out;
+  $today = events_today(); $clock = (new DateTime('now', new DateTimeZone('America/New_York')))->format('H:i');
+  $from = isset($GLOBALS['PAS_EVDAY']) || $clock < PUSH_WINDOW[0] ? $today : (new DateTime($today . ' +1 day'))->format('Y-m-d');
+  $to = (new DateTime($from . ' +' . (EVENT_AHEAD_DAYS - 1) . ' days'))->format('Y-m-d');
+  $feed['alerts'] = array_values(array_filter($feed['alerts'], function ($a) use ($from, $to) { return isset($a['sendOn']) && $a['sendOn'] >= $from && $a['sendOn'] <= $to; }));
+  $device = (bool) val('SELECT 1 FROM push_subs WHERE user_id = ?', array($u['id'])); $muted = muted_keys((int) $u['id']);
+  foreach (push_ahead($follows, $muted, $feed, $from, EVENT_AHEAD_DAYS) as $day => $due) {
+    $items = array();
+    foreach ($due as $a) {
+      $k = isset($a['kind']) ? (string) $a['kind'] : ''; $why = push_why($follows, $muted, $a);
+      if (!$device) {
+        if ($k === 'register' && $a['sendOn'] !== (new DateTime($a['date'] . ' -1 day'))->format('Y-m-d')) continue;
+        if (isset($a['part'])) $why = array_values(array_filter($why, function ($x) use ($only, $a) { return !isset($only[$x]) || in_array($a['part'], $only[$x], true); }));
+      }
+      if (!$why) continue;
+      $note = push_note(array($a), $feed); $named = array();
+      foreach ($why as $x) { $n = mark_name($x, true); if ($n !== null) $named[] = array('k' => $x, 'n' => $n); }
+      $url = (string) preg_replace('~\?[^#]*~', '', isset($a['url']) ? (string) $a['url'] : '');
+      $items[] = array('id' => (string) $a['id'], 'kind' => $k, 't' => $note['title'], 'text' => isset($a['text']) ? (string) $a['text'] : '', 'u' => isset($feed['site']) && strncmp($url, $feed['site'] . '/', strlen($feed['site']) + 1) === 0 ? substr($url, strlen($feed['site']) + 1) : '', 'why' => $named);
+    }
+    if ($items) $out[] = array('day' => (string) $day, 'items' => $items);
+  }
+  return $out;
+}
+// Tell whoever put an event on their calendar that it was cancelled, or that its day, time or place changed: one email
+// by the site's own mailer and one notification, whatever else they follow. $was: the facts they last had.
+function event_tell(array $to, array $f, array $was): bool {
+  global $CFG;
+  $day = function (array $x): string { return (new DateTime($x['d']))->format('D, M j'); };
+  $v = array('site' => $CFG['siteName'], 'first' => (string) $to['first'], 'event' => $f['t'], 'program' => listing_plain($f['host']), 'eventday' => $day($was), 'newtime' => event_when($f), 'newplace' => $f['w'], 'oldtime' => event_when($was), 'oldplace' => (string) $was['w']);
+  /*EMAIL An event you added was cancelled or changed (to a family with it on My kids’ calendar)*/
+  $hi = $v['first'] !== '' ? t(__T("Hi {first},"), $v) : '';
+  $lines = array();
+  if ($f['x']) {
+    $subject = t(__T("Cancelled: {event}, {eventday}"), $v);
+    $lines[] = t(__T("{program} has cancelled {event}, which was {oldtime}."), $v);
+    $lines[] = t(__T("It’s marked as cancelled on My kids’ calendar, where you can take it off."), $v);
+  } else {
+    $subject = t(__T("Changed: {event}"), $v);
+    $lines[] = t(__T("{program} has changed {event}, which is on My kids’ calendar."), $v);
+    if ($v['newtime'] !== $v['oldtime']) $lines[] = t(__T("It’s now {newtime}. It was {oldtime}."), $v);
+    if ($v['newplace'] !== $v['oldplace']) $lines[] = t(__T("Where: {newplace}. It was: {oldplace}."), $v);
+    $lines[] = t(__T("My kids’ calendar has the new details already. If you saved it to your phone as well, change it there."), $v);
+  }
+  $button = t(__T("See the event"), $v);
+  $why = t(__T("You get this because this event is on My kids’ calendar, in your account on {site}."), $v);
+  $url = $CFG['siteUrl'] . '/bulletin/' . $f['s'] . '/'; $mine = $CFG['siteUrl'] . '/account/#upcoming-events';
+  $text = ($hi !== '' ? $hi . "\n\n" : '') . implode("\n\n", array_filter($lines, 'strlen')) . "\n\n" . $button . ': ' . $url . "\n\n" . $why . ' ' . $mine;
+  $html = email_html($subject, paras(array_merge(array($hi), $lines)), $button, $url, $why, ' <a href="' . htmlspecialchars($mine, ENT_QUOTES, 'UTF-8') . '" style="color:#4D607A">' . htmlspecialchars(t(__T("Your events"), $v), ENT_QUOTES, 'UTF-8') . '</a>');
+  if (!send_mail((string) $to['email'], $subject, $text, $html, '', '', __EMAIL_ID__)) return false;
+  push_to_user((int) $to['id'], array('title' => mb_substr($subject, 0, 90, 'UTF-8'), 'body' => mb_substr(implode(' ', array_slice(array_filter($lines, 'strlen'), $f['x'] ? 0 : 1, 2)), 0, 300, 'UTF-8'), 'url' => $url . '?utm_source=push&utm_medium=notification', 'tag' => 'event-' . $f['id']), 2 * 86400);
+  return true;
+}
+// Every hour, with the queue: each account that put a changed event on a calendar is told once for each change. The
+// program gets ten minutes to finish what it is changing, and nobody is told at night unless the event is by tomorrow.
+// An account whose plans live with a co-parent now is left out for its own old calendar.
+function events_tell(int $hour, int $wait): array {
+  $res = array('told' => 0);
+  if (!events_follow_on()) return $res;
+  $today = events_today(); $tomorrow = (new DateTime($today . ' +1 day'))->format('Y-m-d');
+  $night = $hour < EVENT_TELL_HOURS[0] || $hour >= EVENT_TELL_HOURS[1];
+  foreach (events_now() as $id => $f) {
+    $facts = event_told_facts($f);
+    foreach (q('SELECT * FROM event_adds WHERE event = ? AND live = 1 AND told != ?', array((string) $id, $facts))->fetchAll() as $a) {
+      if ($res['told'] >= EVENT_TELL_A_RUN) return $res;
+      $was = ev_open($a['told']); if (!$was) continue;
+      if ($f['d'] < $today && (string) $was['d'] < $today) continue;   // over either way
+      $at = (int) val('SELECT changed FROM events WHERE id = ?', array((string) $id)); if ($at > now() - $wait) continue;
+      if ($night && min($f['d'], (string) $was['d']) > $tomorrow) continue;
+      $home = row('SELECT id, home, email, first FROM users WHERE id = ?', array((int) $a['home'])); if (!$home || !empty($home['home'])) continue;
+      $to = $a['user_id'] !== null ? row('SELECT id, home, email, first FROM users WHERE id = ?', array((int) $a['user_id'])) : null;
+      if (!$to || home_id(array('id' => (int) $to['id'], 'home' => (int) $to['home'])) !== (int) $home['id']) $to = $home;
+      // Marked first, so a run that is cut off never tells anyone twice; put back for a day if the email couldn't be sent.
+      if (!q('UPDATE event_adds SET told = ?, day = ? WHERE home = ? AND event = ? AND told = ?', array($facts, $f['d'], $a['home'], $a['event'], $a['told']))->rowCount()) continue;
+      if (event_tell($to, $f, $was)) { $res['told']++; bump('event_told'); }
+      elseif ($at > now() - 86400) q('UPDATE event_adds SET told = ? WHERE home = ? AND event = ?', array($a['told'], $a['home'], $a['event']));
+    }
+  }
+  return $res;
+}
+
 // ---------- bringing events in from a page or a sheet (step B2; docs/events.md, "Bringing events in") ----------
 // A paid premium listing's manager gives the site its events page or a Google Sheet made from the template
 // ("eventsSheet"): one of each, kept in event_sources. A page on the listing's own website is read by the queue run
@@ -5487,6 +5789,7 @@ function sign_in(string $email, string $via, string $next, string $first = '', s
   $user['id'] = (int) $user['id'];
   // Signing in from a Follow or Save button: do what was asked, whichever device the sign-in finished on.
   if (preg_match('~^([fv]):((?:p|c|s):[a-z0-9-]{1,80})$~', $next, $m)) { if ($m[1] === 'f') follow_on($user['id'], $m[2]); else fav_on($user['id'], $m[2]); }
+  if (preg_match('~^f:(e:(?:[pc]:[a-z0-9-]{1,80}|[a-z-]{2,20}@[a-z0-9-]{2,80}))$~', $next, $m)) follow_on($user['id'], $m[1]);   // from an "Events" tick or "Get events like these" (step B3)
   // Signing in from "Ask for this school": the ask is counted as part of signing in.
   $asked = null;
   if (preg_match('~^a:([a-z0-9-]{1,80})$~', $next, $m)) { $r = school_ask_on($user['id'], $m[1]); $asked = array('school' => $m[1], 'new' => $r[0], 'count' => $r[1]); }
@@ -5597,6 +5900,11 @@ if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') {
   // bringing events in from a page or a sheet (step B2): off or on for one request
   $ti = isset($in['test_import']) && is_string($in['test_import']) ? $in['test_import'] : (isset($_GET['test_import']) && is_string($_GET['test_import']) ? $_GET['test_import'] : (isset($_SERVER['HTTP_X_PAS_TEST_IMPORT']) ? (string) $_SERVER['HTTP_X_PAS_TEST_IMPORT'] : ''));
   if ($ti === 'on' || $ti === 'off') $GLOBALS['PAS_IMPORT'] = $ti === 'on';
+  // following events (step B3): off or on for one request, and the day it goes by (the tests' pages are built for a day of their own)
+  $tf = isset($in['test_ef']) && is_string($in['test_ef']) ? $in['test_ef'] : (isset($_GET['test_ef']) && is_string($_GET['test_ef']) ? $_GET['test_ef'] : (isset($_SERVER['HTTP_X_PAS_TEST_EF']) ? (string) $_SERVER['HTTP_X_PAS_TEST_EF'] : ''));
+  if ($tf === 'on' || $tf === 'off') $GLOBALS['PAS_EF'] = $tf === 'on';
+  $td = isset($in['test_evday']) && is_string($in['test_evday']) ? $in['test_evday'] : (isset($_GET['test_evday']) && is_string($_GET['test_evday']) ? $_GET['test_evday'] : (isset($_SERVER['HTTP_X_PAS_TEST_EVDAY']) ? (string) $_SERVER['HTTP_X_PAS_TEST_EVDAY'] : ''));
+  if (preg_match('/^\d{4}-\d{2}-\d{2}$/D', $td)) $GLOBALS['PAS_EVDAY'] = $td;
   // and a template sheet's link for one request (the tests' copy has none in eventsSheet)
   $ts = isset($_SERVER['HTTP_X_PAS_TEST_SHEET']) ? (string) $_SERVER['HTTP_X_PAS_TEST_SHEET'] : (isset($in['test_sheet']) && is_string($in['test_sheet']) ? $in['test_sheet'] : (isset($_GET['test_sheet']) && is_string($_GET['test_sheet']) ? $_GET['test_sheet'] : ''));
   if (ev_sheet_id($ts) !== '') $GLOBALS['PAS_SHEET'] = $ts;
@@ -5656,7 +5964,7 @@ switch ($method . ' ' . $action) {
     $email = strtolower(str($in, 'email', 150));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) fail('email', 'That email address doesn’t look right.');
     $next = str($in, 'next', 200);
-    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|review|groups(\?g=[A-Za-z0-9]{6,24})?|dates|d:(p|c|s):[a-z0-9-]{1,80}|[fv]:(p|c|s):[a-z0-9-]{1,80}|a:[a-z0-9-]{1,80}|r:pickup:p:[a-z0-9-]{1,80}:[a-z0-9-]{1,80}(?::[a-z]{3}(?:\.[a-z]{3}){0,4})?)$~', $next)) $next = 'account';
+    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|review|groups(\?g=[A-Za-z0-9]{6,24})?|dates|d:(p|c|s):[a-z0-9-]{1,80}|[fv]:(p|c|s):[a-z0-9-]{1,80}|f:e:([pc]:[a-z0-9-]{1,80}|[a-z-]{2,20}@[a-z0-9-]{2,80})|a:[a-z0-9-]{1,80}|r:pickup:p:[a-z0-9-]{1,80}:[a-z0-9-]{1,80}(?::[a-z]{3}(?:\.[a-z]{3}){0,4})?)$~', $next)) $next = 'account';
     if (too_many('mail:' . h($email), 3, 900) || too_many('mail:' . h($email), 8, 86400) || too_many('ip:' . who(), 10, 900) || too_many('ip:' . who(), 40, 86400)) {
       fail('slow', 'That’s a lot of sign-in emails. Use the newest one, or wait 15 minutes and try again.', 429);
     }
@@ -5709,7 +6017,7 @@ switch ($method . ' ' . $action) {
     if (too_many('try:' . who(), 30, 900)) fail('slow', 'Too many tries. Wait 15 minutes and try again.', 429);
     note('try:' . who());
     $next = str($in, 'next', 200);
-    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|groups(\?g=[A-Za-z0-9]{6,24})?|dates|d:(p|c|s):[a-z0-9-]{1,80}|[fv]:(p|c|s):[a-z0-9-]{1,80}|a:[a-z0-9-]{1,80}|r:pickup:p:[a-z0-9-]{1,80}:[a-z0-9-]{1,80}(?::[a-z]{3}(?:\.[a-z]{3}){0,4})?)$~', $next)) $next = 'account';
+    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|groups(\?g=[A-Za-z0-9]{6,24})?|dates|d:(p|c|s):[a-z0-9-]{1,80}|[fv]:(p|c|s):[a-z0-9-]{1,80}|f:e:([pc]:[a-z0-9-]{1,80}|[a-z-]{2,20}@[a-z0-9-]{2,80})|a:[a-z0-9-]{1,80}|r:pickup:p:[a-z0-9-]{1,80}:[a-z0-9-]{1,80}(?::[a-z]{3}(?:\.[a-z]{3}){0,4})?)$~', $next)) $next = 'account';
     $g = google_email(str($in, 'credential', 4200));
     sign_in($g['email'], 'google', $next, $g['first'], $g['last']);
   }
@@ -5869,7 +6177,7 @@ switch ($method . ' ' . $action) {
     $u = current_user();
     if (!$u) out(array('ok' => true, 'user' => null));
     // a new account is asked for its name, school and neighborhood on the spot: the page needs the two lists to offer
-    out(array('ok' => true, 'user' => me_out($u)) + marks_out($u['id']) + (request_on() ? array('requests' => requests_out($u)) : array()) + (ready($u) ? array() : array('lists' => array('schools' => school_names(), 'hoods' => hoods()))));
+    out(array('ok' => true, 'user' => me_out($u)) + marks_out($u['id']) + events_marks($u) + (request_on() ? array('requests' => requests_out($u)) : array()) + (ready($u) ? array() : array('lists' => array('schools' => school_names(), 'hoods' => hoods()))));
   }
 
   case 'POST follow': {
@@ -5877,11 +6185,35 @@ switch ($method . ' ' . $action) {
     $k = str($in, 'key', 90);
     if (mark_name($k, true) === null) fail('key', 'That isn’t something on the site to follow.');
     if (!empty($in['on'])) {
-      if (!follow_on($u['id'], $k, follow_kinds(isset($in['kinds']) ? $in['kinds'] : null))) fail('full', 'That’s the most one account can follow (' . MAX_FOLLOWS . '). Stop following something first.');
+      if (!follow_on($u['id'], $k, $k[0] === 'e' ? '' : follow_kinds(isset($in['kinds']) ? $in['kinds'] : null))) fail('full', 'That’s the most one account can follow (' . MAX_FOLLOWS . '). Stop following something first.');
     } else {
       follow_off($u['id'], $k);
     }
-    out(array('ok' => true) + marks_out($u['id']));
+    // "Put them on my calendar automatically" on an events follow (step B3): what is coming up goes on at once
+    if ($k[0] === 'e' && !empty($in['on']) && isset($in['auto'])) {
+      q('UPDATE follows SET auto = ? WHERE user_id = ? AND k = ? AND live = 1', array(!empty($in['auto']) ? 1 : 0, $u['id'], $k));
+      if (!empty($in['auto'])) events_autofill($u);
+    }
+    out(array('ok' => true) + marks_out($u['id']) + events_marks($u) + (!empty($in['mine']) && events_follow_on() ? array('events' => events_mine($u)) : array()));
+  }
+
+  // ----- an event on My kids' calendar (step B3): put on, or taken off, for the household. The answer is only which
+  // events are on it; the account's own page asks for the rest ("mine"). -----
+  case 'POST event_add': {
+    $u = need_user();
+    if (!events_follow_on()) fail('off', 'That isn’t available right now.', 403);
+    if (too_many('evadd:' . $u['id'], 120, 3600)) fail('slow', 'That’s a lot at once. Try again in a while.', 429);
+    note('evadd:' . $u['id']);
+    $err = event_put($u, str($in, 'id', 12), '');
+    if ($err === 'full') fail('full', 'That’s the most events a calendar can hold (' . MAX_EVENT_ADDS . '). Take one off first.');
+    if ($err !== '') fail('gone', 'That event isn’t coming up any more.', 404);
+    out(array('ok' => true) + events_marks($u) + (!empty($in['mine']) ? array('events' => events_mine($u)) : array()));
+  }
+  case 'POST event_remove': {
+    $u = need_user();
+    if (!events_follow_on()) fail('off', 'That isn’t available right now.', 403);
+    if (q('UPDATE event_adds SET live = 0 WHERE home = ? AND event = ? AND live = 1', array(home_id($u), str($in, 'id', 12)))->rowCount()) bump('event_remove');
+    out(array('ok' => true) + events_marks($u) + (!empty($in['mine']) ? array('events' => events_mine($u)) : array()));
   }
 
   // ----- asks (Phase 14, Part 1): a family asks a listing for something, pickup from its school to begin with. See
@@ -5949,24 +6281,28 @@ switch ($method . ' ' . $action) {
     $all = $k === '*';
     $name = $all ? '' : mark_name($k, true);
     if (!$all && $name === null) fail('key', 'That isn’t something on the site to follow.', 404);
+    // Stopping a listing stops its events too, when they are followed (step B3); "undo" puts both back.
+    $alsoEv = false;
+    if ($do === 'stop' && !$all && preg_match('~^[pc]:~', $k) && events_follow_on() && val('SELECT live FROM follows WHERE user_id = ? AND k = ?', array($uid, 'e:' . $k))) { follow_off($uid, 'e:' . $k); $alsoEv = true; }
     if ($do === 'stop') {
       if ($all) { follow_off_all($uid); stop_mark($uid, '*', true); } else { follow_off($uid, $k); stop_mark($uid, 'mute|' . $k, true); }
       bump($all ? 'stop_all' : 'stop_one');
     } elseif ($do === 'undo' && !$all) {
       stop_mark($uid, 'mute|' . $k, false);
       if (!empty($in['follow'])) follow_on($uid, $k);   // it was being followed before the stop
+      if (!empty($in['events']) && preg_match('~^[pc]:~', $k) && events_follow_on()) follow_on($uid, 'e:' . $k);
     } elseif ($do !== 'look') fail('bad', 'That request was not understood.');
     $left = array();
     foreach (q('SELECT k FROM follows WHERE user_id = ? AND live = 1 ORDER BY created, k', array($uid)) as $r) { $n = mark_name($r['k'], true); if ($n !== null) $left[] = array('k' => $r['k'], 'n' => $n); }
     $on = false; foreach ($left as $x) if ($x['k'] === $k) $on = true;
-    out(array('ok' => true, 'name' => $all ? '' : $name, 'on' => $on, 'muted' => !$all && muted($uid, $k), 'left' => $left));
+    out(array('ok' => true, 'name' => $all ? '' : $name, 'on' => $on, 'muted' => !$all && muted($uid, $k), 'left' => $left) + ($alsoEv ? array('events' => true) : array()));
   }
 
   // From the account page: let a listing that was stopped from an email be heard about again.
   case 'POST unmute': {
     $u = need_user();
     $k = str($in, 'key', 90);
-    if (mark_name($k, false) === null) fail('key', 'That isn’t a listing on the site.');
+    if (mark_name($k, false) === null && !(preg_match('~^e:[pc]:~', $k) && mark_name($k, true) !== null)) fail('key', 'That isn’t a listing on the site.');
     stop_mark($u['id'], 'mute|' . $k, false);
     out(array('ok' => true) + marks_out($u['id']));
   }
@@ -6073,6 +6409,8 @@ switch ($method . ' ' . $action) {
         'av' => isset($a['av']) ? $a['av'] : (isset($b['av']) ? $b['av'] : null), 'seen' => (isset($a['seen']) ? $a['seen'] : array()) + (isset($b['seen']) ? $b['seen'] : array()), 'lvl' => max(isset($a['lvl']) ? $a['lvl'] : 0, isset($b['lvl']) ? $b['lvl'] : 0)));
       q('UPDATE passports SET json = ?, updated = ? WHERE id = ?', array(seal(json_encode($m)), now(), $had['id']));
     }
+    // the events on the other calendar come over too, as copies (step B3); one the home took off stays off
+    q('INSERT OR IGNORE INTO event_adds (home, event, user_id, how, live, day, was, told, made) SELECT ?, event, user_id, how, live, day, was, told, made FROM event_adds WHERE home = ?', array($home, $other));
     // the link: the home account owns it, the other reads and changes the home's plans
     if ($keep === 'mine') {
       q('DELETE FROM coparent WHERE owner_id = ?', array($inviter));
@@ -6322,6 +6660,7 @@ switch ($method . ' ' . $action) {
       'review' => $test && empty($in['review_go']) ? array('state' => 'test') : code_review_run($test && !empty($in['review_force'])),   // step W2
       'staging' => $test && empty($in['staging_go']) ? array('state' => 'test') : staging_watch($test),   // step S2
       'closures' => $test && empty($in['closures_go']) ? array('state' => 'test') : closures_watch(),   // step P8
+      'eventsTold' => $test && empty($in['events_go']) ? array('state' => 'test') : events_tell($test && preg_match('/^\d{2}$/', str($in, 'events_hour', 2)) ? (int) str($in, 'events_hour', 2) : (int) $nyNow->format('G'), $test && isset($in['events_wait']) ? (int) $in['events_wait'] : EVENT_TELL_WAIT),   // step B3
       'offsite' => offsite_run($test && !empty($in['offsite_force'])));
     if (!$dry && !$open) out(array('ok' => true, 'ran' => false, 'why' => 'outside the morning', 'told' => $told) + $off);
     if (!$dry) {
@@ -6331,6 +6670,7 @@ switch ($method . ' ' . $action) {
       meta_set('push_ran', (string) now());
     } elseif (!$test && too_many('pushdry:' . who(), 20, 3600)) out(array('ok' => true, 'ran' => false, 'why' => 'asked too often'));
     else note('pushdry:' . who());
+    if (!$dry) events_autofill_all();   // step B3: before the notifications, so an event is on the calendar when its news arrives
     $mgr = $dry ? 0 : array_sum(mgr_run($test && preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', str($in, 'mgr_day', 10)) ? str($in, 'mgr_day', 10) : today_ny(), $test ? array_filter(array('fresh' => isset($in['mgr_fresh']) ? (int) $in['mgr_fresh'] : null, 'rv' => isset($in['mgr_rv']) && is_array($in['mgr_rv']) ? $in['mgr_rv'] : null, 'asks' => isset($in['mgr_asks']) && is_array($in['mgr_asks']) ? $in['mgr_asks'] : null), function ($v) { return $v !== null; }) : array()));
     // Families whose ask was answered (Phase 14): the listing now shows their school, or its managers gave an answer.
     $reqs = $dry ? array() : requests_run($today, $test && isset($in['req_serves']) && is_array($in['req_serves']) ? $in['req_serves'] : array());

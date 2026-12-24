@@ -5,8 +5,9 @@ night out (step B1 of the master plan). One event at a time is free for every cl
 premium can have up to 10. The whole feature is behind the `events` switch (`/edit/switches/`). While it is off, none of
 it exists: no page, no tab, no route, no menu link and no word, whatever `data/events.json` holds.
 
-Bringing events in from a web page or a sheet is step B2 ("Bringing events in", below, behind its own switch). Following
-them is B3, and what premium's pages say about them is B4. Neither of those is built.
+Bringing events in from a web page or a sheet is step B2 ("Bringing events in", below, behind its own switch), and
+following events and adding them to a calendar is step B3 ("Following events and adding them", behind its own too). What
+premium's pages say about events is B4, which isn't built.
 
 ## What counts as an event
 
@@ -188,16 +189,75 @@ The kinds, the fields, the longest lengths and the topics are written in three p
 
 Nothing about events is on Kids' Playground.
 
+## Following events and adding them
+
+Step B3, behind the switch `eventsFollow` (`/edit/switches/`), which does nothing while `events` is off. For someone
+signed in, except the calendar address. The code is marked "step B3" in `build.mjs`, `src/server/groups-api.php`,
+`src/site.js`, `src/groups.js` and `scripts/send-alerts.mjs`.
+
+- **Following.** A follow is a row in `follows` like any other, with a key of its own: `e:p:<program>` or
+  `e:c:<camp>` (that listing's events), or `e:<type>@<neighborhood>` (a type from `TYPES`, or `all`, near one of
+  `NEAR_HOODS`). A listing with an event coming up has an "Events" tick in its follow box: a follow beside the listing's,
+  unticked even for someone who follows the listing already. A program whose summer camp is a listing too follows both.
+  Stopping the listing, there or from an email, stops its events with it. The bulletin has "Get events like these"
+  (`#like-these`): a kind and a neighborhood, starting from the one saved on the device or the one closest to the saved
+  school. `?near=` and `?type=` set both.
+- **What a follow is matched on** (`eventHoods()` in the build): the event's host, its topics, and every neighborhood
+  whose middle is within `nearMiles` of its place. An event at the listing's own address, or with no place on the map,
+  also takes the listing's neighborhoods. An online one takes none, so only the program's own followers hear about it.
+- **The emails and notifications.** Each live event makes two entries in the feed: `event`, the morning after it went live
+  (`firstSeen` in the email job's build, `posted` elsewhere), and `event-soon`, `remindDays` before it, left out when
+  that isn't after the first. They ride in the morning's one date email with everything else due. The words are on
+  `/edit/emails/` under "Events you follow". A program can move or cancel an event after the site was built, so
+  whoever sends asks first (`withChanges()` in the email job, from the public `claimed` answer; `push_events()` in the
+  API): a cancelled event says nothing, a moved one carries its new day and its reminder moves too, and one with an
+  unanswered question (step B2) says its details may have changed. The rules are written twice, in
+  `scripts/send-alerts.mjs` (`eventFits()`) and in the API (`event_fits()`); `tests/cases/90-build-events-follow.mjs`
+  runs both on the same feed and compares.
+- **Adding one.** Signed in, "Add to my calendar" on an event's page puts it on My kids' calendar (`POST event_add`,
+  `event_remove`), and the file is beside it as "Save it to my phone". Signed out it is the file, with "Log in and add
+  it". It is kept in `event_adds` under the home account, so a co-parent has it. **"Put them on my calendar
+  automatically"** is a tick on each event follow (`follows.auto`): what is coming up goes on when it's ticked, when the
+  profile is read and each morning. One the family takes off stays off (`live` 0) unless the family puts it back.
+- **Told when it changes.** When an event on a calendar is cancelled, or its day, time or place changes, whoever added it
+  gets one email from the site's own mailer (Postmark, not Klaviyo) and one notification, for each change
+  (`events_tell()`, with the hourly job). The program gets ten minutes to finish first, and nothing goes out between 10 pm
+  and 7 am unless the event is by tomorrow. A price change isn't told. Someone who only follows sees it on the page.
+- **The account.** "Coming up" on the overview opens two tabs. **Upcoming events:** what is on the calendar and what the
+  event follows bring, for 60 days, each with Add or Remove. **Upcoming notifications:** what the site will send and on
+  which morning, for 30 days, from everything the account follows, each line saying which follow brings it, with "Stop
+  these". Both come with the profile (`events_mine()`, `events_ahead()`), worked out as it's read by the same
+  `push_ahead()` as Tomorrow morning on Emails out. Nothing new is stored. The mornings start tomorrow once today's have
+  gone (7:50). An account with no device is shown what its emails will say: the news of a date already up has gone out,
+  so only its reminders are listed.
+- **On My kids' calendar** the events show in the month and the list, marked Cancelled or Changed, with "Take it off";
+  "Events you put on it" is one of the calendar file's choices, each with the event's own id. The Add dates tab lists the
+  event follows with their automatic ticks.
+- **Subscribe on my phone.** `/bulletin/feed.php`, written by the build, is a calendar address any app can subscribe to:
+  `?l=p:<program>` (with `,c:<camp>`), `?t=<type>&near=<neighborhood>`, or neither for everything. Its entries are taken
+  word for word from the events' own `cal/event-<id>.ics` files. Nobody signs in, nothing about anyone is in the
+  address, and nothing is kept. A calendar app checks on its own schedule, and Google's can take 12 hours or more, which
+  the page says beside the button.
+- **Weekend events near a school.** A school's "This week" and its Sunday email have up to three events on that Saturday
+  and Sunday within `nearMiles` of the school, in date order, and where to see the rest. A week with only those
+  counts as having something in it.
+- **Counted:** `add` or `auto` in `event_hits`, once for a household, never for the listing's own managers, and never who.
+  The site counts these itself; `event_hit` refuses them.
+
+With the switch off, what families follow and have added is kept and nothing is sent or shown; it all works again when the
+switch is turned back on.
+
 ## Settings
 
-`"eventsRules"` under `"groups"` in `site.config.json`: `free` (1), `max` (10), `daysAhead` (120), `nearMiles` (1) and
-`bulletinMin` (10). `graceDays` and `remindDays` are there for steps B4 and B3 and do nothing yet.
+`"eventsRules"` under `"groups"` in `site.config.json`: `free` (1), `max` (10), `daysAhead` (120), `nearMiles` (1),
+`bulletinMin` (10) and `remindDays` (3: how long before an event its followers are reminded). `graceDays` is there for
+step B4 and does nothing yet.
 
 On a staging copy, three made-up events belong to the two hidden test listings, so the pages can be looked at there
-(`stagingEvents()`). The hidden test listings' managers can use the form on the live site too: their events are checked,
+(`stagingEvents()`), and the test parent follows the events near them and has the first one on My kids' calendar. The hidden test listings' managers can use the form on the live site too: their events are checked,
 kept, and never published.
 
 ## Turning it off
 
-Turn `events` off at `/edit/switches/`. The pages, the tab and the routes go at the next publish; the data file and the
+Turn `eventsFollow` off to stop following and adding, or `eventsImport` to stop bringing events in, and keep the rest. Turn `events` off at `/edit/switches/` for all of it. The pages, the tab and the routes go at the next publish; the data file and the
 database keep what they have, so turning it on again brings it back.
