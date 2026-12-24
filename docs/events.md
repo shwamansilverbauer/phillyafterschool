@@ -199,9 +199,11 @@ signed in, except the calendar address. The code is marked "step B3" in `build.m
   `e:c:<camp>` (that listing's events), or `e:<type>@<neighborhood>` (a type from `TYPES`, or `all`, near one of
   `NEAR_HOODS`). A listing with an event coming up has an "Events" tick in its follow box: a follow beside the listing's,
   unticked even for someone who follows the listing already. A program whose summer camp is a listing too follows both.
-  Stopping the listing, there or from an email, stops its events with it. The bulletin has "Get events like these"
-  (`#like-these`): a kind and a neighborhood, starting from the one saved on the device or the one closest to the saved
-  school. `?near=` and `?type=` set both.
+  Stopping the listing stops its events with it, wherever it is stopped: its own page, with or without the tick on it,
+  the Follow button on `/sign-up-dates/`, the profile's Following row, or an email. The server does it (`POST follow` and
+  `POST stop`), so the page needn't know the events were followed, and `sync` has both for the email list to be told.
+  The bulletin has "Get events like these" (`#like-these`): a kind and a neighborhood, starting from the one saved on
+  the device or the one closest to the saved school. `?near=` and `?type=` set both.
 - **What a follow is matched on** (`eventHoods()` in the build): the event's host, its topics, and every neighborhood
   whose middle is within `nearMiles` of its place. An event at the listing's own address, or with no place on the map,
   also takes the listing's neighborhoods. An online one takes none, so only the program's own followers hear about it.
@@ -218,7 +220,10 @@ signed in, except the calendar address. The code is marked "step B3" in `build.m
   `event_remove`), and the file is beside it as "Save it to my phone". Signed out it is the file, with "Log in and add
   it". It is kept in `event_adds` under the home account, so a co-parent has it. **"Put them on my calendar
   automatically"** is a tick on each event follow (`follows.auto`): what is coming up goes on when it's ticked, when the
-  profile is read and each morning. One the family takes off stays off (`live` 0) unless the family puts it back.
+  profile is read and each morning. One the family takes off stays off (`live` 0) unless the family puts it back. The
+  privacy page says so while the switch is on: opening My kids' calendar stores nothing new except those. Whether an
+  event is on a family's calendar is part of its plans, so the button and the line under it are hidden from session
+  recordings (`data-clarity-mask`), like the follow boxes and the planners.
 - **Told when it changes.** When an event on a calendar is cancelled, or its day, time or place changes, whoever added it
   gets one email from the site's own mailer (Postmark, not Klaviyo) and one notification, for each change
   (`events_tell()`, with the hourly job). The program gets ten minutes to finish first, and nothing goes out between 10 pm

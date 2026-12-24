@@ -33,6 +33,9 @@ const NEBINGER = [39.93814, -75.15325];
 const SAT = event(31, { title: 'Clay Saturday', slug: 'clay-saturday-0031', date: '2026-11-14', start: '13:00', end: '14:30', place: { name: 'The park', address: '601 Carpenter St', ll: NEBINGER }, topics: ['art'], posted: TODAY });
 const QUICK = event(32, { title: 'Quick One', slug: 'quick-one-0032', date: plus(TODAY, 2), posted: TODAY });
 const LIST = [...FIXTURES, SAT, QUICK];
+// What the privacy page says about opening My kids' calendar, with the switch on and off, with the sentence on each side of it.
+const CALENDAR_ON = 'the ones in your profile. Opening it sends nothing about your plans, and stores nothing new except events that something you follow puts on it by itself. It has no link of its own,';
+const CALENDAR_OFF = 'the ones in your profile. Opening it stores nothing new and sends nothing about your plans. It has no link of its own,';
 let made = null;   // one build with it on, for the tests here that read it
 const on = () => (made = made || build(LIST, { events: true, eventsFollow: true }));
 
@@ -72,9 +75,13 @@ test('following events (step B3), on: the Events tick only where an event is com
   includes(bul, 'data-ev-like'); includes(bul, 'Get events like these'); includes(bul, '<option value="music">'); includes(bul, 'webcal://phillyafterschool.org/bulletin/feed.php"');
   const page = b.read(`bulletin/${OPEN.slug}/index.html`);
   matches(page, new RegExp(`<button type="button" class="btn primary when-in" data-ev-add="${OPEN.id}"`)); matches(page, /<a class="btn primary when-out" href="[^"]+" data-event-file="file"><span[^>]*>Add to my calendar/); includes(page, 'data-track="event"');
+  // whether an event is on a family's calendar is part of its plans: the button and the line under it are hidden from recordings
+  matches(page, /<button [^>]*data-ev-add="[^>]*data-clarity-mask="true"[^>]*>/); matches(page, /<p [^>]*data-ev-said[^>]*data-clarity-mask="true"[^>]*>/);
   excludes(b.read(`bulletin/${OFF.slug}/index.html`), 'data-ev-add');
   const cal = b.read('calendar/index.html'); includes(cal, 'id="year-o-ev"'); includes(cal, 'id="year-evf"');
   includes(text(b.read('privacy/index.html')), 'Events you put on My kids’ calendar'); includes(text(b.read('privacy/index.html')), 'Last updated December 23, 2026');
+  // an automatic follow puts its events on the calendar when the page is opened, and the page says so
+  includes(text(b.read('privacy/index.html')), CALENDAR_ON); excludes(b.read('privacy/index.html'), 'stores nothing new and sends');
   includes(b.read('account/index.html'), 'data-events-follow="1"');
 });
 
@@ -110,6 +117,7 @@ test('following events (step B3), off: no tick, no box, no calendar address, no 
       ok(!feed.events && !feed.alerts.some(a => a.events || (a.lines || []).some(l => l.ev))); ok(!b.has('bulletin/feed.php'));
       for (const f of [`programs/${PAC.slice(2)}/index.html`, 'account/index.html', 'calendar/index.html', 'nebinger/index.html']) { const h = b.read(f); for (const w of ['data-follow-events', 'data-events-follow', 'year-o-ev', 'year-evf', 'ev-phone', 'wk-event"']) excludes(h, w); }
       excludes(b.read('privacy/index.html'), 'Events you put on'); includes(text(b.read('privacy/index.html')), 'Last updated December 15, 2026');
+      includes(text(b.read('privacy/index.html')), CALENDAR_OFF); excludes(b.read('privacy/index.html'), 'puts on it by itself');
       excludes(b.read('edit/emails/index.php'), 'New: {title}, {day}'); excludes(b.read('groups/api.php'), '"eventHoods"');
       includes(b.read('edit/switches/index.php'), 'Follow events and add them to a calendar');
       if (sw.events) { const p = b.read(`bulletin/${OPEN.slug}/index.html`); excludes(p, 'data-ev-add'); excludes(p, 'when-in" data-ev'); excludes(p, 'data-track="event"'); matches(p, new RegExp(`<a class="btn primary" href="../../cal/event-${OPEN.id}.ics" data-event-file="file"><span[^>]*>Add to my calendar`)); excludes(b.read('bulletin/index.html'), 'data-ev-like'); }
