@@ -70,7 +70,7 @@ Run as `node build.mjs`. Reads `data/` and `src/`, writes the finished site to `
 | 9223–9315 | all programs | `allProgramsPage` 9228, `notFoundPage` 9306 |
 | 9316–9527 | write | `write` 9318 |
 
-## src/server/groups-api.php (8283 lines)
+## src/server/groups-api.php (8287 lines)
 
 The accounts API. `build.mjs` writes it into the site as `groups/api.php`, with its settings filled in. Functions
 first, then the 123 routes, which live in one `switch` on the method and action.
@@ -112,7 +112,7 @@ first, then the 123 routes, which live in one `switch` on the method and action.
 | 4754–5177 | bringing events in from a page or a sheet (step B2; docs/events.md,… | `events_import_on` 4764, `ev_sheets_key` 4779, `events_sheet_template` 4784, `events_sheet_on` 4785, `events_import_for` 4787, `ev_match_key` 4789, `ev_asked_sum` 4792, `event_link_page` 4796, `ev_page_has_date` 4818, `ev_sheet_fetch` 4827, `ev_sheet_id` 4841, `ev_found_entry` 4846, `ev_found_merge` 4907, `ev_found_mail` 4958, `ev_page_take` 4979, `events_files` 5012, `ev_sheet_read` 5039, `ev_sheet_date` 5090, `ev_sheet_time` 5098, `ev_sheet_kind` 5106, `ev_sheet_why` 5113, `events_sheets_run` 5121, `ev_source_out` 5131, `ev_found_out` 5141, `ev_ask_out` 5149, `event_cancel_row` 5162 |
 | 5178–5432 | payments through Stripe, and the Sponsored page (step P7) | `stripe_secret` 5192, `stripe_verify` 5199, `stripe_link_kind` 5215, `stripe_listing` 5222, `stripe_period_end` 5224, `stripe_invoice_sub` 5230, `premium_by_stripe` 5236, `premium_sweep` 5245, `claim_holders` 5255, `premium_billing` 5256, `stripe_tell` 5263, `stripe_apply` 5297, `stripe_hook` 5348, `sponsor_on` 5372, `day_text` 5374, `sponsor_season` 5377, `sponsor_test_kind` 5386, `sponsor_own_season` 5393, `sponsor_paid` 5401, `sponsor_taken_off` 5404, `sponsor_keys` 5407, `sponsor_out` 5421 |
 | 5433–5917 | the morning summary, and the pushes that can't wait (scaling plan, Phase 3) | `ap_ctx` 5441, `ap_github_ready` 5448, `summary_on` 5449, `owner_push` 5456, `publish_watch` 5469, `staging_watch` 5495, `code_watch` 5502, `code_review_run` 5523, `code_review_files` 5531, `code_review_queue` 5556, `sum_plural` 5581, `sum_when` 5582, `owner_summary` 5584, `sign_in` 5768, `http_get` 5802, `google_email` 5815, `edit_key_state` 5840, `edit_key_out` 5875, `year_end` 5880 |
-| 5918–8283 | the routes: one `case` per request (listed under Routes) | — |
+| 5918–8287 | the routes: one `case` per request (listed under Routes) | — |
 
 ### Routes
 
@@ -123,21 +123,21 @@ first, then the 123 routes, which live in one `switch` on the method and action.
 | is everything working? | `GET health` 5953 |
 | signing in | `POST login_start` 5963, `POST login_finish` 5992, `POST login_google` 6016, `POST email_start` 6027, `POST email_finish` 6054, `GET me` 6089, `GET school_ask` 6097, `POST school_ask` 6103, `POST logout` 6111, `POST logout_all` 6118, `POST set_name` 6126, `POST basics` 6137, `POST phone_save` 6158, `POST hood_save` 6166 |
 | following and favorites | `GET marks` 6176, `POST follow` 6183 |
-| an event on My kids' calendar (step B3) | `POST event_add` 6202, `POST event_remove` 6212 |
-| asks (Phase 14, Part 1) | `POST request_add` 6221, `POST request_stop` 6227, `POST request_answer` 6236 |
-| stopping from an email, with no sign-in | `GET stopped` 6255, `POST stop` 6267, `POST unmute` 6302, `POST follow_synced` 6311, `POST follow_clear` 6324, `POST fav` 6330, `POST listed` 6343 |
-| co-parents | `POST coparent_invite` 6352, `POST coparent_resend` 6366, `POST coparent_cancel` 6375, `POST coparent_accept` 6381, `POST coparent_end` 6429, `POST delete_account` 6442 |
-| payments through Stripe (step P7) | `POST stripe_hook` 6457, `GET sponsored` 6465, `POST sponsored_hit` 6479, `POST premium_free` 6498 |
-| directors | `GET claimed` 6515, `GET photo` 6537, `GET extras` 6561 |
-| notifications | `GET push_key` 6570, `POST push_on` 6577, `POST push_off` 6595, `POST push_mode` 6605, `POST push_test` 6614, `POST push_run` 6626 |
-| reviews (scaling plan, Phase 6) | `POST review_add` 6685, `GET review_check` 6731, `GET told_check` 6749, `GET event_check` 6770, `GET code_check` 6786 |
-| a manager's update, read back to them (step M1) | `GET readback_view` 6800, `POST readback_answer` 6808, `GET photo_look` 6842 |
-| claims by code (Phase 6, call 2; off until "claimByCode" | `POST claim_code_start` 6863, `POST claim_code_finish` 6909 |
-| the mailbox script (scaling plan, Phase 5) | `POST mail_in` 6949, `POST mail_out` 6959, `POST mail_sent` 6979, `POST outreach_copy` 6996, `POST ask` 7004 |
-| events (step B1; docs/events.md) | `POST event_save` 7043, `POST event_cancel` 7092, `POST event_source` 7106, `POST event_source_check` 7155, `POST event_approve` 7178, `POST event_skip` 7226, `POST event_answer` 7240, `POST extra_save` 7267, `POST extra_drop` 7356, `POST photo_add` 7365, `POST photo_drop` 7412, `GET claims` 7426, `POST spots_hide` 7435, `POST mgr_mail` 7443, `POST claim_add` 7453, `POST claim_drop` 7505, `POST premium_ask` 7515, `POST space_set` 7540 |
-| school closings (step P8; docs/closures.md) | `GET closures` 7558, `POST closures_watch` 7565, `POST closure_policy` 7574, `GET closure_answer` 7591, `POST closure_answer` 7602, `POST closure_optin` 7619, `POST closure_test` 7632, `POST edit_add` 7642 |
-| a manager sets its own days, hours, cost, grades and pickup schools (see "a… | `POST listing_fields` 7665 |
-| more of the listing in the manager's own tools (step M2; see "more of the… | `POST listing_more` 7738 |
-| a profile | `GET profile` 7754, `GET plan_keys` 7762 |
-| the passport | `GET passport` 7789, `POST passport_save` 7793, `POST passport_reset` 7820, `POST school_save` 7839, `POST grades_save` 7849, `POST ages_save` 7862, `POST kids_save` 7876, `POST week_save` 7903, `POST week_delete` 7922, `POST summer_save` 7937, `POST summer_delete` 7947, `POST daysoff_save` 7954, `POST daysoff_delete` 7964, `POST share_one` 7972 |
-| groups | `POST group_create` 8017, `POST group_peek` 8035, `POST group_join` 8048, `POST invite_add` 8094, `POST invite_remove` 8117, `POST kid_save` 8128, `POST sync` 8158, `POST kid_delete` 8186, `GET group` 8194, `POST member_decide` 8220, `POST group_leave` 8243, `POST group_code` 8254, `POST group_rename` 8263, `POST group_delete` 8273 |
+| an event on My kids' calendar (step B3) | `POST event_add` 6206, `POST event_remove` 6216 |
+| asks (Phase 14, Part 1) | `POST request_add` 6225, `POST request_stop` 6231, `POST request_answer` 6240 |
+| stopping from an email, with no sign-in | `GET stopped` 6259, `POST stop` 6271, `POST unmute` 6306, `POST follow_synced` 6315, `POST follow_clear` 6328, `POST fav` 6334, `POST listed` 6347 |
+| co-parents | `POST coparent_invite` 6356, `POST coparent_resend` 6370, `POST coparent_cancel` 6379, `POST coparent_accept` 6385, `POST coparent_end` 6433, `POST delete_account` 6446 |
+| payments through Stripe (step P7) | `POST stripe_hook` 6461, `GET sponsored` 6469, `POST sponsored_hit` 6483, `POST premium_free` 6502 |
+| directors | `GET claimed` 6519, `GET photo` 6541, `GET extras` 6565 |
+| notifications | `GET push_key` 6574, `POST push_on` 6581, `POST push_off` 6599, `POST push_mode` 6609, `POST push_test` 6618, `POST push_run` 6630 |
+| reviews (scaling plan, Phase 6) | `POST review_add` 6689, `GET review_check` 6735, `GET told_check` 6753, `GET event_check` 6774, `GET code_check` 6790 |
+| a manager's update, read back to them (step M1) | `GET readback_view` 6804, `POST readback_answer` 6812, `GET photo_look` 6846 |
+| claims by code (Phase 6, call 2; off until "claimByCode" | `POST claim_code_start` 6867, `POST claim_code_finish` 6913 |
+| the mailbox script (scaling plan, Phase 5) | `POST mail_in` 6953, `POST mail_out` 6963, `POST mail_sent` 6983, `POST outreach_copy` 7000, `POST ask` 7008 |
+| events (step B1; docs/events.md) | `POST event_save` 7047, `POST event_cancel` 7096, `POST event_source` 7110, `POST event_source_check` 7159, `POST event_approve` 7182, `POST event_skip` 7230, `POST event_answer` 7244, `POST extra_save` 7271, `POST extra_drop` 7360, `POST photo_add` 7369, `POST photo_drop` 7416, `GET claims` 7430, `POST spots_hide` 7439, `POST mgr_mail` 7447, `POST claim_add` 7457, `POST claim_drop` 7509, `POST premium_ask` 7519, `POST space_set` 7544 |
+| school closings (step P8; docs/closures.md) | `GET closures` 7562, `POST closures_watch` 7569, `POST closure_policy` 7578, `GET closure_answer` 7595, `POST closure_answer` 7606, `POST closure_optin` 7623, `POST closure_test` 7636, `POST edit_add` 7646 |
+| a manager sets its own days, hours, cost, grades and pickup schools (see "a… | `POST listing_fields` 7669 |
+| more of the listing in the manager's own tools (step M2; see "more of the… | `POST listing_more` 7742 |
+| a profile | `GET profile` 7758, `GET plan_keys` 7766 |
+| the passport | `GET passport` 7793, `POST passport_save` 7797, `POST passport_reset` 7824, `POST school_save` 7843, `POST grades_save` 7853, `POST ages_save` 7866, `POST kids_save` 7880, `POST week_save` 7907, `POST week_delete` 7926, `POST summer_save` 7941, `POST summer_delete` 7951, `POST daysoff_save` 7958, `POST daysoff_delete` 7968, `POST share_one` 7976 |
+| groups | `POST group_create` 8021, `POST group_peek` 8039, `POST group_join` 8052, `POST invite_add` 8098, `POST invite_remove` 8121, `POST kid_save` 8132, `POST sync` 8162, `POST kid_delete` 8190, `GET group` 8198, `POST member_decide` 8224, `POST group_leave` 8247, `POST group_code` 8258, `POST group_rename` 8267, `POST group_delete` 8277 |
