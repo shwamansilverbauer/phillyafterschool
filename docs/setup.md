@@ -139,7 +139,7 @@ or Google, like any account). There is no shared password.
 |---|---|
 | `wording` | Edit and publish the site's wording and the emails' wording; leave and close notes on sentences |
 | `emails` | Open The site's emails (with "Send it to me") and Emails out |
-| `numbers` | Open Site numbers |
+| `numbers` | Open Site numbers and By school |
 | `listings` | See every listing's state on Listings, Claims, Premium listings, Updates to approve and Families asking: claimed or not, since when, premium or not, what waits, and its numbers. No manager's name or address, and no buttons |
 | `decide` | Decide claims, photos, words, offers and queue items; decline a held review; give a listing to an account by hand; make one premium. Sees managers' names and addresses. Includes `listings` |
 | `publish`, `mail`, `switches`, `accounts` | Approving run pull requests, Undo and publishing a review; Mail for you; turning a switch, the autopilot's mode and "Code merges by itself"; looking up an account. **Not offered yet**: they come with a second step at sign-in (step A5). Until then only owners have them, and a row that lists one is ignored (`TEAM_OFFERED`) |
@@ -164,6 +164,7 @@ below).
 | The site's emails, `/edit/emails/` | `emails` | Changing a sentence: `wording`. "Send it to me" (step A2): `emails` |
 | Emails out, `/edit/sent/` (step A2) | `emails` | |
 | Site numbers, `/edit/stats/` | `numbers` | |
+| By school, `/edit/stats/schools/` (step P9a) | `numbers` | |
 | Listings, `/edit/listings/` (step A3) | `listings`, to read and to download | Managers' names and addresses, on the page and in the download, what a manager wrote, the photos, and every button (they post to `/edit/claims/`): `decide` |
 | Families asking, `/edit/requests/` | `listings` | |
 | Claims, `/edit/claims/` | `listings`, to read | Every button ("Events: up to 10" among them), the "Who" column and the grant form: `decide` |
@@ -248,7 +249,7 @@ address changed, and no permission did.
   | To do | Needs you, Claims, Updates to approve, The queue |
   | Listings | Listings (step A3), Premium listings, Families asking |
   | Words and emails | Edit the site's wording, The site's emails, Emails out (step A2) |
-  | Numbers | Site numbers |
+  | Numbers | Site numbers, By school (step P9a) |
   | Running the site | What the autopilot merged, School closings, Switches |
   | People | People |
 

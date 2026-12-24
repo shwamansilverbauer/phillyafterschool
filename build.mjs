@@ -3061,6 +3061,8 @@ function privacyPage() {
     <li>${T(`Making an account also adds your name and email to our email list, kept by Klaviyo, for occasional news about the site. Every email has an unsubscribe link, and unsubscribing does not affect your account.`)}</li>
     <li>${T(`The email list also notes whether an account belongs to a parent or to someone who manages a program, so each gets only the news meant for them. For a manager it notes the name of the listing they hold.`)}</li>
     <li>${T(`A new account is asked for a first and last name, and may add a school and a neighborhood. The school and neighborhood set where lists start, and they are noted on the email list so news can be about where you are. Both are optional, and you can change or clear them on your account page.`)}</li>
+    <li>${T(`A link can say where it was shared (a flyer, a class chat, a program’s own page, a social post and so on) and which school it was for. If one of those brings you here, your browser remembers the first one. When you make an account, the account keeps that word and that school, so we can count which ways of telling families work, and your browser forgets them. Nothing else about how you got here is kept, and it is deleted with your account.`)}</li>
+    <li>${T(`Your account also keeps the last day you kept or changed a plan, so we can count how many families are using the planners. It is a date, never what was in the plan.`)}</li>
     <li>${T(`Once you have signed in, this device remembers one word, “parent” or “manager”. On the pages that load analytics, that word is passed along so we can count the two groups separately. Your name, your email address and anything in your profile are not.`)}</li>
     <li>${T(`There are no passwords. We email you a link and a 6-digit code; each works once and for 10 minutes. A cookie then keeps that device signed in until it goes 14 days without a visit, and for 90 days at most; you can sign out everywhere from your account page.`)}</li>
     <li>${T(`When you add a week to a group, we store the child’s first name as you type it and the programs on their current and upcoming weeks. We do not store a last name, school, address, pickup time, note, teacher’s name, photo, price or day-off plan.`)}</li>
@@ -3069,7 +3071,7 @@ function privacyPage() {
     <li>${T(`A group’s creator sees the name and email address of each adult in it; other members don’t.`)}</li>
     <li>${T(`Someone who joins to view only, such as a caregiver, can see and print the group and cannot change it.`)}</li>
     <li>${T(`Anyone in a group can print it or take a screenshot, so keep groups to people you know and would tell where your child is anyway.`)}</li>
-    <li>${T(`Accounts, profiles and groups are kept in a file on our web host, outside the public site. Google Analytics, Microsoft Clarity and Klaviyo’s script are not loaded on your account page, your profile page, on invitations or on group pages. Two pages around them do load them. The page where you create an account counts visits: its form is hidden in session recordings, and analytics is told only that a sign-up started, whether it used email or Google, and that it finished, never the address or a name. The Build your week page is hidden in session recordings too, and analytics is told only that something was kept or shared, never what or with whom.`)}</li>
+    <li>${T(`Accounts, profiles and groups are kept in a file on our web host, outside the public site. Google Analytics, Microsoft Clarity and Klaviyo’s script are not loaded on your account page, your profile page, on invitations or on group pages. Two pages around them do load them. The page where you create an account counts visits: its form is hidden in session recordings, and analytics is told only that a sign-up started, whether it used email or Google, that it finished, and, for a new account, the one word for where the link that brought you was shared, never the address or a name. The Build your week page is hidden in session recordings too, and analytics is told only that something was kept or shared, never what or with whom.`)}</li>
     <li>${T(`What that file holds about a child is encrypted: a first name, the programs on a week, a summer or days-off plan, and the name of a shared week. The key is a separate file on the host, so a copy of the database on its own shows none of it. Your plans also travel between your browser and the site over an encrypted connection.`)}</li>
 ${POSTMARK ? `    <li>${T(`The emails the site itself sends, such as sign-in codes, invitations and notices about a listing, are delivered by Postmark, an email delivery service. It is given the address and the message so it can deliver them, and it keeps a record of each one for a limited time so delivery problems can be traced. We have its tracking of opens and clicks turned off for these emails.`)} <a href="https://postmarkapp.com/privacy-policy" target="_blank" rel="noopener">${T(`Postmark’s privacy policy`)}</a>.</li>
 ` : ''}    <li>${T(`We keep a daily count of how many accounts, shared weeks and groups were made, to see whether this is used. The counts hold no names, addresses or weeks.`)}</li>
@@ -6786,7 +6788,7 @@ const GATED = !PREVIEW && !!GROUPS && ADMINS.length > 0;
 const TEAM_PERMS = [
   { id: 'wording', name: 'Wording', about: 'Edit and publish the site’s wording and the emails’ wording, and leave and close notes on sentences.' },
   { id: 'emails', name: 'Emails', about: 'Open The site’s emails and Emails out.' },
-  { id: 'numbers', name: 'Numbers', about: 'Open Site numbers.' },
+  { id: 'numbers', name: 'Numbers', about: 'Open Site numbers and By school.' },
   { id: 'listings', name: 'Listings', about: 'See every listing’s state: claimed or not, since when, premium or not, and what families asked for. No manager’s name or address, and no buttons.' },
   { id: 'decide', name: 'Decide', about: 'Decide claims, photos, words, offers and queue items, decline a held review, give a listing to an account by hand and make one premium. Sees managers’ names and addresses. Includes Listings.' },
   { id: 'publish', name: 'Publish', about: 'Approve or decline a run’s pull request, Undo, and publish a review.' },
@@ -6813,6 +6815,7 @@ const TEAM_PAGES = [
   ['edit/home/', 'Admin home', []],
   ['edit/needs/', 'Needs you', ['decide', 'publish', 'mail']],
   ['edit/stats/', 'Site numbers', ['numbers']],
+  ['edit/stats/schools/', 'By school', ['numbers']],   // step P9a: counts for each school, and where new accounts came from
   ['edit/switches/', 'Switches', []],
   ['edit/listings/', 'Listings', ['listings']],   // step A3: names, addresses, what a manager wrote and every button need decide
   ['edit/claims/', 'Claims', ['listings']],
@@ -6838,7 +6841,7 @@ const TEAM_GROUPS = [
   ['To do', ['edit/needs/', 'edit/claims/', 'edit/updates/', 'edit/queue/']],
   ['Listings', ['edit/listings/', 'edit/premium/', 'edit/requests/']],
   ['Words and emails', ['edit/', 'edit/emails/', 'edit/sent/']],
-  ['Numbers', ['edit/stats/']],
+  ['Numbers', ['edit/stats/', 'edit/stats/schools/']],
   ['Running the site', ['edit/autopilot/', 'edit/closures/', 'edit/switches/']],
   ['People', ['edit/people/']],
 ];
@@ -7071,7 +7074,7 @@ function admin_side($here, $up) {
 // makes, written in.
 function adminLayout({ title, description, pathName, hero, body, scripts = '' }) {
   const depth = pathName.split('/').filter(Boolean).length;
-  const up = depth > 1 ? '../' : '';   // from this page to /edit/
+  const up = '../'.repeat(depth - 1);   // from this page to /edit/ (a page can sit under another: edit/stats/schools/)
   const at = to => (up + to.slice(5)) || './';
   const editCfg = { js: link('assets/edit.js', depth) + EDIT_V, send: PREVIEW ? '' : link('edit/send.php', depth), home: link('edit/', depth), contact: cfg.contactEmail || '' };
   const staticSide = () => teamGroups().map(([name, ps]) => [name, ps.filter(([to]) => to === 'edit/' || to === 'edit/emails/')]).filter(([, ps]) => ps.length)
@@ -7192,7 +7195,7 @@ function editStatsPhp() {
   <?php } ?>
   <p class="hint">“Ever” counts everything since accounts began, including accounts and groups that were later deleted. Sign-ins by method and profile saves have been counted since October 6, 2026. Days are Philadelphia days, and “last 7 days” includes today.</p>
 <?php } ?>
-  <p>${PICKUP_ASKS ? '<a class="btn" href="../requests/">Families asking</a> ' : ''}<a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
+  <p><a class="btn" href="schools/">Numbers by school</a> ${PICKUP_ASKS ? '<a class="btn" href="../requests/">Families asking</a> ' : ''}<a class="btn" href="../">Back to editing</a> <a class="btn" href="../?out=1">Sign out</a></p>
 </div>`;
   const page = adminLayout({ title: 'Site numbers', description: 'Counts of accounts, shared weeks and groups.', pathName: 'edit/stats/', hero, body });
   const names = JSON.stringify(Object.fromEntries(schools.map(s => [s.id, s.shortName]))).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -7735,6 +7738,15 @@ $RB = array('days' => ${READ_BACK.readBackDays}, 'runs' => array(${READ_BACK.que
     .replace('/*LISTINGS*/', () => listingsPhp())
     .replace('/*API*/', () => apiConstsPhp(['HIT_KINDS', 'SPACE_DAYS', 'UNPAID_DAYS', 'REQUEST_KINDS']) + '\n' + apiFunctionsPhp(['now', 'today_ny', 'q', 'row', 'val', 'listings', 'school_names', 'stats_of', 'premium_mode', 'is_premium', 'stats_more', 'space_of',
       'request_on', 'request_serves', 'request_answer_of', 'requests_for_listing', 'events_on', 'events_rules', 'events_limit', 'events_used', 'event_built', 'event_state_words']));
+};
+// Numbers by school (step P9a): every school with a page, as this build has it (n: its name, a: the day its page went
+// live, r: the reviews on the site for the programs on its page, l: those programs' ids, every one running there, picking
+// up there or near it). The counts are the API's own functions, pasted in at /*API*/.
+const editSchoolsPhp = () => {
+  const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const rows = Object.fromEntries(schools.map(s => { const ps = forSchool(s); return [s.id, { n: s.shortName, a: s.added || '', r: ps.reduce((n, p) => n + allReviewsFor(p.id).length, 0), l: ps.map(p => p.id) }]; }));
+  return editAutopilotPage('src/server/edit-schools.php', { title: 'Numbers by school', description: 'How each school is growing, and where new accounts come from.', pathName: 'edit/stats/schools/', extra: `$SCHOOL_ROWS = json_decode('${php(rows)}', true);`, need: ['/*API*/'] })
+    .replace('/*API*/', () => apiFunctionsPhp(['q', 'val', 'today_ny', 'days_from', 'families_active', 'school_numbers']));
 };
 // People (step A1): everyone on the team and what each can do, for owners. The permissions in plain words, and the
 // presets, from TEAM_PERMS and TEAM_PRESETS at the top of the edit pages' section.
@@ -9363,6 +9375,7 @@ write('review/thanks/index.html', reviewThanksPage());
 write('review-policy/index.html', reviewPolicyPage());
 if (GATED) write('edit/index.php', editIndexPhp()); else write('edit/index.html', editPage());
 if (GATED && GROUPS) write('edit/stats/index.php', editStatsPhp());
+if (GATED && GROUPS) write('edit/stats/schools/index.php', editSchoolsPhp());
 if (GATED && GROUPS) write('edit/requests/index.php', editRequestsPhp());
 if (GATED && GROUPS) { write('edit/claims/index.php', editClaimsPhp('claims')); write('edit/updates/index.php', editClaimsPhp('updates')); if (GROUPS.premium !== 'off') write('edit/premium/index.php', editClaimsPhp('premium')); }
 if (GATED && GROUPS) write('edit/listings/index.php', editListingsPhp());

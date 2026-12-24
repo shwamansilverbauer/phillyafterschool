@@ -4,7 +4,7 @@
 // can skip straight to the page.
 import { test, ok, eq } from '../lib/harness.mjs';
 
-const PAGES = ['home/', 'needs/', 'claims/', 'updates/', 'queue/', 'premium/', 'requests/', '', 'emails/', 'stats/', 'autopilot/', 'switches/', 'people/'];
+const PAGES = ['home/', 'needs/', 'claims/', 'updates/', 'queue/', 'premium/', 'requests/', '', 'emails/', 'stats/', 'stats/schools/', 'autopilot/', 'switches/', 'people/'];
 
 test('the frame on a computer: the menu down the side, the page beside it with the room that is left, every admin page without an error, and a skip link for the keyboard', async (ctx) => {
   const { site } = ctx;

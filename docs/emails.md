@@ -417,6 +417,8 @@ calls `push_run` every ten minutes, so that is about 7:30-7:40; without it, the 
 in `site.config.json` turns it on (it is); `"off"` stops it, and the sign-up digest above comes back. It is editable at
 `/edit/emails/` as "The morning summary". What it says, counts and links only, never a parent's address:
 
+- **The number to watch** (step P9a): how many families planned or followed something in the last 30 days, with a link to
+  By school ("Numbers by school" in `docs/search-and-analytics.md`).
 - **Published yesterday:** each run pull request merged (code is on its own line, below), by the autopilot or by hand, with what it changed by kind
   (from its evidence file), the answers emailed to senders, managers' photos and words published, and anything undone;
   and (step P7) listings that went premium through Stripe, free programs that turned premium on, and cancellations,

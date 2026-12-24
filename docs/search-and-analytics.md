@@ -24,6 +24,71 @@ and `me` returns it as `role`. Four places use it:
 
 It is a word for counting: no name, address or listing goes to analytics with it. The privacy page says so.
 
+## Where a sign-up came from
+
+Step P9a of the master plan. A link can say where it was shared, and the first one that brings someone here is kept with
+the account they make, once, as a word and a school. It answers one question: which ways of telling families work.
+
+- **What a link says.** `utm_source` is one of nine words, and `utm_campaign` the id of the school the link was for, when
+  it was for one: `/nebinger/?utm_source=group&utm_campaign=nebinger`.
+
+  | `utm_source` | A link shared |
+  |---|---|
+  | `captain` | by a school's captain (step P9c) |
+  | `school` | on a school's own page or in its newsletter |
+  | `provider` | by a program, to its families |
+  | `flyer` | as a flyer's QR code (the premium flyer's, in `flyer()`, says so already) |
+  | `social` | in a social post |
+  | `group` | in a class chat or a parent group |
+  | `press` | in a news story |
+  | `email` | in an email. The date emails say `klaviyo` (`mailUrl()` in `build.mjs`), which counts as `email` |
+  | `paid` | in an ad |
+
+  Anything else is no source of ours and leaves nothing behind: the home screen's own tag, a shared week card's or summer
+  card's, an ad network's. The outreach emails' links carry no tag (Josh, Dec 9, 2026), so those sign-ups are direct.
+- **In the browser** (`SOURCES` near the top of `src/site.js`): the first tagged link a visitor arrives by is kept in
+  `localStorage` as `pas-src`, `group:nebinger` or just `flyer`, on whichever page it opened. A later one doesn't replace
+  it, a plain visit before it doesn't count as one, and someone signed in leaves nothing. It goes from the browser once
+  anyone signs in there.
+- **At sign-up.** Both sign-in forms (`signInBox()` in `src/groups.js`, and the review form's in `src/site.js`) send it as
+  `source` with `login_start` or `login_google`. `signup_source()` in `src/server/groups-api.php` checks it against
+  `SIGNUP_SOURCES`, the same nine words (a test compares the two lists), and drops a school with no page here. It waits
+  on the sign-in email's row (`logins.source`), so an account finished from the email's link on another device has it
+  too. `sign_in()` writes it when it makes the account, beside `users.origin`: `users.source`, one of the nine or
+  `direct`, and `users.source_school`. Nothing changes it afterwards, and it is deleted with the account. An account from
+  before this was built has `''` and is in none of the counts.
+- **In GA4.** `pas_signup`'s last step (`signed_in`, for a new account) carries `signup_source`, the word the account
+  keeps and never the school: the server's answer gives it, so the two splits agree. One new dimension, a row to add on
+  the Dimensions tab of the GA4 Admin sheet, and the Tag Manager file to import again.
+
+## Numbers by school
+
+`/edit/stats/schools/` ("By school" in the admin's side menu; step P9a; `src/server/edit-schools.php`, built by
+`editSchoolsPhp()`). It opens with `numbers`, only reads, and shows counts, never who. Four parts:
+
+- **The number to watch:** families who planned or followed something in the last 30 days (`families_active()` in the
+  API; the morning summary leads with the same one). A family is a household, so two co-parents are one. Following is
+  any follow begun in those days, by an account that isn't a program manager's. Planning is a week, a summer or a days-off
+  plan kept or changed, or an event put on My kids' calendar, in those days.
+- **How planning is counted.** Families' kept plans are never read to count them (rule 6 in the master plan's "Rules for
+  every step"). When a plan is saved, `planned_today()` writes that day in `users.planned`, over the one before it: a
+  date, nothing about the plan. The Build your week page sends its kept weeks along when it is only opened, so it says
+  itself whether one is really different (`changed` on `sync`, worked out in `src/groups.js`): looking at a plan isn't
+  planning. Counting starts the day this went live (`numbers_since` in `meta`, which the page shows), and a plan kept
+  before then counts once it is changed.
+- **The ladder** each school climbs, five steps in order: its page is live; ten accounts have saved it as their school;
+  it has a captain; a program that serves it has claimed its listing; its programs have three reviews between them. A
+  school stands on the last step it reached with none missed below (`school_ladder()`, with what each step asks for in
+  `LADDER`). Captains come with step P9c: until then `captains` is `null`, the step is passed over, and the page says so.
+- **Where new accounts came from:** each word above, over 7 days, 30 days and since the first one was kept, with the
+  schools whose links they were. Parents and program managers both.
+- **Every school with a page,** the furthest up the ladder first, then the most saved, then A to Z: its step and what's
+  next; the day its page went live (`added` in `data/schools.json`; the first five went up before that was kept); the
+  accounts that have it as their school; the families among them who planned in the last 30 days; the accounts that
+  follow its dates or get its Sunday email (`s:` and `w:` follows); the claimed listings among the programs on its page
+  (running there, picking up there or near it); and those programs' reviews on the site. Saved, planned and follows come
+  from `school_numbers()` in the API, so anything that counts a school later gives the same answer.
+
 ## Being found by search engines
 
 Six things, all built by `build.mjs` unless it says otherwise.
@@ -145,7 +210,7 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   `pas_dayoff_pick` (program_id, day, method), `pas_dayoff` (action, days_planned, children), `pas_summer` (action,
   weeks_covered, children), `pas_todo` (action, and days or weeks: how many camp days or camp weeks were ticked as signed up on the To do page),
   `pas_group_share` (method), `pas_cheer` (what: a milestone celebrated once).
-- **Accounts and asking.** `pas_signup` (step, method, role, account), `pas_plan_tour` (planner, view: a signed-out
+- **Accounts and asking.** `pas_signup` (step, method, role, account, and signup_source on a new account's last step: see "Where a sign-up came from"), `pas_plan_tour` (planner, view: a signed-out
   visitor flipping through a planner's tour), `pas_plan_cta` (place, next; with sign-up dates needing an account the
   place is also `dates-listing`, `dates-week` or `dates-page`, from a lock, or the sign-up calendar's line or a locked row, and next is
   `d` or `dates`), `pas_account_ask` (place), `pas_favorite`

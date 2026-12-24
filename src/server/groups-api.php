@@ -142,6 +142,15 @@ function db(): PDO {
     // every device, and gone with it. 1: the spots, "With premium" and the price are hidden.
     if (!in_array('spots_off', $cols, true)) $db->exec('ALTER TABLE users ADD COLUMN spots_off INTEGER NOT NULL DEFAULT 0');
     if (!in_array('told', $cols, true)) { $db->exec('ALTER TABLE users ADD COLUMN told INTEGER NOT NULL DEFAULT 0'); $db->exec('UPDATE users SET told = 1'); }
+    // How the account's owner found the site (step P9a), written once when it is made: a word of SIGNUP_SOURCES, or
+    // "direct"; '' on an account from before it was kept. source_school: the school the link was for, if it named one.
+    // planned: the last day the account kept or changed a plan, and never what was in it. The day these were added is
+    // the day counting began, kept once below (numbers_since), because "planned" is written over and can't say it.
+    $counting = !in_array('planned', $cols, true);
+    foreach (array('source', 'source_school', 'planned') as $col) if (!in_array($col, $cols, true)) $db->exec("ALTER TABLE users ADD COLUMN " . $col . " TEXT NOT NULL DEFAULT ''");
+    // What a sign-in email's own page said about it, carried until the code or the link is used, on whichever device.
+    $lcols = array(); foreach ($db->query('PRAGMA table_info(logins)') as $c) $lcols[] = $c['name'];
+    if (!in_array('source', $lcols, true)) $db->exec("ALTER TABLE logins ADD COLUMN source TEXT NOT NULL DEFAULT ''");
     // A group made by "share this week with one person" is marked, so joining it skips the question about whose week to add.
     $gcols = array();
     foreach ($db->query('PRAGMA table_info(grp)') as $c) $gcols[] = $c['name'];
@@ -224,6 +233,7 @@ function db(): PDO {
     $db->exec('CREATE INDEX IF NOT EXISTS push_subs_user ON push_subs (user_id)');
     $db->exec('CREATE TABLE IF NOT EXISTS push_sent (user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, k TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (user_id, k))');
     $db->exec('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+    if ($counting) $db->prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('numbers_since', ?)")->execute(array(today_ny()));   // step P9a
     queue_schema($db);   // the private queue's two tables (see "the private queue" below)
     mail_schema($db);    // the mailbox's tables (see "the mailbox" below)
     $db->exec("CREATE TABLE IF NOT EXISTS extras (id INTEGER PRIMARY KEY, claim_id INTEGER NOT NULL REFERENCES claims(id) ON DELETE CASCADE, listing TEXT NOT NULL, kind TEXT NOT NULL, body TEXT NOT NULL, until TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'new', created INTEGER NOT NULL, decided INTEGER NOT NULL DEFAULT 0)");
@@ -1332,6 +1342,43 @@ function my_groups(int $uid): array {
 }
 // "ready" means the account has the first and last name every account needs before it can make or join a group.
 function ready(array $u): bool { return $u['first'] !== '' && $u['last'] !== ''; }
+
+// ---------- numbers by school, and where a sign-up came from (step P9a; docs/search-and-analytics.md) ----------
+// The words a link can carry in utm_source to say where it was shared. site.js has the same list, and keeps the first
+// one that brings a visitor here, with the school the link was for ("group:nebinger"); a test compares the two lists.
+const SIGNUP_SOURCES = array('captain', 'school', 'provider', 'flyer', 'social', 'group', 'press', 'email', 'paid');
+// What the sign-in form handed over, as array(word, school). Anything that isn't on the list is "direct", and a school
+// that has no page here is left out.
+function signup_source(string $raw): array {
+  if (!preg_match('~^([a-z]{2,12})(?::([a-z0-9-]{1,80}))?$~', $raw, $m) || !in_array($m[1], SIGNUP_SOURCES, true)) return array('direct', '');
+  return array($m[1], isset($m[2]) && in_array($m[2], schools(), true) ? $m[2] : '');
+}
+// Someone kept or changed a plan just now: the day goes on their account. It is noted when it happens, so nothing ever
+// has to read the plans families keep to count them (rule 6 of the master plan's "Rules for every step").
+function planned_today(int $uid): void {
+  try { q('UPDATE users SET planned = ? WHERE id = ? AND planned != ?', array(today_ny(), $uid, today_ny())); } catch (Exception $e) { /* counting never gets in the way */ }
+}
+// The first of the last $n days, today included, Philadelphia time.
+function days_from(int $n): DateTime { return (new DateTime('now', new DateTimeZone('America/New_York')))->modify('-' . ($n - 1) . ' days')->setTime(0, 0); }
+// The one headline number: families who planned or followed something in the last 30 days. A family is a household, so
+// two co-parents are one. A program manager's follow isn't a family's; a manager who keeps a plan is one.
+function families_active(): int {
+  $from = days_from(30);
+  return (int) val("SELECT COUNT(DISTINCT COALESCE(NULLIF(u.home, 0), u.id)) FROM users u WHERE u.planned >= ? OR (u.origin != 'managers' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.user_id = u.id AND c.status != 'declined') AND EXISTS (SELECT 1 FROM follows f WHERE f.user_id = u.id AND f.created >= ?))", array($from->format('Y-m-d'), $from->getTimestamp()));
+}
+// By school id, for schools anyone has saved or follows: accounts with it saved as their school (saved), families with
+// it saved who kept or changed a plan in the last 30 days (planned), and accounts that follow its dates or get its
+// Sunday email (follows). Counts, never who.
+function school_numbers(): array {
+  $out = array();
+  $put = function (string $k, string $sql, array $args = array()) use (&$out) {
+    foreach (q($sql, $args) as $r) { $s = (string) $r['s']; if (!isset($out[$s])) $out[$s] = array('saved' => 0, 'planned' => 0, 'follows' => 0); $out[$s][$k] = (int) $r['n']; }
+  };
+  $put('saved', "SELECT school AS s, COUNT(*) AS n FROM users WHERE school != '' GROUP BY school");
+  $put('planned', "SELECT a.school AS s, COUNT(DISTINCT COALESCE(NULLIF(a.home, 0), a.id)) AS n FROM users a WHERE a.school != '' AND COALESCE(NULLIF(a.home, 0), a.id) IN (SELECT COALESCE(NULLIF(b.home, 0), b.id) FROM users b WHERE b.planned >= ?) GROUP BY a.school", array(days_from(30)->format('Y-m-d')));
+  $put('follows', "SELECT substr(k, 3) AS s, COUNT(DISTINCT user_id) AS n FROM follows WHERE live = 1 AND (k LIKE 's:%' OR k LIKE 'w:%') GROUP BY substr(k, 3)");
+  return $out;
+}
 
 // ---------- co-parents: two accounts, one set of plans ----------
 // An account can name one co-parent, by email. Once they accept, the two accounts use one set of plans: the weeks,
@@ -5607,6 +5654,10 @@ function owner_summary(string $today, string $clock, bool $force = false): array
   $sections = array();   // each: array(heading, lines), a line being array(text, link or '')
   /*EMAIL The morning summary (to the site's own address, about 7:30 each morning)*/
 
+  // The one number to watch (step P9a): families, not accounts, and never who.
+  try { $active = families_active(); } catch (Exception $e) { $active = 0; }
+  $sections[] = array(t(__T("The number to watch"), $v), array(array(t(__T("{families} planned or followed something in the last 30 days."), $v + array('families' => sum_plural($active, 'family', 'families'))), $site . '/edit/stats/schools/')));
+
   // Published yesterday.
   $lines = array();
   $KINDS = array('update' => array('update'), 'new-listing' => array('new listing'), 'new-school' => array('new school page'), 'link' => array('link'), 'date' => array('date'), 'note' => array('note'), 'told' => array('word from a program', 'words from programs'), 'review' => array('review'), 'news' => array('What’s new item', 'What’s new items'));
@@ -5765,12 +5816,14 @@ function owner_summary(string $today, string $clock, bool $force = false): array
 }
 
 // Signs this browser in as the account with this address, making the account if it is new.
-function sign_in(string $email, string $via, string $next, string $first = '', string $last = ''): void {
+// $came: what the page that asked said about how a new visitor found the site (step P9a). Only a new account keeps it.
+function sign_in(string $email, string $via, string $next, string $first = '', string $last = '', string $came = ''): void {
   $user = row('SELECT id, email, name, first, last, listed, school, grades, ages, origin, hood, phone, phone_ok FROM users WHERE email = ?', array($email));
   $new = false;
   if (!$user) {
     $origin = preg_match('~^(managers|directors)$~', $next) ? 'managers' : 'parents';   // which door they came in by
-    q('INSERT INTO users (email, created, via, origin) VALUES (?, ?, ?, ?)', array($email, now(), $via, $origin));
+    $source = signup_source($came);
+    q('INSERT INTO users (email, created, via, origin, source, source_school) VALUES (?, ?, ?, ?, ?, ?)', array($email, now(), $via, $origin, $source[0], $source[1]));
     $user = array('id' => (int) db()->lastInsertId(), 'email' => $email, 'name' => '', 'first' => '', 'last' => '', 'listed' => 0, 'school' => '', 'grades' => '', 'ages' => '', 'origin' => $origin, 'hood' => '', 'phone' => '', 'phone_ok' => 0);
     $new = true;
     bump('account');
@@ -5797,7 +5850,7 @@ function sign_in(string $email, string $via, string $next, string $first = '', s
   // refusal (already asked, the limit) never stops the sign-in: the page shows where the ask stands.
   $request = null;
   if (preg_match('~^r:(pickup):(p:[a-z0-9-]{1,80}):([a-z0-9-]{1,80})(?::([a-z.]{3,19}))?$~', $next, $m)) { $r = request_make($user, $m[1], $m[2], $m[3], isset($m[4]) && $m[4] !== '' ? explode('.', $m[4]) : null); $request = $r[0] ? $r[1] : array('error' => $r[1]); }
-  out(array('ok' => true, 'next' => $next, 'new' => $new, 'user' => me_out($user), 'groups' => my_groups($user['id']), 'asked' => $asked, 'request' => $request));
+  out(array('ok' => true, 'next' => $next, 'new' => $new, 'user' => me_out($user), 'groups' => my_groups($user['id']), 'asked' => $asked, 'request' => $request) + ($new ? array('source' => $source[0]) : array()));   // the word alone, for the page's own count of sign-ups
 }
 function http_get(string $url): string {
   if (function_exists('curl_init')) {
@@ -5973,7 +6026,7 @@ switch ($method . ' ' . $action) {
     $req = b64(random_bytes(18));
     $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
     q('DELETE FROM logins WHERE email = ? AND used = 0', array($email));   // only the newest email works
-    q('INSERT INTO logins (email, token_hash, req_hash, code_hash, next, expires) VALUES (?, ?, ?, ?, ?, ?)', array($email, h($token), h($req), h($req . ':' . $code), $next, now() + LINK_MINUTES * 60));
+    q('INSERT INTO logins (email, token_hash, req_hash, code_hash, next, expires, source) VALUES (?, ?, ?, ?, ?, ?, ?)', array($email, h($token), h($req), h($req . ':' . $code), $next, now() + LINK_MINUTES * 60, rtrim(implode(':', signup_source(str($in, 'source', 100))), ':')));
     $url = $CFG['siteUrl'] . '/account/#t=' . $token;
     $shown = substr($code, 0, 3) . ' ' . substr($code, 3);
     /*EMAIL Sign-in link and code*/
@@ -6009,7 +6062,7 @@ switch ($method . ' ' . $action) {
       }
     }
     q('UPDATE logins SET used = 1 WHERE id = ?', array($login['id']));
-    sign_in($login['email'], 'email', $login['next']);
+    sign_in($login['email'], 'email', $login['next'], '', '', (string) $login['source']);
   }
 
   // Signing in with Google instead of the emailed code.
@@ -6019,7 +6072,7 @@ switch ($method . ' ' . $action) {
     $next = str($in, 'next', 200);
     if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|groups(\?g=[A-Za-z0-9]{6,24})?|dates|d:(p|c|s):[a-z0-9-]{1,80}|[fv]:(p|c|s):[a-z0-9-]{1,80}|f:e:([pc]:[a-z0-9-]{1,80}|[a-z-]{2,20}@[a-z0-9-]{2,80})|a:[a-z0-9-]{1,80}|r:pickup:p:[a-z0-9-]{1,80}:[a-z0-9-]{1,80}(?::[a-z]{3}(?:\.[a-z]{3}){0,4})?)$~', $next)) $next = 'account';
     $g = google_email(str($in, 'credential', 4200));
-    sign_in($g['email'], 'google', $next, $g['first'], $g['last']);
+    sign_in($g['email'], 'google', $next, $g['first'], $g['last'], str($in, 'source', 100));
   }
 
   // Moving the account to a different email address. A code goes to the new address, and typing it on the account
@@ -6211,6 +6264,7 @@ switch ($method . ' ' . $action) {
     $err = event_put($u, str($in, 'id', 12), '');
     if ($err === 'full') fail('full', 'That’s the most events a calendar can hold (' . MAX_EVENT_ADDS . '). Take one off first.');
     if ($err !== '') fail('gone', 'That event isn’t coming up any more.', 404);
+    planned_today($u['id']);   // an event on My kids' calendar is a plan too (step B3)
     out(array('ok' => true) + events_marks($u) + (!empty($in['mine']) ? array('events' => events_mine($u)) : array()));
   }
   case 'POST event_remove': {
@@ -7920,6 +7974,7 @@ switch ($method . ' ' . $action) {
       $id = (int) db()->lastInsertId();
       bump('week_saved');
     }
+    planned_today($u['id']);
     out(array('ok' => true, 'week' => week_out(row('SELECT * FROM weeks WHERE id = ?', array($id)))));
   }
 
@@ -7945,6 +8000,7 @@ switch ($method . ' ' . $action) {
     $had = (bool) row('SELECT user_id FROM summers WHERE user_id = ?', array(home_id($u)));
     q('INSERT INTO summers (user_id, year, json, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET year = excluded.year, json = excluded.json, updated = excluded.updated', array(home_id($u), $s[0], seal($s[1]), now()));
     if (!$had) bump('summer_saved');
+    planned_today($u['id']);
     out(array('ok' => true, 'summer' => summer_out(home_id($u))));
   }
 
@@ -7962,6 +8018,7 @@ switch ($method . ' ' . $action) {
     $had = (bool) row('SELECT user_id FROM daysoffs WHERE user_id = ?', array(home_id($u)));
     q('INSERT INTO daysoffs (user_id, year, json, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET year = excluded.year, json = excluded.json, updated = excluded.updated', array(home_id($u), $s[0], seal($s[1]), now()));
     if (!$had) bump('daysoff_saved');
+    planned_today($u['id']);
     out(array('ok' => true, 'daysoff' => daysoff_out(home_id($u))));
   }
 
@@ -8184,6 +8241,9 @@ switch ($method . ' ' . $action) {
       week_follow($wid, household($u));
       $saved[] = array('id' => $wid, 'updated' => $t);
     }
+    // The page sends a sync when it is only opened too, and says whether a kept week is really different from the last
+    // time ("changed"). Nothing here compares the two: kept plans aren't read to count them.
+    if ($saved && !empty($in['changed'])) planned_today($u['id']);
     out(array('ok' => true, 'done' => $done, 'gone' => $gone, 'weeks' => $saved, 'weeksGone' => $lost));
   }
 

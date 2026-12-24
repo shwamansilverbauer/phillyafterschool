@@ -244,6 +244,9 @@ function staging_seed(PDO $db): void {
         $add->execute(array($p['email'], $p['first'] . ' ' . $p['last'], $p['first'], $p['last'], $t, $p['role'] === 'manager' ? 'managers' : 'parents', $p['role'] === 'parent' ? $school : '', $p['role'] === 'manager' ? 2 : 1));
         $ids[$p['role']] = (int) $db->lastInsertId();
       }
+      // the parent came by a class chat's link for their school, and planned today (step P9a), so By school has a row to show
+      $db->prepare("UPDATE users SET source = 'direct' WHERE source = ''")->execute();
+      $db->prepare("UPDATE users SET source = 'group', source_school = ?, planned = ? WHERE id = ?")->execute(array($school, today_ny(), $ids['parent']));
       // the parent's child's week: Monday, Wednesday and Friday at a program that serves the saved school
       $pick = '';
       foreach (programs() as $pid => $x) if (in_array($school, $x['schools'], true)) { $pick = $pid . '.' . $school; break; }

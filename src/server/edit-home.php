@@ -52,6 +52,7 @@ if (lst_plain($findQ) !== '') {
 $PAGES = array(
   'edit/needs/' => array($waiting ? ($waiting . ' waiting: ' . implode(', ', $parts) . '.') : 'Nothing is waiting for you.', 'Run pull requests the gate held, claims, reviews, managers’ photos and words, premium sign-ups, held queue items and mail, and the autopilot switch.'),
   'edit/stats/' => array($say('edit/stats/'), 'Accounts, plans, follows, asks and the share of accounts that follow something. Counts only.'),
+  'edit/stats/schools/' => array('', 'Each school’s step on the ladder, with its accounts, plans, follows, claimed listings and reviews, and where new accounts came from. Counts only.'),
   'edit/switches/' => array($say('edit/switches/'), 'Turn features on and off. Each change publishes the site again.'),
   'edit/listings/' => array($say('edit/listings/'), 'Every program and camp: claimed or not, premium, what each has and who’s asking, with filters and a download, and one page for each.'),
   'edit/claims/' => array('', 'The claims waiting for a yes, every claimed listing ten at a time with its premium, giving a listing by hand, and the hidden test listings.'),

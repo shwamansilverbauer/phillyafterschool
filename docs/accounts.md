@@ -225,7 +225,9 @@ These are the only parts of the site that store anything about a child on the se
 - **The numbers page.** `/edit/stats/`, behind the same sign-in as `/edit/`, shows counts: accounts, how they
   signed in, schools and weeks kept, weeks shared, groups, invitations, and a table by day. It prints no name,
   address, group name or week. The daily counts come from a `tally` table that holds a word, a date and a
-  number.
+  number. `/edit/stats/schools/` has the same for each school, and where new accounts came from ("Numbers by school" and
+  "Where a sign-up came from" in `docs/search-and-analytics.md`, step P9a). For it an account keeps two things more: how
+  its owner found the site (`users.source`, `source_school`), and the last day it kept or changed a plan (`planned`).
 - **The edit sign-in's key.** The cookie that says "signed in to /edit/" is signed with a key the server makes
   on first use and keeps in `phillyafterschool-edit.key` next to the public folder. It must never be derived
   only from values in this repository, which is public.
