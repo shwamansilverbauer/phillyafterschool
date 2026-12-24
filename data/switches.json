@@ -13,5 +13,6 @@
   "listingFrame": true,
   "eventsImport": true,
   "eventsFollow": true,
-  "premiumCta": true
+  "premiumCta": true,
+  "groupWho": false
 }

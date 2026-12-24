@@ -5,7 +5,7 @@
 //   an account     - an email address and the adult's first and last name
 //   a group        - a name, its owner, and a join code (kept encrypted)
 //   an invitation  - an email address a group's owner has invited; only invited addresses can join
-//   a membership   - who is in which group
+//   a membership   - who is in which group, and when they agreed that the others in it can see their name (step C10)
 //   a child        - a first name and the programs on their current and upcoming week (no school, address, note or photo)
 //   a profile      - only if the person asks: the school they saved, the grades their children are in (just the
 //                    grades), and a child's week (first name, programs, and the school each program is listed
@@ -50,6 +50,10 @@ const MAX_JOINED = 30;      // groups one person can be in
 const MAX_MEMBERS = 80;     // people in one group
 const MAX_KIDS = 6;         // children one member can add to one group
 const MAX_INVITES = 60;     // addresses one group can have invited
+const WHO_MAX = 20;         // adults a group holds with "groupWho" on (step C10): the people in it, and the invitations not used yet
+const WHO_DAYS = 30;        // after the notice to people already in groups: from then, whoever hasn't answered can't open the group until they do
+const WHO_HOURS = array(8, 21);   // Philadelphia time: when "someone joined" goes out for the joins that waited for the morning
+const WHO_A_RUN = 40;       // notices sent in one go before the rest wait for the next run, ten minutes later
 const MAX_SOLO = 12;        // "share this week with one person" lists one account can have (one per child)
 const MAX_WEEKS = 6;        // children's weeks one profile can hold
 const MAX_CLAIMS = 12;      // listings one account can claim
@@ -122,6 +126,9 @@ function db(): PDO {
     $db->exec('CREATE TABLE IF NOT EXISTS sessions (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, sid_hash TEXT NOT NULL UNIQUE, expires INTEGER NOT NULL, seen INTEGER NOT NULL)');
     $db->exec('CREATE TABLE IF NOT EXISTS grp (id TEXT PRIMARY KEY, name TEXT NOT NULL, owner_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, code_mac TEXT NOT NULL UNIQUE, code_enc TEXT NOT NULL, created INTEGER NOT NULL, expires INTEGER NOT NULL)');
     $db->exec('CREATE TABLE IF NOT EXISTS members (id INTEGER PRIMARY KEY, group_id TEXT NOT NULL REFERENCES grp(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, role TEXT NOT NULL, status TEXT NOT NULL, created INTEGER NOT NULL, UNIQUE (group_id, user_id))');
+    // When this person agreed that everyone in the group can see their name (step C10); 0 until they do.
+    $bcols = array(); foreach ($db->query('PRAGMA table_info(members)') as $c) $bcols[] = $c['name'];
+    if (!in_array('named', $bcols, true)) $db->exec('ALTER TABLE members ADD COLUMN named INTEGER NOT NULL DEFAULT 0');
     $db->exec('CREATE TABLE IF NOT EXISTS kids (id INTEGER PRIMARY KEY, member_id INTEGER NOT NULL REFERENCES members(id) ON DELETE CASCADE, name TEXT NOT NULL, now_json TEXT NOT NULL, next_json TEXT NOT NULL, updated INTEGER NOT NULL)');
     $db->exec('CREATE TABLE IF NOT EXISTS invites (id INTEGER PRIMARY KEY, group_id TEXT NOT NULL REFERENCES grp(id) ON DELETE CASCADE, email TEXT NOT NULL, created INTEGER NOT NULL, UNIQUE (group_id, email))');
     $db->exec('CREATE TABLE IF NOT EXISTS throttle (k TEXT NOT NULL, t INTEGER NOT NULL)');
@@ -1261,7 +1268,7 @@ function kid_out(array $k, bool $mine): array {
 }
 
 function membership(string $gid, int $uid): ?array {
-  $m = row('SELECT m.id, m.role, m.status, g.name, g.owner_id, g.expires, g.code_enc, g.solo FROM members m JOIN grp g ON g.id = m.group_id WHERE m.group_id = ? AND m.user_id = ? AND g.expires > ?', array($gid, $uid, now()));
+  $m = row('SELECT m.id, m.role, m.status, m.named, m.created, g.name, g.owner_id, g.expires, g.code_enc, g.solo FROM members m JOIN grp g ON g.id = m.group_id WHERE m.group_id = ? AND m.user_id = ? AND g.expires > ?', array($gid, $uid, now()));
   if ($m) $m['name'] = unseal($m['name']);
   return $m;
 }
@@ -1304,6 +1311,7 @@ function send_invite(array $u, array $g, string $gname, string $to): bool {
   $how = t(__T("To join, open this link and sign in with this email address ({email}):"), $v);
   $ifCode = t(__T("If it asks for a code:"), $v);
   $only = t(__T("Only invited addresses can join, and a group shows first names and programs only. If you don’t know {name}, ignore this email: nothing happens unless you join."), $v);
+  if (group_who_on()) $only = t(__T("Only invited addresses can join. A group shows the children’s first names and programs, and the name of each adult in it: if you join, everyone in it sees yours, and you see theirs. If you don’t know {name}, ignore this email: nothing happens unless you join."), $v);   // step C10
   $text = $what . "\n\n" . $how . "\n$url\n\n" . $ifCode . " $code\n\n" . $only . "\n";
   $html = email_html(t(__T("{name} invited you to “{group}”"), $v),
     paras(array(t(__T("{from} invited you to a private group, to share your children’s after-school weeks with each other."), $v)), 'margin:0 0 10px')
@@ -1314,6 +1322,14 @@ function send_invite(array $u, array $g, string $gname, string $to): bool {
 // Put one address on a group's list and email it. Returns 'sent', 'held' (on the list, email not sent), 'full' or 'self'.
 function invite_one(array $u, array $g, string $gid, string $e): string {
   if ($e === $u['email']) return 'self';   // the owner is already in
+  // Step C10: a share group holds WHO_MAX adults, counting the invitations not used yet. Over that, one already sent
+  // doesn't open, so it isn't sent again either; a new one is counted and added in the one statement.
+  if (group_who_on() && empty($g['solo'])) {
+    if (!invited($gid, $e)) {
+      if (!q('INSERT OR IGNORE INTO invites (group_id, email, created) SELECT ?, ?, ? WHERE (SELECT COUNT(*) FROM members WHERE group_id = ?) + (SELECT COUNT(*) FROM invites i WHERE i.group_id = ? AND NOT EXISTS (SELECT 1 FROM members m JOIN users u ON u.id = m.user_id WHERE m.group_id = i.group_id AND u.email = i.email)) < ' . WHO_MAX, array($gid, $e, now(), $gid, $gid))->rowCount()) return 'full';
+      bump('invite');
+    } elseif (group_size($gid)['n'] > WHO_MAX) return 'full';
+  }
   if (!invited($gid, $e)) {
     if ((int) val('SELECT COUNT(*) FROM invites WHERE group_id = ?', array($gid)) >= MAX_INVITES) return 'full';
     q('INSERT INTO invites (group_id, email, created) VALUES (?, ?, ?)', array($gid, $e, now()));
@@ -1331,14 +1347,193 @@ function need_owner(string $gid, array $u): array {
 }
 function my_groups(int $uid): array {
   $list = array();
-  foreach (q('SELECT g.id, g.name, g.solo, m.role, m.status, m.id AS mid FROM members m JOIN grp g ON g.id = m.group_id WHERE m.user_id = ? AND g.expires > ?', array($uid, now())) as $g) {
+  foreach (q('SELECT g.id, g.name, g.solo, m.role, m.status, m.named, m.created, m.id AS mid FROM members m JOIN grp g ON g.id = m.group_id WHERE m.user_id = ? AND g.expires > ?', array($uid, now())) as $g) {
     $item = array('id' => $g['id'], 'name' => unseal($g['name']), 'role' => $g['role'], 'status' => $g['status'], 'solo' => (bool) $g['solo'], 'kids' => array());
     foreach (q('SELECT id, name FROM kids WHERE member_id = ? ORDER BY id', array($g['mid'])) as $k) $item['kids'][] = array('id' => (int) $k['id'], 'name' => unseal($k['name']));
     if ($g['role'] === 'owner') $item['waiting'] = (int) val('SELECT COUNT(*) FROM members WHERE group_id = ? AND status = ?', array($g['id'], 'pending'));
+    if ($g['status'] === 'approved' && ($ask = who_state($g)) !== '') $item['ask'] = $ask;   // step C10: it has a question for them, or is closed to them until they answer it
     $list[] = $item;
   }
   usort($list, function ($a, $b) { return strcasecmp($a['name'], $b['name']) ?: strcmp($a['id'], $b['id']); });   // by name, as the database sorted them before names were encrypted
   return $list;
+}
+// ---------- who is in a group (step C10; docs/accounts.md, "Who’s in a group") ----------
+// With "groupWho" on (/edit/switches/), a parent in a group can always see who can see their child's plans: every member
+// gets the number of adults and their names, is told when someone joins, and a group holds WHO_MAX adults. Never an
+// address (those stay with the person who made the group), and never which child is whose. People who joined before were
+// promised the others wouldn't see their name, so each says yes first (members.named): until then they are in the number
+// and not in the names. They are told once, by an email an owner sends from Needs you; WHO_DAYS after it, someone who
+// still hasn't answered can't open the group until they do. A week shared with one person ("solo") has none of this.
+function group_who_on(): bool { global $CFG; if (isset($GLOBALS['PAS_WHO'])) return (bool) $GLOBALS['PAS_WHO']; return !empty($CFG['groupWho']); }   // the tests can turn it off for one request
+function who_now(): int { return isset($GLOBALS['PAS_CL_NOW']) ? (int) $GLOBALS['PAS_CL_NOW'] : now(); }   // the tests move the clock
+function who_ny(int $t, string $as): string { return (new DateTime('@' . $t))->setTimezone(new DateTimeZone('America/New_York'))->format($as); }
+// When someone who hasn't answered stops being able to open the group: WHO_DAYS after the last of the notices went, or
+// after they joined, if that was later. 0 while the notice hasn't gone: then nobody is ever shut out.
+function who_shuts(int $joined): int { $done = (int) meta_get('who_notice_done'); return $done > 0 ? max($done, $joined) + WHO_DAYS * 86400 : 0; }
+// Where one member stands (a row with role, named and created): '' named, or nothing to answer (the group's creator,
+// whose name is on every invitation; a week shared with one person; the switch off); 'ask' hasn't answered; 'shut'
+// hasn't, and the time is up.
+function who_state(array $m): string {
+  if (!group_who_on() || !empty($m['solo']) || $m['role'] === 'owner' || (int) $m['named'] > 0) return '';
+  $at = who_shuts((int) $m['created']);
+  return $at > 0 && who_now() >= $at ? 'shut' : 'ask';
+}
+// How full a group is: everyone in it, and every invited address that nobody in it has.
+function group_size(string $gid): array {
+  $in = (int) val('SELECT COUNT(*) FROM members WHERE group_id = ?', array($gid));
+  $invited = (int) val('SELECT COUNT(*) FROM invites i WHERE i.group_id = ? AND NOT EXISTS (SELECT 1 FROM members m JOIN users u ON u.id = m.user_id WHERE m.group_id = i.group_id AND u.email = i.email)', array($gid));
+  return array('in' => $in, 'invited' => $invited, 'n' => $in + $invited);
+}
+function who_closed(): void { fail('answer', 'This group is closed to you until you say whether the others can see your name. Open the group to answer.', 403); }
+function who_full(): void { fail('limit', 'That group is full right now. A group holds ' . WHO_MAX . ' adults, counting people who’ve been invited. Ask the person who invited you to make room.'); }
+// How many adults can see a group: everyone in it but those shut out.
+function who_can(string $gid): int {
+  $n = 0;
+  foreach (q("SELECT role, named, created FROM members WHERE group_id = ? AND status = 'approved'", array($gid)) as $x) if (who_state($x) !== 'shut') $n++;
+  return $n;
+}
+// This member's own question, when they have one: how many others would see their name, and the day the group closes
+// to them if they don't answer ('' while the notice hasn't gone).
+function who_mine(string $gid, array $m): ?array {
+  $st = who_state($m); if ($st === '') return null;
+  $at = who_shuts((int) $m['created']);
+  return array('state' => $st, 'others' => max(0, (int) val("SELECT COUNT(*) FROM members WHERE group_id = ? AND status = 'approved'", array($gid)) - 1), 'by' => $at > 0 ? who_ny($at, 'Y-m-d') : '');
+}
+// "Who can see this group", for a member: how many adults can, the names of those who agreed, how many haven't answered,
+// how many are shut out, and how many are invited and haven't joined. The person who made it first, then A to Z, so the
+// order says nothing about who added which child. The creator also gets how full it is.
+function who_out(string $gid, array $m): array {
+  $names = array(); $ask = 0; $shut = 0;
+  foreach (q("SELECT m.role, m.named, m.created, u.name FROM members m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? AND m.status = 'approved'", array($gid)) as $x) {
+    $st = who_state($x);
+    if ($st === 'shut') $shut++;
+    elseif ($st === 'ask') $ask++;
+    else $names[] = array('name' => (string) $x['name'], 'as' => in_array($x['role'], array('owner', 'viewer'), true) ? $x['role'] : '');
+  }
+  usort($names, function ($a, $b) { return ($b['as'] === 'owner' ? 1 : 0) <=> ($a['as'] === 'owner' ? 1 : 0) ?: strcasecmp($a['name'], $b['name']); });
+  $size = group_size($gid);
+  return array('n' => count($names) + $ask, 'names' => $names, 'ask' => $ask, 'shut' => $shut, 'invited' => $size['invited'], 'mine' => who_mine($gid, $m))
+    + ($m['role'] === 'owner' ? array('size' => $size['n'], 'max' => WHO_MAX) : array());
+}
+// Someone came in: everyone else in the group is told (the creator has an email of their own, as always), at most once a
+// group a day. The first of the day goes at once; any after it wait and go together the next morning. A join that waits
+// is a row in "throttle" ("whowait:<group>:<member>"), gone once it is told; "whotold:<group>" is when the last one went.
+function who_joined(string $gid, int $mid): void {
+  if (!group_who_on()) return;
+  q('INSERT INTO throttle (k, t) VALUES (?, ?)', array('whowait:' . $gid . ':' . $mid, who_now()));
+  // The answer goes to the person who joined first, where the host can do that; the emails follow it.
+  register_shutdown_function(function () use ($gid) {
+    ignore_user_abort(true);
+    if (function_exists('litespeed_finish_request')) litespeed_finish_request(); elseif (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    try { who_tell($gid, who_due($gid, false)); } catch (Exception $e) { /* not told yet: the morning's run tells them */ }
+  });
+}
+// The joins of a group that go out now, taken off the waiting list as they are read, so nobody is told twice. At once:
+// when nothing has gone out today and nobody waits from an earlier day. In the morning: when somebody does.
+function who_due(string $gid, bool $morning): array {
+  $today = who_ny(who_now(), 'Y-m-d'); $ids = array();
+  db()->exec('BEGIN IMMEDIATE');
+  try {
+    $last = (int) val('SELECT MAX(t) FROM throttle WHERE k = ?', array('whotold:' . $gid));
+    if ($last === 0 || who_ny($last, 'Y-m-d') !== $today) {
+      $range = array('whowait:' . $gid . ':', 'whowait:' . $gid . ';'); $old = false; $wait = array();
+      foreach (q('SELECT k, t FROM throttle WHERE k >= ? AND k < ? ORDER BY t', $range) as $r) { $wait[] = (int) substr((string) $r['k'], strlen($range[0])); if (who_ny((int) $r['t'], 'Y-m-d') !== $today) $old = true; }
+      if ($wait && $old === $morning) {
+        q('DELETE FROM throttle WHERE k >= ? AND k < ?', $range);
+        q('INSERT INTO throttle (k, t) VALUES (?, ?)', array('whotold:' . $gid, who_now()));
+        $ids = $wait;
+      }
+    }
+    db()->exec('COMMIT');
+  } catch (Exception $e) { db()->exec('ROLLBACK'); throw $e; }
+  return $ids;
+}
+// The email about them, to each member who was in the group before they came. Someone who left since is in neither list;
+// someone shut out still hears, because the week they put in is still there for the newcomer to see.
+function who_tell(string $gid, array $ids): int {
+  global $CFG;
+  if (!$ids) return 0;
+  $g = row('SELECT name, solo FROM grp WHERE id = ? AND expires > ?', array($gid, now())); if (!$g || !empty($g['solo'])) return 0;
+  $new = array(); $n = 0;
+  /*EMAIL Someone joined a group you’re in (to its other members)*/
+  foreach (q("SELECT m.id, m.role, m.named, u.name FROM members m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? AND m.status = 'approved' ORDER BY m.id", array($gid)) as $x) {
+    if (!in_array((int) $x['id'], $ids, true)) continue;
+    $new[(int) $x['id']] = ((int) $x['named'] > 0 ? (string) $x['name'] : t(__T("Someone who hasn’t said yet whether their name can show"))) . ($x['role'] === 'viewer' ? ' ' . t(__T("(viewing only)")) : '');
+  }
+  $url = $CFG['siteUrl'] . '/groups/?g=' . $gid;
+  foreach (q("SELECT m.id, u.email FROM members m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? AND m.status = 'approved' AND m.role != 'owner' ORDER BY m.id", array($gid))->fetchAll() as $to) {
+    $names = array(); foreach ($new as $id => $name) if ($id > (int) $to['id']) $names[] = $name;
+    if (!$names) continue;
+    $v = array('site' => $CFG['siteName'], 'group' => unseal($g['name']), 'count' => count($names), 'name' => count($names) < 2 ? $names[0] : implode(', ', array_slice($names, 0, -1)) . ' and ' . $names[count($names) - 1]);
+    $subject = count($names) < 2 ? t(__T("{name} joined {group}"), $v) : t(__T("{count} people joined {group}"), $v);
+    $what = t(__T("{name} joined the group “{group}” on {site}, so they can see the weeks in it."), $v);
+    $who = t(__T("The group’s page has everyone who can see it. If someone there surprises you, ask the person who made the group."), $v);
+    $foot = t(__T("You’re getting this because you’re in this group on {site}. It stops if you leave the group."), $v);
+    if (send_mail((string) $to['email'], $subject, $what . "\n\n" . $who . "\n$url\n\n" . $foot . "\n", email_html($subject, paras(array($what, $who)), t(__T("See who’s in it"), $v), $url, $foot), '', '', __EMAIL_ID__)) $n++;
+  }
+  return $n;
+}
+// The one notice to everyone already in a group, once an owner has pressed the button on Needs you ("who_notice_at" in
+// meta). By account, in order: "who_notice_upto" is the last one written to, moved before the email goes, so nobody is
+// ever written to twice. When there is nobody left, "who_notice_done" is when the thirty days begin.
+function who_notice(): int {
+  $n = 0;
+  if ((int) meta_get('who_notice_at') === 0 || (int) meta_get('who_notice_done') > 0) return 0;
+  while ($n < WHO_A_RUN) {
+    $was = meta_get('who_notice_upto');
+    $u = row('SELECT DISTINCT u.id, u.email FROM users u JOIN members m ON m.user_id = u.id JOIN grp g ON g.id = m.group_id WHERE u.id > ? AND ' . WHO_UNTOLD . ' ORDER BY u.id LIMIT 1', array((int) $was, now()));
+    if (!$u) { meta_set('who_notice_done', (string) who_now()); break; }
+    if (!q("UPDATE meta SET v = ? WHERE k = 'who_notice_upto' AND v = ?", array((string) $u['id'], $was))->rowCount()) break;   // another run has it
+    who_notice_send((int) $u['id'], (string) $u['email']); $n++;
+  }
+  return $n;
+}
+function who_notice_send(int $uid, string $to): bool {
+  global $CFG;
+  $ask = array(); $made = array();
+  foreach (q('SELECT g.id, g.name, m.role FROM members m JOIN grp g ON g.id = m.group_id WHERE m.user_id = ? AND ' . WHO_UNTOLD . ' ORDER BY m.id', array($uid, now())) as $g) {
+    if ($g['role'] === 'owner') $made[] = array($g['id'], unseal($g['name'])); else $ask[] = array($g['id'], unseal($g['name']));
+  }
+  $names = function (array $l) { $w = array_map(function ($g) { return '“' . $g[1] . '”'; }, $l); return count($w) < 2 ? implode('', $w) : implode(', ', array_slice($w, 0, -1)) . ' and ' . $w[count($w) - 1]; };
+  $all = array_merge($ask, $made);
+  /*EMAIL Everyone in a group can see who’s in it (one notice to the people already in groups)*/
+  $v = array('site' => $CFG['siteName'], 'groups' => $names($ask), 'yours' => $names($made), 'date' => who_ny(who_now() + WHO_DAYS * 86400, 'F j'), 'max' => WHO_MAX);
+  $lines = array(
+    t(__T("Until now, only the person who made a group on {site} could see who was in it. Everyone else saw the children’s first names and their programs."), $v),
+    t(__T("Those weeks say where a child will be after school, so every parent should know who can see them. From now on, everyone in a group sees the name of each adult in it, including anyone who’s only viewing, and hears when someone new joins."), $v));
+  if ($ask) {
+    $lines[] = t(__T("When you joined {groups}, we said the other members wouldn’t see your name. So it stays hidden until you say it’s OK."), $v);
+    $lines[] = t(__T("Open the group and pick one: “Show my name”, or “Leave this group”, which takes your children’s weeks out with you. If you’re in more than one, each has its own answer."), $v);
+    $lines[] = t(__T("If you haven’t picked by {date}, the group closes to you until you do. Nothing of yours is deleted, and “Show my name” opens it again right away."), $v);
+  }
+  if ($made) $lines[] = t(__T("You made {yours}. Your name was already on every invitation you sent, so everyone in it sees it, and there’s nothing for you to do."), $v);
+  $lines[] = t(__T("Your email address still goes only to the person who made the group, and nobody else is told which child is whose. A group now holds up to {max} adults."), $v);
+  $foot = t(__T("We’re sending this once, to everyone in a group on {site}."), $v);
+  $subject = t(__T("Everyone in your group can now see who’s in it"), $v);
+  $links = ''; $text = '';
+  foreach ($all as $g) {
+    $url = $CFG['siteUrl'] . '/groups/?g=' . $g[0]; $text .= "\n" . $g[1] . ': ' . $url;
+    if (count($all) > 1) $links .= '<p style="margin:12px 0 0"><a href="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '" style="color:#0F4D90;font-weight:bold">' . htmlspecialchars($g[1], ENT_QUOTES, 'UTF-8') . '</a></p>';
+  }
+  if (!$all) return false;
+  return send_mail($to, $subject, implode("\n\n", $lines) . "\n" . $text . "\n\n" . $foot . "\n",
+    email_html($subject, paras($lines) . $links, count($all) === 1 ? t(__T("Open the group"), $v) : '', $CFG['siteUrl'] . '/groups/?g=' . $all[0][0], $foot), '', '', __EMAIL_ID__);
+}
+// The ten-minute job's part: the notice while it is going out, how many are shut out the day the thirty days are up (a
+// count, once), and in the daytime the joins that waited for the morning.
+function who_run(): array {
+  $res = array('notice' => 0, 'told' => 0);
+  if (!group_who_on()) return $res;
+  $res['notice'] = who_notice();
+  $at = who_shuts(0);
+  if ($at > 0 && who_now() >= $at && q("INSERT OR IGNORE INTO meta (k, v) VALUES ('who_notice_shut', '1')")->rowCount()) {
+    $n = (int) val("SELECT COUNT(*) FROM members m JOIN grp g ON g.id = m.group_id WHERE m.role != 'owner' AND m.created <= ? AND " . WHO_UNTOLD, array((int) meta_get('who_notice_done'), now()));
+    if ($n > 0) q("INSERT INTO tally (k, day, n) VALUES ('who_shut', ?, ?) ON CONFLICT(k, day) DO UPDATE SET n = n + excluded.n", array(today_ny(), $n));
+  }
+  $hour = (int) who_ny(who_now(), 'G'); if ($hour < WHO_HOURS[0] || $hour >= WHO_HOURS[1]) return $res;
+  $gids = array(); foreach (q("SELECT DISTINCT k FROM throttle WHERE k >= 'whowait:' AND k < 'whowait;'") as $r) $gids[explode(':', (string) $r['k'])[1]] = true;
+  foreach (array_keys($gids) as $gid) { try { $res['told'] += who_tell((string) $gid, who_due((string) $gid, true)); } catch (Exception $e) { /* the next run, ten minutes on */ } }
+  return $res;
 }
 // "ready" means the account has the first and last name every account needs before it can make or join a group.
 function ready(array $u): bool { return $u['first'] !== '' && $u['last'] !== ''; }
@@ -1354,7 +1549,8 @@ function signup_source(string $raw): array {
   return array($m[1], isset($m[2]) && in_array($m[2], schools(), true) ? $m[2] : '');
 }
 // Someone kept or changed a plan just now: the day goes on their account. It is noted when it happens, so nothing ever
-// has to read the plans families keep to count them (rule 6 of the master plan's "Rules for every step").
+// has to read the plans families keep to count them (rule 6 of the master plan's "Rules for every step"). The planners
+// save when they are only opened too, so a save says whether the family changed anything ("changed").
 function planned_today(int $uid): void {
   try { q('UPDATE users SET planned = ? WHERE id = ? AND planned != ?', array(today_ny(), $uid, today_ny())); } catch (Exception $e) { /* counting never gets in the way */ }
 }
@@ -5688,7 +5884,7 @@ function owner_summary(string $today, string $clock, bool $force = false): array
   $codeWait = ap_code_waiting($db, $codeMode);   // step W1
   $waiting = needs_count($held, $prs) + count($codeWait);
   $parts = array();
-  foreach (array(array(count($codeWait), 'code pull request'), array(count($prs), 'run pull request'), array(count($held['claims']), 'claim'), array(count($held['reviews']), 'review'), array(count($held['photos']), 'photo'), array(count($held['extras']), 'manager’s words or offer', 'managers’ words or offers'), array(count($held['premium']), 'premium sign-up'), array(count($held['payments']), 'payment that matches no listing', 'payments that match no listing'), array(count($held['updates']), 'manager’s update to apply', 'managers’ updates to apply'), array(count($held['events']), 'event'), array(count($held['queue']), 'item a run held', 'items a run held'), array(count($held['mail']), 'email from a person', 'emails from people')) as $x) if ($x[0]) $parts[] = sum_plural($x[0], $x[1], isset($x[2]) ? $x[2] : '');
+  foreach (array(array(count($codeWait), 'code pull request'), array(count($prs), 'run pull request'), array(count($held['claims']), 'claim'), array(count($held['reviews']), 'review'), array(count($held['photos']), 'photo'), array(count($held['extras']), 'manager’s words or offer', 'managers’ words or offers'), array(count($held['premium']), 'premium sign-up'), array(count($held['payments']), 'payment that matches no listing', 'payments that match no listing'), array(count($held['updates']), 'manager’s update to apply', 'managers’ updates to apply'), array(count($held['events']), 'event'), array(count($held['groups']), 'notice to people in share groups', 'notices to people in share groups'), array(count($held['queue']), 'item a run held', 'items a run held'), array(count($held['mail']), 'email from a person', 'emails from people')) as $x) if ($x[0]) $parts[] = sum_plural($x[0], $x[1], isset($x[2]) ? $x[2] : '');
   $lines = array();
   $lines[] = array($waiting ? t(__T("{n} things wait for your say: {list}."), $v + array('n' => $waiting, 'list' => implode(', ', $parts))) : t(__T("Nothing is waiting for you."), $v), $site . '/edit/needs/');
   if ($mode !== '') $lines[] = array(t(__T("The autopilot is {mode}."), $v + array('mode' => $mode)), '');
@@ -5950,6 +6146,9 @@ if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') {
   // the managers' page opening on the listing (step M3): off or on for one request
   $tl = isset($in['test_lp']) && is_string($in['test_lp']) ? $in['test_lp'] : (isset($_GET['test_lp']) && is_string($_GET['test_lp']) ? $_GET['test_lp'] : (isset($_SERVER['HTTP_X_PAS_TEST_LP']) ? (string) $_SERVER['HTTP_X_PAS_TEST_LP'] : ''));
   if ($tl === 'on' || $tl === 'off') $GLOBALS['PAS_LP'] = $tl === 'on';
+  // who is in a group (step C10): off or on for one request; its clock is the closings' (test_clock, below)
+  $tw = isset($in['test_who']) && is_string($in['test_who']) ? $in['test_who'] : (isset($_GET['test_who']) && is_string($_GET['test_who']) ? $_GET['test_who'] : (isset($_SERVER['HTTP_X_PAS_TEST_WHO']) ? (string) $_SERVER['HTTP_X_PAS_TEST_WHO'] : ''));
+  if ($tw === 'on' || $tw === 'off') $GLOBALS['PAS_WHO'] = $tw === 'on';
   // bringing events in from a page or a sheet (step B2): off or on for one request
   $ti = isset($in['test_import']) && is_string($in['test_import']) ? $in['test_import'] : (isset($_GET['test_import']) && is_string($_GET['test_import']) ? $_GET['test_import'] : (isset($_SERVER['HTTP_X_PAS_TEST_IMPORT']) ? (string) $_SERVER['HTTP_X_PAS_TEST_IMPORT'] : ''));
   if ($ti === 'on' || $ti === 'off') $GLOBALS['PAS_IMPORT'] = $ti === 'on';
@@ -6719,6 +6918,7 @@ switch ($method . ' ' . $action) {
       'staging' => $test && empty($in['staging_go']) ? array('state' => 'test') : staging_watch($test),   // step S2
       'closures' => $test && empty($in['closures_go']) ? array('state' => 'test') : closures_watch(),   // step P8
       'eventsTold' => $test && empty($in['events_go']) ? array('state' => 'test') : events_tell($test && preg_match('/^\d{2}$/', str($in, 'events_hour', 2)) ? (int) str($in, 'events_hour', 2) : (int) $nyNow->format('G'), $test && isset($in['events_wait']) ? (int) $in['events_wait'] : EVENT_TELL_WAIT),   // step B3
+      'groupWho' => $test && empty($in['who_go']) ? array('state' => 'test') : who_run(),   // step C10
       'offsite' => offsite_run($test && !empty($in['offsite_force'])));
     if (!$dry && !$open) out(array('ok' => true, 'ran' => false, 'why' => 'outside the morning', 'told' => $told) + $off);
     if (!$dry) {
@@ -8000,7 +8200,7 @@ switch ($method . ' ' . $action) {
     $had = (bool) row('SELECT user_id FROM summers WHERE user_id = ?', array(home_id($u)));
     q('INSERT INTO summers (user_id, year, json, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET year = excluded.year, json = excluded.json, updated = excluded.updated', array(home_id($u), $s[0], seal($s[1]), now()));
     if (!$had) bump('summer_saved');
-    planned_today($u['id']);
+    if (($in['changed'] ?? null) !== false) planned_today($u['id']);   // false only from a planner that was just opened; a save that doesn't say (the To do page, My kids' calendar) counts
     out(array('ok' => true, 'summer' => summer_out(home_id($u))));
   }
 
@@ -8018,7 +8218,7 @@ switch ($method . ' ' . $action) {
     $had = (bool) row('SELECT user_id FROM daysoffs WHERE user_id = ?', array(home_id($u)));
     q('INSERT INTO daysoffs (user_id, year, json, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET year = excluded.year, json = excluded.json, updated = excluded.updated', array(home_id($u), $s[0], seal($s[1]), now()));
     if (!$had) bump('daysoff_saved');
-    planned_today($u['id']);
+    if (($in['changed'] ?? null) !== false) planned_today($u['id']);   // as for the summer
     out(array('ok' => true, 'daysoff' => daysoff_out(home_id($u))));
   }
 
@@ -8086,7 +8286,7 @@ switch ($method . ' ' . $action) {
     $code = new_code();
     db()->beginTransaction();
     q('INSERT INTO grp (id, name, owner_id, code_mac, code_enc, created, expires) VALUES (?, ?, ?, ?, ?, ?, ?)', array($gid, seal($name), $u['id'], code_mac($code), code_seal($code), now(), year_end()));
-    q('INSERT INTO members (group_id, user_id, role, status, created) VALUES (?, ?, ?, ?, ?)', array($gid, $u['id'], 'owner', 'approved', now()));
+    q('INSERT INTO members (group_id, user_id, role, status, created, named) VALUES (?, ?, ?, ?, ?, ?)', array($gid, $u['id'], 'owner', 'approved', now(), group_who_on() ? now() : 0));
     db()->commit();
     bump('group');
     out(array('ok' => true, 'id' => $gid, 'name' => $name, 'code' => $code));
@@ -8102,7 +8302,9 @@ switch ($method . ' ' . $action) {
     if (!$g) { note('join:' . $u['id']); fail('code', 'No group has that code. Check it against your invitation email.', 404); }
     $m = row('SELECT status FROM members WHERE group_id = ? AND user_id = ?', array($g['id'], $u['id']));
     if (!$m && !invited($g['id'], $u['email'])) { note('join:' . $u['id']); not_invited($u); }
-    out(array('ok' => true, 'id' => $g['id'], 'name' => $g['name'], 'solo' => (bool) $g['solo'], 'member' => (bool) $m, 'status' => $m ? $m['status'] : ''));
+    $who = group_who_on() && empty($g['solo']);   // step C10: how many adults can see the group, before they join it; the names come after
+    if ($who && !$m && group_size($g['id'])['n'] > WHO_MAX) who_full();
+    out(array('ok' => true, 'id' => $g['id'], 'name' => $g['name'], 'solo' => (bool) $g['solo'], 'member' => (bool) $m, 'status' => $m ? $m['status'] : '') + ($who ? array('adults' => who_can($g['id'])) : array()));
   }
 
   // Join a group: the code from the invitation, from an address the owner invited. Both, or nothing.
@@ -8119,14 +8321,20 @@ switch ($method . ' ' . $action) {
     $kid = isset($in['kid']) && is_array($in['kid']) ? $in['kid'] : null;
     $kidName = $kid ? first_name(str($kid, 'name', 40)) : '';
     if (!$viewer && $kidName === '') fail('kid', 'Add your child’s first name.');
-    $m = row('SELECT id, role, status FROM members WHERE group_id = ? AND user_id = ?', array($g['id'], $u['id']));
+    $m = row('SELECT id, role, status, named, created FROM members WHERE group_id = ? AND user_id = ?', array($g['id'], $u['id']));
     $isNew = !$m;
+    $who = group_who_on() && empty($g['solo']);   // step C10
+    if ($who && $m && who_state($m) === 'shut') who_closed();
     if (!$m) {
       if (!invited($g['id'], $u['email'])) not_invited($u);
+      // An invitation not used yet has its place already, so joining on one fills no new place; over the limit, none opens.
+      if ($who && group_size($g['id'])['n'] > WHO_MAX) who_full();
       if ((int) val('SELECT COUNT(*) FROM members WHERE group_id = ?', array($g['id'])) >= MAX_MEMBERS) fail('limit', 'That group is full.');
       if ((int) val('SELECT COUNT(*) FROM members WHERE user_id = ?', array($u['id'])) >= MAX_JOINED) fail('limit', 'You’re in as many groups as one person can be. Leave one first.');
       // The owner chose this address, so there is no second approval step.
-      q('INSERT INTO members (group_id, user_id, role, status, created) VALUES (?, ?, ?, ?, ?)', array($g['id'], $u['id'], $viewer ? 'viewer' : 'member', 'approved', now()));
+      // "named" from the page says its form told them everyone in the group will see their name. Without it (a page left
+      // open from before), they are asked when they open the group, like anyone who joined on the old promise.
+      q('INSERT INTO members (group_id, user_id, role, status, created, named) VALUES (?, ?, ?, ?, ?, ?)', array($g['id'], $u['id'], $viewer ? 'viewer' : 'member', 'approved', now(), $who && !empty($in['named']) ? now() : 0));
       $m = array('id' => (int) db()->lastInsertId(), 'role' => $viewer ? 'viewer' : 'member', 'status' => 'approved');
       bump('join');
     } elseif (!$viewer && $m['role'] === 'viewer') {
@@ -8148,6 +8356,7 @@ switch ($method . ' ' . $action) {
         t(__T("{name} joined your group “{group}” on {site}, from the address you invited ({email})."), $v) . "\n\n" . t(__T("If that isn’t who you expected, remove them here:"), $v) . "\n$url\n",
         email_html(t(__T("{name} joined {group}"), $v), paras(array(t(__T("{name} joined your group from the address you invited ({email}). If that isn’t who you expected, you can remove them."), $v))), t(__T("Open the group"), $v), $url, t(__T("You’re getting this because you made this group on {site}."), $v)), '', '', __EMAIL_ID__);
     }
+    if ($isNew && $who) who_joined($g['id'], (int) $m['id']);   // and everyone else in it (step C10)
     out(array('ok' => true, 'id' => $g['id'], 'name' => $g['name'], 'status' => $m['status'], 'kid' => $kidId, 'solo' => (bool) $g['solo']));
   }
 
@@ -8192,6 +8401,7 @@ switch ($method . ' ' . $action) {
     $m = membership($gid, $u['id']);
     if (!$m) fail('forbidden', 'You’re not in that group.', 403);
     if (!empty($m['solo']) && $m['role'] !== 'owner') fail('forbidden', 'This week was shared with you to look at. Only the person who shared it can change it.', 403);
+    if (who_state($m) === 'shut') who_closed();   // step C10
     $wid = isset($in['week']) ? (int) $in['week'] : 0;
     $kid = isset($in['kid']) && is_array($in['kid']) ? $in['kid'] : ($wid ? week_kid($wid, home_id($u)) : array());
     if ($kid === null) fail('gone', 'That week is no longer in your profile.', 404);
@@ -8254,7 +8464,8 @@ switch ($method . ' ' . $action) {
     out(array('ok' => true));
   }
 
-  // What a member sees: first names and programs. The owner also sees who is in the group and who is waiting.
+  // What a member sees: first names and programs, and, with step C10 on, how many adults can see the group and their
+  // names. The owner also sees who is in the group, with addresses and children, and who is waiting.
   case 'GET group': {
     $u = need_user();
     $gid = isset($_GET['g']) && is_string($_GET['g']) ? substr($_GET['g'], 0, 30) : '';
@@ -8262,6 +8473,9 @@ switch ($method . ' ' . $action) {
     if (!$m) fail('forbidden', 'You’re not in that group, or it no longer exists.', 403);
     $base = array('ok' => true, 'id' => $gid, 'name' => $m['name'], 'role' => $m['role'], 'status' => $m['status'], 'solo' => !empty($m['solo']), 'expires' => (new DateTime('@' . (int) $m['expires']))->setTimezone(new DateTimeZone('America/New_York'))->format('Y-m-d'));
     if ($m['status'] !== 'approved') out($base);   // waiting: the name of the group and nothing else
+    $who = group_who_on() && empty($m['solo']);
+    if ($who && who_state($m) === 'shut') out($base + array('shut' => true, 'who' => array('mine' => who_mine($gid, $m))));   // step C10: closed to them until they answer
+    if ($who) $base['who'] = who_out($gid, $m);
     $kids = array();
     foreach (q('SELECT k.*, m.user_id FROM kids k JOIN members m ON m.id = k.member_id WHERE m.group_id = ? AND m.status = ?', array($gid, 'approved')) as $k) {
       $kids[] = kid_out($k, (int) $k['user_id'] === $u['id']);
@@ -8281,6 +8495,30 @@ switch ($method . ' ' . $action) {
     out($base);
   }
 
+  // Who can see a group, on its own, for the places where a week is about to go into one (step C10). A week shared with
+  // one person has none of it.
+  case 'GET group_who': {
+    $u = need_user();
+    $gid = isset($_GET['g']) && is_string($_GET['g']) ? substr($_GET['g'], 0, 30) : '';
+    $m = membership($gid, $u['id']);
+    if (!$m || $m['status'] !== 'approved') fail('forbidden', 'You’re not in that group, or it no longer exists.', 403);
+    $base = array('ok' => true, 'id' => $gid, 'name' => $m['name']);
+    if (!group_who_on() || !empty($m['solo'])) out($base + array('who' => null));
+    if (who_state($m) === 'shut') out($base + array('shut' => true, 'who' => array('mine' => who_mine($gid, $m))));
+    out($base + array('who' => who_out($gid, $m)));
+  }
+
+  // "Show my name": this member agrees that everyone in this group can see it (step C10). One answer for each group;
+  // the other answer is group_leave. It opens the group again for someone it had closed to.
+  case 'POST group_named': {
+    $u = need_user();
+    $gid = str($in, 'group', 30);
+    $m = membership($gid, $u['id']);
+    if (!$m || $m['status'] !== 'approved') fail('forbidden', 'You’re not in that group, or it no longer exists.', 403);
+    if (who_state($m) !== '' && q('UPDATE members SET named = ? WHERE id = ? AND named = 0', array(who_now(), $m['id']))->rowCount()) bump('who_named');
+    out(array('ok' => true));
+  }
+
   case 'POST member_decide': {
     $u = need_user();
     $gid = str($in, 'group', 30);
@@ -8296,6 +8534,7 @@ switch ($method . ' ' . $action) {
         $v = array('site' => $CFG['siteName'], 'group' => $g['name']);
         send_mail($x['email'], t(__T("You’re in: {group}"), $v), t(__T("You’ve been approved to see “{group}” on {site}."), $v) . "\n\n$url\n",
           email_html(t(__T("You’re in: {group}"), $v), paras(array(t(__T("You’ve been approved. You can see the group’s weeks now."), $v))), t(__T("Open the group"), $v), $url, t(__T("You’re getting this because you asked to join this group on {site}."), $v)), '', '', __EMAIL_ID__);
+        if (empty($g['solo'])) who_joined($gid, $mid);   // step C10
       }
     } else {
       q('DELETE FROM members WHERE id = ?', array($mid));   // declining or removing takes their children's weeks with it
@@ -8310,6 +8549,7 @@ switch ($method . ' ' . $action) {
     $m = membership($gid, $u['id']);
     if (!$m) out(array('ok' => true));
     if ($m['role'] === 'owner') fail('owner', 'You made this group, so you can’t leave it. You can delete it instead.');
+    if (!empty($in['asked']) && who_state($m) !== '') bump('who_left');   // step C10: left when asked about showing their name
     q('DELETE FROM members WHERE id = ?', array($m['id']));
     out(array('ok' => true));
   }

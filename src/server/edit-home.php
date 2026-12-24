@@ -25,11 +25,11 @@ $modeInfo = $ready ? ap_mode($ctx) : array('mode' => '', 'code' => '');
 $mode = $modeInfo['mode'];
 $prs = $db !== null && isset($open['edit/needs/']) ? ap_waiting($db, $mode) : array();
 $held = isset($open['edit/needs/']) ? needs_held($db, $mode) : needs_held(null);
-list($held, $prs) = needs_for($held, $prs, edit_can('decide'), edit_can('publish'), edit_can('mail'));   // only what is theirs to do
+list($held, $prs) = needs_for($held, $prs, edit_can('decide'), edit_can('publish'), edit_can('mail'), $owner);   // only what is theirs to do
 $code = $db !== null && isset($open['edit/needs/']) && edit_can('publish-code') ? count(ap_code_waiting($db, isset($modeInfo['code']) ? (string) $modeInfo['code'] : '')) : 0;   // step W1: owners only
 $waiting = needs_count($held, $prs) + $code;
 $parts = array();
-foreach (array(array($code, 'code pull request', 'code pull requests'), array(count($prs), 'run pull request', 'run pull requests'), array(count($held['claims']), 'claim', 'claims'), array(count($held['reviews']), 'review', 'reviews'), array(count($held['photos']) + count($held['extras']), 'photo, word or offer', 'photos, words or offers'), array(count($held['premium']), 'premium sign-up', 'premium sign-ups'), array(count($held['payments']), 'payment', 'payments'), array(count($held['updates']), 'manager’s update', 'managers’ updates'), array(count($held['events']), 'event', 'events'), array(count($held['queue']), 'queue item', 'queue items'), array(count($held['mail']), 'email', 'emails')) as $p) if ($p[0] > 0) $parts[] = $p[0] . ' ' . ($p[0] === 1 ? $p[1] : $p[2]);
+foreach (array(array($code, 'code pull request', 'code pull requests'), array(count($prs), 'run pull request', 'run pull requests'), array(count($held['claims']), 'claim', 'claims'), array(count($held['reviews']), 'review', 'reviews'), array(count($held['photos']) + count($held['extras']), 'photo, word or offer', 'photos, words or offers'), array(count($held['premium']), 'premium sign-up', 'premium sign-ups'), array(count($held['payments']), 'payment', 'payments'), array(count($held['updates']), 'manager’s update', 'managers’ updates'), array(count($held['events']), 'event', 'events'), array(count($held['groups']), 'notice to people in share groups', 'notices to people in share groups'), array(count($held['queue']), 'queue item', 'queue items'), array(count($held['mail']), 'email', 'emails')) as $p) if ($p[0] > 0) $parts[] = $p[0] . ' ' . ($p[0] === 1 ? $p[1] : $p[2]);
 // The other cards' counts are the side menu's (admin_counts(), in the frame adminLayout() writes into every admin
 // page), so the two never disagree.
 $counts = admin_counts();

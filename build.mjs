@@ -107,6 +107,11 @@ const SWITCHES = [
     on: 'For a listing that isn’t premium, the bar across the top of the managers’ frame gets one yellow button, “Get premium”, one tap from any part of the listing. It opens a new item, last in the side menu: “What you get with premium”, everything premium includes on one screen, each line opening the part where it lives, then the price, “Turn on premium” and “See how it looks on your listing”. A listing that has signed up and not paid yet sees “Finish signing up” on the button. A program that is free for families sees the same with no price, and without the ten events and the Sponsored tile, which its premium doesn’t come with. A premium listing has no button and no price: the item is “Your premium”, what it has and where to use each thing. A link to #premium opens the item in place of the preview. “Hide the premium extras on this page” takes the button and the item away with the rest. What premium includes, its price and how it is paid for stay as they are. It needs “The managers page in a frame of its own” on.',
     off: 'No button in the bar and no item for premium: it shows as a spot beside each thing it extends, and under “How families see you”, with the price in that one place.',
     cost: 'Nothing.' },
+  // Who is in a group (step C10; docs/accounts.md, "Who's in a group").
+  { id: 'groupWho', key: 'groupWho', name: 'Who’s in a group', part: 'Step C10',
+    on: 'In a share group, a parent can always see who can see their child’s week. A group’s page, and the places where a week goes into one, say how many adults can see it and name them (first and last name, “made this group” or “viewing only”), with how many are invited and haven’t joined. Never an email address, and never whose child is whose. New members are told so before they join. People already in a group joined when the site said the others wouldn’t see their name, so each is asked once per group, “Show my name” or “Leave this group”, and until then is counted and not named. Everyone in a group is emailed when someone joins, at most once a group a day. A group holds 20 adults, counting invitations not used yet; a bigger one keeps everyone it has and can’t add more (Site numbers says how many are over). Turning this on emails nobody: Needs you then has one email to send to the people already in groups, when you’re ready. Thirty days after that, a group closes to anyone who hasn’t answered, until they do. A week shared with one person stays as it is.',
+    off: 'Only the person who made a group sees who is in it and is told when someone joins, and a group takes 80 people, as before. Answers already given are kept, and nobody is shut out.',
+    cost: 'Nothing new: emails through Postmark, inside the ones already paid for.' },
   { id: 'datesNeedAccount', key: 'datesNeedAccount', name: 'Sign-up dates need an account', part: 'Dec 2026',
     on: 'When sign-ups open stays open to everyone (it’s what parents search for). When an early price ends, when aid is due and the last day to enroll show only to someone signed in: on /sign-up-dates/, on every program and camp page, on a school’s list and in its “This week”. Signed out, each spot says what is posted (“When the price goes up is posted.”) with “Log in to see it” and “Create a free account”, which bring the person back to the same page. The Sign-up dates box on the home page shows only signed in. The pages stay in Google.',
     off: 'Everyone sees every date, as before, and the home page shows Sign-up dates to everyone. Date emails and update emails need an account (a follow) either way.',
@@ -3068,9 +3073,12 @@ function privacyPage() {
     <li>${T(`When you add a week to a group, we store the child’s first name as you type it and the programs on their current and upcoming weeks. We do not store a last name, school, address, pickup time, note, teacher’s name, photo, price or day-off plan.`)}</li>
     <li>${T(`Nobody can find a group or ask to join one. The person who made it invites email addresses, and only someone signed in with an invited address, who also has the code from the invitation, gets in. A group isn’t listed anywhere, and its link shows nothing to anyone else.`)}</li>
     <li>${T(`If someone invites you, they give us your email address so we can send the invitation and recognise you if you join. We keep it with that group, use it for nothing else, and delete it when you are removed or the group ends. The invitation shows the name and email of the person who invited you.`)}</li>
-    <li>${T(`A group’s creator sees the name and email address of each adult in it; other members don’t.`)}</li>
+${GROUP_WHO ? `    <li>${T(`Everyone in a group sees how many adults can see it and the first and last name of each one, and gets an email when someone new joins. Only the group’s creator sees email addresses, and which adult added which child.`)}</li>
+    <li>${T(`It wasn’t always so: only a group’s creator used to see those names. If you joined a group then, your name shows to the others once you say it can. Until you do, they see that someone hasn’t answered, and not who. We email you about it once. If you haven’t answered 30 days after that email, the group closes to you until you do, and nothing of yours is deleted. We keep the day you agreed for as long as you’re in the group.`)}</li>
+    <li>${T(`Someone who joins to view only, such as a caregiver, can see and print the group and cannot change it. The others see their name, marked “viewing only”.`)}</li>
+` : `    <li>${T(`A group’s creator sees the name and email address of each adult in it; other members don’t.`)}</li>
     <li>${T(`Someone who joins to view only, such as a caregiver, can see and print the group and cannot change it.`)}</li>
-    <li>${T(`Anyone in a group can print it or take a screenshot, so keep groups to people you know and would tell where your child is anyway.`)}</li>
+`}    <li>${T(`Anyone in a group can print it or take a screenshot, so keep groups to people you know and would tell where your child is anyway.`)}</li>
     <li>${T(`Accounts, profiles and groups are kept in a file on our web host, outside the public site. Google Analytics, Microsoft Clarity and Klaviyo’s script are not loaded on your account page, your profile page, on invitations or on group pages. Two pages around them do load them. The page where you create an account counts visits: its form is hidden in session recordings, and analytics is told only that a sign-up started, whether it used email or Google, that it finished, and, for a new account, the one word for where the link that brought you was shared, never the address or a name. The Build your week page is hidden in session recordings too, and analytics is told only that something was kept or shared, never what or with whom.`)}</li>
     <li>${T(`What that file holds about a child is encrypted: a first name, the programs on a week, a summer or days-off plan, and the name of a shared week. The key is a separate file on the host, so a copy of the database on its own shows none of it. Your plans also travel between your browser and the site over an encrypted connection.`)}</li>
 ${POSTMARK ? `    <li>${T(`The emails the site itself sends, such as sign-in codes, invitations and notices about a listing, are delivered by Postmark, an email delivery service. It is given the address and the message so it can deliver them, and it keeps a record of each one for a limited time so delivery problems can be traced. We have its tracking of opens and clicks turned off for these emails.`)} <a href="https://postmarkapp.com/privacy-policy" target="_blank" rel="noopener">${T(`Postmark’s privacy policy`)}</a>.</li>
@@ -3173,7 +3181,7 @@ ${GROUPS.photos || GROUPS.premium !== 'off' ? `    <li>${T(`A photo you send for
   <p>${T(`To have a review taken down, your email address removed from the date emails, or a suggestion and your contact details deleted, email`)} ${mail}${T(`. Say what you sent and roughly when, and it will be removed.`)}</p>${GROUPS ? `
   <p>${T(`You can delete your account, and everything kept with it, from your account page. To ask what we hold about you or your child, or for anything else about your information, write to the same address.`)}</p>` : ''}${cfg.termsOperator ? `
   <p>${T(`{site} is run by {who}, a Pennsylvania limited liability company.`, { site: cfg.siteName, who: cfg.termsOperator })}</p>` : ''}
-  <p class="hint">${T(`Last updated {date}. If this page changes in a way that matters, the date changes with it.`, { date: longDate([cfg.privacyUpdated || TODAY, EVENTS_FOLLOW ? PRIVACY_EVENTS : ''].sort().pop()) })}</p>
+  <p class="hint">${T(`Last updated {date}. If this page changes in a way that matters, the date changes with it.`, { date: longDate([cfg.privacyUpdated || TODAY, EVENTS_FOLLOW ? PRIVACY_EVENTS : '', GROUP_WHO ? PRIVACY_WHO : ''].sort().pop()) })}</p>
 </div>`;
   return layout({ title: 'Privacy', description: `What ${cfg.siteName} collects, where it goes and how to have it removed, in plain English.`, pathName: 'privacy/', depth: 1, current: null, hero, body, showStreet: 'parked' });
 }
@@ -4280,7 +4288,7 @@ function planShow(kind, depth) {
     </div>
   </div>`;
 }
-const groupsAttrs = depth => `data-groups data-root="${link('', depth) === './' ? '' : link('', depth).replace(/index\.html$/, '')}" data-index="${PREVIEW ? 'index.html' : ''}" data-api="${PREVIEW ? '' : link('groups/api.php', depth)}"${GROUPS.klaviyoList && ALERTS?.klaviyoKey ? ` data-kl-key="${esc(ALERTS.klaviyoKey)}" data-kl-list="${esc(GROUPS.klaviyoList)}"` : ''}${ALERTS ? ` data-dates-key="${esc(ALERTS.klaviyoKey)}" data-dates-list="${esc(ALERTS.listId)}"` : ''}${GROUPS.google && !PREVIEW ? ` data-google="${esc(GROUPS.google)}"` : ''} data-pilot="${GROUPS.pilot ? 1 : 0}"${YEAR_PAGE && !PREVIEW ? ' data-year="1"' : ''}${REQUESTS.length ? ` data-requests="${REQUESTS.join(',')}"` : ''}${FIRST_FOLLOW ? ' data-first-follow="1"' : ''}${EVENTS_FOLLOW ? ` data-events-follow="1"${SIGNUP_DATES ? ' data-dates-page="1"' : ''}` : ''}${KIDS && depth === 1 ? ` data-kids="${link('assets/kids-corner.js', depth)}${KIDS_V}" data-kids-data="${link('assets/kids-corner.json', depth)}${kidsDataV()}"` : ''}`;
+const groupsAttrs = depth => `data-groups data-root="${link('', depth) === './' ? '' : link('', depth).replace(/index\.html$/, '')}" data-index="${PREVIEW ? 'index.html' : ''}" data-api="${PREVIEW ? '' : link('groups/api.php', depth)}"${GROUPS.klaviyoList && ALERTS?.klaviyoKey ? ` data-kl-key="${esc(ALERTS.klaviyoKey)}" data-kl-list="${esc(GROUPS.klaviyoList)}"` : ''}${ALERTS ? ` data-dates-key="${esc(ALERTS.klaviyoKey)}" data-dates-list="${esc(ALERTS.listId)}"` : ''}${GROUPS.google && !PREVIEW ? ` data-google="${esc(GROUPS.google)}"` : ''} data-pilot="${GROUPS.pilot ? 1 : 0}"${YEAR_PAGE && !PREVIEW ? ' data-year="1"' : ''}${REQUESTS.length ? ` data-requests="${REQUESTS.join(',')}"` : ''}${FIRST_FOLLOW ? ' data-first-follow="1"' : ''}${GROUP_WHO ? ' data-group-who="1"' : ''}${EVENTS_FOLLOW ? ` data-events-follow="1"${SIGNUP_DATES ? ' data-dates-page="1"' : ''}` : ''}${KIDS && depth === 1 ? ` data-kids="${link('assets/kids-corner.js', depth)}${KIDS_V}" data-kids-data="${link('assets/kids-corner.json', depth)}${kidsDataV()}"` : ''}`;
 // ---------- directors: which listings can be claimed, and how ----------
 // Someone who runs a program claims its listing by signing in with an email address at the listing's own website
 // address. That is proof enough for a program with its own site ("match"). Where the address is shared by many
@@ -4336,6 +4344,10 @@ const LISTING_FRAME = LISTING_PAGE && cfg.groups.listingFrame === true;
 const listingFrameHead = depth => `
 <link rel="stylesheet" href="${link('assets/frame.css', depth)}${stamp('src/frame.css')}">
 <script>(function(h){try{var s=localStorage;if(s.getItem('pas-in')==='1'&&s.getItem('pas-role')==='manager'&&+s.getItem('pas-claims')>0&&s.getItem('pas-lf')!=='0'&&s.getItem('pas-edit')!=='1')h.className+=' mf'}catch(e){}addEventListener('load',function(){if(!document.querySelector('.lf-top'))h.classList.remove('mf')})})(document.documentElement)</script>`;
+// Who is in a share group (step C10): "groupWho" on /edit/switches/. The mark is on the page's own box (data-group-who, in
+// groupsAttrs()), and groups.js goes by it for its words; the API has it as "groupWho".
+const GROUP_WHO = !!GROUPS && cfg.groups.groupWho === true;
+const PRIVACY_WHO = '2026-12-24';   // the day the privacy page's lines about it were written: they, and this date, show only while it is on, like PRIVACY_EVENTS
 // "Get premium" in the frame's bar, and what premium includes as an item (step M6): "premiumCta" on /edit/switches/, only
 // with the frame on. A mark on the page's own box too (data-pm-cta), which groups.js goes by.
 const PREMIUM_CTA = LISTING_FRAME && cfg.groups.premiumCta === true;
@@ -5948,7 +5960,8 @@ function joinPage() {
     <h2>${T(`What gets shared`)}</h2>
     <ul>
       <li>${T(`A child’s first name and the programs on their week. No last names, addresses, notes or photos.`)}</li>
-      <li>${T(`Only the people invited by email address can see it. Its link shows nothing to anyone else.`)}</li>
+      <li>${T(`Only the people invited by email address can see it. Its link shows nothing to anyone else.`)}</li>${GROUP_WHO ? `
+      <li>${T(`In a group, everyone sees the name of each adult in it, so you always know who can see your child’s week.`)}</li>` : ''}
       <li>${T(`If you add your own child’s week to a group, you can take it back out, leave the group or delete your account at any time.`)}</li>
     </ul>
     <p><a href="${link('privacy/', 1)}#groups">${T(`The full details are on the privacy page.`)}</a></p>
@@ -5971,7 +5984,7 @@ function groupPage() {
 // The server side: one file, copied from src/server with the few settings it needs.
 function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
-  const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, listingPage: LISTING_PAGE, ...READ_BACK, ...MORE_FIELDS, ...EVENTS_CONF() });
+  const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, listingPage: LISTING_PAGE, groupWho: GROUP_WHO, ...READ_BACK, ...MORE_FIELDS, ...EVENTS_CONF() });
   let src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
   checkSendIds(src, 'src/server/groups-api.php');   // every email it sends is counted under its own name (step A2)
   // A staging copy (step S1): the database starts with four made-up accounts, and a notification, a commit, Google and a
@@ -7257,6 +7270,11 @@ if ($have) {
   $tiles[] = array($n('SELECT COUNT(*) FROM grp WHERE solo = 1 AND expires > ?', array($t)), 'weeks shared with one person or more', $n('SELECT COUNT(*) FROM members m JOIN grp g ON g.id = m.group_id WHERE g.solo = 1 AND m.role != ?', array('owner')) . ' people have opened one');
   $tiles[] = array($n('SELECT COUNT(*) FROM grp WHERE solo = 0 AND expires > ?', array($t)), 'groups', $n("SELECT COUNT(*) FROM (SELECT g.id FROM grp g JOIN members m ON m.group_id = g.id WHERE g.solo = 0 AND m.status = 'approved' GROUP BY g.id HAVING COUNT(*) >= 2)") . ' have two or more adults; the biggest has ' . $n("SELECT COALESCE(MAX(c), 0) FROM (SELECT COUNT(*) AS c FROM members m JOIN grp g ON g.id = m.group_id WHERE g.solo = 0 AND m.status = 'approved' GROUP BY m.group_id)"));
   $tiles[] = array($n("SELECT COUNT(DISTINCT m.user_id) FROM members m JOIN grp g ON g.id = m.group_id WHERE g.solo = 0 AND m.status = 'approved'"), 'adults in groups', $n('SELECT COUNT(*) FROM kids k JOIN members m ON m.id = k.member_id JOIN grp g ON g.id = m.group_id WHERE g.solo = 0') . ' children’s weeks in them');
+  // Step C10: a group holds 20 adults, counting the invitations nobody has used. Shown with the switch off too, because it is what to look at before turning it on.
+  $over = $n('SELECT COUNT(*) FROM grp g WHERE g.solo = 0 AND g.expires > ? AND (SELECT COUNT(*) FROM members m WHERE m.group_id = g.id) + (SELECT COUNT(*) FROM invites i WHERE i.group_id = g.id AND NOT EXISTS (SELECT 1 FROM members m JOIN users u ON u.id = m.user_id WHERE m.group_id = i.group_id AND u.email = i.email)) > 20', array($t));
+  $tiles[] = array($over, 'groups over 20 adults', 'counting people invited who haven’t joined. ${GROUP_WHO ? 'They keep everyone they have and can’t add more' : 'With “Who’s in a group” on, they keep everyone they have and can’t add more'}');${GROUP_WHO ? `
+  $tally = function ($k) use ($n) { return $n('SELECT COALESCE(SUM(n), 0) FROM tally WHERE k = ?', array($k)); };
+  $tiles[] = array($n("SELECT COUNT(DISTINCT m.user_id) FROM members m JOIN grp g ON g.id = m.group_id WHERE g.solo = 0 AND g.expires > ? AND m.status = 'approved' AND m.role != 'owner' AND m.named = 0", array($t)), 'adults in groups who haven’t said whether their name can show', $tally('who_named') . ' answers of “Show my name” so far, ' . $tally('who_left') . ' left a group when asked, ' . $tally('who_shut') . ' hadn’t answered 30 days after the notice');` : ''}
   $invites = $n('SELECT COUNT(*) FROM invites');
   $joined = $n('SELECT COUNT(*) FROM invites i WHERE EXISTS (SELECT 1 FROM members m JOIN users u ON u.id = m.user_id WHERE m.group_id = i.group_id AND u.email = i.email)');
   $tiles[] = array($invites, 'invitations outstanding or accepted', $joined . ' accepted, ' . ($invites - $joined) . ' not yet');
@@ -7372,7 +7390,7 @@ ${page}`;
 // The site's own emails, each rendered once with sample values so their sentences can be edited like a page's.
 // Sentences come from __T("…") in src/server/groups-api.php (see phpCopy); {words} show the sample here and are
 // filled in for real when an email is sent.
-const EMAIL_SAMPLE = { event: 'Holiday Singalong', eventday: 'Sat, Dec 12', newtime: 'Saturday, December 19, 2026, 4 to 5 pm', newplace: 'The Maple Street Library', oldtime: 'Saturday, December 12, 2026, 4 to 5 pm', oldplace: 'The Maple Street Gym', made: 'Dec 22', m: '2', families: '3 families', site: cfg.siteName, subject: 'About what you sent to ' + cfg.siteName + ': Maple Street Arts Club', outcome: 'Not added (not-a-program)', code: '123 456', minutes: '20', name: 'Sam Rivera', from: 'Sam Rivera (sam@example.com)', first: 'Sam', email: 'you@example.com', contact: cfg.contactEmail || 'contact@example.com', times: '120 times', before: '96', address: 'you@example.com', newAddress: 'new@example.com', group: 'Tuesday crew', listing: 'Maple Street Arts Club', program: 'Maple Street Arts Club', count: '3', n: '3', question: 'Is the Thursday clinic still 3:30 to 5:30?', days: '7', numbers: 'Opened 120 times, 14 clicks to your sign-up page, on 9 plans.', todo: 'Mark whether there’s space.', more: '1', school: 'Nebinger', programs: '3 programs are', what: 'Maple Street Arts Club', pr: '41', title: 'Weekly queue, 30 Nov', undo: '44', list: '2 run pull requests, 1 claim', mode: 'shadow', parents: '4', managers: '1', week: '19', run: 'Five schools a day', when: 'Mon Nov 30, 6:12 am', day: 'Monday, November 30', why: 'github 502', prs: '9', files: '12', tokens: '1,840,000', emails: '212',
+const EMAIL_SAMPLE = { groups: '“Tuesday crew” and “Room 12”', yours: '“Saturday swim”', date: 'January 23', max: '20', event: 'Holiday Singalong', eventday: 'Sat, Dec 12', newtime: 'Saturday, December 19, 2026, 4 to 5 pm', newplace: 'The Maple Street Library', oldtime: 'Saturday, December 12, 2026, 4 to 5 pm', oldplace: 'The Maple Street Gym', made: 'Dec 22', m: '2', families: '3 families', site: cfg.siteName, subject: 'About what you sent to ' + cfg.siteName + ': Maple Street Arts Club', outcome: 'Not added (not-a-program)', code: '123 456', minutes: '20', name: 'Sam Rivera', from: 'Sam Rivera (sam@example.com)', first: 'Sam', email: 'you@example.com', contact: cfg.contactEmail || 'contact@example.com', times: '120 times', before: '96', address: 'you@example.com', newAddress: 'new@example.com', group: 'Tuesday crew', listing: 'Maple Street Arts Club', program: 'Maple Street Arts Club', count: '3', n: '3', question: 'Is the Thursday clinic still 3:30 to 5:30?', days: '7', numbers: 'Opened 120 times, 14 clicks to your sign-up page, on 9 plans.', todo: 'Mark whether there’s space.', more: '1', school: 'Nebinger', programs: '3 programs are', what: 'Maple Street Arts Club', pr: '41', title: 'Weekly queue, 30 Nov', undo: '44', list: '2 run pull requests, 1 claim', mode: 'shadow', parents: '4', managers: '1', week: '19', run: 'Five schools a day', when: 'Mon Nov 30, 6:12 am', day: 'Monday, November 30', why: 'github 502', prs: '9', files: '12', tokens: '1,840,000', emails: '212',
   // the mailbox's replies and the outreach sender's emails (scaling plan, Phase 5)
   // People (step A1): an owner adding someone to the team
   by: 'Dana', preset: 'Marketing', pages: 'Admin home, Site numbers, Switches, Claims, Updates to approve, Families asking, Edit the site’s wording', home: (cfg.siteUrl || '') + '/edit/home/', people: (cfg.siteUrl || '') + '/edit/people/',
@@ -7570,6 +7588,7 @@ $REVIEW_FRESH = ${JSON.stringify(REVIEW_NEW_ACCOUNT)};
 $PEOPLE_MAIL = ${JSON.stringify(PEOPLE_MAIL)};
 $EVENTS_ON = ${EVENTS ? 'true' : 'false'};
 $EVENTS_IMPORT = ${EVENTS_IMPORT ? 'true' : 'false'};
+$GROUP_WHO = ${GROUP_WHO ? 'true' : 'false'};
 $NAMES = json_decode('${names}', true);
 $CITY = json_decode('${city}', true);`;
   const logic = src.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace('/*EVENTS*/', () => eventsPhp());
@@ -7656,13 +7675,24 @@ $REPO = ${JSON.stringify(/^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : 
 $AP = json_decode('${php(AP_CONF)}', true);
 $EVENTS_ON = ${EVENTS ? 'true' : 'false'};
 $EVENTS_IMPORT = ${EVENTS_IMPORT ? 'true' : 'false'};
+$GROUP_WHO = ${GROUP_WHO ? 'true' : 'false'};
 $LABELS = json_decode('${php(labels)}', true);
 $SCHOOLS = json_decode('${php(Object.fromEntries(schools.map(s => [s.id, s.shortName])))}', true);${extra ? '\n' + extra : ''}`;
   const page = adminLayout({ title, description, pathName, hero, body: body.split('<!--CLAIM-WHY-->').join(claimWhyOptions()) });
   return logic.replace('/*EVENTS*/', () => eventsPhp()).replace('/*CLOSURES*/', () => closuresPhp()).replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
 }
 const editNeedsPhp = () => editAutopilotPage('src/server/edit-needs.php', { title: 'Needs you', description: 'Everything waiting for the owner’s say.', pathName: 'edit/needs/', need: ['/*AUTOPILOT*/', '/*READBACK*/', '/*EVENTS*/'],
-  extra: `$RB = array('days' => ${READ_BACK.readBackDays}, 'runs' => array(${READ_BACK.queueRunTimes.map(t => `'${t}'`).join(', ')}), 'now' => time(), 'wait' => 1200);` });
+  extra: `$RB = array('days' => ${READ_BACK.readBackDays}, 'runs' => array(${READ_BACK.queueRunTimes.map(t => `'${t}'`).join(', ')}), 'now' => time(), 'wait' => 1200);
+${whoNoticeWords()}` });
+// The notice to people in share groups (step C10) as Needs you shows it: its sentences as published, with the emails
+// page's made-up names, and its id there. The page is written after the API, which is where the sentences are read.
+const WHO_NOTICE = 'Everyone in a group can see who’s in it (one notice to the people already in groups)';
+const whoNoticeWords = () => {
+  const e = EMAILS.find(x => x.name === WHO_NOTICE);
+  if (!e) throw new Error(`src/server/groups-api.php: there is no /*EMAIL ${WHO_NOTICE}*/ for the Needs-you page to show`);
+  return `$WHO_EMAIL = '${e.id}';
+$WHO_WORDS = json_decode('${JSON.stringify(emailTestLines(e)).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}', true);`;
+};
 // School closings (step P8): what the watch read and found, Take it back, and the dry run. The watch's own code
 // (src/server/closures.php) goes in at /*CLOSURES*/, so the dry run reads the District exactly as the watch does.
 const editClosuresPhp = () => {
@@ -9380,7 +9410,6 @@ if (GATED && GROUPS) write('edit/requests/index.php', editRequestsPhp());
 if (GATED && GROUPS) { write('edit/claims/index.php', editClaimsPhp('claims')); write('edit/updates/index.php', editClaimsPhp('updates')); if (GROUPS.premium !== 'off') write('edit/premium/index.php', editClaimsPhp('premium')); }
 if (GATED && GROUPS) write('edit/listings/index.php', editListingsPhp());
 if (GATED) write('edit/queue/index.php', editQueuePhp());
-if (GATED && GROUPS) write('edit/needs/index.php', editNeedsPhp());
 if (GATED && GROUPS) write('edit/autopilot/index.php', editAutopilotPhp());
 if (GATED && GROUPS) write('edit/closures/index.php', editClosuresPhp());
 if (GATED && GROUPS) write('edit/switches/index.php', editSwitchesPhp());
@@ -9417,6 +9446,7 @@ if (GROUPS) {
   if (PM_PRICE && !PREVIEW) write('premium/index.html', premiumPage());
   write('directors/index.html', movedPage('managers/', 1));   // the page's first address
   if (!PREVIEW) write('groups/api.php', groupsApiPhp());
+  if (GATED) write('edit/needs/index.php', editNeedsPhp());   // after the API: it shows the words of one of its emails (step C10)
   // Stripe's webhook (step P7): it hands the event to the accounts service, which checks Stripe's signature itself.
   if (!PREVIEW) write('stripe/hook.php', `<?php
 // Stripe calls this when a payment comes in, a subscription ends or a renewal fails (step P7; docs/program-managers.md,

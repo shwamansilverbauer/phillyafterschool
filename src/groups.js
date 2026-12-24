@@ -10,12 +10,14 @@
   var API = host.getAttribute('data-api');                  // empty in the preview copy: nothing to talk to
   var REQUESTS = (host.getAttribute('data-requests') || '').split(',').filter(Boolean);   // the kinds of ask that are on (Phase 14)
   var EVF = host.getAttribute('data-events-follow') === '1';   // following events, and the account's two tabs for what's ahead (step B3)
+  var GW = host.getAttribute('data-group-who') === '1';   // everyone in a group sees who's in it (step C10)
   var FIRST_FOLLOW = host.getAttribute('data-first-follow') === '1';   // ask a new account whether it wants its school's dates
   var KL_KEY = host.getAttribute('data-kl-key') || '', KL_LIST = host.getAttribute('data-kl-list') || '';   // the email list accounts are added to
   var GOOGLE = host.getAttribute('data-google') || '';      // Google's public client id for "sign in with Google"; empty turns it off
   // Step M3 ("listingPage" on /edit/switches/): the managers page opens on the listing, and the account tab to it says
   // "Your listing". The build marks the menu's account button with it (data-lp), and site.js draws the menu from it.
   var LP = !!document.querySelector('.nav-cta.when-in[data-lp]');
+  var NAME_NOTE = 'Anyone you share a week with or invite to a group sees your name on the invitation, and ' + (GW ? 'so does everyone in a group you’re in.' : 'a group’s creator sees it when you join.');
   var LIST_NOTE = KL_LIST ?'Making an account adds your name and email to our email list, for occasional news about the site. Every email has an unsubscribe link.' : '';
   var DAYS = [['mon', 'Monday', 'Mon'], ['tue', 'Tuesday', 'Tue'], ['wed', 'Wednesday', 'Wed'], ['thu', 'Thursday', 'Thu'], ['fri', 'Friday', 'Fri']];
   // A week can also carry weekend classes. On a device they sit beside the five days (board.wk); once they leave it
@@ -410,13 +412,13 @@
     return n;
   }
   // Inviting people: the owner types email addresses, each gets an invitation, and only those addresses can join.
-  function inviteForm(gid, done) {
+  function inviteForm(gid, done, solo) {   // solo: a week shared with one person, which has no limit of 20 and no list of who's in it
     var f = el('form', 'g-form g-invite');
     var field = el('div', 'field');
     var l = el('label', null, 'Email addresses to invite'); l.htmlFor = 'inv-' + gid;
     var ta = el('textarea', 'g-invite-text'); ta.id = 'inv-' + gid; ta.rows = 3; ta.placeholder = 'bea@example.com, sam@example.com'; ta.setAttribute('autocapitalize', 'off'); ta.spellcheck = false;
     field.appendChild(l); field.appendChild(ta);
-    field.appendChild(el('span', 'hint', 'Separate them with commas, spaces or new lines. Each person gets an email with a link and the code, and only these addresses can join. Invite people you know: everyone in a group sees each child’s first name and programs.'));
+    field.appendChild(el('span', 'hint', 'Separate them with commas, spaces or new lines. Each person gets an email with a link and the code, and only these addresses can join. Invite people you know: everyone in a group sees each child’s first name and programs' + (GW && !solo ? ', and the name of each adult in it. A group holds 20 adults, counting the ones you’ve invited.' : '.')));
     var s = el('p', 'g-status'); s.setAttribute('aria-live', 'polite');
     var b = el('button', 'btn primary', 'Send invitations'); b.type = 'submit';
     var acts = el('div', 'actions'); acts.appendChild(b);
@@ -432,7 +434,7 @@
         if (r.sent) bits.push(r.sent === 1 ? '1 invitation sent.' : r.sent + ' invitations sent.');
         if (r.held) bits.push(r.held + (r.held === 1 ? ' address is' : ' addresses are') + ' on the list, but the email couldn’t go out just now (there’s a daily limit). Use “Send again” later.');
         if (r.bad && r.bad.length) bits.push('Not email addresses, so skipped: ' + r.bad.join(', ') + '.');
-        if (r.full) bits.push('The group’s invite list is full.');
+        if (r.full) bits.push(GW && !solo ? 'That fills the group: it holds 20 adults, counting people invited who haven’t joined.' : 'The group’s invite list is full.');
         if (!bits.length) bits.push('Those addresses are already in the group.');
         s.textContent = bits.join(' '); s.className = 'g-status ' + (r.sent ? 'good' : 'bad');
         if (r.sent || r.held) ta.value = '';
@@ -440,6 +442,48 @@
       });
     });
     return f;
+  }
+
+  // ----- who is in a group (step C10; docs/accounts.md, "Who's in a group") -----
+  // The server's answer (w: how many adults can see it, the names of those who agreed, how many haven't answered, are
+  // shut out, or are invited) as the same box everywhere: on the group's page, and wherever a week is about to go into
+  // a group. It is a list of adults, apart from the children: it never says whose child is whose.
+  function whoBox(w, tag, level) {
+    var box = el(tag || 'section', (tag ? '' : 'panel ') + 'g-who'), named = w.names || [];
+    box.appendChild(el(level || 'h2', null, 'Who can see this group'));
+    var n = w.n === 1 ? 'Only you can see this group right now.' : w.n + ' adults can see this group.';
+    if (w.ask) n += ' ' + named.length + (named.length === 1 ? ' is' : ' are') + ' named below, and ' + w.ask + (w.ask === 1 ? ' hasn’t' : ' haven’t') + ' answered yet.';
+    box.appendChild(el('p', 'g-who-n', n));
+    var ul = el('ul', 'g-who-list');
+    named.forEach(function (x) {
+      var li = el('li'); li.appendChild(el('b', null, x.name || 'Someone'));
+      if (x.as) li.appendChild(el('span', 'hint', x.as === 'owner' ? 'made this group' : 'viewing only'));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    if (w.shut) box.appendChild(el('p', 'hint', w.shut === 1 ? '1 more hasn’t said whether their name can show, so the group is closed to them until they do.' : w.shut + ' more haven’t said whether their names can show, so the group is closed to them until they do.'));
+    if (w.invited) box.appendChild(el('p', 'hint', w.invited === 1 ? 'And 1 person is invited who hasn’t joined.' : 'And ' + w.invited + ' people are invited who haven’t joined.'));
+    return box;
+  }
+  // Someone who joined when the site said the other members wouldn't see their name is asked, once for each group.
+  // "me" is their part of the answer (state 'ask' or 'shut', how many others there are, the day it closes to them).
+  function whoAsk(gid, name, me, onNamed, onLeft) {
+    var shut = me.state === 'shut', box = el('section', 'panel g-callout g-ask');
+    box.appendChild(el('h2', null, shut ? 'One question before you go in' : 'Can the others see your name?'));
+    box.appendChild(el('p', null, 'People in a group can now see who else is in it. Show your name to the other ' + (me.others === 1 ? 'adult' : me.others + ' adults') + ' in “' + name + '”?'));
+    box.appendChild(el('p', 'hint', 'When you joined, we said the other members wouldn’t see your name, so it stays hidden until you say it’s OK. Your email address still goes only to the person who made the group. '
+      + (shut ? 'This group is closed to you until you answer. Nothing of yours was deleted.' : me.by ? 'If you haven’t answered by ' + longDate(me.by) + ', the group closes to you until you do. Nothing of yours is deleted.' : '')));
+    var said = el('p', 'g-status'); said.setAttribute('aria-live', 'polite');
+    var acts = el('div', 'actions'), yes = btn('btn primary', 'Show my name'), no = btn('btn', 'Leave this group');
+    yes.addEventListener('click', function () {
+      yes.disabled = true;
+      call('group_named', { group: gid }).then(function (r) { yes.disabled = false; if (r.ok) onNamed(); else { said.textContent = r.message; said.className = 'g-status bad'; } });
+    });
+    twoTap(no, 'Tap again to leave and remove your weeks', function () {
+      call('group_leave', { group: gid, asked: true }).then(function (r) { if (r.ok) onLeft(); else { said.textContent = r.message; said.className = 'g-status bad'; } });
+    });
+    acts.appendChild(yes); acts.appendChild(no); box.appendChild(acts); box.appendChild(said);
+    return box;
   }
 
   // ----- every account has a first and last name; a new one is added to the email list, once -----
@@ -666,7 +710,7 @@
         ff.appendChild(el('p', 'hint', 'Your school and neighborhood set where lists start, and which news reaches you.'));
         var newPhone = phoneFields('new-', '');
         ff.appendChild(newPhone.box);
-        ff.appendChild(el('p', 'hint', 'Anyone you share a week with or invite to a group sees your name on the invitation, and a group’s creator sees it when you join. ' + LIST_NOTE));
+        ff.appendChild(el('p', 'hint', NAME_NOTE + ' ' + LIST_NOTE));
         var fs = el('p', 'g-status'); fs.setAttribute('aria-live', 'polite'); ff.appendChild(fs);
         var fa = el('div', 'actions'), fb = el('button', 'btn primary', 'Finish'); fb.type = 'submit';
         var fo = btn('btn', 'Sign out'); fo.addEventListener('click', function () { call('logout', {}).then(function () { set('pas-in', null); drawSignedOut(); }); });
@@ -806,7 +850,7 @@
       var nameActs = el('div', 'actions'); nameActs.appendChild(nameSave); nameActs.appendChild(nameNote);
       nameForm.appendChild(nf0.box); nameForm.appendChild(nameActs);
       you.appendChild(nameForm);
-      you.appendChild(el('p', 'hint', 'Anyone you share a week with or invite to a group sees your name on the invitation, and a group’s creator sees it when you join.'));
+      you.appendChild(el('p', 'hint', NAME_NOTE));
       nameForm.addEventListener('submit', function (e) {
         e.preventDefault();
         saveNames(me, nf0.first.value, nf0.last.value).then(function (r) { nameNote.textContent = r.ok ? 'Saved.' : r.message; if (r.ok) { nf0.first.value = r.first; nf0.last.value = r.last; } });
@@ -1442,6 +1486,7 @@
             if (g.kids && g.kids.length) what += ' · ' + g.kids.map(function (k) { return k.name; }).join(', ');
             li.appendChild(el('span', 'hint', what));
             if (g.waiting) li.appendChild(el('span', 'pill pickup', g.waiting + ' waiting for you'));
+            if (g.ask) li.appendChild(el('span', 'pill pickup', g.ask === 'shut' ? 'Closed until you answer a question' : 'Has a question for you'));   // step C10
             weeks.forEach(function (w) {   // this account's weeks in it, each with a way to take it out
               (w.shares || []).forEach(function (sh) {
                 if (sh.solo || sh.id !== g.id) return;
@@ -1453,7 +1498,7 @@
             ul.appendChild(li);
           });
           groupBox.appendChild(ul);
-          var open = gs.filter(function (g) { return g.status === 'approved'; });
+          var open = gs.filter(function (g) { return g.status === 'approved' && g.ask !== 'shut'; });
           if (weeks.length && open.length) {
             var f = el('form', 'g-row'), wk = pickWeek(weeks, 'group-week');
             var glab = el('label', null, 'Add it to'); glab.htmlFor = 'group-pick';
@@ -1471,6 +1516,14 @@
               });
             });
             groupBox.appendChild(f); groupBox.appendChild(said);
+            if (GW) {   // who will see it, before it goes in: the group that is picked (step C10)
+              var seen = el('div', 'g-who-at'); seen.setAttribute('aria-live', 'polite'); groupBox.appendChild(seen);
+              var look = function () {
+                var id = sel.value;
+                call('group_who', null, '&g=' + id).then(function (d) { if (sel.value !== id) return; seen.textContent = ''; if (d.ok && d.who && !d.shut) seen.appendChild(whoBox(d.who, 'div', 'h4')); });
+              };
+              sel.addEventListener('change', look); look();
+            }
           }
         }
         if (groupSaid) { groupBox.appendChild(el('p', 'g-status good', groupSaid)); groupSaid = ''; }
@@ -4426,6 +4479,12 @@
         wa.appendChild(leave0); w.appendChild(wa); groupBox.appendChild(w);
         return;
       }
+      var left = function () { (d.kids || []).forEach(function (k) { if (k.mine) forget(k.id); }); location.href = page('account/'); };
+      if (d.shut && d.who && d.who.mine) {   // step C10: closed to someone who hasn't answered, until they do
+        lede.textContent = 'This group is waiting for your answer.';
+        groupBox.appendChild(whoAsk(gid, d.name, d.who.mine, load, left));
+        return;
+      }
       var kids = d.kids || [];
       // Open on whichever has more in it: early in a term that is usually the upcoming one.
       var count = function (w) { var n = 0; kids.forEach(function (k) { DAYS.concat(WKDAYS).forEach(function (dd) { n += (k[w][dd[0]] || []).length; }); }); return n; };
@@ -4455,6 +4514,10 @@
           wp.appendChild(wl); groupBox.appendChild(wp);
         }
       }
+
+      // who can see it (step C10), above the children, and first the question for someone who hasn't answered it
+      if (d.who && d.who.mine) groupBox.appendChild(whoAsk(gid, d.name, d.who.mine, load, left));
+      if (d.who) groupBox.appendChild(whoBox(d.who));
 
       // current or upcoming
       var tabs = el('div', 'tabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Current or upcoming');
@@ -4562,7 +4625,12 @@
         var own = el('section', 'panel');
         own.appendChild(el('h2', null, d.solo ? 'Who can see this' : 'Running the group'));
         own.appendChild(el('h3', null, d.solo ? 'Share with someone else' : 'Invite people'));
-        own.appendChild(inviteForm(gid, function () { load(); }));
+        // Step C10: a group holds 20 adults, counting invitations not used yet. Full, it takes no more; over (it was
+        // bigger before), an invitation already sent doesn't open either. Everyone in it stays.
+        var full = d.who && d.who.size >= d.who.max;
+        if (full) own.appendChild(el('p', 'g-full', (d.who.size > d.who.max ? 'This group has ' + d.who.size + ' adults' + (d.who.invited ? ', counting ' + d.who.invited + ' invited who ' + (d.who.invited === 1 ? 'hasn’t' : 'haven’t') + ' joined' : '') + '. A group now holds ' + d.who.max + '. Everyone already in it stays, but nobody new can be invited, and an invitation that hasn’t been used won’t open until there are ' + d.who.max + ' or fewer.'
+          : 'This group is full: it holds ' + d.who.max + ' adults' + (d.who.invited ? ', counting ' + d.who.invited + ' invited who ' + (d.who.invited === 1 ? 'hasn’t' : 'haven’t') + ' joined' : '') + '.') + ' To make room, take back an invitation or remove someone below.'));
+        else own.appendChild(inviteForm(gid, function () { load(); }, d.solo));
         var members = (d.members || []).filter(function (m) { return m.status === 'approved'; });
         var waitingList = (d.invites || []).filter(function (i) { return !i.joined; });
         own.appendChild(el('h3', null, 'Who’s in (' + members.length + ')' + (waitingList.length ? ', and ' + waitingList.length + ' invited' : '')));
@@ -4582,7 +4650,7 @@
           li.appendChild(el('span', 'hint', 'invited, hasn’t joined yet'));
           var acts = el('span', 'actions');
           var again = btn('clear', 'Send again');
-          again.addEventListener('click', function () { again.disabled = true; call('invite_add', { group: gid, emails: i.email }).then(function (r) { again.disabled = false; say(r.ok ? (r.sent ? 'Invitation sent again to ' + i.email + '.' : 'That one has had as many emails as it can today. Try again tomorrow.') : r.message, r.ok && r.sent ? 'good' : 'bad'); }); });
+          again.addEventListener('click', function () { again.disabled = true; call('invite_add', { group: gid, emails: i.email }).then(function (r) { again.disabled = false; say(r.ok ? (r.sent ? 'Invitation sent again to ' + i.email + '.' : r.full ? 'The group has more than 20 adults, so an invitation won’t open right now. Make room first.' : 'That one has had as many emails as it can today. Try again tomorrow.') : r.message, r.ok && r.sent ? 'good' : 'bad'); }); });
           var un = btn('clear', 'Remove');
           twoTap(un, 'Tap again to take back the invitation', function () { call('invite_remove', { group: gid, email: i.email }).then(load); });
           acts.appendChild(again); acts.appendChild(un); li.appendChild(acts);
@@ -4663,7 +4731,7 @@
           if (d.http === 401) { jme = null; return route(); }
           if (!d.ok && d.error === 'notinvited') return stepNotInvited(d.message);
           if (!d.ok) { target.code = ''; sset('pas-join', null); return stepCode(d.message); }
-          target.name = d.name; target.gid2 = d.id; target.member = !!d.member; target.solo = !!d.solo;
+          target.name = d.name; target.gid2 = d.id; target.member = !!d.member; target.solo = !!d.solo; target.adults = d.adults || 0;
           if (!target.solo) { set('pas-groups', '1'); return stepWho(); }   // invited to a real group: groups are on in this browser from here
           if (target.member) return stepDone(d.id, true, true);
           call('group_join', { code: target.code, viewer: true }).then(function (j) {   // nothing to choose: they were sent a week to look at
@@ -4720,7 +4788,7 @@
       var panel = frame(3, 'Your name');
       var f = el('form', 'g-form'), n = nameFields('jn-', jme);
       f.appendChild(n.box);
-      f.appendChild(el('p', 'hint', 'The group’s creator sees your name when you join, so they know who came in. Other members don’t see it. ' + LIST_NOTE));
+      f.appendChild(el('p', 'hint', (GW ? 'Everyone in a group sees the name of each adult in it, so they’ll see yours when you join, and you’ll see theirs. ' : 'The group’s creator sees your name when you join, so they know who came in. Other members don’t see it. ') + LIST_NOTE));
       var s = el('p', 'g-status'); s.setAttribute('aria-live', 'polite'); f.appendChild(s);
       var b = el('button', 'btn primary', 'Next'); b.type = 'submit'; var a = el('div', 'actions'); a.appendChild(b); f.appendChild(a);
       f.addEventListener('submit', function (e) {
@@ -4740,6 +4808,19 @@
       });
       var usable = kids.filter(function (x) { return x.n && !x.linked; });
       panel.appendChild(el('p', null, usable.length ? 'Whose week do you want the group to see?' : 'There’s no week saved on this device yet. Build your child’s week first, then come back: your place here is kept.'));
+      // Who will see it, before anything is shared (step C10): the names, for someone already in the group; for someone
+      // about to join, how many there are, and that everyone will see their name.
+      var seen = el('div', 'g-who-at');
+      if (GW) panel.appendChild(seen);
+      if (GW && target.member) call('group_who', null, '&g=' + gid).then(function (d) {
+        if (!d.ok || !d.who) return;
+        if (d.shut) { panel.textContent = ''; panel.appendChild(whoAsk(gid, d.name, d.who.mine, route, function () { location.href = page('account/'); })); return; }
+        seen.appendChild(whoBox(d.who, 'div', 'h3'));
+      });
+      else if (GW) {
+        seen.appendChild(el('p', 'g-who-n', target.adults === 1 ? '1 adult can see this group.' : target.adults + ' adults can see this group.'));
+        seen.appendChild(el('p', null, 'If you join, everyone in it sees your name, ' + jme.first + ' ' + jme.last + ', and you see theirs. Your email address goes only to the person who made it.'));
+      }
       var f = el('form', 'g-form'), opts = el('div', 'g-opts'), radios = [];
       var want = parseInt(sget('pas-join-kid') || '', 10);
       var opt = function (value, title, sub, disabled) {
@@ -4789,6 +4870,7 @@
           var child = { name: ni.value, now: weekOf(kid.now, jinfo.programs), next: weekOf(kid.next, jinfo.programs) };
           if (target.gid) { action = 'kid_save'; body = { group: target.gid, kid: child }; if (kid.prof) body.week = kid.prof; } else { action = 'group_join'; body = { code: target.code, kid: child }; }
         }
+        if (GW && action === 'group_join' && !target.member) body.named = true;   // this form said everyone in the group will see their name (step C10)
         go.disabled = true; s.className = 'g-status'; s.textContent = 'Sending…';
         call(action, body).then(function (d) {
           go.disabled = false;
@@ -4918,29 +5000,50 @@
     });
     r.kids.forEach(function (k, j) { if (used.indexOf(j) < 0) clear(k); });   // the profile's copy is the whole plan
   }
+  // Whether two copies of a plan have the same picks, of the ones this page can still show (shown: one child's, as text).
+  // A day that has gone by, a camp the site no longer lists and a child with nothing planned are no difference. Children
+  // are told apart by first name; one whose name the other copy doesn't have (a child named since) is taken in order.
+  function samePicks(a, b, shown) {
+    var all = function (copy) { return ((copy && copy.kids) || []).map(function (k) { return { n: firstWord(k.name).toLowerCase(), p: shown(k) }; }); };
+    var named = function (list) { return function (k) { return !!k.n && list.some(function (x) { return x.n === k.n; }); }; };
+    var picks = function (list) { return list.map(function (k) { return k.p; }).join('\n'); };
+    var A = all(a), B = all(b), restB = B.filter(function (k) { return k.p; });
+    var restA = A.filter(function (k) {
+      if (!k.p) return false;
+      for (var i = 0; i < restB.length; i++) if (restB[i].n === k.n && restB[i].p === k.p) { restB.splice(i, 1); return false; }
+      return true;
+    });
+    if (restA.some(named(B)) || restB.some(named(A))) return false;   // the same child, with other picks
+    return picks(restA) === picks(restB);
+  }
   // K: box (where the panel is drawn), plan (what site.js exposes), field (the profile's name for it: its actions are
   // field_save and field_delete), flag (set on this device while it is kept), next (where signing in comes back to),
-  // event (the analytics event), n (the words for it), has(), body(), apply(copy), line(copy), empty and gets (two hints).
+  // event (the analytics event), n (the words for it), has(), body(), shown(kid) (that child's picks the page can still
+  // show, ticks too, as text; '' for none), apply(copy), line(copy), empty and gets (two hints).
   function keepPlan(K) {
     var box = K.box, plan = K.plan, n = K.n;
     var me = null, kept = null, loaded = false, note = '', bad = false, timer = null, sent = '', sending = '', busy = false, failed = false;
     var OFF = K.flag + 'Off';   // set on this device while the plan is taken out of the profile
+    // The plan as the profile is known to have it, in the words a save sends. A save goes out when the page is only opened
+    // too, so each one says whether the family changed anything ("changed"): the account notes the day unless it says no
+    // (step P9a). '' until that is known, so a first save, and a change made offline or signed out, counts.
+    var asKept = '';
     var ros = function () { return plan.rosters(); };
     var tell = function (action) { var o = { event: K.event, action: action }; plan.track(o); };
     var push = function (then) {
-      var body = K.body(), text = JSON.stringify(body), data = {}; data[K.field] = body;
+      var body = K.body(), text = JSON.stringify(body), data = { changed: text !== asKept }; data[K.field] = body;
       busy = true; sending = text;
       call(K.field + '_save', data, '', true).then(function (d) {   // finished even if the page is left while it is on its way
         busy = false;
         if (d.http === 401) { me = null; note = 'Sign in again to keep ' + n.your + ' up to date in your profile.'; bad = true; draw(); return; }
         if (!d.ok) { failed = true; note = d.message || 'That didn’t save. Try again.'; bad = true; draw(); return; }
-        failed = false; sent = text; kept = d[K.field]; ros()[K.flag] = { u: kept.updated }; delete ros()[OFF]; plan.save();
+        failed = false; sent = asKept = text; kept = d[K.field]; ros()[K.flag] = { u: kept.updated }; delete ros()[OFF]; plan.save();
         if (K.after) K.after();
         if (then) then();
         if (JSON.stringify(K.body()) !== sent) plan.onSave();   // changed again while that was on its way
       });
     };
-    var apply = function (copy) { K.apply(copy); ros()[K.flag] = { u: copy.updated }; delete ros()[OFF]; sent = JSON.stringify(K.body()); plan.save(); plan.redraw(); };
+    var apply = function (copy) { K.apply(copy); ros()[K.flag] = { u: copy.updated }; delete ros()[OFF]; sent = asKept = JSON.stringify(K.body()); plan.save(); plan.redraw(); };
     // Signed in, the plan keeps itself. A plan here and none in the profile is sent; one in the profile and none here
     // is put on this device. Both, never tied together, is left for the parent to choose between.
     var auto = function () {
@@ -4973,7 +5076,7 @@
       if (linked) {
         box.appendChild(el('p', null, n.It + ' is kept in your profile. Changes you make here save themselves, and show up on your other devices.'));
         var stop = btn('clear', 'Take it out of my profile');
-        twoTap(stop, 'Tap again to take it out', function () { call(K.field + '_delete', {}).then(function (d) { if (!d.ok) return; kept = null; ros()[K.flag] = null; ros()[OFF] = 1; plan.save(); note = 'Taken out of your profile. It’s still on this device.'; bad = false; tell('profile_stop'); draw(); }); });
+        twoTap(stop, 'Tap again to take it out', function () { call(K.field + '_delete', {}).then(function (d) { if (!d.ok) return; kept = null; asKept = ''; ros()[K.flag] = null; ros()[OFF] = 1; plan.save(); note = 'Taken out of your profile. It’s still on this device.'; bad = false; tell('profile_stop'); draw(); }); });
         acts.appendChild(stop);
       } else if (there) {
         box.appendChild(el('p', null, 'Your profile already has ' + n.a + ': ' + K.line(there) + '.'));
@@ -5018,7 +5121,7 @@
       var data = {}; data[K.field] = K.body();
       var text = JSON.stringify(data[K.field]);
       if (text === (busy ? sending : sent)) return;
-      sent = sending = text;
+      sent = sending = text; data.changed = text !== asKept;
       call(K.field + '_save', data, '', true);
     };
     window.addEventListener('pagehide', flush);
@@ -5029,14 +5132,19 @@
       set('pas-in', '1'); me = d.user; draw();
       call('profile').then(function (p) {
         loaded = true;
-        if (!p.ok) { note = 'Couldn’t reach your profile just now.'; bad = true; draw(); return; }
+        if (!p.ok) { sent = JSON.stringify(K.body()); note = 'Couldn’t reach your profile just now.'; bad = true; draw(); return; }   // nothing to compare with: only a change on the page is sent, and the next visit looks again
         seedKids(p.kids, plan);
         if (plan.favorites) plan.favorites(p.favorites || []);
         kept = p[K.field] || null;
         var link = ros()[K.flag];
         if (link && !kept) { ros()[K.flag] = null; ros()[OFF] = 1; plan.save(); }                   // taken out of the profile somewhere else: it stays out here too
         else if (link && kept.y === plan.year && kept.updated > link.u) apply(kept);             // changed on another device since
-        else if (link) { sent = ''; if (JSON.stringify(K.body()) !== JSON.stringify({ y: kept.y, kids: kept.kids })) push(); }   // changed here while signed out or offline
+        else if (link) {
+          sent = '';
+          var here = K.body();
+          if (samePicks(here, kept, K.shown)) asKept = JSON.stringify(here);   // only opened: whatever this visit sends before a change on the page says so
+          if (JSON.stringify(here) !== JSON.stringify({ y: kept.y, kids: kept.kids })) push();   // changed here while signed out or offline, or a day has gone by, or a child was added since
+        }
         was = ''; plan.onSave();
       });
     });
@@ -5057,6 +5165,12 @@
     has: function () { return summer.rosters().kids.some(function (k) { return k.sum && k.sum.y === summer.year && Object.keys(k.sum.w || {}).length > 0; }); },
     // ok: the camp weeks ticked "signed up", only where the camp is on that week
     body: function () { return { y: summer.year, kids: summer.rosters().kids.map(function (k) { var s = k.sum && k.sum.y === summer.year ? k.sum : {}, w = s.w || {}; return { name: firstWord(k.name), w: w, ok: summer.cleanOk(s.ok, w) }; }) }; },
+    shown: function (k) {
+      return summer.weeks.map(function (d) {
+        var ids = ((k.w && k.w[d]) || []).filter(function (id) { return summer.camps[id]; }).sort(), ok = (k.ok && k.ok[d]) || [];
+        return ids.length ? d + ' ' + ids.map(function (id) { return id + (ok.indexOf(id) > -1 ? ' ok' : ''); }).join(', ') : '';
+      }).filter(Boolean).join('; ');
+    },
     apply: function (sm) {
       matchKids(summer, sm, function (k, sk) {
         var w = {};
@@ -5090,6 +5204,7 @@
       has: function () { return daysOff.rosters().kids.some(function (k) { return Object.keys(offPicks(k)).length > 0; }); },
       // the days ticked "signed up": only days that have a program on them, in date order
       body: function () { return { y: daysOff.year, kids: daysOff.rosters().kids.map(function (k) { var d = offPicks(k); return { name: firstWord(k.name), d: d, ok: Object.keys(d).filter(function (day) { return !OWN_DAY.test(d[day]) && k.offOk && k.offOk[day]; }).sort() }; }) }; },
+      shown: function (k) { var d = offPicks({ off: k.d }), ok = k.ok || []; return daysOff.days.filter(function (day) { return d[day]; }).map(function (day) { return day + ' ' + d[day] + (ok.indexOf(day) > -1 ? ' ok' : ''); }).join('; '); },
       apply: function (copy) {
         // Only the days still to come are replaced: a day that has gone by keeps whatever this device had.
         var wipe = function (k) { daysOff.days.forEach(function (day) { if (k.off) delete k.off[day]; if (k.offOk) delete k.offOk[day]; }); };
@@ -5183,6 +5298,15 @@
     var weekText = function (k) { return JSON.stringify([firstWord(k.name), toFull(k.now), toFull(k.next)]); };
     board.rosters().kids.forEach(function (k) { if (k.prof) asKept[k.prof.id] = weekText(k); });
     var sameWeek = function (a, b) { a = a || {}; b = b || {}; return Object.keys(a).concat(Object.keys(b)).every(function (d) { return (a[d] || []).join('|') === (b[d] || []).join('|'); }); };
+    // The picks of a week that the site still lists. The server keeps no others, so when a program leaves a school, or a
+    // class moves off a Saturday, the pick stays on this page and goes from the profile's copy. That is the site's change,
+    // not the family's.
+    var listed = function (w) {
+      var full = toFull({ days: w, wk: w }), id = function (e) { return e.split('~')[0]; };
+      DAYS.forEach(function (d) { full[d[0]] = full[d[0]].filter(function (e) { var at = id(e).split('.'); return !!(P[at[0]].schools || {})[at[1]]; }); });
+      WKDAYS.forEach(function (d) { full[d[0]] = full[d[0]].filter(function (e) { return (((weekendOf || {})[id(e)] || {}).days || []).indexOf(d[0]) > -1; }); });
+      return full;
+    };
     var timer = null, lastSent = '';
     var syncNow = function (leaving) {
       timer = null;
@@ -5270,7 +5394,7 @@
         var w = (p.weeks || []).filter(function (x) { return x.id === k.prof.id; })[0];
         if (!w) { k.prof = null; k.profOff = 1; changed = true; return; }   // taken out of the profile somewhere else: it stays out here too
         if (w.updated > k.prof.u) { applyWeek(k, w); changed = true; }
-        else if (w.updated === k.prof.u && !(sameWeek(toFull(k.now), w.now) && sameWeek(toFull(k.next), w.next))) asKept[w.id] = '';   // changed here while signed out or offline: the next sync takes it, as a change
+        else if (w.updated === k.prof.u && !(sameWeek(listed(toFull(k.now)), listed(w.now)) && sameWeek(listed(toFull(k.next)), listed(w.next)))) asKept[w.id] = '';   // changed here while signed out or offline: the next sync takes it, as a change
       });
       if (changed) { board.save(); board.redraw(); }
     };
