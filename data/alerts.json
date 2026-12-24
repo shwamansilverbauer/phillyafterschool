@@ -3310,6 +3310,14 @@
     {
       "id": "willow-grove-ymca-day-camp",
       "name": "Willow Grove YMCA summer camp"
+    },
+    {
+      "id": "uykq-summer-enrichment-camp",
+      "name": "UYKQ Summer Enrichment Camp"
+    },
+    {
+      "id": "camp-beehive",
+      "name": "Beehive summer crafting camps"
     }
   ],
   "added": {
@@ -4000,6 +4008,61 @@
       "expires": "2026-12-30",
       "when": "Tomorrow, Thursday, December 31 · Price goes up",
       "text": "Last day to save 20% on summer camp."
+    },
+    {
+      "id": "campreg-camp-beehive-2027-01-01",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-beehive"
+      ],
+      "title": "Beehive summer crafting camps",
+      "url": "https://staging.phillyafterschool.org/summer-camps/camp-beehive/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Beehive summer crafting camps",
+      "kind": "register",
+      "date": "2027-01-01",
+      "sendOn": "2026-12-27",
+      "when": "Friday, January 1 · Price goes up",
+      "text": "Early-bird booking for the Ethical Society camp ends ($400 a week; $500 after)."
+    },
+    {
+      "id": "campreg-camp-beehive-2027-01-01-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-beehive"
+      ],
+      "title": "Beehive summer crafting camps",
+      "url": "https://staging.phillyafterschool.org/summer-camps/camp-beehive/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Beehive summer crafting camps",
+      "kind": "today",
+      "date": "2027-01-01",
+      "sendOn": "2027-01-01",
+      "when": "Today, Friday, January 1 · Price goes up",
+      "text": "Early-bird booking for the Ethical Society camp ends ($400 a week; $500 after)."
+    },
+    {
+      "id": "campreg-camp-beehive-2027-01-01-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "camp-beehive"
+      ],
+      "title": "Beehive summer crafting camps",
+      "url": "https://staging.phillyafterschool.org/summer-camps/camp-beehive/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Beehive summer crafting camps",
+      "kind": "soon",
+      "date": "2027-01-01",
+      "sendOn": "2026-12-31",
+      "expires": "2026-12-31",
+      "when": "Tomorrow, Friday, January 1 · Price goes up",
+      "text": "Early-bird booking for the Ethical Society camp ends ($400 a week; $500 after)."
     },
     {
       "id": "campreg-flipout-camp-2027-01-01",
