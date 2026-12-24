@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-camp-kef-2027-04-15@phillyafterschool.org
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Camp Kef at the Kaiserman JCC: Camp Kef financial ai
+ d applications due
+DESCRIPTION:https://www.campkefjcc.com/register?utm_source=s
+ taging.phillyafterschool.org&utm_medium=referral&utm_campaig
+ n=directory&utm_content=calendar\n\nFrom Philly After School
+ : https://staging.phillyafterschool.org/
+URL:https://www.campkefjcc.com/register
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Camp Kef at the Kaiserman JCC: Camp Kef financia
+ l aid applications due
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
