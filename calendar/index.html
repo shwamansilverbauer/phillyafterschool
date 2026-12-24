@@ -50,7 +50,7 @@
   
 </div>
 <main class="wrap">
-<div data-groups data-root="../" data-index="" data-api="../groups/api.php" data-kl-key="RJsBTu" data-kl-list="Wib7TV" data-dates-key="RJsBTu" data-dates-list="QQ848w" data-google="420915102949-7gfu5o00gn6oionaijid2jak6om38rda.apps.googleusercontent.com" data-pilot="0" data-year="1" data-requests="pickup" data-first-follow="1" data-kids="../assets/kids-corner.js?v=ba6e21e2" data-kids-data="../assets/kids-corner.json?v=00346d0f" data-year-page data-clarity-mask="true" style="display:contents">
+<div data-groups data-root="../" data-index="" data-api="../groups/api.php" data-kl-key="RJsBTu" data-kl-list="Wib7TV" data-dates-key="RJsBTu" data-dates-list="QQ848w" data-google="420915102949-7gfu5o00gn6oionaijid2jak6om38rda.apps.googleusercontent.com" data-pilot="0" data-year="1" data-requests="pickup" data-first-follow="1" data-events-follow="1" data-dates-page="1" data-kids="../assets/kids-corner.js?v=ba6e21e2" data-kids-data="../assets/kids-corner.json?v=00346d0f" data-year-page data-clarity-mask="true" style="display:contents">
   <noscript><p class="ask"><span data-copy="9b0d784c99">The calendar needs JavaScript turned on.</span></p></noscript>
   <section class="section year-out" id="year-out">
     <div class="pshow when-out pshow-plain" data-acct-ask data-pshow="year">
@@ -115,6 +115,12 @@
     <div data-year-pane="own" hidden>
       <p class="step-say"><span data-copy="34099240ab">Your calendar fills in from your planners, and from any dates you add here yourself.</span></p>
       <ul class="year-src" id="year-src"></ul>
+    <div class="year-own year-evf" id="year-evf">
+    <h3><span data-copy="2f46728648">Events you follow</span></h3>
+    <p><span data-copy="785a77cf23">Tick one and each event it brings goes on this calendar by itself. You can take any of them off, and one you take off stays off.</span></p>
+    <ul class="g-list"></ul>
+    <p class="hint" id="year-evf-none"><span data-copy="5291c84566">You don’t follow any events yet. Tick “Events” on a program’s listing, or pick a kind and a neighborhood</span> <a href="../bulletin/#like-these"><span data-copy="cddbf4bcc4">on the events page</span></a>.</p>
+    </div>
     <div class="year-own" id="year-own">
     <h3><span data-copy="9dc1f228e8">Add your own dates</span></h3>
     <p><span data-copy="d816dc98e9">Picture day, pretzel day, a form that’s due, a half day: anything you need to remember, for one child or for everyone. They show up on the calendar, in the pictures and in the file for your phone. Something that happens every week needs only the day of the week.</span></p>
@@ -184,6 +190,7 @@
             <label><input type="checkbox" id="year-o-signup" checked> <span data-copy="fd241c6103">Sign-up dates</span></label>
             <label><input type="checkbox" id="year-o-week"> <span data-copy="00c5347c68">The after-school week, repeating every school week</span></label>
             <label><input type="checkbox" id="year-o-own" checked> <span data-copy="e70625a046">Dates you added yourself</span></label>
+            <label><input type="checkbox" id="year-o-ev" checked> <span data-copy="5cdeb32f2e">Events you put on it</span></label>
           </fieldset>
           <div class="actions"><button type="button" class="btn primary" id="year-dl">Download the calendar file</button><button type="button" class="btn" id="year-print">Print this page</button></div>
           <p class="hint" id="year-status" aria-live="polite"></p>
