@@ -190,7 +190,7 @@
      "url": "https://www.musictheatrephilly.com/1-6-camps"
     }
    ],
-   "checked": "2026-12-17",
+   "checked": "2026-12-24",
    "check": {
     "url": "https://www.musictheatrephilly.com/1-6-camps",
     "how": "fetch",
@@ -370,7 +370,7 @@
      "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/"
     }
    ],
-   "checked": "2026-12-19",
+   "checked": "2026-12-24",
    "check": {
     "url": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
     "how": "fetch",
@@ -483,7 +483,7 @@
      "url": "https://www.theclaystudio.org/camp-policies"
     }
    ],
-   "checked": "2026-12-19",
+   "checked": "2026-12-24",
    "check": {
     "url": "https://www.theclaystudio.org/camp-policies",
     "how": "browser",
@@ -1044,7 +1044,7 @@
      "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/"
     }
    ],
-   "checked": "2026-12-19",
+   "checked": "2026-12-24",
    "check": {
     "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
     "how": "fetch",
@@ -2446,7 +2446,7 @@
      "url": "https://nerdstreet.com/venues/localhost-in-philly"
     }
    ],
-   "checked": "2026-12-18",
+   "checked": "2026-12-24",
    "check": {
     "url": "https://nerdstreet.com/series/camp-nerd-street-video-game-and-esports-summer-camp",
     "how": "browser",
@@ -2941,7 +2941,7 @@
      "url": "https://drexel.edu/excite/learning/young-dragons"
     }
    ],
-   "checked": "2026-12-18",
+   "checked": "2026-12-24",
    "check": {
     "url": "https://drexel.edu/excite/learning/young-dragons",
     "how": "browser",
@@ -3216,7 +3216,7 @@
      "url": "https://www.sch.org/summerside-camps/day-camp"
     }
    ],
-   "checked": "2026-12-16",
+   "checked": "2026-12-24",
    "check": {
     "url": "https://www.sch.org/summerside-camps/rates-faqs",
     "how": "browser",
@@ -3821,6 +3821,104 @@
     "look": "Registration dates, addresses, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
     "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text."
    }
+  },
+  {
+   "id": "uykq-summer-enrichment-camp",
+   "name": "UYKQ Summer Enrichment Camp",
+   "what": "A six-week camp in Germantown with nature walks, swimming, field trips, sports and STEM, and a choice of a sports theme or an enrichment theme with arts and crafts, music, dance and culinary.",
+   "types": [
+    "daycamp",
+    "movement",
+    "art"
+   ],
+   "ages": "Ages 6–10",
+   "ageMin": 6,
+   "ageMax": 10,
+   "season": 2027,
+   "weeks": "June 28 to August 6, 2027",
+   "hours": "7:30 am to 4 pm",
+   "cost": "$235 a week, or $1,300 for the full summer. Breakfast and lunch are included.",
+   "weekly": 235,
+   "price": "paid",
+   "address": "217 E Rittenhouse St",
+   "neighborhoods": [
+    "Germantown"
+   ],
+   "phone": "215-645-2770",
+   "website": "https://www.urbanyouthkq.com/summer-camp",
+   "registerUrl": "https://himama.com/online_registration/apply/uykq",
+   "signup": "Online registration is open, with limited spots.",
+   "note": "The page doesn’t say whether camp meets on the Independence Day holiday, so ask.",
+   "sources": [
+    {
+     "label": "UYKQ summer camp",
+     "url": "https://www.urbanyouthkq.com/summer-camp"
+    }
+   ],
+   "checked": "2026-12-24",
+   "check": {
+    "url": "https://www.urbanyouthkq.com/summer-camp",
+    "how": "browser",
+    "look": "“UYKQ Summer Enrichment Camp 2027” is at the top, with the dates, hours, address and both prices under “Details”. The one-week basketball camp below it still showed 2026.",
+    "notes": "Read in a browser on 2026-12-24."
+   }
+  },
+  {
+   "id": "camp-beehive",
+   "name": "Beehive summer crafting camps",
+   "what": "Small-group crafting camps with art projects, read-alouds and trips to the park, at the Bok building in South Philadelphia and at the Ethical Society near Rittenhouse Square.",
+   "types": [
+    "art",
+    "daycamp"
+   ],
+   "ages": "Ages 4–9",
+   "ageMin": 4,
+   "ageMax": 9,
+   "season": 2027,
+   "weeks": "Ten weeks in summer 2027 at the Ethical Society; the dates are on the booking page. The Bok weeks aren’t posted yet.",
+   "hours": "8:30 am to 3 pm at Bok",
+   "extended": "Aftercare 3 to 5:30 pm at Bok, for an additional fee.",
+   "cost": "$500 a week at the Ethical Society, or $400 a week with early-bird booking until January 1. The Bok price isn’t posted yet.",
+   "weekly": 500,
+   "price": "paid",
+   "address": "1901 S 9th St",
+   "neighborhoods": [
+    "East Passyunk",
+    "Rittenhouse"
+   ],
+   "phone": "267-414-5945",
+   "website": "https://www.beehiveatbok.com/summer-camp-1",
+   "registerUrl": "https://bookeo.com/beehivecommunity?type=415744HWPUK1A1C021EE40",
+   "signup": "Booking for the Ethical Society camp is open. The Bok page says 2027 information and booking are coming soon.",
+   "dates": [
+    {
+     "date": "2027-01-01",
+     "label": "Early-bird booking for the Ethical Society camp ends ($400 a week; $500 after)",
+     "kind": "early"
+    }
+   ],
+   "note": "The ages and hours come from the Bok camp’s page; the Ethical Society page doesn’t give its own. The map shows the Bok site.",
+   "sources": [
+    {
+     "label": "Beehive: Crafting Camp at Ethical Society",
+     "url": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society"
+    },
+    {
+     "label": "Beehive: Summer Crafting Camp at Bok",
+     "url": "https://www.beehiveatbok.com/summer-camp-1"
+    },
+    {
+     "label": "Beehive contact",
+     "url": "https://www.beehiveatbok.com/contact"
+    }
+   ],
+   "checked": "2026-12-24",
+   "check": {
+    "url": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+    "how": "browser",
+    "look": "The Ethical Society page gives the number of weeks, the price and the early-bird date in two short paragraphs. The Bok page (/summer-camp-1) gives the ages, daily schedule and refund dates.",
+    "notes": "The week dates are only on Bookeo, which a person reads (see data/reading.json). The site answers HTTP 429 after a few pages, so open only these two."
+   }
   }
  ],
  "todo": [
@@ -3857,7 +3955,7 @@
   {
    "name": "CORA Early Years at Huntingdon Mills",
    "url": "https://www.coraservices.org/services/early-childhood/early-years-huntingdon-mills/",
-   "why": "The page answered HTTP 403 with a “confirm you are human” check to a headless browser on 2026-11-01, so it cannot be read automatically and needs Josh. Still a “confirm you are human” check (HTTP 403) to a headless browser on 2026-12-09. On 2026-12-17 the page opened in a browser but gave only the center’s contact details, with no camp."
+   "why": "The page answered HTTP 403 with a “confirm you are human” check to a headless browser on 2026-11-01, so it cannot be read automatically and needs Josh. Still a “confirm you are human” check (HTTP 403) to a headless browser on 2026-12-09. On 2026-12-17 the page opened in a browser but gave only the center’s contact details, with no camp. On 2026-12-24 it answered HTTP 403."
   },
   {
    "name": "Code Ninjas South Philadelphia camps",
@@ -3866,7 +3964,7 @@
   },
   {
    "name": "Snapology of Philadelphia",
-   "why": "Left out on 2026-10-07 for being outside the city (No location inside the city was found on its site). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. On 2026-12-10 Snapology’s site showed no Philadelphia location (its /pennsylvania-philadelphia/ page answered 404). On 2026-12-17 its locations page still listed no Philadelphia-area location."
+   "why": "Left out on 2026-10-07 for being outside the city (No location inside the city was found on its site). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. On 2026-12-10 Snapology’s site showed no Philadelphia location (its /pennsylvania-philadelphia/ page answered 404). On 2026-12-17 its locations page still listed no Philadelphia-area location. On 2026-12-24 its locations page still named no Philadelphia-area location."
   },
   {
    "name": "Vets in Training (HousePaws)",
@@ -3900,17 +3998,17 @@
   {
    "name": "KleinLife Summer Day Camp",
    "url": "https://kleinlife.org/programs-services/children-family-life/summer-day-camp/",
-   "why": "Read on 2026-12-10: a day camp for grades K–6 at 10100 Jamison Ave in Northeast Philadelphia (June 15 to August 14, 2026, 7:30 am to 6 pm), but nothing outside it stands behind it yet: its nonprofit record is filed as “Raymond And Mirim Klein Jcc”, a name its site doesn’t use. Still the same on 2026-12-17: the page shows summer 2026, and the nonprofit record still carries the JCC name."
+   "why": "Read on 2026-12-10: a day camp for grades K–6 at 10100 Jamison Ave in Northeast Philadelphia (June 15 to August 14, 2026, 7:30 am to 6 pm), but nothing outside it stands behind it yet: its nonprofit record is filed as “Raymond And Mirim Klein Jcc”, a name its site doesn’t use. Still the same on 2026-12-17: the page shows summer 2026, and the nonprofit record still carries the JCC name. On 2026-12-24 the page still showed summer 2026 and said 2027 registration is coming soon."
   },
   {
    "name": "Tree House Books Literacy Summer Studio",
    "url": "https://www.treehousebooks.org/summer-program",
-   "why": "Read on 2026-12-10: a literacy summer camp in North Philadelphia, Monday to Thursday 9 am to 3 pm with lunch, but the page gives no ages, weeks or cost. Still no ages, weeks or cost on 2026-12-17."
+   "why": "Read on 2026-12-10: a literacy summer camp in North Philadelphia, Monday to Thursday 9 am to 3 pm with lunch, but the page gives no ages, weeks or cost. Still no ages, weeks or cost on 2026-12-17. Still the same on 2026-12-24."
   },
   {
    "name": "Al-Bustan Seeds of Culture summer day camp at Bartram’s Garden",
    "url": "https://www.albustanseeds.org/albustan-summer-camp",
-   "why": "Found on 2026-12-09 as an Arab arts and culture day camp. On 2026-12-17 its own camp page could be read but still describes summer 2026: grades K–12 at Awbury Recreation Center, 6101 Ardleigh St, with “June 22 - July 3” printed under the teen program only and no price, so the K–8 camp’s weeks aren’t clear. Its site names the nonprofit Al-Bustan Seeds of Culture (EIN 03-0502955)."
+   "why": "Found on 2026-12-09 as an Arab arts and culture day camp. On 2026-12-17 its own camp page could be read but still describes summer 2026: grades K–12 at Awbury Recreation Center, 6101 Ardleigh St, with “June 22 - July 3” printed under the teen program only and no price, so the K–8 camp’s weeks aren’t clear. Its site names the nonprofit Al-Bustan Seeds of Culture (EIN 03-0502955). On 2026-12-24 its site answered HTTP 429, so it could not be read."
   },
   {
    "name": "Philadelphia Youth Basketball Early Years Summer Learning Camp",
@@ -3930,17 +4028,17 @@
   {
    "name": "Cheltenham Center for the Arts Summer Art Camp",
    "url": "https://www.cheltenhamarts.org/summer-art-camp",
-   "why": "Read on 2026-12-17: a summer art camp for ages 5–12 at 439 Ashbourne Road, Cheltenham, PA, still showing summer 2026 ($650 for a two-week session). Nothing outside it stands behind it yet: its nonprofit record is filed as “Cheltenham Township Art Centre”, a name its site doesn’t use."
+   "why": "Read on 2026-12-17: a summer art camp for ages 5–12 at 439 Ashbourne Road, Cheltenham, PA, still showing summer 2026 ($650 for a two-week session). Nothing outside it stands behind it yet: its nonprofit record is filed as “Cheltenham Township Art Centre”, a name its site doesn’t use. Still summer 2026 on 2026-12-24."
   },
   {
    "name": "The Abington Club Summer Kids Camp",
    "url": "https://www.abingtonclub.com/kidssummercamp",
-   "why": "Read on 2026-12-17: a camp for ages 4–12 at the club in Jenkintown, PA, 9 am to 3 pm, taking summer 2027 registrations, but nothing outside it stands behind it yet (it is a private club), and its weeks and prices are on a separate Dates & Rates page."
+   "why": "Read on 2026-12-17: a camp for ages 4–12 at the club in Jenkintown, PA, 9 am to 3 pm, taking summer 2027 registrations, but nothing outside it stands behind it yet (it is a private club), and its weeks and prices are on a separate Dates & Rates page. Still the same on 2026-12-24."
   },
   {
    "name": "Haddonfield Friends School Summer Camp",
    "url": "https://hfsfriends.org/summer-camp/",
-   "why": "Found on 2026-12-17: the school’s own page names its summer camp in Haddonfield, NJ, but the dates, ages and prices are only in a Google Drive brochure and handbook the gate can’t read. As a New Jersey camp it must also be found on the state’s list of licensed youth camps."
+   "why": "Found on 2026-12-17: the school’s own page names its summer camp in Haddonfield, NJ, but the dates, ages and prices are only in a Google Drive brochure and handbook the gate can’t read. As a New Jersey camp it must also be found on the state’s list of licensed youth camps. Still the same on 2026-12-24."
   },
   {
    "name": "North Light Community Center summer camp",
@@ -3961,6 +4059,11 @@
    "name": "ESF Summer Camps at Moorestown",
    "url": "https://www.esfcamps.com/moorestown/",
    "why": "Read on 2026-12-23: summer 2027 is posted (June 21 to August 20, 2027, rising preschool to 10th grade, at William Allen Middle School and Moorestown High School in Moorestown, NJ), and ESF Summer Camps is on New Jersey’s list of licensed youth camps, but nothing outside it stands behind it yet."
+  },
+  {
+   "name": "Delaware County Community College Summer Kids Camps",
+   "url": "https://www.dccc.edu/course/kids-camps/",
+   "why": "Read on 2026-12-24: camps for ages 6–14 at the Marple Campus, 901 S. Media Line Road, Media, PA, still showing summer 2026 (six weeks, June 15 to July 30, $199 to $299 a half-day camp). Nothing outside it stands behind it yet: the nonprofit record under the college’s name is a different organization, in West Chester."
   }
  ],
  "dropped": [
@@ -4302,8 +4405,8 @@
    "website": "https://www.kaisermanjcc.org/",
    "town": "Wynnewood, PA",
    "camp": null,
-   "checked": "2026-12-15",
-   "note": "Runs Camp Kef, a day camp, according to a search; its own site answered HTTP 502 and phillyjcc.com HTTP 403 on 2026-12-15, so it could not be read."
+   "checked": "2026-12-24",
+   "note": "Runs Camp Kef, a day camp with its own site (campkefjcc.com) and summer 2027 posted; proposed on 2026-12-24 in a separate pull request for Josh."
   },
   {
    "name": "Cheltenham Township Parks and Recreation",
@@ -4573,7 +4676,7 @@
    "town": "Wallingford, PA",
    "camp": null,
    "checked": null,
-   "note": "Runs a summer art camp, according to a search; its site gave no page to automated reading on 2026-12-23."
+   "note": "Runs a summer art camp, according to a search; its site answered HTTP 502 on 2026-12-24."
   },
   {
    "name": "Hedgerow Theatre",
@@ -4582,7 +4685,7 @@
    "town": "Rose Valley, PA",
    "camp": null,
    "checked": null,
-   "note": "Runs a summer theatre camp, according to a search; its site answered HTTP 429 on 2026-12-23."
+   "note": "Runs a summer theatre camp, according to a search; on 2026-12-24 its home page opened with no camp on it, and its Theatre School page answered HTTP 429."
   },
   {
    "name": "Darlington Arts Center",
@@ -4601,6 +4704,141 @@
    "camp": null,
    "checked": null,
    "note": "A day camp for ages 3 to 14 in the New Jersey Pinelands, on the state’s list of licensed youth camps; whether its bus stops in Philadelphia is not checked yet."
+  },
+  {
+   "name": "Urban Youth Kings & Queens",
+   "kind": "sports",
+   "website": "https://www.urbanyouthkq.com/",
+   "town": "Philadelphia",
+   "camp": "uykq-summer-enrichment-camp",
+   "checked": "2026-12-24",
+   "note": "Runs a six-week summer camp for ages 6 to 10 at its Germantown fieldhouse, added on 2026-12-24."
+  },
+  {
+   "name": "Made Institute",
+   "kind": "arts",
+   "website": "https://made-institute.com/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-24",
+   "note": "Runs two-week fashion camps in West Philadelphia for ages 6 and up, proposed on 2026-12-24 in a separate pull request for Josh."
+  },
+  {
+   "name": "Beehive at Bok",
+   "kind": "arts",
+   "website": "https://www.beehiveatbok.com/",
+   "town": "Philadelphia",
+   "camp": "camp-beehive",
+   "checked": "2026-12-24",
+   "note": "Runs crafting camps at Bok and at the Ethical Society, added on 2026-12-24."
+  },
+  {
+   "name": "Delaware County Community College",
+   "kind": "college",
+   "website": "https://www.dccc.edu/",
+   "town": "Media, PA",
+   "camp": null,
+   "checked": "2026-12-24",
+   "note": "Runs Summer Kids Camps for ages 6 to 14; in todo, as nothing outside it stands behind it yet."
+  },
+  {
+   "name": "Marple Sports Arena",
+   "kind": "sports",
+   "website": "https://marplesportsarena.hockeyshift.com/",
+   "town": "Broomall, PA",
+   "camp": null,
+   "checked": null,
+   "note": "Its home page links Camp Marple, a summer day camp with its own site; not read yet."
+  },
+  {
+   "name": "Parent Infant Center",
+   "kind": "community",
+   "website": "https://parentinfantcenter.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Runs an eight-week day camp for kindergarten to 5th grade in West Philadelphia; its page still showed summer 2026 ($488 a week) on 2026-12-24."
+  },
+  {
+   "name": "Roxborough Church (Roxy)",
+   "kind": "community",
+   "website": "https://www.roxboroughchurch.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Runs Roxy Summer Camp for ages 2 to 12; its page still showed summer 2026 ($250 a week) on 2026-12-24."
+  },
+  {
+   "name": "Beacon Center for Children",
+   "kind": "community",
+   "website": "https://beaconcenterforchildren.com/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Runs a summer camp; its tuition page still showed summer 2026 on 2026-12-24."
+  },
+  {
+   "name": "Philadelphia City Rowing",
+   "kind": "sports",
+   "website": "https://philadelphiacityrowing.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Runs a half-day learn-to-row camp in summer, seen on 2026-12-24; not read in full yet."
+  },
+  {
+   "name": "Starfinder Foundation",
+   "kind": "sports",
+   "website": "https://starfinderfoundation.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Runs half-day soccer camps for ages 5 to 14; its page still showed summer 2025 on 2026-12-24."
+  },
+  {
+   "name": "Elite Sports Factory",
+   "kind": "sports",
+   "website": "https://elitesportsfactory.com/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Runs sports day camps; its page still showed 2026 ($395 a week) on 2026-12-24."
+  },
+  {
+   "name": "Yous Fitfulness",
+   "kind": "sports",
+   "website": "https://yous.life/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Runs a fitness and mindfulness summer camp ($425 a week, no year on the page on 2026-12-24); not read in full yet."
+  },
+  {
+   "name": "Fitness Alive",
+   "kind": "sports",
+   "website": "https://fitnessalivephilly.com/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Runs swim camps in South Philadelphia for ages 6 to 12; its page says summer 2027 details come in January."
+  },
+  {
+   "name": "Martial Posture",
+   "kind": "sports",
+   "website": "https://martialposture.com/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Runs a summer camp near Rittenhouse Square, seen on 2026-12-24; not read in full yet."
+  },
+  {
+   "name": "Philly KiDZ Initiative",
+   "kind": "community",
+   "website": "https://www.phillykidzinitiative.com/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": null,
+   "note": "Runs a six-week summer camp; its page still showed summer 2026 on 2026-12-24."
   }
  ],
  "sweeps": [
@@ -4722,12 +4960,12 @@
   {
    "kind": "college",
    "area": "Delaware County, PA",
-   "done": null
+   "done": "2026-12-24"
   },
   {
    "kind": "sports",
    "area": "Delaware County, PA",
-   "done": null
+   "done": "2026-12-24"
   },
   {
    "kind": "school",

@@ -1,0 +1,568 @@
+{
+  "run": "camps-2026-12-24",
+  "items": [
+    {
+      "item": "camp:uykq-summer-enrichment-camp",
+      "kind": "new-listing",
+      "listing": "c:uykq-summer-enrichment-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "UYKQ Summer Enrichment Camp",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "UYKQ Summer Camp is a 6-week camp that provides children ages 6 - 10 an opportunity to engage in a fun and exciting summer experience that includes Nature Walks, Swimming, Field Trips, Sports, STEM, and more.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A six-week camp in Germantown with nature walks, swimming, field trips, sports and STEM, and a choice of a sports theme or an enrichment theme with arts and crafts, music, dance and culinary.",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "UYKQ Summer Camp is a 6-week camp that provides children ages 6 - 10 an opportunity to engage in a fun and exciting summer experience that includes Nature Walks, Swimming, Field Trips, Sports, STEM, and more.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "movement",
+            "art"
+          ],
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "UYKQ Summer Camp is a 6-week camp that provides children ages 6 - 10 an opportunity to engage in a fun and exciting summer experience that includes Nature Walks, Swimming, Field Trips, Sports, STEM, and more.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 6–10",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "UYKQ Summer Camp is a 6-week camp that provides children ages 6 - 10 an opportunity to engage in a fun and exciting summer experience that includes Nature Walks, Swimming, Field Trips, Sports, STEM, and more.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 6,
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "UYKQ Summer Camp is a 6-week camp that provides children ages 6 - 10 an opportunity to engage in a fun and exciting summer experience that includes Nature Walks, Swimming, Field Trips, Sports, STEM, and more.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 10,
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "UYKQ Summer Camp is a 6-week camp that provides children ages 6 - 10 an opportunity to engage in a fun and exciting summer experience that includes Nature Walks, Swimming, Field Trips, Sports, STEM, and more.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "UYKQ Summer Enrichment Camp 2027",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 28 to August 6, 2027",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "June 28, 2027 - August 6, 2027 7:30am – 4pm At the UYKQ Fieldhouse 217 E Rittenhouse St Philadelphia, Pa 19144 Full Summer: $1,300 Weekly Rate: $235",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "7:30 am to 4 pm",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "June 28, 2027 - August 6, 2027 7:30am – 4pm At the UYKQ Fieldhouse 217 E Rittenhouse St Philadelphia, Pa 19144 Full Summer: $1,300 Weekly Rate: $235",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$235 a week, or $1,300 for the full summer. Breakfast and lunch are included.",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "June 28, 2027 - August 6, 2027 7:30am – 4pm At the UYKQ Fieldhouse 217 E Rittenhouse St Philadelphia, Pa 19144 Full Summer: $1,300 Weekly Rate: $235",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$235 a week, or $1,300 for the full summer. Breakfast and lunch are included.",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "Breakfast and Lunch Included!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 235,
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "June 28, 2027 - August 6, 2027 7:30am – 4pm At the UYKQ Fieldhouse 217 E Rittenhouse St Philadelphia, Pa 19144 Full Summer: $1,300 Weekly Rate: $235",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "June 28, 2027 - August 6, 2027 7:30am – 4pm At the UYKQ Fieldhouse 217 E Rittenhouse St Philadelphia, Pa 19144 Full Summer: $1,300 Weekly Rate: $235",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "217 E Rittenhouse St",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "June 28, 2027 - August 6, 2027 7:30am – 4pm At the UYKQ Fieldhouse 217 E Rittenhouse St Philadelphia, Pa 19144 Full Summer: $1,300 Weekly Rate: $235",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Germantown"
+          ],
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "June 28, 2027 - August 6, 2027 7:30am – 4pm At the UYKQ Fieldhouse 217 E Rittenhouse St Philadelphia, Pa 19144 Full Summer: $1,300 Weekly Rate: $235",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-645-2770",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "217 E Rittenhouse St. Phila. PA 19144 215-645-2770",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.urbanyouthkq.com/summer-camp",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "UYKQ Summer Camp is a 6-week camp that provides children ages 6 - 10 an opportunity to engage in a fun and exciting summer experience that includes Nature Walks, Swimming, Field Trips, Sports, STEM, and more.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://himama.com/online_registration/apply/uykq",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "Registration Online Today! Limited Spots.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Online registration is open, with limited spots.",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "Registration Online Today! Limited Spots.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page doesn’t say whether camp meets on the Independence Day holiday, so ask.",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "June 28, 2027 - August 6, 2027 7:30am – 4pm At the UYKQ Fieldhouse 217 E Rittenhouse St Philadelphia, Pa 19144 Full Summer: $1,300 Weekly Rate: $235",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.urbanyouthkq.com/summer-camp].label",
+          "old": null,
+          "new": "UYKQ summer camp",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "UYKQ Summer Camp is a 6-week camp that provides children ages 6 - 10 an opportunity to engage in a fun and exciting summer experience that includes Nature Walks, Swimming, Field Trips, Sports, STEM, and more.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.urbanyouthkq.com/summer-camp].url",
+          "old": null,
+          "new": "https://www.urbanyouthkq.com/summer-camp",
+          "source": "https://www.urbanyouthkq.com/summer-camp",
+          "quote": "UYKQ Summer Camp is a 6-week camp that provides children ages 6 - 10 an opportunity to engage in a fun and exciting summer experience that includes Nature Walks, Swimming, Field Trips, Sports, STEM, and more.",
+          "read": "2026-12-24",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:camp-beehive",
+      "kind": "new-listing",
+      "listing": "c:camp-beehive",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Beehive summer crafting camps",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Small-group crafting camps with art projects, read-alouds and trips to the park, at the Bok building in South Philadelphia and at the Ethical Society near Rittenhouse Square.",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "art",
+            "daycamp"
+          ],
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 4–9",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 4,
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 9,
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Small group crafting camp at Ethical Society Summer 2027",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "Ten weeks in summer 2027 at the Ethical Society; the dates are on the booking page. The Bok weeks aren’t posted yet.",
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "we have decided to run a 10 week summer camp at Ethical Society",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "Ten weeks in summer 2027 at the Ethical Society; the dates are on the booking page. The Bok weeks aren’t posted yet.",
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Small group crafting camp at Ethical Society Summer 2027",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "Ten weeks in summer 2027 at the Ethical Society; the dates are on the booking page. The Bok weeks aren’t posted yet.",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "2027 info and booking coming soon!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8:30 am to 3 pm at Bok",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Our program day runs from 8:30 AM- 3 PM and aftercare is available from 3-5:30 PM for an additional fee.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Aftercare 3 to 5:30 pm at Bok, for an additional fee.",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Our program day runs from 8:30 AM- 3 PM and aftercare is available from 3-5:30 PM for an additional fee.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$500 a week at the Ethical Society, or $400 a week with early-bird booking until January 1. The Bok price isn’t posted yet.",
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Early Bird booking will last until January 1. Early booking is $100 off of the camp price per week. ($500 full price, $400 for early bird booking.)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 500,
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Early Bird booking will last until January 1. Early booking is $100 off of the camp price per week. ($500 full price, $400 for early bird booking.)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Early Bird booking will last until January 1. Early booking is $100 off of the camp price per week. ($500 full price, $400 for early bird booking.)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1901 S 9th St",
+          "source": "https://www.beehiveatbok.com/contact",
+          "quote": "1901 S 9th Street",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "East Passyunk",
+            "Rittenhouse"
+          ],
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "We have loved being in Rittenhouse so much",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-414-5945",
+          "source": "https://www.beehiveatbok.com/contact",
+          "quote": "Phone: 267-414-5945",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.beehiveatbok.com/summer-camp-1",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://bookeo.com/beehivecommunity?type=415744HWPUK1A1C021EE40",
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Here is the link to book.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Booking for the Ethical Society camp is open. The Bok page says 2027 information and booking are coming soon.",
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Here is the link to book.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Booking for the Ethical Society camp is open. The Bok page says 2027 information and booking are coming soon.",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "2027 info and booking coming soon!",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-01].date",
+          "old": null,
+          "new": "2027-01-01",
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Early Bird booking will last until January 1. Early booking is $100 off of the camp price per week. ($500 full price, $400 for early bird booking.)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-01].label",
+          "old": null,
+          "new": "Early-bird booking for the Ethical Society camp ends ($400 a week; $500 after)",
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Early Bird booking will last until January 1. Early booking is $100 off of the camp price per week. ($500 full price, $400 for early bird booking.)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-01].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Early Bird booking will last until January 1. Early booking is $100 off of the camp price per week. ($500 full price, $400 for early bird booking.)",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The ages and hours come from the Bok camp’s page; the Ethical Society page doesn’t give its own. The map shows the Bok site.",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.beehiveatbok.com/crafting-camp-at-ethical-society].label",
+          "old": null,
+          "new": "Beehive: Crafting Camp at Ethical Society",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.beehiveatbok.com/crafting-camp-at-ethical-society].url",
+          "old": null,
+          "new": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.beehiveatbok.com/summer-camp-1].label",
+          "old": null,
+          "new": "Beehive: Summer Crafting Camp at Bok",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.beehiveatbok.com/summer-camp-1].url",
+          "old": null,
+          "new": "https://www.beehiveatbok.com/summer-camp-1",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.beehiveatbok.com/contact].label",
+          "old": null,
+          "new": "Beehive contact",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.beehiveatbok.com/contact].url",
+          "old": null,
+          "new": "https://www.beehiveatbok.com/contact",
+          "source": "https://www.beehiveatbok.com/summer-camp-1",
+          "quote": "Camp Beehive is a crafting summer camp for children ages 4-9 years old.",
+          "read": "2026-12-24",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:camp-nerd-street",
+      "kind": "update",
+      "listing": "c:camp-nerd-street",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:drexel-young-dragons",
+      "kind": "update",
+      "listing": "c:drexel-young-dragons",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:parks-and-rec-art-camp",
+      "kind": "update",
+      "listing": "c:parks-and-rec-art-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:clay-studio-camp",
+      "kind": "update",
+      "listing": "c:clay-studio-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:legacy-tennis-camp",
+      "kind": "update",
+      "listing": "c:legacy-tennis-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:music-theatre-philly-camp",
+      "kind": "update",
+      "listing": "c:music-theatre-philly-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:summerside-camps-sch",
+      "kind": "update",
+      "listing": "c:summerside-camps-sch",
+      "outcome": "no-change",
+      "fields": []
+    }
+  ]
+}
