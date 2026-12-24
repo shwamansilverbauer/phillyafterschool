@@ -1889,6 +1889,9 @@ function sent_count($id, $ok) {
 // The emails' words, as edited at /edit/emails/: {words} filled in, and an emptied sentence left out.
 $fill = function ($s, $v) { $m = array(); foreach ($v as $k => $x) $m['{' . $k . '}'] = (string) $x; return strtr($s, $m); };
 $paras = function ($p) { return implode("\n\n", array_values(array_filter($p, function ($x) { return trim($x) !== ''; }))); };
+// The listing's link for a program to send its own families (kitListing()), tagged as shared by the program (step P9b).
+$KIT_AT = json_decode('{"c:philly-art-center":"programs/philly-art-center-qv/?utm_source=provider#summer","c:fleisher-art-memorial-camp":"programs/fleisher-art-memorial/?utm_source=provider#summer","c:mister-johns-music-camp":"programs/mister-johns-music/?utm_source=provider#summer","c:music-theatre-philly-camp":"programs/music-theatre-philly/?utm_source=provider#summer","c:movemakers-camp":"programs/movemakers/?utm_source=provider#summer","c:queen-and-rook-camp":"programs/queen-and-rook/?utm_source=provider#summer","c:butchers-sew-shop-camp":"programs/butchers-sew-shop/?utm_source=provider#summer","c:pafa-camp":"programs/pafa-saturday-art/?utm_source=provider#summer","c:moore-young-artists":"programs/moore-young-artists-workshop/?utm_source=provider#summer","c:arden-summer-camp":"programs/arden-drama-school/?utm_source=provider#summer","c:camp-walnut":"programs/walnut-street-theatre-school/?utm_source=provider#summer","c:macguffin-camps":"programs/macguffin-theatre/?utm_source=provider#summer","c:flipout-camp":"programs/flipout-productions/?utm_source=provider#summer","c:philadelphia-ballet-camps":"programs/school-of-philadelphia-ballet/?utm_source=provider#summer","c:wissahickon-figure-skating":"programs/wissahickon-skating-club/?utm_source=provider#summer","c:philadelphia-dance-academy":"programs/philadelphia-dance-academy/?utm_source=provider#summer","c:ceo-camp-phield-house":"programs/phield-house/?utm_source=provider#summer","c:awbury-adventures":"programs/awbury-arboretum/?utm_source=provider#summer","c:camp-schuylkill":"programs/schuylkill-center/?utm_source=provider#summer","c:circus-arts-camp":"programs/philadelphia-school-of-circus-arts/?utm_source=provider#summer","c:camp-tps":"programs/the-philadelphia-school/?utm_source=provider#summer","c:nlarts-summer-camp":"programs/nlarts/?utm_source=provider#summer","c:zazz-summer-camp":"programs/zazz-dance/?utm_source=provider#summer","c:sawubona-summer-camp":"programs/sawubona-creativity-project/?utm_source=provider#summer","c:dandelion-summer-camp":"programs/dandelion-after-school/?utm_source=provider#summer","c:skate-the-foundry-camp":"programs/skate-the-foundry/?utm_source=provider#summer","c:philly-rock-gym-camps":"programs/philly-rock-gym-day-camps/?utm_source=provider#summer","c:coco-academy-summer-camp":"programs/coco-academy/?utm_source=provider#summer","c:kids-on-12th-summer-camp":"programs/kids-on-12th/?utm_source=provider#summer","c:makom-community-camp":"programs/makom-community/?utm_source=provider#summer","c:neighborhub-summer-in-the-city":"programs/old-pine/?utm_source=provider#summer"}', true);
+$kitLink = function ($key) use ($SITE_URL, $KIT_AT) { return $SITE_URL . '/' . (isset($KIT_AT[$key]) ? $KIT_AT[$key] : ($key[0] === 'c' ? 'summer-camps/' : 'programs/') . substr($key, 2) . '/?utm_source=provider'); };
 $REASONS = array('addr' => 'The email address you claimed with isn’t at the program’s own website, and we couldn’t confirm you work there another way.', 'said-no' => 'We checked with the program, and they told us you don’t manage this listing.', 'no-reach' => 'We couldn’t reach the program to confirm that you work with them.', 'managed' => 'The program already manages this listing, and asked us not to add anyone else.');
 if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
   $ok = isset($_POST['csrf']) && is_string($_POST['csrf']) && hash_equals($csrf, $_POST['csrf']);
@@ -1914,7 +1917,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
         try { $db->prepare('UPDATE users SET told = 2 WHERE id = ?')->execute(array($u['id'])); } catch (Exception $e) { /* a database from before that column */ }
         $n = $name($key);
         $vv = array('name' => $n, 'site' => $SITE, 'first' => $u['first']);
-        tell($u['email'], $fill('You now manage {name} on {site}', $vv), $paras(array($fill('Hi {first},', $vv), $fill('We’ve given your account the listing “{name}” on {site}. It now shows as claimed. Sign in with this email address to send changes to it, say whether there’s space and see its numbers:', $vv) . "\n" . $SITE_URL . '/managers/')), 'you-now-manage-a-listing-7fa4');
+        tell($u['email'], $fill('You now manage {name} on {site}', $vv), $paras(array($fill('Hi {first},', $vv), $fill('We’ve given your account the listing “{name}” on {site}. It now shows as claimed. Sign in with this email address to send changes to it, say whether there’s space and see its numbers:', $vv) . "\n" . $SITE_URL . '/managers/', $fill('Once your sign-up dates are on it, here’s a line ready to paste into your next email to families:', $vv), $fill('Our sign-up dates and reminders are on our Philly After School page:', $vv) . "\n" . $kitLink($key))), 'you-now-manage-a-listing-7fa4');
         $msg = 'Done. ' . $u['first'] . ' ' . $u['last'] . ' now holds ' . $n . ', and they’ve been told.';
       }
     }
@@ -1931,7 +1934,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $db->prepare('UPDATE claims SET status = ?, decided = ? WHERE id = ?')->execute(array($to, time(), $id));
       $n = $name($c['listing']);
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first'], 'contact' => $FROM);
-      if ($to === 'ok') tell($c['email'], $fill('Your claim on {name} is approved', $vv), $paras(array($fill('Hi {first},', $vv), $fill('Your claim on “{name}” at {site} is approved. The listing now shows as claimed, and you can send changes to it here:', $vv) . "\n" . $SITE_URL . '/managers/')), 'your-claim-is-approved-264d');
+      if ($to === 'ok') tell($c['email'], $fill('Your claim on {name} is approved', $vv), $paras(array($fill('Hi {first},', $vv), $fill('Your claim on “{name}” at {site} is approved. The listing now shows as claimed, and you can send changes to it here:', $vv) . "\n" . $SITE_URL . '/managers/', $fill('Once your sign-up dates are on it, here’s a line ready to paste into your next email to families:', $vv), $fill('Our sign-up dates and reminders are on our Philly After School page:', $vv) . "\n" . $kitLink($c['listing']))), 'your-claim-is-approved-264d');
       else tell($c['email'], $fill('About your claim on {name}', $vv), $paras(array($fill('Hi {first},', $vv), trim($fill($do === 'claim_remove' ? 'Thanks so much for claiming “{name}” on {site}! Unfortunately, we weren’t able to confirm that you run it, so the claim has been removed for now.' : 'Thanks so much for claiming “{name}” on {site}! Unfortunately, we weren’t able to confirm that you run it, so the claim has been declined for now.', $vv) . ' ' . $why), $fill('If we got this wrong, please reach out to {contact} or just reply to this email, tell us how you’re connected to the program, and we’ll take another look.', $vv))), 'about-your-claim-when-you-1a3e');
       $msg = $to === 'ok' ? 'Approved, and they’ve been told.' : 'Done, and they’ve been told.';
     }
@@ -2253,7 +2256,7 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '16 of 16', '16 of 16 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '17 of 17', '17 of 17 on.', false);
   // how many listings are claimed, of all of them (step A3), the hidden test ones left out of both
   if (isset($open['edit/listings/'])) { $n = $num("SELECT COUNT(DISTINCT listing) FROM claims WHERE status = 'ok' AND listing NOT IN ('p:test-listing-premium', 'p:test-listing-free')"); $put('edit/listings/', (string) $n, $n . ' of 429 claimed.', false); }
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
@@ -2305,7 +2308,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=7484d23d">
+<link rel="stylesheet" href="../../assets/site.css?v=b4f13b2e">
 <link rel="stylesheet" href="../../assets/frame.css?v=00085c66">
 <link rel="stylesheet" href="../../assets/admin.css?v=e6ac2851">
 </head>
@@ -2379,6 +2382,6 @@ function admin_side($here, $up) {
 </div>
   </main>
 </div>
-<script src="../../assets/site.js?v=7c9dffdb" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=e0d6da7d" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 </body>
 </html>
