@@ -606,6 +606,12 @@ hand. The run opens the clean pull request from its branch and a second one, `<b
 laid over it; the gate holds that one for Josh. If the gate still holds something in the clean one, it holds the whole
 pull request and names the listing to split out.
 
+In `data/camps.json`, the held half's new camps go in near the top of the list, all together, at a place set by the day
+of the month (`31 - day` camps down). Every run adds its new camps at the end, and git can't merge two additions made in
+one place, so a held half with a new camp at the end conflicted with `main` as soon as another half added one (#164,
+#174, #184). The place moves up by one a day, so two nights' held halves don't meet either. No page shows camps in the
+file's order. Programs keep their place, because a school's page does show them in it.
+
 ### Publishing in batches
 
 Every merge to `main` starts a full build and test, so the autopilot merges once an hour, not once per pull request
