@@ -1553,8 +1553,8 @@ function split(v, dir, mb, branch, evFile) {
   for (const { f, B, A, keys, nA, nB } of plan) {
     // The held half's new camps never go at the end of the list: the first half and every later run add theirs there, and
     // git can't merge two additions made in one place, so the held pull request conflicted with main. The place moves up
-    // one camp a day, so the held halves of two nights don't meet either. Camps only: no page shows them in the file's
-    // order, as a school's page does its programs.
+    // one camp a day, so the held halves of two nights don't meet either. Camps only: a school's page lists its programs in
+    // the file's order, and no page lists camps in it.
     const clean = swap(B, A, keys, f), heldOnes = swap(A, B, keys, f, FILEKEY[f] === 'c' ? 31 - Number(TODAY.slice(8)) : null);
     fs.writeFileSync(path.join(ROOT, f), JSON.stringify(clean, null, nA) + '\n');
     // A held review's words stay private until it is published: it goes in no pull request, held or not. The run
