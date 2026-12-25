@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-columbia-north-ymca-day-camp-2027-01-06@phillyafter
+ school.org
+DTSTAMP:20261225T120000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Columbia North YMCA summer camp: Summer 2027 day cam
+ p sign-ups open for family memberships
+DESCRIPTION:https://www.philaymca.org/camps/summer-day-camp/
+ columbia-north-ymca-summer-camp/?utm_source=phillyafterschoo
+ l.org&utm_medium=referral&utm_campaign=directory&utm_content
+ =calendar\n\nFrom Philly After School: https://phillyaftersc
+ hool.org/
+URL:https://www.philaymca.org/camps/summer-day-camp/columbia
+ -north-ymca-summer-camp/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Columbia North YMCA summer camp: Summer 2027 day
+  camp sign-ups open for family memberships
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

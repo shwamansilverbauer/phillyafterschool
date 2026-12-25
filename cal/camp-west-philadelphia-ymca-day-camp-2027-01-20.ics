@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-west-philadelphia-ymca-day-camp-2027-01-20@phillyaf
+ terschool.org
+DTSTAMP:20261225T120000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:West Philadelphia YMCA summer camp: Summer 2027 day 
+ camp sign-ups open for non-members
+DESCRIPTION:https://www.philaymca.org/camps/summer-day-camp/
+ west-philadelphia-ymca-summer-camp/?utm_source=phillyaftersc
+ hool.org&utm_medium=referral&utm_campaign=directory&utm_cont
+ ent=calendar\n\nFrom Philly After School: https://phillyafte
+ rschool.org/
+URL:https://www.philaymca.org/camps/summer-day-camp/west-phi
+ ladelphia-ymca-summer-camp/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:West Philadelphia YMCA summer camp: Summer 2027 
+ day camp sign-ups open for non-members
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
