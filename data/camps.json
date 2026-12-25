@@ -302,6 +302,224 @@
    "signup": "The cafe’s youth programs page says the summer 2027 sign-up link is coming in January."
   },
   {
+   "id": "west-philadelphia-ymca-day-camp",
+   "name": "West Philadelphia YMCA summer camp",
+   "what": "Age-grouped day camp at the West Philadelphia Y, with a free camp, Voyagers, for ages 4 to 8 in the middle six weeks of summer.",
+   "types": [
+    "daycamp"
+   ],
+   "ages": "Ages 4–11",
+   "ageMin": 4,
+   "ageMax": 11,
+   "season": 2027,
+   "weeks": "June 14 to August 20, 2027, booked by the week; the free Voyagers camp runs June 28 to August 6",
+   "hours": "7 am to 6 pm",
+   "extended": "Before and after care are included in the price, except with the free Voyagers camp, where they are $205 for members and $260 for non-members.",
+   "cost": "$250 a week for members and $315 for non-members. The Voyagers camp for ages 4 to 8 is free. $10 off each week when you register before April 1.",
+   "weekly": 250,
+   "price": "paid",
+   "aid": "The Y’s Financial Assistance Program is available to members who qualify. The West Philadelphia Y accepts subsidy.",
+   "address": "5120 Chestnut St",
+   "neighborhoods": [
+    "West Philadelphia"
+   ],
+   "phone": "215-608-5823",
+   "website": "https://www.philaymca.org/camps/summer-day-camp/west-philadelphia-ymca-summer-camp/",
+   "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. A waitlist for the free Voyagers camp forms beginning January 20, 2027.",
+   "note": "The planner doesn’t give the free Voyagers camp’s hours without before and after care, so ask. The phone number is the Greater Philadelphia YMCA’s main line.",
+   "dates": [
+    {
+     "date": "2027-01-06",
+     "label": "Summer 2027 day camp sign-ups open for family memberships",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-13",
+     "label": "Summer 2027 day camp sign-ups open for members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-20",
+     "label": "Summer 2027 day camp sign-ups open for non-members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-03-31",
+     "label": "Last day for $10 off each week of camp",
+     "kind": "early"
+    }
+   ],
+   "sources": [
+    {
+     "label": "West Philadelphia YMCA summer camp",
+     "url": "https://www.philaymca.org/camps/summer-day-camp/west-philadelphia-ymca-summer-camp/"
+    },
+    {
+     "label": "West Philadelphia YMCA 2027 camp planner",
+     "url": "https://www.philaymca.org/app/uploads/2026/12/West-Philadelphia-YMCA-Day-Camp-2027-Summer-Planner.pdf"
+    }
+   ],
+   "checked": "2026-12-25",
+   "check": {
+    "url": "https://www.philaymca.org/camps/summer-day-camp/west-philadelphia-ymca-summer-camp/",
+    "how": "browser",
+    "look": "Registration dates, address, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+    "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text."
+   }
+  },
+  {
+   "id": "columbia-north-ymca-day-camp",
+   "name": "Columbia North YMCA summer camp",
+   "what": "Age-grouped day camp at the Columbia North Y on North Broad Street, with a gymnastics camp for ages 6 to 9 in some weeks.",
+   "types": [
+    "daycamp",
+    "movement"
+   ],
+   "ages": "Ages 4–14",
+   "ageMin": 4,
+   "ageMax": 14,
+   "season": 2027,
+   "weeks": "June 14 to August 20, 2027, booked by the week; ages 4 and 5 start June 21",
+   "hours": "7 am to 6 pm",
+   "extended": "Before and after care are included in the price.",
+   "cost": "$250 a week for members and $315 for non-members; gymnastics camp is $300 and $440. $10 off each week when you register before April 1.",
+   "weekly": 250,
+   "price": "paid",
+   "aid": "The Y’s Financial Assistance Program is available to members who qualify. The Columbia North Y accepts subsidy.",
+   "address": "1400 N Broad St",
+   "neighborhoods": [
+    "North Philadelphia"
+   ],
+   "phone": "215-608-5823",
+   "website": "https://www.philaymca.org/camps/summer-day-camp/columbia-north-ymca-summer-camp/",
+   "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+   "note": "Gymnastics camp runs three weeks: June 28, July 19 and August 9. The phone number is the Greater Philadelphia YMCA’s main line.",
+   "dates": [
+    {
+     "date": "2027-01-06",
+     "label": "Summer 2027 day camp sign-ups open for family memberships",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-13",
+     "label": "Summer 2027 day camp sign-ups open for members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-20",
+     "label": "Summer 2027 day camp sign-ups open for non-members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-03-31",
+     "label": "Last day for $10 off each week of camp",
+     "kind": "early"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Columbia North YMCA summer camp",
+     "url": "https://www.philaymca.org/camps/summer-day-camp/columbia-north-ymca-summer-camp/"
+    },
+    {
+     "label": "Columbia North YMCA 2027 camp planner",
+     "url": "https://www.philaymca.org/app/uploads/2026/12/Columbia-North-YMCA-Day-Camp-2027-Summer-Planner.pdf"
+    }
+   ],
+   "checked": "2026-12-25",
+   "check": {
+    "url": "https://www.philaymca.org/camps/summer-day-camp/columbia-north-ymca-summer-camp/",
+    "how": "browser",
+    "look": "Registration dates, address, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+    "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text."
+   }
+  },
+  {
+   "id": "parent-infant-center-summer-camp",
+   "name": "Parent Infant Center summer camp",
+   "what": "A full-day camp with a theme each week, daily creative arts, STEM activities, guest instructors and field trips. Lunch and a snack are included.",
+   "types": [
+    "daycamp",
+    "art",
+    "stem"
+   ],
+   "ages": "Children entering kindergarten through fifth grade",
+   "ageMin": 5,
+   "ageMax": 11,
+   "season": 2026,
+   "weeks": "June 22 to August 14, 2026, in 8 weekly sessions",
+   "hours": "8 am to 6 pm",
+   "cost": "$488 a week, or $390 for the four-day week of June 29, with at least two weeks. All eight weeks were $3,806. There is a $50 application fee.",
+   "weekly": 488,
+   "price": "paid",
+   "aid": "The center welcomes children in the Child Care Works program, and a modest Tuition Fund helps families afford tuition.",
+   "address": "4205 Spruce St",
+   "neighborhoods": [
+    "University City"
+   ],
+   "phone": "215-222-5480",
+   "website": "https://parentinfantcenter.org/programs/summer-camp",
+   "signup": "For 2026, current families and past campers had preference through February 20, 2026, and camp opened to other families after that. The page still describes summer 2026.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "232151143"
+   },
+   "sources": [
+    {
+     "label": "Parent Infant Center summer camp",
+     "url": "https://parentinfantcenter.org/programs/summer-camp"
+    }
+   ],
+   "checked": "2026-12-25",
+   "check": {
+    "url": "https://parentinfantcenter.org/programs/summer-camp",
+    "how": "fetch",
+    "look": "“Date & Hours”, “Tuition 2026” and “Enrollment Process” are headings down the one page.",
+    "notes": "Read in a browser and with a plain fetch on 2026-12-25."
+   }
+  },
+  {
+   "id": "philadelphia-city-rowing-camp",
+   "name": "Philadelphia City Rowing learn-to-row camp",
+   "what": "A free half-day camp on Boathouse Row where students learn basic rowing technique, fitness and nutrition, with snacks and an intrasquad race on the last day. No experience is needed.",
+   "types": [
+    "movement"
+   ],
+   "ages": "Grades 7–12 in a Philadelphia public or charter school",
+   "ageMin": 12,
+   "ageMax": 18,
+   "season": 2026,
+   "weeks": "June 22 to August 14, 2026; new students choose July 6 to July 23 or July 27 to August 14",
+   "hours": "9:30 am to 12:30 pm, Monday to Friday",
+   "cost": "Free, with SEPTA cards for getting there",
+   "weekly": 0,
+   "price": "free",
+   "address": "1 Boathouse Row",
+   "neighborhoods": [
+    "Fairmount"
+   ],
+   "website": "https://philadelphiacityrowing.org/summer-camp/",
+   "signup": "By application. The page says applications are open through May 1st, with no year beside it.",
+   "note": "The page prints its dates without a year; they fall on the weekdays of summer 2026. The June 22 to July 3 session is for returning students only. Students are asked for proof they can swim, and those who can’t wear a life jacket.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "271522343"
+   },
+   "sources": [
+    {
+     "label": "Philadelphia City Rowing summer learn-to-row camps",
+     "url": "https://philadelphiacityrowing.org/summer-camp/"
+    }
+   ],
+   "checked": "2026-12-25",
+   "check": {
+    "url": "https://philadelphiacityrowing.org/summer-camp/",
+    "how": "fetch",
+    "look": "“Program schedule” lists the three sessions and the hours; who can come and the application deadline are in the paragraphs above it.",
+    "notes": "The dates have no year: June 22 was a Monday in 2026. Read on 2026-12-25."
+   }
+  },
+  {
    "id": "parks-and-rec-camps",
    "name": "Philadelphia Parks & Recreation day camps",
    "what": "Neighborhood day camps at about 130 rec centers across the city, some with themes like performing arts, visual arts, esports and rowing.",
