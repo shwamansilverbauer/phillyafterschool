@@ -131,6 +131,67 @@ test('the gate’s --split: the held listings go to a second pull request’s fi
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); server.close(); }
 });
 
+test('the camp run’s held half merges into main by itself: after its first half added camps at the end of the list, and after another night’s held half', async () => {
+  // Three camps' own pages and two nonprofit records, as the gate would read them: a camp with a record publishes, one
+  // with nothing outside it standing behind it is held.
+  const made = (id, name, ein) => ({ id, name, what: 'A day camp in the woods.', types: ['daycamp'], ages: 'Ages 5 to 10', ageMin: 5, ageMax: 10, address: '400 Harts Ln, Conshohocken, PA 19428', town: 'Conshohocken, PA', website: `https://${id}.example/`, ...(ein ? { vouch: { kind: 'nonprofit', ein } } : {}),
+    sources: [{ label: name, url: `https://${id}.example/` }], checked: '2026-12-21', check: { url: `https://${id}.example/`, how: 'fetch', look: 'The home page.' } });
+  const server = http.createServer((req, res) => {
+    const host = String(req.headers['x-test-host'] || '').replace(/^www\./, ''), u = new URL(req.url, 'http://x');
+    const json = o => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(o)); };
+    if (host === 'projects.propublica.org') return json({ organization: { ein: 231234567, name: 'WOODS LEARNING CENTER INC', city: 'CONSHOHOCKEN', state: 'PA' } });
+    if (host === 'rdap.org') return json({ events: [{ eventAction: 'registration', eventDate: '2015-03-01T00:00:00Z' }] });
+    if (/-camp\.example$/.test(host) && u.pathname === '/') { res.writeHead(200, { 'content-type': 'text/html' }); return res.end('<h1>Camp</h1><p>A program of Woods Learning Center.</p><p>A day camp in the woods for children Ages 5 to 10.</p><p>400 Harts Ln, Conshohocken, PA 19428 · 610-555-0100</p>'); }
+    res.writeHead(404); res.end();
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r)); server.unref();
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pas-held-half-'));
+  const env = { ...process.env, GATE_TEST_ORIGIN: `http://127.0.0.1:${server.address().port}`, GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.test', GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.test' };
+  const g = (...a) => execFileSync('git', a, { cwd: tmp, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const file = path.join(tmp, 'data/camps.json'), text = o => JSON.stringify(o, null, 1) + '\n';
+  const camps = () => JSON.parse(fs.readFileSync(file, 'utf8')), ids = () => camps().camps.map(c => c.id);
+  // One night of the camp run: its new camps at the end of the list, the split, and a branch for each half off main.
+  const night = async (day, fresh) => {
+    const branch = `camps-${day}`, held = path.join(tmp, '..', `${path.basename(tmp)}-${day}`), before = camps();
+    g('switch', '-q', '-c', branch, 'main');
+    fs.writeFileSync(file, text({ ...before, camps: [...before.camps, ...fresh] }));
+    fs.mkdirSync(path.join(tmp, 'evidence'), { recursive: true });
+    fs.writeFileSync(path.join(tmp, `evidence/${branch}.json`), JSON.stringify({ run: branch, items: fresh.map(c => ({ item: `camp:${c.id}`, kind: 'new-listing', listing: `c:${c.id}`, outcome: 'published', fields: ['A day camp in the woods for children Ages 5 to 10.', '400 Harts Ln, Conshohocken, PA 19428'].map(quote => ({ path: '', old: null, new: c, source: c.website, quote, read: day, how: 'fetch' })) })) }, null, 2) + '\n');
+    const r = await run('node', [path.join(tmp, 'scripts/gate.mjs'), '--local', '--base', 'main', '--no-build', '--split', held], { cwd: tmp, env: { ...env, GATE_TODAY: day }, encoding: 'utf8' }).catch(e => e);
+    const out = fresh.filter(c => !c.vouch), kept = fresh.filter(c => c.vouch);
+    includes(r.stdout, `Split: ${out.length} held listing`);
+    eq(fs.readFileSync(file, 'utf8'), text({ ...before, camps: [...before.camps, ...kept] }), 'the first half: main’s camps, then its own at the end');
+    g('add', '-A'); g('commit', '-q', '--allow-empty', '-m', branch);
+    g('switch', '-q', '-c', `${branch}-held`, 'main'); fs.cpSync(held + '/.', tmp, { recursive: true }); fs.rmSync(held, { recursive: true, force: true });
+    const at = ids().indexOf(out[0].id);
+    eq(ids().slice(at, at + out.length).join(), out.map(c => c.id).join(), 'the held half’s camps together, in the run’s order');
+    ok(at + out.length < ids().length, 'and never at the end');
+    eq(text({ ...camps(), camps: camps().camps.filter(c => !out.some(o => o.id === c.id)) }), text(before), 'nothing else in the file changed');
+    g('add', '-A'); g('commit', '-q', '-m', `${branch}-held`); g('switch', '-q', 'main');
+  };
+  const merge = (branch, ...how) => { try { g('merge', '-q', '--no-edit', ...how, branch); } catch (e) { throw new Error(`${branch} conflicts with main: ${e.stdout}`); } if (how.length) g('commit', '-q', '--allow-empty', '-m', branch); };
+  try {
+    fs.cpSync(path.join(ROOT, 'scripts'), path.join(tmp, 'scripts'), { recursive: true });
+    fs.mkdirSync(path.join(tmp, 'data'));
+    for (const [f, v] of [['programs', []], ['schools', []], ['geo', { places: {} }], ['reading', []], ['news', []], ['school-dates', { schools: {} }], ['reviews', []]]) fs.writeFileSync(path.join(tmp, `data/${f}.json`), JSON.stringify(v, null, 2) + '\n');
+    fs.writeFileSync(file, text({ season: 2026, camps: Array.from({ length: 40 }, (_, i) => made(`old-${i + 1}-camp`, `Old Camp ${i + 1}`, '231234567')) }));
+    g('init', '-q', '-b', 'main'); g('add', '-A'); g('commit', '-q', '-m', 'main');
+    const was = ids();
+    // The first night (Dec 23 and 24, 2026: #174, #184): both halves add camps, the first half merges, then the held one.
+    await night('2026-12-20', [made('first-camp', 'First Camp', '231234567'), made('held-a-camp', 'Held A Camp'), made('held-b-camp', 'Held B Camp')]);
+    merge('camps-2026-12-20', '--squash'); merge('camps-2026-12-20-held');
+    // Two nights whose first halves add no camp (Dec 21 and 22, 2026: #164, #170), with both held halves waiting: the
+    // later one merges first, after a third night's first half has added one more at the end.
+    await night('2026-12-21', [made('held-c-camp', 'Held C Camp')]); merge('camps-2026-12-21', '--squash');
+    await night('2026-12-22', [made('held-d-camp', 'Held D Camp'), made('held-e-camp', 'Held E Camp')]); merge('camps-2026-12-22', '--squash');
+    await night('2026-12-23', [made('last-camp', 'Last Camp', '231234567'), made('held-f-camp', 'Held F Camp')]); merge('camps-2026-12-23', '--squash');
+    merge('camps-2026-12-22-held'); merge('camps-2026-12-21-held'); merge('camps-2026-12-23-held');
+    const all = ids();
+    eq([...all].sort().join(), [...was, 'first-camp', 'last-camp', ...'abcdef'.split('').map(x => `held-${x}-camp`)].sort().join(), 'every camp from every half, once');
+    eq(all.filter(x => was.includes(x)).join(), was.join(), 'and the camps already there in the order they were');
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); server.close(); }
+});
+
 test('the four scheduled runs’ prompts (docs/runs/) agree with the code: the gate, the split and the outcome file in each, the words the host reads, scripts and docs that exist, no merge and no secret', async () => {
   const api = fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8');
   const list = name => [...new RegExp(`const ${name} = array\\(([^)]*)\\)`).exec(api)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);

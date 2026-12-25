@@ -1518,7 +1518,7 @@ function split(v, dir, mb, branch, evFile) {
     if (A === null || A === undefined || !nA || !nB) { console.log(`\nNot split: ${f} isn't laid out the way the gate writes JSON, so its held records must be moved by hand: ${[...keysHere].join(', ')}.`); return; }
     plan.push({ f, B: B ?? (Array.isArray(A) ? [] : {}), A, keys: keysHere, nA, nB });
   }
-  const swap = (from, to, keys, f) => {   // "to" with the records named by keys taken from "from" (or taken out)
+  const swap = (from, to, keys, f, newAt = null) => {   // "to" with the records named by keys taken from "from" (or taken out)
     const out = JSON.parse(JSON.stringify(to));
     const fromRecs = recordsOf(f, from), coll = { 'p': null, 's': null, 'n': null, 'r': null, 'reading': null, 'c': 'camps', 'd': 'schools', 'b': 'events', 'geo': 'places' }[FILEKEY[f]];
     const rest = path.basename(f, '.json') + ':*';
@@ -1530,6 +1530,7 @@ function split(v, dir, mb, branch, evFile) {
       toKeys.forEach((k, i) => { if (!keys.has(k)) res.push([k, list[i]]); else if (fromRecs.has(k)) res.push([k, fromRecs.get(k)]); });
       fromKeys.forEach((k, i) => {   // a held record "to" doesn't have goes in after its nearest neighbour from "from"
         if (!keys.has(k) || res.some(e => e[0] === k)) return;
+        if (newAt !== null) { res.splice(Math.min(newAt++, res.length - 1), 0, [k, fromRecs.get(k)]); return; }
         let at = 0;
         for (let j = i - 1; j >= 0; j--) { const x = res.findIndex(e => e[0] === fromKeys[j]); if (x >= 0) { at = x + 1; break; } }
         res.splice(at, 0, [k, fromRecs.get(k)]);
@@ -1550,7 +1551,11 @@ function split(v, dir, mb, branch, evFile) {
   fs.mkdirSync(dir, { recursive: true });
   const heldReviews = [];
   for (const { f, B, A, keys, nA, nB } of plan) {
-    const clean = swap(B, A, keys, f), heldOnes = swap(A, B, keys, f);
+    // The held half's new camps never go at the end of the list: the first half and every later run add theirs there, and
+    // git can't merge two additions made in one place, so the held pull request conflicted with main. The place moves up
+    // one camp a day, so the held halves of two nights don't meet either. Camps only: a school's page lists its programs in
+    // the file's order, and no page lists camps in it.
+    const clean = swap(B, A, keys, f), heldOnes = swap(A, B, keys, f, FILEKEY[f] === 'c' ? 31 - Number(TODAY.slice(8)) : null);
     fs.writeFileSync(path.join(ROOT, f), JSON.stringify(clean, null, nA) + '\n');
     // A held review's words stay private until it is published: it goes in no pull request, held or not. The run
     // answers it "held" in its outcomes file, and it waits for Josh on the Needs-you page.
