@@ -186,9 +186,9 @@ every session and every scheduled run.
   new page also gets its row in `TEAM_PAGES` and its place in `TEAM_GROUPS`, both in `build.mjs`, which puts it in the
   admin's side menu and on the admin home, and is built with `adminLayout()`). Owners are the addresses on `admins`;
   everyone else is added on `/edit/people/` (see "Site admins" in `docs/setup.md`).
-- A feature built to be switched on and off gets its switch in `data/switches.json` (off) and a row in `SWITCHES` at
-  the top of `build.mjs`, so Josh turns it from `/edit/switches/`, even where a plan says to put it in
-  `site.config.json` (see "Switches" in `docs/setup.md`).
+- A feature there is a reason to turn off gets a switch in `data/switches.json` (off) and a row in `SWITCHES` at the top
+  of `build.mjs`, even where a plan says `site.config.json`. A change to how something looks or is arranged gets the
+  same, marked `trial`, taken out after 14 days on. Josh turns both at `/edit/switches/` ("Switches", `docs/setup.md`).
 - The docs change in the same pull request as the code. Never commit `docs/code-map.md`: the publishing job rewrites
   it on `main` after every merge, and a copy in a pull request would conflict with it.
 
