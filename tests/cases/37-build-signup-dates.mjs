@@ -1,7 +1,7 @@
 // The sign-up calendar (Phase 14, Part 2): every date ahead on /sign-up-dates/, each date's kind beside it on the
 // listing, and the emails, notifications and Sunday week worded by kind. Built from a copy of the repository with a
 // fixture program given one date of each kind in one school week (and one already past), and a camp given an aid
-// deadline: once with "signupDates" on, once with it taken out. The schedule of the emails must be the same both ways.
+// deadline. The kinds change the emails' words and never when anything is sent.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -30,14 +30,9 @@ function fixtures() {
   const c = campsFile.camps.find(x => !x.program);
   return { programs, p, school, campsFile, c };
 }
-function buildWith(on, change = () => {}) {
+function buildWith(change = () => {}) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pas-dates-'));
   for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
-  const cfg = JSON.parse(fs.readFileSync(path.join(work, 'site.config.json'), 'utf8'));
-  delete cfg.groups.signupDates;
-  fs.writeFileSync(path.join(work, 'site.config.json'), JSON.stringify(cfg, null, 2));
-  const swFile = path.join(work, 'data/switches.json'), sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
-  fs.writeFileSync(swFile, JSON.stringify({ ...sw, signupDates: on }, null, 2));   // the switch, as /edit/switches/ turns it
   const f = fixtures();
   const p = f.programs.find(x => x.id === f.p.id); p.register.dates = FIXTURE.map(d => ({ ...d }));
   const c = f.campsFile.camps.find(x => x.id === f.c.id); c.dates = [{ ...CAMP_DATE }];
@@ -51,8 +46,8 @@ function buildWith(on, change = () => {}) {
 const signupFeed = (feed, p, c) => feed.alerts.filter(a => (a.programs || []).includes(p.id) && /^reg-/.test(a.id) || (a.camps || []).includes(c.id) && /^campreg-/.test(a.id));
 const person = (p, c) => ({ joined: '2026-10-01', programs: [p.id], camps: [c.id], schools: [], weeks: [] });
 
-test('the sign-up calendar on: every date ahead in date order with its kind and filters, the kind beside each date on the listing, the links to the page, and nothing past', async () => {
-  const b = buildWith(true);
+test('the sign-up calendar: every date ahead in date order with its kind and filters, the kind beside each date on the listing, the links to the page, and nothing past', async () => {
+  const b = buildWith();
   try {
     ok(b.ok, b.out.slice(-2000));
     const page = b.read('sign-up-dates/index.html');
@@ -101,20 +96,29 @@ test('the sign-up calendar on: every date ahead in date order with its kind and 
   } finally { b.done(); }
 });
 
-test('the sign-up calendar on: the emails and notifications lead with the kind, the Sunday week names it, and when anything is sent doesn’t change', async () => {
-  const on = buildWith(true), off = buildWith(false);
+test('the sign-up calendar: the emails and notifications lead with the kind, the Sunday week names it, and each date is sent on the days it always was', async () => {
+  const on = buildWith();
   try {
-    ok(on.ok, on.out.slice(-2000)); ok(off.ok, off.out.slice(-2000));
-    const fOn = on.feed(), fOff = off.feed();
-    // The schedule: the same entries, sent the same days, expiring the same days.
-    const plan = f => signupFeed(f, on.p, on.c).map(a => [a.id, a.kind, a.sendOn, a.expires || '']).sort();
-    deepEq(plan(fOn), plan(fOff), 'the same entries and days, on or off');
-    const who = person(on.p, on.c);
-    for (const day of ['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-30']) {
-      const ids = f => dueFor(who, f, day).map(d => [d.id, d.items.map(a => a.id)]);
-      deepEq(ids(fOn), ids(fOff), 'dueFor on ' + day);
-    }
-    // Each entry carries its kind and its words; off, none do.
+    ok(on.ok, on.out.slice(-2000));
+    const fOn = on.feed();
+    // The schedule: the Sunday round-up before each date, the day before it and the morning of it, whatever its kind
+    // (as it was before kinds). A date the day after the round-up has no "day before" of its own.
+    const P = `reg-${on.p.id}-2026-11-`, C = `campreg-${on.c.id}-2026-12-01`;
+    deepEq(signupFeed(fOn, on.p, on.c).map(a => [a.id, a.kind, a.sendOn, a.expires || '']).sort(), [
+      [C, 'register', '2026-11-29', ''], [C + '-day', 'today', '2026-12-01', ''], [C + '-eve', 'soon', '2026-11-30', '2026-11-30'],
+      [P + '16', 'register', '2026-11-15', ''], [P + '16-day', 'today', '2026-11-16', ''],
+      ...['17', '18', '19'].flatMap(d => [[P + d, 'register', '2026-11-15', ''], [P + d + '-day', 'today', '2026-11-' + d, ''], [P + d + '-eve', 'soon', '2026-11-' + (d - 1), '2026-11-' + (d - 1)]]),
+    ], 'the same entries and days as before kinds');
+    const news = ['16', '17', '18', '19'].map(d => P + d);
+    for (const [day, want] of [
+      ['2026-11-15', [['weekly-2026-11-15', news]]],
+      ['2026-11-16', [['weekly-2026-11-15', news], ['weekly-2026-11-16', [P + '16-day', P + '17-eve']]]],
+      ['2026-11-17', [['weekly-2026-11-15', news.slice(1)], ['weekly-2026-11-17', [P + '17-day', P + '18-eve']]]],
+      ['2026-11-18', [['weekly-2026-11-18', [P + '18-day', P + '19-eve']]]],
+      ['2026-11-19', [['weekly-2026-11-19', [P + '19-day']]]],
+      ['2026-11-30', [['weekly-2026-11-29', [C]], ['weekly-2026-11-30', [C + '-eve']]]],
+    ]) deepEq(dueFor(person(on.p, on.c), fOn, day).map(d => [d.id, d.items.map(a => a.id)]), want, 'dueFor on ' + day);
+    // Each entry carries its kind and its words.
     const items = signupFeed(fOn, on.p, on.c);
     const say = { open: `sign-ups open at ${on.p.name}`, early: `last day for the early price at ${on.p.name}`, aid: `aid applications due at ${on.p.name}`, last: `last day to enroll at ${on.p.name}` };
     for (const d of FIXTURE.slice(1)) {
@@ -122,7 +126,6 @@ test('the sign-up calendar on: the emails and notifications lead with the kind, 
       eq(news.dateKind, d.kind); eq(news.say, say[d.kind]);
       includes(news.when, ' · ');
     }
-    ok(signupFeed(fOff, off.p, off.c).every(a => !('say' in a) && !('dateKind' in a) && !a.when.includes(' · ')), 'off: as before');
     eq(items.find(a => (a.camps || []).includes(on.c.id)).say, `aid applications due at ${on.c.name}`);
     // The email's subject.
     const subject = (feed, id) => { const a = feed.alerts.find(x => x.id === id); return eventFor({ programs: [on.p.id], camps: [], schools: [], weeks: [] }, { kind: 'weekly', id: 'weekly-x', items: [a] }, feed).subject; };
@@ -130,15 +133,12 @@ test('the sign-up calendar on: the emails and notifications lead with the kind, 
     eq(subject(fOn, `reg-${on.p.id}-2026-11-19-day`), `Today: last day to enroll at ${on.p.name}`);
     eq(subject(fOn, `reg-${on.p.id}-2026-11-18`), `Wed, Nov 18: aid applications due at ${on.p.name}`);
     eq(subject(fOn, `reg-${on.p.id}-2026-11-16-day`), `Today: sign-ups open at ${on.p.name}`);
-    eq(subject(fOff, `reg-${on.p.id}-2026-11-17-eve`), `Tomorrow: ${on.p.name}`, 'off: as before');
     // The Sunday week at the school the program picks up from.
     const week = f => f.alerts.find(a => a.id === `week-${on.school.id}-${WEEK}`);
     const text = week(fOn).text;
     for (const w of ['Sign-ups, ', 'Price goes up, ', 'Aid due, ', 'Last day, ']) includes(text, w + on.p.name + ':');
-    const offText = week(fOff).text;
-    excludes(offText, 'Price goes up,'); includes(offText, `Sign-ups, ${on.p.name}: Last day for the early-bird price`);
     includes(on.read(`${on.school.id}/index.html`), `Price goes up, ${on.p.name}`);
-    // The notification on a phone (push_note on the host), with and without the words.
+    // The notification on a phone (push_note on the host), with the words.
     const src = fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8');
     const fn = /function push_note\(array \$items, array \$feed\): array \{[\s\S]*?\n\}\n/.exec(src)[0];
     const php = (a) => {
@@ -149,23 +149,11 @@ test('the sign-up calendar on: the emails and notifications lead with the kind, 
     };
     eq(php(fOn.alerts.find(a => a.id === `reg-${on.p.id}-2026-11-17-eve`)).title.slice(0, 40), `Tomorrow: last day for the early price at ${on.p.name}`.slice(0, 40));
     eq(php(fOn.alerts.find(a => a.id === `reg-${on.p.id}-2026-11-18`)).title.slice(0, 30), `Wed, Nov 18: aid applications due at ${on.p.name}`.slice(0, 30));
-    eq(php(fOff.alerts.find(a => a.id === `reg-${on.p.id}-2026-11-17-eve`)).title, `Tomorrow: ${on.p.name}`.slice(0, 90), 'off: as before');
-  } finally { on.done(); off.done(); }
+  } finally { on.done(); }
 });
 
-test('the sign-up calendar off: no page, no label beside a date, no link to it; a kind the build doesn’t know is refused either way', async () => {
-  const b = buildWith(false);
-  try {
-    ok(b.ok, b.out.slice(-2000));
-    ok(!b.has('sign-up-dates/index.html'), 'no page');
-    excludes(b.read(`programs/${b.p.id}/index.html`), 'class="dkind');
-    excludes(b.read('index.html'), 'sign-up-dates/');
-    excludes(b.read('summer-camps/index.html'), 'sign-up-dates/');
-    excludes(b.read('sitemap.xml'), 'sign-up-dates');
-    excludes(b.read('calendar/index.html'), '"k":"early"');
-    if (b.has('edit/emails/index.php')) excludes(b.read('edit/emails/index.php'), 'Sign-up dates by kind');
-  } finally { b.done(); }
-  const bad = buildWith(false, f => { f.programs.find(x => x.id === f.p.id).register.dates[1].kind = 'soon'; });
+test('a kind of date the build doesn’t know is refused', async () => {
+  const bad = buildWith(f => { f.programs.find(x => x.id === f.p.id).register.dates[1].kind = 'soon'; });
   try {
     ok(!bad.ok, 'the build stops');
     includes(bad.out, `"kind" on a date is one of "open", "early", "aid", "last" (it says "soon" for 2026-11-16)`);

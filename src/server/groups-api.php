@@ -2160,9 +2160,9 @@ function claim_out(array $c): array {
     $fields = array('now' => $l[$c['listing']]['f'], 'np' => isset($l[$c['listing']]['np']) ? $l[$c['listing']]['np'] : array(),
       'live' => $full && claim_by_domain($full, $l[$c['listing']]) && manager_fields_mode() === 'publish', 'schools' => school_names());
   }
-  // Step M2's fields, while its switch is on: what the listing has now for each ("more"), and for a listing with camps
-  // on days off, the District's days off ahead to pick from. A camp's tools are these alone ("camp").
-  if ($c['status'] === 'ok' && more_fields_on() && isset($l[$c['listing']]['x']) && is_array($l[$c['listing']]['x'])) {
+  // Step M2's fields: what the listing has now for each ("more"), and for a listing with camps on days off, the
+  // District's days off ahead to pick from. A camp's tools are these alone ("camp").
+  if ($c['status'] === 'ok' && isset($l[$c['listing']]['x']) && is_array($l[$c['listing']]['x'])) {
     if ($fields === null) {
       $full = row('SELECT status, via, domain FROM claims WHERE id = ?', array($c['id']));
       $fields = array('camp' => $c['listing'][0] === 'c', 'live' => $full && claim_by_domain($full, $l[$c['listing']]) && manager_fields_mode() === 'publish');
@@ -2323,17 +2323,16 @@ function my_claims(int $uid): array {
   return $out;
 }
 // ---------- more of the listing in the manager's own tools (step M2) ----------
-// With the switch "moreFields" on (/edit/switches/), a manager sets more of the listing itself on /managers/
-// (listing_more): a program's weekend classes (the days, each class's start and end with its ages, the sessions with
-// their days off, the price), its sign-up dates with their kinds, its sign-up link, when next term's sign-ups open and
-// its day-off camp dates; and a claimed camp's weeks, hours, early and late care, price and sign-up dates. The site
-// writes each value in the data's own shape and words, and it goes through step M1's path: from a claim at the program's
-// own domain, lf_publish opens a manager-edit- pull request the gate confirms with told_check, published at the next
-// hourly merge; from any other claim, or when something needs a person (a word the text rules catch, weekend classes
-// added to a listing that had none, a sign-up link the site couldn't open, the listing changed since the page was
-// built, no key), it waits for the owner as a reading the manager has already confirmed, with Apply on Updates to
-// approve. It never goes to the queue run. See "Program managers' own fields" in docs/program-managers.md.
-function more_fields_on(): bool { global $CFG; if (isset($GLOBALS['PAS_MORE'])) return (bool) $GLOBALS['PAS_MORE']; return !empty($CFG['moreFields']); }   // the tests can turn it on for one request
+// A manager sets more of the listing itself on /managers/ (listing_more): a program's weekend classes (the days, each
+// class's start and end with its ages, the sessions with their days off, the price), its sign-up dates with their
+// kinds, its sign-up link, when next term's sign-ups open and its day-off camp dates; and a claimed camp's weeks, hours,
+// early and late care, price and sign-up dates. The site writes each value in the data's own shape and words, and it
+// goes through step M1's path: from a claim at the program's own domain, lf_publish opens a manager-edit- pull request
+// the gate confirms with told_check, published at the next hourly merge; from any other claim, or when something needs
+// a person (a word the text rules catch, weekend classes added to a listing that had none, a sign-up link the site
+// couldn't open, the listing changed since the page was built, no key), it waits for the owner as a reading the manager
+// has already confirmed, with Apply on Updates to approve. It never goes to the queue run. See "Program managers' own
+// fields" in docs/program-managers.md.
 const MORE_DAY = array('sat' => 'Saturday', 'sun' => 'Sunday');
 const MORE_KIND_LABEL = array('open' => 'Sign-ups open', 'early' => 'The lower price ends', 'aid' => 'Aid applications due', 'last' => 'Last day to enroll');
 // "14:30" (a time box's value) in minutes, or -1.
@@ -6132,11 +6131,9 @@ function year_end(): int {
   return ($t && $t > now() + 14 * 86400) ? $t : now() + 300 * 86400;
 }
 
-// The tests turn step M2's switch on or off for one request ("test_more" in the request, or the X-PAS-Test-More header a
-// browser test sends), the way they turn readBack; only under the local test server.
+// The tests turn a switch on or off for one request (a word in the request, or a header a browser test sends), the way
+// they turn readBack; only under the local test server.
 if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') {
-  $tm = isset($in['test_more']) && is_string($in['test_more']) ? $in['test_more'] : (isset($_GET['test_more']) && is_string($_GET['test_more']) ? $_GET['test_more'] : (isset($_SERVER['HTTP_X_PAS_TEST_MORE']) ? (string) $_SERVER['HTTP_X_PAS_TEST_MORE'] : ''));
-  if ($tm === 'on' || $tm === 'off') $GLOBALS['PAS_MORE'] = $tm === 'on';
   // school closings (step P8): off, the watch alone, or families' side too, for one request
   $tc = isset($in['test_closures']) && is_string($in['test_closures']) ? $in['test_closures'] : (isset($_GET['test_closures']) && is_string($_GET['test_closures']) ? $_GET['test_closures'] : (isset($_SERVER['HTTP_X_PAS_TEST_CLOSURES']) ? (string) $_SERVER['HTTP_X_PAS_TEST_CLOSURES'] : ''));
   if (in_array($tc, array('off', 'watch', 'families'), true)) $GLOBALS['PAS_CLOSURES'] = $tc;
@@ -7086,8 +7083,8 @@ switch ($method . ' ' . $action) {
     if (!q("UPDATE edit_readings SET why = 'answering' WHERE edit_id = ? AND state = 'waiting' AND why = ''", array((int) $r['edit_id']))->rowCount()) out(array('ok' => true, 'done' => true, 'said' => 'This update has been answered already.'));
     if ($a === 'no') {
       readback_fix($r);
-      // With step M2's fields on, what the run read goes back into them too, to fix and save there.
-      $vals = array(); if (more_fields_on()) foreach (json_decode((string) $r['records'], true) ?: array() as $x) if (is_array($x) && isset($x['path'])) $vals[$x['path']] = $x['new'];
+      // What the run read goes back into the listing's fields (step M2) too, to fix and save there.
+      $vals = array(); foreach (json_decode((string) $r['records'], true) ?: array() as $x) if (is_array($x) && isset($x['path'])) $vals[$x['path']] = $x['new'];
       out(array('ok' => true, 'fixed' => true, 'listing' => (string) $r['listing'], 'body' => (string) $r['body'], 'values' => (object) $vals,
         'said' => $vals ? 'Thanks. Nothing has changed on your listing. What we read is in your listing’s fields below, and your update is in the form under them: fix what we got wrong and save it.' : 'Thanks. Nothing has changed on your listing. Your update is in the form below: fix what we got wrong and send it again.'));
     }
@@ -7995,7 +7992,6 @@ switch ($method . ' ' . $action) {
   // One part of the form a time ("part": weekend, dates, link, next, off, camp), so each save is one change.
   case 'POST listing_more': {
     $u = need_user();
-    if (!more_fields_on()) fail('off', 'These fields aren’t switched on yet. Send the change as an update below instead.', 403);
     $key = str($in, 'listing', 90);
     $c = row("SELECT id, status, via, domain FROM claims WHERE user_id = ? AND listing = ? AND status = 'ok'", array($u['id'], $key));
     if (!$c) fail('claim', 'You can change the listing once your claim on it stands.', 403);

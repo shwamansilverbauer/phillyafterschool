@@ -280,46 +280,61 @@ from the admin's side menu and the admin home.
 
 - **Where they live.** `data/switches.json`, one setting a line under its `about` line. The build lays each one over
   `"groups"` in `site.config.json`, so the code reads them where it always has; a setting that isn't in the file falls
-  back to `site.config.json`, and one set in both gets a `Note:` (the file wins). The build stops on a setting it
-  doesn't know or one of the wrong shape (true or false; `"requests"` a list of words).
-- **On the page,** each switch shows its name and On or Off as the published site has it; the rest (its part of the
+  back to `site.config.json`, and one set in both gets a `Note:` (the file wins). The build stops on one of the wrong
+  shape (true or false; `"requests"` a list of words). One it doesn't know is ignored with a `Note:`, so a key left
+  behind when a switch is taken out never stops a publish.
+- **What gets a switch** (step W3). Two kinds of change, and nothing else:
+  - **A feature there is a reason to turn off some day,** when the site still makes sense without it: it sends mail,
+    reads another site, is paid for, or is a choice Josh may go back on. It stays a switch.
+  - **A change to how something looks or is arranged** gets a trial switch: the same file, off when built, and
+    `trial: true` on its row in `SWITCHES`. Josh tries it on staging and turns it on. Once it has been on for 14 days, a
+    session takes the switch out with the old way of doing it. Three went that way in step W3b, and are simply how the
+    site works now: the sign-up calendar, the new account's dates screen, and the extra fields in a manager's own tools.
+- **On the page, two groups:** "Features", and "Trying out" (the trial switches). With no trial switch, "Trying out" says
+  there is nothing right now.
+- **Each switch** shows its name and On or Off as the published site has it; the rest (its part of the
   plan, what turning it on does, what turning it off does, its cost and the button) folds under the name, closed when
   the page loads (a `<details>` each, as "Recent changes" is). "Turn on" or "Turn off" first shows a step saying what will
   happen; "Yes" makes one commit to `data/switches.json` on main through the key `/edit/` publishes with ("Switches:
-  The sign-up calendar on, from /edit/switches/"). That starts the publish like any merge: the build and the tests run,
+  The Sponsored page on, from /edit/switches/"). That starts the publish like any merge: the build and the tests run,
   and the site changes in about ten minutes. Until then the page says "Turning on" (main and the published site
   differ); if it still says so after half an hour, the publish stopped (GitHub's Actions page says why) and the site
   stayed as it was. "Recent changes" lists the file's last commits. The undo is turning it back.
 - **Who.** Anyone on the team sees the page. Turning a switch needs `switches` (see "Site admins"), which only an
   owner has until step A5; anyone else sees the page without buttons, and the server refuses them anyway. Twenty changes an hour at most. Without the GitHub key file on the server the page shows what
   the site does and offers no buttons.
-- **Which.** The Phase 14 switches: "Asks for pickup" (`"requests"` holding `pickup`), "The new account's dates screen"
-  (`"firstFollow"`) and "The sign-up calendar" (`"signupDates"`); and step P7's "The Sponsored page"
-  (`"sponsored"`; see "The Sponsored page" in `docs/program-managers.md`); and step M1's "Reading a manager's update
-  back to them" (`"readBack"`, built off; see "A written update, read back to the manager" in
-  `docs/program-managers.md`); step M2's "More of the listing in the manager's own tools" (`"moreFields"`, built off;
-  see "More of the listing in its own fields" in `docs/program-managers.md`); and "Sign-up dates need an account"
-  (`"datesNeedAccount"`, built off; see the section of that name in `docs/pages.md`); and step P8's two closings
-  switches, one setting that is a list, `"closures"`: "The closings watch, for you only" (`watch`) and "School closings
-  for families and programs" (`families`), both built off (see `docs/closures.md`; where and when the watch reads is
-  `"closures"` in `site.config.json`, not a switch); and step B1's "Events from listings" (`"events"`, built off; see
-  `docs/events.md`; its numbers are `"eventsRules"` in `site.config.json`); and step M3's "The managers page opens on the
-  listing" (`"listingPage"`, built off, and step M4's too, premium inside that page; see "The managers page, opening on
-  the listing" and "Premium inside the page (step M4)" in `docs/program-managers.md`); and step M5's "The managers page in
-  a frame of its own" (`"listingFrame"`, built off, nothing while `"listingPage"` is off; see the section of that name in
-  `docs/program-managers.md`); and step M6's "“Get premium” in the managers’ frame" (`"premiumCta"`, built off, nothing
-  while `"listingFrame"` is off; see "“Get premium”, and what premium includes" there); and step B2's "Bring events in
-  from a page or a sheet" (`"eventsImport"`, built off, nothing while `"events"` is off; see "Bringing events in" in
-  `docs/events.md`; its template sheet is `"eventsSheet"` in `site.config.json`, and the Sheets API key is the key
-  file `phillyafterschool-sheets.key`); and step B3's "Follow events and add them to a calendar" (`"eventsFollow"`, built
-  off, nothing while `"events"` is off; see "Following events and adding them" in `docs/events.md`); and step C10's "Who's
-  in a group" (`"groupWho"`, built off; see that bullet in `docs/accounts.md`); and step P9b's "The share kit on every
-  school's page" (`"shareKit"`, built off; see "The share kit" in `docs/pages.md`). Numbers stay in `site.config.json` under `"groups"`: `"readBackDays"` (how many days a
-  reading waits for the manager's yes before it goes to Josh, 3) and `"queueRunTimes"` (when the queue run reads the
-  queue, Philadelphia time, for "next at 2:35 pm"). Prices, payment links, premium, the mail settings
-  and the admins list stay in `site.config.json`, changed by a pull request, so a signed-in browser can't change who
-  is an admin or what anyone pays. A run's pull request that touches `data/switches.json` is held (it isn't on the
-  gate's allowlist).
-- **A new switch** (a later part's): its setting in `data/switches.json` (off), and a row in `SWITCHES` at the top of
-  `build.mjs` with its words. The page and the admin home list it from there. A setting that is a list (`"requests"`
-  takes `spot`, `space` and `tax` in later parts) gets one row per entry, each with `item`.
+- **Features.** All built off. The numbers and links beside them are in `site.config.json` under `"groups"`, unless it
+  says otherwise.
+  - "Asks for pickup" (`"requests"` holding `pickup`): `docs/requests.md`.
+  - "The Sponsored page" (`"sponsored"`): the section of that name in `docs/program-managers.md`.
+  - "Reading a manager's update back to them" (`"readBack"`): "A written update, read back to the manager" in
+    `docs/program-managers.md`. `"readBackDays"` is how many days a reading waits for the manager's yes before it goes to
+    Josh (3), and `"queueRunTimes"` when the queue run reads the queue, Philadelphia time, for "next at 2:35 pm".
+  - "The closings watch, for you only" (`watch`) and "School closings for families and programs" (`families`), one setting
+    that is a list, `"closures"`: `docs/closures.md`. Where and when the watch reads is `"closures"` at the top of
+    `site.config.json`, not a switch.
+  - "Events from listings" (`"events"`): `docs/events.md`. Its numbers are `"eventsRules"`.
+  - "Bring events in from a page or a sheet" (`"eventsImport"`, nothing while `"events"` is off): "Bringing events in" in
+    `docs/events.md`. Its template sheet is `"eventsSheet"`, and the Sheets API key is the key file
+    `phillyafterschool-sheets.key`.
+  - "Follow events and add them to a calendar" (`"eventsFollow"`, nothing while `"events"` is off): "Following events and
+    adding them" in `docs/events.md`.
+  - "Who's in a group" (`"groupWho"`): that bullet in `docs/accounts.md`.
+  - "The share kit on every school's page" (`"shareKit"`): "The share kit" in `docs/pages.md`.
+  - "Sign-up dates need an account" (`"datesNeedAccount"`): the section of that name in `docs/pages.md`.
+- **Trying out.** All in `docs/program-managers.md`, and all three go in step W3a.
+  - "The managers page opens on the listing" (`"listingPage"`): the section of that name, and "Premium inside the page
+    (step M4)".
+  - "The managers page in a frame of its own" (`"listingFrame"`, nothing while `"listingPage"` is off): the section of
+    that name.
+  - "“Get premium” in the managers’ frame" (`"premiumCta"`, nothing while `"listingFrame"` is off): "“Get premium”, and
+    what premium includes".
+- **Not switches.** Prices, payment links, premium, the mail settings and the admins list stay in `site.config.json`,
+  changed by a pull request, so a signed-in browser can't change who is an admin or what anyone pays. A run's pull request
+  that touches `data/switches.json` is held (it isn't on the gate's allowlist).
+- **A new switch:** its setting in `data/switches.json` (off), and a row in `SWITCHES` at the top of `build.mjs` with its
+  words, and `trial: true` when it is a trial. The page and the admin home list it from there. A setting that is a list
+  (`"requests"` takes `spot`, `space` and `tax` in later parts) gets one row per entry, each with `item`.
+- **Taking one out:** its key in `data/switches.json`, its row, the code that reads it with every branch for off, its key
+  in `tests/lib/harness.mjs`, and the tests of the off side. The tests of the on side stay: they show that nothing changed.
+  Compare the built site with `main`'s too.

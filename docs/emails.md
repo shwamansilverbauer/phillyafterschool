@@ -346,8 +346,8 @@ The things a family has to remember that aren't on the district calendar: pictur
 - **On the school's page**, `schoolWeekSection()` shows "This week at {school}" (`#this-week`): this week and the
   next, day by day, from `schoolWeek()`: district days off (or the school's own, from its `calendar`), the last day of school, the school's dates, the weekly
   things (skipped on a day off) and sign-up dates at the programs that serve the school. From Saturday it shows the
-  coming week. The nightly rebuild keeps it current. A sign-up date reads "Sign-ups, {program}: {label}"; with the
-  sign-up calendar on (`"signupDates"`), the other kinds name themselves: "Price goes up", "Aid due", "Last day".
+  coming week. The nightly rebuild keeps it current. A sign-up date reads "Sign-ups, {program}: {label}"; the
+  other kinds name themselves: "Price goes up", "Aid due", "Last day".
   With `"eventsFollow"` on (step B3), up to three events from the bulletin on that Saturday and Sunday within
   `nearMiles` of the school are in it (`weekendEvents()`), in date order, with a link to the bulletin. In the email each
   is a line of its own, then where every event is; one cancelled or moved since the build is left out as it goes, and a

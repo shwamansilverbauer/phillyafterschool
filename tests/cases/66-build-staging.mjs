@@ -24,7 +24,7 @@ test('a staging build: every switch on, the bar, “Staging:” and noindex on e
     for (const s of sw) ok(s.live === true, `${s.name} is on`);
     for (const page of ['sign-up-dates/index.html', 'sponsored/index.html', 'closures/index.html']) ok(b.has(page), page + ' is built: its switch is on');
     const conf = JSON.parse(/\$CFG = json_decode\('(.*?)', true\);/s.exec(b.read('groups/api.php'))[1].replace(/\\'/g, "'").replace(/\\\\/g, '\\'));
-    eq(conf.readBack, true); eq(conf.moreFields, true); deepIncl(conf.requests, 'pickup');
+    eq(conf.readBack, true); deepIncl(conf.requests, 'pickup');
     eq(conf.closures.watch, true); eq(conf.closures.families, true);
     // the staging settings: its own address, a made-up owner, no ops or backup repository, no Google sign-in
     eq(conf.siteUrl, 'https://' + HOST); eq(conf.admins.join(), 'owner@example.com'); eq(conf.opsRepo, ''); eq(conf.backupRepo, ''); eq(conf.googleClientId, '');

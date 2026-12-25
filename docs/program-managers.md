@@ -302,8 +302,7 @@ a complaint, a new website) is left out, and the run answers the item "held" wit
     is live" once it is.
   - **"That's right" from any other claim** (by code, or given by hand): it waits for Josh.
   - **"Not quite":** the reading is closed (`fixed`), nothing changes, and the update form opens with the manager's own
-    lines in it to fix and send again. With step M2's fields on (`moreFields`, below), what the run read goes back into
-    those fields too (`values` in the answer), each part with its own Save; a value no box can hold as it is (a weekend
+    lines in it to fix and send again. What the run read goes back into the listing's own fields (step M2, below) too (`values` in the answer), each part with its own Save; a value no box can hold as it is (a weekend
     term, a camp's hours) shows under its field as "What we read from your update".
   - **No answer in `readBackDays`** (3, under `"groups"` in `site.config.json`): it waits for Josh.
 - **What waits for Josh**, on Updates to approve and as a block on Needs you: a reading not confirmed in time, one
@@ -330,10 +329,8 @@ next hourly merge.
 
 ### More of the listing in its own fields (step M2)
 
-With the switch "More of the listing in the manager's own tools" on (`"moreFields"` in `data/switches.json`, off when
-built; turned from `/edit/switches/`), the Update tab on `/managers/` gains a small form for each part below, each
-with its own Save, so one save is one change (`listing_more` in `src/server/groups-api.php`, at most 8 a day an
-account). Each shows what the listing says now, or "Not posted yet". The site writes every value in the data's own
+The Update tab on `/managers/` has a small form for each part below, each with its own Save, so one save is one change
+(`listing_more` in `src/server/groups-api.php`, at most 8 a day an account). It had a switch until step W3b. Each shows what the listing says now, or "Not posted yet". The site writes every value in the data's own
 shape and words; the manager never types a sentence the data keeps except a class summary, a price line, the care
 line and a date's few words.
 
@@ -386,9 +383,6 @@ line and a date's few words.
   the start, so the queue run never reads it again. The owner's note says "What the manager set in the listing's
   tools". The manager sees "Confirmed: a person checks it next", and "Your update is live" once it is.
 - **No word leaves `notPosted`** through these: its words (days, hours, cost, grades, pickup) are the listing tools'.
-- **Switched off,** the tools are as before (a camp has "Send an update" only), the API leaves `more` out of each
-  claim, and `listing_more` refuses. The tests turn it on for their own requests (`test_more`, or the
-  `X-PAS-Test-More` header), never on a real host.
 
 ## Is there space
 

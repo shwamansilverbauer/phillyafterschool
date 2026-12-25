@@ -1,6 +1,7 @@
 <?php
 // The switches page (/edit/switches/): each feature switch, on or off, in plain words, with what turning it on and off
-// does and what it costs. Turning one is one commit to data/switches.json on main, through the key /edit/ publishes
+// does and what it costs, in two groups (step W3): "Features", which stay switches, and "Trying out", a change to how
+// something looks ("trial" in SWITCHES), whose switch goes once it has been on for two weeks. Turning one is one commit to data/switches.json on main, through the key /edit/ publishes
 // with; the site then builds, tests and publishes as after any merge, so the change is live in about ten minutes.
 // Anyone on the team sees the page; turning a switch needs Switches (step A1: until step A5, only an owner has it).
 // Each change is in the repository's history and listed here, and turning a switch back is the undo.
@@ -113,10 +114,13 @@ foreach ($SWITCHES as $s) {
 <?php } ?>
 <?php if (!$admin) { ?><p class="hint">Your account can see the switches but not turn them. That needs Switches, which only an owner has for now.</p><?php } ?>
 <?php // Each switch shows its name and whether it's on; the rest (what on and off do, the cost, the button) opens under it. ?>
-<?php foreach ($rows as $r) { ?>
+<?php foreach (array('features' => 'Features', 'trying' => 'Trying out') as $g => $heading) { $in = array_filter($rows, function ($r) use ($g) { return !empty($r['trial']) === ($g === 'trying'); }); ?>
+  <h2 class="sw-group" id="<?php echo $g; ?>"><?php echo $heading; ?></h2>
+  <p class="hint"><?php echo $g === 'features' ? 'Things there’s a reason to turn off some day. The site makes sense without any of them.' : ($in ? 'New looks. Turn one on when you like it. Once it has been on for two weeks its switch goes, and the new way stays.' : 'Nothing right now. A new look goes here until it has been on for two weeks.'); ?></p>
+<?php foreach ($in as $r) { ?>
   <details class="panel sw-row<?php echo $r['next'] ? ' is-on' : ''; ?>" id="sw-<?php echo se($r['id']); ?>" data-switch="<?php echo se($r['id']); ?>" data-live="<?php echo $r['live'] ? 'on' : 'off'; ?>">
     <summary class="sw-top">
-      <h2><?php echo se($r['name']); ?></h2>
+      <h3><?php echo se($r['name']); ?></h3>
       <span class="sw-state <?php echo $r['moving'] ? 'moving' : ($r['next'] ? 'on' : 'off'); ?>"><?php echo $r['moving'] ? ($r['next'] ? 'Turning on' : 'Turning off') : ($r['next'] ? 'On' : 'Off'); ?></span>
     </summary>
     <div class="sw-more">
@@ -128,7 +132,7 @@ foreach ($SWITCHES as $s) {
     <?php if ($admin && $ready && !$r['moving']) { ?><p><a class="btn<?php echo $r['next'] ? '' : ' primary'; ?>" href="./?ask=<?php echo rawurlencode($r['id']); ?>#ask"><?php echo $r['next'] ? 'Turn off' : 'Turn on'; ?></a></p><?php } ?>
     </div>
   </details>
-<?php } ?>
+<?php } } ?>
 <?php if ($history) { ?>
   <details class="panel sw-row sw-recent">
     <summary class="sw-top"><h2>Recent changes</h2></summary>

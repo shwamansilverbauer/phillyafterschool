@@ -107,16 +107,16 @@ test('staging: a notification lands in the outbox and the push service is sent n
 test('staging: a commit from an edit page (a switch turned off) lands in the outbox with the file, the branch, the message and what would change; GitHub is only read', async () => {
   const { st, standin } = await staging();
   const sw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/switches.json'), 'utf8'));
-  standin.github.repo.put('data/switches.json', JSON.stringify({ ...sw, signupDates: true }, null, 2) + '\n');
+  standin.github.repo.put('data/switches.json', JSON.stringify({ ...sw, sponsored: true }, null, 2) + '\n');
   const owner = 'pas_s=' + st.session('owner@example.com');
-  const ask = await page(`${st.base}/edit/switches/?ask=signupDates`, owner);
-  eq(ask.status, 200); includes(ask.html, 'Turn off “The sign-up calendar”?');
+  const ask = await page(`${st.base}/edit/switches/?ask=sponsored`, owner);
+  eq(ask.status, 200); includes(ask.html, 'Turn off “The Sponsored page”?');
   const t = /name="t" value="([0-9a-f]{64})"/.exec(ask.html)[1];
-  const r = await fetch(`${st.base}/edit/switches/`, { method: 'POST', redirect: 'manual', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ t, id: 'signupDates', to: 'off' }).toString() });
-  eq(r.status, 303); includes(decodeURIComponent(r.headers.get('location') || ''), 'The sign-up calendar is turning off');
+  const r = await fetch(`${st.base}/edit/switches/`, { method: 'POST', redirect: 'manual', headers: { Cookie: owner, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ t, id: 'sponsored', to: 'off' }).toString() });
+  eq(r.status, 303); includes(decodeURIComponent(r.headers.get('location') || ''), 'The Sponsored page is turning off');
   const c = st.outbox("SELECT who, title, text, meta FROM outbox WHERE kind = 'commit' ORDER BY id DESC")[0];
-  eq(c.who, 'data/switches.json on main'); includes(c.title, 'Switches: The sign-up calendar off');
-  matches(c.text, /^- +"signupDates": true,?$/m, 'the line as it is'); matches(c.text, /^\+ +"signupDates": false,?$/m, 'and as it would be');
+  eq(c.who, 'data/switches.json on main'); includes(c.title, 'Switches: The Sponsored page off');
+  matches(c.text, /^- +"sponsored": true,?$/m, 'the line as it is'); matches(c.text, /^\+ +"sponsored": false,?$/m, 'and as it would be');
   const meta = JSON.parse(c.meta); eq(meta.method, 'PUT'); eq(meta.file, 'data/switches.json'); eq(meta.branch, 'main');
   eq(writes(standin).length, 0, 'nothing written to GitHub'); eq(standin.github.repo.commits.length, 0);
   ok(standin.github.calls.some(x => x.method === 'GET' && x.path.endsWith('/contents/data/switches.json')), 'it was read');
