@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-philly-art-center-2027-02-28@phillyafterschool.org
+DTSTAMP:20261225T120000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Philly Art Center: Last day for 20% off most weeks o
+ f camp
+DESCRIPTION:https://phillyartcenter.com/camps/summer-camps/?
+ utm_source=phillyafterschool.org&utm_medium=referral&utm_cam
+ paign=directory&utm_content=calendar\n\nFrom Philly After Sc
+ hool: https://phillyafterschool.org/
+URL:https://phillyartcenter.com/camps/summer-camps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Philly Art Center: Last day for 20% off most wee
+ ks of camp
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

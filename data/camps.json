@@ -18,7 +18,6 @@
       "extended": "Early care from 8:15 am, $47 a week. Late care to 5:30 pm, $105 a week.",
       "cost": "$485 a week for kids camp, $495 for tween camp, $515 for tween sewing",
       "weekly": 485,
-      "aid": "A 15% early-bird offer ran to the end of February.",
       "address": "2333 Fairmount Ave; 514 Bainbridge St; 530 Carpenter Ln",
       "neighborhoods": [
         "Fairmount",
@@ -35,19 +34,24 @@
           "url": "https://phillyartcenter.com/camps/summer-camps/"
         }
       ],
-      "checked": "2026-12-20",
+      "checked": "2026-12-25",
       "check": {
         "url": "https://phillyartcenter.com/camps/summer-camps/",
         "how": "fetch",
         "look": "The “By-the-week” date line is near the top and prices are in the “Weekly Rates” list on the same page. Sign-up buttons go to Captyn.",
         "notes": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only."
       },
-      "signup": "Summer 2027 registration opens January 6, 2027 at 10 am; more information is due December 28.",
+      "signup": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30. Full camp information posts December 28 at 10 am.",
       "dates": [
         {
           "date": "2027-01-06",
           "label": "Summer 2027 registration opens at 10 am",
           "kind": "open"
+        },
+        {
+          "date": "2027-02-28",
+          "label": "Last day for 20% off most weeks of camp",
+          "kind": "early"
         }
       ],
       "updates": [
@@ -242,7 +246,7 @@
           "url": "https://www.movemakersphilly.com/summer-camp.html"
         }
       ],
-      "checked": "2026-12-14",
+      "checked": "2026-12-25",
       "check": {
         "url": "https://www.movemakersphilly.com/summer-camp.html",
         "how": "fetch",
@@ -288,7 +292,7 @@
           "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP"
         }
       ],
-      "checked": "2026-12-20",
+      "checked": "2026-12-25",
       "check": {
         "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP",
         "how": "browser",
@@ -321,7 +325,7 @@
           "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/"
         }
       ],
-      "checked": "2026-12-20",
+      "checked": "2026-12-25",
       "check": {
         "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
         "how": "fetch",
@@ -728,7 +732,7 @@
           "url": "https://walnutstreettheatre.coursestorm.com/category/camp-walnut-2027"
         }
       ],
-      "checked": "2026-12-16",
+      "checked": "2026-12-25",
       "check": {
         "url": "https://walnutstreettheatre.coursestorm.com/",
         "how": "browser",
@@ -776,7 +780,7 @@
           "url": "https://macguffintf.com/camps/"
         }
       ],
-      "checked": "2026-12-17",
+      "checked": "2026-12-25",
       "check": {
         "url": "https://macguffintf.com/camps/",
         "how": "fetch",
@@ -1573,7 +1577,7 @@
           "url": "https://www.phila.gov/2026-05-08-register-now-make-this-summer-unforgettable-with-summer-achievers-summer-camp-at-edey-schools-2/"
         }
       ],
-      "checked": "2026-12-20",
+      "checked": "2026-12-25",
       "check": {
         "url": "https://www.phila.gov/programs/extended-day-extended-year/",
         "how": "fetch",
@@ -1744,7 +1748,7 @@
           "url": "https://zazzphilly.com/summer-camp/"
         }
       ],
-      "checked": "2026-12-17",
+      "checked": "2026-12-25",
       "check": {
         "url": "https://zazzphilly.com/summer-camp/",
         "how": "browser",
@@ -2364,7 +2368,7 @@
           "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates"
         }
       ],
-      "checked": "2026-12-20",
+      "checked": "2026-12-25",
       "check": {
         "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
         "how": "browser",
@@ -3083,7 +3087,7 @@
           "url": "https://www.gacamp.org/day-camp"
         }
       ],
-      "checked": "2026-12-20",
+      "checked": "2026-12-25",
       "check": {
         "url": "https://www.gacamp.org/dates-rates",
         "how": "fetch",
@@ -4111,7 +4115,7 @@
     },
     {
       "name": "Vets in Training (HousePaws)",
-      "why": "Left out on 2026-10-07 for being outside the city (Not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. On 2026-12-10 no camp page with its 2026 or 2027 location was found; the sessions found were for adults, at Germantown Academy in Fort Washington. On 2026-12-18 still no camp page with a 2027 location was found; the sessions found were 2026 ones at Germantown Academy in Fort Washington."
+      "why": "Left out on 2026-10-07 for being outside the city (Not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. On 2026-12-10 no camp page with its 2026 or 2027 location was found; the sessions found were for adults, at Germantown Academy in Fort Washington. On 2026-12-18 still no camp page with a 2027 location was found; the sessions found were 2026 ones at Germantown Academy in Fort Washington. On 2026-12-25 the likely camp page on HousePaws’ site answered 404."
     },
     {
       "name": "Girl Scouts day camp at Shelly Ridge",
@@ -4186,7 +4190,7 @@
     {
       "name": "North Light Community Center summer camp",
       "url": "https://www.northlightcommunitycenter.org/",
-      "why": "Found on 2026-12-18: its home page names a full-day summer camp for ages 4 to 12 (grades K–6) at 175 Green Lane in Manayunk, running June to August, but no camp page with weeks, hours or cost could be found (the likely camp addresses answered 404)."
+      "why": "Found on 2026-12-18: its home page names a full-day summer camp for ages 4 to 12 (grades K–6) at 175 Green Lane in Manayunk, running June to August, but no camp page with weeks, hours or cost could be found (the likely camp addresses answered 404). On 2026-12-25 the home page came back empty to a browser and the likely camp address still answered 404."
     },
     {
       "name": "Perkins Center for the Arts Summer Arts Camp (Moorestown)",
@@ -4207,6 +4211,11 @@
       "name": "Delaware County Community College Summer Kids Camps",
       "url": "https://www.dccc.edu/course/kids-camps/",
       "why": "Read on 2026-12-24: camps for ages 6–14 at the Marple Campus, 901 S. Media Line Road, Media, PA, still showing summer 2026 (six weeks, June 15 to July 30, $199 to $299 a half-day camp). Nothing outside it stands behind it yet: the nonprofit record under the college’s name is a different organization, in West Chester."
+    },
+    {
+      "name": "Roxy Summer Camp at Roxborough Church",
+      "url": "https://www.roxboroughchurch.org/roxysummercamp",
+      "why": "Nothing outside it stands behind it yet. Read on 2026-12-25: ages 2 to 12 at 8230 Ridge Avenue, June 15 to August 7, 2026, 8:30 am to 3:30 pm, $250 a week."
     }
   ],
   "dropped": [
@@ -4773,8 +4782,8 @@
       "website": "https://www.philaymca.org/",
       "town": "Philadelphia",
       "camp": "ymca-day-camps",
-      "checked": "2026-12-22",
-      "note": "Runs day camps at many branches. The Haverford branch’s camp waits for Josh, Rocky Run in Media is 15.6 miles from City Hall and stays out, and Willow Grove hasn’t been added."
+      "checked": "2026-12-25",
+      "note": "Runs day camps at many branches. The Haverford branch’s camp waits for Josh, Rocky Run in Media is 15.6 miles from City Hall and stays out. The Willow Grove and Northeast Family branches are listed, and West Philadelphia and Columbia North were proposed on 2026-12-25; Christian Street and Ambler have 2027 planners not read yet."
     },
     {
       "name": "Haverford Township Parks and Recreation",
@@ -4845,8 +4854,8 @@
       "website": "https://jcccampsatmedford.org/",
       "town": "Medford, NJ",
       "camp": null,
-      "checked": null,
-      "note": "A day camp for ages 3 to 14 in the New Jersey Pinelands, on the state’s list of licensed youth camps; whether its bus stops in Philadelphia is not checked yet."
+      "checked": "2026-12-25",
+      "note": "A day camp for ages 3 to 14 in Medford, farther than 15 miles from City Hall; its site names bus stops and an express bus from Cherry Hill but none in Philadelphia, so it stays out (2026-12-25)."
     },
     {
       "name": "Urban Youth Kings & Queens",
@@ -4890,8 +4899,8 @@
       "website": "https://marplesportsarena.hockeyshift.com/",
       "town": "Broomall, PA",
       "camp": null,
-      "checked": null,
-      "note": "Its home page links Camp Marple, a summer day camp with its own site; not read yet."
+      "checked": "2026-12-25",
+      "note": "Runs Camp Marple in Broomall, which has its own site; it announces an open house on January 28, 2027 and gave no 2027 weeks or prices on its home page on 2026-12-25."
     },
     {
       "name": "Parent Infant Center",
@@ -4899,8 +4908,8 @@
       "website": "https://parentinfantcenter.org/",
       "town": "Philadelphia",
       "camp": null,
-      "checked": null,
-      "note": "Runs an eight-week day camp for kindergarten to 5th grade in West Philadelphia; its page still showed summer 2026 ($488 a week) on 2026-12-24."
+      "checked": "2026-12-25",
+      "note": "Runs an eight-week day camp for kindergarten to 5th grade in West Philadelphia; proposed on 2026-12-25 in a separate pull request for Josh."
     },
     {
       "name": "Roxborough Church (Roxy)",
@@ -4908,8 +4917,8 @@
       "website": "https://www.roxboroughchurch.org/",
       "town": "Philadelphia",
       "camp": null,
-      "checked": null,
-      "note": "Runs Roxy Summer Camp for ages 2 to 12; its page still showed summer 2026 ($250 a week) on 2026-12-24."
+      "checked": "2026-12-25",
+      "note": "Runs Roxy Summer Camp for ages 2 to 12 (June 15 to August 7, 2026, $250 a week); in todo, as nothing outside it stands behind it yet."
     },
     {
       "name": "Beacon Center for Children",
@@ -4917,8 +4926,8 @@
       "website": "https://beaconcenterforchildren.com/",
       "town": "Philadelphia",
       "camp": null,
-      "checked": null,
-      "note": "Runs a summer camp; its tuition page still showed summer 2026 on 2026-12-24."
+      "checked": "2026-12-25",
+      "note": "Runs a summer camp for children 18 months to 6 years old, two to five days a week, by its page on 2026-12-25; only 2026 tuition is posted."
     },
     {
       "name": "Philadelphia City Rowing",
@@ -4926,8 +4935,8 @@
       "website": "https://philadelphiacityrowing.org/",
       "town": "Philadelphia",
       "camp": null,
-      "checked": null,
-      "note": "Runs a half-day learn-to-row camp in summer, seen on 2026-12-24; not read in full yet."
+      "checked": "2026-12-25",
+      "note": "Runs a free half-day learn-to-row camp for grades 7 to 12; proposed on 2026-12-25 in a separate pull request for Josh."
     },
     {
       "name": "Starfinder Foundation",
@@ -4935,8 +4944,8 @@
       "website": "https://starfinderfoundation.org/",
       "town": "Philadelphia",
       "camp": null,
-      "checked": null,
-      "note": "Runs half-day soccer camps for ages 5 to 14; its page still showed summer 2025 on 2026-12-24."
+      "checked": "2026-12-25",
+      "note": "A nonprofit that runs half-day soccer camps for ages 5 to 14 at $100 a week; its page still showed summer 2025 on 2026-12-25."
     },
     {
       "name": "Elite Sports Factory",
@@ -4944,8 +4953,8 @@
       "website": "https://elitesportsfactory.com/",
       "town": "Philadelphia",
       "camp": null,
-      "checked": null,
-      "note": "Runs sports day camps; its page still showed 2026 ($395 a week) on 2026-12-24."
+      "checked": "2026-12-25",
+      "note": "Runs sports day camps at $395 a week; its page still showed 2026 on 2026-12-25, and nothing outside it is known to stand behind it."
     },
     {
       "name": "Yous Fitfulness",
@@ -4971,8 +4980,8 @@
       "website": "https://martialposture.com/",
       "town": "Philadelphia",
       "camp": null,
-      "checked": null,
-      "note": "Runs a summer camp near Rittenhouse Square, seen on 2026-12-24; not read in full yet."
+      "checked": "2026-12-25",
+      "note": "Runs a martial arts summer camp at 22nd and Walnut; its page gave no weeks, ages or price on 2026-12-25."
     },
     {
       "name": "Philly KiDZ Initiative",
@@ -4982,6 +4991,42 @@
       "camp": null,
       "checked": null,
       "note": "Runs a six-week summer camp; its page still showed summer 2026 on 2026-12-24."
+    },
+    {
+      "name": "The Gymnastics and Cheerleading Academy",
+      "kind": "sports",
+      "website": "https://www.thegcacademy.com/",
+      "town": "Cherry Hill, NJ",
+      "camp": null,
+      "checked": null,
+      "note": "Runs Super Star Summer Camp, a day camp with gymnastics and swimming, according to a search; not read yet."
+    },
+    {
+      "name": "Moorestown Friends School",
+      "kind": "school",
+      "website": "https://www.mfriends.org/",
+      "town": "Moorestown, NJ",
+      "camp": null,
+      "checked": null,
+      "note": "A Quaker school whose summer page names day, sports and arts camps for preschool to 10th grade and says 2027 registration opens in January 2027."
+    },
+    {
+      "name": "Westfield Friends School",
+      "kind": "school",
+      "website": "https://www.westfieldfriends.org/",
+      "town": "Cinnaminson, NJ",
+      "camp": null,
+      "checked": null,
+      "note": "A Quaker school that runs a summer camp for ages 2 to rising 4th grade; its page says 2027 dates come in the spring."
+    },
+    {
+      "name": "Friends School Haverford",
+      "kind": "school",
+      "website": "https://www.friendshaverford.org/",
+      "town": "Haverford, PA",
+      "camp": null,
+      "checked": null,
+      "note": "A Quaker school that runs a summer day camp at 851 Buck Lane; its page says registration opens in February and gave no weeks, ages or price on 2026-12-25."
     }
   ],
   "sweeps": [
@@ -5078,7 +5123,7 @@
     {
       "kind": "sports",
       "area": "Camden County, NJ",
-      "done": null
+      "done": "2026-12-25"
     },
     {
       "kind": "school",
@@ -5113,7 +5158,7 @@
     {
       "kind": "school",
       "area": "Burlington County, NJ",
-      "done": null
+      "done": "2026-12-25"
     },
     {
       "kind": "nature",

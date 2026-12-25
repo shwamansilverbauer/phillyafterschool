@@ -13510,6 +13510,61 @@
       "text": "Last day for $25 off summer camp (register before March 1)."
     },
     {
+      "id": "campreg-philly-art-center-2027-02-28",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-art-center"
+      ],
+      "title": "Philly Art Center",
+      "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Philly Art Center",
+      "kind": "register",
+      "date": "2027-02-28",
+      "sendOn": "2027-02-21",
+      "when": "Sunday, February 28 · Price goes up",
+      "text": "Last day for 20% off most weeks of camp."
+    },
+    {
+      "id": "campreg-philly-art-center-2027-02-28-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-art-center"
+      ],
+      "title": "Philly Art Center",
+      "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Philly Art Center",
+      "kind": "today",
+      "date": "2027-02-28",
+      "sendOn": "2027-02-28",
+      "when": "Today, Sunday, February 28 · Price goes up",
+      "text": "Last day for 20% off most weeks of camp."
+    },
+    {
+      "id": "campreg-philly-art-center-2027-02-28-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-art-center"
+      ],
+      "title": "Philly Art Center",
+      "url": "https://phillyafterschool.org/programs/philly-art-center-qv/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Philly Art Center",
+      "kind": "soon",
+      "date": "2027-02-28",
+      "sendOn": "2027-02-27",
+      "expires": "2027-02-27",
+      "when": "Tomorrow, Sunday, February 28 · Price goes up",
+      "text": "Last day for 20% off most weeks of camp."
+    },
+    {
       "id": "reg-philadelphia-dance-academy-2027-03-01",
       "schools": [
         "mccall"

@@ -3,7 +3,7 @@
   "summary": {
     "pages": 517,
     "pagesNeedingABrowser": 111,
-    "pagesNeedingAPerson": 28,
+    "pagesNeedingAPerson": 29,
     "links": 524,
     "pickupLinks": 138,
     "pickupOnAStoredList": 116,
@@ -8520,7 +8520,8 @@
     },
     {
       "url": "https://www.sawubonacreativityproject.org/campinformationandschedules",
-      "how": "fetch",
+      "how": "person",
+      "why": "Its robots.txt (a Squarespace site) closes the whole site to every automated reader, so a person has to read its camp page.",
       "programs": [
         "sawubona-creativity-project"
       ],
@@ -9338,7 +9339,7 @@
       "showingNextSummer": 47,
       "needingABrowser": 48,
       "needingAPerson": 2,
-      "notReadYet": 29
+      "notReadYet": 30
     },
     "list": [
       {
@@ -9403,70 +9404,6 @@
         "how": "browser",
         "look": "Price and sliding scale are in the intro. Each of the three camp types has its own block of dates.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The site answered 429 to a plain fetch earlier the same day. The old address /summercamp is gone."
-      },
-      {
-        "camp": "germantown-academy-summer-camps",
-        "name": "Germantown Academy Summer Camps",
-        "season": 2026,
-        "checked": "2026-12-20",
-        "url": "https://www.gacamp.org/dates-rates",
-        "how": "fetch",
-        "look": "“Dates & Rates” lists the weeks and Extended Day. The Adventurers page gives its fee and hours; the Day Camp page’s groups are in tabs.",
-        "notes": "Read in a browser and with a plain fetch on 2026-12-14. Day camp prices for grades 1 to 9 aren’t on the pages; they may be in the ACTIVE registration.",
-        "signup": "The camp’s pages still describe summer 2026; next summer’s weeks and prices aren’t posted yet."
-      },
-      {
-        "camp": "kids-on-12th-summer-camp",
-        "name": "Kids on 12th summer camp",
-        "season": 2026,
-        "checked": "2026-12-20",
-        "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
-        "how": "browser",
-        "look": "The camp dates, daily hours and the three weekly prices are in an image on the rates page, not in its text; early drop-off and after care are listed beside it. Ages and activities are on the summer camp page (ko12.org/kids-summer-camp-philadelphia), with hours in its “Summer Camp Regular Hours” box.",
-        "notes": "The site moved from ko12kids.com to ko12.org; ko12.org/rates-summer-camp redirects to the rates page.",
-        "signup": "The camp’s pages still describe summer 2026; the 2027 weeks and prices aren’t posted yet. In 2026 the lowest weekly price was for weeks bought by March 31, and the camp says last summer sold out."
-      },
-      {
-        "camp": "parks-and-rec-camps",
-        "name": "Philadelphia Parks & Recreation day camps",
-        "season": 2026,
-        "checked": "2026-12-20",
-        "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
-        "how": "fetch",
-        "look": "The service page gives ages, fee waivers and the steps for finding a rec center. Dates were only in a news post, and fees and hours are set per center.",
-        "notes": "The dated post was first published in 2024 and its dates may be stale; do not copy them."
-      },
-      {
-        "camp": "philly-art-center",
-        "name": "Philly Art Center",
-        "season": 2026,
-        "checked": "2026-12-20",
-        "url": "https://phillyartcenter.com/camps/summer-camps/",
-        "how": "fetch",
-        "look": "The “By-the-week” date line is near the top and prices are in the “Weekly Rates” list on the same page. Sign-up buttons go to Captyn.",
-        "notes": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only.",
-        "signup": "Summer 2027 registration opens January 6, 2027 at 10 am; more information is due December 28."
-      },
-      {
-        "camp": "queen-and-rook-camp",
-        "name": "Queen & Rook Game Cafe",
-        "season": 2026,
-        "checked": "2026-12-20",
-        "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP",
-        "how": "browser",
-        "look": "Hours, price, aftercare and discounts are in the product description. The week dates are in the product’s option picker, which a plain fetch does not return.",
-        "notes": "The camp is sold on a separate store site, not the cafe’s own. The week dates sit in the product’s option picker, which a headless browser reads (2026-11-01) and a plain fetch does not.",
-        "signup": "The cafe’s youth programs page says the summer 2027 sign-up link is coming in January."
-      },
-      {
-        "camp": "summer-achievers-edey",
-        "name": "Summer Achievers at Extended Day, Extended Year schools",
-        "season": 2026,
-        "checked": "2026-12-20",
-        "url": "https://www.phila.gov/programs/extended-day-extended-year/",
-        "how": "fetch",
-        "look": "The program page shows registration status and the school list. Dates, hours and grades come from a spring phila.gov post titled “Register now… Summer Achievers”.",
-        "notes": "The dated post changes each spring (May 8 in 2026)."
       },
       {
         "camp": "theatre-horizon-woodmere",
@@ -9730,6 +9667,70 @@
         "signup": "Families sign up by emailing PPRVisualArts@phila.gov."
       },
       {
+        "camp": "germantown-academy-summer-camps",
+        "name": "Germantown Academy Summer Camps",
+        "season": 2026,
+        "checked": "2026-12-25",
+        "url": "https://www.gacamp.org/dates-rates",
+        "how": "fetch",
+        "look": "“Dates & Rates” lists the weeks and Extended Day. The Adventurers page gives its fee and hours; the Day Camp page’s groups are in tabs.",
+        "notes": "Read in a browser and with a plain fetch on 2026-12-14. Day camp prices for grades 1 to 9 aren’t on the pages; they may be in the ACTIVE registration.",
+        "signup": "The camp’s pages still describe summer 2026; next summer’s weeks and prices aren’t posted yet."
+      },
+      {
+        "camp": "kids-on-12th-summer-camp",
+        "name": "Kids on 12th summer camp",
+        "season": 2026,
+        "checked": "2026-12-25",
+        "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
+        "how": "browser",
+        "look": "The camp dates, daily hours and the three weekly prices are in an image on the rates page, not in its text; early drop-off and after care are listed beside it. Ages and activities are on the summer camp page (ko12.org/kids-summer-camp-philadelphia), with hours in its “Summer Camp Regular Hours” box.",
+        "notes": "The site moved from ko12kids.com to ko12.org; ko12.org/rates-summer-camp redirects to the rates page.",
+        "signup": "The camp’s pages still describe summer 2026; the 2027 weeks and prices aren’t posted yet. In 2026 the lowest weekly price was for weeks bought by March 31, and the camp says last summer sold out."
+      },
+      {
+        "camp": "parks-and-rec-camps",
+        "name": "Philadelphia Parks & Recreation day camps",
+        "season": 2026,
+        "checked": "2026-12-25",
+        "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
+        "how": "fetch",
+        "look": "The service page gives ages, fee waivers and the steps for finding a rec center. Dates were only in a news post, and fees and hours are set per center.",
+        "notes": "The dated post was first published in 2024 and its dates may be stale; do not copy them."
+      },
+      {
+        "camp": "philly-art-center",
+        "name": "Philly Art Center",
+        "season": 2026,
+        "checked": "2026-12-25",
+        "url": "https://phillyartcenter.com/camps/summer-camps/",
+        "how": "fetch",
+        "look": "The “By-the-week” date line is near the top and prices are in the “Weekly Rates” list on the same page. Sign-up buttons go to Captyn.",
+        "notes": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only.",
+        "signup": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30. Full camp information posts December 28 at 10 am."
+      },
+      {
+        "camp": "queen-and-rook-camp",
+        "name": "Queen & Rook Game Cafe",
+        "season": 2026,
+        "checked": "2026-12-25",
+        "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP",
+        "how": "browser",
+        "look": "Hours, price, aftercare and discounts are in the product description. The week dates are in the product’s option picker, which a plain fetch does not return.",
+        "notes": "The camp is sold on a separate store site, not the cafe’s own. The week dates sit in the product’s option picker, which a headless browser reads (2026-11-01) and a plain fetch does not.",
+        "signup": "The cafe’s youth programs page says the summer 2027 sign-up link is coming in January."
+      },
+      {
+        "camp": "summer-achievers-edey",
+        "name": "Summer Achievers at Extended Day, Extended Year schools",
+        "season": 2026,
+        "checked": "2026-12-25",
+        "url": "https://www.phila.gov/programs/extended-day-extended-year/",
+        "how": "fetch",
+        "look": "The program page shows registration status and the school list. Dates, hours and grades come from a spring phila.gov post titled “Register now… Summer Achievers”.",
+        "notes": "The dated post changes each spring (May 8 in 2026)."
+      },
+      {
         "camp": "waldorf-school-summer-camps",
         "name": "Summer camps at the Waldorf School of Philadelphia",
         "season": 2027,
@@ -9795,16 +9796,6 @@
         "signup": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am."
       },
       {
-        "camp": "movemakers-camp",
-        "name": "MoveMakers Philly",
-        "season": 2027,
-        "checked": "2026-12-14",
-        "url": "https://www.movemakersphilly.com/summer-camp.html",
-        "how": "fetch",
-        "look": "Weeks are on the overview page. Hours, price and discounts are in the text of each camp’s own subpage, which links to Mindbody for booking.",
-        "notes": "Three camp subpages with the year in their titles, so the addresses may change for 2027."
-      },
-      {
         "camp": "penn-state-abington-summer-camps",
         "name": "Kids and Teen College Summer Camps at Penn State Abington",
         "season": 2027,
@@ -9813,17 +9804,6 @@
         "how": "browser",
         "look": "“Summer Schedule 2027” lists each week’s days and the camp for each age group. Hours (most camps 9 am to 4 pm) and before and after care (none) are under “Program Hours” and “Program Pick-Up and Drop-Off” on General Summer Camp Information; the multi-week discount is on its own page.",
         "notes": "A plain fetch got a Cloudflare “Just a moment” page on 2026-12-15; a headless browser read it. The answers on General Summer Camp Information sit in closed accordions, so a browser’s visible text leaves them out: hours are not listed here until they can be quoted from visible text."
-      },
-      {
-        "camp": "camp-walnut",
-        "name": "Camp Walnut at Walnut Street Theatre",
-        "season": 2027,
-        "checked": "2026-12-16",
-        "url": "https://walnutstreettheatre.coursestorm.com/",
-        "how": "browser",
-        "look": "Each division is a separate course card in the CourseStorm catalog. Dates, hours and price are on the individual course page.",
-        "notes": "The category address has the year in it (camp-walnut-2027). Listing pages load by script and come back empty to a plain fetch; individual course pages give dates, hours and price.",
-        "signup": "Registration for Camp Walnut 2027 is open on CourseStorm. Discovery divisions take sign-ups first come, first served; Development and Performance divisions need an audition the week of May 17 to 21, 2027."
       },
       {
         "camp": "esf-camps",
@@ -9848,16 +9828,6 @@
         "signup": "Registration for 2027 was open on PAFA’s CourseStorm site when we checked on November 1, 2026; the page gives no opening date."
       },
       {
-        "camp": "macguffin-camps",
-        "name": "MacGuffin Theatre & Film Company",
-        "season": 2027,
-        "checked": "2026-12-17",
-        "url": "https://macguffintf.com/camps/",
-        "how": "fetch",
-        "look": "The camps page lists each camp with ages and dates and links to per-camp pages with hours. Tuition appears only in the Sawyer booking widget.",
-        "signup": "Sign-ups for the 2027 teen camps opened November 1, 2026, and for the one-week Youth Musical Theatre Camps (ages 7–10/11) on December 1, 2026."
-      },
-      {
         "camp": "medical-explorers",
         "name": "Medical Explorers",
         "season": 2027,
@@ -9866,16 +9836,6 @@
         "how": "person",
         "look": "The Bensalem, PA block on the summer camp page lists the dates, hours, street address and price; the early-bird code and the scholarship form are further down the same page.",
         "notes": "The whole site returns a Cloudflare block to automated reading (see data/reading.json), so a person reads it. The camp runs one three-day session here, Wednesday to Friday, so its weeks are in \"runs\"."
-      },
-      {
-        "camp": "zazz-summer-camp",
-        "name": "ZAZZ Dance & Drama",
-        "season": 2027,
-        "checked": "2026-12-17",
-        "url": "https://zazzphilly.com/summer-camp/",
-        "how": "browser",
-        "look": "Weeks and themes are listed by age group, with a “Rates” block and an “Extended care” block between them.",
-        "notes": "Read in a browser on 2026-12-10. The page gives the weeks with no year; the REGISTER links (Mindbody) carry the dates, such as date=2027-06-14."
       },
       {
         "camp": "haverford-innovation-studio",
@@ -10232,6 +10192,47 @@
         "look": "“UYKQ Summer Enrichment Camp 2027” is at the top, with the dates, hours, address and both prices under “Details”. The one-week basketball camp below it still showed 2026.",
         "notes": "Read in a browser on 2026-12-24.",
         "signup": "Online registration is open, with limited spots."
+      },
+      {
+        "camp": "camp-walnut",
+        "name": "Camp Walnut at Walnut Street Theatre",
+        "season": 2027,
+        "checked": "2026-12-25",
+        "url": "https://walnutstreettheatre.coursestorm.com/",
+        "how": "browser",
+        "look": "Each division is a separate course card in the CourseStorm catalog. Dates, hours and price are on the individual course page.",
+        "notes": "The category address has the year in it (camp-walnut-2027). Listing pages load by script and come back empty to a plain fetch; individual course pages give dates, hours and price.",
+        "signup": "Registration for Camp Walnut 2027 is open on CourseStorm. Discovery divisions take sign-ups first come, first served; Development and Performance divisions need an audition the week of May 17 to 21, 2027."
+      },
+      {
+        "camp": "macguffin-camps",
+        "name": "MacGuffin Theatre & Film Company",
+        "season": 2027,
+        "checked": "2026-12-25",
+        "url": "https://macguffintf.com/camps/",
+        "how": "fetch",
+        "look": "The camps page lists each camp with ages and dates and links to per-camp pages with hours. Tuition appears only in the Sawyer booking widget.",
+        "signup": "Sign-ups for the 2027 teen camps opened November 1, 2026, and for the one-week Youth Musical Theatre Camps (ages 7–10/11) on December 1, 2026."
+      },
+      {
+        "camp": "movemakers-camp",
+        "name": "MoveMakers Philly",
+        "season": 2027,
+        "checked": "2026-12-25",
+        "url": "https://www.movemakersphilly.com/summer-camp.html",
+        "how": "fetch",
+        "look": "Weeks are on the overview page. Hours, price and discounts are in the text of each camp’s own subpage, which links to Mindbody for booking.",
+        "notes": "Three camp subpages with the year in their titles, so the addresses may change for 2027."
+      },
+      {
+        "camp": "zazz-summer-camp",
+        "name": "ZAZZ Dance & Drama",
+        "season": 2027,
+        "checked": "2026-12-25",
+        "url": "https://zazzphilly.com/summer-camp/",
+        "how": "browser",
+        "look": "Weeks and themes are listed by age group, with a “Rates” block and an “Extended care” block between them.",
+        "notes": "Read in a browser on 2026-12-10. The page gives the weeks with no year; the REGISTER links (Mindbody) carry the dates, such as date=2027-06-14."
       }
     ],
     "todo": [
@@ -10281,7 +10282,7 @@
       },
       {
         "name": "Vets in Training (HousePaws)",
-        "why": "Left out on 2026-10-07 for being outside the city (Not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. On 2026-12-10 no camp page with its 2026 or 2027 location was found; the sessions found were for adults, at Germantown Academy in Fort Washington. On 2026-12-18 still no camp page with a 2027 location was found; the sessions found were 2026 ones at Germantown Academy in Fort Washington."
+        "why": "Left out on 2026-10-07 for being outside the city (Not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. On 2026-12-10 no camp page with its 2026 or 2027 location was found; the sessions found were for adults, at Germantown Academy in Fort Washington. On 2026-12-18 still no camp page with a 2027 location was found; the sessions found were 2026 ones at Germantown Academy in Fort Washington. On 2026-12-25 the likely camp page on HousePaws’ site answered 404."
       },
       {
         "name": "Girl Scouts day camp at Shelly Ridge",
@@ -10356,7 +10357,7 @@
       {
         "name": "North Light Community Center summer camp",
         "url": "https://www.northlightcommunitycenter.org/",
-        "why": "Found on 2026-12-18: its home page names a full-day summer camp for ages 4 to 12 (grades K–6) at 175 Green Lane in Manayunk, running June to August, but no camp page with weeks, hours or cost could be found (the likely camp addresses answered 404)."
+        "why": "Found on 2026-12-18: its home page names a full-day summer camp for ages 4 to 12 (grades K–6) at 175 Green Lane in Manayunk, running June to August, but no camp page with weeks, hours or cost could be found (the likely camp addresses answered 404). On 2026-12-25 the home page came back empty to a browser and the likely camp address still answered 404."
       },
       {
         "name": "Perkins Center for the Arts Summer Arts Camp (Moorestown)",
@@ -10377,6 +10378,11 @@
         "name": "Delaware County Community College Summer Kids Camps",
         "url": "https://www.dccc.edu/course/kids-camps/",
         "why": "Read on 2026-12-24: camps for ages 6–14 at the Marple Campus, 901 S. Media Line Road, Media, PA, still showing summer 2026 (six weeks, June 15 to July 30, $199 to $299 a half-day camp). Nothing outside it stands behind it yet: the nonprofit record under the college’s name is a different organization, in West Chester."
+      },
+      {
+        "name": "Roxy Summer Camp at Roxborough Church",
+        "url": "https://www.roxboroughchurch.org/roxysummercamp",
+        "why": "Nothing outside it stands behind it yet. Read on 2026-12-25: ages 2 to 12 at 8230 Ridge Avenue, June 15 to August 7, 2026, 8:30 am to 3:30 pm, $250 a week."
       }
     ],
     "dropped": [
