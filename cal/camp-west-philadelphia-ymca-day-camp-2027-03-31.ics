@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-west-philadelphia-ymca-day-camp-2027-03-31@phillyaf
+ terschool.org
+DTSTAMP:20261225T120000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:West Philadelphia YMCA summer camp: Last day for $10
+  off each week of camp
+DESCRIPTION:https://www.philaymca.org/camps/summer-day-camp/
+ west-philadelphia-ymca-summer-camp/?utm_source=staging.phill
+ yafterschool.org&utm_medium=referral&utm_campaign=directory&
+ utm_content=calendar\n\nFrom Philly After School: https://st
+ aging.phillyafterschool.org/
+URL:https://www.philaymca.org/camps/summer-day-camp/west-phi
+ ladelphia-ymca-summer-camp/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:West Philadelphia YMCA summer camp: Last day for
+  $10 off each week of camp
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

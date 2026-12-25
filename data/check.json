@@ -9335,9 +9335,9 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 84,
-      "showingNextSummer": 47,
-      "needingABrowser": 48,
+      "camps": 88,
+      "showingNextSummer": 49,
+      "needingABrowser": 50,
       "needingAPerson": 2,
       "notReadYet": 30
     },
@@ -9689,6 +9689,17 @@
         "signup": "The camp’s pages still describe summer 2026; the 2027 weeks and prices aren’t posted yet. In 2026 the lowest weekly price was for weeks bought by March 31, and the camp says last summer sold out."
       },
       {
+        "camp": "parent-infant-center-summer-camp",
+        "name": "Parent Infant Center summer camp",
+        "season": 2026,
+        "checked": "2026-12-25",
+        "url": "https://parentinfantcenter.org/programs/summer-camp",
+        "how": "fetch",
+        "look": "“Date & Hours”, “Tuition 2026” and “Enrollment Process” are headings down the one page.",
+        "notes": "Read in a browser and with a plain fetch on 2026-12-25.",
+        "signup": "For 2026, current families and past campers had preference through February 20, 2026, and camp opened to other families after that. The page still describes summer 2026."
+      },
+      {
         "camp": "parks-and-rec-camps",
         "name": "Philadelphia Parks & Recreation day camps",
         "season": 2026,
@@ -9697,6 +9708,17 @@
         "how": "fetch",
         "look": "The service page gives ages, fee waivers and the steps for finding a rec center. Dates were only in a news post, and fees and hours are set per center.",
         "notes": "The dated post was first published in 2024 and its dates may be stale; do not copy them."
+      },
+      {
+        "camp": "philadelphia-city-rowing-camp",
+        "name": "Philadelphia City Rowing learn-to-row camp",
+        "season": 2026,
+        "checked": "2026-12-25",
+        "url": "https://philadelphiacityrowing.org/summer-camp/",
+        "how": "fetch",
+        "look": "“Program schedule” lists the three sessions and the hours; who can come and the application deadline are in the paragraphs above it.",
+        "notes": "The dates have no year: June 22 was a Monday in 2026. Read on 2026-12-25.",
+        "signup": "By application. The page says applications are open through May 1st, with no year beside it."
       },
       {
         "camp": "philly-art-center",
@@ -10205,6 +10227,17 @@
         "signup": "Registration for Camp Walnut 2027 is open on CourseStorm. Discovery divisions take sign-ups first come, first served; Development and Performance divisions need an audition the week of May 17 to 21, 2027."
       },
       {
+        "camp": "columbia-north-ymca-day-camp",
+        "name": "Columbia North YMCA summer camp",
+        "season": 2027,
+        "checked": "2026-12-25",
+        "url": "https://www.philaymca.org/camps/summer-day-camp/columbia-north-ymca-summer-camp/",
+        "how": "browser",
+        "look": "Registration dates, address, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+        "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text.",
+        "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members."
+      },
+      {
         "camp": "macguffin-camps",
         "name": "MacGuffin Theatre & Film Company",
         "season": 2027,
@@ -10223,6 +10256,17 @@
         "how": "fetch",
         "look": "Weeks are on the overview page. Hours, price and discounts are in the text of each camp’s own subpage, which links to Mindbody for booking.",
         "notes": "Three camp subpages with the year in their titles, so the addresses may change for 2027."
+      },
+      {
+        "camp": "west-philadelphia-ymca-day-camp",
+        "name": "West Philadelphia YMCA summer camp",
+        "season": 2027,
+        "checked": "2026-12-25",
+        "url": "https://www.philaymca.org/camps/summer-day-camp/west-philadelphia-ymca-summer-camp/",
+        "how": "browser",
+        "look": "Registration dates, address, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+        "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text.",
+        "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. A waitlist for the free Voyagers camp forms beginning January 20, 2027."
       },
       {
         "camp": "zazz-summer-camp",

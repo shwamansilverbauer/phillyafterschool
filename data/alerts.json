@@ -3016,6 +3016,22 @@
       "name": "Queen & Rook Game Cafe"
     },
     {
+      "id": "west-philadelphia-ymca-day-camp",
+      "name": "West Philadelphia YMCA summer camp"
+    },
+    {
+      "id": "columbia-north-ymca-day-camp",
+      "name": "Columbia North YMCA summer camp"
+    },
+    {
+      "id": "parent-infant-center-summer-camp",
+      "name": "Parent Infant Center summer camp"
+    },
+    {
+      "id": "philadelphia-city-rowing-camp",
+      "name": "Philadelphia City Rowing learn-to-row camp"
+    },
+    {
       "id": "parks-and-rec-camps",
       "name": "Philadelphia Parks & Recreation day camps"
     },
@@ -9501,6 +9517,61 @@
       "text": "Registration deadline, ages 11 and up, January to March."
     },
     {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-01-06",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Columbia North YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-03",
+      "when": "Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
+    },
+    {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-01-06-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Columbia North YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-06",
+      "when": "Today, Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
+    },
+    {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-01-06-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Columbia North YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-05",
+      "expires": "2027-01-05",
+      "when": "Tomorrow, Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
+    },
+    {
       "id": "campreg-haverford-ymca-day-camp-2027-01-06",
       "schools": [],
       "programs": [],
@@ -9664,6 +9735,61 @@
       "expires": "2027-01-05",
       "when": "Tomorrow, Wednesday, January 6 · Opens",
       "text": "Summer 2027 registration opens at 10 am."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-01-06",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at West Philadelphia YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-03",
+      "when": "Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-01-06-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at West Philadelphia YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-06",
+      "when": "Today, Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-01-06-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at West Philadelphia YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-05",
+      "expires": "2027-01-05",
+      "when": "Tomorrow, Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships."
     },
     {
       "id": "campreg-willow-grove-ymca-day-camp-2027-01-06",
@@ -10266,6 +10392,61 @@
       "text": "Priority registration opens at 10 am for members and returning campers."
     },
     {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-01-13",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Columbia North YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-10",
+      "when": "Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
+    },
+    {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-01-13-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Columbia North YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-13",
+      "when": "Today, Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
+    },
+    {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-01-13-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Columbia North YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-12",
+      "expires": "2027-01-12",
+      "when": "Tomorrow, Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
+    },
+    {
       "id": "campreg-haverford-ymca-day-camp-2027-01-13",
       "schools": [],
       "programs": [],
@@ -10429,6 +10610,61 @@
       "expires": "2027-01-12",
       "when": "Tomorrow, Wednesday, January 13 · Opens",
       "text": "Registration opens to everyone at 10 am."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-01-13",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at West Philadelphia YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-10",
+      "when": "Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-01-13-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at West Philadelphia YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-13",
+      "when": "Today, Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-01-13-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at West Philadelphia YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-12",
+      "expires": "2027-01-12",
+      "when": "Tomorrow, Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members."
     },
     {
       "id": "campreg-willow-grove-ymca-day-camp-2027-01-13",
@@ -11418,6 +11654,61 @@
       "button": "See Wissahickon Charter (Fernhill)’s week"
     },
     {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-01-20",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Columbia North YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-17",
+      "when": "Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-01-20-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Columbia North YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-20",
+      "when": "Today, Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-01-20-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Columbia North YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-19",
+      "expires": "2027-01-19",
+      "when": "Tomorrow, Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
       "id": "campreg-haverford-innovation-studio-2027-01-20",
       "schools": [],
       "programs": [],
@@ -11575,6 +11866,61 @@
       "button": "See the camp",
       "dateKind": "open",
       "say": "sign-ups open at Northeast Family YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-19",
+      "expires": "2027-01-19",
+      "when": "Tomorrow, Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-01-20",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at West Philadelphia YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-17",
+      "when": "Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-01-20-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at West Philadelphia YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-20",
+      "when": "Today, Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-01-20-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at West Philadelphia YMCA summer camp",
       "kind": "soon",
       "date": "2027-01-20",
       "sendOn": "2027-01-19",
@@ -15557,6 +15903,61 @@
       "text": "Registration deadline, ages 11 and up, March to June."
     },
     {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-03-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Columbia North YMCA summer camp",
+      "kind": "register",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-28",
+      "when": "Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
+    },
+    {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-03-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Columbia North YMCA summer camp",
+      "kind": "today",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-31",
+      "when": "Today, Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
+    },
+    {
+      "id": "campreg-columbia-north-ymca-day-camp-2027-03-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "columbia-north-ymca-day-camp"
+      ],
+      "title": "Columbia North YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/columbia-north-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Columbia North YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-30",
+      "expires": "2027-03-30",
+      "when": "Tomorrow, Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
+    },
+    {
       "id": "campreg-haverford-ymca-day-camp-2027-03-31",
       "schools": [],
       "programs": [],
@@ -15775,6 +16176,61 @@
       "expires": "2027-03-30",
       "when": "Tomorrow, Wednesday, March 31 · Price goes up",
       "text": "Last day for the second early-bird price ($475 a week; $495 for Wonder Studios)."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-03-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at West Philadelphia YMCA summer camp",
+      "kind": "register",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-28",
+      "when": "Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-03-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at West Philadelphia YMCA summer camp",
+      "kind": "today",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-31",
+      "when": "Today, Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
+    },
+    {
+      "id": "campreg-west-philadelphia-ymca-day-camp-2027-03-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "west-philadelphia-ymca-day-camp"
+      ],
+      "title": "West Philadelphia YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/west-philadelphia-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at West Philadelphia YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-30",
+      "expires": "2027-03-30",
+      "when": "Tomorrow, Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp."
     },
     {
       "id": "campreg-willow-grove-ymca-day-camp-2027-03-31",
