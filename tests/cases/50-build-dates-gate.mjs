@@ -26,10 +26,10 @@ function buildWith(on) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pas-gate-'));
   for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
   const cfg = JSON.parse(fs.readFileSync(path.join(work, 'site.config.json'), 'utf8'));
-  delete cfg.groups.datesNeedAccount; delete cfg.groups.signupDates;
+  delete cfg.groups.datesNeedAccount;
   fs.writeFileSync(path.join(work, 'site.config.json'), JSON.stringify(cfg, null, 2));
   const swFile = path.join(work, 'data/switches.json'), sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
-  fs.writeFileSync(swFile, JSON.stringify({ ...sw, signupDates: true, datesNeedAccount: on }, null, 2));   // as /edit/switches/ turns it
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, datesNeedAccount: on }, null, 2));   // as /edit/switches/ turns it
   const programs = JSON.parse(fs.readFileSync(path.join(work, 'data/programs.json'), 'utf8'));
   const schools = JSON.parse(fs.readFileSync(path.join(work, 'data/schools.json'), 'utf8'));
   const fits = x => !x.scope && !x.notPosted && x.register && !x.clubs && !x.weekend && !x.daysOff;

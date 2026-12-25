@@ -257,16 +257,14 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   cfg.groups = { ...(cfg.groups || {}), premiumBilling: 'https://billing.stripe.com/p/login/test_portal0001', stripeLinkIds: { premium: ['plink_testpremiummonth01', 'plink_testpremiumyear01'] } };
   fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + '\n');
   // The switches (data/switches.json, turned from /edit/switches/): the tests run every one on, whatever the live site
-  // has: asks for pickup and the new account's dates screen (Phase 14, Part 1), the sign-up calendar (Part 2), the
-  // Sponsored page (step P7), reading a manager's update back to them (step M1), sign-up dates needing an account,
-  // more of the listing in the manager's own fields (step M2), school closings, the watch and families' side (P8),
+  // has: asks for pickup (Phase 14, Part 1), the Sponsored page (step P7), reading a manager's update back to them
+  // (step M1), sign-up dates needing an account, school closings, the watch and families' side (P8),
   // events from listings (B1), with made-up events in place of the live file's (tests/lib/events.mjs), and the
   // managers page opening on the listing (M3), that page in a frame of its own (M5), bringing events in from a page
   // or a sheet (B2), "Get premium" in the frame (M6), following events and adding them (B3), who is in a group (C10), and the share kit (P9b).
-  // The builds with them off are tested on their own (34-build-requests.mjs, 37-build-signup-dates.mjs,
-  // 43-api-stripe.mjs, 50-build-dates-gate.mjs; read-back off in 48-api-read-back.mjs; more fields off in
-  // 59-api-more-fields.mjs and 61-web-more-fields.mjs; closings off and the watch alone in 62-api-closures.mjs and
-  // 63-build-closures.mjs; events off in 70-build-events.mjs and 71-api-events.mjs; the listing's page off in
+  // The builds with them off are tested on their own (34-build-requests.mjs, 43-api-stripe.mjs,
+  // 50-build-dates-gate.mjs; read-back off in 48-api-read-back.mjs; closings off and the watch alone in
+  // 62-api-closures.mjs and 63-build-closures.mjs; events off in 70-build-events.mjs and 71-api-events.mjs; the listing's page off in
   // 77-build-listing-page.mjs, 78-api-listing-page.mjs and 79-web-listing-page.mjs; the frame off in
   // 79-web-listing-page.mjs, 81-web-premium-page.mjs, 84-build-managers-frame.mjs and 85-web-managers-frame.mjs;
   // bringing events in off in 82-api-events-import.mjs; "Get premium" off in 85-web-managers-frame.mjs,
@@ -275,7 +273,7 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   // 98-build-share-kit.mjs).
   const swFile = path.join(copy, 'data/switches.json');
   const sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
-  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], firstFollow: true, signupDates: true, sponsored: true, readBack: true, datesNeedAccount: true, moreFields: true, closures: ['watch', 'families'], events: true, listingPage: true, listingFrame: true, eventsImport: true, premiumCta: true, eventsFollow: true, groupWho: true, shareKit: true }, null, 2) + '\n');
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup'], sponsored: true, readBack: true, datesNeedAccount: true, closures: ['watch', 'families'], events: true, listingPage: true, listingFrame: true, eventsImport: true, premiumCta: true, eventsFollow: true, groupWho: true, shareKit: true }, null, 2) + '\n');
   const made = await import('./events.mjs');
   fs.writeFileSync(path.join(copy, 'data/events.json'), made.asFile(made.FIXTURES));
   log(`building for ${TODAY} …`);

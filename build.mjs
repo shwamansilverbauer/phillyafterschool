@@ -37,18 +37,17 @@ const STAGING_URL = (() => { try { const u = String(readJson('site.config.stagin
 // ---------- switches: the features Josh turns on and off from /edit/switches/ ----------
 // data/switches.json holds them, and the page changes it by one commit to main (the site then publishes again). Each
 // key is laid over "groups" in site.config.json, so the code that reads cfg.groups reads the switch; a key that isn't
-// in the file falls back to site.config.json. SWITCHES is what the page shows: one row per switch, in plain words. A
-// new feature's switch gets a key in data/switches.json and a row here (docs/setup.md, "Switches").
-//   key: the setting under "groups"; item: for a setting that is a list ("requests"), the one entry the row turns on
+// in the file falls back to site.config.json. SWITCHES is what the page shows: one row per switch, in plain words. What
+// gets one (step W3; docs/setup.md, "Switches"): a feature there is a reason to turn off some day, and, marked "trial",
+// a change to how something looks or is arranged, which leaves with the old way once it has been on for 14 days. Each
+// has a key in data/switches.json and a row here.
+//   key: the setting under "groups"; item: for a setting that is a list ("requests"), the one entry the row turns on;
+//   trial: true lists it under "Trying out" on the page, and not under "Features"
 const SWITCHES = [
   { id: 'pickup', key: 'requests', item: 'pickup', name: 'Asks for pickup', part: 'Phase 14, Part 1',
     on: 'Families can ask a program to pick up from their school in one tap. A program’s managers see how many families asked, never who, and the family is told when the program adds the school. You see asks at unclaimed listings on Families asking.',
     off: 'No “Ask for pickup” button anywhere, no “Families asking” for managers, and nothing about asks is emailed. Asks already made are kept, and come back if you turn it on again.',
     cost: 'Nothing new: a few emails a day through Postmark at most.' },
-  { id: 'firstFollow', key: 'firstFollow', name: 'The new account’s dates screen', part: 'Phase 14, Part 1',
-    on: 'After “Finish your account”, one screen asks a new account whether it wants its school’s dates by email, with nothing ticked, and offers the Sunday email.',
-    off: 'New accounts skip that screen. Nothing else changes.',
-    cost: 'Nothing.' },
   { id: 'sponsored', key: 'sponsored', name: 'The Sponsored page', part: 'Step P7',
     on: 'The /sponsored/ page, linked from the menu bar and the footer: a labeled tile for each premium listing (paid through Stripe or made premium by hand; not a free program’s no-charge premium), in a new order on every visit. Camps from January 1 to April 30, after-school programs the rest of the year. Each premium listing’s tools get a Sponsored tile tab: its line, its tile, and how often it was seen and opened. Nothing paid shows anywhere else.',
     off: 'No page, no menu or footer link, and no tab. Premium is the same either way.',
@@ -57,14 +56,6 @@ const SWITCHES = [
     on: 'When the queue run has read a manager’s written update into the listing’s fields, the manager is emailed to check it, with “That’s right” and “Not quite” (and the same two buttons at the top of their listing tools). “That’s right” from a claim at the program’s own domain puts it on the listing at the next hourly merge with nothing from you. An update nobody confirms in a few days, from any other claim, or with anything flagged comes to you on Updates to approve, with Apply.',
     off: 'No email to the manager and no buttons in their tools. The run still reads each update into fields, and every reading waits for you on Updates to approve, with Apply.',
     cost: 'Nothing new: one email through Postmark for each update a manager sends.' },
-  { id: 'moreFields', key: 'moreFields', name: 'More of the listing in the manager’s own tools', part: 'Step M2',
-    on: 'A claimed listing’s tools on /managers/ get more fields: its weekend classes (the days, each class’s times and ages, the sessions with their days off, the price), its sign-up dates and what each one is, its sign-up link, when next term’s sign-ups open, and the days its camps run when schools are closed. A claimed summer camp gets tools of its own: its weeks and weeks off, hours, early and late care, price and sign-up dates. From a claim made with an address at the program’s own website, each change goes on the listing at the next hourly merge with nothing from you. From any other claim, or when a word or a link needs a look, or when weekend classes are added to a listing that had none, it waits for you on Updates to approve, with Apply. A listing with weekend classes and no weekday program stops seeing the weekday boxes.',
-    off: 'The tools have days, hours, price, grades and pickup schools only, as before, and a camp has “Send an update” only. What managers already changed stays on their listings.',
-    cost: 'Nothing.' },
-  { id: 'signupDates', key: 'signupDates', name: 'The sign-up calendar', part: 'Phase 14, Part 2',
-    on: 'The /sign-up-dates/ page with every date ahead (starting from a parent’s school, with “On my plans”), the kind beside each date on listings, and the date emails worded by kind (“Tomorrow: last day for the early price at …”).',
-    off: 'No page and no link to it, no label beside a date, and the emails read as they did before. The kinds stay in the data.',
-    cost: 'Nothing.' },
   // School closings (step P8; docs/closures.md): one setting that lists what is on. "watch" reads the District's site and
   // tells only the owners; "families" is the public side, and runs the watch too.
   { id: 'closuresWatch', key: 'closures', item: 'watch', name: 'The closings watch, for you only', part: 'Step P8',
@@ -86,7 +77,7 @@ const SWITCHES = [
     cost: 'Nothing new each month: the Sheets API is free at this size, a few emails to managers through Postmark, and the queue run reads up to 5 pages each time.' },
   // The managers' page opening on the listing (step M3; docs/program-managers.md, "The managers page, opening on the
   // listing"). Step M4 puts premium inside it under the same switch.
-  { id: 'listingPage', key: 'listingPage', name: 'The managers page opens on the listing', part: 'Step M3 and step M4',
+  { id: 'listingPage', key: 'listingPage', trial: true, name: 'The managers page opens on the listing', part: 'Step M3 and step M4',
     on: 'A program manager’s menu button is “Your listing” (“Your listings”, or “Claim your listing” before they have one), to /managers/ whether or not they pay, and on a phone it sits in the bar beside Menu. The page opens on the listing: its name, “What now?” with up to three things that need the manager (asks, an event to post, a sign-up date, a review) and the question about space, then the listing’s tools as parts of one page in place of tabs: Families asking, Your events, Photos and words, Days, hours and price, Who’s looking, Spread the word, and the foot. Someone with several listings sees one at a time, with their names as buttons. For a listing that isn’t premium, premium shows inside the page in place of a tab (step M4): a quiet spot in a part saying what it would add there, and “How families see you”, the listing as a family sees it, Now or With premium, with the price and “Turn on premium” under it only on With premium. One link hides all of it for that account. Nothing anyone could do before is gone, and nobody gains or loses anything.',
     off: 'The tabs on each listing’s box, the Premium tab, the strip of account tabs and the menu’s “Go premium” button, as before.',
     cost: 'Nothing.' },
@@ -97,13 +88,13 @@ const SWITCHES = [
     cost: 'Nothing. The emails go through Klaviyo in the morning’s one date email; a notice that an added event changed goes through Postmark, inside the emails already paid for.' },
   // The managers' page in a frame of its own (step M5; docs/program-managers.md, "The managers page in a frame of its
   // own"). Only with "listingPage" on.
-  { id: 'listingFrame', key: 'listingFrame', name: 'The managers page in a frame of its own', part: 'Step M5',
+  { id: 'listingFrame', key: 'listingFrame', trial: true, name: 'The managers page in a frame of its own', part: 'Step M5',
     on: 'For someone with a claimed listing, /managers/ becomes a place of its own, like the admin section: a bar across the top (“Your listing”, “See your public page”, “View the site”, Parent Portal for a manager who is also a parent, and Sign out), a menu down the side in groups, and one part of the listing open beside it, starting with “What now?”. The public menu and the footer are gone from it. Someone with several listings has their names at the top of the side menu. On a phone the side menu is behind “Menu”, “What now?” comes first with the list of parts under it, and an open part has a way back. The address stays the same, so every link in an email still opens the right part. Someone signed out, or with no claim yet, sees the public page as before. What is in each part, the premium spots, the price and every email stay as they are. On a computer a part is now counted when it is opened, as on a phone, so the tab_… steps rise there. It needs “The managers page opens on the listing” on.',
     off: 'One long page under the site’s own menu: “What now?”, then every part as a card (a row on a phone), with “How families see you” beside them.',
     cost: 'Nothing.' },
   // "Get premium" in the managers' frame, and what premium includes as an item there (step M6; docs/program-managers.md,
   // "“Get premium”, and what premium includes"). Only with "listingFrame" on.
-  { id: 'premiumCta', key: 'premiumCta', name: '“Get premium” in the managers’ frame', part: 'Step M6',
+  { id: 'premiumCta', key: 'premiumCta', trial: true, name: '“Get premium” in the managers’ frame', part: 'Step M6',
     on: 'For a listing that isn’t premium, the bar across the top of the managers’ frame gets one yellow button, “Get premium”, one tap from any part of the listing. It opens a new item, last in the side menu: “What you get with premium”, everything premium includes on one screen, each line opening the part where it lives, then the price, “Turn on premium” and “See how it looks on your listing”. A listing that has signed up and not paid yet sees “Finish signing up” on the button. A program that is free for families sees the same with no price, and without the ten events and the Sponsored tile, which its premium doesn’t come with. A premium listing has no button and no price: the item is “Your premium”, what it has and where to use each thing. A link to #premium opens the item in place of the preview. “Hide the premium extras on this page” takes the button and the item away with the rest. What premium includes, its price and how it is paid for stay as they are. It needs “The managers page in a frame of its own” on.',
     off: 'No button in the bar and no item for premium: it shows as a spot beside each thing it extends, and under “How families see you”, with the price in that one place.',
     cost: 'Nothing.' },
@@ -127,7 +118,8 @@ const SWITCH_FILE = fs.existsSync(path.join(ROOT, 'data/switches.json')) ? readJ
   const keys = [...new Set(SWITCHES.map(s => s.key))], bad = [];
   for (const [k, v] of Object.entries(SWITCH_FILE)) {
     if (k === 'about') continue;
-    if (!keys.includes(k)) { bad.push(`"${k}" isn't a switch this build knows (it knows ${keys.map(x => `"${x}"`).join(', ')})`); continue; }
+    // a switch that has been taken out of the site, or a typo: it does nothing, and an old key never stops a publish
+    if (!keys.includes(k)) { console.log(`Note: data/switches.json: "${k}" isn't a switch this build knows, so it is ignored (it knows ${keys.map(x => `"${x}"`).join(', ')}).`); continue; }
     const list = SWITCHES.some(s => s.key === k && s.item);
     if (list ? !(Array.isArray(v) && v.every(x => typeof x === 'string')) : typeof v !== 'boolean') { bad.push(`"${k}" must be ${list ? 'a list of words' : 'true or false'}`); continue; }
     if (cfg.groups && k in cfg.groups) console.log(`Note: "${k}" is set in both data/switches.json and site.config.json. The switches file wins: take it out of site.config.json.`);
@@ -577,13 +569,11 @@ if (daysOff) {
   else for (const d of daysOff.days) if (!isIso(d.date) || !d.name || (d.end !== undefined && (!isIso(d.end) || d.end < d.date))) errors.push(`data/days-off.json: each day needs a date and a name, and an end on or after it (${d.date || '?'})`);
 }
 // A sign-up date's kind (Phase 14, Part 2): "open" (sign-ups open, and what a date without one means), "early" (a
-// lower price ends), "aid" (aid or scholarship applications due) or "last" (the last day to enroll). "signupDates":
-// true under "groups" in site.config.json shows the kinds: the /sign-up-dates/ page, the label beside each date, and
-// the emails' wording. Off, the kinds are still checked here but nothing shows them.
+// lower price ends), "aid" (aid or scholarship applications due) or "last" (the last day to enroll). The kinds show on
+// the /sign-up-dates/ page, as the label beside each date, and in the emails' wording.
 const DATE_KINDS = ['open', 'early', 'aid', 'last'];
 // The share kit on every school's page (step P9b): "shareKit" on /edit/switches/. sharePage() and what is beside it have it.
 const SHARE_KIT = !!(cfg.groups && cfg.groups.shareKit === true);
-const SIGNUP_DATES = !!(cfg.groups && cfg.groups.signupDates === true);
 const datesPath = 'sign-up-dates/';   // the sign-up calendar: every date ahead on one page (datesPage)
 const kindError = (d, where) => d.kind !== undefined && !DATE_KINDS.includes(d.kind) ? `${where}: "kind" on a date is one of ${DATE_KINDS.map(k => `"${k}"`).join(', ')} (it says "${d.kind}" for ${d.date || '?'})` : '';
 for (const p of programs) for (const d of p.register?.dates || []) {
@@ -963,7 +953,7 @@ function layout({ title, description, pathName, depth, current, hero, body, scri
   // the Kids' Playground button's little bulb, drawn like the bulbs on Kids' Playground
   const navHref = to => { const p = to.split(/[#?]/)[0]; return link(p, depth) + to.slice(p.length); };   // a link may carry ?kind= or #part
   const menus = [
-    ['Programs', 'all-programs/', [['all-programs/', 'All Programs'], ['programs/', 'After School'], ...(programs.some(p => p.weekend) ? [['weekends/', 'Weekend Activities']] : []), ...(daysOff ? [[dayCampsPath, 'Day Camps']] : []), ...(summerCamps.length ? [['summer-camps/', 'Summer Camps']] : []), ...(SIGNUP_DATES ? [[datesPath, 'Sign-up Dates']] : []), ...(BULLETIN_LISTED ? [[bulletinPath, 'Events']] : [])]],
+    ['Programs', 'all-programs/', [['all-programs/', 'All Programs'], ['programs/', 'After School'], ...(programs.some(p => p.weekend) ? [['weekends/', 'Weekend Activities']] : []), ...(daysOff ? [[dayCampsPath, 'Day Camps']] : []), ...(summerCamps.length ? [['summer-camps/', 'Summer Camps']] : []), [datesPath, 'Sign-up Dates'], ...(BULLETIN_LISTED ? [[bulletinPath, 'Events']] : [])]],
     ['Schedule Builder', 'schedules/', [['schedules/', 'Build a Schedule'], ['board/', 'After School'], ...(daysOff ? [[offPath, 'Days Off']] : []), ...(summerCamps.length ? [['summer-schedule/', 'Summer']] : []), ...(GROUPS && daysOff ? [['calendar/', 'My Calendar']] : [])]],
   ];
   // Account Features: a page for each thing an account does, for someone signed out (signed in, the Parent Portal and
@@ -1048,7 +1038,7 @@ ${body}
         ${daysOff ? `<li><a href="${link(dayCampsPath, depth)}">${T(`Day Camps`)}</a></li>` : ''}
         ${summerCamps.length ? `<li><a href="${link('summer-camps/', depth)}">${T(`Summer Camps`)}</a></li>` : ''}
         ${SPONSORED && !quiet ? `<li><a href="${link(sponsoredPath, depth)}">${T(`Sponsored`)}</a></li>` : ''}
-        ${SIGNUP_DATES ? `<li><a href="${link(datesPath, depth)}">${T(`Sign-up Dates`)}</a></li>` : ''}
+        <li><a href="${link(datesPath, depth)}">${T(`Sign-up Dates`)}</a></li>
         ${BULLETIN_LISTED ? `<li><a href="${link(bulletinPath, depth)}">${T(`Events`)}</a></li>` : ''}
         <li><a href="${link('schools/', depth)}">${T(`By School`)}</a></li>
         <li><a href="${link('neighborhoods/', depth)}">${T(`By Neighborhood`)}</a></li>
@@ -1169,11 +1159,10 @@ const ymd = iso => iso.replace(/-/g, '');
 const nextDay = iso => new Date(Date.parse(iso + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10);
 const shortDate = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const upcomingDates = p => (p.register.dates || []).filter(d => d.date >= TODAY);
-// What kind of date it is (DATE_KINDS, above), and the word for it beside the date. With the sign-up calendar off,
-// every date reads as it did before kinds: no label.
+// What kind of date it is (DATE_KINDS, above), and the word for it beside the date.
 const dateKind = d => DATE_KINDS.includes(d && d.kind) ? d.kind : 'open';
 const DATE_KIND_LABEL = { open: 'Opens', early: 'Price goes up', aid: 'Aid due', last: 'Last day' };
-const kindTag = d => SIGNUP_DATES ? `<span class="dkind dk-${dateKind(d)}">${T(DATE_KIND_LABEL[dateKind(d)])}</span> ` : '';
+const kindTag = d => `<span class="dkind dk-${dateKind(d)}">${T(DATE_KIND_LABEL[dateKind(d)])}</span> `;
 const calTitle = (p, d) => `${p.name}: ${d.label}`;
 const calDetails = p => `${outUrl(p.register.url || p.website, { type: 'calendar', program: p })}\n\nFrom ${cfg.siteName}: ${cfg.siteUrl}/`;
 const gcalUrl = (p, d) => 'https://calendar.google.com/calendar/render?action=TEMPLATE'
@@ -1693,7 +1682,7 @@ const schoolWeek = (s, monday) => {
     for (const e of sd.dates || []) if (e.date === d) lines.push({ d, kind: 'date', what: earlyWhat(e), note: e.note || '', by: e.by, ...(e.kind === 'early' ? { early: e.time || '' } : {}) });
     for (const e of sd.weekly || []) if (e.day === WEEKDAY_IDS[weekday(d) - 1] && (!e.from || e.from <= d) && (!e.until || e.until >= d)) lines.push({ d, kind: 'weekly', what: earlyWhat(e), note: e.note || '', by: e.by, ...(e.kind === 'early' ? { early: e.time || '' } : {}) });
   }
-  for (const p of forSchool(s)) for (const r of p.register.dates || []) if (week.includes(r.date)) lines.push({ d: r.date, kind: 'signup', what: `${SIGNUP_DATES ? WEEK_KIND[dateKind(r)] : 'Sign-ups'}, ${p.name}: ${r.label.trim().replace(/\.$/, '')}`, href: programPath(p), rd: r });
+  for (const p of forSchool(s)) for (const r of p.register.dates || []) if (week.includes(r.date)) lines.push({ d: r.date, kind: 'signup', what: `${WEEK_KIND[dateKind(r)]}, ${p.name}: ${r.label.trim().replace(/\.$/, '')}`, href: programPath(p), rd: r });
   for (const e of weekendEvents(s, week)) lines.push({ d: e.date, kind: 'event', what: `${e.title}, ${eventHost(e.host).name}, ${evTime(e)}`, href: eventPath(e), ev: e });
   const order = { off: 0, last: 1, date: 2, weekly: 3, signup: 4, event: 5 };
   lines.sort((a, b) => a.d.localeCompare(b.d) || order[a.kind] - order[b.kind]);
@@ -1742,20 +1731,20 @@ const dayAfter = iso => isoAdd(iso, 1);
 // Each sign-up date makes up to three entries: the news (the morning after it was posted), a reminder the day
 // before ("-eve") and one on the morning itself ("-day"). A reminder is left out when the news would already
 // land on that day. Days off are not news, so they stay in the weekly round-up.
-// With the sign-up calendar on, each entry also carries its kind ("dateKind") and "say", the words for it that the
+// Each entry also carries its kind ("dateKind") and "say", the words for it that the
 // email's subject and the notification lead with: "Tomorrow: last day for the early price at Camp X". The email job and
 // the notifications add "Tomorrow:", "Today:" or the day in front. "when", the line above each date in the email, ends
 // with the kind's label. All of it is edited at /edit/emails/; when it goes out doesn't change.
 const DATES_EMAIL = 'Sign-up dates by kind (in the date emails sent through Klaviyo, and the notifications)';
 const DATE_SAY = { open: 'sign-ups open at {name}', early: 'last day for the early price at {name}', aid: 'aid applications due at {name}', last: 'last day to enroll at {name}' };
-if (SIGNUP_DATES) for (const k of DATE_KINDS) { emailCopy(DATES_EMAIL, DATE_SAY[k]); emailCopy(DATES_EMAIL, DATE_KIND_LABEL[k]); }   // listed for editing even before a date of that kind exists
+for (const k of DATE_KINDS) { emailCopy(DATES_EMAIL, DATE_SAY[k]); emailCopy(DATES_EMAIL, DATE_KIND_LABEL[k]); }   // listed for editing even before a date of that kind exists
 const signupItems = (base, key, d, label) => {
   const posted = postedOn(key, d);
   const told = posted ? dayAfter(posted) : sendOn(d.date, LEAD.register);
   const eve = isoAdd(d.date, -1);
   const text = label + '.';
-  const k = dateKind(d), kinded = SIGNUP_DATES ? { dateKind: k, say: emailCopy(DATES_EMAIL, DATE_SAY[k], { name: base.title }) } : {};
-  const when = w => SIGNUP_DATES ? `${w} · ${emailCopy(DATES_EMAIL, DATE_KIND_LABEL[k])}` : w;
+  const k = dateKind(d), kinded = { dateKind: k, say: emailCopy(DATES_EMAIL, DATE_SAY[k], { name: base.title }) };
+  const when = w => `${w} · ${emailCopy(DATES_EMAIL, DATE_KIND_LABEL[k])}`;
   return [
     { ...base, ...kinded, id: `${base.id}-${d.date}`, kind: 'register', date: d.date, sendOn: told, when: when(longDay(d.date)), text },
     ...(eve > told ? [{ ...base, ...kinded, id: `${base.id}-${d.date}-eve`, kind: 'soon', date: d.date, sendOn: eve, expires: eve, when: when('Tomorrow, ' + longDay(d.date)), text }] : []),
@@ -2859,7 +2848,7 @@ function homePage() {
       <div class="start-head">${who('parent')}<div><p class="kicker">${T(`Start here`)}</p> <h2>${T(`Parents`)}</h2></div></div>
       <div class="start-list">
         ${go(link(schedulesPath, 0), T(`Build a schedule`), T(`The school week, days off and the summer`), 'week')}
-        ${SIGNUP_DATES ? (DATES_GATE ? '<span class="when-in" style="display:contents">' : '') + go(link(datesPath, 0), T(`Sign-up dates`), T(`When camps and classes open registration, and when prices go up`), 'clock') + (DATES_GATE ? '</span>' : '') : ''}
+        ${(DATES_GATE ? '<span class="when-in" style="display:contents">' : '') + go(link(datesPath, 0), T(`Sign-up dates`), T(`When camps and classes open registration, and when prices go up`), 'clock') + (DATES_GATE ? '</span>' : '')}
         ${GROUPS ? `<span class="when-out" style="display:contents">${go(link('register/', 0), T(`Create a free account`), T(`Keep every plan, and get the whole year in one calendar`), 'person')}</span>` : ''}
         ${GROUPS && daysOff ? `<span class="when-in" style="display:contents">${go(link('to-do/', 0), T(`To-do list`), T(`The camps you’ve planned and haven’t signed up for yet`), 'tick')}</span>` : ''}
       </div>
@@ -4009,8 +3998,6 @@ const GROUPS = cfg.groups && cfg.contactEmail ? { premium: premiumMode(process.e
 // Asks (Phase 14, Part 1; docs/requests.md): "requests" under "groups" lists the kinds of ask that are on. Part 1 knows
 // one, "pickup": a parent asks a program to pick up from their school. Leave it out and nothing about asks is built,
 // and the server answers "off". "requestRules" holds the numbers that shape them (each a whole number, 1 or more).
-// "firstFollow": true adds one screen after "Finish your account" asking whether the new account wants its school's
-// dates by email. Both are off until Josh sets them.
 const REQUEST_KINDS = ['pickup'];
 const REQUESTS = (() => {
   const want = GROUPS && !PREVIEW && Array.isArray(cfg.groups.requests) ? cfg.groups.requests : [];
@@ -4024,7 +4011,6 @@ const REQUEST_RULES = (() => {
   for (const [k, v] of Object.entries(r)) if (k !== 'about' && (!(k in d) || !Number.isInteger(v) || v < 1)) { console.error(`\nsite.config.json: groups.requestRules.${k} must be one of ${Object.keys(d).join(', ')}, as a whole number of 1 or more\n`); process.exit(1); }
   return Object.fromEntries(Object.keys(d).map(k => [k, Number.isInteger(r[k]) ? r[k] : d[k]]));
 })();
-const FIRST_FOLLOW = !!GROUPS && !PREVIEW && cfg.groups.firstFollow === true;
 // School closings (step P8; docs/closures.md): the two switches (see SWITCHES), and where and when the watch reads.
 // "closures" in site.config.json holds the District's feed (source), its protocol page (page), the windows the watch
 // reads in (months, and times in Philadelphia), and how many minutes apart its two reads must be (confirmMinutes).
@@ -4374,7 +4360,7 @@ function planShow(kind, depth) {
     </div>
   </div>`;
 }
-const groupsAttrs = depth => `data-groups data-root="${link('', depth) === './' ? '' : link('', depth).replace(/index\.html$/, '')}" data-index="${PREVIEW ? 'index.html' : ''}" data-api="${PREVIEW ? '' : link('groups/api.php', depth)}"${GROUPS.klaviyoList && ALERTS?.klaviyoKey ? ` data-kl-key="${esc(ALERTS.klaviyoKey)}" data-kl-list="${esc(GROUPS.klaviyoList)}"` : ''}${ALERTS ? ` data-dates-key="${esc(ALERTS.klaviyoKey)}" data-dates-list="${esc(ALERTS.listId)}"` : ''}${GROUPS.google && !PREVIEW ? ` data-google="${esc(GROUPS.google)}"` : ''} data-pilot="${GROUPS.pilot ? 1 : 0}"${YEAR_PAGE && !PREVIEW ? ' data-year="1"' : ''}${REQUESTS.length ? ` data-requests="${REQUESTS.join(',')}"` : ''}${FIRST_FOLLOW ? ' data-first-follow="1"' : ''}${GROUP_WHO ? ' data-group-who="1"' : ''}${EVENTS_FOLLOW ? ` data-events-follow="1"${SIGNUP_DATES ? ' data-dates-page="1"' : ''}` : ''}${KIDS && depth === 1 ? ` data-kids="${link('assets/kids-corner.js', depth)}${KIDS_V}" data-kids-data="${link('assets/kids-corner.json', depth)}${kidsDataV()}"` : ''}`;
+const groupsAttrs = depth => `data-groups data-root="${link('', depth) === './' ? '' : link('', depth).replace(/index\.html$/, '')}" data-index="${PREVIEW ? 'index.html' : ''}" data-api="${PREVIEW ? '' : link('groups/api.php', depth)}"${GROUPS.klaviyoList && ALERTS?.klaviyoKey ? ` data-kl-key="${esc(ALERTS.klaviyoKey)}" data-kl-list="${esc(GROUPS.klaviyoList)}"` : ''}${ALERTS ? ` data-dates-key="${esc(ALERTS.klaviyoKey)}" data-dates-list="${esc(ALERTS.listId)}"` : ''}${GROUPS.google && !PREVIEW ? ` data-google="${esc(GROUPS.google)}"` : ''} data-pilot="${GROUPS.pilot ? 1 : 0}"${YEAR_PAGE && !PREVIEW ? ' data-year="1"' : ''}${REQUESTS.length ? ` data-requests="${REQUESTS.join(',')}"` : ''}${GROUP_WHO ? ' data-group-who="1"' : ''}${EVENTS_FOLLOW ? ' data-events-follow="1"' : ''}${KIDS && depth === 1 ? ` data-kids="${link('assets/kids-corner.js', depth)}${KIDS_V}" data-kids-data="${link('assets/kids-corner.json', depth)}${kidsDataV()}"` : ''}`;
 // ---------- directors: which listings can be claimed, and how ----------
 // Someone who runs a program claims its listing by signing in with an email address at the listing's own website
 // address. That is proof enough for a program with its own site ("match"). Where the address is shared by many
@@ -6076,7 +6062,7 @@ function groupPage() {
 // The server side: one file, copied from src/server with the few settings it needs.
 function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
-  const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, listingPage: LISTING_PAGE, groupWho: GROUP_WHO, ...READ_BACK, ...MORE_FIELDS, ...EVENTS_CONF() });
+  const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, listingPage: LISTING_PAGE, groupWho: GROUP_WHO, ...READ_BACK, districtOff: DISTRICT_OFF, ...EVENTS_CONF() });
   let src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
   checkSendIds(src, 'src/server/groups-api.php');   // every email it sends is counted under its own name (step A2)
   // A staging copy (step S1): the database starts with four made-up accounts, and a notification, a commit, Google and a
@@ -6114,12 +6100,9 @@ const READ_BACK = {
   queueRunTimes: Array.isArray(cfg.groups?.queueRunTimes) && cfg.groups.queueRunTimes.every(t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t)) ? cfg.groups.queueRunTimes : ['14:35'],
   signupHosts: (readJson('scripts/gate.config.json').signupHosts || []).filter(h => typeof h === 'string').map(h => h.toLowerCase()),
 };
-// Step M2's settings: the switch ("moreFields", on /edit/switches/), and the District's weekdays off this school year
-// (data/days-off.json, each break as its days), which a manager picks a listing's day-off camp dates from.
-const MORE_FIELDS = {
-  moreFields: cfg.groups?.moreFields === true,
-  districtOff: (daysOff?.days || []).flatMap(d => { const out = []; for (let x = d.date; x <= (d.end || d.date); x = isoAdd(x, 1)) if (weekday(x) >= 1 && weekday(x) <= 5) out.push([x, d.name]); return out; }),
-};
+// The District's weekdays off this school year (data/days-off.json, each break as its days), which a manager picks a
+// listing's day-off camp dates from (step M2).
+const DISTRICT_OFF = (daysOff?.days || []).flatMap(d => { const out = []; for (let x = d.date; x <= (d.end || d.date); x = isoAdd(x, 1)) if (weekday(x) >= 1 && weekday(x) <= 5) out.push([x, d.name]); return out; });
 // Reviews and what program managers add, without the owner in the loop (src/server/content.php, scaling plan Phase 6):
 // pasted into the API, the Needs-you page and the queue page at their /*CONTENT*/ marker, after the mailbox's code.
 const contentPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/content.php'), 'utf8');
@@ -8654,10 +8637,10 @@ function calendarPage() {
     board: link('board/', D), offPage: link(offPath, D), sumPage: link(summerPath, D),
     offDays: offDays.flatMap((d, bi) => d.dates.filter(x => x >= TODAY).map(x => ({ d: x, name: d.name, b: bi }))),
     // every listing a week or a day off can name: its name, its page, the sign-up dates it has posted, and the days off it posted a camp for
-    programs: Object.fromEntries(programs.map(p => [p.id, { n: p.name, href: link(programPath(p), D), dates: upcomingDates(p).map(d => ({ date: d.date, label: d.label, ...(SIGNUP_DATES && dateKind(d) !== 'open' ? { k: dateKind(d) } : {}) })), ...(p.daysOff ? { off: p.daysOff.dates.filter(x => x >= TODAY), url: p.daysOff.url, go: outUrl(p.daysOff.url, { type: 'camp', program: p }) } : {}) }])),
+    programs: Object.fromEntries(programs.map(p => [p.id, { n: p.name, href: link(programPath(p), D), dates: upcomingDates(p).map(d => ({ date: d.date, label: d.label, ...(dateKind(d) !== 'open' ? { k: dateKind(d) } : {}) })), ...(p.daysOff ? { off: p.daysOff.dates.filter(x => x >= TODAY), url: p.daysOff.url, go: outUrl(p.daysOff.url, { type: 'camp', program: p }) } : {}) }])),
     summer: P ? {
       year: summerYear, weeks: P.weeks.map(w => ({ d: w, label: P.label(w) })),
-      camps: Object.fromEntries(P.camps.map(({ c, on, exact }) => [c.id, { n: c.name, w: on, x: exact ? 1 : 0, y: c.season || 0, h: shortHours(c), href: campLink(c, D), dates: (c.dates || []).filter(d => d.date >= TODAY).map(d => ({ date: d.date, label: d.label, ...(SIGNUP_DATES && dateKind(d) !== 'open' ? { k: dateKind(d) } : {}) })) }])),
+      camps: Object.fromEntries(P.camps.map(({ c, on, exact }) => [c.id, { n: c.name, w: on, x: exact ? 1 : 0, y: c.season || 0, h: shortHours(c), href: campLink(c, D), dates: (c.dates || []).filter(d => d.date >= TODAY).map(d => ({ date: d.date, label: d.label, ...(dateKind(d) !== 'open' ? { k: dateKind(d) } : {}) })) }])),
     } : null,
   };
   const hero = `    <h1>${T(`My kids’ calendar`)}</h1>
@@ -9008,7 +8991,7 @@ function summerBlock(c, D, inProgram = false) {
       ${c.note ? `<p class="flag">${esc(c.note)}</p>` : ''}
       <div class="actions"><a class="btn primary needs-js" href="${link(summerPath, D)}?add=${esc(c.id)}">${T(`Add to your summer`)}</a><a class="btn" data-track="camp" href="${esc(outUrl(c.registerUrl || c.website, { type: 'camp' }))}" target="_blank" rel="noopener">${c.registerUrl ? T(`Find or book a spot`) : T(`The camp’s website`)}</a>${c.registerUrl ? `<a class="btn" data-track="website" href="${esc(outUrl(c.website, { type: 'camp' }))}" target="_blank" rel="noopener">${T(`The camp’s website`)}</a>` : ''}</div>
     </article>
-    <p class="hint">${T(`Dates, prices and openings change, and many camps fill early. Confirm with the camp before you plan around a week.`)}${SIGNUP_DATES ? ` <a href="${link(datesPath, D)}">${T(`Every camp’s sign-up dates, in one list.`)}</a>` : ''}</p>`;
+    <p class="hint">${T(`Dates, prices and openings change, and many camps fill early. Confirm with the camp before you plan around a week.`)} <a href="${link(datesPath, D)}">${T(`Every camp’s sign-up dates, in one list.`)}</a></p>`;
 }
 // A camp with no school-year listing: a page of its own, the same shape as a program's, with just a Summer section.
 function campPage(c) {
@@ -9103,7 +9086,7 @@ function summerCampsPage() {
   const body = `<section class="section">
   <p class="flag camp-guide"><b>${T(`Most of what’s here is from summer {year}, shown as a guide.`, { year: base })}</b> ${T(`Camps usually post next summer between December and March. Each listing changes to {year} when its camp posts dates and prices, and says so on its card.`, { year: next })}${ALERTS ? ' ' + T(`Waiting on one camp? Its page has a box to be emailed when it posts.`) : ''}</p>
   ${lowCost().count >= 3 ? `<p><a href="${link(freeCampsPath, D)}">${T(`Free and low-cost camps`)}</a>: ${T(`the free ones, the lowest weekly prices, and the camps that help families with the cost.`)}</p>` : ''}
-  ${SIGNUP_DATES ? `<p><a href="${link(datesPath, D)}">${T(`Sign-up dates`)}</a>: ${T(`when each camp opens registration, and when its early-bird price ends, in date order.`)}</p>` : ''}
+  <p><a href="${link(datesPath, D)}">${T(`Sign-up dates`)}</a>: ${T(`when each camp opens registration, and when its early-bird price ends, in date order.`)}</p>
 </section>
 ${filterBar({ list: shaped, depth: D, show: { grade: false, age: true }, near: true, focus: 'near', focusNoun: 'camps', searchLabel: `Looking for a particular camp?`, placeholder: 'Its name, or try art, tennis, Mount Airy…' }).replace('data-filters', 'data-filters data-noun="camp" data-nouns="camps"')}
 <p class="hint">${T(`Grades here are worked out from each camp’s ages, so check the ages on the camp’s page. Each camp has its own page with everything it posts.`)}</p>
@@ -9243,8 +9226,7 @@ function closuresAnswerPage() {
 // Every date ahead on one page: each program's register.dates and each camp's dates, a month at a time in date order.
 // A row has the date, its kind as a small label, the label itself, the listing's name and link, "Add to calendar" and
 // Follow. The filters run on site.js's one engine: the kind of program, the kind of date (dkind), age and part of the
-// city. Nothing paid changes the order: it is the calendar's. Built only with "signupDates" on; past dates drop off
-// with the nightly rebuild.
+// city. Nothing paid changes the order: it is the calendar's. Past dates drop off with the nightly rebuild.
 const DATE_KIND_FILTER = { open: 'Sign-ups open', early: 'Early price ends', aid: 'Aid due', last: 'Last day to enroll' };
 const signupDateRows = () => [
   ...programs.flatMap(p => upcomingDates(p).map(d => { const kind = leadPart(p); return { d, kind, name: fullName(p), key: 'p:' + p.id, cal: p, shaped: { ...shapeFor(kind, p), neighborhoods: campAreas({ neighborhoods: programHoods(p) }) }, href: D => link(programPath(p), D), url: `${cfg.siteUrl}/${programPath(p)}` }; })),
@@ -9484,7 +9466,7 @@ if (daysOff) { write(offPath + 'index.html', daysOffPage()); write(dayCampsPath 
 if (daysOff) for (const d of offDays) write(dayPath(d) + 'index.html', dayOffPage(d));
 if (summerCamps.length) write(campsPath + 'index.html', summerCampsPage());
 if (summerCamps.length) write(freeCampsPath + 'index.html', freeCampsPage());
-if (SIGNUP_DATES) write(datesPath + 'index.html', datesPage());
+write(datesPath + 'index.html', datesPage());
 if (EVENTS_FOLLOW && !PREVIEW) write(bulletinPath + 'feed.php', eventsFeedPhp());
 if (EVENTS) { write(bulletinPath + 'index.html', bulletinPage()); for (const e of shownEvents) write(eventPath(e) + 'index.html', eventPage(e)); }
 if (CLOSURES.families && !PREVIEW) { write(closuresPath + 'index.html', closuresPage()); write(closuresPath + 'answer/index.html', closuresAnswerPage()); }
@@ -9606,7 +9588,7 @@ if (!PREVIEW) {
     ['all-programs/', everything], ['programs/', listDate(citywide)], ...programs.map(p => [programPath(p), progDate(p)]),
     ['neighborhoods/', listDate(programs)], ...hoods.map(h => [hoodPath(h), newest(listDate(h.programs), h.schools.map(schoolDate))]),
     ...(daysOff ? [[dayCampsPath, offDate()], [offPath, offDate()], ...offDays.filter(d => campsOn(d).length).map(d => [dayPath(d), offDate(d)])] : []),
-    ...(SIGNUP_DATES && signupDateRows().length ? [[datesPath, newest(signupDateRows().map(r => r.kind === 'summer' ? (summerCamps.find(c => 'c:' + c.id === r.key) || {}).checked : progDate(programs.find(p => 'p:' + p.id === r.key))))]] : []),
+    ...(signupDateRows().length ? [[datesPath, newest(signupDateRows().map(r => r.kind === 'summer' ? (summerCamps.find(c => 'c:' + c.id === r.key) || {}).checked : progDate(programs.find(p => 'p:' + p.id === r.key))))]] : []),
     ...(BULLETIN_LISTED ? [[bulletinPath, newest(shownEvents.map(e => e.posted))]] : []), ...shownEvents.map(e => [eventPath(e), e.rev === 1 ? e.posted : '']),   // an event that changed since has no day of its own to give
     ...(summerCamps.length && lowCost().count >= 3 ? [[freeCampsPath, (lc => newest([...lc.free, ...lc.cheap, ...lc.helped].map(c => c.checked), lc.offFree.map(progDate)))(lowCost())]] : []),
     ...(summerCamps.length ? [[campsPath, campsDate], [weeksPath, campsDate], [summerPath, campsDate], ...summerCamps.filter(c => !c.program).map(c => [campPath(c), c.checked])] : []),

@@ -14,10 +14,9 @@ adds the school, or answers, the family is told once. Asks at a listing nobody h
   else): `open` (12), the most asks one household can have waiting; `tell` (3), the count at one school that sends a
   listing's managers one email; `others` (3), how many other households must have asked before an asker sees "You and 3
   other families have asked"; `spaceDays` (14), kept for Part 3. A kind the build doesn't know yet (`"spot"`, say) is left
-  off with a `Note:`. `"firstFollow": true` turns on the new account's dates screen (below), "The new account's dates
-  screen" on `/edit/switches/`. `"requestRules"` stays under `"groups"` in `site.config.json`. The tests run with both on
-  (`tests/lib/harness.mjs`); `34-build-requests.mjs` builds a copy with both off. Both have been on in the live
-  settings since December 6, 2026.
+  off with a `Note:`. `"requestRules"` stays under `"groups"` in `site.config.json`. The tests run with asks on
+  (`tests/lib/harness.mjs`); `34-build-requests.mjs` builds a copy with them off. They have been on in the live settings
+  since December 6, 2026.
 - **What it costs.** No new service. The emails to families go through Postmark, a few a day at most at today's size.
   Nothing new goes through Klaviyo.
 
@@ -120,11 +119,12 @@ asks become a column of it.
 
 ### The new account's dates screen
 
-With `"firstFollow": true`, after "Finish your account" keeps a school, one more screen (`firstFollow()` in `groups.js`):
+After "Finish your account" keeps a school, one more screen (`firstFollow()` in `groups.js`):
 "Want Nebinger's dates by email? Sign-up dates and days off, about two emails a month." with "Yes, email me" (a follow of
 `s:<school>`) and "Not now", and under them an unticked box for the Sunday email (`w:<school>`). Nothing is ticked, and
 it is asked once: the step before it only shows to an account with no name yet. An account made with Google already has
-its name, so it skips "Finish your account" and this screen with it.
+its name, so it skips "Finish your account" and this screen with it. It had a switch until step W3b, and is a part of
+signing up now.
 
 ### Counting
 

@@ -1,11 +1,11 @@
-// More of the listing in the manager's own tools (step M2): with the switch "moreFields" on, a manager sets a program's
-// weekend classes, sign-up dates, sign-up link, next term and day-off camp dates, and a camp's weeks, hours, care, price
-// and sign-up dates (listing_more). Each value is written in the data's own shape and words. From a claim at the
-// program's own domain a save opens a manager-edit- pull request the gate confirms (told_check); from any other claim,
-// with weekend classes added to a listing that had none, or a word the text rules catch, it waits for the owner as a
-// reading the manager already confirmed, with Apply. The tests turn the switch on for each request (test_more), as
-// rule 13 asks, and use the hidden test listing, claims on four real listings made in the test database only, and the
-// stand-in GitHub (a sign-up page is a file under links/ there), so no real program, repository or inbox is touched.
+// More of the listing in the manager's own tools (step M2): a manager sets a program's weekend classes, sign-up dates,
+// sign-up link, next term and day-off camp dates, and a camp's weeks, hours, care, price and sign-up dates
+// (listing_more). Each value is written in the data's own shape and words. From a claim at the program's own domain a
+// save opens a manager-edit- pull request the gate confirms (told_check); from any other claim, with weekend classes
+// added to a listing that had none, or a word the text rules catch, it waits for the owner as a reading the manager
+// already confirmed, with Apply. The tests use the hidden test listing, claims on four real listings made in the test
+// database only, and the stand-in GitHub (a sign-up page is a file under links/ there), so no real program, repository
+// or inbox is touched.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -16,7 +16,6 @@ const MADE = 'p:made-institute-sunday-sewing';            // Sunday classes and 
 const PAC = 'p:philly-art-center-qv';                     // camps on days off, and a sign-up date gone by (phillyartcenter.com)
 const PAC_CAMP = 'c:philly-art-center';                   // a summer camp with one range of weeks and no "runs" (the same domain)
 const MJ_CAMP = 'c:mister-johns-music-camp';              // a camp whose weeks are "runs" (misterjohnsmusic.com)
-const ON = 'test_more=on';
 const fakeKey = () => ['github', 'pat', 'n'.repeat(48)].join('_');   // key-shaped, made here: nothing in the repository looks like a token
 const withKey = site => fs.writeFileSync(path.join(site.dir, 'phillyafterschool-github.key'), fakeKey() + '\n');
 const noKey = site => { for (const f of ['phillyafterschool-github.key', 'phillyafterschool-github-check.json', 'phillyafterschool-claims-write.json']) fs.rmSync(path.join(site.dir, f), { force: true }); };
@@ -33,9 +32,9 @@ const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).to
 const md = (iso, year = false) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' });
 const mondayOf = iso => plus(iso, -((new Date(iso + 'T12:00:00Z').getUTCDay() + 6) % 7));
 const lastEdit = (site, key) => site.sql(`SELECT id, status, pr, sum, body FROM edits WHERE listing = '${key}' AND kind = 'fields' ORDER BY id DESC LIMIT 1`)[0];
-const more = (who, listing, part, body) => who.okay('POST', 'listing_more', { listing, part, ...body, test_more: 'on' });
-const refused = (who, listing, part, body, error) => who.fails('POST', 'listing_more', { listing, part, ...body, test_more: 'on' }, error);
-const mine = async (who, key, query = ON) => (await who.okay('GET', 'claims', query)).claims.find(c => c.listing === key);
+const more = (who, listing, part, body) => who.okay('POST', 'listing_more', { listing, part, ...body });
+const refused = (who, listing, part, body, error) => who.fails('POST', 'listing_more', { listing, part, ...body }, error);
+const mine = async (who, key) => (await who.okay('GET', 'claims')).claims.find(c => c.listing === key);
 // The pull request an edit opened: its branch, the record as the branch has it, and the evidence. The gate's sum of the
 // evidence is the one the site holds, and told_check says yes for those values only.
 async function opened(api, site, github, key, edit) {
@@ -65,32 +64,20 @@ function edPage(site, where, cookie = site.adminCookie()) {
 }
 const drop = async (who, ...keys) => { for (const k of keys) await who.okay('POST', 'claim_drop', { listing: k }).catch(() => {}); };
 
-test('more fields (step M2): switched off, the tools carry none of them, a camp has no fields and the route refuses; on, each listing says what it has now, and the switches page lists it', async ({ api, site }) => {
+test('more fields (step M2): each listing says what it has now, a program and a camp', async ({ api }) => {
   const t = Date.now().toString(36);
   const m = api().as(`moff${t}@joshsilverbauer.com`, 'Robin', 'Vale');
   const c = api().as(`moffc${t}@misterjohnsmusic.com`, 'Pat', 'Lee');
   try {
     await m.okay('POST', 'claim_add', { listing: FREE });
     await c.okay('POST', 'claim_add', { listing: MJ_CAMP });
-    // Off (turned off for these requests, whatever the tests' copy has): the listing tools as before, and a camp with
-    // "Send an update" only.
-    let f = (await mine(m, FREE, 'test_more=off')).fields;
-    ok(f && f.now, 'the listing tools’ fields are there as before'); eq(f.more, undefined, 'none of step M2’s');
-    eq((await mine(c, MJ_CAMP, 'test_more=off')).fields, null, 'a camp has no fields');
-    const r = await m.post('listing_more', { listing: FREE, part: 'next', term: 'Fall 2027', date: plus(today(), 30), test_more: 'off' });
-    eq(r.status, 403); eq(r.body.error, 'off');
-    // On: what each listing has now, the site's day, and whether it runs a weekday program.
-    f = (await mine(m, FREE)).fields;
+    // What each listing has now, the site's day, and whether it runs a weekday program.
+    const f = (await mine(m, FREE)).fields;
+    ok(f.now, 'the listing tools’ fields');
     eq(f.more.wd, 1); eq(f.more.wk, null); eq(f.more.how, 'online'); eq(f.more.off, null); eq(f.today, today());
     const cf = (await mine(c, MJ_CAMP)).fields;
     eq(cf.camp, true); ok(cf.live, 'a claim at the camp’s own domain goes on by itself');
     deepEq(cf.more.runs, camp(MJ_CAMP.slice(2)).runs); eq(cf.more.weekly, camp(MJ_CAMP.slice(2)).weekly);
-    // The switches page offers it, and the repository's switches file has it, on or off: Josh turns it from that page,
-    // so whether it is off is his to say, not a test's (a check that it stayed off stopped the publish once he turned
-    // it on, Dec 14).
-    const sw = await edPage(site, 'switches').get();
-    includes(sw.html, 'More of the listing in the manager’s own tools'); includes(sw.html, 'Step M2');
-    eq(typeof dataFile('data/switches.json').moreFields, 'boolean', 'in the switches file');
   } finally { await drop(m, FREE); await drop(c, MJ_CAMP); }
 });
 
@@ -161,10 +148,10 @@ test('more fields: sign-up dates with their kinds (the ones gone by kept), the s
     // The sign-up link: off the listing's site, not https, no page there, a sign-in page: refused. On its site: taken.
     await refused(m, FREE, 'link', { url: 'https://elsewhere.example/sign-up' }, 'url');
     await refused(m, FREE, 'link', { url: 'http://joshsilverbauer.com/sign-up' }, 'url');
-    const none = await m.post('listing_more', { listing: FREE, part: 'link', url: `https://joshsilverbauer.com/nothing-${t}`, test_more: 'on' });
+    const none = await m.post('listing_more', { listing: FREE, part: 'link', url: `https://joshsilverbauer.com/nothing-${t}` });
     eq(none.body.error, 'url'); includes(none.body.message, 'doesn’t open');
     github.repo.put(`links/joshsilverbauer.com/account/login`, '<p>Sign in</p>');
-    const login = await m.post('listing_more', { listing: FREE, part: 'link', url: 'https://joshsilverbauer.com/account/login', test_more: 'on' });
+    const login = await m.post('listing_more', { listing: FREE, part: 'link', url: 'https://joshsilverbauer.com/account/login' });
     eq(login.body.error, 'url'); includes(login.body.message, 'sign in');
     github.repo.put(`links/joshsilverbauer.com/sign-up-${t}`, '<p>Sign up for spring</p>');
     r = await more(m, FREE, 'link', { url: `https://joshsilverbauer.com/sign-up-${t}` });
@@ -335,7 +322,7 @@ test('more fields that wait for the owner: a claim not at the program’s own do
   } finally { await drop(hand, FREE); await drop(own, FREE); await drop(made, MADE); noKey(site); }
 });
 
-test('more fields: “Not quite” on a reading gives what the run read back for step M2’s fields while the switch is on, and only the manager’s own lines while it is off', async ({ api, site, github }) => {
+test('more fields: “Not quite” on a reading gives what the run read back for step M2’s fields, beside the manager’s own lines', async ({ api, site, github }) => {
   const t = Date.now().toString(36);
   withKey(site);
   seedPrograms(github, testListing());
@@ -352,11 +339,8 @@ test('more fields: “Not quite” on a reading gives what the run read back for
       await api().okay('POST', 'push_run', { queue_force: true });
       return id;
     };
-    let id = await reading();
-    let a = await m.okay('POST', 'readback_answer', { id, a: 'no', test_more: 'on' });
+    const id = await reading();
+    const a = await m.okay('POST', 'readback_answer', { id, a: 'no' });
     ok(a.fixed); eq(a.values['register.nextTerm'], 'Sign-ups for Fall 2027 open March 1, 2027.'); includes(a.said, 'in your listing’s fields');
-    id = await reading();
-    a = await m.okay('POST', 'readback_answer', { id, a: 'no', test_more: 'off' });
-    ok(a.fixed); deepEq(a.values, {}); excludes(a.said, 'listing’s fields');
   } finally { await drop(m, FREE); noKey(site); }
 });

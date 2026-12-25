@@ -11,7 +11,6 @@
   var REQUESTS = (host.getAttribute('data-requests') || '').split(',').filter(Boolean);   // the kinds of ask that are on (Phase 14)
   var EVF = host.getAttribute('data-events-follow') === '1';   // following events, and the account's two tabs for what's ahead (step B3)
   var GW = host.getAttribute('data-group-who') === '1';   // everyone in a group sees who's in it (step C10)
-  var FIRST_FOLLOW = host.getAttribute('data-first-follow') === '1';   // ask a new account whether it wants its school's dates
   var KL_KEY = host.getAttribute('data-kl-key') || '', KL_LIST = host.getAttribute('data-kl-list') || '';   // the email list accounts are added to
   var GOOGLE = host.getAttribute('data-google') || '';      // Google's public client id for "sign in with Google"; empty turns it off
   // Step M3 ("listingPage" on /edit/switches/): the managers page opens on the listing, and the account tab to it says
@@ -727,7 +726,7 @@
             listOnce(me);
             var onward = function () { if (wantNext !== 'account' && goNext(wantNext)) return; drawProfile(d); };
             // a new account that kept a school is asked once, on a screen of its own, whether it wants that school's dates
-            if (FIRST_FOLLOW && me.school && sName && window.pasMarks) { firstFollow(me.school, sName, onward); return; }
+            if (me.school && sName && window.pasMarks) { firstFollow(me.school, sName, onward); return; }
             onward();
           });
         });
@@ -1877,7 +1876,7 @@
         upN.appendChild(el('h2', null, 'Upcoming notifications'));
         upN.appendChild(el('p', 'hint', 'What we’ll send you in the next 30 days, from everything you follow: one email each morning with all of it, and a notification if you have those on. More comes as programs post new dates and events.'));
         var nBox = el('div'), nNote = el('p', 'g-status'); nNote.setAttribute('aria-live', 'polite'); nBox.appendChild(el('p', 'hint', 'One moment…')); upN.appendChild(nNote); upN.appendChild(nBox);
-        if (host.getAttribute('data-dates-page') === '1') { var dp = el('p', 'hint', 'The sign-up dates of the programs on your plans are on the '); dp.appendChild(link('sign-up calendar', page('sign-up-dates/'))); dp.appendChild(document.createTextNode(', under “On my plans”.')); upN.appendChild(dp); }
+        var dp = el('p', 'hint', 'The sign-up dates of the programs on your plans are on the '); dp.appendChild(link('sign-up calendar', page('sign-up-dates/'))); dp.appendChild(document.createTextNode(', under “On my plans”.')); upN.appendChild(dp);
         var again = function (note, text) { return call('profile').then(function (p) { if (p && p.ok) { lastP = p; paintComing(); paintCard(); paintOverview(); } note.textContent = text || ''; note.className = 'g-status good'; }); };
         paintComing = function () {
           var evs = (lastP && lastP.events) || [], ahead = (lastP && lastP.ahead) || [];
@@ -2067,10 +2066,10 @@
     var LF_GRADES = ['PK', 'K', '1', '2', '3', '4', '5', '6', '7', '8'];
     var fieldsForm = function (c) {
       var f = c.fields, now = f.now || {}, form = el('form', 'g-form claim-fields');
-      // With step M2's fields on, a listing with weekend classes and no weekday program doesn't see the weekday boxes
-      // (the days, the hours that end in "Pick up by", the pickup schools), so a Sunday class is never written as a
-      // weekday one again. Its weekend classes have their own fields below.
-      var wkOnly = !!(f.more && f.more.wd === 0 && f.more.wk);
+      // A listing with weekend classes and no weekday program doesn't see the weekday boxes (the days, the hours that end
+      // in "Pick up by", the pickup schools), so a Sunday class is never written as a weekday one again. Its weekend
+      // classes have their own fields below.
+      var wkOnly = f.more.wd === 0 && !!f.more.wk;
       if (wkOnly) form.className += ' lf-wk';
       form.appendChild(el('h4', null, wkOnly ? 'Price and grades' : 'Days, hours and price'));
       form.appendChild(el('p', 'hint', f.np && f.np.length ? 'Families see “Not posted yet” for what’s missing. Fill in what you can.' : 'Change what’s different. Leave the rest as it is.'));
@@ -2130,7 +2129,7 @@
     };
 
     // ----- step M2: more of the listing in the manager's own fields (listing_more in the API) -----
-    // While its switch is on, c.fields.more is what the listing has now, c.fields.today the site's day, and for a listing
+    // c.fields.more is what the listing has now, c.fields.today the site's day, and for a listing
     // with camps on days off c.fields.district the District's days off ahead. Each part is a form of its own with its
     // own Save, so one save is one change on the listing. A camp's tools are these alone (c.fields.camp). After "Not
     // quite" on a reading, what the run read goes back into these fields (the values kept with pas-rb-fix).
@@ -2948,9 +2947,9 @@
         // the listing's own fields: days, hours, cost, grades and pickup schools, set by the manager (listing_fields).
         // From a claim made with an address at the program's own website they publish without a person reading them.
         if (c.fields && !c.fields.camp) T.update.appendChild(fieldsForm(c));
-        // step M2's fields while that switch is on: weekend classes, sign-up dates, the sign-up link, next term and the
-        // day-off camp dates on a program; a camp's own weeks, hours, care, price and sign-up dates (moreForms)
-        if (c.fields && c.fields.more) moreForms(c).forEach(function (x) { T.update.appendChild(x); });
+        // step M2's fields: weekend classes, sign-up dates, the sign-up link, next term and the day-off camp dates on a
+        // program; a camp's own weeks, hours, care, price and sign-up dates (moreForms)
+        if (c.fields) moreForms(c).forEach(function (x) { T.update.appendChild(x); });
         // on the listing's page, what the program does when schools close comes next in "Days, hours and price"
         if (lp && T.closures.firstChild) T.update.appendChild(T.closures);
         // a change: dates, cost, hours, anything else
@@ -3121,7 +3120,7 @@
       },
       date: function (c) {
         return ['No sign-up date is on your listing.', 'Families who follow your listing are reminded about each date: the day before it, and the morning of it.', 'Add a date',
-          function (item) { goPart(item, c, 'dates', c.fields && c.fields.more ? 'form.more-dates input[type="date"]' : 'textarea[id^="cd-"]'); }];
+          function (item) { goPart(item, c, 'dates', 'form.more-dates input[type="date"]'); }];
       },
       review: function (c) {
         return ['Your listing has no reviews yet.', 'Reviews are what parents read first. Send your families the link to the review form, or a message you can copy.', 'Get the link',

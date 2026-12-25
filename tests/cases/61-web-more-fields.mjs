@@ -1,9 +1,8 @@
-// More of the listing in the manager's own tools (step M2), in a browser: with the switch on (the X-PAS-Test-More header,
-// the tests' way of turning it on for their own requests), a listing with Sunday classes and no weekday program shows
-// its weekend fields and none of the weekday boxes, and a session saved from the page goes in a pull request; a camp
-// gets tools of its own, which say they are what families planning summer see; a listing with a weekday program keeps
-// the weekday boxes and offers weekend classes folded away. With the switch off, none of it is there. Uses claims on
-// two real listings made in the test database only, and the stand-in GitHub.
+// More of the listing in the manager's own tools (step M2), in a browser: a listing with Sunday classes and no weekday
+// program shows its weekend fields and none of the weekday boxes, and a session saved from the page goes in a pull
+// request; a camp gets tools of its own, which say they are what families planning summer see; a listing with a weekday
+// program keeps the weekday boxes and offers weekend classes folded away. Uses claims on two real listings made in the
+// test database only, and the stand-in GitHub.
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, ok, eq, includes, ROOT } from '../lib/harness.mjs';
@@ -19,7 +18,7 @@ const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).to
 const MADE_WK = dataFile('data/programs.json').find(p => 'p:' + p.id === MADE).weekend;
 const WDAY = { sat: 'Saturday', sun: 'Sunday' };
 
-test('more fields in a browser: a weekend-only listing has weekend fields and no weekday boxes, and saves a session; a camp has its own tools; a weekday listing keeps its boxes and folds weekend classes away; switched off, none of it', async (ctx) => {
+test('more fields in a browser: a weekend-only listing has weekend fields and no weekday boxes, and saves a session; a camp has its own tools; a weekday listing keeps its boxes and folds weekend classes away', async (ctx) => {
   const { site, github, api } = ctx;
   const t = Date.now().toString(36);
   fs.writeFileSync(keyFile(site), ['github', 'pat', 'v'.repeat(48)].join('_') + '\n');
@@ -35,19 +34,8 @@ test('more fields in a browser: a weekend-only listing has weekend fields and no
     await manager.okay('POST', 'claim_add', { listing: MADE });
     await cMan.okay('POST', 'claim_add', { listing: PAC_CAMP });
     await fMan.okay('POST', 'claim_add', { listing: FREE });
-    // Switched off (for this browser's requests, whatever the tests' copy has): the tools as before.
-    const off = await b.context(site, { sid: account.sid, mobile: true });
-    await off.ctx.setExtraHTTPHeaders({ 'X-PAS-Test-More': 'off' });
-    const p0 = await off.open('/managers/');
-    const u0 = await update(p0, 'MADE Institute');
-    await u0.locator('form.claim-edit').waitFor({ state: 'attached' });   // (folded under its button on the listing's page)
-    eq(await u0.locator('.claim-more').count(), 0, 'no step M2 fields');
-    includes(await u0.locator('form.claim-fields h4').innerText(), 'Days, hours and price');
-    eq(off.errors.length, 0, off.errors.join(' | '));
-    await off.close();
-    // On, on a phone: Sunday classes and no weekday program.
+    // On a phone: Sunday classes and no weekday program.
     const on = await b.context(site, { sid: account.sid, mobile: true });
-    await on.ctx.setExtraHTTPHeaders({ 'X-PAS-Test-More': 'on' });
     const p1 = await on.open('/managers/');
     const u1 = await update(p1, 'MADE Institute');
     const wk = u1.locator('form.more-weekend');
@@ -82,7 +70,6 @@ test('more fields in a browser: a weekend-only listing has weekend fields and no
     await on.close();
     // A camp: its own tools, and none of a program's.
     const camp = await b.context(site, { sid: cAccount.sid });
-    await camp.ctx.setExtraHTTPHeaders({ 'X-PAS-Test-More': 'on' });
     const p2 = await camp.open('/managers/');
     const u2 = await update(p2, 'Philly Art Center');
     const cf = u2.locator('form.more-camp');
@@ -97,7 +84,6 @@ test('more fields in a browser: a weekend-only listing has weekend fields and no
     await camp.close();
     // A listing with a weekday program: its weekday boxes stay, and weekend classes are folded away until asked for.
     const wd = await b.context(site, { sid: fAccount.sid });
-    await wd.ctx.setExtraHTTPHeaders({ 'X-PAS-Test-More': 'on' });
     const p3 = await wd.open('/managers/');
     const u3 = await update(p3, 'Test Listing (Free)');
     await u3.locator('details.more-fold').waitFor();

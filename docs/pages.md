@@ -215,9 +215,8 @@ nothing paid or popular moves a row.
 - **The kind beside a date** shows wherever a date does: a program's card and page (`datesHtml()`), a camp's summer
   section (`summerBlock()`), a school's "This week" ("Price goes up, Camp X: …") and My kids' calendar ("Last day"
   in place of "Sign-ups" in its list, month view and calendar file).
-- **The switch** is "The sign-up calendar" on `/edit/switches/` (`"signupDates"` in `data/switches.json`). Off, there is no page, no link to
-  it, no label beside a date, and the emails read as they did before kinds; the kinds in the data are still
-  checked by the build and the gate.
+- **No switch.** It had one until step W3b. The page, the links to it, the kind beside a date and the emails' words for
+  each kind are always there; the kinds in the data are checked by the build and the gate.
 - **Signed out**, with "Sign-up dates need an account" on, the rows of the kinds other than "Opens" are locked: see the
   next section.
 
@@ -430,7 +429,7 @@ The groups are defined in `layout()` in `build.mjs` as a list of labels, a top l
 script opens a group on hover or keyboard focus and makes its label the link to the top page (`data-top`), so the
 "All programs" / "Build a schedule" row is hidden there (`.menu-all`); on a phone, or anything without hover, a tap
 opens the group and that row is its first. The items are After-school, Weekend Activities, Day Camps, Summer
-Camps and, with the sign-up calendar on, Sign-up Dates, and, once the bulletin is listed, Events under Programs; After-school, Days off, Summer and Our Calendar under Schedule Builder. The school,
+Camps, Sign-up Dates and, once the bulletin is listed, Events under Programs; After-school, Days off, Summer and Our Calendar under Schedule Builder. The school,
 neighborhood, type and day-of-week pages live in the footer. The header is the footer's navy (`.sitebar`, #0A3566,
 with the strip above it in royal blue, #0F4D90) with white type, the yellow for what is current or pressed, and the logo
 (`src/static/logo.png`, the PHILLY / AFTER SCHOOL bulb, served as `/logo.png`) on the left; from 1100px wide the menu sits on the right on the same line; below that a Menu button

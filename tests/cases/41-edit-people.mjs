@@ -132,7 +132,7 @@ test('each preset opens only its pages: Marketing edits wording, sees numbers an
   eq(site.sql(`SELECT COUNT(*) AS n FROM claims c JOIN users u ON u.id = c.user_id WHERE u.email = '${other}'`)[0].n, 0, 'nothing given');
   eq((await fetch(`${site.base}/edit/claims/?photo=1`, { headers: { Cookie: 'pas_s=' + site.seed(sam, 'Sam').sid }, redirect: 'manual' })).status, 403, 'no photo without Decide');
   // A switch, a Needs-you button, a queue note, Undo: each refused on the server.
-  const sw = await S.post('switches/', { t: 'f'.repeat(64), id: 'signupDates', to: 'off' });
+  const sw = await S.post('switches/', { t: 'f'.repeat(64), id: 'sponsored', to: 'off' });
   ok(/had run out|can see the switches but not turn/.test(sw.said), sw.said);
   for (const rel of ['needs/', 'queue/', 'autopilot/']) eq((await S.post(rel, { csrf: 'x', do: 'approve', pr: 1 })).to, '../home/', 'POST ' + rel);
   // The wording: notes and the editor, yes.
