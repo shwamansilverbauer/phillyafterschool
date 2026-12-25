@@ -3393,7 +3393,9 @@ dialog.getapp .pas-dialog-in{text-align:left}
 .drow-mi[hidden]{display:none}
 /* ----- the owner's switches page and admin home (/edit/switches/, /edit/home/) ----- */
 .sw-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
-.sw-top h2{margin:0}
+.sw-top :is(h2,h3){margin:0}
+.sw-group{margin-top:18px}
+.sw-group+.hint{margin:0 0 4px}
 .sw-state{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 11px;background:var(--cell-off);color:var(--muted)}
 .sw-state.on{background:var(--green-bg);color:var(--green-ink)}
 .sw-state.moving{background:var(--warn);color:var(--warn-ink)}
@@ -3407,11 +3409,11 @@ dialog.getapp .pas-dialog-in{text-align:left}
 details.sw-row{display:block;padding:0}
 details.sw-row>summary.sw-top{list-style:none;cursor:pointer;flex-wrap:nowrap;align-items:center;padding:16px 22px;border-radius:15px}
 details.sw-row>summary.sw-top::-webkit-details-marker{display:none}
-details.sw-row>summary.sw-top h2{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0}
+details.sw-row>summary.sw-top :is(h2,h3){display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0}
 details.sw-row>summary.sw-top .sw-state{flex:none}
-details.sw-row>summary.sw-top h2::before{content:"";flex:none;width:.42em;height:.42em;margin-left:.1em;border-right:3px solid var(--link);border-bottom:3px solid var(--link);transform:rotate(-45deg);transition:transform .15s}
-details.sw-row[open]>summary.sw-top h2::before{transform:rotate(45deg)}
-details.sw-row>summary.sw-top:hover h2{color:var(--link)}
+details.sw-row>summary.sw-top :is(h2,h3)::before{content:"";flex:none;width:.42em;height:.42em;margin-left:.1em;border-right:3px solid var(--link);border-bottom:3px solid var(--link);transform:rotate(-45deg);transition:transform .15s}
+details.sw-row[open]>summary.sw-top :is(h2,h3)::before{transform:rotate(45deg)}
+details.sw-row>summary.sw-top:hover :is(h2,h3){color:var(--link)}
 details.sw-row>summary.sw-top:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 details.sw-row[open]>summary.sw-top{padding-bottom:6px}
 .sw-more{display:flex;flex-direction:column;gap:8px;padding:0 22px 20px}
