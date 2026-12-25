@@ -429,7 +429,7 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '16 of 17', '16 of 17 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '13 of 14', '13 of 14 on.', false);
   // how many listings are claimed, of all of them (step A3), the hidden test ones left out of both
   if (isset($open['edit/listings/'])) { $n = $num("SELECT COUNT(DISTINCT listing) FROM claims WHERE status = 'ok' AND listing NOT IN ('p:test-listing-premium', 'p:test-listing-free')"); $put('edit/listings/', (string) $n, $n . ' of 429 claimed.', false); }
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
@@ -481,7 +481,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=b4f13b2e">
+<link rel="stylesheet" href="../../assets/site.css?v=ecde1ee5">
 <link rel="stylesheet" href="../../assets/frame.css?v=00085c66">
 <link rel="stylesheet" href="../../assets/admin.css?v=e6ac2851">
 </head>
