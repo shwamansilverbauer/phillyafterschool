@@ -1,0 +1,85 @@
+{
+  "run": "camps-2026-12-25",
+  "items": [
+    {
+      "item": "camp:philly-art-center",
+      "kind": "update",
+      "listing": "c:philly-art-center",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "aid",
+          "old": "A 15% early-bird offer ran to the end of February.",
+          "new": null,
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "Early Birds: 20% off through February 28th",
+          "read": "2026-12-25",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Summer 2027 registration opens January 6, 2027 at 10 am; more information is due December 28.",
+          "new": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30. Full camp information posts December 28 at 10 am.",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "2027 REGISTRATION OPENS JANUARY 6th | 10AM",
+          "read": "2026-12-25",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Summer 2027 registration opens January 6, 2027 at 10 am; more information is due December 28.",
+          "new": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30. Full camp information posts December 28 at 10 am.",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "Early Birds: 20% off through February 28th",
+          "read": "2026-12-25",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Summer 2027 registration opens January 6, 2027 at 10 am; more information is due December 28.",
+          "new": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30. Full camp information posts December 28 at 10 am.",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "Full Camp Information posts December 28th at 10am",
+          "read": "2026-12-25",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Summer 2027 registration opens January 6, 2027 at 10 am; more information is due December 28.",
+          "new": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30. Full camp information posts December 28 at 10 am.",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "Early Bird pricing excludes Extra Care and peak weeks June 14th + 21st and August 16th, 23rd + 30th",
+          "read": "2026-12-25",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-02-28].date",
+          "old": null,
+          "new": "2027-02-28",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "Early Birds: 20% off through February 28th",
+          "read": "2026-12-25",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-02-28].label",
+          "old": null,
+          "new": "Last day for 20% off most weeks of camp",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "Early Birds: 20% off through February 28th",
+          "read": "2026-12-25",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-02-28].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "Early Birds: 20% off through February 28th",
+          "read": "2026-12-25",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
