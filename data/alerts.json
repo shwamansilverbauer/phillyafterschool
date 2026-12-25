@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3542,23 +3542,6 @@
   },
   "alerts": [
     {
-      "id": "campnews-philly-pack-summer-camp-2026-12-21",
-      "kind": "update",
-      "date": "2026-12-21",
-      "sendOn": "2026-12-22",
-      "expires": "2026-12-24",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "philly-pack-summer-camp"
-      ],
-      "when": "Update",
-      "title": "Philly PACK",
-      "text": "Summer 2027 is posted.",
-      "url": "https://phillyafterschool.org/summer-camps/philly-pack-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp"
-    },
-    {
       "id": "campnews-flipout-camp-2026-12-22",
       "kind": "update",
       "date": "2026-12-22",
@@ -3608,156 +3591,6 @@
       "text": "Summer 2027 sign-ups are open.",
       "url": "https://phillyafterschool.org/programs/the-philadelphia-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
       "button": "See the camp"
-    },
-    {
-      "id": "off-mastery-cleveland-2026-12-24",
-      "kind": "dayoff",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-13",
-      "schools": [
-        "mastery-cleveland"
-      ],
-      "programs": [],
-      "when": "Thursday, December 24 to Friday, January 1",
-      "title": "No school at Mastery Cleveland: Winter break",
-      "text": "From Mastery Cleveland’s own calendar. 12 listed programs have posted a camp: Arden Drama School, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/mastery-cleveland/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Mastery Cleveland’s week"
-    },
-    {
-      "id": "off-mastery-clymer-2026-12-24",
-      "kind": "dayoff",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-13",
-      "schools": [
-        "mastery-clymer"
-      ],
-      "programs": [],
-      "when": "Thursday, December 24 to Friday, January 1",
-      "title": "No school at Mastery Clymer: Winter break",
-      "text": "From Mastery Clymer’s own calendar. 12 listed programs have posted a camp: Arden Drama School, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/mastery-clymer/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Mastery Clymer’s week"
-    },
-    {
-      "id": "off-mastery-harrity-2026-12-24",
-      "kind": "dayoff",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-13",
-      "schools": [
-        "mastery-harrity"
-      ],
-      "programs": [],
-      "when": "Thursday, December 24 to Friday, January 1",
-      "title": "No school at Mastery Harrity: Winter break",
-      "text": "From Mastery Harrity’s own calendar. 12 listed programs have posted a camp: Arden Drama School, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/mastery-harrity/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Mastery Harrity’s week"
-    },
-    {
-      "id": "off-mastery-mann-2026-12-24",
-      "kind": "dayoff",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-13",
-      "schools": [
-        "mastery-mann"
-      ],
-      "programs": [],
-      "when": "Thursday, December 24 to Friday, January 1",
-      "title": "No school at Mastery Mann: Winter break",
-      "text": "From Mastery Mann’s own calendar. 12 listed programs have posted a camp: Arden Drama School, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/mastery-mann/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Mastery Mann’s week"
-    },
-    {
-      "id": "off-mastery-prep-2026-12-24",
-      "kind": "dayoff",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-13",
-      "schools": [
-        "mastery-prep"
-      ],
-      "programs": [],
-      "when": "Thursday, December 24 to Friday, January 1",
-      "title": "No school at Mastery Prep: Winter break",
-      "text": "From Mastery Prep’s own calendar. 12 listed programs have posted a camp: Arden Drama School, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/mastery-prep/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Mastery Prep’s week"
-    },
-    {
-      "id": "off-mastery-smedley-2026-12-24",
-      "kind": "dayoff",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-13",
-      "schools": [
-        "mastery-smedley"
-      ],
-      "programs": [],
-      "when": "Thursday, December 24 to Friday, January 1",
-      "title": "No school at Mastery Smedley: Winter break",
-      "text": "From Mastery Smedley’s own calendar. 12 listed programs have posted a camp: Arden Drama School, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/mastery-smedley/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Mastery Smedley’s week"
-    },
-    {
-      "id": "off-mastery-thomas-2026-12-24",
-      "kind": "dayoff",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-13",
-      "schools": [
-        "mastery-thomas"
-      ],
-      "programs": [],
-      "when": "Thursday, December 24 to Friday, January 1",
-      "title": "No school at Mastery Thomas: Winter break",
-      "text": "From Mastery Thomas’s own calendar. 12 listed programs have posted a camp: Arden Drama School, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/mastery-thomas/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Mastery Thomas’s week"
-    },
-    {
-      "id": "off-mastery-wister-2026-12-24",
-      "kind": "dayoff",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-13",
-      "schools": [
-        "mastery-wister"
-      ],
-      "programs": [],
-      "when": "Thursday, December 24 to Friday, January 1",
-      "title": "No school at Mastery Wister: Winter break",
-      "text": "From Mastery Wister’s own calendar. 12 listed programs have posted a camp: Arden Drama School, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/mastery-wister/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Mastery Wister’s week"
-    },
-    {
-      "id": "off-northwood-2026-12-24",
-      "kind": "dayoff",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-13",
-      "schools": [
-        "northwood"
-      ],
-      "programs": [],
-      "when": "Thursday, December 24 to Friday, January 1",
-      "title": "No school at Northwood: Winter break",
-      "text": "From Northwood’s own calendar. 12 listed programs have posted a camp: Arden Drama School, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/northwood/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Northwood’s week"
-    },
-    {
-      "id": "off-tacony-2026-12-24",
-      "kind": "dayoff",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-13",
-      "schools": [
-        "tacony"
-      ],
-      "programs": [],
-      "when": "Thursday, December 24 to Friday, January 1",
-      "title": "No school at Tacony Academy: Winter recess",
-      "text": "From Tacony Academy’s own calendar. 12 listed programs have posted a camp: Arden Drama School, Camp TPS at The Philadelphia School, Community Council ACE Program at Locke, Elite Sports Factory, GPCA After School at Steel, Hudson Table, Movement Callowhill, NLArts, Philadelphia Youth Basketball, Philly Art Center, Queen Village, Philly KiDZ Initiative at Anne Frank and The NeighborHub.",
-      "url": "https://phillyafterschool.org/tacony/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
-      "button": "See Tacony Academy’s week"
     },
     {
       "id": "campreg-lavner-tech-camp-upenn-2026-12-31",
