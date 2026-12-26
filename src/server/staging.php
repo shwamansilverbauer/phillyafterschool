@@ -209,6 +209,9 @@ function owner_push(string $title, string $body, string $url, string $tag): int 
   try { $n = owner_push_real($title, $body, $url, $tag); } finally { $GLOBALS['PAS_STAGING_QUIET'] = false; }
   return $n;
 }
+// An answer about space (step C3): nothing runs the ten-minute job on a staging copy, so the families it answers are told
+// as soon as it is given, whatever the hour, and what they are told is in the outbox.
+function space_put(string $key, string $state, int $uid): void { space_put_real($key, $state, $uid); spots_run(12, 0); }
 // Google is never asked (signing in with Google is off on staging), and a manager's sign-up link is never opened: "''"
 // is "can't tell", which sends the save to a person, as the live site does when it can't read a page.
 function http_get(string $url): string { return ''; }
@@ -292,6 +295,15 @@ function staging_seed(PDO $db): void {
       $l = listings();
       foreach ($mine as $i => $k) $claim->execute(array($ids['manager'], $k, $i < 2 ? (string) $l[$k]['d'] : 'by hand', $t, $t));
       if ($mine) $db->prepare("INSERT OR IGNORE INTO premium (listing, since, via, events) VALUES (?, ?, 'hand', 1)")->execute(array($mine[0], $t));   // and can have up to 10 events up at once (step B1)
+      // Space (step C3): the premium listing says it has spots, the second said it has a waitlist 26 days ago, so its
+      // answer is about to run out, and the camp hasn't said. The parent waits to hear when the second has a spot, and
+      // whether the camp has any.
+      if (spots_on()) {
+        $say = $db->prepare('INSERT OR IGNORE INTO space (listing, state, user_id, updated) VALUES (?, ?, ?, ?)');
+        foreach (array(array('open', 3), array('waitlist', 26)) as $i => $x) if (isset($mine[$i])) $say->execute(array($mine[$i], $x[0], $ids['manager'], $t - $x[1] * 86400));
+        $wait = $db->prepare("INSERT OR IGNORE INTO requests (home, user_id, listing, kind, school, days, state, made, told) VALUES (?, ?, ?, ?, '', '', 'open', ?, '')");
+        foreach (array(1 => 'spot', 2 => 'space') as $i => $kind) if (isset($mine[$i]) && request_on($kind)) $wait->execute(array($ids['parent'], $ids['parent'], $mine[$i], $kind, today_ny()));
+      }
       // Its events page (step B2), read once, with two made-up events waiting for the manager's OK: one ready, one that
       // still needs who it's for.
       if ($mine && !empty($CFG['eventsImport']) && isset($l[$mine[0]]['d'])) {
@@ -315,7 +327,10 @@ function staging_seed(PDO $db): void {
     }
     $db->exec("INSERT INTO meta (k, v) VALUES ('staging_seeded', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
     $db->exec('COMMIT');
-  } catch (Exception $e) { $db->exec('ROLLBACK'); }
+  } catch (Exception $e) { $db->exec('ROLLBACK'); return; }
+  // The email the morning job would send about the answer that is running out, with its three links, so they can be
+  // tried from the outbox (step C3). They last a week: "Start over" makes new ones.
+  space_again(mgr_holders());
 }
 
 // ===== outbox =====

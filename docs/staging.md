@@ -70,7 +70,7 @@ The server code that is only in a staging copy is `src/server/staging.php`, in p
 | `mailer` | Every `/*MAILER*/` marker, in place of the Postmark and host mailers | `pas_postmark()` puts the email in the outbox and answers "sent", so no page ever falls back to the host's own mail |
 | `gh` | After `src/server/gh.php` on the edit pages | `gh()`: a read goes to GitHub, anything that would write goes to the outbox |
 | `closures` | After `src/server/closures.php` | `cl_fetch()` never reads the District's site: the watch and the dry run find nothing |
-| `api` | The end of `groups/api.php` | `db()` adds the four test accounts the first time; `offsite_gh()` as `gh()`; `push_send()` and `owner_push()` put notifications in the outbox; `http_get()` never asks Google; `lf_link_opens()` never opens a manager's sign-up link and answers "can't tell", which sends the save to a person, as the live site does when it can't read a page; `event_geocode()` never asks the Census where an event's address is, so one typed there has no map |
+| `api` | The end of `groups/api.php` | `db()` adds the four test accounts the first time; `offsite_gh()` as `gh()`; `push_send()` and `owner_push()` put notifications in the outbox; `http_get()` never asks Google; `lf_link_opens()` never opens a manager's sign-up link and answers "can't tell", which sends the save to a person, as the live site does when it can't read a page; `event_geocode()` never asks the Census where an event's address is, so one typed there has no map; `space_put()` tells the families an answer about space is for at once (step C3) |
 | `outbox` | `outbox/index.php` | The outbox page |
 
 **How the swap works.** In a staging build each function it replaces is renamed `NAME_real` and staging's own takes its
@@ -109,14 +109,19 @@ mail (`staging_seed()`, once: a `staging_seeded` mark in `meta`):
 
 | Address | Who |
 |---|---|
-| `parent@example.com` | A parent with a school saved (Nebinger) and a child's week planned at a program there, who came by a class chat's link for it (step P9a). Follows every event near the test listings, added to the calendar by themselves (step B3), with the first one on it |
-| `manager@example.com` | A manager holding three listings, the first premium: the first two programs whose claim stands by the program's own website (so their own edits go through by themselves, to the outbox), and the first summer camp, given by hand (its edits wait for an owner). The premium one can have 10 events up at once, the others one (step B1). Made the share group "Made-up Tuesday crew" (step C10): the parent is in it with Sam's week and hasn't said whether their name can show, the team member only views it and hasn't either, the owner has, and one invitation is unused |
+| `parent@example.com` | A parent with a school saved (Nebinger) and a child's week planned at a program there, who came by a class chat's link for it (step P9a). Waiting to hear when the manager's second program has a spot, and whether the camp has any (step C3). Follows every event near the test listings, added to the calendar by themselves (step B3), with the first one on it |
+| `manager@example.com` | A manager holding three listings, the first premium: the first two programs whose claim stands by the program's own website (so their own edits go through by themselves, to the outbox), and the first summer camp, given by hand (its edits wait for an owner). The premium one can have 10 events up at once, the others one (step B1). It says it has spots; the second said it has a waitlist 26 days ago, so its answer is about to run out; the camp hasn't said (step C3). Made the share group "Made-up Tuesday crew" (step C10): the parent is in it with Sam's week and hasn't said whether their name can show, the team member only views it and hasn't either, the owner has, and one invitation is unused |
 | `team@example.com` | Someone on the team with the Marketing preset |
 | `owner@example.com` | An owner: the address on staging's `admins` |
 
 **The notice to people in share groups** (step C10) is on Needs you for the owner. Pressing Send there only marks it: the
 ten-minute job sends it, and nothing runs that job on staging. "Send it to me" on The site's emails puts the same words
 in the outbox.
+
+**The messages about space** (step C3) don't wait for that job: when the manager says "Spots open", what the parent is told
+is in the outbox at once, whatever the hour. The outbox also starts with one "Is there still space?" email to the manager,
+whose three links work, once and for a week. "Start over" makes all of it again; a staging copy from before this step
+needs that once.
 
 **Signing in** is by the emailed code, read from the outbox: type the address on the site, then open `/outbox/`. Google
 sign-in is off on staging.

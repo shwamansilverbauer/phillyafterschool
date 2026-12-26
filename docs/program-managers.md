@@ -25,8 +25,8 @@ frame of its own (step M5)", below.
   says. An update waiting for the manager's yes (step M1) stays above everything.
 - **"What now?"** Up to three things that need the manager, then "Is there space right now?" as the last row, always
   there, with its three answers and "Don't show" (it says when the last answer ran out). The server makes the list,
-  `mgr_next()` in the API, in the master plan's one order: families asking about pickup; (spots and C4's line, once
-  built); an event to post, while events are on and nothing is coming up; then the lines the monthly email has had (no
+  `mgr_next()` in the API, in the master plan's one order: families asking about pickup; families waiting to hear about
+  space, until the listing says Spots open (step C3, while a switch for those asks is on); (C4's line, once built); an event to post, while events are on and nothing is coming up; then the lines the monthly email has had (no
   answer about space, no sign-up date to come, no review yet, and "Something new this term?", which always matches and
   the page leaves out). `claim_out()` sends it as `next`, with `spaceOut` (when the space answer ran out), while the
   switch is on. The monthly email's one thing (`mgr_prompt()`) is the first thing in the same list it has words for, so
@@ -395,6 +395,12 @@ It is one of three fixed words, so it goes on the listing at once, without revie
 (`space_set`; table `space`). It stops showing after 30 days (`SPACE_DAYS`) unless set again, and when nobody holds
 the claim. The public `claimed` request carries it, and pages fill their `[data-space]` slots from that: the program
 page, its card on school pages, weekend cards and camp cards. This is free and stays free.
+
+With "Tell me when a spot opens" or "Ask about space" on (step C3), families can ask to hear: the manager sees how many
+are waiting, and setting the answer tells them, once. Five days before an answer comes down, whoever holds the listing gets
+"Is there still space?", with a link for each of the three words that works without signing in (`/managers/space/`). A
+school's page can be filtered to "Has space", and the date emails end with what the program said. All of it is in "Asks
+about space" in `docs/requests.md`.
 
 **When schools close** (step P8, while families' side of school closings is on). Beside it, a claimed program says
 what it usually does when the District closes schools (Closed, Open all day, Open normal hours, Decided each time) and
@@ -791,10 +797,12 @@ All of them are sent by the morning job (`push_run`), never because of something
 
 - **The month's numbers**, the first morning of each month: how many times the listing was opened in the last 30
   days (and the 30 before, once counting has run that long), clicks to sign up and to the website, times it was put
-  on a plan, people who asked for its emails, questions sent, families who asked about pickup. Then one thing to do
+  on a plan, people who asked for its emails, questions sent, families who asked about pickup, families waiting to hear about a spot
+  (step C3). Then one thing to do
   (`mgr_prompt()`: the first thing in `mgr_next()`, the list "What now?" shows, that the email has words for), the first
   that applies: answer the families asking about pickup ("4 families asked about pickup
-  from Nebinger", while asks are on and any is open), say whether there's space (never said, or the answer ran out),
+  from Nebinger", while asks are on and any is open), say whether there's space because families are waiting to hear (step
+  C3), say whether there's space (never said, or the answer ran out),
   send in a sign-up date (none still to come), ask families for a review (none published), or propose an update. A
   claim less than `MGR_FRESH_DAYS` old is skipped.
 - **A review was published.** The build hands the server each program's count of published reviews (`r` in the
@@ -809,6 +817,8 @@ All of them are sent by the morning job (`push_run`), never because of something
   morning (`mgr_asked` in `meta` remembers), with the question in a yellow box and "Reply to this email, or open your
   listing's tools and propose a change". Nothing on the listing changes until the answer is in and checked; the
   managers page is where a change is proposed.
+- **Is there still space?** (step C3, while either ask about space is on). Five days before an answer about space comes down,
+  once for that answer, with three one-tap links: "Asks about space" in `docs/requests.md`.
 - **Families asking about pickup** (Phase 14, while asks are on). One email the first time a school reaches the `tell`
   count of open asks for the listing (3 unless `"requestRules"` says otherwise): "3 families asked about pickup from
   Nebinger", with the three answers and a link to the managers page. Once for each listing and school (`mgr_req` in
@@ -860,7 +870,7 @@ which other pages can share, and from the build (`teamListings()` in `build.mjs`
   and their own words aren't on the list, and nothing the site or a run did is.
 - **What it has:** the space answer while it is up, approved photos, logo, own words, an offer until its last day, social
   links, posts and pin, and how many things wait for a look.
-- **Families asking:** how many households wait on it about pickup. Never who.
+- **Families asking:** how many households wait on it about pickup, and about space (step C3; a camp's too). Never who.
 
 **The filters** (name, claimed, premium, kind, neighborhood, the school whose page it is on) work together and stay in
 the address, so a filtered table can be bookmarked. "Kind" is the part of the year: after school, weekend classes, day

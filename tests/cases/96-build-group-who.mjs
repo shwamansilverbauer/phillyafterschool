@@ -35,7 +35,7 @@ test('who’s in a group: built with the switch on and off, the marks, the join 
     const cfgFile = path.join(work, 'site.config.json'), cfg = JSON.parse(fs.readFileSync(cfgFile, 'utf8')); cfg.privacyUpdated = '2026-01-02'; fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2));
     const swFile = path.join(work, 'data/switches.json'), sw = JSON.parse(fs.readFileSync(swFile, 'utf8')), seen = {};
     for (const on of [true, false]) {
-      fs.writeFileSync(swFile, JSON.stringify({ ...sw, eventsFollow: false, groupWho: on }));
+      fs.writeFileSync(swFile, JSON.stringify({ ...sw, eventsFollow: false, requests: ['pickup'], groupWho: on }));
       const r = spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
       eq(r.status, 0, r.stderr); const read = rel => fs.readFileSync(path.join(work, 'dist', rel), 'utf8');
       const has = on ? includes : excludes;

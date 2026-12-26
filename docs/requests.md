@@ -1,5 +1,8 @@
 # Asks: a family asks a program for something
 
+Three kinds, each with a switch of its own on `/edit/switches/`: pickup from the family's school ("Asks for pickup", right
+below), and two about space (step C3, "Asks about space", at the end): to hear when a spot opens, and whether there's any.
+
 ## Asks for pickup
 
 Phase 14, Part 1 of the plan in the project's `claude/sticky-plan.md`. A parent asks a program to pick up from their
@@ -13,9 +16,10 @@ adds the school, or answers, the family is told once. Asks at a listing nobody h
   answers `off`. `"requestRules"` holds the numbers, each a whole number of 1 or more (the build stops on anything
   else): `open` (12), the most asks one household can have waiting; `tell` (3), the count at one school that sends a
   listing's managers one email; `others` (3), how many other households must have asked before an asker sees "You and 3
-  other families have asked"; `spaceDays` (14), kept for Part 3. A kind the build doesn't know yet (`"spot"`, say) is left
+  other families have asked"; `spaceDays` (14), how old a program's answer about space can be and still
+  end a date email's entry ("What a program says about space", below). A kind the build doesn't know yet (`"tax"`, say) is left
   off with a `Note:`. `"requestRules"` stays under `"groups"` in `site.config.json`. The tests run with asks on
-  (`tests/lib/harness.mjs`); `34-build-requests.mjs` builds a copy with them off. They have been on in the live settings
+  (`tests/lib/harness.mjs`); `34-build-requests.mjs` builds a copy with them off. Asks for pickup have been on in the live settings
   since December 6, 2026.
 - **What it costs.** No new service. The emails to families go through Postmark, a few a day at most at today's size.
   Nothing new goes through Klaviyo.
@@ -52,13 +56,14 @@ adds the school, or answers, the family is told once. Asks at a listing nobody h
 Table `requests` in the accounts database: `id, home, user_id, listing, kind, school, days, state, made, told`. One row
 for each household (`home`, from `home_id()`, so two co-parents share one ask), listing, kind and school.
 
-- `kind` is `pickup` (Part 1); Part 3 adds `spot` and `space`, Part 5 `tax`. `listing` is `p:<id>`: a pickup ask needs a
+- `kind` is `pickup` (Part 1), `spot` or `space` (step C3, "Asks about space" below, for a program or a camp, with no
+  school and no days); Part 5 adds `tax`. For pickup, `listing` is `p:<id>`: a pickup ask needs a
   program, a school from the site's own list, and a school the listing isn't `pickup` or `onsite` for (the build hands
   the server each listing's school links as `f.schools`, through `claimListings()`). `days` is `''`: the page no longer
   sends weekdays. The server still keeps weekdays from the list if a request sends them (`mon,wed`), and the few asks
   made with days on December 6, 2026 still show them to the family.
 - `state` is `open`, `answered` (the listing now shows the school, or the program said "not this year", and the household
-  was told) or `stopped` (the family took it back). `made` and `told` are New York days.
+  was told; about space, the listing said, and the household was told) or `stopped` (the family took it back). `made` and `told` are New York days.
 - A second ask for the same thing while one is open is refused (`already`). A stopped or answered one is asked again by
   updating its row. A household can have at most `open` asks waiting (`limit`), and an account can make 20 asks a day (`slow`).
 - Choices only: nothing typed and nothing about a child. Deleting the home account deletes its asks; the account that
@@ -148,3 +153,110 @@ signing up now.
 | `GET claims` | a manager | each claim carries `requests`, the counts by school |
 
 The privacy page says what an ask keeps: the account, the program, the school and the days, and nothing about a child.
+
+## Asks about space
+
+Step C3 of the master plan (tab 4 of `claude/sticky-plan.md`). A listing's managers can say "Spots open", "Waitlist" or
+"Full" ("Is there space" in `docs/program-managers.md`). A family can ask to hear about it, a program's or a camp's:
+
+- **"Tell me when a spot opens"** (`spot`) on one that says Waitlist or Full. The family is told once, when its manager
+  says Spots open.
+- **"Ask about space"** (`space`) on one that hasn't said, or whose answer ran out, claimed or not. The family is told
+  once, whichever of the three its manager says.
+
+Two switches, "Tell me when a spot opens" (`"requests"` holding `spot`) and "Ask about space" (`space`). Both off, the
+public pages are as they were and every route answers as if it weren't there. What the two share is there with either
+on (`SPOTS` in `build.mjs`, `spots_on()` in the API): the managers' count, the email before an answer runs out, "Has
+space", and the program's word in the date emails. Free for every program. The site never guesses at space: everything
+here goes by the one answer a manager gave, and there is one answer for a listing, not one for each class.
+
+### The button
+
+`spotSlot()` in `build.mjs`: under the pickup ask at the foot of a program page's spotlight and of a camp page's
+(`#ask-spot`), and in a tied camp's facts on its program's page. A school page's card has "Tell me when a spot opens"
+alone, so a page where few programs have said isn't a page of the same button. Each slot is empty and hidden until the
+public `claimed` answer says what the listing says now (`pasSpots()` in `src/site.js`), and stays hidden at one that
+says it has spots. One tap asks; then "Asked on Dec 25 to hear when a spot opens.", how many others have asked once
+`others` is reached, and "Stop". At a listing nobody has claimed the button says an answer can take a while. Signed out,
+the sign-in opens in place, with `next` `r:spot:<listing>` or `r:space:<listing>`; if the listing has said since, the
+sign-in still finishes and the page says what it says.
+
+### What is kept, and the limits
+
+A row of `requests` with `school` and `days` empty. The `open` limit (12) and the 20 a day are shared with asks for pickup.
+Not refused for a listing the family's own account holds. `told` stays when an ask is made again: it is what keeps a
+household to one message a day about a listing. An ask about space isn't counted in the listing's `request` number,
+which is pickup's.
+
+### Telling the family
+
+`spots_run()`, every ten minutes with the queue (`push_run`), between 7 am and 10 pm:
+
+- It looks at what each listing says now, never at the change: an answer ten minutes old or more (`SPOT_TELL_WAIT`, so a
+  wrong tap can be put right first) settles the asks it answers. `spot` is settled by Spots open, `space` by any of the
+  three. Settled, the ask is `answered` and isn't told again while open stays open.
+- **One message for each household.** An email from the site's own mailer to the adult who asked, or one notification
+  to an account that chose notifications in place of emails (the email after all if no device takes it). Never both.
+- **Once a day at most** for one listing and one household, whichever way it asked: a listing that fills and opens twice
+  in a day tells again the next morning, if the answer still stands then.
+- It gives the program's own word, the day it was said, and "check with it before you count on one". The two emails, "A
+  spot opened" and "An answer about space", are on `/edit/emails/`. If a message can't be sent, the ask goes back to
+  open and the next run tries again. At most 60 households a run.
+
+### For the manager
+
+- `claim_out()` adds `spots` to a standing claim, a camp's too: `spot`, `space` and `n`, how many households (one that asked
+  both ways counts once in `n`). Never who.
+- "Families asking" on the managers page starts with "About space: 3 families." and a button to the space question. The
+  count in the side menu, and the part's line on a phone, add it to the asks for pickup.
+- "What now?" has it second (`mgr_next()`, `spots`, after `asks`) until the listing says Spots open, and so do the monthly
+  email's one thing and its numbers ("3 families waiting to hear about a spot"). After a manager answers, the page says
+  how many families are about to be told.
+- **"Is there still space?"** Five days before an answer comes down (`SPACE_AGAIN`), the morning job emails everyone who
+  holds the listing, once for that answer: what they said and when, the day it comes down, how many families are waiting,
+  and three links, Spots open, Waitlist and Full (`space_again()`). Several listings running out go in one email. It
+  follows the "emails about your listing" choice.
+- **The links** go to `/managers/space/`, a quiet page out of search engines, which asks once more with the tapped answer
+  first: mail scanners open links, so opening one changes nothing. No sign-in. Each is signed for one listing, the answer
+  it is about and the account it was sent to (`space_token()`), so it can't change another listing, stops working once an
+  answer is given (by a link or on the page) or the claim goes, and lasts seven days (`SPACE_LINK_DAYS`).
+
+### "Has space"
+
+On a school's page, a "Space" row joins the filters once a program on it says Spots open, with "Has space (3)". It goes
+by the program's answer in the last 30 days and nothing else, and `?space=open` in the address picks it. Nothing changes
+the order of the list.
+
+### What a program says about space, in the emails that already go
+
+While either switch is on, an entry in the date emails that names a listing ends with what it said, if that is `spaceDays` (14)
+old or less: "Spots open, said Dec 3." An entry about several listings (a day off's camps, a Sunday email's day with more
+than one thing in it) names each: "Philly Art Center: Spots open, said Dec 3." A listing that hasn't said, or said it
+longer ago, adds nothing. Not on an event's entry. The build puts the listings on each entry (`space` in
+`data/alerts.json`) and the words in the feed (`space.words`, from "What a program says about space" on
+`/edit/emails/`); the answer is read as the email goes, by `withSpace()` in `scripts/send-alerts.mjs` for Klaviyo's emails
+and `push_space()` in the API for the notifications and "Tomorrow morning" on Emails out. The two follow one rule. Klaviyo's
+template doesn't change.
+
+### For the team
+
+- `/edit/requests/`: asks about space at a program or a camp, under the listing's asks for pickup, with the line to copy for
+  an unclaimed one ("3 families have asked whether you have space").
+- `/edit/listings/`: the "asking" count, the CSV and a listing's own page include them, camps too. The admin home's and
+  the morning summary's counts of asks at unclaimed listings take in every kind that is on.
+- `/edit/stats/`: a tile (families waiting to hear about space, by kind, at how many listings) and the tally rows
+  `spot_ask`, `space_ask`, `spot_told`, `spot_got` ("Got a spot"), `spot_stop`, `space_again` (reminder emails) and
+  `space_link` (answers given from one).
+- Analytics: `pas_request` with `request_kind` `spot` or `space`, and `pas_filter` with `filter_type` `space`. The managers
+  page's `pas_claim` gains `now_spots` and `ask_space`.
+
+### The routes
+
+| Route | Who | What |
+|---|---|---|
+| `POST request_add` | signed in | `kind` `spot` or `space`, and `listing`. `said` when the listing has already answered it |
+| `POST request_stop` | signed in | the same, and `got: true` from "Got a spot" on the profile |
+| `GET space_answer` | anyone with a link | `t`, `l`: the listing, what it says now, how many wait, the three answers. Changes nothing |
+| `POST space_answer` | anyone with a link | `t`, `listing`, `answer`: sets it, as `space_set` does |
+
+The tests: `101-build-spots.mjs` (each switch by itself, and both off), `102-api-spots.mjs` and `103-web-spots.mjs`.

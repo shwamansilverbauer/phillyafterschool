@@ -10,7 +10,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { test, ok, eq, deepEq, includes, excludes, ROOT, TODAY } from '../lib/harness.mjs';
 
-const FEATURES = ['pickup', 'sponsored', 'readBack', 'closuresWatch', 'closures', 'events', 'eventsImport', 'eventsFollow', 'groupWho', 'shareKit', 'datesNeedAccount'];
+const FEATURES = ['pickup', 'spot', 'space', 'sponsored', 'readBack', 'closuresWatch', 'closures', 'events', 'eventsImport', 'eventsFollow', 'groupWho', 'shareKit', 'datesNeedAccount'];
 const TRYING = ['listingPage', 'listingFrame', 'premiumCta'];
 const GONE = ['signupDates', 'firstFollow', 'moreFields'];
 const fakeKey = () => ['github', 'pat', 'n'.repeat(48)].join('_');   // key-shaped, made here
@@ -19,7 +19,7 @@ const ids = html => [...html.matchAll(/data-switch="([^"]+)"/g)].map(m => m[1]);
 // The page's two groups: what is under each heading, up to the next one.
 const groups = html => { const a = html.indexOf('id="features"'), b = html.indexOf('id="trying"'); ok(a > -1 && b > a, 'both headings, Features first'); return { features: html.slice(a, b), trying: html.slice(b) }; };
 
-test('switches (step W3b): the page lists the eleven features and the three new looks being tried out, each under its heading, and none of the three that went', async ({ site }) => {
+test('switches (step W3b): the page lists the thirteen features and the three new looks being tried out, each under its heading, and none of the three that went', async ({ site }) => {
   const p = await get(site, 'switches/');
   eq(p.status, 200);
   const g = groups(p.html);

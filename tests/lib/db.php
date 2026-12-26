@@ -6,7 +6,7 @@
 //   php tests/lib/db.php <groups.sqlite> age <sid> <idle days> <age days> -> a sign-in last used, and begun, that long ago
 //   php tests/lib/db.php <groups.sqlite> photo                         -> {"id":..}: a listing photo's record (its file is the test's to write)
 //   php tests/lib/db.php <groups.sqlite> unmeta <key>                  -> forgets one of the server's own values in meta
-//   php tests/lib/db.php <groups.sqlite> unthrottle-ip                 -> forgets the sign-in emails counted against the tests' one address (127.0.0.1)
+//   php tests/lib/db.php <groups.sqlite> unthrottle-ip                 -> forgets what is counted against the tests' one address (127.0.0.1): sign-in emails, and the hourly job's look for new accounts to tell the owner about
 //   php tests/lib/db.php <groups.sqlite> editor <email> <name>         -> a row of the editors table as it was before step A1 (no preset, no permissions)
 //   php tests/lib/db.php <groups.sqlite> editors-drop <prefix>         -> takes the team rows whose address starts with that off again
 //   php tests/lib/db.php <groups.sqlite> event-live <entry as JSON>    -> an event on the tests' pages, as if its listing's manager had posted it (step B1)
@@ -14,6 +14,7 @@
 //   php tests/lib/db.php <groups.sqlite> sponsored-clear               -> every sponsored tile off, all the season's places free (step P7)
 //   php tests/lib/db.php <groups.sqlite> readback-age <edit id> <days>  -> a reading emailed that many days ago, and its update's queue item settled that long ago (step M1)
 //   php tests/lib/db.php <groups.sqlite> space-age <listing> <days>    -> a manager's answer about space given that many days ago (step M3)
+//   php tests/lib/db.php <groups.sqlite> ask-told <listing> <days>     -> the families told about space at a listing, told that many days ago (step C3)
 //   php tests/lib/db.php <groups.sqlite> event-ask <id> <gone|''> <days> -> a question about an event from its page or sheet, asked that many days ago, or none ('') (step B2)
 //   php tests/lib/db.php <groups.sqlite> user-age <email> <days>      -> an account made, its last plan kept and everything it follows followed, that many days ago (step P9a)
 //   php tests/lib/db.php <groups.sqlite> source-due <listing>           -> a listing's events page and sheet as if never read, so the hourly job reads the sheet again (step B2)
@@ -51,7 +52,7 @@ if ($mode === 'age') {   // as the server would have left it at that last visit:
   exit;
 }
 if ($mode === 'unthrottle-ip') {   // every test signs in from 127.0.0.1: a late test that uses the real email flow starts below the address's limit
-  $st = $db->prepare("DELETE FROM throttle WHERE k LIKE 'ip:%'"); $st->execute();
+  $st = $db->prepare("DELETE FROM throttle WHERE k LIKE 'ip:%' OR k LIKE 'catchup:%'"); $st->execute();
   echo json_encode(array('changed' => $st->rowCount()));
   exit;
 }
@@ -100,6 +101,11 @@ if ($mode === 'source-due') {   // a listing's sources as if never read (step B2
 }
 if ($mode === 'space-age') {   // as if a manager had said whether there's space that long ago, so it can run out in a test (step M3)
   $st = $db->prepare('UPDATE space SET updated = ? WHERE listing = ?'); $st->execute(array(time() - (int) round(86400 * (float) ($argv[4] ?? 0)), $argv[3] ?? ''));
+  echo json_encode(array('changed' => $st->rowCount()));
+  exit;
+}
+if ($mode === 'ask-told') {   // as if a listing's families had been told about space that long ago, so a test can reach the next day (step C3)
+  $st = $db->prepare("UPDATE requests SET told = ? WHERE listing = ? AND told != ''"); $st->execute(array((new DateTime('-' . (int) ($argv[4] ?? 1) . ' days', new DateTimeZone('America/New_York')))->format('Y-m-d'), $argv[3] ?? ''));
   echo json_encode(array('changed' => $st->rowCount()));
   exit;
 }

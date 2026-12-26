@@ -43,7 +43,7 @@ test('asks on: the slot sits under a program’s schools and on a school page’
   includes(all, 'data-ask-host'); excludes(all, 'button class="day"');
   // The account pages know asks are on.
   const acct = ctx.site.read('account/index.html');
-  includes(acct, 'data-requests="pickup"');
+  includes(acct, 'data-requests="pickup,spot,space"');   // about space: 101-build-spots.mjs
   includes(ctx.site.read('privacy/index.html'), 'If you ask a program to pick up from your school');
 });
 
@@ -68,11 +68,11 @@ test('asks off: no slot, no switch on the account pages, and the owner’s page 
     // The server is told no kinds are on, so every route answers "off".
     includes(read('groups/api.php'), '"requests":[]');
     // A kind the build doesn't know yet is left off, with a note.
-    switches({ requests: ['pickup', 'spot'] }); cfg.groups.requestRules = { tell: 4 };
+    switches({ requests: ['pickup', 'tax'] }); cfg.groups.requestRules = { tell: 4 };
     fs.writeFileSync(path.join(work, 'site.config.json'), JSON.stringify(cfg, null, 2));
     const r2 = spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
     eq(r2.status, 0, (r2.stdout || '') + (r2.stderr || ''));
-    includes(r2.stdout, '"spot" isn\'t a kind of ask this build knows');
+    includes(r2.stdout, '"tax" isn\'t a kind of ask this build knows');
     includes(read('groups/api.php'), '"requests":["pickup"],"requestRules":{"open":12,"tell":4,"others":3,"spaceDays":14}');
     // A rule that isn't a whole number stops the build.
     cfg.groups.requestRules = { tell: 'three' };

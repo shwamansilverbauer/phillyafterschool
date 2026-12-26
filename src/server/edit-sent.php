@@ -6,7 +6,7 @@
 // the site), outreach (the mailbox script's sender, while it is on), and phone notifications. Numbers only: never who,
 // and never an email's words (the site keeps no copy of any email it sent). Opens with Emails, like The site's emails.
 // Generated into edit/sent/index.php by build.mjs, which fills in the marked lines (the config with every email's id
-// and name, the sign-in check, and the API's own push_due(), push_note(), push_ahead() and push_feed() for "Tomorrow
+// and name, the sign-in check, and the API's own push_due(), push_note(), push_ahead(), push_space() and push_feed() for "Tomorrow
 // morning") and lays out the page from the parts after /*HERO*/ and /*BODY*/; edit this file, not the copy in dist/.
 /*CONFIG*/
 /*AUTH*/
@@ -93,6 +93,12 @@ foreach ($PICK as $g) foreach ($g[1] as $p) if ($p[0] === $picked) $pickName = $
 $due = null; $sunday = array(); $feedOk = true;
 if ($pickName !== '') {
   $feed = push_feed();
+  // what programs say about space (step C3), as the emails will end with it
+  if ($feed && isset($feed['space'])) {
+    $space = array();
+    try { foreach ($db->query("SELECT s.listing, s.state, s.updated FROM space s WHERE s.updated > " . (time() - SPACE_DAYS * 86400) . " AND EXISTS (SELECT 1 FROM claims c WHERE c.listing = s.listing AND c.status = 'ok')") as $x) $space[$x['listing']] = array('s' => $x['state'], 't' => (int) $x['updated']); } catch (Throwable $e) { $space = array(); }
+    $feed = push_space($feed, $tomorrow, $space);
+  }
   if (!$feed) $feedOk = false;
   else {
     $a = push_ahead(array($picked), array(), $feed, $tomorrow, 1);

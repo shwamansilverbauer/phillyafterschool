@@ -306,6 +306,8 @@ from the admin's side menu and the admin home.
 - **Features.** All built off. The numbers and links beside them are in `site.config.json` under `"groups"`, unless it
   says otherwise.
   - "Asks for pickup" (`"requests"` holding `pickup`): `docs/requests.md`.
+  - "“Tell me when a spot opens”" (`"requests"` holding `spot`) and "“Ask about space”" (holding `space`): "Asks about space"
+    in `docs/requests.md`. What the two share is there with either on.
   - "The Sponsored page" (`"sponsored"`): the section of that name in `docs/program-managers.md`.
   - "Reading a manager's update back to them" (`"readBack"`): "A written update, read back to the manager" in
     `docs/program-managers.md`. `"readBackDays"` is how many days a reading waits for the manager's yes before it goes to
@@ -334,7 +336,7 @@ from the admin's side menu and the admin home.
   that touches `data/switches.json` is held (it isn't on the gate's allowlist).
 - **A new switch:** its setting in `data/switches.json` (off), and a row in `SWITCHES` at the top of `build.mjs` with its
   words, and `trial: true` when it is a trial. The page and the admin home list it from there. A setting that is a list
-  (`"requests"` takes `spot`, `space` and `tax` in later parts) gets one row per entry, each with `item`.
+  (`"requests"` holds `pickup`, `spot` and `space`, and takes `tax` in a later part) gets one row per entry, each with `item`.
 - **Taking one out:** its key in `data/switches.json`, its row, the code that reads it with every branch for off, its key
   in `tests/lib/harness.mjs`, and the tests of the off side. The tests of the on side stay: they show that nothing changed.
   Compare the built site with `main`'s too.

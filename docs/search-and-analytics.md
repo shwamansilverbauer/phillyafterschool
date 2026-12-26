@@ -199,7 +199,7 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   sign-up calendar's kind of date: `open`, `early`, `aid` or `last`), `plan` (its "On my plans": `any`, `after`,
   `weekend`, `off` or `summer`, never which listings), `event_kind` and `when` (the bulletin's: the kind of event, and
   `weekend`), `program_type`, `grade`, `age`, `relation`,
-  `neighborhood`, `cost`, `day` or `school`. A Follow tapped on the sign-up calendar is `pas_alert_signup` with
+  `neighborhood`, `cost`, `day`, `space` (a school page's "Has space": `open`) or `school`. A Follow tapped on the sign-up calendar is `pas_alert_signup` with
   `place: dates`. `pas_filter_open` (school, from). `pas_search`
   (search_term, results, school) fires when someone pauses typing in a school page's search box; searches with zero
   results show what parents want that isn't listed. `pas_near` (from: school, me, zip, hood or off) and `pas_map_open`.
@@ -238,8 +238,8 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   `d` or `dates`), `pas_account_ask` (place), `pas_favorite`
   (action, listing, place), `pas_alert_signup` (school, program_id, camp_id, place): the address is never sent to
   analytics. `pas_ask` (program_id, listing_kind): a question sent through a listing, never the question or who asked.
-  `pas_request` (request_kind, step, program_type; Phase 14): a family asking a program for pickup from its school.
-  request_kind is `pickup`; step is `asked`, `stopped` or `signin` (the sign-in form opened from the button);
+  `pas_request` (request_kind, step, program_type; Phase 14): a family asking a program for something.
+  request_kind is `pickup`, `spot` ("Tell me when a spot opens") or `space` ("Ask about space"; both step C3); step is `asked`, `stopped` or `signin` (the sign-in form opened from the button);
   program_type is the program's first type. Never the school, the listing or who. Two new GA4 dimensions,
   `request_kind` and `program_type`, are rows on the Dimensions tab.
 - **Events** (step B3, with `eventsFollow` on). `pas_event_follow` (follow_kind: `program` or `near`; program_type: the
