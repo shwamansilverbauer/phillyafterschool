@@ -15,6 +15,7 @@
 /*MAILER*/
 /*CONFIG*/
 /*AUTH*/
+/*ACTIONS*/
 /*GH*/
 /*QUEUE*/
 /*MAIL*/
@@ -79,9 +80,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } elseif ($ok && strpos($do, 'drop:') === 0) {
     $id = substr($do, 5);
     if (preg_match(QUEUE_ID, $id)) {
+      $was = isset($state['items'][$id]['dropped']);
       $state['items'][$id] = array('dropped' => true, 'when' => date('c')); queue_save();
       $db = edit_db();
       if ($db !== null) { try { queue_schema($db); $db->prepare("UPDATE queue_items SET state = 'dropped', decided = ? WHERE id = ? AND state IN ('open', 'held')")->execute(array(time(), $id)); } catch (Exception $e) { /* the state file is enough */ } }
+      // On Who did what (step A4): the kind of item and its listing, never what its sender wrote.
+      if (!$was) {
+        $SAY = array('program' => 'a program that’s missing', 'camp' => 'a camp that’s missing', 'update' => 'an update to a listing', 'proposal' => 'a manager’s update', 'note' => 'a note for the runs', 'mail' => 'an email someone wrote', 'review' => 'a review');
+        $it = null; if ($db !== null) { try { $st = $db->prepare('SELECT kind, listing FROM queue_items WHERE id = ?'); $st->execute(array($id)); $it = $st->fetch(PDO::FETCH_ASSOC) ?: null; } catch (Exception $e) { $it = null; } }
+        $on = $it && isset($NAMES[$it['listing']]) ? (string) $it['listing'] : '';
+        edit_did('queue_drop', $on !== '' ? $on : $id, array('thing' => ($it && isset($SAY[$it['kind']]) ? $SAY[$it['kind']] : ($id[0] === 'n' ? $SAY['note'] : 'something sent in')) . ($on !== '' ? ' (' . $NAMES[$on] . ')' : '')));
+      }
       $msg = 'Taken off the queue. Its sender isn’t emailed.';
     }
   } elseif ($ok && $do === 'rush') {

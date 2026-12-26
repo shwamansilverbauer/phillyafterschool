@@ -9,6 +9,7 @@
 // and the dry run need Publish (step A1: until step A5, only an owner has it).
 /*CONFIG*/
 /*AUTH*/
+/*ACTIONS*/
 /*GH*/
 /*CLOSURES*/
 edit_open(array('decide', 'publish'));
@@ -44,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $st = $db->prepare("UPDATE closure_events SET state = 'recalled', recalled = ?, recalled_by = ? WHERE id = ? AND state = 'live'");
       $st->execute(array($clock, $who ? $who['email'] : '', $id));
       $msg = $st->rowCount() === 1 ? 'Taken back. It’s off the closings page and the school pages now, and a correction is going to everyone it reached.' : 'That one was already taken back, or is over.';
-      if ($st->rowCount() === 1) $tail = '&sent=1';
+      if ($st->rowCount() === 1) { $tail = '&sent=1'; edit_did('closure_back', (string) $id); }   // on Who did what (step A4)
     } catch (Exception $e) { $msg = 'The database couldn’t be written just now. Try again.'; }
   }
   if ($dry === null) { header('Location: ./?said=' . rawurlencode($msg) . $tail . ($id ? '&e=' . $id . '#e' . $id : ''), true, 303); exit; }

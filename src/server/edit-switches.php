@@ -4,12 +4,14 @@
 // something looks ("trial" in SWITCHES), whose switch goes once it has been on for two weeks. Turning one is one commit to data/switches.json on main, through the key /edit/ publishes
 // with; the site then builds, tests and publishes as after any merge, so the change is live in about ten minutes.
 // Anyone on the team sees the page; turning a switch needs Switches (step A1: until step A5, only an owner has it).
-// Each change is in the repository's history and listed here, and turning a switch back is the undo.
+// Each change is in the repository's history and listed here, and turning a switch back is the undo. Who turned it is on
+// Who did what (step A4).
 // Generated into edit/switches/index.php by build.mjs, which fills in the marked lines (the config with the switches as
 // the published site has them, the sign-in check, the GitHub helpers) and lays out the page from the parts after
 // /*HERO*/ and /*BODY*/; edit this file, not the copy in dist/.
 /*CONFIG*/
 /*AUTH*/
+/*ACTIONS*/
 /*GH*/
 edit_open(array());
 $admin = edit_can('switches');   // turning one
@@ -65,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           $d[$sw['key']] = $list;
         } else $d[$sw['key']] = $want;
         list($ok, $said, $url) = gh_put(SW_FILE, sw_text($d), $sha, 'Switches: ' . $sw['name'] . ' ' . $to . ', from /edit/switches/', 'main');
+        if ($ok) edit_did('switch_' . $to, $sw['id'], array('name' => $sw['name']));
         $msg = $ok ? $sw['name'] . ' is turning ' . $to . ' (commit ' . $said . '). The site is publishing again: it changes in about ten minutes, once the build and its tests pass.' : $said;
       }
     }

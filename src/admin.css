@@ -82,3 +82,22 @@
 .school-stats .stat-grid{grid-template-columns:minmax(0,440px)}
 .school-table th:first-child{position:sticky;left:0;background:var(--surface);min-width:8rem;white-space:normal}
 .stat-table .sn-next{text-align:left}
+
+/* Who did what (step A4): a day's lines under its heading, each with the time, who and what; two lines each on a phone.
+   On a listing's own page, its last ten as a plain list. */
+.did-day{margin:18px 0 6px;font-size:1.05rem}
+.prose .did-list{display:block;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);max-width:none}
+.adm-main .prose > .did-list{max-width:none}
+.did-row{display:grid;grid-template-columns:5.2rem minmax(0,15rem) minmax(0,1fr);gap:2px 16px;margin:0;padding:10px 14px;line-height:1.4}
+.did-row + .did-row{border-top:1px solid var(--line)}
+.did-at{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.did-who{overflow-wrap:anywhere}
+.did-who .hint{display:block}
+.did-row .hint{margin:0}
+.did-what{overflow-wrap:anywhere}
+.did-short li{margin-bottom:6px}
+@media (max-width:760px){
+  .did-row{grid-template-columns:auto minmax(0,1fr)}
+  .did-what{grid-column:1/-1}
+  .did-who .hint{display:inline}
+}
