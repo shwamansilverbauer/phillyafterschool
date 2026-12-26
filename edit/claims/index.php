@@ -70,7 +70,7 @@ function pas_postmark($fromName, $from, $to, $subject, $text, $html = '', $reply
 }
 
 $EDIT_ADMINS = json_decode('["contact@phillyafterschool.org","contact@schoolsoutwhatnow.com"]', true);
-$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/stats/schools/","By school",["numbers"]],["edit/switches/","Switches",[]],["edit/listings/","Listings",["listings"]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/closures/","School closings",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/sent/","Emails out",["emails"]],["edit/people/","People",null]],"limit":25}', true);
+$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/stats/schools/","By school",["numbers"]],["edit/switches/","Switches",[]],["edit/listings/","Listings",["listings"]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/closures/","School closings",["decide","publish"]],["edit/actions/","Who did what",["publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/sent/","Emails out",["emails"]],["edit/people/","People",null]],"limit":25}', true);
 header('Cache-Control: no-store, private');
 header('X-Robots-Tag: noindex');
 function edit_key() {
@@ -296,6 +296,207 @@ function gh_allowed($what, $max) {
   @file_put_contents($file, json_encode($d), LOCK_EX);
   return true;
 }
+
+// ----- who did what (step A4 of the master plan; docs/setup.md, "Who did what") -----
+// The record of what the team does from the admin pages: one line for each approve, decline, publish, Undo, switch and
+// change of people, with who pressed it. The admin pages that decide something call edit_did() once the thing is done;
+// Who did what (/edit/actions/) lists the lines, a listing's own page on Listings shows that listing's, and What the
+// autopilot merged says who approved a pull request. build.mjs pastes this file in at each page's /*ACTIONS*/ marker,
+// after the sign-in check; edit it here.
+//
+// A line is when, who (the team member's address), what (a word from DID), what it is about (a listing's key, a pull
+// request's number, a switch, a person on the team) and one sentence. The sentence is always one of the sentences below
+// with its {words} filled in by the page, never anything a parent or a manager typed: so no parent's or manager's name
+// or address, no child's name, no event's title, no reason typed by hand and no email's words are ever in one. A line
+// is kept two years (the API's tidy() clears older ones), whoever leaves the team or the site: it is the team's record,
+// not the account's.
+//
+// A step that adds a button which decides something adds its word here and calls edit_did() where it is done.
+const DID_DAYS = 730;
+// What the page's "Kind" picks from, in its order.
+const DID_KINDS = array(
+  'claims' => 'Claims', 'updates' => 'Managers’ updates', 'content' => 'Photos, words and events', 'reviews' => 'Reviews', 'premium' => 'Premium',
+  'runs' => 'The runs’ pull requests', 'code' => 'Code', 'wording' => 'The site’s wording', 'switches' => 'Switches and the autopilot', 'people' => 'People on the team',
+  'mail' => 'Mail for you', 'queue' => 'The queue', 'families' => 'Sent to families', 'downloads' => 'Downloads',
+);
+// Each thing that can be done: its kind, what "about" holds (did_link() turns it into an address), and its sentence. For
+// a listing, "listing#part" is the part of its page on Listings the line opens.
+const DID = array(
+  'claim_ok' => array('claims', 'listing#claim', 'Approved the claim on {name}'),
+  'claim_no' => array('claims', 'listing#claim', 'Declined a claim on {name}'),
+  'claim_remove' => array('claims', 'listing#claim', 'Took away the claim on {name}'),
+  'claim_grant' => array('claims', 'listing#claim', 'Gave {name} to an account by hand'),
+  'edit_push' => array('updates', 'listing#updates', 'Pushed a manager’s update to {name} live (commit {commit})'),
+  'rb_apply' => array('updates', 'listing#updates', 'Applied a manager’s update to {name} (commit {commit})'),
+  'rb_edit_apply' => array('updates', 'listing#updates', 'Changed a manager’s update to {name}, then applied it (commit {commit})'),
+  'edit_done' => array('updates', 'listing#updates', 'Said a manager’s update to {name} was on the site already (“I changed it myself”)'),
+  'edit_no' => array('updates', 'listing#updates', 'Declined a manager’s update to {name}'),
+  'photo_ok' => array('content', 'listing#has', 'Published {thing} on {name}'),
+  'photo_no' => array('content', 'listing#has', 'Declined {thing} for {name}'),
+  'photo_off' => array('content', 'listing#has', 'Took {thing} off {name}'),
+  'extra_ok' => array('content', 'listing#has', 'Published {thing} on {name}'),
+  'extra_no' => array('content', 'listing#has', 'Declined {thing} for {name}'),
+  'extra_off' => array('content', 'listing#has', 'Took {thing} off {name}'),
+  'event_ok' => array('content', 'listing#events', 'Published an event from {name} ({thing})'),
+  'event_no' => array('content', 'listing#events', 'Declined an event from {name} ({thing})'),
+  'source_yes' => array('content', 'listing#events', 'Said yes to reading {name}’s events page on another site'),
+  'source_no' => array('content', 'listing#events', 'Said no to reading {name}’s events page on another site'),
+  'review_ok' => array('reviews', 'listing#reviews', 'Published a review of {name}'),
+  'review_no' => array('reviews', 'listing#reviews', 'Declined a review of {name}'),
+  'premium_on' => array('premium', 'listing#premium', 'Made {name} premium'),
+  'premium_off' => array('premium', 'listing#premium', 'Turned premium off for {name}'),
+  'events_on' => array('premium', 'listing#premium', 'Let {name} have up to {n} events at once'),
+  'events_off' => array('premium', 'listing#premium', 'Put {name} back to one event at a time'),
+  'tile_off' => array('premium', 'listing#premium', 'Took {name}’s tile off the Sponsored page'),
+  'tile_on' => array('premium', 'listing#premium', 'Put {name}’s tile back on the Sponsored page'),
+  'pay_aside' => array('premium', 'listing#premium', 'Set aside a payment through Stripe that was held'),
+  'run_ok' => array('runs', 'pr', 'Approved a run’s pull request, #{n}: {name}'),
+  'run_no' => array('runs', 'pr', 'Declined a run’s pull request, #{n}: {name}'),
+  'run_undo' => array('runs', 'pr', 'Undid #{n}: {name}'),
+  'run_undoing' => array('runs', 'pr', 'Asked for an undo of #{n}, which GitHub hadn’t merged yet: {name}'),
+  'code_ok' => array('code', 'pr', 'Approved a code pull request, #{n}: {name}'),
+  'code_no' => array('code', 'pr', 'Declined a code pull request, #{n}: {name}'),
+  'code_undo' => array('code', 'pr', 'Undid a code merge, #{n}: {name}'),
+  'code_undoing' => array('code', 'pr', 'Asked for an undo of a code merge, #{n}, which GitHub hadn’t merged yet: {name}'),
+  'copy_publish' => array('wording', 'commit', 'Published {n} to the site’s wording (commit {commit})'),
+  'copy_restore' => array('wording', 'commit', 'Put back the wording from version {name} (commit {commit})'),
+  'switch_on' => array('switches', 'switch', 'Turned on “{name}”'),
+  'switch_off' => array('switches', 'switch', 'Turned off “{name}”'),
+  'ap_mode' => array('switches', 'mode', 'Set the autopilot to {name}'),
+  'ap_code' => array('switches', 'mode', 'Turned “Code merges by itself” {name}'),
+  'person_add' => array('people', 'person', 'Added {name} to the team as {thing}'),
+  'person_change' => array('people', 'person', 'Changed what {name} can do, to {thing}'),
+  'person_remove' => array('people', 'person', 'Took {name} off the team'),
+  'mail_send' => array('mail', 'mail', 'Sent a reply from Mail for you'),
+  'mail_done' => array('mail', 'mail', 'Closed an email in Mail for you with no reply'),
+  'mail_queue' => array('mail', 'mail', 'Gave an email in Mail for you to the runs'),
+  'queue_drop' => array('queue', 'queue', 'Took an item off the queue: {thing}'),
+  'closure_back' => array('families', 'closure', 'Took back a school closings alert'),
+  'groups_notice' => array('families', 'sent', 'Sent the notice to people in share groups'),
+  'listings_file' => array('downloads', 'listings', 'Downloaded {n} with their managers’ names and addresses'),
+);
+// Its own way into the accounts database, and the table, made the first time a line is written (the database only grows).
+// Never the page's connection: a page that has read one row of several still holds the database as it was then, and SQLite
+// refuses a write from there once anyone else has written, the page's own email count included. "about" has an index
+// because a listing's page asks for its own lines. null when there is no accounts database yet.
+function did_db() {
+  static $db = null;
+  if ($db !== null) return $db;
+  $file = dirname((string) $_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
+  if (!is_file($file)) return null;
+  $d = new PDO('sqlite:' . $file);
+  $d->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+  $d->exec('PRAGMA busy_timeout=3000');
+  $d->exec("CREATE TABLE IF NOT EXISTS edit_actions (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, who TEXT NOT NULL, what TEXT NOT NULL, about TEXT NOT NULL DEFAULT '', line TEXT NOT NULL)");
+  $d->exec('CREATE INDEX IF NOT EXISTS edit_actions_about ON edit_actions (about)');
+  return $db = $d;
+}
+// One of the sentences with its {words} filled in: one line, and cut to a length. Anything shaped like an email address
+// is left out, as a net: no page passes one.
+function did_line($what, array $v) {
+  $w = array();
+  foreach ($v as $k => $x) $w['{' . $k . '}'] = trim((string) preg_replace('/\s+/u', ' ', mb_substr((string) $x, 0, 140)));
+  $s = (string) preg_replace('/\{\w+\}/', '', strtr(DID[$what][2], $w));
+  return mb_substr((string) preg_replace('/[^\s@<>()“”,:]+@[^\s@<>()“”,:]+\.[a-z]{2,}/iu', '(an address)', $s), 0, 300);
+}
+// Writes one line: $what a word from DID, $about what it is about, $v the words its sentence takes. Called once the thing
+// is done, and never in its way: a line that can't be kept says so in the server's log and nowhere else. Who is always
+// the signed-in account, never something the browser sent.
+function edit_did($what, $about = '', array $v = array()) {
+  $me = function_exists('edit_account') ? edit_account() : null;
+  if ($me === null || !isset(DID[$what])) return false;
+  try {
+    $db = did_db(); if ($db === null) return false;
+    $db->prepare('INSERT INTO edit_actions (at, who, what, about, line) VALUES (?, ?, ?, ?, ?)')->execute(array(time(), $me['email'], $what, mb_substr((string) $about, 0, 120), did_line($what, $v)));
+    return true;
+  } catch (Exception $e) { error_log('Who did what: a line couldn’t be kept (' . $what . '): ' . $e->getMessage()); return false; }
+}
+// A pull request's line: its title, as the pages keep it, goes in the sentence (a manager's event has the event's own
+// title in its pull request's, so its line doesn't repeat it). $did is what the autopilot's function gave: its third part
+// says whether it did something this time ("done"), or only began to ("started", an undo GitHub hasn't merged yet).
+// Nothing is written for a second press on something already done.
+function edit_did_pr($what, $n, array $did) {
+  $state = isset($did[2]) ? $did[2] : '';
+  if ($state === '') return false;
+  $title = '';
+  try {
+    $st = did_db()->prepare('SELECT title, branch FROM ap_prs WHERE pr = ?'); $st->execute(array((int) $n)); $r = $st->fetch(PDO::FETCH_ASSOC); $st->closeCursor();
+    if ($r) $title = strpos((string) $r['branch'], 'manager-event-') === 0 ? 'a program manager’s event' : (string) $r['title'];
+  } catch (Throwable $e) { $title = ''; }
+  return edit_did($state === 'started' ? $what . 'ing' : $what, '#' . (int) $n, array('n' => (int) $n, 'name' => $title !== '' ? $title : 'a pull request'));
+}
+
+// ----- reading it back -----
+// The words of one kind.
+function did_words($kind) { return array_keys(array_filter(DID, function ($d) use ($kind) { return $d[0] === $kind; })); }
+// The lines that match, newest first: array(rows, how many in all). $f: who (an address), kind, about; '' for any.
+function did_rows($db, array $f, $limit, $from = 0) {
+  if (!($db instanceof PDO)) return array(array(), 0);
+  $where = array('at > ?'); $args = array(time() - DID_DAYS * 86400);
+  if (!empty($f['who'])) { $where[] = 'who = ?'; $args[] = $f['who']; }
+  if (!empty($f['about'])) { $where[] = 'about = ?'; $args[] = $f['about']; }
+  if (!empty($f['kind'])) { $in = did_words($f['kind']); $where[] = 'what IN (' . implode(', ', array_fill(0, max(1, count($in)), '?')) . ')'; $args = array_merge($args, $in ? $in : array('')); }
+  try {
+    $st = $db->prepare('SELECT COUNT(*) FROM edit_actions WHERE ' . implode(' AND ', $where)); $st->execute($args); $n = (int) $st->fetchColumn();
+    $st = $db->prepare('SELECT id, at, who, what, about, line FROM edit_actions WHERE ' . implode(' AND ', $where) . ' ORDER BY id DESC LIMIT ' . max(1, (int) $limit) . ' OFFSET ' . max(0, (int) $from)); $st->execute($args);
+    return array($st->fetchAll(PDO::FETCH_ASSOC), $n);
+  } catch (Exception $e) { return array(array(), 0); }   // nobody has done anything yet: no table
+}
+// Who approved each of these pull requests on Needs you, by its number: the name the team knows them by.
+function did_approved($db, array $prs) {
+  if (!($db instanceof PDO) || !$prs) return array();
+  $who = array();
+  try {
+    $st = $db->prepare("SELECT about, who FROM edit_actions WHERE what IN ('run_ok', 'code_ok') AND about IN (" . implode(', ', array_fill(0, count($prs), '?')) . ') ORDER BY id');
+    $st->execute(array_map(function ($n) { return '#' . (int) $n; }, array_values($prs)));
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) $who[(int) substr((string) $r['about'], 1)] = (string) $r['who'];
+  } catch (Exception $e) { return array(); }
+  $names = did_names($db, $who);
+  return array_map(function ($x) use ($names) { return $names[$x]; }, $who);
+}
+// Everyone with a line, as address => name.
+function did_people($db) {
+  $who = array();
+  if ($db instanceof PDO) try { $st = $db->prepare('SELECT DISTINCT who FROM edit_actions WHERE at > ?'); $st->execute(array(time() - DID_DAYS * 86400)); $who = $st->fetchAll(PDO::FETCH_COLUMN); } catch (Exception $e) { $who = array(); }
+  $out = did_names($db, $who);
+  uksort($out, function ($a, $b) use ($out) { return strcasecmp($out[$a], $out[$b]) ?: strcmp($a, $b); });
+  return $out;
+}
+// What the team calls each of these addresses: the name on People, else the first name on their account, else the address.
+function did_names($db, array $who) {
+  $out = array();
+  foreach (array_unique(array_filter(array_map('strval', $who), 'strlen')) as $x) {
+    $n = '';
+    foreach (array('SELECT name FROM editors WHERE email = ?', 'SELECT first FROM users WHERE email = ?') as $sql) {
+      if ($n !== '') break;
+      try { $st = $db->prepare($sql); $st->execute(array($x)); $n = trim((string) $st->fetchColumn()); } catch (Exception $e) { $n = ''; }
+    }
+    $out[$x] = $n !== '' ? $n : $x;
+  }
+  return $out;
+}
+// Where a line leads, from a page under /edit/: '' when the thing has no page, is off the site, or is on a page this
+// person can't open. $o: "listings" the keys on the site, "repo" the repository, "open" the admin pages they can open.
+function did_link(array $r, array $o) {
+  if (!isset(DID[$r['what']])) return '';
+  list($to, $part) = explode('#', DID[$r['what']][1] . '#');
+  $about = (string) $r['about'];
+  $page = function ($at, $tail = '') use ($o) { return isset($o['open']['edit/' . $at]) ? '../' . $at . $tail : ''; };
+  if ($to === 'listing') return $about !== '' && isset($o['listings'][$about]) ? $page('listings/', '?l=' . rawurlencode($about) . '#' . $part) : '';
+  if ($to === 'pr') return $o['repo'] !== '' && preg_match('/^#(\d+)$/', $about, $m) ? 'https://github.com/' . $o['repo'] . '/pull/' . $m[1] : '';
+  if ($to === 'commit') return $o['repo'] !== '' && preg_match('/^[0-9a-f]{7,40}$/', $about) ? 'https://github.com/' . $o['repo'] . '/commit/' . $about : '';
+  if ($to === 'switch') return $page('switches/', '#sw-' . rawurlencode($about));
+  if ($to === 'mode') return $page('needs/', $about === 'code' ? '#code-mode' : '#switch');
+  if ($to === 'mail') return $page('needs/', '#mail');
+  if ($to === 'person') return $page('people/', '#p-' . substr(hash('sha256', $about), 0, 10));
+  if ($to === 'queue') return $page('queue/');
+  if ($to === 'sent') return $page('sent/');
+  if ($to === 'listings') return $page('listings/');
+  if ($to === 'closure') return $page('closures/', ctype_digit($about) ? '?e=' . $about . '#e' . $about : '');
+  return '';
+}
+// The day and the time a line was written, in Philadelphia.
+function did_when($t, $format) { $d = new DateTime('@' . (int) $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format($format); }
 
 // ----- A manager's update, read into the listing's own fields (step M1) -----
 // A manager's written update ("Send an update") goes to the queue run, which reads it into the listing's own fields: a
@@ -1081,6 +1282,8 @@ function cp_event_item($db, $r, $title, $outcome, $reason, $run) {
     $db->prepare("UPDATE queue_items SET told = CASE WHEN outcome = 'declined' OR ? = 'declined' THEN 0 ELSE told END, tries = 0, state = 'closed', email = ?, what = ?, outcome = ?, reason = ?, run = ?, pr = 0, decided = ? WHERE id = ?")->execute(array($outcome, (string) $r['email'], mb_substr($title, 0, 120), $outcome, $reason, $run, time(), $r['id']));
   } catch (Exception $e) { /* no queue yet: nobody is told */ }
 }
+// An event in a few words for Who did what (step A4): its kind and its day, never its title, which is its manager's words.
+function cp_event_say($entry) { $e = ev_entry(is_array($entry) ? $entry : array()); return ev_kind($e) . ((string) $e['date'] !== '' ? ', ' . ev_day((string) $e['date']) : ''); }
 function cp_event_publish($db, $r, $name) {
   global $REPO;
   $entry = ev_open($r['entry']); if (!$entry) return 'That event can’t be read. Ask its manager to send it again.';
@@ -1097,9 +1300,10 @@ function cp_event_publish($db, $r, $name) {
   $db->prepare("UPDATE events SET good = ?, live = ?, out = '', pr = 0, state = 'live', hold = '', say = 'ok', decided = ? WHERE id = ?")->execute(array($good, $live, time(), $r['id']));
   if ((int) $r['pr'] > 0) gh('PATCH', '/repos/' . $REPO . '/pulls/' . (int) $r['pr'], array('state' => 'closed'));   // an older version on its way: main has this one now
   cp_event_item($db, $r, $e['title'], 'published', '', 'applied');
+  edit_did('event_ok', $r['listing'], array('name' => $name, 'thing' => cp_event_say($entry)));
   return 'Published: it’s on data/events.json on main' . ($put[1] !== '' ? ' (commit ' . $put[1] . ')' : '') . ', and the site rebuilds in about ten minutes.' . ($r['live'] === '' ? ' Its manager is emailed once it’s live.' : '');
 }
-function cp_event_decline($db, $r, $rule) {
+function cp_event_decline($db, $r, $rule, $name) {
   $entry = ev_open($r['entry']) ?: array(); $title = isset($entry['title']) ? (string) $entry['title'] : 'The event';
   $live = ev_open($r['live']);
   if ($r['hold'] === 'taken-down' || !$live) $db->prepare("UPDATE events SET state = 'off', say = 'no', hold = ?, decided = ? WHERE id = ?")->execute(array($rule, time(), $r['id']));
@@ -1112,6 +1316,7 @@ function cp_event_decline($db, $r, $rule) {
   }
   if ((int) $r['pr'] > 0 && !$live) { global $REPO; gh('PATCH', '/repos/' . $REPO . '/pulls/' . (int) $r['pr'], array('state' => 'closed')); $db->prepare("UPDATE events SET out = '', pr = 0 WHERE id = ?")->execute(array($r['id'])); }
   cp_event_item($db, $r, $title, 'declined', $rule, 'declined');
+  edit_did('event_no', $r['listing'], array('name' => $name, 'thing' => cp_event_say($entry)));
   return 'Declined. Its manager is emailed why within the hour, and can change it and send it again.' . ($live && $r['hold'] !== 'taken-down' ? ' The event stays up with the words it had.' : '');
 }
 
@@ -1248,6 +1453,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $n = $name($key);
         $vv = array('name' => $n, 'site' => $SITE, 'first' => $u['first']);
         tell($u['email'], $fill('You now manage {name} on {site}', $vv), $paras(array($fill('Hi {first},', $vv), $fill('We’ve given your account the listing “{name}” on {site}. It now shows as claimed. Sign in with this email address to send changes to it, say whether there’s space and see its numbers:', $vv) . "\n" . $SITE_URL . '/managers/', $fill('Once your sign-up dates are on it, here’s a line ready to paste into your next email to families:', $vv), $fill('Our sign-up dates and reminders are on our Philly After School page:', $vv) . "\n" . $kitLink($key))), 'you-now-manage-a-listing-7fa4');
+        edit_did('claim_grant', $key, array('name' => $n));   // Who did what (step A4): each decision on this page is a line there, once it is done
         $msg = 'Done. ' . $u['first'] . ' ' . $u['last'] . ' now holds ' . $n . ', and they’ve been told.';
       }
     }
@@ -1266,6 +1472,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first'], 'contact' => $FROM);
       if ($to === 'ok') tell($c['email'], $fill('Your claim on {name} is approved', $vv), $paras(array($fill('Hi {first},', $vv), $fill('Your claim on “{name}” at {site} is approved. The listing now shows as claimed, and you can send changes to it here:', $vv) . "\n" . $SITE_URL . '/managers/', $fill('Once your sign-up dates are on it, here’s a line ready to paste into your next email to families:', $vv), $fill('Our sign-up dates and reminders are on our Philly After School page:', $vv) . "\n" . $kitLink($c['listing']))), 'your-claim-is-approved-264d');
       else tell($c['email'], $fill('About your claim on {name}', $vv), $paras(array($fill('Hi {first},', $vv), trim($fill($do === 'claim_remove' ? 'Thanks so much for claiming “{name}” on {site}! Unfortunately, we weren’t able to confirm that you run it, so the claim has been removed for now.' : 'Thanks so much for claiming “{name}” on {site}! Unfortunately, we weren’t able to confirm that you run it, so the claim has been declined for now.', $vv) . ' ' . $why), $fill('If we got this wrong, please reach out to {contact} or just reply to this email, tell us how you’re connected to the program, and we’ll take another look.', $vv))), 'about-your-claim-when-you-1a3e');
+      edit_did($do, $c['listing'], array('name' => $n));
       $msg = $to === 'ok' ? 'Approved, and they’ve been told.' : 'Done, and they’ve been told.';
     }
   } elseif ($ok && in_array($do, array('edit_done', 'edit_no'), true)) {
@@ -1284,6 +1491,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM);
       if ($do === 'edit_done') tell($x['email'], $fill('Your change to {name} is published', $vv), $paras(array($fill('Hi {first},', $vv), $fill('The change you sent for “{name}” is on the site now. Have a look, and send another if anything is off:', $vv) . "\n" . $SITE_URL . '/managers/')), 'your-change-is-published-70e4');
       else tell($x['email'], $fill('About the change you sent for {name}', $vv), $paras(array($fill('Hi {first},', $vv), trim($fill('Thanks so much for sending a change for “{name}”! Unfortunately, we weren’t able to make it this time.', $vv) . ' ' . $whyText), $fill('Please reach out to {contact} or just reply to this email if you’d like to talk it through. We’re happy to help.', $vv))), 'about-the-change-you-sent-7073');
+      edit_did($do, $x['listing'], array('name' => $n));
       $msg = $do === 'edit_done' ? 'Marked as on the site, and they’ve been told it is.' : 'Declined, and they’ve been told' . ($whyText !== '' ? ', with your reason' : '') . '.';
     }
   }
@@ -1317,6 +1525,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
           cp_reading_state($db, $id, 'applied', $me);
           $later = $OPS_ON && cp_tell_later($db, $id, $x['email'], $x['listing'], $n);
           if (!$later) { $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM); tell($x['email'], $fill('Your change to {name} is published', $vv), $paras(array($fill('Hi {first},', $vv), $fill('The change you sent for “{name}” is on the site now. Have a look, and send another if anything is off:', $vv) . "\n" . $SITE_URL . '/managers/'))); }
+          edit_did($do, $x['listing'], array('name' => $n, 'commit' => $commit));
           $msg = 'Applied (commit ' . $commit . '): ' . implode(', ', array_map(function ($f) { return rb_label($f[0]); }, $rows)) . '. The site is publishing again: the listing changes in about ten minutes, once the build and its tests pass. ' . ($later ? 'The manager is emailed once it’s live.' : 'The manager has been told.');
         }
       }
@@ -1354,6 +1563,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
             // "Your update is live" goes once the site has published it (the hourly job), never before (step M1).
             $later = $OPS_ON && cp_tell_later($db, $id, $x['email'], $x['listing'], $n);
             if (!$later) { $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM); tell($x['email'], $fill('Your change to {name} is published', $vv), $paras(array($fill('Hi {first},', $vv), $fill('The change you sent for “{name}” is on the site now. Have a look, and send another if anything is off:', $vv) . "\n" . $SITE_URL . '/managers/'))); }
+            edit_did('edit_push', $x['listing'], array('name' => $n, 'commit' => $said));
             $msg = 'Pushed live (commit ' . $said . '): ' . implode(', ', array_map(function ($r) { return CP_LABELS[$r[0]]; }, $recs)) . '. The site is publishing again: the listing changes in about ten minutes, once the build and its tests pass. ' . ($later ? 'The manager is emailed once it’s live.' : 'The manager has been told.');
           }
         }
@@ -1378,12 +1588,14 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
           }
           $db->prepare("UPDATE photos SET status = 'ok', decided = ? WHERE id = ?")->execute(array(time(), $id));
           // no email: the manager sees it on the listing and in their listing tools
+          edit_did('photo_ok', $x['listing'], array('name' => $n, 'thing' => $kind === 'logo' ? 'a logo' : 'a photo'));
           $msg = 'Published. No email goes to the manager: it shows in their listing tools.';
         } else {
           $was = $x['status'];
           $db->prepare("UPDATE photos SET status = 'declined', decided = ? WHERE id = ?")->execute(array(time(), $id));
           @unlink($photoFile($id));
           // no email: the photo just doesn't show on the listing
+          edit_did($was === 'ok' ? 'photo_off' : 'photo_no', $x['listing'], array('name' => $n, 'thing' => isset($x['kind']) && $x['kind'] === 'logo' ? 'a logo' : 'a photo'));
           $msg = $was === 'ok' ? 'Taken down.' : 'Declined.';
         }
       }
@@ -1396,6 +1608,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
       if ($do === 'tile_off') { $db->prepare("INSERT INTO sponsored (listing, season, status, paid, until, event) VALUES (?, ?, 'off', ?, 0, '') ON CONFLICT(listing, season) DO UPDATE SET status = 'off', paid = excluded.paid")->execute(array($tile, $spSeason, time())); $msg = 'The tile is off the Sponsored page for this season. The listing is still premium, and nobody was emailed.'; }
       else { $db->prepare('DELETE FROM sponsored WHERE listing = ? AND season = ?')->execute(array($tile, $spSeason)); $msg = 'The tile is back on the Sponsored page.'; }
+      if (isset($NAMES[$tile])) edit_did($do, $tile, array('name' => $name($tile)));
     } catch (Exception $e) { $msg = 'That didn’t go through. Try again.'; }
   }
   // Premium: which listings are, and what their managers wrote.
@@ -1417,16 +1630,18 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
           $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first']);
           tell($c['email'], $fill('{name} now has a premium listing', $vv), $paras(array($fill('Hi {first},', $vv), $fill('“{name}” on {site} now has the premium tools: up to six photos and a logo, a section in your own words, an offer or event line, a button parents can use to send you a question, fuller numbers, and a flyer to print. You’ll find them under your listing here:', $vv) . "
 " . $SITE_URL . '/managers/')), 'a-premium-listing-e2e3');
+          edit_did('premium_on', $c['listing'], array('name' => $n));
           $msg = 'It’s premium now, and its manager has been told.' . ($held ? ' Its held payment through Stripe is attached to it.' : '');
         } else {
           $db->prepare('DELETE FROM premium WHERE listing = ?')->execute(array($c['listing']));
+          edit_did('premium_off', $c['listing'], array('name' => $n));
           $msg = 'Premium is off for that listing. What its manager added is kept, and hidden.';
         }
       } elseif ($do === 'premium_off' && isset($_POST['listing']) && is_string($_POST['listing'])) {
         // From Premium listings: a listing still premium after its claim was taken away has no claim to name. Nobody
         // holds it, so nobody is emailed.
         $st = $db->prepare('DELETE FROM premium WHERE listing = ?'); $st->execute(array($_POST['listing']));
-        if ($st->rowCount()) $msg = 'Premium is off for that listing. Nobody held its claim, so nobody was told.';
+        if ($st->rowCount()) { edit_did('premium_off', $_POST['listing'], array('name' => $name($_POST['listing']))); $msg = 'Premium is off for that listing. Nobody held its claim, so nobody was told.'; }
       }
     } catch (Exception $e) { $msg = 'That didn’t go through: the database isn’t ready for premium yet. Open the site once and try again.'; }
   }
@@ -1436,6 +1651,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
       $st = $db->prepare("SELECT c.listing FROM claims c WHERE c.id = ? AND c.status = 'ok'"); $st->execute(array($id)); $c = $st->fetch();
       $up = $db->prepare("UPDATE premium SET events = ? WHERE listing = ? AND via != 'free'"); $up->execute(array($do === 'events_on' ? 1 : 0, $c ? $c['listing'] : ''));
+      if ($c && $up->rowCount()) edit_did($do, $c['listing'], array('name' => $name($c['listing']), 'n' => 10));
       $msg = !$c || !$up->rowCount() ? 'Only a listing with paid premium can have several events up at once.' : ($do === 'events_on' ? $name($c['listing']) . ' can have up to 10 events up at once now. Nobody was emailed.' : $name($c['listing']) . ' is back to one event at a time. The ones it has up stay up.');
     } catch (Exception $e) { $msg = 'That didn’t go through: the database isn’t ready for events yet. Open the site once and try again.'; }
   }
@@ -1444,15 +1660,18 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $st = $db->prepare('SELECT e.id, e.listing, e.kind, e.status, u.email, u.first FROM extras e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
       if ($x) {
         $n = $name($x['listing']); $what = $x['kind'] === 'sponsor' ? 'sponsored tile’s line' : ($x['kind'] === 'offer' ? 'offer line' : ($x['kind'] === 'pin' ? 'Kids’ Playground pin' : ($x['kind'] === 'social' ? 'social links' : ($x['kind'] === 'posts' ? 'Instagram posts' : 'section in your own words')))); $are = $x['kind'] === 'social' || $x['kind'] === 'posts' ? 'are' : 'is';
+        $thing = array('sponsor' => 'its sponsored tile’s line', 'offer' => 'an offer line', 'pin' => 'a Kids’ Playground pin', 'social' => 'social links', 'posts' => 'Instagram posts'); $thing = isset($thing[$x['kind']]) ? $thing[$x['kind']] : 'words of its own';   // for Who did what: which part, never what it says
         if ($do === 'extra_ok') {
           $db->prepare("DELETE FROM extras WHERE listing = ? AND kind = ? AND status = 'ok' AND id != ?")->execute(array($x['listing'], $x['kind'], $id));   // the newer one takes its place
           $db->prepare("UPDATE extras SET status = 'ok', decided = ? WHERE id = ?")->execute(array(time(), $id));
           // no email: the manager sees it on the listing and in their listing tools
+          edit_did('extra_ok', $x['listing'], array('name' => $n, 'thing' => $thing));
           $msg = 'Published. No email goes to the manager: it shows in their listing tools.';
         } else {
           $was = $x['status'];
           $db->prepare("UPDATE extras SET status = 'declined', decided = ? WHERE id = ?")->execute(array(time(), $id));
           // no email: their listing tools say it wasn't published, and what it should be
+          edit_did($was === 'ok' ? 'extra_off' : 'extra_no', $x['listing'], array('name' => $n, 'thing' => $thing));
           $msg = $was === 'ok' ? 'Taken down.' : 'Declined.';
         }
       }
@@ -1551,7 +1770,7 @@ $premShown = array_slice($prem, ($pageN - 1) * $PER, $PER);
 <?php
 // The side menu's groups (TEAM_GROUPS in build.mjs): each heading, and its pages as array(address, name).
 function admin_groups() {
-  return json_decode('[["",[["edit/home/","Admin home"]]],["To do",[["edit/needs/","Needs you"],["edit/claims/","Claims"],["edit/updates/","Updates to approve"],["edit/queue/","The queue"]]],["Listings",[["edit/listings/","Listings"],["edit/premium/","Premium listings"],["edit/requests/","Families asking"]]],["Words and emails",[["edit/","Edit the site’s wording"],["edit/emails/","The site’s emails"],["edit/sent/","Emails out"]]],["Numbers",[["edit/stats/","Site numbers"],["edit/stats/schools/","By school"]]],["Running the site",[["edit/autopilot/","What the autopilot merged"],["edit/closures/","School closings"],["edit/switches/","Switches"]]],["People",[["edit/people/","People"]]]]', true);
+  return json_decode('[["",[["edit/home/","Admin home"]]],["To do",[["edit/needs/","Needs you"],["edit/claims/","Claims"],["edit/updates/","Updates to approve"],["edit/queue/","The queue"]]],["Listings",[["edit/listings/","Listings"],["edit/premium/","Premium listings"],["edit/requests/","Families asking"]]],["Words and emails",[["edit/","Edit the site’s wording"],["edit/emails/","The site’s emails"],["edit/sent/","Emails out"]]],["Numbers",[["edit/stats/","Site numbers"],["edit/stats/schools/","By school"]]],["Running the site",[["edit/autopilot/","What the autopilot merged"],["edit/closures/","School closings"],["edit/switches/","Switches"],["edit/actions/","Who did what"]]],["People",[["edit/people/","People"]]]]', true);
 }
 // What the side menu shows beside a page's name, and the admin home on that page's card: one count for each page that
 // has one, worked out once a request, only for the pages this person opens. 'n' is the number beside the name ('' for
@@ -1622,7 +1841,7 @@ function admin_side($here, $up) {
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css?v=42f6d786">
 <link rel="stylesheet" href="../../assets/frame.css?v=00085c66">
-<link rel="stylesheet" href="../../assets/admin.css?v=e6ac2851">
+<link rel="stylesheet" href="../../assets/admin.css?v=c1c27486">
 </head>
 <body>
 <script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-quiet','');try{if(localStorage.getItem('pas-in')==='1')document.documentElement.className+=' signed'}catch(e){}</script>
