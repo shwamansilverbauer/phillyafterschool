@@ -1,0 +1,492 @@
+{
+  "run": "camps-2026-12-26",
+  "items": [
+    {
+      "item": "camp:yes-and-camp",
+      "kind": "update",
+      "listing": "c:yes-and-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:rock-school-junior-intensive",
+      "kind": "new-listing",
+      "listing": "c:rock-school-junior-intensive",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "The Rock School Junior Intensive",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Rock School’s Junior Intensive is perfect for boys and girls ages 7-12 who have a passion for dance and want intensive ballet training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Four-day ballet weeks for children who want intensive training: ballet, yoga and another dance form such as jazz or character dance, in two groups by age and level.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Rock School’s Junior Intensive is perfect for boys and girls ages 7-12 who have a passion for dance and want intensive ballet training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Four-day ballet weeks for children who want intensive training: ballet, yoga and another dance form such as jazz or character dance, in two groups by age and level.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "11:00AM-12:00PM Other dance form (jazz or character dance)",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Four-day ballet weeks for children who want intensive training: ballet, yoga and another dance form such as jazz or character dance, in two groups by age and level.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "Option #1: Monday, June 14 - Thursday, June 17 Offered at our Philadelphia & West Chester Locations",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Rock School’s Junior Intensive is perfect for boys and girls ages 7-12 who have a passion for dance and want intensive ballet training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 7–12: one group for ages 7–10, one for ages 9–12 with previous training",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Rock School’s Junior Intensive is perfect for boys and girls ages 7-12 who have a passion for dance and want intensive ballet training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 7–12: one group for ages 7–10, one for ages 9–12 with previous training",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "Ages 7-10 & Current Level 1 Dancers",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 7–12: one group for ages 7–10, one for ages 9–12 with previous training",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Junior Intensive for ages 9-12 (Level 1X & 2) focuses on the needs of motivated students with previous training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 7,
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Rock School’s Junior Intensive is perfect for boys and girls ages 7-12 who have a passion for dance and want intensive ballet training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 12,
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Rock School’s Junior Intensive is perfect for boys and girls ages 7-12 who have a passion for dance and want intensive ballet training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "2027 JUNIOR INTENSIVE",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to June 17 and August 2 to August 5, 2027, at the Philadelphia school",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "Option #1: Monday, June 14 - Thursday, June 17 Offered at our Philadelphia & West Chester Locations",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to June 17 and August 2 to August 5, 2027, at the Philadelphia school",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "Option #3: Monday, August 2 - Thursday, August 5 Philadelphia Location Only",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to June 17 and August 2 to August 5, 2027, at the Philadelphia school",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "2027 JUNIOR INTENSIVE",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-06-17"
+            ],
+            [
+              "2027-08-02",
+              "2027-08-05"
+            ]
+          ],
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "Option #1: Monday, June 14 - Thursday, June 17 Offered at our Philadelphia & West Chester Locations",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-06-17"
+            ],
+            [
+              "2027-08-02",
+              "2027-08-05"
+            ]
+          ],
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "Option #3: Monday, August 2 - Thursday, August 5 Philadelphia Location Only",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-06-17"
+            ],
+            [
+              "2027-08-02",
+              "2027-08-05"
+            ]
+          ],
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "2027 JUNIOR INTENSIVE",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Ages 7–10, 9 am to 12 pm; ages 9–12, 9 am to 2 pm",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "Ages 7-10 & Current Level 1 Dancers",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Ages 7–10, 9 am to 12 pm; ages 9–12, 9 am to 2 pm",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Junior Intensive for ages 9-12 (Level 1X & 2) focuses on the needs of motivated students with previous training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Ages 7–10, 9 am to 12 pm; ages 9–12, 9 am to 2 pm",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "9:00AM-10:00AM Ballet",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Ages 7–10, 9 am to 12 pm; ages 9–12, 9 am to 2 pm",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "12:00PM DISMISSAL",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Ages 7–10, 9 am to 12 pm; ages 9–12, 9 am to 2 pm",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "9:00AM-9:45AM Yoga",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Ages 7–10, 9 am to 12 pm; ages 9–12, 9 am to 2 pm",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "2:00PM DISMISSAL",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$225 a week for ages 7–10 and $350 a week for ages 9–12; two weeks are $400 and $550. $25 registration fee.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "1 Week: $225 2 Weeks: $400",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$225 a week for ages 7–10 and $350 a week for ages 9–12; two weeks are $400 and $550. $25 registration fee.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "1 Week: $350 2 Weeks: $550",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$225 a week for ages 7–10 and $350 a week for ages 9–12; two weeks are $400 and $550. $25 registration fee.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "TUITION (Ages 7-10)",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$225 a week for ages 7–10 and $350 a week for ages 9–12; two weeks are $400 and $550. $25 registration fee.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "TUITION (Ages 9-12)",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$225 a week for ages 7–10 and $350 a week for ages 9–12; two weeks are $400 and $550. $25 registration fee.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "$25 Registration Fee",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "1 Week: $225 2 Weeks: $400",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1101 S Broad St",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "1101 South Broad Street Philadelphia, PA 19147",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "South Philadelphia"
+          ],
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "1101 South Broad Street Philadelphia, PA 19147",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-554-3888",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "P: 267-554-3888",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.therockschool.org/junior-intensive",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Rock School’s Junior Intensive is perfect for boys and girls ages 7-12 who have a passion for dance and want intensive ballet training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page says registration for the ages 7–10 group is coming soon, first come, first served, with no audition.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "Ages 7-10 & Current Level 1 Dancers",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page says registration for the ages 7–10 group is coming soon, first come, first served, with no audition.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "No audition required. Registration is available on a first come, first served basis until the program is filled.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page says registration for the ages 7–10 group is coming soon, first come, first served, with no audition.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "REGISTRATION COMING SOON!",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Students must have reached their group’s age by June 15, 2027. The ages 9–12 group should be taking at least 3 to 4 hours of dance classes a week. The page also lists weeks in West Chester, which are left out.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "Students must be at least 7 years of age by June 15, 2027.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Students must have reached their group’s age by June 15, 2027. The ages 9–12 group should be taking at least 3 to 4 hours of dance classes a week. The page also lists weeks in West Chester, which are left out.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "Students must be at least 9 years of age by June 15, 2027, and should be taking a minimum of 3-4 hours of dance classes per week to register for this program. No audition required.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Students must have reached their group’s age by June 15, 2027. The ages 9–12 group should be taking at least 3 to 4 hours of dance classes a week. The page also lists weeks in West Chester, which are left out.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Junior Intensive for ages 9-12 (Level 1X & 2) focuses on the needs of motivated students with previous training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Students must have reached their group’s age by June 15, 2027. The ages 9–12 group should be taking at least 3 to 4 hours of dance classes a week. The page also lists weeks in West Chester, which are left out.",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "Option #2: Monday, July 26 - Thursday, July 29 West Chester Location Only",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.therockschool.org/junior-intensive].label",
+          "old": null,
+          "new": "The Rock School: 2027 Junior Intensive",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Rock School’s Junior Intensive is perfect for boys and girls ages 7-12 who have a passion for dance and want intensive ballet training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.therockschool.org/junior-intensive].url",
+          "old": null,
+          "new": "https://www.therockschool.org/junior-intensive",
+          "source": "https://www.therockschool.org/junior-intensive",
+          "quote": "The Rock School’s Junior Intensive is perfect for boys and girls ages 7-12 who have a passion for dance and want intensive ballet training.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:pafa-camp",
+      "kind": "update",
+      "listing": "c:pafa-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:zoomdance-camp",
+      "kind": "update",
+      "listing": "c:zoomdance-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:hawk-hill-day-camp",
+      "kind": "update",
+      "listing": "c:hawk-hill-day-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:waldorf-school-summer-camps",
+      "kind": "update",
+      "listing": "c:waldorf-school-summer-camps",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:ensemble-arts-summer-arts-sessions",
+      "kind": "update",
+      "listing": "c:ensemble-arts-summer-arts-sessions",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:abington-art-center-camps",
+      "kind": "update",
+      "listing": "c:abington-art-center-camps",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:penn-state-abington-summer-camps",
+      "kind": "update",
+      "listing": "c:penn-state-abington-summer-camps",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:germantown-friends-summer-camps",
+      "kind": "update",
+      "listing": "c:germantown-friends-summer-camps",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:summer-at-baldwin-day-camp",
+      "kind": "update",
+      "listing": "c:summer-at-baldwin-day-camp",
+      "outcome": "no-change",
+      "fields": []
+    }
+  ]
+}
