@@ -1,0 +1,738 @@
+{
+  "run": "camps-2026-12-26-held",
+  "items": [
+    {
+      "item": "camp:christian-street-ymca-day-camp",
+      "kind": "new-listing",
+      "listing": "c:christian-street-ymca-day-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Christian Street YMCA summer camp",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "Christian Street YMCA Summer Camp",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Age-grouped day camp at the Christian Street Y, for families in Graduate Hospital, Point Breeze, Hawthorne and the rest of South Philadelphia.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "Our camp serves families in Southwest Center City, Graduate Hospital, Point Breeze, Hawthorne, South Philadelphia, and all surrounding areas.",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Age-grouped day camp at the Christian Street Y, for families in Graduate Hospital, Point Breeze, Hawthorne and the rest of South Philadelphia.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "Pioneers 6-7 $265 $335 Explorers 8-9 $265 $335 Pathfinders 10-11 $265 $335 Trailblazers 12-14 $265 $335",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp"
+          ],
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 6–14",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 6,
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 14,
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "2027 CAMP PLANNER",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, booked by the week",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "START YOUR ENGINES 06/14 - 06/18",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, booked by the week",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "TIME TRAVELERS 08/16 - 08/20",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 20, 2027, booked by the week",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "2027 CAMP PLANNER",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "7 am to 6 pm",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Before and after care are included in the price.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "Before and after care is included in the price of Day Camp.",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$265 a week for members and $335 for non-members. $10 off each week when you register before April 1.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "Pioneers 6-7 $265 $335 Explorers 8-9 $265 $335 Pathfinders 10-11 $265 $335 Trailblazers 12-14 $265 $335",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$265 a week for members and $335 for non-members. $10 off each week when you register before April 1.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "SAVE $10 PER WEEK OF CAMP WHEN YOU REGISTER BEFORE APRIL 1!",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 265,
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "Pioneers 6-7 $265 $335 Explorers 8-9 $265 $335 Pathfinders 10-11 $265 $335 Trailblazers 12-14 $265 $335",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "Pioneers 6-7 $265 $335 Explorers 8-9 $265 $335 Pathfinders 10-11 $265 $335 Trailblazers 12-14 $265 $335",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "The Y’s Financial Assistance Program is available to members who qualify. The Christian Street Y accepts subsidy.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "The Y's Financial Assistance Program provides options for families to make camp more affordable.",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "The Y’s Financial Assistance Program is available to members who qualify. The Christian Street Y accepts subsidy.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "is available to members who qualify",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "The Y’s Financial Assistance Program is available to members who qualify. The Christian Street Y accepts subsidy.",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "Subsidy accepted at this location",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1724 Christian St",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Graduate Hospital"
+          ],
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-608-5823",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "(215) 608-5823",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships January 13, 2027 for Members January 20, 2027 for Non-members",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The phone number is the Greater Philadelphia YMCA’s main line.",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "(215) 608-5823",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-06].date",
+          "old": null,
+          "new": "2027-01-06",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships January 13, 2027 for Members January 20, 2027 for Non-members",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-06].label",
+          "old": null,
+          "new": "Summer 2027 day camp sign-ups open for family memberships",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships January 13, 2027 for Members January 20, 2027 for Non-members",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-06].kind",
+          "old": null,
+          "new": "open",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships January 13, 2027 for Members January 20, 2027 for Non-members",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-13].date",
+          "old": null,
+          "new": "2027-01-13",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships January 13, 2027 for Members January 20, 2027 for Non-members",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-13].label",
+          "old": null,
+          "new": "Summer 2027 day camp sign-ups open for members",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships January 13, 2027 for Members January 20, 2027 for Non-members",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-13].kind",
+          "old": null,
+          "new": "open",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships January 13, 2027 for Members January 20, 2027 for Non-members",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-20].date",
+          "old": null,
+          "new": "2027-01-20",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships January 13, 2027 for Members January 20, 2027 for Non-members",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-20].label",
+          "old": null,
+          "new": "Summer 2027 day camp sign-ups open for non-members",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships January 13, 2027 for Members January 20, 2027 for Non-members",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-20].kind",
+          "old": null,
+          "new": "open",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "January 6, 2027 for Family Memberships January 13, 2027 for Members January 20, 2027 for Non-members",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-03-31].date",
+          "old": null,
+          "new": "2027-03-31",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "SAVE $10 PER WEEK OF CAMP WHEN YOU REGISTER BEFORE APRIL 1!",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-03-31].date",
+          "old": null,
+          "new": "2027-03-31",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "2027 CAMP PLANNER",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-03-31].label",
+          "old": null,
+          "new": "Last day for $10 off each week of camp",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "SAVE $10 PER WEEK OF CAMP WHEN YOU REGISTER BEFORE APRIL 1!",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-03-31].label",
+          "old": null,
+          "new": "Last day for $10 off each week of camp",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "2027 CAMP PLANNER",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-03-31].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "SAVE $10 PER WEEK OF CAMP WHEN YOU REGISTER BEFORE APRIL 1!",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2027-03-31].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "quote": "2027 CAMP PLANNER",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/].label",
+          "old": null,
+          "new": "Christian Street YMCA summer camp",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/].url",
+          "old": null,
+          "new": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf].label",
+          "old": null,
+          "new": "Christian Street YMCA 2027 camp planner",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf].url",
+          "old": null,
+          "new": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf",
+          "source": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+          "quote": "1724 Christian Street, Philadelphia, PA 19146 schedule 7:00am - 6:00pm child_care 6 - 14 years old",
+          "read": "2026-12-26",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:yous-fitfulness-summer-camp",
+      "kind": "new-listing",
+      "listing": "c:yous-fitfulness-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Yous Fitfulness & Mindfulness Summer Camp",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Yous “Fitfulness & Mindfulness” Summer Camp",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Fitness games, outdoor play, yoga and meditation in one-week sessions at 2212 Spruce St.",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Campers experience a dynamic fusion of fitness games, outdoor play, yoga, and mindfulness",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Fitness games, outdoor play, yoga and meditation in one-week sessions at 2212 Spruce St.",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "2212 Spruce St, Philadelphia, PA 19103",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Campers experience a dynamic fusion of fitness games, outdoor play, yoga, and mindfulness",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 5–10 when the program starts",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "5 - 10 years old at time of program start",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 5,
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "5 - 10 years old at time of program start",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 10,
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "5 - 10 years old at time of program start",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Monday June 15th - Friday June 19th Monday July 6th - Friday July 10th Monday July 27th - Friday July 31st Monday August 17th - Friday August 21st",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to August 21, 2026, in four separate weeks: June 15 to June 19, July 6 to July 10, July 27 to July 31 and August 17 to August 21",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Monday June 15th - Friday June 19th Monday July 6th - Friday July 10th Monday July 27th - Friday July 31st Monday August 17th - Friday August 21st",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to August 21, 2026, in four separate weeks: June 15 to June 19, July 6 to July 10, July 27 to July 31 and August 17 to August 21",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Monday, June 15 – Friday, June 19 • Monday, July 7 – Friday, July 10 • Monday, July 27 – Friday, July 31 • Monday, August 17 – Friday, August 21",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2026-06-15",
+              "2026-06-19"
+            ],
+            [
+              "2026-07-06",
+              "2026-07-10"
+            ],
+            [
+              "2026-07-27",
+              "2026-07-31"
+            ],
+            [
+              "2026-08-17",
+              "2026-08-21"
+            ]
+          ],
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Monday June 15th - Friday June 19th Monday July 6th - Friday July 10th Monday July 27th - Friday July 31st Monday August 17th - Friday August 21st",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2026-06-15",
+              "2026-06-19"
+            ],
+            [
+              "2026-07-06",
+              "2026-07-10"
+            ],
+            [
+              "2026-07-27",
+              "2026-07-31"
+            ],
+            [
+              "2026-08-17",
+              "2026-08-21"
+            ]
+          ],
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Monday, June 15 – Friday, June 19 • Monday, July 7 – Friday, July 10 • Monday, July 27 – Friday, July 31 • Monday, August 17 – Friday, August 21",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3 pm",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Core Hours: 9:00 AM – 3:00 PM",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Early arrival from 8 am, $50 a week. Late pick-up to 5 pm, $100 a week.",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Early Arrival: 8:00 AM (+$50/week) Late Pick-Up: 5:00 PM (+$100/week)",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$425 a week; at least half is due as a deposit",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Cost: $425/week",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$425 a week; at least half is due as a deposit",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "At least half deposit must be paid for your child's spot in the program to be held.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 425,
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Cost: $425/week",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Cost: $425/week",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "2212 Spruce St",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "2212 Spruce St, Philadelphia, PA 19103",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Rittenhouse"
+          ],
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "2212 Spruce St, Philadelphia, PA 19103",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://yous.life/summer-camp-program-philadelphia/",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Campers experience a dynamic fusion of fitness games, outdoor play, yoga, and mindfulness",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://forms.gle/7GifXsQyz4Yo3h5B6",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "ENROLL TODAY",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Enrollment is by the week, with a waitlist once a week fills.",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Enrollment is weekly and spots are intentionally limited",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Enrollment is by the week, with a waitlist once a week fills.",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Once a week fills, a waitlist will open",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page prints its weeks with no year; June 15 was a Monday in 2026, so we take them as last summer’s. Its FAQ starts the July 6 week on July 7. Campers bring lunch and a snack, and the camp is nut-free.",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Monday June 15th - Friday June 19th Monday July 6th - Friday July 10th Monday July 27th - Friday July 31st Monday August 17th - Friday August 21st",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page prints its weeks with no year; June 15 was a Monday in 2026, so we take them as last summer’s. Its FAQ starts the July 6 week on July 7. Campers bring lunch and a snack, and the camp is nut-free.",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Monday, July 7 – Friday, July 10",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page prints its weeks with no year; June 15 was a Monday in 2026, so we take them as last summer’s. Its FAQ starts the July 6 week on July 7. Campers bring lunch and a snack, and the camp is nut-free.",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "A packed lunch & snack",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page prints its weeks with no year; June 15 was a Monday in 2026, so we take them as last summer’s. Its FAQ starts the July 6 week on July 7. Campers bring lunch and a snack, and the camp is nut-free.",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Yous Summer Camp is a peanut- and nut-free program.",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://yous.life/summer-camp-program-philadelphia/].label",
+          "old": null,
+          "new": "Yous summer camp",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Campers experience a dynamic fusion of fitness games, outdoor play, yoga, and mindfulness",
+          "read": "2026-12-26",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://yous.life/summer-camp-program-philadelphia/].url",
+          "old": null,
+          "new": "https://yous.life/summer-camp-program-philadelphia/",
+          "source": "https://yous.life/summer-camp-program-philadelphia/",
+          "quote": "Campers experience a dynamic fusion of fitness games, outdoor play, yoga, and mindfulness",
+          "read": "2026-12-26",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}

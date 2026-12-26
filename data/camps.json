@@ -262,6 +262,129 @@
    ]
   },
   {
+   "id": "christian-street-ymca-day-camp",
+   "name": "Christian Street YMCA summer camp",
+   "what": "Age-grouped day camp at the Christian Street Y, for families in Graduate Hospital, Point Breeze, Hawthorne and the rest of South Philadelphia.",
+   "types": [
+    "daycamp"
+   ],
+   "ages": "Ages 6–14",
+   "ageMin": 6,
+   "ageMax": 14,
+   "season": 2027,
+   "weeks": "June 14 to August 20, 2027, booked by the week",
+   "hours": "7 am to 6 pm",
+   "extended": "Before and after care are included in the price.",
+   "cost": "$265 a week for members and $335 for non-members. $10 off each week when you register before April 1.",
+   "weekly": 265,
+   "price": "paid",
+   "aid": "The Y’s Financial Assistance Program is available to members who qualify. The Christian Street Y accepts subsidy.",
+   "address": "1724 Christian St",
+   "neighborhoods": [
+    "Graduate Hospital"
+   ],
+   "phone": "215-608-5823",
+   "website": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+   "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members.",
+   "note": "The phone number is the Greater Philadelphia YMCA’s main line.",
+   "dates": [
+    {
+     "date": "2027-01-06",
+     "label": "Summer 2027 day camp sign-ups open for family memberships",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-13",
+     "label": "Summer 2027 day camp sign-ups open for members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-20",
+     "label": "Summer 2027 day camp sign-ups open for non-members",
+     "kind": "open"
+    },
+    {
+     "date": "2027-03-31",
+     "label": "Last day for $10 off each week of camp",
+     "kind": "early"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Christian Street YMCA summer camp",
+     "url": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/"
+    },
+    {
+     "label": "Christian Street YMCA 2027 camp planner",
+     "url": "https://www.philaymca.org/app/uploads/2026/12/Christian-Street-YMCA-Day-Camp-2027-Summer-Planner.pdf"
+    }
+   ],
+   "checked": "2026-12-26",
+   "check": {
+    "url": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+    "how": "browser",
+    "look": "Registration dates, address, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+    "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text."
+   }
+  },
+  {
+   "id": "yous-fitfulness-summer-camp",
+   "name": "Yous Fitfulness & Mindfulness Summer Camp",
+   "what": "Fitness games, outdoor play, yoga and meditation in one-week sessions at 2212 Spruce St.",
+   "types": [
+    "movement"
+   ],
+   "ages": "Ages 5–10 when the program starts",
+   "ageMin": 5,
+   "ageMax": 10,
+   "season": 2026,
+   "weeks": "June 15 to August 21, 2026, in four separate weeks: June 15 to June 19, July 6 to July 10, July 27 to July 31 and August 17 to August 21",
+   "runs": [
+    [
+     "2026-06-15",
+     "2026-06-19"
+    ],
+    [
+     "2026-07-06",
+     "2026-07-10"
+    ],
+    [
+     "2026-07-27",
+     "2026-07-31"
+    ],
+    [
+     "2026-08-17",
+     "2026-08-21"
+    ]
+   ],
+   "hours": "9 am to 3 pm",
+   "extended": "Early arrival from 8 am, $50 a week. Late pick-up to 5 pm, $100 a week.",
+   "cost": "$425 a week; at least half is due as a deposit",
+   "weekly": 425,
+   "price": "paid",
+   "address": "2212 Spruce St",
+   "neighborhoods": [
+    "Rittenhouse"
+   ],
+   "website": "https://yous.life/summer-camp-program-philadelphia/",
+   "registerUrl": "https://forms.gle/7GifXsQyz4Yo3h5B6",
+   "signup": "Enrollment is by the week, with a waitlist once a week fills.",
+   "note": "The page prints its weeks with no year; June 15 was a Monday in 2026, so we take them as last summer’s. Its FAQ starts the July 6 week on July 7. Campers bring lunch and a snack, and the camp is nut-free.",
+   "sources": [
+    {
+     "label": "Yous summer camp",
+     "url": "https://yous.life/summer-camp-program-philadelphia/"
+    }
+   ],
+   "checked": "2026-12-26",
+   "check": {
+    "url": "https://yous.life/summer-camp-program-philadelphia/",
+    "how": "fetch",
+    "look": "Weeks, ages, hours, care fees and price are in the block at the top; the FAQ further down repeats them.",
+    "notes": "Read with a plain fetch and a headless browser on 2026-12-26. The home page did not finish loading that day, but this page did."
+   }
+  },
+  {
    "id": "queen-and-rook-camp",
    "name": "Queen & Rook Game Cafe",
    "what": "Kids learn how board games work, try trading card games and D&D, visit the retro arcade and play outside each day.",
