@@ -46,10 +46,10 @@ const OWNER = [
   ['Listings', ['Listings', 'Premium listings', 'Families asking']],   // Listings: step A3
   ['Words and emails', ['Edit the site’s wording', 'The site’s emails', 'Emails out']],   // Emails out: step A2
   ['Numbers', ['Site numbers', 'By school']],
-  ['Running the site', ['What the autopilot merged', 'School closings', 'Switches']],   // School closings: step P8
+  ['Running the site', ['What the autopilot merged', 'School closings', 'Switches', 'Who did what']],   // School closings: step P8; Who did what: step A4
   ['People', ['People']],
 ];
-const ADDRESSES = ['home/', 'needs/', 'claims/', 'updates/', 'queue/', 'listings/', 'premium/', 'requests/', '', 'emails/', 'sent/', 'stats/', 'stats/schools/', 'autopilot/', 'switches/', 'people/'];
+const ADDRESSES = ['home/', 'needs/', 'claims/', 'updates/', 'queue/', 'listings/', 'premium/', 'requests/', '', 'emails/', 'sent/', 'stats/', 'stats/schools/', 'autopilot/', 'switches/', 'actions/', 'people/'];
 
 test('the frame: every admin page is in it, with a top bar and the side menu and neither the public menu nor the footer; quiet and out of search engines; the sign-in page as it was', async ({ site }) => {
   const owner = site.adminCookie();

@@ -5,13 +5,15 @@
 // one listing on one page. Opens with Listings. A manager's name or address, what a manager wrote, and every button
 // need Decide, checked here; without it the names are never read from the database at all. Nothing here changes
 // anything: the buttons post to /edit/claims/, where things are decided, and it sends them back here ("back").
-// Counts, never who, for families, and nothing about a child.
+// Counts, never who, for families, and nothing about a child. What the team did about a listing (step A4) is on its page
+// for someone with Decide or Publish, and a download with managers' addresses in it is a line on Who did what.
 // Generated into edit/listings/index.php by build.mjs, which fills in the marked lines (the config with every listing
 // as the site has it, the sign-in check, the shared code, and the API's own functions for a listing's numbers, space,
 // asks and events, so this page and a manager's give one answer) and lays out the page from the parts after /*HERO*/
 // and /*BODY*/; edit this file, not the copy in dist/.
 /*CONFIG*/
 /*AUTH*/
+/*ACTIONS*/
 /*GH*/
 /*CONTENT*/
 /*EVENTS*/
@@ -24,6 +26,7 @@ function db() { return edit_db(); }
 function event_rule_words($rule) { return isset(CONTENT_RULES[$rule]) ? CONTENT_RULES[$rule] : 'It was declined.'; }
 edit_open(array('listings'));
 $decide = edit_can('decide');
+$seesDid = $decide || edit_can('publish');
 function le($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
 function ln($n) { return $n ? number_format($n) : '<span class="nil">0</span>'; }
 function lplural($n, $one, $many) { return number_format($n) . ' ' . ($n === 1 ? $one : $many); }
@@ -100,6 +103,9 @@ if ($one) {
     $edits[] = $e;
   }
   // Reviews: the ones on the site are the build's count; here, the ones not on it yet and why. Never a review's words.
+  // What the team did about it (step A4), newest first, with who: the last ten.
+  list($did, $didN) = $seesDid ? did_rows($db, array('about' => $key), 10) : array(array(), 0);
+  $didWho = $did ? did_names($db, array_column($did, 'who')) : array();
   $reviews = lst_rows($db, "SELECT status, hold, created FROM reviews WHERE listing = ? AND status IN ('new', 'held') ORDER BY created DESC", array($key));
 }
 
@@ -117,6 +123,7 @@ if (!$one) {
   uasort($rows, function ($a, $b) { return strcasecmp($a[0]['n'], $b[0]['n']); });   // A to Z, whatever anyone pays
   $q = array_filter($f, 'strlen');
   if (isset($_GET['download'])) {
+    if ($decide) edit_did('listings_file', '', array('n' => lplural(count($rows), 'listing', 'listings')));
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="listings-' . today_ny() . '.csv"');
     header('X-Content-Type-Options: nosniff');
@@ -270,6 +277,12 @@ $btn = function ($do, $label, $cls = 'btn') { return '<button class="' . $cls . 
     <p><?php echo $one['r'] ? lplural($one['r'], 'review', 'reviews') . ' on the site.' : 'None on the site.'; ?></p>
     <?php if ($reviews) { ?><ul><?php foreach ($reviews as $r) { ?><li>Sent <?php echo le(lst_day($r['created'])); ?>: <?php echo $r['status'] === 'held' ? 'held. ' . le(isset(REVIEW_HOLDS[$r['hold']]) ? REVIEW_HOLDS[$r['hold']] : 'It needs a look.') : 'being checked'; ?></li><?php } ?></ul><?php if ($decide) { ?><p><a href="../needs/#reviews">Open Needs you</a></p><?php } ?><?php } ?>
   </section>
+
+  <?php if ($seesDid) { ?><section id="did">
+    <h2>What the team did<?php if ($didN) echo ' (' . ($didN > count($did) ? 'the last ' . count($did) . ' of ' . number_format($didN) : $didN) . ')'; ?></h2>
+    <?php if (!$did) { ?><p>Nothing yet, or nothing since this began to be kept.</p><?php } else { ?><ul class="did-short"><?php foreach ($did as $r) { ?><li><?php echo le(did_when($r['at'], 'M j, Y, g:i a')); ?>, <b><?php echo le($didWho[$r['who']] ?? $r['who']); ?></b>: <?php echo le($r['line']); ?>.</li><?php } ?></ul>
+    <?php if (edit_can('publish')) { ?><p><a href="../actions/?l=<?php echo le(rawurlencode($key)); ?>">See them on Who did what</a></p><?php } ?><?php } ?>
+  </section><?php } ?>
 <?php } else { ?>
 <?php if ($key !== '') { ?><p class="flag" role="status">There’s no listing at that address on the site now.</p><?php } ?>
   <form method="get" action="./" class="panel lst-filter" role="search">

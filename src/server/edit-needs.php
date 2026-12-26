@@ -30,8 +30,12 @@
 // needs Switches: one commit to data/autopilot.json, keeping the runs' mode. Since step W2, under the gate's reasons:
 // what the review run said about the commit it is at (its rule in the site's words, and its sentences), which is
 // never posted on GitHub, and when its last answer came in.
+//
+// Every button here that decides something writes a line on Who did what once it is done (step A4: edit_did(), from
+// src/server/actions.php). The buttons that post to other pages' handlers are written there.
 /*CONFIG*/
 /*AUTH*/
+/*ACTIONS*/
 /*GH*/
 /*AUTOPILOT*/
 /*MAIL*/
@@ -96,6 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $msg = 'That didn’t go through. Try again.';
   $jump = '';
   $mid = isset($_POST['mail']) ? (int) $_POST['mail'] : 0;
+  // Mail for you. Who did what names the email by its number here (m12), never who wrote it or a word of it.
   if ($ok && in_array($do, array('mail_send', 'mail_done', 'mail_queue'), true)) {
     $jump = '#mail';
     $row = null;
@@ -109,11 +114,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           $text = isset($_POST['text']) && is_string($_POST['text']) ? trim(str_replace("\r", '', substr($_POST['text'], 0, 20000))) : '';
           if ($text === '') $msg = 'Write the reply first: it was empty.';
           elseif (!mail_reply_add($db, $mailKey, $mid, $text, 'owner')) $msg = 'The reply couldn’t be queued: the message can’t be opened on this server.';
-          else { mail_set_state($db, $mid, 'answered'); mail_settle_item($db, $mid, 'answered', time()); $msg = 'Your reply is on its way. The mailbox script sends it within ten minutes, from the site’s address, in the email’s own thread.'; }
-        } elseif ($do === 'mail_done') { mail_set_state($db, $mid, 'closed'); mail_settle_item($db, $mid, 'held', -5); $msg = 'Done: no reply goes out.'; }
+          else { mail_set_state($db, $mid, 'answered'); mail_settle_item($db, $mid, 'answered', time()); edit_did('mail_send', 'm' . $mid); $msg = 'Your reply is on its way. The mailbox script sends it within ten minutes, from the site’s address, in the email’s own thread.'; }
+        } elseif ($do === 'mail_done') { mail_set_state($db, $mid, 'closed'); mail_settle_item($db, $mid, 'held', -5); edit_did('mail_done', 'm' . $mid); $msg = 'Done: no reply goes out.'; }
         else {
           mail_set_state($db, $mid, 'queued', '');
           $db->prepare("UPDATE queue_items SET state = 'open', outcome = '', told = 0 WHERE id = ? AND state IN ('held', 'waiting')")->execute(array('m' . $mid));
+          edit_did('mail_queue', 'm' . $mid);
           $msg = 'It goes to the research runs with the next write of the queue, within the hour.';
         }
       } catch (Exception $e) { $msg = 'That couldn’t be saved.'; }
@@ -132,6 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       try {
         $db->prepare("UPDATE reviews SET status = 'declined', decided = ? WHERE id = ?")->execute(array(time(), $rid));
         $db->prepare("UPDATE queue_items SET state = 'closed', outcome = 'declined', told = -6, decided = ? WHERE id = ?")->execute(array(time(), $rid));
+        edit_did('review_no', (string) $r['listing'], array('name' => nlabel($r['listing'])));
         $msg = 'Declined. It won’t go on the site, and the reviewer isn’t emailed.';
       } catch (Exception $e) { $msg = 'That couldn’t be saved.'; }
     }
@@ -154,6 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $db->prepare("INSERT OR IGNORE INTO queue_items (id, kind, email, listing, what, seen, state, outcome, decided, told) VALUES (?, 'review', ?, ?, ?, ?, 'closed', 'published', ?, 0)")->execute(array($rid, (string) $r['email'], (string) $r['listing'], nlabel($r['listing']), time(), time()));
             $db->prepare("UPDATE queue_items SET state = 'closed', outcome = 'published', decided = ? WHERE id = ? AND told <= 0")->execute(array(time(), $rid));
           } catch (Exception $e) { /* the commit stands; the thank-you just doesn't go */ }
+          edit_did('review_ok', (string) $r['listing'], array('name' => nlabel($r['listing'])));
           $msg = 'Published: it’s on data/reviews.json on main' . ($put[1] !== '' ? ' (commit ' . $put[1] . ')' : '') . ', the site rebuilds in a few minutes, and the reviewer gets a thank-you within the hour.';
         }
       }
@@ -169,9 +177,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sid = isset($_POST['source']) ? (int) $_POST['source'] : 0;
     $jump = '#sources';
     try {
-      $st = $db->prepare("SELECT id FROM event_sources WHERE id = ? AND ok = 0"); $st->execute(array($sid));
-      if (!$st->fetch()) $msg = 'That page was already decided.';
-      else { $db->prepare('UPDATE event_sources SET ok = ? WHERE id = ?')->execute(array($do === 'source_yes' ? 1 : -1, $sid)); $msg = $do === 'source_yes' ? 'Yes: the queue run reads it at its next run, and its events wait for the manager’s OK.' : 'No: it isn’t read. Its manager sees that on their Events tab and types events in instead.'; }
+      $st = $db->prepare("SELECT id, listing FROM event_sources WHERE id = ? AND ok = 0"); $st->execute(array($sid)); $src = $st->fetch(PDO::FETCH_ASSOC);
+      if (!$src) $msg = 'That page was already decided.';
+      else { $db->prepare('UPDATE event_sources SET ok = ? WHERE id = ?')->execute(array($do === 'source_yes' ? 1 : -1, $sid)); edit_did($do, (string) $src['listing'], array('name' => nlabel($src['listing']))); $msg = $do === 'source_yes' ? 'Yes: the queue run reads it at its next run, and its events wait for the manager’s OK.' : 'No: it isn’t read. Its manager sees that on their Events tab and types events in instead.'; }
     } catch (Exception $e) { $msg = 'That couldn’t be done: the database isn’t ready for events pages yet.'; }
   }
   // The notice to everyone already in a share group (step C10): once, and only while the switch is on.
@@ -182,7 +190,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
       $db->exec("INSERT OR IGNORE INTO meta (k, v) VALUES ('who_notice_upto', '0')");
       $st = $db->prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('who_notice_at', ?)"); $st->execute(array((string) time()));
-      $msg = $st->rowCount() ? 'On its way: the first emails go within ten minutes, one to each person. Emails out counts them.' : 'It was already sent. It only goes once.';
+      $sent = $st->rowCount() > 0;
+      if ($sent) edit_did('groups_notice');
+      $msg = $sent ? 'On its way: the first emails go within ten minutes, one to each person. Emails out counts them.' : 'It was already sent. It only goes once.';
     } catch (Exception $e) { $msg = 'That couldn’t be done. Try again in a minute.'; }
   }
   // A held payment (step P7): set aside once it is dealt with in Stripe.
@@ -192,22 +202,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
       $st = $db->prepare("SELECT * FROM stripe_events WHERE id = ? AND state = 'held'"); $st->execute(array($pid)); $ev = $st->fetch(PDO::FETCH_ASSOC);
       if (!$ev) $msg = 'That payment was already dealt with.';
-      else { $db->prepare("UPDATE stripe_events SET state = 'aside', decided = ? WHERE id = ?")->execute(array(time(), $pid)); $msg = 'Set aside. Nothing changed on the site.'; }
+      else { $db->prepare("UPDATE stripe_events SET state = 'aside', decided = ? WHERE id = ?")->execute(array(time(), $pid)); edit_did('pay_aside', isset($ev['listing']) ? (string) $ev['listing'] : ''); $msg = 'Set aside. Nothing changed on the site.'; }
     } catch (Exception $e) { $msg = 'That couldn’t be done: the database isn’t ready for payments yet.'; }
   }
   elseif ($ok && !$ready && in_array($do, array('approve', 'decline', 'switch', 'code_approve', 'code_decline', 'code_mode', 'sync'), true)) $msg = 'GitHub can’t be reached from here: the key file is missing on the server.';
   elseif ($ok && in_array($do, array('approve', 'decline', 'switch', 'code_approve', 'code_decline', 'code_mode'), true) && !gh_allowed('needs-write', 30)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
-  elseif ($ok && $do === 'approve' && $pr > 0) { list($done, $msg) = ap_approve($ctx, $pr, isset($_POST['head']) && is_string($_POST['head']) ? $_POST['head'] : ''); if (!$done) $jump = '#pr-' . $pr; }
-  elseif ($ok && $do === 'decline' && $pr > 0) list($done, $msg) = ap_decline($ctx, $pr);
+  elseif ($ok && $do === 'approve' && $pr > 0) { list($done, $msg) = $did = ap_approve($ctx, $pr, isset($_POST['head']) && is_string($_POST['head']) ? $_POST['head'] : ''); edit_did_pr('run_ok', $pr, $did); if (!$done) $jump = '#pr-' . $pr; }
+  elseif ($ok && $do === 'decline' && $pr > 0) { list($done, $msg) = $did = ap_decline($ctx, $pr); edit_did_pr('run_no', $pr, $did); }
   // A code pull request (step W1): Approve merges the commit shown, Decline closes it.
-  elseif ($ok && $do === 'code_approve' && $pr > 0) { list($done, $msg) = ap_code_approve($ctx, $pr, isset($_POST['head']) && is_string($_POST['head']) ? $_POST['head'] : ''); $jump = $done ? '#code' : '#code-' . $pr; }
-  elseif ($ok && $do === 'code_decline' && $pr > 0) { list($done, $msg) = ap_code_decline($ctx, $pr); $jump = '#code'; }
-  elseif ($ok && $do === 'code_mode') { list($done, $msg) = ap_code_mode_set($ctx, isset($_POST['to']) && is_string($_POST['to']) ? $_POST['to'] : ''); $jump = '#switch'; }
+  elseif ($ok && $do === 'code_approve' && $pr > 0) { list($done, $msg) = $did = ap_code_approve($ctx, $pr, isset($_POST['head']) && is_string($_POST['head']) ? $_POST['head'] : ''); edit_did_pr('code_ok', $pr, $did); $jump = $done ? '#code' : '#code-' . $pr; }
+  elseif ($ok && $do === 'code_decline' && $pr > 0) { list($done, $msg) = $did = ap_code_decline($ctx, $pr); edit_did_pr('code_no', $pr, $did); $jump = '#code'; }
+  elseif ($ok && $do === 'code_mode') { $to = isset($_POST['to']) && is_string($_POST['to']) ? $_POST['to'] : ''; list($done, $msg) = $did = ap_code_mode_set($ctx, $to); if (isset($did[2])) edit_did('ap_code', 'code', array('name' => $to)); $jump = '#switch'; }
   elseif ($ok && $do === 'switch') {
     $to = isset($_POST['to']) && is_string($_POST['to']) ? $_POST['to'] : '';
     $passed = $db !== null && ap_report($db, $today)['passed'];
     if ($to === 'on' && !$passed && empty($_POST['anyway'])) { $msg = 'The shadow test hasn’t been passed yet. To switch on anyway, tick the box beside the button.'; $jump = '#switch'; }
-    else list($done, $msg) = ap_mode_set($ctx, $to);
+    else { list($done, $msg) = $did = ap_mode_set($ctx, $to); if (isset($did[2])) edit_did('ap_mode', 'autopilot', array('name' => $to)); }
   } elseif ($ok && $do === 'looked' && $db !== null) {
     $n = isset($_POST['n']) ? (int) $_POST['n'] : 0;
     try { $db->prepare('UPDATE ap_changes SET looked = ? WHERE pr = ? AND n = ?')->execute(array(time(), $pr, $n)); $msg = 'Noted: it looks right.'; } catch (Exception $e) { $msg = 'That couldn’t be noted.'; }

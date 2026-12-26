@@ -73,9 +73,9 @@ test('the way in: one "Admin" link for someone on the team and none for a parent
   await to.open('/');
   eq(await op.locator('#admin-link').count(), 1, 'a stale note still draws the one door');
   await to.open('/edit/switches/');
-  eq(await op.evaluate(() => localStorage.getItem('pas-team').split(',').length), 17, 'the note is brought up to date');   // 17 pages since step P9a's By school
+  eq(await op.evaluate(() => localStorage.getItem('pas-team').split(',').length), 18, 'the note is brought up to date');   // 18 pages since step A4's Who did what
   const all = await sideMenu(op);
-  eq(all.flatMap(g => g[1]).length, 17); deepEq(all.map(g => g[0]), ['', 'To do', 'Listings', 'Words and emails', 'Numbers', 'Running the site', 'People']);
+  eq(all.flatMap(g => g[1]).length, 18); deepEq(all.map(g => g[0]), ['', 'To do', 'Listings', 'Words and emails', 'Numbers', 'Running the site', 'People']);
   eq(to.errors.length, 0, to.errors.join('\n'));
   await to.close();
 

@@ -916,7 +916,13 @@ republishes in a few minutes. A revert that clashes with a later change is refus
 the Revert button on GitHub, which shows the clash. An entry says when an email about the change may already have
 gone out, because an email can't be recalled: senders told "it's on the site" (from `queue_items`), and, for dates,
 notes and new schools, a morning send at 8 since the merge. The log opens with `decide` or `publish`; Undo needs
-`publish`.
+`publish`. Since step A4 a merge someone approved on Needs you says so and who ("by hand, approved on Needs you by …"); one
+pressed on GitHub, or from before that step, only says "by hand".
+
+**Who pressed what.** Each Approve, Decline, Undo, mode change, review, event, email and queue item decided on these pages
+is a line on Who did what, `/edit/actions/`, with the person (step A4; "Who did what" in `docs/setup.md`). The functions in
+`autopilot.php` that act on a pull request or a mode say whether they did something this time (a third part, `done` or
+`started`), so a second press on something already done leaves no second line.
 
 **Where it's kept.** The pages look at GitHub at most every five minutes ("Look again" asks now): the runs' pull
 requests changed since the last look, the gate's comment on each, who merged it, and each merged one's evidence file,

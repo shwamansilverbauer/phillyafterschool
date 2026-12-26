@@ -374,6 +374,8 @@ function tidy(): void {
   q("UPDATE mail_in SET sealed = '', draft = '', scrubbed = '' WHERE created < ? AND state != 'held' AND sealed != ''", array($t - MAIL_KEEP_DAYS * 86400));
   q("UPDATE mail_out SET sealed = '' WHERE state != 'waiting' AND created < ? AND sealed != ''", array($t - 30 * 86400));
   q('DELETE FROM mail_nonce WHERE t < ?', array($t - 900));
+  // Who did what on the admin pages (step A4): a line is kept two years. The pages make the table with their first line.
+  try { q('DELETE FROM edit_actions WHERE at < ?', array($t - 730 * 86400)); } catch (Exception $e) { /* no line yet */ }
   // Photo files whose record has gone (a deleted account, a replaced or declined photo).
   $dir = data_dir() . '/photos';
   if (is_dir($dir)) foreach ((array) @scandir($dir) as $f) {

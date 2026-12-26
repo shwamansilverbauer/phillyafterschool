@@ -103,6 +103,12 @@ the site check, the last publish and the copy off the host stand, and a failed p
 phones at once. Both come from the hourly `push_run`. So does one notification for each code pull request the gate
 held (step W1, `code_watch()`), the first time the hourly job sees it held.
 
+**Who did what** (step A4): when something on the site changed and nobody remembers doing it, `/edit/actions/` says who
+approved, declined, published, undid or switched it, and when. It is the `edit_actions` table in the accounts database, so
+the daily copy carries it; lines are kept two years, and cleared by the same tidying (`tidy()`) as everything else that
+expires. A line that couldn't be kept never stops the action: it is in the server's PHP error log as "Who did what: a line
+couldn't be kept", with the reason. See "Who did what" in `docs/setup.md`.
+
 **Code that merges by itself** (step W1; "Code pull requests" in `docs/listings.md`). With "Code merges by itself" on,
 a code pull request is built and tested three times before it is live: on its own test merge when it is opened or
 pushed to (the gate's read-only job), on its test merge with that hour's `main` (the hourly merge's read-only job), and

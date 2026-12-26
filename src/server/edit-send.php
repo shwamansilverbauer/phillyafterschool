@@ -18,9 +18,11 @@
 // Publishing needs a token in a file next to the public folder, phillyafterschool-github.key: a fine-grained GitHub
 // token that can read and write this one repository's contents and nothing else. It is put there by hand and is
 // never in this repository. Without it, publishing says so and the email path still works.
+// Publishing, putting a version back, and a change of who is on the team are lines on Who did what (step A4).
 /*MAILER*/
 /*CONFIG*/
 /*AUTH*/
+/*ACTIONS*/
 function out($ok, $msg, $code, $extra = array()) {
   http_response_code($code);
   header('Content-Type: application/json; charset=utf-8');
@@ -138,7 +140,9 @@ if ($action === 'notes' || $action === 'note' || $action === 'note_done' || $act
     $email = strtolower(tidy(isset($in['email']) ? $in['email'] : '', 120));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, 'That doesn’t look like an email address.', 400);
     if ($action === 'editor_drop') {
+      $st = $db->prepare('SELECT name FROM editors WHERE email = ?'); $st->execute(array($email)); $gone = (string) $st->fetchColumn();
       $st = $db->prepare('DELETE FROM editors WHERE email = ?'); $st->execute(array($email));
+      if ($st->rowCount()) edit_did('person_remove', $email, array('name' => $gone));
       out(true, 'Removed.', 200, array('editors' => editors_list($db, true)));
     }
     $name = tidy(isset($in['name']) ? $in['name'] : '', 40);
@@ -146,9 +150,11 @@ if ($action === 'notes' || $action === 'note' || $action === 'note_done' || $act
     global $EDIT_TEAM;
     if ((int) $db->query('SELECT COUNT(*) FROM editors')->fetchColumn() >= (int) $EDIT_TEAM['limit']) out(false, 'That is as many people as the team can have.', 400);
     // The Editor preset, as before step A1. Someone already on the team keeps what they can do.
+    $st = $db->prepare('SELECT 1 FROM editors WHERE email = ?'); $st->execute(array($email)); $had = (bool) $st->fetchColumn();
     $st = $db->prepare('INSERT INTO editors (email, name, added, added_by, can, preset) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET name = excluded.name');
     $st->execute(array($email, $name, time(), $me['email'], implode(',', $EDIT_TEAM['presets']['editor']['can']), 'editor'));
     note("editor added by " . ($me['email'] !== '' ? 'an admin' : 'the password'));
+    if (!$had) edit_did('person_add', $email, array('name' => $name, 'thing' => $EDIT_TEAM['presets']['editor']['name']));
     out(true, $name . ' can edit by signing in to the site with that address.', 200, array('editors' => editors_list($db, true)));
   }
   if ($action === 'note') {
@@ -257,6 +263,7 @@ if ($action === 'restore') {
   list($ok, $what, $url) = gh_write_copy($old[0], $cur[1], 'Copy: the version from ' . substr($sha, 0, 7) . ' put back' . ($name !== '' ? ' by ' . $name : '') . ', ' . gmdate('j M Y'));
   if (!$ok) out(false, $what, 502);
   note('restored ' . substr($sha, 0, 7) . ' as ' . $what);
+  edit_did('copy_restore', $what, array('name' => substr($sha, 0, 7), 'commit' => $what));
   out(true, 'Restored. The site updates in a few minutes.', 200, array('commit' => $what, 'url' => $url));
 }
 
@@ -314,6 +321,7 @@ if ($publishing) {
   list($ok, $what, $url) = gh_write_copy($merged, $sha, $message);
   if (!$ok) { note('publish failed: ' . $what); out(false, $what, 502); }
   note("published $count as $what" . ($name !== '' ? " by $name" : ''));
+  edit_did('copy_publish', $what, array('n' => $count, 'commit' => $what));   // who is the account, whatever name was typed
   $ndb = notes_db();
   if ($ndb !== null && $touched) {
     try { $ndb->exec("UPDATE copy_notes SET done = " . time() . ", done_by = " . $ndb->quote($name) . ", done_how = 'published' WHERE done = 0 AND copy_id IN (" . implode(',', array_map(array($ndb, 'quote'), $touched)) . ")"); } catch (Exception $e) { /* notes stay open */ }

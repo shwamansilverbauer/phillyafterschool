@@ -151,7 +151,7 @@ test('each preset opens only its pages: Marketing edits wording, sees numbers an
   eq((await team(sam)).join(' '), 'edit/home/ edit/stats/ edit/stats/schools/ edit/switches/ edit/listings/ edit/claims/ edit/premium/ edit/updates/ edit/requests/ edit/');   // Listings opens with Listings (step A3)
   eq((await team(rae)).join(' '), 'edit/home/ edit/switches/ edit/ edit/emails/ edit/sent/');   // Emails out opens with Emails (step A2)
   const own = await teamOf(ctx, site.admins[0]);
-  ok(own.admin === true); ok(own.team.includes('edit/people/') && own.team.includes('edit/needs/') && own.team.length === 17, own.team.join(' '));   // 17 since step P9a's By school
+  ok(own.admin === true); ok(own.team.includes('edit/people/') && own.team.includes('edit/needs/') && own.team.length === 18, own.team.join(' '));   // 18 since step A4's Who did what
   ok(!('team' in (await teamOf(ctx, other))), 'a parent is told nothing');
   // site.js draws its one door, "Admin", while the account opens any admin page, and forgets it on signing out; the
   // server writes each person's side menu itself (step A10).
