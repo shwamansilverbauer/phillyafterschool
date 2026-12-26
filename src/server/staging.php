@@ -324,6 +324,14 @@ function staging_seed(PDO $db): void {
       $team = null; foreach (pas_staging_people() as $p) if ($p['role'] === 'team') $team = $p;
       $can = isset($CFG['team']['presets']['marketing']['can']) && is_array($CFG['team']['presets']['marketing']['can']) ? implode(',', $CFG['team']['presets']['marketing']['can']) : 'wording,numbers,listings';
       $db->prepare("INSERT OR IGNORE INTO editors (email, name, added, added_by, can, preset) VALUES (?, ?, ?, ?, ?, 'marketing')")->execute(array($team['email'], $team['first'] . ' ' . $team['last'], $t, PAS_STAGING_OWNER, $can));
+      // Who did what (step A4): a few lines, as if the owner had set the listings up and the team member had published some
+      // wording, so the page and a listing's own page have something to show (the table is made here as did_db() makes it).
+      $db->exec("CREATE TABLE IF NOT EXISTS edit_actions (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, who TEXT NOT NULL, what TEXT NOT NULL, about TEXT NOT NULL DEFAULT '', line TEXT NOT NULL)");
+      $did = $db->prepare('INSERT INTO edit_actions (at, who, what, about, line) VALUES (?, ?, ?, ?, ?)');
+      $did->execute(array($t - 90000, PAS_STAGING_OWNER, 'person_add', $team['email'], 'Added ' . $team['first'] . ' ' . $team['last'] . ' to the team as Marketing'));
+      if (isset($mine[2])) $did->execute(array($t - 7200, PAS_STAGING_OWNER, 'claim_grant', $mine[2], 'Gave ' . $l[$mine[2]]['n'] . ' to an account by hand'));
+      if ($mine) $did->execute(array($t - 7000, PAS_STAGING_OWNER, 'premium_on', $mine[0], 'Made ' . $l[$mine[0]]['n'] . ' premium'));
+      $did->execute(array($t - 3600, $team['email'], 'copy_publish', '', 'Published 2 changes to the site’s wording'));
     }
     $db->exec("INSERT INTO meta (k, v) VALUES ('staging_seeded', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
     $db->exec('COMMIT');

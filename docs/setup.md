@@ -165,7 +165,7 @@ below).
 | Emails out, `/edit/sent/` (step A2) | `emails` | |
 | Site numbers, `/edit/stats/` | `numbers` | |
 | By school, `/edit/stats/schools/` (step P9a) | `numbers` | |
-| Listings, `/edit/listings/` (step A3) | `listings`, to read and to download | Managers' names and addresses, on the page and in the download, what a manager wrote, the photos, and every button (they post to `/edit/claims/`): `decide` |
+| Listings, `/edit/listings/` (step A3) | `listings`, to read and to download | Managers' names and addresses, on the page and in the download, what a manager wrote, the photos, and every button (they post to `/edit/claims/`): `decide`. What the team did about a listing, with who (step A4): `decide` or `publish` |
 | Families asking, `/edit/requests/` | `listings` | |
 | Claims, `/edit/claims/` | `listings`, to read | Every button ("Events: up to 10" among them), the "Who" column and the grant form: `decide` |
 | Premium listings, `/edit/premium/` | `listings`, to read | Turn premium off, the tile buttons and the "Who runs it" column: `decide`. Not built while premium is `off` |
@@ -175,6 +175,7 @@ below).
 | What the autopilot merged, `/edit/autopilot/` | `decide` or `publish` | Undo on a run's merge: `publish`. Undo on a code merge: `publish-code` (owners) |
 | School closings, `/edit/closures/` (step P8) | `decide` or `publish` | Take it back and the dry run: `publish` |
 | Switches, `/edit/switches/` | Anyone on the team, to read | Turning one: `switches` |
+| Who did what, `/edit/actions/` (step A4) | `publish` (only owners have it until step A5) | It has none |
 | People, `/edit/people/` | Owners | |
 
 - **The server decides.** `edit_can()` in `editAuthPhp()` (`build.mjs`) answers yes for an owner, otherwise what the
@@ -196,7 +197,7 @@ below).
   by whom, and which pages they can open), and every add, change and removal emails each owner, by the site's own mailer.
   Both emails are editable on `/edit/emails/` ("You're on the team", "Someone added to the team, changed or removed").
   Twenty changes an hour (`phillyafterschool-people-write.json` next to the public folder counts them). An owner's
-  address can't be added or changed there.
+  address can't be added or changed there. Each change is a line on Who did what (below), with who made it.
 - **The admin home** (`/edit/home/`, `src/server/edit-home.php`) is every page the person can open on one page: what
   waits on Needs you that is theirs to do, by kind, each switch on or off, and a card for each of their pages with a line
   about it and its count where there is one, under the side menu's headings in its order. Counts only. The "Admin"
@@ -250,7 +251,7 @@ address changed, and no permission did.
   | Listings | Listings (step A3), Premium listings, Families asking |
   | Words and emails | Edit the site's wording, The site's emails, Emails out (step A2) |
   | Numbers | Site numbers, By school (step P9a) |
-  | Running the site | What the autopilot merged, School closings, Switches |
+  | Running the site | What the autopilot merged, School closings, Switches, Who did what (step A4) |
   | People | People |
 
 - **A new admin page** gets its row in `TEAM_PAGES` and a place in `TEAM_GROUPS`. That is all it takes to be in the
@@ -272,6 +273,49 @@ address changed, and no permission did.
 - **How the helpers reach each page.** The PHP the frame needs (`admin_groups()`, `admin_counts()`, `admin_side()`,
   from `adminFramePhp()`) is written at the top of each admin page's layout. PHP binds a file's top-level functions
   before it runs it, so the admin home's own code, which comes first in its file, calls `admin_counts()` as well.
+
+### Who did what
+
+Step A4 of the master plan. `/edit/actions/` (`src/server/edit-actions.php`) is one line for each thing someone on the
+team decided from the admin pages, newest first, a hundred to a page, under the day it was done: the time, who, and what,
+with a link to what it is about. Two filters, by person and by kind, and a listing's own lines from its page on Listings
+(`?l=<key>`). It opens with `publish` and only reads. There is no switch, as with every admin page.
+
+- **The record** is the `edit_actions` table in the accounts database, made with the first line: `at`, `who` (the team
+  member's address), `what` (a word from a fixed list), `about` (a listing's key, a pull request as `#123`, a commit, a
+  switch's key, `autopilot` or `code`, a person's address on the team, an email's number here as `m12`, a queue item, a
+  closing) and `line` (the sentence). The list is `DID` in `src/server/actions.php`, which also has the page's kinds and
+  the code that reads the lines back. The build pastes that file into every page that decides something.
+- **What writes a line**, once it is done and never for a press that was refused or changed nothing:
+  - Claims: approve, decline, take away, give by hand.
+  - A manager's update: Push it live, Apply, Edit then apply, "I changed it myself", Decline.
+  - Photos, words, offers, pins and links: approve, decline, take off. An event: Publish, Decline. An events page on
+    another site: yes, no. A review: Publish, Decline.
+  - Premium on and off by hand, "Events: up to 10" on and off, a tile off the Sponsored page and back, a held payment set
+    aside.
+  - A run's pull request and a code one: Approve, Decline, Undo. An undo GitHub hasn't let merge yet is "Asked for an
+    undo", and the press that finishes it is a line of its own.
+  - The site's wording: a publish (how many sentences and the commit, not the words) and putting a version back.
+  - A switch, the autopilot's mode, "Code merges by itself". People: added, changed, taken off.
+  - Mail for you: a reply sent, closed with no reply, given to the runs. The queue: an item taken off.
+  - Sent to families: a closings alert taken back, and the notice to people in share groups.
+  - Listings: a download with managers' names and addresses in it.
+- **Never in a line:** a parent's or a manager's name or address, anything about a child, an event's title, a reason typed
+  by hand, or a word of an email. A sentence is always one of the site's own with a listing's, a switch's or a team
+  member's name filled in (a pull request's title is already public; a manager's event has its title in it, so that line
+  says "a program manager's event"). Anything shaped like an email address is taken out as well, as a net.
+- **Who** is always the signed-in account, never something the browser sent. The name shown is the one on People, or the
+  first name on the account, or the address.
+- **Kept two years** (`DID_DAYS`; the API's `tidy()` clears older lines), whoever leaves the team. It began when step A4
+  was published, and nothing from before was filled in.
+- **Not on it:** what someone does on GitHub itself, what the runs and the hourly merge do by themselves (What the
+  autopilot merged has those), and what a program manager does on their own listing.
+- **It is never in the way.** `edit_did()` has its own connection to the database, waits three seconds at most, and a
+  line that can't be kept is one line in the server's log ("Who did what: a line couldn't be kept"): the thing itself
+  was done.
+- **A new button that decides something** gets its word in `DID`, and calls `edit_did()` (or `edit_did_pr()` for a pull
+  request) where it is done. `tests/cases/104-edit-actions.mjs` does every action on the list, and fails for a word on it
+  that nothing there writes.
 
 ## Switches
 

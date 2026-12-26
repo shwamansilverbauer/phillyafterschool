@@ -123,6 +123,10 @@ is in the outbox at once, whatever the hour. The outbox also starts with one "Is
 whose three links work, once and for a week. "Start over" makes all of it again; a staging copy from before this step
 needs that once.
 
+**Who did what** (step A4) starts with four lines, as if the owner had added the team member, given out the camp's listing
+and made one premium, and the team member had published some wording. Sign in as `owner@example.com` to open it: what you
+decide on Claims, Updates to approve, Needs you or People there adds a line at once.
+
 **Signing in** is by the emailed code, read from the outbox: type the address on the site, then open `/outbox/`. Google
 sign-in is off on staging.
 

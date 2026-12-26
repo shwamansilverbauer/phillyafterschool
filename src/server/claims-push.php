@@ -423,6 +423,8 @@ function cp_event_item($db, $r, $title, $outcome, $reason, $run) {
     $db->prepare("UPDATE queue_items SET told = CASE WHEN outcome = 'declined' OR ? = 'declined' THEN 0 ELSE told END, tries = 0, state = 'closed', email = ?, what = ?, outcome = ?, reason = ?, run = ?, pr = 0, decided = ? WHERE id = ?")->execute(array($outcome, (string) $r['email'], mb_substr($title, 0, 120), $outcome, $reason, $run, time(), $r['id']));
   } catch (Exception $e) { /* no queue yet: nobody is told */ }
 }
+// An event in a few words for Who did what (step A4): its kind and its day, never its title, which is its manager's words.
+function cp_event_say($entry) { $e = ev_entry(is_array($entry) ? $entry : array()); return ev_kind($e) . ((string) $e['date'] !== '' ? ', ' . ev_day((string) $e['date']) : ''); }
 function cp_event_publish($db, $r, $name) {
   global $REPO;
   $entry = ev_open($r['entry']); if (!$entry) return 'That event can’t be read. Ask its manager to send it again.';
@@ -439,9 +441,10 @@ function cp_event_publish($db, $r, $name) {
   $db->prepare("UPDATE events SET good = ?, live = ?, out = '', pr = 0, state = 'live', hold = '', say = 'ok', decided = ? WHERE id = ?")->execute(array($good, $live, time(), $r['id']));
   if ((int) $r['pr'] > 0) gh('PATCH', '/repos/' . $REPO . '/pulls/' . (int) $r['pr'], array('state' => 'closed'));   // an older version on its way: main has this one now
   cp_event_item($db, $r, $e['title'], 'published', '', 'applied');
+  edit_did('event_ok', $r['listing'], array('name' => $name, 'thing' => cp_event_say($entry)));
   return 'Published: it’s on data/events.json on main' . ($put[1] !== '' ? ' (commit ' . $put[1] . ')' : '') . ', and the site rebuilds in about ten minutes.' . ($r['live'] === '' ? ' Its manager is emailed once it’s live.' : '');
 }
-function cp_event_decline($db, $r, $rule) {
+function cp_event_decline($db, $r, $rule, $name) {
   $entry = ev_open($r['entry']) ?: array(); $title = isset($entry['title']) ? (string) $entry['title'] : 'The event';
   $live = ev_open($r['live']);
   if ($r['hold'] === 'taken-down' || !$live) $db->prepare("UPDATE events SET state = 'off', say = 'no', hold = ?, decided = ? WHERE id = ?")->execute(array($rule, time(), $r['id']));
@@ -454,5 +457,6 @@ function cp_event_decline($db, $r, $rule) {
   }
   if ((int) $r['pr'] > 0 && !$live) { global $REPO; gh('PATCH', '/repos/' . $REPO . '/pulls/' . (int) $r['pr'], array('state' => 'closed')); $db->prepare("UPDATE events SET out = '', pr = 0 WHERE id = ?")->execute(array($r['id'])); }
   cp_event_item($db, $r, $title, 'declined', $rule, 'declined');
+  edit_did('event_no', $r['listing'], array('name' => $name, 'thing' => cp_event_say($entry)));
   return 'Declined. Its manager is emailed why within the hour, and can change it and send it again.' . ($live && $r['hold'] !== 'taken-down' ? ' The event stays up with the words it had.' : '');
 }

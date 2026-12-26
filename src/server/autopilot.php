@@ -302,7 +302,7 @@ function ap_mode_set(array $ctx, string $to): array {
   if (($c === 200 || $c === 201) && is_array($r) && isset($r['commit']['sha'])) {
     if ($ctx['db'] !== null) { ap_meta_set($ctx['db'], 'ap_mode', $to); ap_meta_set($ctx['db'], 'ap_mode_at', (string) time()); }
     $say = array('off' => 'The autopilot is off: the gate does nothing.', 'shadow' => 'The autopilot is in shadow mode: the gate comments on each run’s pull request and merges nothing.', 'on' => 'The autopilot is on: a run’s pull request with nothing held merges itself, and the site publishes.');
-    return array(true, $say[$to] . ' (commit ' . substr((string) $r['commit']['sha'], 0, 7) . ')');
+    return array(true, $say[$to] . ' (commit ' . substr((string) $r['commit']['sha'], 0, 7) . ')', 'done');
   }
   if ($c === 409) return array(false, 'Someone else changed the switch at the same moment. Look again and try once more.');
   if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key. Check the key file on the server.');
@@ -320,7 +320,7 @@ function ap_code_mode_set(array $ctx, string $to): array {
   if (($c === 200 || $c === 201) && is_array($r) && isset($r['commit']['sha'])) {
     if ($ctx['db'] !== null) { ap_meta_set($ctx['db'], 'ap_code', $to); ap_meta_set($ctx['db'], 'ap_mode_at', (string) time()); }
     $say = $to === 'on' ? 'Code merges by itself: a code pull request with nothing on the hold list goes at the hourly merge, one an hour, and a held one waits here.' : 'Code merging by itself is off: every code pull request waits for you, and the gate only comments.';
-    return array(true, $say . ' (commit ' . substr((string) $r['commit']['sha'], 0, 7) . ')');
+    return array(true, $say . ' (commit ' . substr((string) $r['commit']['sha'], 0, 7) . ')', 'done');
   }
   if ($c === 409) return array(false, 'Someone else changed the switch at the same moment. Look again and try once more.');
   if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key. Check the key file on the server.');
@@ -329,6 +329,9 @@ function ap_code_mode_set(array $ctx, string $to): array {
 }
 
 // ----- Approve, Decline, Undo -----
+// Each of these, and the two settings above, gives array(whether it worked, what to say), and a third part when it did
+// something this time: "done", or "started" for an undo made that GitHub hasn't merged. Who did what (step A4) writes a
+// line for those, and none for a press on something already so.
 // Approve: merges a run's pull request at the commit the owner was shown, the way the gate would (one squash commit).
 // The merge is made with the site's key, not a workflow's token, so GitHub starts the publish by itself. Refused when
 // the pull request touches the switch, or anything but data and its evidence: those are merged on GitHub, by hand.
@@ -353,7 +356,7 @@ function ap_approve(array $ctx, int $n, string $head): array {
   list($c, $r) = $gh('PUT', '/repos/' . $ctx['repo'] . '/pulls/' . $n . '/merge', array('merge_method' => 'squash', 'sha' => $head, 'commit_title' => ap_cut(isset($p['title']) ? $p['title'] : 'Run', 180) . ' (#' . $n . ')', 'commit_message' => 'Approved from the Needs-you page.'));
   if ($c === 200 && is_array($r) && !empty($r['merged'])) {
     if ($ctx['db'] !== null) $ctx['db']->prepare("UPDATE ap_prs SET state = 'merged', merged = ?, merge_sha = ?, held = 0 WHERE pr = ?")->execute(array(time(), isset($r['sha']) ? (string) $r['sha'] : '', $n));
-    return array(true, 'Merged #' . $n . '. The site publishes it in a few minutes.');
+    return array(true, 'Merged #' . $n . '. The site publishes it in a few minutes.', 'done');
   }
   if ($c === 409) return array(false, '#' . $n . ' changed while it was being merged. Look at it again.');
   if ($c === 405) return array(false, 'GitHub won’t merge #' . $n . ' yet (it may still be checking it, or it conflicts with main). Try again in a minute.');
@@ -380,7 +383,7 @@ function ap_code_approve(array $ctx, int $n, string $head): array {
   list($c, $r) = $gh('PUT', '/repos/' . $ctx['repo'] . '/pulls/' . $n . '/merge', array('merge_method' => 'squash', 'sha' => $head, 'commit_title' => ap_cut(isset($p['title']) ? $p['title'] : 'Code', 180) . ' (#' . $n . ')', 'commit_message' => 'Approved from the Needs-you page.'));
   if ($c === 200 && is_array($r) && !empty($r['merged'])) {
     if ($ctx['db'] !== null) $ctx['db']->prepare("UPDATE ap_prs SET state = 'merged', merged = ?, merge_sha = ?, held = 0 WHERE pr = ?")->execute(array(time(), isset($r['sha']) ? (string) $r['sha'] : '', $n));
-    return array(true, 'Merged #' . $n . '. The site builds, tests and publishes it in a few minutes.');
+    return array(true, 'Merged #' . $n . '. The site builds, tests and publishes it in a few minutes.', 'done');
   }
   if ($c === 409) return array(false, '#' . $n . ' changed while it was being merged. Look at it again.');
   if ($c === 405) return array(false, 'GitHub won’t merge #' . $n . ' yet (it may still be checking it, or it conflicts with main). Try again in a minute.');
@@ -397,7 +400,7 @@ function ap_code_decline(array $ctx, int $n): array {
   list($c, $r) = $gh('PATCH', '/repos/' . $ctx['repo'] . '/pulls/' . $n, array('state' => 'closed'));
   if ($c === 200) {
     if ($ctx['db'] !== null) $ctx['db']->prepare("UPDATE ap_prs SET state = 'closed', closed = ?, held = 0 WHERE pr = ?")->execute(array(time(), $n));
-    return array(true, 'Closed #' . $n . ' without merging it. It can be reopened on GitHub.');
+    return array(true, 'Closed #' . $n . ' without merging it. It can be reopened on GitHub.', 'done');
   }
   if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key: it needs Pull requests, read and write, on this repository.');
   return array(false, 'GitHub didn’t close #' . $n . ' (HTTP ' . $c . ').');
@@ -412,7 +415,7 @@ function ap_decline(array $ctx, int $n): array {
   list($c, $r) = $gh('PATCH', '/repos/' . $ctx['repo'] . '/pulls/' . $n, array('state' => 'closed'));
   if ($c === 200) {
     if ($ctx['db'] !== null) $ctx['db']->prepare("UPDATE ap_prs SET state = 'closed', closed = ?, held = 0 WHERE pr = ?")->execute(array(time(), $n));
-    return array(true, 'Closed #' . $n . ' without merging it. It can be reopened on GitHub.');
+    return array(true, 'Closed #' . $n . ' without merging it. It can be reopened on GitHub.', 'done');
   }
   if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key: it needs Pull requests, read and write, on this repository.');
   return array(false, 'GitHub didn’t close #' . $n . ' (HTTP ' . $c . ').');
@@ -427,7 +430,7 @@ function ap_undo(array $ctx, int $n): array {
   if (!$row) return array(false, 'Pull request #' . $n . ' isn’t a merged run.');
   if ((int) $row['undone'] > 0) return array(true, '#' . $n . ' is already undone.');
   $gh = $ctx['gh'];
-  $revert = (int) $row['undo_pr']; $head = '';
+  $revert = (int) $row['undo_pr']; $head = ''; $new = false;   // $new: this press made the revert
   if ($revert > 0) {
     list($c, $p) = $gh('GET', '/repos/' . $ctx['repo'] . '/pulls/' . $revert, null);
     if ($c === 200 && is_array($p) && !empty($p['merged'])) { $db->prepare('UPDATE ap_prs SET undone = ? WHERE pr = ?')->execute(array(max(1, ap_time(isset($p['merged_at']) ? $p['merged_at'] : '')), $n)); return array(true, '#' . $n . ' is already undone, by #' . $revert . '.'); }
@@ -447,7 +450,7 @@ function ap_undo(array $ctx, int $n): array {
       if (preg_match('/conflict|could not|couldn.t|can.t be reverted|cannot be reverted|not be reverted|reverted automatically/iu', $msg)) return array(false, 'GitHub couldn’t take #' . $n . ' back by itself: a later change touched the same lines. Open #' . $n . ' on GitHub and use its Revert button, which shows the clash.');
       return array(false, 'GitHub didn’t make the undo' . ($msg !== '' ? ' (' . ap_cut($msg, 140) . ')' : ' (HTTP ' . $c . ')') . '.');
     }
-    $revert = (int) $made['number']; $head = isset($made['headRefOid']) ? (string) $made['headRefOid'] : '';
+    $revert = (int) $made['number']; $head = isset($made['headRefOid']) ? (string) $made['headRefOid'] : ''; $new = true;
     $db->prepare('UPDATE ap_prs SET undo_pr = ? WHERE pr = ?')->execute(array($revert, $n));
   }
   // GitHub works out whether a new pull request can merge a moment after it opens: a few tries.
@@ -462,10 +465,10 @@ function ap_undo(array $ctx, int $n): array {
   }
   if ($c === 200) {
     $db->prepare('UPDATE ap_prs SET undone = ? WHERE pr = ?')->execute(array(time(), $n));
-    return array(true, 'Undone: #' . $revert . ' put back what #' . $n . ' changed. The site republishes in a few minutes.');
+    return array(true, 'Undone: #' . $revert . ' put back what #' . $n . ' changed. The site republishes in a few minutes.', 'done');
   }
-  if ($c === 401 || $c === 403) return array(false, 'The undo is ready as #' . $revert . ', but GitHub refused the key to merge it. Merge it on GitHub.');
-  return array(false, 'The undo is ready as #' . $revert . ', but GitHub hasn’t let it merge yet. Press Undo again in a minute, or merge it on GitHub.');
+  if ($c === 401 || $c === 403) return array(false, 'The undo is ready as #' . $revert . ', but GitHub refused the key to merge it. Merge it on GitHub.', $new ? 'started' : '');
+  return array(false, 'The undo is ready as #' . $revert . ', but GitHub hasn’t let it merge yet. Press Undo again in a minute, or merge it on GitHub.', $new ? 'started' : '');
 }
 // An undo made but not merged yet (GitHub was slow, or it was merged on GitHub): look once more. Gives how many settled.
 function ap_undo_check(array $ctx): int {

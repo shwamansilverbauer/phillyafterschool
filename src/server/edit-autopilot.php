@@ -10,8 +10,11 @@
 //
 // Code merges (step W1) are listed too, by title, with whether the hourly merge or a person merged each. Undo on one
 // needs publish-code, which only an owner has; GitHub makes the revert the same way, and the site republishes.
+//
+// One that a person approved on Needs you says who (step A4: from Who did what's lines), and Undo writes a line there.
 /*CONFIG*/
 /*AUTH*/
+/*ACTIONS*/
 /*GH*/
 /*AUTOPILOT*/
 edit_open(array('decide', 'publish'));
@@ -39,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   elseif ($ok && !$ready) $msg = 'GitHub can’t be reached from here: the key file is missing on the server.';
   elseif ($ok && $do === 'undo' && $pr > 0) {
     if (!gh_allowed('needs-write', 30)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
-    else { list($done, $msg) = ap_undo($ctx, $pr); $jump = '#pr-' . $pr; }
+    else { list($done, $msg) = $did = ap_undo($ctx, $pr); edit_did_pr($isCode ? 'code_undo' : 'run_undo', $pr, $did); $jump = '#pr-' . $pr; }
   } elseif ($ok && $do === 'sync') {
     if (!gh_allowed('needs-sync', 20)) $msg = 'That’s a lot of looks in one hour. Wait a little.';
     else { $s = ap_sync($ctx, true); $msg = $s['state'] === 'synced' ? 'Looked at GitHub just now.' : 'GitHub couldn’t be read (' . (isset($s['why']) ? $s['why'] : $s['state']) . ').'; }
@@ -50,6 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 if ($ready) { ap_sync($ctx); ap_undo_check($ctx); }
 $merges = $db !== null ? ap_merges($db, 40) : array();
+$approved = did_approved($db, array_map(function ($m) { return (int) $m['pr']; }, $merges));   // pull request => who approved it on Needs you
 $synced = $db !== null ? (int) ap_meta($db, 'ap_synced') : 0;
 $why = $db !== null ? ap_meta($db, 'ap_why') : '';
 ?>
@@ -67,7 +71,7 @@ $why = $db !== null ? ap_meta($db, 'ap_why') : '';
   <?php if (!$merges) { ?><p class="hint">No pull request has been merged since this page began keeping track.</p><?php } ?>
   <?php foreach ($merges as $m) { $mails = ap_emailed($db, $m); $bot = $m['merged_by'] === AP_BOT; $code = isset($m['kind']) && $m['kind'] === 'code'; $canUndo = $code ? $canCode : $admin; ?><div class="panel needs-item" id="pr-<?php echo (int) $m['pr']; ?>">
     <h3><?php if ($code) { ?><span class="ap-kind">Code</span> <?php } ?><?php echo ae($m['title']); ?></h3>
-    <p class="hint">#<?php echo (int) $m['pr']; ?> · <code><?php echo ae($m['branch']); ?></code> · merged <?php echo ae(awhen($m['merged'])); ?> <?php echo $code ? ($bot ? 'by the hourly merge' : 'by a person') : ($bot ? 'by the autopilot' : 'by hand'); ?> · <a href="https://github.com/<?php echo ae($REPO); ?>/pull/<?php echo (int) $m['pr']; ?>" rel="noopener" target="_blank">on GitHub</a></p>
+    <p class="hint">#<?php echo (int) $m['pr']; ?> · <code><?php echo ae($m['branch']); ?></code> · merged <?php echo ae(awhen($m['merged'])); ?> <?php echo $code ? ($bot ? 'by the hourly merge' : 'by a person') : ($bot ? 'by the autopilot' : 'by hand'); ?><?php if (!$bot && isset($approved[(int) $m['pr']])) { ?>, approved on Needs you by <b><?php echo ae($approved[(int) $m['pr']]); ?></b><?php } ?> · <a href="https://github.com/<?php echo ae($REPO); ?>/pull/<?php echo (int) $m['pr']; ?>" rel="noopener" target="_blank">on GitHub</a></p>
     <?php if ((int) $m['undone'] > 0) { ?><p class="flag"><b>Undone</b> <?php echo ae(awhen($m['undone'])); ?>, by <a href="https://github.com/<?php echo ae($REPO); ?>/pull/<?php echo (int) $m['undo_pr']; ?>" rel="noopener" target="_blank">#<?php echo (int) $m['undo_pr']; ?></a>.</p><?php } elseif ((int) $m['undo_pr'] > 0) { ?><p class="flag">An undo is waiting to merge: <a href="https://github.com/<?php echo ae($REPO); ?>/pull/<?php echo (int) $m['undo_pr']; ?>" rel="noopener" target="_blank">#<?php echo (int) $m['undo_pr']; ?></a>.</p><?php } ?>
     <?php if ((int) $m['evidence'] === 1 && $m['list']) { ?>
     <ul class="ap-changes"><?php foreach (array_slice($m['list'], 0, 12) as $c) { ?><li><b><?php echo ae(alabel($c['listing'])); ?></b> · <code><?php echo ae($c['path'] === '' ? '(the whole listing)' : $c['path']); ?></code>: <?php echo ae($c['old'] === '' ? '(nothing)' : $c['old']); ?> → <b><?php echo ae($c['new'] === '' ? '(nothing)' : $c['new']); ?></b><?php if ($c['quote'] !== '') { ?><blockquote><?php echo ae($c['quote']); ?></blockquote><?php } ?><?php if ($c['source'] !== '') { ?><span class="hint">From <a href="<?php echo ae($c['source']); ?>" rel="noopener nofollow" target="_blank"><?php echo ae($c['source']); ?></a></span><?php } ?></li><?php } ?></ul>

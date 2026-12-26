@@ -5617,6 +5617,7 @@ $decide = edit_can('decide');
 $push = edit_can('publish');
 $REPO = ${JSON.stringify(/^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '')};
 ${fs.readFileSync(path.join(ROOT, 'src/server/gh.php'), 'utf8')}
+${actionsPhp()}
 ${readbackPhp()}
 ${UPD && EVENTS ? contentPhp() + '\n' + eventsPhp() : ''}
 ${fs.readFileSync(path.join(ROOT, 'src/server/claims-push.php'), 'utf8')}
@@ -5742,6 +5743,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $n = $name($key);
         $vv = array('name' => $n, 'site' => $SITE, 'first' => $u['first']);
         tell($u['email'], $fill(${W.given.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.given.line}, $vv) . "\\n" . $SITE_URL . '/managers/'${kitParas('given', '$key')})), '${W.id.given}');
+        edit_did('claim_grant', $key, array('name' => $n));   // Who did what (step A4): each decision on this page is a line there, once it is done
         $msg = 'Done. ' . $u['first'] . ' ' . $u['last'] . ' now holds ' . $n . ', and they’ve been told.';
       }
     }
@@ -5760,6 +5762,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first'], 'contact' => $FROM);
       if ($to === 'ok') tell($c['email'], $fill(${W.ok.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.ok.line}, $vv) . "\\n" . $SITE_URL . '/managers/'${kitParas('ok', "$c['listing']")})), '${W.id.ok}');
       else tell($c['email'], $fill(${W.no.subject}, $vv), $paras(array($fill(${W.hi}, $vv), trim($fill($do === 'claim_remove' ? ${W.no.removed} : ${W.no.declined}, $vv) . ' ' . $why), $fill(${W.no.again}, $vv))), '${W.id.no}');
+      edit_did($do, $c['listing'], array('name' => $n));
       $msg = $to === 'ok' ? 'Approved, and they’ve been told.' : 'Done, and they’ve been told.';
     }
   } elseif ($ok && in_array($do, array('edit_done', 'edit_no'), true)) {
@@ -5778,6 +5781,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
       $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM);
       if ($do === 'edit_done') tell($x['email'], $fill(${W.done.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.done.line}, $vv) . "\\n" . $SITE_URL . '/managers/')), '${W.id.done}');
       else tell($x['email'], $fill(${W.notMade.subject}, $vv), $paras(array($fill(${W.hi}, $vv), trim($fill(${W.notMade.line}, $vv) . ' ' . $whyText), $fill(${W.notMade.again}, $vv))), '${W.id.notMade}');
+      edit_did($do, $x['listing'], array('name' => $n));
       $msg = $do === 'edit_done' ? 'Marked as on the site, and they’ve been told it is.' : 'Declined, and they’ve been told' . ($whyText !== '' ? ', with your reason' : '') . '.';
     }
   }
@@ -5811,6 +5815,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
           cp_reading_state($db, $id, 'applied', $me);
           $later = $OPS_ON && cp_tell_later($db, $id, $x['email'], $x['listing'], $n);
           if (!$later) { $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM); tell($x['email'], $fill(${W.done.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.done.line}, $vv) . "\\n" . $SITE_URL . '/managers/'))); }
+          edit_did($do, $x['listing'], array('name' => $n, 'commit' => $commit));
           $msg = 'Applied (commit ' . $commit . '): ' . implode(', ', array_map(function ($f) { return rb_label($f[0]); }, $rows)) . '. The site is publishing again: the listing changes in about ten minutes, once the build and its tests pass. ' . ($later ? 'The manager is emailed once it’s live.' : 'The manager has been told.');
         }
       }
@@ -5848,6 +5853,7 @@ if ($have && $_SERVER['REQUEST_METHOD'] === 'POST') {
             // "Your update is live" goes once the site has published it (the hourly job), never before (step M1).
             $later = $OPS_ON && cp_tell_later($db, $id, $x['email'], $x['listing'], $n);
             if (!$later) { $vv = array('name' => $n, 'site' => $SITE, 'first' => $x['first'], 'contact' => $FROM); tell($x['email'], $fill(${W.done.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.done.line}, $vv) . "\\n" . $SITE_URL . '/managers/'))); }
+            edit_did('edit_push', $x['listing'], array('name' => $n, 'commit' => $said));
             $msg = 'Pushed live (commit ' . $said . '): ' . implode(', ', array_map(function ($r) { return CP_LABELS[$r[0]]; }, $recs)) . '. The site is publishing again: the listing changes in about ten minutes, once the build and its tests pass. ' . ($later ? 'The manager is emailed once it’s live.' : 'The manager has been told.');
           }
         }
@@ -5861,7 +5867,7 @@ ${UPD && EVENTS ? `  // An event (step B1), from here or from Needs you: Publish
     $rule = isset($_POST['why']) && is_string($_POST['why']) && isset(EVENT_DECLINE[$_POST['why']]) ? $_POST['why'] : '';
     if ($x === false) $msg = 'Its manager changed that event after this page was opened. Look at it again.';
     elseif (!$x) $msg = 'That event isn’t waiting any more.';
-    elseif ($do === 'event_no') $msg = $rule === '' ? 'Pick a reason first: it goes in the email to them.' : cp_event_decline($db, $x, $rule);
+    elseif ($do === 'event_no') $msg = $rule === '' ? 'Pick a reason first: it goes in the email to them.' : cp_event_decline($db, $x, $rule, $name($x['listing']));
     elseif (!$push) $msg = 'Publishing an event is a commit to the site, which needs Publish. Only an owner has it for now.';
     elseif (!$ready) $msg = 'GitHub can’t be reached from here: the key file isn’t on the server.';
     elseif (!gh_allowed('claims-write', 20)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
@@ -5885,12 +5891,14 @@ ${UPD && EVENTS ? `  // An event (step B1), from here or from Needs you: Publish
           }
           $db->prepare("UPDATE photos SET status = 'ok', decided = ? WHERE id = ?")->execute(array(time(), $id));
           // no email: the manager sees it on the listing and in their listing tools
+          edit_did('photo_ok', $x['listing'], array('name' => $n, 'thing' => $kind === 'logo' ? 'a logo' : 'a photo'));
           $msg = 'Published. No email goes to the manager: it shows in their listing tools.';
         } else {
           $was = $x['status'];
           $db->prepare("UPDATE photos SET status = 'declined', decided = ? WHERE id = ?")->execute(array(time(), $id));
           @unlink($photoFile($id));
           // no email: the photo just doesn't show on the listing
+          edit_did($was === 'ok' ? 'photo_off' : 'photo_no', $x['listing'], array('name' => $n, 'thing' => isset($x['kind']) && $x['kind'] === 'logo' ? 'a logo' : 'a photo'));
           $msg = $was === 'ok' ? 'Taken down.' : 'Declined.';
         }
       }
@@ -5903,6 +5911,7 @@ ${UPD && EVENTS ? `  // An event (step B1), from here or from Needs you: Publish
     try {
       if ($do === 'tile_off') { $db->prepare("INSERT INTO sponsored (listing, season, status, paid, until, event) VALUES (?, ?, 'off', ?, 0, '') ON CONFLICT(listing, season) DO UPDATE SET status = 'off', paid = excluded.paid")->execute(array($tile, $spSeason, time())); $msg = 'The tile is off the Sponsored page for this season. The listing is still premium, and nobody was emailed.'; }
       else { $db->prepare('DELETE FROM sponsored WHERE listing = ? AND season = ?')->execute(array($tile, $spSeason)); $msg = 'The tile is back on the Sponsored page.'; }
+      if (isset($NAMES[$tile])) edit_did($do, $tile, array('name' => $name($tile)));
     } catch (Exception $e) { $msg = 'That didn’t go through. Try again.'; }
   }
   // Premium: which listings are, and what their managers wrote.
@@ -5923,16 +5932,18 @@ ${UPD && EVENTS ? `  // An event (step B1), from here or from Needs you: Publish
           }
           $vv = array('name' => $n, 'site' => $SITE, 'first' => $c['first']);
           tell($c['email'], $fill(${W.premium.subject}, $vv), $paras(array($fill(${W.hi}, $vv), $fill(${W.premium.line}, $vv) . "\n" . $SITE_URL . '/managers/')), '${W.id.premium}');
+          edit_did('premium_on', $c['listing'], array('name' => $n));
           $msg = 'It’s premium now, and its manager has been told.' . ($held ? ' Its held payment through Stripe is attached to it.' : '');
         } else {
           $db->prepare('DELETE FROM premium WHERE listing = ?')->execute(array($c['listing']));
+          edit_did('premium_off', $c['listing'], array('name' => $n));
           $msg = 'Premium is off for that listing. What its manager added is kept, and hidden.';
         }
       } elseif ($do === 'premium_off' && isset($_POST['listing']) && is_string($_POST['listing'])) {
         // From Premium listings: a listing still premium after its claim was taken away has no claim to name. Nobody
         // holds it, so nobody is emailed.
         $st = $db->prepare('DELETE FROM premium WHERE listing = ?'); $st->execute(array($_POST['listing']));
-        if ($st->rowCount()) $msg = 'Premium is off for that listing. Nobody held its claim, so nobody was told.';
+        if ($st->rowCount()) { edit_did('premium_off', $_POST['listing'], array('name' => $name($_POST['listing']))); $msg = 'Premium is off for that listing. Nobody held its claim, so nobody was told.'; }
       }
     } catch (Exception $e) { $msg = 'That didn’t go through: the database isn’t ready for premium yet. Open the site once and try again.'; }
   }
@@ -5942,6 +5953,7 @@ ${EVENTS ? `  // "Events: up to 10" (step B1), beside Make it premium: a listing
     try {
       $st = $db->prepare("SELECT c.listing FROM claims c WHERE c.id = ? AND c.status = 'ok'"); $st->execute(array($id)); $c = $st->fetch();
       $up = $db->prepare("UPDATE premium SET events = ? WHERE listing = ? AND via != 'free'"); $up->execute(array($do === 'events_on' ? 1 : 0, $c ? $c['listing'] : ''));
+      if ($c && $up->rowCount()) edit_did($do, $c['listing'], array('name' => $name($c['listing']), 'n' => ${EVENT_RULES.max}));
       $msg = !$c || !$up->rowCount() ? 'Only a listing with paid premium can have several events up at once.' : ($do === 'events_on' ? $name($c['listing']) . ' can have up to ${EVENT_RULES.max} events up at once now. Nobody was emailed.' : $name($c['listing']) . ' is back to one event at a time. The ones it has up stay up.');
     } catch (Exception $e) { $msg = 'That didn’t go through: the database isn’t ready for events yet. Open the site once and try again.'; }
   }
@@ -5950,15 +5962,18 @@ ${EVENTS ? `  // "Events: up to 10" (step B1), beside Make it premium: a listing
       $st = $db->prepare('SELECT e.id, e.listing, e.kind, e.status, u.email, u.first FROM extras e JOIN claims c ON c.id = e.claim_id JOIN users u ON u.id = c.user_id WHERE e.id = ?'); $st->execute(array($id)); $x = $st->fetch();
       if ($x) {
         $n = $name($x['listing']); $what = $x['kind'] === 'sponsor' ? 'sponsored tile’s line' : ($x['kind'] === 'offer' ? 'offer line' : ($x['kind'] === 'pin' ? 'Kids’ Playground pin' : ($x['kind'] === 'social' ? 'social links' : ($x['kind'] === 'posts' ? 'Instagram posts' : 'section in your own words')))); $are = $x['kind'] === 'social' || $x['kind'] === 'posts' ? 'are' : 'is';
+        $thing = array('sponsor' => 'its sponsored tile’s line', 'offer' => 'an offer line', 'pin' => 'a Kids’ Playground pin', 'social' => 'social links', 'posts' => 'Instagram posts'); $thing = isset($thing[$x['kind']]) ? $thing[$x['kind']] : 'words of its own';   // for Who did what: which part, never what it says
         if ($do === 'extra_ok') {
           $db->prepare("DELETE FROM extras WHERE listing = ? AND kind = ? AND status = 'ok' AND id != ?")->execute(array($x['listing'], $x['kind'], $id));   // the newer one takes its place
           $db->prepare("UPDATE extras SET status = 'ok', decided = ? WHERE id = ?")->execute(array(time(), $id));
           // no email: the manager sees it on the listing and in their listing tools
+          edit_did('extra_ok', $x['listing'], array('name' => $n, 'thing' => $thing));
           $msg = 'Published. No email goes to the manager: it shows in their listing tools.';
         } else {
           $was = $x['status'];
           $db->prepare("UPDATE extras SET status = 'declined', decided = ? WHERE id = ?")->execute(array(time(), $id));
           // no email: their listing tools say it wasn't published, and what it should be
+          edit_did($was === 'ok' ? 'extra_off' : 'extra_no', $x['listing'], array('name' => $n, 'thing' => $thing));
           $msg = $was === 'ok' ? 'Taken down.' : 'Declined.';
         }
       }
@@ -6130,6 +6145,10 @@ const mailPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/mail.php'), 'u
 // set and how it is written, the sum the gate checks, and the plain words. Pasted into the API, Updates to approve and
 // the Needs-you page at their /*READBACK*/ marker.
 const readbackPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/readback.php'), 'utf8');
+// Who did what (src/server/actions.php, step A4): the record of what the team does from the admin pages, edit_did() that
+// writes a line of it, and reading it back. Pasted into every admin page that decides something, and the ones that show
+// the lines, at their /*ACTIONS*/ marker, after the sign-in check.
+const actionsPhp = () => fs.readFileSync(path.join(ROOT, 'src/server/actions.php'), 'utf8');
 // Its settings: the switch ("readBack", on /edit/switches/), how many days a reading waits for the manager's yes before
 // it goes to the owner ("readBackDays" under "groups" in site.config.json, 3 unless set), the queue run's times in
 // Philadelphia ("queueRunTimes", for "next at 2:35 pm"), and the sign-up services a sign-up link may be on (the gate's
@@ -6953,6 +6972,7 @@ const TEAM_PAGES = [
   ['edit/queue/', 'The queue', ['decide']],
   ['edit/autopilot/', 'What the autopilot merged', ['decide', 'publish']],
   ['edit/closures/', 'School closings', ['decide', 'publish']],   // step P8: taking an alert back and the dry run need publish
+  ['edit/actions/', 'Who did what', ['publish']],   // step A4: owners, and whoever has Publish once it can be given (step A5)
   ['edit/', 'Edit the site’s wording', ['wording']],
   ['edit/emails/', 'The site’s emails', ['emails']],
   ['edit/sent/', 'Emails out', ['emails']],   // step A2: what went out, by which sender
@@ -6970,7 +6990,7 @@ const TEAM_GROUPS = [
   ['Listings', ['edit/listings/', 'edit/premium/', 'edit/requests/']],
   ['Words and emails', ['edit/', 'edit/emails/', 'edit/sent/']],
   ['Numbers', ['edit/stats/', 'edit/stats/schools/']],
-  ['Running the site', ['edit/autopilot/', 'edit/closures/', 'edit/switches/']],
+  ['Running the site', ['edit/autopilot/', 'edit/closures/', 'edit/switches/', 'edit/actions/']],
   ['People', ['edit/people/']],
 ];
 // Every admin page has exactly one place: the build stops on one in no group, or in two.
@@ -7691,21 +7711,21 @@ function editPhp() {
   const overrides = Object.fromEntries(Object.entries(copyEdits).filter(([id]) => copyRegistry.has(id)));
   const nowdoc = o => "json_decode(<<<'PAS_JSON'\n" + JSON.stringify(o) + "\nPAS_JSON\n, true)";
   const src = fs.readFileSync(path.join(ROOT, 'src/server/edit-send.php'), 'utf8');
-  for (const m of ['/*MAILER*/', '/*CONFIG*/', '/*AUTH*/', '/*GH*/']) if (!src.includes(m)) throw new Error('src/server/edit-send.php has lost its ' + m + ' marker');
+  for (const m of ['/*MAILER*/', '/*CONFIG*/', '/*AUTH*/', '/*ACTIONS*/', '/*GH*/']) if (!src.includes(m)) throw new Error('src/server/edit-send.php has lost its ' + m + ' marker');
   const config = `$TO = ${JSON.stringify(cfg.contactEmail)};
 $SITE = ${JSON.stringify(cfg.siteName)};
 $SITE_URL = ${JSON.stringify(cfg.siteUrl)};
 $REPO = ${JSON.stringify(cfg.repo || '')};
 $ORIGINAL = ${nowdoc(original)};
 $OVERRIDES = ${nowdoc(overrides)};`;
-  return src.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => (GATED ? editAuthPhp() : '')).replace('/*GH*/', () => ghPhp());
+  return src.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => (GATED ? editAuthPhp() : '')).replace('/*ACTIONS*/', () => actionsPhp()).replace('/*GH*/', () => ghPhp());
 }
 const ghPhp = () => { const src = fs.readFileSync(path.join(ROOT, 'src/server/gh.php'), 'utf8'); return STAGING ? stagingSwap(src, ['gh'], 'src/server/gh.php') + '\n' + stagingPart('gh') : src; };   // a staging copy's writes to GitHub go to its outbox
 
 // ---------- the research runs' queue: the owner's view of the private queue the site writes every hour ----------
 function editQueuePhp() {
   const src = fs.readFileSync(path.join(ROOT, 'src/server/edit-queue.php'), 'utf8');
-  for (const m of ['/*MAILER*/', '/*CONFIG*/', '/*AUTH*/', '/*GH*/', '/*QUEUE*/', '/*MAIL*/', '/*CONTENT*/', '/*EVENTS*/']) if (!src.includes(m)) throw new Error('src/server/edit-queue.php has lost its ' + m + ' marker');
+  for (const m of ['/*MAILER*/', '/*CONFIG*/', '/*AUTH*/', '/*ACTIONS*/', '/*GH*/', '/*QUEUE*/', '/*MAIL*/', '/*CONTENT*/', '/*EVENTS*/']) if (!src.includes(m)) throw new Error('src/server/edit-queue.php has lost its ' + m + ' marker');
   const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   const names = php(Object.fromEntries(Object.entries(claimListings()).map(([k, v]) => [k, v.n])));
   const city = php(Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])));
@@ -7721,7 +7741,7 @@ $EVENTS_IMPORT = ${EVENTS_IMPORT ? 'true' : 'false'};
 $GROUP_WHO = ${GROUP_WHO ? 'true' : 'false'};
 $NAMES = json_decode('${names}', true);
 $CITY = json_decode('${city}', true);`;
-  const logic = src.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace('/*EVENTS*/', () => eventsPhp());
+  const logic = src.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*ACTIONS*/', () => actionsPhp()).replace('/*GH*/', () => ghPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace('/*EVENTS*/', () => eventsPhp());
   const e = v => `<?php echo htmlspecialchars(${v}, ENT_QUOTES, 'UTF-8'); ?>`;
   const pr = x => `<?php if ((int) ${x}["row"]["pr"] > 0 && $REPO !== '') { ?> · <a href="https://github.com/${e('$REPO')}/pull/<?php echo (int) ${x}["row"]["pr"]; ?>" rel="noopener" target="_blank">pull request #<?php echo (int) ${x}["row"]["pr"]; ?></a><?php } ?>`;
   // One item: what it is, where it came from, and (for an open one) the button that takes it off.
@@ -7809,9 +7829,9 @@ $GROUP_WHO = ${GROUP_WHO ? 'true' : 'false'};
 $LABELS = json_decode('${php(labels)}', true);
 $SCHOOLS = json_decode('${php(Object.fromEntries(schools.map(s => [s.id, s.shortName])))}', true);${extra ? '\n' + extra : ''}`;
   const page = adminLayout({ title, description, pathName, hero, body: body.split('<!--CLAIM-WHY-->').join(claimWhyOptions()) });
-  return logic.replace('/*EVENTS*/', () => eventsPhp()).replace('/*CLOSURES*/', () => closuresPhp()).replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
+  return logic.replace('/*ACTIONS*/', () => actionsPhp()).replace('/*EVENTS*/', () => eventsPhp()).replace('/*CLOSURES*/', () => closuresPhp()).replace('/*READBACK*/', () => readbackPhp()).replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*GH*/', () => ghPhp()).replace('/*AUTOPILOT*/', () => autopilotPhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()) + '\n' + page;
 }
-const editNeedsPhp = () => editAutopilotPage('src/server/edit-needs.php', { title: 'Needs you', description: 'Everything waiting for the owner’s say.', pathName: 'edit/needs/', need: ['/*AUTOPILOT*/', '/*READBACK*/', '/*EVENTS*/'],
+const editNeedsPhp = () => editAutopilotPage('src/server/edit-needs.php', { title: 'Needs you', description: 'Everything waiting for the owner’s say.', pathName: 'edit/needs/', need: ['/*AUTOPILOT*/', '/*READBACK*/', '/*EVENTS*/', '/*ACTIONS*/'],
   extra: `$RB = array('days' => ${READ_BACK.readBackDays}, 'runs' => array(${READ_BACK.queueRunTimes.map(t => `'${t}'`).join(', ')}), 'now' => time(), 'wait' => 1200);
 ${whoNoticeWords()}` });
 // The notice to people in share groups (step C10) as Needs you shows it: its sentences as published, with the emails
@@ -7827,10 +7847,12 @@ $WHO_WORDS = json_decode('${JSON.stringify(emailTestLines(e)).replace(/\\/g, '\\
 // (src/server/closures.php) goes in at /*CLOSURES*/, so the dry run reads the District exactly as the watch does.
 const editClosuresPhp = () => {
   const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-  return editAutopilotPage('src/server/edit-closures.php', { title: 'School closings', description: 'What the closings watch read, what it found, and taking an alert back.', pathName: 'edit/closures/', need: ['/*CLOSURES*/'],
+  return editAutopilotPage('src/server/edit-closures.php', { title: 'School closings', description: 'What the closings watch read, what it found, and taking an alert back.', pathName: 'edit/closures/', need: ['/*CLOSURES*/', '/*ACTIONS*/'],
     extra: `$CL = json_decode('${php(closuresConf())}', true);` });
 };
-const editAutopilotPhp = () => editAutopilotPage('src/server/edit-autopilot.php', { title: 'What the autopilot merged', description: 'Every merge the autopilot made, with Undo.', pathName: 'edit/autopilot/' });
+const editAutopilotPhp = () => editAutopilotPage('src/server/edit-autopilot.php', { title: 'What the autopilot merged', description: 'Every merge the autopilot made, with Undo.', pathName: 'edit/autopilot/', need: ['/*AUTOPILOT*/', '/*ACTIONS*/'] });
+// Who did what (step A4): the record the admin pages write, newest first, for owners and whoever has Publish.
+const editActionsPhp = () => editAutopilotPage('src/server/edit-actions.php', { title: 'Who did what', description: 'What the team did from the admin pages, and who did it.', pathName: 'edit/actions/', need: ['/*ACTIONS*/'] });
 // The switches (data/switches.json) as this build turned them, for the switches page and the admin home. "live" is
 // what the published site does; the switches page compares it with main to say a change is on its way.
 const switchesConfig = () => {
@@ -7841,7 +7863,7 @@ $ASKS_ON = ${REQUESTS.length ? 'true' : 'false'};
 const SW_FILE = 'data/switches.json';
 const SW_ABOUT = '${about.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}';`;
 };
-const editSwitchesPhp = () => editAutopilotPage('src/server/edit-switches.php', { title: 'Switches', description: 'Turn the site’s features on and off.', pathName: 'edit/switches/', extra: switchesConfig(), need: [] });
+const editSwitchesPhp = () => editAutopilotPage('src/server/edit-switches.php', { title: 'Switches', description: 'Turn the site’s features on and off.', pathName: 'edit/switches/', extra: switchesConfig(), need: ['/*ACTIONS*/'] });
 const editHomePhp = () => editAutopilotPage('src/server/edit-home.php', { title: 'Admin home', description: 'Every page the owner keeps the site with, and what’s waiting.', pathName: 'edit/home/', extra: switchesConfig() + `\n$STAGING_URL = ${JSON.stringify(STAGING_URL)};\n${homeSearchConfig()}`, need: ['/*AUTOPILOT*/', '/*LISTINGS*/'] }).replace('/*LISTINGS*/', () => listingsPhp());
 // The search on the admin home (step A3): every listing by its key, name and neighborhoods, and every school by its id
 // and both its names, as this build has them.
@@ -7894,7 +7916,7 @@ $TESTS = json_decode('${php(Object.fromEntries(testListings.map(p => ['p:' + p.i
 $PREMIUM_ON = ${GROUPS.premium !== 'off' ? 'true' : 'false'};
 $CFG = json_decode('${php({ premium: GROUPS.premium, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), requests: REQUESTS, eventsOn: EVENTS, eventsRules: EVENT_RULES, events: EVENTS ? Object.fromEntries(shownEvents.map(e => [e.id, { s: e.slug, t: e.title, k: e.kind }])) : {} })}', true);
 $RB = array('days' => ${READ_BACK.readBackDays}, 'runs' => array(${READ_BACK.queueRunTimes.map(t => `'${t}'`).join(', ')}), 'now' => time(), 'wait' => 1200);`;
-  return editAutopilotPage('src/server/edit-listings.php', { title: 'Listings', description: 'Every program and camp, who has claimed theirs, and one page for each.', pathName: 'edit/listings/', extra, need: ['/*CONTENT*/', '/*EVENTS*/', '/*READBACK*/', '/*LISTINGS*/', '/*API*/'] })
+  return editAutopilotPage('src/server/edit-listings.php', { title: 'Listings', description: 'Every program and camp, who has claimed theirs, and one page for each.', pathName: 'edit/listings/', extra, need: ['/*ACTIONS*/', '/*CONTENT*/', '/*EVENTS*/', '/*READBACK*/', '/*LISTINGS*/', '/*API*/'] })
     .replace('/*LISTINGS*/', () => listingsPhp())
     .replace('/*API*/', () => apiConstsPhp(['HIT_KINDS', 'SPACE_DAYS', 'UNPAID_DAYS', 'REQUEST_KINDS', 'SPOT_KINDS']) + '\n' + apiFunctionsPhp(['now', 'today_ny', 'q', 'row', 'val', 'listings', 'school_names', 'stats_of', 'premium_mode', 'is_premium', 'stats_more', 'space_of',
       'request_on', 'request_serves', 'request_answer_of', 'requests_for_listing', 'spots_on', 'spots_waiting', 'events_on', 'events_rules', 'events_limit', 'events_used', 'event_built', 'event_state_words']));
@@ -7915,7 +7937,7 @@ const editPeoplePhp = () => {
   const extra = `$PERMS = json_decode('${php(TEAM_PERMS)}', true);
 $PRESETS = json_decode('${php(TEAM_PRESETS)}', true);
 ${sentCountPhp()}`;
-  return editAutopilotPage('src/server/edit-people.php', { title: 'People', description: 'Who is on the team, and what each person can do.', pathName: 'edit/people/', extra, need: ['/*MAILER*/'], emails: true });
+  return editAutopilotPage('src/server/edit-people.php', { title: 'People', description: 'Who is on the team, and what each person can do.', pathName: 'edit/people/', extra, need: ['/*MAILER*/', '/*ACTIONS*/'], emails: true });
 };
 
 // ---------- summer camps: one page, built from data/camps.json ----------
@@ -9554,6 +9576,7 @@ if (GATED && GROUPS) write('edit/stats/schools/index.php', editSchoolsPhp());
 if (GATED && GROUPS) write('edit/requests/index.php', editRequestsPhp());
 if (GATED && GROUPS) { write('edit/claims/index.php', editClaimsPhp('claims')); write('edit/updates/index.php', editClaimsPhp('updates')); if (GROUPS.premium !== 'off') write('edit/premium/index.php', editClaimsPhp('premium')); }
 if (GATED && GROUPS) write('edit/listings/index.php', editListingsPhp());
+if (GATED && GROUPS) write('edit/actions/index.php', editActionsPhp());
 if (GATED) write('edit/queue/index.php', editQueuePhp());
 if (GATED && GROUPS) write('edit/autopilot/index.php', editAutopilotPhp());
 if (GATED && GROUPS) write('edit/closures/index.php', editClosuresPhp());

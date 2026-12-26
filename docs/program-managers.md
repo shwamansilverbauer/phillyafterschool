@@ -894,6 +894,12 @@ by hand, Make it premium, Turn premium off, and "Events: up to 10". Each posts t
 it as always, and comes back to the listing's page with what it said (`back`). Without `decide`, names, addresses and
 words aren't read from the database at all.
 
+**What the team did** (step A4), at the foot of a listing's page, for someone with `decide` or `publish`: the last ten lines
+about it on Who did what, with the day, who and what: a claim approved or taken away, an update applied, a photo
+published, premium turned on. It says what the team did, never what a manager or a family wrote. For someone with
+`publish` a link opens them all there. A download with managers' names and addresses in it is a line on Who did what too;
+one without isn't. See "Who did what" in `docs/setup.md`.
+
 **An event's title** is a manager's words too. Without `decide`, an event that isn't on the site (waiting, held, declined,
 taken back, on its way, or over, when its page has come down) shows only its kind, its day and where it stands; one that
 is on the site shows the title and kind families see there, from the build, even while new words for it wait. A title

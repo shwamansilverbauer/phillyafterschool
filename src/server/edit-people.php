@@ -6,14 +6,15 @@
 // adds a person by the address they sign in to the site with, a name and a preset, then can tick or untick any
 // permission, or remove them; a person who is removed loses every page on their next request. Adding someone emails
 // them, and every add, change and removal emails each owner, by the site's own mailer; both emails are editable on
-// /edit/emails/. Twenty changes an hour at most. No one's name or address is in the repository: they are typed here
-// and kept in the accounts database.
+// /edit/emails/. Each is a line on Who did what too (step A4). Twenty changes an hour at most. No one's name or
+// address is in the repository: they are typed here and kept in the accounts database.
 // Generated into edit/people/index.php by build.mjs, which fills in the marked lines (the mailer, the config with the
 // permissions and presets, the sign-in check, the GitHub helpers, which hold the hourly limit) and lays out the page
 // from the parts after /*HERO*/ and /*BODY*/; edit this file, not the copy in dist/.
 /*MAILER*/
 /*CONFIG*/
 /*AUTH*/
+/*ACTIONS*/
 /*GH*/
 edit_open(null);   // owners only: anyone else on the team goes to the admin home
 $db = edit_db(true);
@@ -132,6 +133,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $v += array('name' => $name, 'preset' => people_preset_name($preset), 'pages' => implode(', ', people_pages($can)));
       people_mail_added($email, $v);
       people_mail_owners('added', $v);
+      edit_did('person_add', $email, array('name' => $name, 'thing' => people_preset_name($preset)));
       $msg = $name . ' is on the team as ' . people_preset_name($preset) . ', and has been emailed. They see their pages the next time they sign in to the site with ' . $email . '.';
     }
   } else {
@@ -142,6 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $db->prepare('DELETE FROM editors WHERE email = ?')->execute(array($email));
       $v += array('name' => $row['name']);
       people_mail_owners('removed', $v);
+      edit_did('person_remove', $email, array('name' => $row['name']));
       $msg = $row['name'] . ' is off the team. Every admin page closed to them at once.';
     } else {
       if ($do === 'preset') {
@@ -161,6 +164,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $db->prepare('UPDATE editors SET can = ?, preset = ? WHERE email = ?')->execute(array(implode(',', $can), $preset, $email));
         $v += array('name' => $row['name'], 'preset' => people_preset_name($preset), 'pages' => implode(', ', people_pages($can)));
         people_mail_owners('changed', $v);
+        edit_did('person_change', $email, array('name' => $row['name'], 'thing' => people_preset_name($preset) . ($preset === 'custom' ? ' (' . implode(', ', $can) . ')' : '')));
         $msg = $row['name'] . ' is now ' . people_preset_name($preset) . '. It takes effect on their next page.';
       }
     }

@@ -52,6 +52,8 @@ test('staging: the database starts with four made-up accounts at example.com, ma
   // and a share group from before names showed in one (step C10): the parent and the team member haven't answered, the owner has
   eq(st.sql('SELECT u.email, m.role, m.named > 0 AS yes FROM members m JOIN users u ON u.id = m.user_id ORDER BY m.id').map(x => `${x.email.split('@')[0]} ${x.role} ${+x.yes}`).join(', '), 'manager owner 0, parent member 0, team viewer 0, owner member 1');
   eq(st.sql('SELECT COUNT(*) AS n FROM kids')[0].n, 1); eq(st.sql('SELECT COUNT(*) AS n FROM invites')[0].n, 1);
+  // Who did what starts with something on it (step A4), by the owner and the team member
+  eq(st.sql("SELECT who, what FROM edit_actions ORDER BY id").map(x => `${x.who.split('@')[0]} ${x.what}`).join(', '), 'owner person_add, owner claim_grant, owner premium_on, team copy_publish');
   // made once: more requests make nothing more
   for (let i = 0; i < 3; i++) await fetch(`${st.base}/groups/api.php?action=health`);
   eq(st.sql('SELECT COUNT(*) AS n FROM users')[0].n, 4); eq(st.sql('SELECT COUNT(*) AS n FROM claims')[0].n, 3);
@@ -118,6 +120,7 @@ test('staging: a commit from an edit page (a switch turned off) lands in the out
   eq(c.who, 'data/switches.json on main'); includes(c.title, 'Switches: The Sponsored page off');
   matches(c.text, /^- +"sponsored": true,?$/m, 'the line as it is'); matches(c.text, /^\+ +"sponsored": false,?$/m, 'and as it would be');
   const meta = JSON.parse(c.meta); eq(meta.method, 'PUT'); eq(meta.file, 'data/switches.json'); eq(meta.branch, 'main');
+  const did = await page(`${st.base}/edit/actions/`, owner); eq(did.status, 200); matches(did.html, /data-did="switch_off">[\s\S]*?Turned off “The Sponsored page”/); includes(did.html, 'to the team as Marketing');   // Who did what (step A4)
   eq(writes(standin).length, 0, 'nothing written to GitHub'); eq(standin.github.repo.commits.length, 0);
   ok(standin.github.calls.some(x => x.method === 'GET' && x.path.endsWith('/contents/data/switches.json')), 'it was read');
 });
