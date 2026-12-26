@@ -198,7 +198,9 @@ if ($have) {
   $tiles[] = array($n("SELECT COUNT(DISTINCT m.user_id) FROM members m JOIN grp g ON g.id = m.group_id WHERE g.solo = 0 AND m.status = 'approved'"), 'adults in groups', $n('SELECT COUNT(*) FROM kids k JOIN members m ON m.id = k.member_id JOIN grp g ON g.id = m.group_id WHERE g.solo = 0') . ' children’s weeks in them');
   // Step C10: a group holds 20 adults, counting the invitations nobody has used. Shown with the switch off too, because it is what to look at before turning it on.
   $over = $n('SELECT COUNT(*) FROM grp g WHERE g.solo = 0 AND g.expires > ? AND (SELECT COUNT(*) FROM members m WHERE m.group_id = g.id) + (SELECT COUNT(*) FROM invites i WHERE i.group_id = g.id AND NOT EXISTS (SELECT 1 FROM members m JOIN users u ON u.id = m.user_id WHERE m.group_id = i.group_id AND u.email = i.email)) > 20', array($t));
-  $tiles[] = array($over, 'groups over 20 adults', 'counting people invited who haven’t joined. With “Who’s in a group” on, they keep everyone they have and can’t add more');
+  $tiles[] = array($over, 'groups over 20 adults', 'counting people invited who haven’t joined. They keep everyone they have and can’t add more');
+  $tally = function ($k) use ($n) { return $n('SELECT COALESCE(SUM(n), 0) FROM tally WHERE k = ?', array($k)); };
+  $tiles[] = array($n("SELECT COUNT(DISTINCT m.user_id) FROM members m JOIN grp g ON g.id = m.group_id WHERE g.solo = 0 AND g.expires > ? AND m.status = 'approved' AND m.role != 'owner' AND m.named = 0", array($t)), 'adults in groups who haven’t said whether their name can show', $tally('who_named') . ' answers of “Show my name” so far, ' . $tally('who_left') . ' left a group when asked, ' . $tally('who_shut') . ' hadn’t answered 30 days after the notice');
   $invites = $n('SELECT COUNT(*) FROM invites');
   $joined = $n('SELECT COUNT(*) FROM invites i WHERE EXISTS (SELECT 1 FROM members m JOIN users u ON u.id = m.user_id WHERE m.group_id = i.group_id AND u.email = i.email)');
   $tiles[] = array($invites, 'invitations outstanding or accepted', $joined . ' accepted, ' . ($invites - $joined) . ' not yet');
@@ -256,7 +258,7 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '13 of 14', '13 of 14 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '14 of 14', '14 of 14 on.', false);
   // how many listings are claimed, of all of them (step A3), the hidden test ones left out of both
   if (isset($open['edit/listings/'])) { $n = $num("SELECT COUNT(DISTINCT listing) FROM claims WHERE status = 'ok' AND listing NOT IN ('p:test-listing-premium', 'p:test-listing-free')"); $put('edit/listings/', (string) $n, $n . ' of 433 claimed.', false); }
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
