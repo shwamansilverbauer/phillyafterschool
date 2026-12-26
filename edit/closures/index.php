@@ -180,7 +180,7 @@ $LABELS = json_decode('{"p:test-listing-premium":"Test Listing (Premium)","p:tes
 $SCHOOLS = json_decode('{"nebinger":"Nebinger","meredith":"Meredith","coppin":"Coppin","vare-washington":"Vare-Washington","stanton":"Stanton","mccall":"McCall","kirkbride":"Kirkbride","southwark":"Southwark","columbus-charter":"Columbus Charter","marian-anderson":"Marian Anderson","lingelbach":"Lingelbach","houston":"Houston","childs":"Childs","bache-martin":"Bache-Martin","independence-charter":"Independence Charter","greenfield":"Greenfield","jenks":"J.S. Jenks","byers":"Russell Byers","cook-wissahickon":"Cook-Wissahickon","morris":"Robert Morris","henry":"C.W. Henry","mastery-thomas":"Mastery Thomas","emlen":"Emlen","wright":"Wright","jb-kelly":"J.B. Kelly","edmonds":"Edmonds","willard":"Willard","lea":"Lea","rhoads":"Rhoads","juniata-park":"Juniata Park","greenberg":"Greenberg","fell":"Fell","locke":"Locke","richmond":"Richmond","stephen-girard":"Stephen Girard","mifflin":"Mifflin","dunbar":"Dunbar","cayuga":"Cayuga","bayard-taylor":"Bayard Taylor","moffet":"Moffet","anne-frank":"Anne Frank","kelley":"Kelley","penn-alexander":"Penn Alexander","gideon":"Gideon","blaine":"Blaine","hopkinson":"Hopkinson","steel":"Steel","ad-prima":"Ad Prima","conwell":"Conwell","mya":"MYA","martha-washington":"Martha Washington","adaire":"Adaire","community-academy":"Community Academy","mastery-prep":"Mastery Prep","gamp":"GAMP","esperanza-elementary":"Esperanza Elementary","hackett":"Hackett","mastery-cleveland":"Mastery Cleveland","mcdaniel":"McDaniel","blankenburg":"Blankenburg","gla-southwest":"GLA Southwest","hamilton":"Hamilton","mastery-harrity":"Mastery Harrity","ethel-allen":"Ethel Allen","mastery-wister":"Mastery Wister","heston":"Heston","mcmichael":"McMichael","northwood":"Northwood","comegys":"Comegys","mastery-clymer":"Mastery Clymer","olney":"Olney Elementary","catharine":"Catharine","mcclure":"McClure","belmont-academy":"Belmont Academy","belmont-charter":"Belmont Charter","bluford":"Bluford","bryant":"Bryant","add-b-anderson":"Add B. Anderson","rhodes":"Rhodes","duckrey":"Duckrey","potter-thomas":"Potter-Thomas","mastery-mann":"Mastery Mann","mastery-smedley":"Mastery Smedley","dobson":"Dobson","shawmont":"Shawmont","fitzpatrick":"Fitzpatrick","dick":"William Dick","as-jenks":"A.S. Jenks","bregy":"Bregy","peirce":"Peirce","welsh":"Welsh","oec":"OEC","pennell":"Pennell","prince-hall":"Prince Hall","lamberton":"Lamberton","ellwood":"Ellwood","hartranft":"Hartranft","barry":"Barry","sheppard":"Sheppard","ludlow":"Ludlow","green-woods":"Green Woods","morton":"Morton","new-foundations":"New Foundations","ben-franklin":"Ben Franklin","carnell":"Carnell","sullivan":"Sullivan","farrell":"Farrell","forrest":"Forrest","webster":"Webster","key":"Key","hostos":"Hostos","gompers":"Gompers","tacony":"Tacony Academy","mayfair":"Mayfair","solis-cohen":"Solis-Cohen","penrose":"Penrose","jh-brown":"J.H. Brown","cooke":"Cooke","tilden":"Tilden","ad-prima-overbrook":"Ad Prima Overbrook","wissahickon-charter-awbury":"Wissahickon Charter (Awbury)","powel":"Powel","wissahickon-charter-fernhill":"Wissahickon Charter (Fernhill)","pollock":"Pollock"}', true);
 $CL = json_decode('{"watch":true,"families":true,"source":"https://www.philasd.org/wp-json/wp/v2/posts","page":"https://www.philasd.org/inclement-weather-policy/","windows":[{"months":[1,2,3,4,5,6,8,9,10,11,12],"times":[["04:30","22:30"]]}],"confirm":5,"schools":[["nebinger","Nebinger",["George W. Nebinger School","Nebinger"],1],["meredith","Meredith",["William M. Meredith School","Meredith"],1],["coppin","Coppin",["Fanny Jackson Coppin School","Coppin","Jackson"],1],["vare-washington","Vare-Washington",["Vare-Washington Elementary School","Vare-Washington","Vare Washington"],1],["stanton","Stanton",["Edwin M. Stanton School","Stanton","E.M. Stanton","Edwin Stanton","Stanton Elementary"],1],["mccall","McCall",["General George A. McCall School","McCall"],1],["kirkbride","Kirkbride",["Eliza B. Kirkbride School","Kirkbride"],1],["southwark","Southwark",["Southwark School","Southwark"],1],["columbus-charter","Columbus Charter",["Christopher Columbus Charter School","Columbus Charter","Christopher Columbus Charter","Christopher Columbus","CCCS"],0],["marian-anderson","Marian Anderson",["Marian Anderson Neighborhood Academy","Marian Anderson","Anderson","MANA","Marian Anderson School"],1],["lingelbach","Lingelbach",["Anna L. Lingelbach School","Lingelbach","Anna L. Lingelbach","Lingelbach Elementary"],1],["houston","Houston",["Henry H. Houston School","Houston","Henry H. Houston","Henry Houston","Houston Elementary"],1],["childs","Childs",["George W. Childs School","Childs","G.W. Childs","GW Childs Elementary","George W. Childs Elementary","Childs Elementary"],1],["bache-martin","Bache-Martin",["Bache-Martin School","Bache-Martin","Bache Martin","Bache-Martin Elementary","Alexander Dallas Bache School","Bache-Martin K-8"],1],["independence-charter","Independence Charter",["Independence Charter School","Independence Charter","ICS","Independence Charter School (ICS)"],0],["greenfield","Greenfield",["Albert M. Greenfield School","Greenfield","Albert M. Greenfield","Albert Greenfield","Greenfield Elementary","Greenfield School"],1],["jenks","J.S. Jenks",["Jenks Academy for the Arts and Sciences","J.S. Jenks","JS Jenks","John Story Jenks","Jenks Academy","Jenks Academy for Arts and Sciences","Jenks Academy for the Arts & Sciences"],1],["byers","Russell Byers",["Russell Byers Charter School","Russell Byers","Russell Byers Charter","Russell Byers Elementary School","Russell Byers Elementary","RBCS","Byers School"],0],["cook-wissahickon","Cook-Wissahickon",["Cook-Wissahickon School","Cook-Wissahickon","Cooke-Wissahickon","Cook Wissahickon","Cook-Wissahickon Elementary"],1],["morris","Robert Morris",["Robert Morris School","Robert Morris","Robert Morris Elementary","Robert Morris Elementary School","Morris Elementary"],1],["henry","C.W. Henry",["Charles W. Henry School","C.W. Henry","CW Henry","C. W. Henry","Charles W. Henry","Henry School"],1],["mastery-thomas","Mastery Thomas",["Mastery Charter School: Thomas Elementary","Mastery Thomas","Thomas Elementary","Mastery Thomas Elementary","Mastery Charter Thomas Elementary","Mastery School Thomas Campus","Mastery Charter School Thomas Elementary"],0],["emlen","Emlen",["Eleanor C. Emlen School","Emlen","Emlen Elementary","Emlen Elementary School","Eleanor Emlen","Eleanor C. Emlen","Emlen School"],1],["wright","Wright",["Richard R. Wright School","Wright","Richard R. Wright","Richard Wright","R.R. Wright","RR Wright","R. Wright","Wright Elementary","Richard R. Wright Elementary","Richard R Wright Elementary","Wright RR Elementary Community School"],1],["jb-kelly","J.B. Kelly",["John B. Kelly School","J.B. Kelly","John B. Kelly","John B Kelly","JB Kelly","Kelly School","John B. Kelly Elementary"],1],["edmonds","Edmonds",["Franklin S. Edmonds School","Edmonds","Franklin S. Edmonds","Franklin Edmonds","F.S. Edmonds","FS Edmonds","Edmonds Elementary","Edmonds Elementary School","Edmonds Community School","Franklin S. Edmonds Elementary School"],1],["willard","Willard",["Frances E. Willard School","Willard","Frances E. Willard","Frances Willard","Francis Willard","Willard Elementary","Frances E. Willard Elementary School","Willard, Frances E School"],1],["lea","Lea",["Henry C. Lea School","Lea","Henry C. Lea","Henry Lea","Lea School","Lea Elementary","Henry C. Lea Elementary and Middle School","Lea, Henry C"],1],["rhoads","Rhoads",["James Rhoads School","Rhoads","James Rhoads","Rhoads Elementary","James Rhoads Elementary","James Rhoads Elementary School","Rhoads School"],1],["juniata-park","Juniata Park",["Juniata Park Academy","Juniata Park","JPA","Juniata Park Academy School"],1],["greenberg","Greenberg",["Joseph Greenberg School","Greenberg","Joseph Greenberg","Joseph J. Greenberg","Greenberg Elementary","Joseph Greenberg Elementary School","Joseph J. Greenberg Elementary School","Greenberg, Joseph School"],1],["fell","Fell",["D. Newlin Fell School","Fell","D. Newlin Fell","Newlin Fell","D.N. Fell","Fell Elementary","D. Newlin Fell Elementary School","Fell, D. Newlin Elementary School","Fell, D. Newlin School"],1],["locke","Locke",["Alain Locke School","Locke","Alain Locke","Locke Elementary","Alain Locke Elementary School","Locke Elementary Community School","Locke, Alain School"],1],["richmond","Richmond",["Richmond School","Richmond","Richmond Elementary","Richmond Elementary School"],1],["stephen-girard","Stephen Girard",["Stephen Girard School","Stephen Girard","Girard Elementary","Stephen Girard Elementary","Stephen Girard Elementary School","Girard, Stephen School"],1],["mifflin","Mifflin",["Thomas Mifflin School","Mifflin","Thomas Mifflin","Mifflin Elementary","Thomas Mifflin Elementary School","Mifflin, Thomas School"],1],["dunbar","Dunbar",["Paul L. Dunbar School","Dunbar","Paul L. Dunbar","Paul Dunbar","Paul Laurence Dunbar","Dunbar Elementary","Paul Dunbar School","Paul L. Dunbar Elementary School","Dunbar, Paul L. School"],1],["cayuga","Cayuga",["Cayuga School","Cayuga","Cayuga Elementary","Cayuga Elementary School","Cayuga, School","Cayuga Community School"],1],["bayard-taylor","Bayard Taylor",["Bayard Taylor School","Bayard Taylor","Bayard Taylor Elementary","Bayard Taylor Elementary School","Taylor, Bayard School"],1],["moffet","Moffet",["John Moffet School","Moffet","John Moffet","Moffet Elementary","John Moffet Elementary","John Moffet Elementary School","Moffet School","Moffet, John School"],1],["anne-frank","Anne Frank",["Anne Frank School","Anne Frank","Anne Frank Elementary","Anne Frank Elementary School","Frank, Anne School"],1],["kelley","Kelley",["William D. Kelley School","Kelley","William D. Kelley","William D. Kelly","Kelley School","Kelly School","W.D. Kelley"],1],["penn-alexander","Penn Alexander",["Penn Alexander School","Penn Alexander","Sadie Alexander School","Sadie Tanner Mossell Alexander","PAS","Alexander School"],1],["gideon","Gideon",["Edward Gideon School","Gideon","Edward Gideon","Gideon School","Gideon Elementary"],1],["blaine","Blaine",["James G. Blaine School","Blaine","James G. Blaine","James Blaine","Blaine School","Blaine Academics Plus","James G. Blaine Academics Plus"],1],["hopkinson","Hopkinson",["Francis Hopkinson School","Hopkinson","Francis Hopkinson","Hopkinson Elementary","Hopkinson School"],1],["steel","Steel",["Edward T. Steel School","Steel","Edward Steel","Edward Steel School","Edward Steel Elementary School","Edward T. Steel","Edward T. Steel Elementary School","Steel Elementary"],1],["ad-prima","Ad Prima",["Ad Prima Charter School, Mt. Airy Campus","Ad Prima","Ad Prima Charter School","Ad Prima Charter","Ad Prima Mt. Airy","Ad Prima Mount Airy Campus","Ad Prima Charter School Mt. Airy Campus"],0],["conwell","Conwell",["Russell H. Conwell School","Conwell","Russell Conwell","Russell H. Conwell","Russell Conwell Middle School","Conwell Middle Magnet School","Russell H. Conwell Middle Magnet School","Conwell Middle School"],1],["mya","MYA",["Middle Years Alternative School","MYA","Middle Years Alternative","Middle Years Academy","Middle Years Alternative School for the Humanities","Middle Years Academy for Innovation and Career Exploration","Middle Years Academy School"],1],["martha-washington","Martha Washington",["Martha Washington School","Martha Washington","Martha Washington Academics Plus School","Martha Washington Elementary","Martha Washington Elem","Martha Washington Academics Plus"],1],["adaire","Adaire",["Alexander Adaire School","Adaire","Alexander Adaire","Adaire Elementary","Alexander Adaire Elementary","Alexander Adaire Elementary School"],1],["community-academy","Community Academy",["Community Academy of Philadelphia Charter School","Community Academy","Community Academy of Philadelphia","Community Academy Charter School","Community Academy of Philadelphia Charter","Community Academy Charter"],0],["mastery-prep","Mastery Prep",["Mastery Prep Elementary","Mastery Prep","Mastery Prep Elementary Charter School","Mastery Charter Prep Elementary","Prep Elementary","Mastery Prep Elementary School"],0],["gamp","GAMP",["Girard Academic Music Program","GAMP","Girard Academic Music Program (GAMP)","Girard Academic Music"],1],["esperanza-elementary","Esperanza Elementary",["Esperanza Academy Charter School: Elementary","Esperanza Elementary","Esperanza Academy Charter Elementary School","Esperanza Elementary Charter School","Esperanza Academy Elementary","Esperanza Academy Charter School (W Hunting Park Ave)"],0],["hackett","Hackett",["Horatio B. Hackett School","Hackett","Horatio B. Hackett","Horatio Hackett","Hackett Elementary","Hackett School","Horatio B. Hackett Elementary","Horatio B. Hackett Elementary School"],1],["mastery-cleveland","Mastery Cleveland",["Mastery Charter School: Grover Cleveland Elementary","Mastery Cleveland","Grover Cleveland Elementary","Grover Cleveland","Cleveland Elementary","Mastery Grover Cleveland Elementary","Mastery Charter School at Cleveland","Mastery Charter Cleveland Elementary"],0],["mcdaniel","McDaniel",["Delaplaine McDaniel School","McDaniel","Delaplaine McDaniel","McDaniel School","McDaniel Elementary","Delaplaine McDaniel Elementary","McDaniel, Delaplaine School"],1],["blankenburg","Blankenburg",["Rudolph Blankenburg School","Blankenburg","Rudolph Blankenburg","Blankenburg School","Blankenburg Elementary","Rudolph Blankenburg Elementary School","Blankenburg, Rudolph Elementary School"],1],["gla-southwest","GLA Southwest",["Global Leadership Academy Southwest Charter School","GLA Southwest","GLASW","Global Leadership Academy Southwest","Global Leadership Academy at Huey","Global Leadership Academy Charter School Southwest","GLA at Huey","Global Leadership Academy Southwest at Huey"],0],["hamilton","Hamilton",["Andrew Hamilton School","Hamilton","Andrew Hamilton","Hamilton School","Andrew Hamilton Elementary","Andrew Hamilton Elementary School","Hamilton, Andrew"],1],["mastery-harrity","Mastery Harrity",["Mastery Charter School: Harrity Elementary","Mastery Harrity","Harrity Elementary","Harrity","Mastery Harrity Elementary","Mastery Charter School at Harrity","Mastery Charter Harrity","William F. Harrity"],0],["ethel-allen","Ethel Allen",["Dr. Ethel Allen School","Ethel Allen","Dr. Ethel Allen","Dr Ethel Allen","Ethel Allen School","Dr. Ethel Allen Elementary","Allen, Dr. Ethel"],1],["mastery-wister","Mastery Wister",["Mastery Charter School: John Wister Elementary","Mastery Wister","John Wister Elementary","John Wister","Wister Elementary","Mastery John Wister Elementary","Mastery Charter School at Wister","Mastery Charter Wister"],0],["heston","Heston",["Edward Heston School","Heston","Edward Heston","Heston School","Heston Elementary","Edward Heston Elementary School","Heston, Edward"],1],["mcmichael","McMichael",["Morton McMichael School","McMichael","Morton McMichael","Morton McMichael Elementary","Morton McMichael Elementary School","McMichael School","McMichael, Morton"],1],["northwood","Northwood",["Northwood Academy Charter School","Northwood","Northwood Academy","Northwood Academy Charter","Northwood Charter","NACS","Northwood Acad Ch Sch"],0],["comegys","Comegys",["Benjamin B. Comegys School","Comegys","Benjamin B. Comegys","B.B. Comegys","Comegys School","Comegys Elementary","Comegys, B.B.","Benjamin Comegys"],1],["mastery-clymer","Mastery Clymer",["Mastery Charter School: Clymer Elementary","Mastery Clymer","Clymer Elementary","Clymer","Mastery Clymer Elementary","Mastery Charter School at Clymer","Mastery Charter Clymer","George Clymer"],0],["olney","Olney Elementary",["Olney Elementary School","Olney Elementary","Olney School","Olney ES"],1],["catharine","Catharine",["Joseph W. Catharine School","Catharine","Joseph W. Catharine","Joseph Catharine","Catharine Elementary","Catharine School","Catherine Elementary School"],1],["mcclure","McClure",["Alexander K. McClure School","McClure","Alexander K. McClure","Alexander McClure","A.K. McClure","McClure Elementary","McClure School","McClure Elementary Community School"],1],["belmont-academy","Belmont Academy",["Belmont Academy Charter School","Belmont Academy","Belmont Academy Charter","BACS"],0],["belmont-charter","Belmont Charter",["Belmont Charter School","Belmont Charter","Belmont Charter Elementary School","Belmont Charter Middle School","Belmont Charter School Middle School","Belmont Charter MS","BCS"],0],["bluford","Bluford",["Guion S. Bluford Elementary School","Bluford","Guion S. Bluford","Guion Bluford","Bluford Elementary","Bluford School"],1],["bryant","Bryant",["William C. Bryant School","Bryant","William C. Bryant","W. C. Bryant","W.C. Bryant","Bryant Elementary","Bryant School","William Cullen Bryant"],1],["add-b-anderson","Add B. Anderson",["Add B. Anderson School","Add B. Anderson","Add B Anderson","Add Anderson","Anderson Community School","Add B. Anderson Community School","Add B. Anderson Elementary"],1],["rhodes","Rhodes",["E. Washington Rhodes School","Rhodes","E.W. Rhodes","E. W. Rhodes","EW Rhodes","E. Washington Rhodes","Rhodes Elementary","Rhodes School"],1],["duckrey","Duckrey",["Tanner G. Duckrey School","Duckrey","Tanner Duckrey","Tanner G. Duckrey","Dr. Tanner G. Duckrey","Duckrey School","Duckrey Elementary"],1],["potter-thomas","Potter-Thomas",["Potter-Thomas School","Potter-Thomas","Potter Thomas","Potter-Thomas Elementary","Potter Thomas School","Potter-Thomas Community School"],1],["mastery-mann","Mastery Mann",["Mastery Charter School: Mann Elementary","Mastery Mann","Mann Elementary","Mastery Mann Elementary","Mastery Charter School at Mann","Mastery Charter Mann"],0],["mastery-smedley","Mastery Smedley",["Mastery Charter School: Smedley Elementary","Mastery Smedley","Smedley Elementary","Mastery Smedley Elementary","Mastery Charter School at Smedley","Mastery Charter Smedley","Smedley"],0],["dobson","Dobson",["James Dobson School","Dobson","James Dobson","Dobson Elementary","Dobson School","J. Dobson"],1],["shawmont","Shawmont",["Shawmont School","Shawmont","Shawmont Elementary"],1],["fitzpatrick","Fitzpatrick",["A. L. Fitzpatrick School","Fitzpatrick","A.L. Fitzpatrick","AL Fitzpatrick","A. L. FitzPatrick","FitzPatrick","Fitzpatrick Elementary","A.L. Fitzpatrick Elementary"],1],["dick","William Dick",["William Dick School","William Dick","Dick School","William Dick Elementary","Dick Elementary"],1],["as-jenks","A.S. Jenks",["Abram S. Jenks School","A.S. Jenks","Abram S. Jenks","Abram Jenks","A. S. Jenks","AS Jenks","A.S. Jenks Elementary","Jenks"],1],["bregy","Bregy",["F. Amedee Bregy School","Bregy","F. Amedee Bregy","Amedee Bregy","Bregy Elementary","Bregy Elementary School","Bregy School"],1],["peirce","Peirce",["Thomas M. Peirce School","Peirce","Thomas M. Peirce","T.M. Peirce","T.M Peirce","TM Peirce","Peirce Elementary","Peirce School"],1],["welsh","Welsh",["John Welsh School","Welsh","John Welsh","Welsh Elementary","Welsh School","John Welsh Elementary","Welsh, John"],1],["oec","OEC",["Overbrook Educational Center","OEC","Overbrook Educational","Overbrook Ed Center"],1],["pennell","Pennell",["Joseph Pennell Elementary School","Pennell","Joseph Pennell","Pennell Elementary","Pennell School","Joseph Pennell School","The Joseph Pennell School"],1],["prince-hall","Prince Hall",["Prince Hall School","Prince Hall","Prince Hall Elementary","Hall, Prince"],1],["lamberton","Lamberton",["Robert E. Lamberton School","Lamberton","Robert E. Lamberton","Lamberton School","Lamberton Elementary","Robert Lamberton"],1],["ellwood","Ellwood",["Ellwood School","Ellwood","Ellwood Elementary","Ellwood Elementary School"],1],["hartranft","Hartranft",["John F. Hartranft School","Hartranft","John F. Hartranft","John Hartranft","Hartranft Elementary","Hartranft School"],1],["barry","Barry",["John Barry School","Barry","Commodore John Barry","John Barry","Barry Elementary","Barry Elementary School","John Barry Elementary"],1],["sheppard","Sheppard",["Isaac A. Sheppard School","Sheppard","Isaac A. Sheppard","Isaac Sheppard","Isaac Sheppard School","Sheppard Elementary","Sheppard School"],1],["ludlow","Ludlow",["James R. Ludlow School","Ludlow","James R. Ludlow","James Ludlow","Ludlow Elementary","Ludlow School"],1],["green-woods","Green Woods",["Green Woods Charter School","Green Woods","Green Woods Charter","Green Woods Charter Schools","GWCS"],0],["morton","Morton",["Thomas G. Morton School","Morton","Thomas G. Morton","Thomas Morton","Morton Elementary","Morton School"],1],["new-foundations","New Foundations",["New Foundations Charter School","New Foundations","New Foundations Charter","NFCS"],0],["ben-franklin","Ben Franklin",["Benjamin Franklin School","Ben Franklin","Benjamin Franklin","Ben Franklin Elementary","Ben Franklin Elementary School","Benjamin Franklin Elementary","Benjamin Franklin Elementary School","Franklin, Benjamin"],1],["carnell","Carnell",["Laura H. Carnell School","Carnell","Laura H. Carnell","Laura Carnell","Carnell Elementary","Carnell Elementary School","Laura H. Carnell Elementary","Carnell, Laura H."],1],["sullivan","Sullivan",["James J. Sullivan School","Sullivan","James J. Sullivan","James Sullivan","Sullivan Elementary","Sullivan Elementary School","James J. Sullivan Elementary","Sullivan, James J."],1],["farrell","Farrell",["Louis H. Farrell School","Farrell","Louis H. Farrell","Louis Farrell","Farrell Elementary","Farrell Elementary School","Louis H. Farrell Elementary","Louis H. Farrell Elementary School","Farrell, Louis H.","Farrell, Louis"],1],["forrest","Forrest",["Edwin Forrest School","Forrest","Edwin Forrest","Forrest Elementary","Forrest Elementary School","Edwin Forrest Elementary","Edwin Forrest Elementary School","Forrest, Edwin"],1],["webster","Webster",["John H. Webster School","Webster","John H. Webster","John Webster","Webster Elementary","Webster Elementary Community School","Webster School"],1],["key","Key",["Francis Scott Key School","Key","Francis S. Key","Francis Scott Key","Francis Scott Key Elementary School","F.S. Key","Key Elementary","Key School"],1],["hostos","Hostos",["Eugenio Maria de Hostos Charter School","Hostos","Eugenio Maria de Hostos","Hostos Charter","Hostos Charter School","de Hostos","Eugenio María de Hostos Charter School"],0],["gompers","Gompers",["Samuel Gompers School","Gompers","Samuel Gompers","Samuel Gompers Elementary School","Gompers, Samuel Elementary School","Gompers School"],1],["tacony","Tacony Academy",["Tacony Academy Charter School","Tacony Academy","Tacony Academy Charter","Tacony Elementary","Tacony Academy Elementary","TACS"],0],["mayfair","Mayfair",["Mayfair School","Mayfair","Mayfair Elementary","Mayfair Elementary School"],1],["solis-cohen","Solis-Cohen",["Solomon Solis-Cohen School","Solis-Cohen","Solis Cohen","Solomon Solis-Cohen","Solomon Solis Cohen","Solis-Cohen Elementary","Solis-Cohen Club Elementary School","Solis-Cohen, Solomon"],1],["penrose","Penrose",["Penrose School","Penrose","Penrose Elementary","Penrose Elementary School"],1],["jh-brown","J.H. Brown",["Joseph H. Brown School","J.H. Brown","Joseph H. Brown","JH Brown","J. H. Brown","Joseph Brown","Joseph H. Brown Elementary","Brown, Joseph H."],1],["cooke","Cooke",["Jay Cooke Elementary School","Cooke","Jay Cooke","Jay Cooke School","Jay Cooke Elementary","Cooke, J. School Elementary","Cooke Elementary"],1],["tilden","Tilden",["William T. Tilden Middle School","Tilden","William T. Tilden","Tilden Middle School","Tilden William T. Middle School","William T. Tilden School","Tilden School"],1],["ad-prima-overbrook","Ad Prima Overbrook",["Ad Prima Charter School, Overbrook Campus","Ad Prima Overbrook","Ad Prima Overbrook Campus","Ad Prima Charter School (N 63rd St)"],0],["wissahickon-charter-awbury","Wissahickon Charter (Awbury)",["Wissahickon Charter School, Awbury campus","Wissahickon Charter (Awbury)","Wissahickon Charter School Awbury","Wissahickon Charter Awbury","WCS Awbury","Wissahickon Charter School (E Washington Ln)"],0],["powel","Powel",["Samuel Powel School","Powel","Samuel Powel","Powel Elementary","Powel School","Samuel Powel Elementary","Powell Elementary"],1],["wissahickon-charter-fernhill","Wissahickon Charter (Fernhill)",["Wissahickon Charter School, Fernhill campus","Wissahickon Charter (Fernhill)","Wissahickon Charter School Fernhill","Wissahickon Charter Fernhill","WCS Fernhill","Wissahickon Charter School (Wissahickon Ave)","Fernhill"],0],["pollock","Pollock",["Robert B. Pollock School","Pollock","Robert B. Pollock","Robert Pollock","Pollock Elementary","Pollock Elementary School","Robert B. Pollock Elementary","Robert B. Pollock Elementary School","Pollack Elementary","Pollock, Robert B."],1]],"off":["2026-10-09","2026-10-12","2026-11-03","2026-11-11","2026-11-16","2026-11-25","2026-11-26","2026-11-27","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-15","2027-01-18","2027-01-29","2027-02-12","2027-02-15","2027-03-10","2027-03-22","2027-03-23","2027-03-24","2027-03-25","2027-03-26","2027-03-29","2027-04-16","2027-05-17","2027-05-18","2027-05-31"]}', true);
 $EDIT_ADMINS = json_decode('["owner@example.com"]', true);
-$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/stats/schools/","By school",["numbers"]],["edit/switches/","Switches",[]],["edit/listings/","Listings",["listings"]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/closures/","School closings",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/sent/","Emails out",["emails"]],["edit/people/","People",null]],"limit":25}', true);
+$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/stats/schools/","By school",["numbers"]],["edit/switches/","Switches",[]],["edit/listings/","Listings",["listings"]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/closures/","School closings",["decide","publish"]],["edit/actions/","Who did what",["publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/sent/","Emails out",["emails"]],["edit/people/","People",null]],"limit":25}', true);
 header('Cache-Control: no-store, private');
 header('X-Robots-Tag: noindex');
 function edit_key() {
@@ -319,6 +319,207 @@ function edit_open($what, $home = '../home/') {
   if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
   if (!edit_can_any($what)) { header('Location: ' . $home, true, 303); exit; }
 }
+
+// ----- who did what (step A4 of the master plan; docs/setup.md, "Who did what") -----
+// The record of what the team does from the admin pages: one line for each approve, decline, publish, Undo, switch and
+// change of people, with who pressed it. The admin pages that decide something call edit_did() once the thing is done;
+// Who did what (/edit/actions/) lists the lines, a listing's own page on Listings shows that listing's, and What the
+// autopilot merged says who approved a pull request. build.mjs pastes this file in at each page's /*ACTIONS*/ marker,
+// after the sign-in check; edit it here.
+//
+// A line is when, who (the team member's address), what (a word from DID), what it is about (a listing's key, a pull
+// request's number, a switch, a person on the team) and one sentence. The sentence is always one of the sentences below
+// with its {words} filled in by the page, never anything a parent or a manager typed: so no parent's or manager's name
+// or address, no child's name, no event's title, no reason typed by hand and no email's words are ever in one. A line
+// is kept two years (the API's tidy() clears older ones), whoever leaves the team or the site: it is the team's record,
+// not the account's.
+//
+// A step that adds a button which decides something adds its word here and calls edit_did() where it is done.
+const DID_DAYS = 730;
+// What the page's "Kind" picks from, in its order.
+const DID_KINDS = array(
+  'claims' => 'Claims', 'updates' => 'Managers’ updates', 'content' => 'Photos, words and events', 'reviews' => 'Reviews', 'premium' => 'Premium',
+  'runs' => 'The runs’ pull requests', 'code' => 'Code', 'wording' => 'The site’s wording', 'switches' => 'Switches and the autopilot', 'people' => 'People on the team',
+  'mail' => 'Mail for you', 'queue' => 'The queue', 'families' => 'Sent to families', 'downloads' => 'Downloads',
+);
+// Each thing that can be done: its kind, what "about" holds (did_link() turns it into an address), and its sentence. For
+// a listing, "listing#part" is the part of its page on Listings the line opens.
+const DID = array(
+  'claim_ok' => array('claims', 'listing#claim', 'Approved the claim on {name}'),
+  'claim_no' => array('claims', 'listing#claim', 'Declined a claim on {name}'),
+  'claim_remove' => array('claims', 'listing#claim', 'Took away the claim on {name}'),
+  'claim_grant' => array('claims', 'listing#claim', 'Gave {name} to an account by hand'),
+  'edit_push' => array('updates', 'listing#updates', 'Pushed a manager’s update to {name} live (commit {commit})'),
+  'rb_apply' => array('updates', 'listing#updates', 'Applied a manager’s update to {name} (commit {commit})'),
+  'rb_edit_apply' => array('updates', 'listing#updates', 'Changed a manager’s update to {name}, then applied it (commit {commit})'),
+  'edit_done' => array('updates', 'listing#updates', 'Said a manager’s update to {name} was on the site already (“I changed it myself”)'),
+  'edit_no' => array('updates', 'listing#updates', 'Declined a manager’s update to {name}'),
+  'photo_ok' => array('content', 'listing#has', 'Published {thing} on {name}'),
+  'photo_no' => array('content', 'listing#has', 'Declined {thing} for {name}'),
+  'photo_off' => array('content', 'listing#has', 'Took {thing} off {name}'),
+  'extra_ok' => array('content', 'listing#has', 'Published {thing} on {name}'),
+  'extra_no' => array('content', 'listing#has', 'Declined {thing} for {name}'),
+  'extra_off' => array('content', 'listing#has', 'Took {thing} off {name}'),
+  'event_ok' => array('content', 'listing#events', 'Published an event from {name} ({thing})'),
+  'event_no' => array('content', 'listing#events', 'Declined an event from {name} ({thing})'),
+  'source_yes' => array('content', 'listing#events', 'Said yes to reading {name}’s events page on another site'),
+  'source_no' => array('content', 'listing#events', 'Said no to reading {name}’s events page on another site'),
+  'review_ok' => array('reviews', 'listing#reviews', 'Published a review of {name}'),
+  'review_no' => array('reviews', 'listing#reviews', 'Declined a review of {name}'),
+  'premium_on' => array('premium', 'listing#premium', 'Made {name} premium'),
+  'premium_off' => array('premium', 'listing#premium', 'Turned premium off for {name}'),
+  'events_on' => array('premium', 'listing#premium', 'Let {name} have up to {n} events at once'),
+  'events_off' => array('premium', 'listing#premium', 'Put {name} back to one event at a time'),
+  'tile_off' => array('premium', 'listing#premium', 'Took {name}’s tile off the Sponsored page'),
+  'tile_on' => array('premium', 'listing#premium', 'Put {name}’s tile back on the Sponsored page'),
+  'pay_aside' => array('premium', 'listing#premium', 'Set aside a payment through Stripe that was held'),
+  'run_ok' => array('runs', 'pr', 'Approved a run’s pull request, #{n}: {name}'),
+  'run_no' => array('runs', 'pr', 'Declined a run’s pull request, #{n}: {name}'),
+  'run_undo' => array('runs', 'pr', 'Undid #{n}: {name}'),
+  'run_undoing' => array('runs', 'pr', 'Asked for an undo of #{n}, which GitHub hadn’t merged yet: {name}'),
+  'code_ok' => array('code', 'pr', 'Approved a code pull request, #{n}: {name}'),
+  'code_no' => array('code', 'pr', 'Declined a code pull request, #{n}: {name}'),
+  'code_undo' => array('code', 'pr', 'Undid a code merge, #{n}: {name}'),
+  'code_undoing' => array('code', 'pr', 'Asked for an undo of a code merge, #{n}, which GitHub hadn’t merged yet: {name}'),
+  'copy_publish' => array('wording', 'commit', 'Published {n} to the site’s wording (commit {commit})'),
+  'copy_restore' => array('wording', 'commit', 'Put back the wording from version {name} (commit {commit})'),
+  'switch_on' => array('switches', 'switch', 'Turned on “{name}”'),
+  'switch_off' => array('switches', 'switch', 'Turned off “{name}”'),
+  'ap_mode' => array('switches', 'mode', 'Set the autopilot to {name}'),
+  'ap_code' => array('switches', 'mode', 'Turned “Code merges by itself” {name}'),
+  'person_add' => array('people', 'person', 'Added {name} to the team as {thing}'),
+  'person_change' => array('people', 'person', 'Changed what {name} can do, to {thing}'),
+  'person_remove' => array('people', 'person', 'Took {name} off the team'),
+  'mail_send' => array('mail', 'mail', 'Sent a reply from Mail for you'),
+  'mail_done' => array('mail', 'mail', 'Closed an email in Mail for you with no reply'),
+  'mail_queue' => array('mail', 'mail', 'Gave an email in Mail for you to the runs'),
+  'queue_drop' => array('queue', 'queue', 'Took an item off the queue: {thing}'),
+  'closure_back' => array('families', 'closure', 'Took back a school closings alert'),
+  'groups_notice' => array('families', 'sent', 'Sent the notice to people in share groups'),
+  'listings_file' => array('downloads', 'listings', 'Downloaded {n} with their managers’ names and addresses'),
+);
+// Its own way into the accounts database, and the table, made the first time a line is written (the database only grows).
+// Never the page's connection: a page that has read one row of several still holds the database as it was then, and SQLite
+// refuses a write from there once anyone else has written, the page's own email count included. "about" has an index
+// because a listing's page asks for its own lines. null when there is no accounts database yet.
+function did_db() {
+  static $db = null;
+  if ($db !== null) return $db;
+  $file = dirname((string) $_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
+  if (!is_file($file)) return null;
+  $d = new PDO('sqlite:' . $file);
+  $d->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+  $d->exec('PRAGMA busy_timeout=3000');
+  $d->exec("CREATE TABLE IF NOT EXISTS edit_actions (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, who TEXT NOT NULL, what TEXT NOT NULL, about TEXT NOT NULL DEFAULT '', line TEXT NOT NULL)");
+  $d->exec('CREATE INDEX IF NOT EXISTS edit_actions_about ON edit_actions (about)');
+  return $db = $d;
+}
+// One of the sentences with its {words} filled in: one line, and cut to a length. Anything shaped like an email address
+// is left out, as a net: no page passes one.
+function did_line($what, array $v) {
+  $w = array();
+  foreach ($v as $k => $x) $w['{' . $k . '}'] = trim((string) preg_replace('/\s+/u', ' ', mb_substr((string) $x, 0, 140)));
+  $s = (string) preg_replace('/\{\w+\}/', '', strtr(DID[$what][2], $w));
+  return mb_substr((string) preg_replace('/[^\s@<>()“”,:]+@[^\s@<>()“”,:]+\.[a-z]{2,}/iu', '(an address)', $s), 0, 300);
+}
+// Writes one line: $what a word from DID, $about what it is about, $v the words its sentence takes. Called once the thing
+// is done, and never in its way: a line that can't be kept says so in the server's log and nowhere else. Who is always
+// the signed-in account, never something the browser sent.
+function edit_did($what, $about = '', array $v = array()) {
+  $me = function_exists('edit_account') ? edit_account() : null;
+  if ($me === null || !isset(DID[$what])) return false;
+  try {
+    $db = did_db(); if ($db === null) return false;
+    $db->prepare('INSERT INTO edit_actions (at, who, what, about, line) VALUES (?, ?, ?, ?, ?)')->execute(array(time(), $me['email'], $what, mb_substr((string) $about, 0, 120), did_line($what, $v)));
+    return true;
+  } catch (Exception $e) { error_log('Who did what: a line couldn’t be kept (' . $what . '): ' . $e->getMessage()); return false; }
+}
+// A pull request's line: its title, as the pages keep it, goes in the sentence (a manager's event has the event's own
+// title in its pull request's, so its line doesn't repeat it). $did is what the autopilot's function gave: its third part
+// says whether it did something this time ("done"), or only began to ("started", an undo GitHub hasn't merged yet).
+// Nothing is written for a second press on something already done.
+function edit_did_pr($what, $n, array $did) {
+  $state = isset($did[2]) ? $did[2] : '';
+  if ($state === '') return false;
+  $title = '';
+  try {
+    $st = did_db()->prepare('SELECT title, branch FROM ap_prs WHERE pr = ?'); $st->execute(array((int) $n)); $r = $st->fetch(PDO::FETCH_ASSOC); $st->closeCursor();
+    if ($r) $title = strpos((string) $r['branch'], 'manager-event-') === 0 ? 'a program manager’s event' : (string) $r['title'];
+  } catch (Throwable $e) { $title = ''; }
+  return edit_did($state === 'started' ? $what . 'ing' : $what, '#' . (int) $n, array('n' => (int) $n, 'name' => $title !== '' ? $title : 'a pull request'));
+}
+
+// ----- reading it back -----
+// The words of one kind.
+function did_words($kind) { return array_keys(array_filter(DID, function ($d) use ($kind) { return $d[0] === $kind; })); }
+// The lines that match, newest first: array(rows, how many in all). $f: who (an address), kind, about; '' for any.
+function did_rows($db, array $f, $limit, $from = 0) {
+  if (!($db instanceof PDO)) return array(array(), 0);
+  $where = array('at > ?'); $args = array(time() - DID_DAYS * 86400);
+  if (!empty($f['who'])) { $where[] = 'who = ?'; $args[] = $f['who']; }
+  if (!empty($f['about'])) { $where[] = 'about = ?'; $args[] = $f['about']; }
+  if (!empty($f['kind'])) { $in = did_words($f['kind']); $where[] = 'what IN (' . implode(', ', array_fill(0, max(1, count($in)), '?')) . ')'; $args = array_merge($args, $in ? $in : array('')); }
+  try {
+    $st = $db->prepare('SELECT COUNT(*) FROM edit_actions WHERE ' . implode(' AND ', $where)); $st->execute($args); $n = (int) $st->fetchColumn();
+    $st = $db->prepare('SELECT id, at, who, what, about, line FROM edit_actions WHERE ' . implode(' AND ', $where) . ' ORDER BY id DESC LIMIT ' . max(1, (int) $limit) . ' OFFSET ' . max(0, (int) $from)); $st->execute($args);
+    return array($st->fetchAll(PDO::FETCH_ASSOC), $n);
+  } catch (Exception $e) { return array(array(), 0); }   // nobody has done anything yet: no table
+}
+// Who approved each of these pull requests on Needs you, by its number: the name the team knows them by.
+function did_approved($db, array $prs) {
+  if (!($db instanceof PDO) || !$prs) return array();
+  $who = array();
+  try {
+    $st = $db->prepare("SELECT about, who FROM edit_actions WHERE what IN ('run_ok', 'code_ok') AND about IN (" . implode(', ', array_fill(0, count($prs), '?')) . ') ORDER BY id');
+    $st->execute(array_map(function ($n) { return '#' . (int) $n; }, array_values($prs)));
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) $who[(int) substr((string) $r['about'], 1)] = (string) $r['who'];
+  } catch (Exception $e) { return array(); }
+  $names = did_names($db, $who);
+  return array_map(function ($x) use ($names) { return $names[$x]; }, $who);
+}
+// Everyone with a line, as address => name.
+function did_people($db) {
+  $who = array();
+  if ($db instanceof PDO) try { $st = $db->prepare('SELECT DISTINCT who FROM edit_actions WHERE at > ?'); $st->execute(array(time() - DID_DAYS * 86400)); $who = $st->fetchAll(PDO::FETCH_COLUMN); } catch (Exception $e) { $who = array(); }
+  $out = did_names($db, $who);
+  uksort($out, function ($a, $b) use ($out) { return strcasecmp($out[$a], $out[$b]) ?: strcmp($a, $b); });
+  return $out;
+}
+// What the team calls each of these addresses: the name on People, else the first name on their account, else the address.
+function did_names($db, array $who) {
+  $out = array();
+  foreach (array_unique(array_filter(array_map('strval', $who), 'strlen')) as $x) {
+    $n = '';
+    foreach (array('SELECT name FROM editors WHERE email = ?', 'SELECT first FROM users WHERE email = ?') as $sql) {
+      if ($n !== '') break;
+      try { $st = $db->prepare($sql); $st->execute(array($x)); $n = trim((string) $st->fetchColumn()); } catch (Exception $e) { $n = ''; }
+    }
+    $out[$x] = $n !== '' ? $n : $x;
+  }
+  return $out;
+}
+// Where a line leads, from a page under /edit/: '' when the thing has no page, is off the site, or is on a page this
+// person can't open. $o: "listings" the keys on the site, "repo" the repository, "open" the admin pages they can open.
+function did_link(array $r, array $o) {
+  if (!isset(DID[$r['what']])) return '';
+  list($to, $part) = explode('#', DID[$r['what']][1] . '#');
+  $about = (string) $r['about'];
+  $page = function ($at, $tail = '') use ($o) { return isset($o['open']['edit/' . $at]) ? '../' . $at . $tail : ''; };
+  if ($to === 'listing') return $about !== '' && isset($o['listings'][$about]) ? $page('listings/', '?l=' . rawurlencode($about) . '#' . $part) : '';
+  if ($to === 'pr') return $o['repo'] !== '' && preg_match('/^#(\d+)$/', $about, $m) ? 'https://github.com/' . $o['repo'] . '/pull/' . $m[1] : '';
+  if ($to === 'commit') return $o['repo'] !== '' && preg_match('/^[0-9a-f]{7,40}$/', $about) ? 'https://github.com/' . $o['repo'] . '/commit/' . $about : '';
+  if ($to === 'switch') return $page('switches/', '#sw-' . rawurlencode($about));
+  if ($to === 'mode') return $page('needs/', $about === 'code' ? '#code-mode' : '#switch');
+  if ($to === 'mail') return $page('needs/', '#mail');
+  if ($to === 'person') return $page('people/', '#p-' . substr(hash('sha256', $about), 0, 10));
+  if ($to === 'queue') return $page('queue/');
+  if ($to === 'sent') return $page('sent/');
+  if ($to === 'listings') return $page('listings/');
+  if ($to === 'closure') return $page('closures/', ctype_digit($about) ? '?e=' . $about . '#e' . $about : '');
+  return '';
+}
+// The day and the time a line was written, in Philadelphia.
+function did_when($t, $format) { $d = new DateTime('@' . (int) $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format($format); }
 
 // ----- GitHub, through the key file next to the public folder -----
 // Shared by edit/send.php (publishing copy) and edit/queue/ (sending work to the weekly run). build.mjs pastes this in
@@ -714,7 +915,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $st = $db->prepare("UPDATE closure_events SET state = 'recalled', recalled = ?, recalled_by = ? WHERE id = ? AND state = 'live'");
       $st->execute(array($clock, $who ? $who['email'] : '', $id));
       $msg = $st->rowCount() === 1 ? 'Taken back. It’s off the closings page and the school pages now, and a correction is going to everyone it reached.' : 'That one was already taken back, or is over.';
-      if ($st->rowCount() === 1) $tail = '&sent=1';
+      if ($st->rowCount() === 1) { $tail = '&sent=1'; edit_did('closure_back', (string) $id); }   // on Who did what (step A4)
     } catch (Exception $e) { $msg = 'The database couldn’t be written just now. Try again.'; }
   }
   if ($dry === null) { header('Location: ./?said=' . rawurlencode($msg) . $tail . ($id ? '&e=' . $id . '#e' . $id : ''), true, 303); exit; }
@@ -732,7 +933,7 @@ $findWords = function ($xs) { $out = array(); foreach ((array) $xs as $x) if (is
 <?php
 // The side menu's groups (TEAM_GROUPS in build.mjs): each heading, and its pages as array(address, name).
 function admin_groups() {
-  return json_decode('[["",[["edit/home/","Admin home"]]],["To do",[["edit/needs/","Needs you"],["edit/claims/","Claims"],["edit/updates/","Updates to approve"],["edit/queue/","The queue"]]],["Listings",[["edit/listings/","Listings"],["edit/premium/","Premium listings"],["edit/requests/","Families asking"]]],["Words and emails",[["edit/","Edit the site’s wording"],["edit/emails/","The site’s emails"],["edit/sent/","Emails out"]]],["Numbers",[["edit/stats/","Site numbers"],["edit/stats/schools/","By school"]]],["Running the site",[["edit/autopilot/","What the autopilot merged"],["edit/closures/","School closings"],["edit/switches/","Switches"]]],["People",[["edit/people/","People"]]]]', true);
+  return json_decode('[["",[["edit/home/","Admin home"]]],["To do",[["edit/needs/","Needs you"],["edit/claims/","Claims"],["edit/updates/","Updates to approve"],["edit/queue/","The queue"]]],["Listings",[["edit/listings/","Listings"],["edit/premium/","Premium listings"],["edit/requests/","Families asking"]]],["Words and emails",[["edit/","Edit the site’s wording"],["edit/emails/","The site’s emails"],["edit/sent/","Emails out"]]],["Numbers",[["edit/stats/","Site numbers"],["edit/stats/schools/","By school"]]],["Running the site",[["edit/autopilot/","What the autopilot merged"],["edit/closures/","School closings"],["edit/switches/","Switches"],["edit/actions/","Who did what"]]],["People",[["edit/people/","People"]]]]', true);
 }
 // What the side menu shows beside a page's name, and the admin home on that page's card: one count for each page that
 // has one, worked out once a request, only for the pages this person opens. 'n' is the number beside the name ('' for
@@ -803,7 +1004,7 @@ function admin_side($here, $up) {
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css?v=42f6d786">
 <link rel="stylesheet" href="../../assets/frame.css?v=00085c66">
-<link rel="stylesheet" href="../../assets/admin.css?v=e6ac2851">
+<link rel="stylesheet" href="../../assets/admin.css?v=c1c27486">
 </head>
 <body>
 <div class="staging-bar" role="note" style="background:#F3C613;color:#0B2140;font-weight:700;font-size:15px;line-height:1.35;text-align:center;padding:8px 14px;border-bottom:3px solid #0B2140">Staging: not the real site. Emails, notifications and changes go to <a href="/outbox/" style="color:inherit;text-decoration:underline">the outbox</a>.</div>

@@ -191,6 +191,9 @@ if (!defined('PAS_STAGING')) {
 // needs Switches: one commit to data/autopilot.json, keeping the runs' mode. Since step W2, under the gate's reasons:
 // what the review run said about the commit it is at (its rule in the site's words, and its sentences), which is
 // never posted on GitHub, and when its last answer came in.
+//
+// Every button here that decides something writes a line on Who did what once it is done (step A4: edit_did(), from
+// src/server/actions.php). The buttons that post to other pages' handlers are written there.
 $TO = "contact@phillyafterschool.org";
 $SITE = "Philly After School";
 $SITE_URL = "https://staging.phillyafterschool.org";
@@ -205,7 +208,7 @@ $RB = array('days' => 3, 'runs' => array('14:35'), 'now' => time(), 'wait' => 12
 $WHO_EMAIL = 'everyone-in-a-group-can-see-whos-4e13';
 $WHO_WORDS = json_decode('["Until now, only the person who made a group on Philly After School could see who was in it. Everyone else saw the children’s first names and their programs.","Those weeks say where a child will be after school, so every parent should know who can see them. From now on, everyone in a group sees the name of each adult in it, including anyone who’s only viewing, and hears when someone new joins.","When you joined “Tuesday crew” and “Room 12”, we said the other members wouldn’t see your name. So it stays hidden until you say it’s OK.","Open the group and pick one: “Show my name”, or “Leave this group”, which takes your children’s weeks out with you. If you’re in more than one, each has its own answer.","If you haven’t picked by January 23, the group closes to you until you do. Nothing of yours is deleted, and “Show my name” opens it again right away.","You made “Saturday swim”. Your name was already on every invitation you sent, so everyone in it sees it, and there’s nothing for you to do.","Your email address still goes only to the person who made the group, and nobody else is told which child is whose. A group now holds up to 20 adults.","We’re sending this once, to everyone in a group on Philly After School.","Everyone in your group can now see who’s in it","Open the group"]', true);
 $EDIT_ADMINS = json_decode('["owner@example.com"]', true);
-$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/stats/schools/","By school",["numbers"]],["edit/switches/","Switches",[]],["edit/listings/","Listings",["listings"]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/closures/","School closings",["decide","publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/sent/","Emails out",["emails"]],["edit/people/","People",null]],"limit":25}', true);
+$EDIT_TEAM = json_decode('{"offered":["wording","emails","numbers","listings","decide"],"presets":{"marketing":{"name":"Marketing","can":["wording","numbers","listings"]},"creative":{"name":"Creative","can":["wording","emails"]},"editor":{"name":"Editor","can":["wording","emails","numbers","decide"]}},"pages":[["edit/home/","Admin home",[]],["edit/needs/","Needs you",["decide","publish","mail"]],["edit/stats/","Site numbers",["numbers"]],["edit/stats/schools/","By school",["numbers"]],["edit/switches/","Switches",[]],["edit/listings/","Listings",["listings"]],["edit/claims/","Claims",["listings"]],["edit/premium/","Premium listings",["listings"]],["edit/updates/","Updates to approve",["listings"]],["edit/requests/","Families asking",["listings"]],["edit/queue/","The queue",["decide"]],["edit/autopilot/","What the autopilot merged",["decide","publish"]],["edit/closures/","School closings",["decide","publish"]],["edit/actions/","Who did what",["publish"]],["edit/","Edit the site’s wording",["wording"]],["edit/emails/","The site’s emails",["emails"]],["edit/sent/","Emails out",["emails"]],["edit/people/","People",null]],"limit":25}', true);
 header('Cache-Control: no-store, private');
 header('X-Robots-Tag: noindex');
 function edit_key() {
@@ -344,6 +347,207 @@ function edit_open($what, $home = '../home/') {
   if (!edit_signed_in()) { header('Location: ../', true, 303); exit; }
   if (!edit_can_any($what)) { header('Location: ' . $home, true, 303); exit; }
 }
+
+// ----- who did what (step A4 of the master plan; docs/setup.md, "Who did what") -----
+// The record of what the team does from the admin pages: one line for each approve, decline, publish, Undo, switch and
+// change of people, with who pressed it. The admin pages that decide something call edit_did() once the thing is done;
+// Who did what (/edit/actions/) lists the lines, a listing's own page on Listings shows that listing's, and What the
+// autopilot merged says who approved a pull request. build.mjs pastes this file in at each page's /*ACTIONS*/ marker,
+// after the sign-in check; edit it here.
+//
+// A line is when, who (the team member's address), what (a word from DID), what it is about (a listing's key, a pull
+// request's number, a switch, a person on the team) and one sentence. The sentence is always one of the sentences below
+// with its {words} filled in by the page, never anything a parent or a manager typed: so no parent's or manager's name
+// or address, no child's name, no event's title, no reason typed by hand and no email's words are ever in one. A line
+// is kept two years (the API's tidy() clears older ones), whoever leaves the team or the site: it is the team's record,
+// not the account's.
+//
+// A step that adds a button which decides something adds its word here and calls edit_did() where it is done.
+const DID_DAYS = 730;
+// What the page's "Kind" picks from, in its order.
+const DID_KINDS = array(
+  'claims' => 'Claims', 'updates' => 'Managers’ updates', 'content' => 'Photos, words and events', 'reviews' => 'Reviews', 'premium' => 'Premium',
+  'runs' => 'The runs’ pull requests', 'code' => 'Code', 'wording' => 'The site’s wording', 'switches' => 'Switches and the autopilot', 'people' => 'People on the team',
+  'mail' => 'Mail for you', 'queue' => 'The queue', 'families' => 'Sent to families', 'downloads' => 'Downloads',
+);
+// Each thing that can be done: its kind, what "about" holds (did_link() turns it into an address), and its sentence. For
+// a listing, "listing#part" is the part of its page on Listings the line opens.
+const DID = array(
+  'claim_ok' => array('claims', 'listing#claim', 'Approved the claim on {name}'),
+  'claim_no' => array('claims', 'listing#claim', 'Declined a claim on {name}'),
+  'claim_remove' => array('claims', 'listing#claim', 'Took away the claim on {name}'),
+  'claim_grant' => array('claims', 'listing#claim', 'Gave {name} to an account by hand'),
+  'edit_push' => array('updates', 'listing#updates', 'Pushed a manager’s update to {name} live (commit {commit})'),
+  'rb_apply' => array('updates', 'listing#updates', 'Applied a manager’s update to {name} (commit {commit})'),
+  'rb_edit_apply' => array('updates', 'listing#updates', 'Changed a manager’s update to {name}, then applied it (commit {commit})'),
+  'edit_done' => array('updates', 'listing#updates', 'Said a manager’s update to {name} was on the site already (“I changed it myself”)'),
+  'edit_no' => array('updates', 'listing#updates', 'Declined a manager’s update to {name}'),
+  'photo_ok' => array('content', 'listing#has', 'Published {thing} on {name}'),
+  'photo_no' => array('content', 'listing#has', 'Declined {thing} for {name}'),
+  'photo_off' => array('content', 'listing#has', 'Took {thing} off {name}'),
+  'extra_ok' => array('content', 'listing#has', 'Published {thing} on {name}'),
+  'extra_no' => array('content', 'listing#has', 'Declined {thing} for {name}'),
+  'extra_off' => array('content', 'listing#has', 'Took {thing} off {name}'),
+  'event_ok' => array('content', 'listing#events', 'Published an event from {name} ({thing})'),
+  'event_no' => array('content', 'listing#events', 'Declined an event from {name} ({thing})'),
+  'source_yes' => array('content', 'listing#events', 'Said yes to reading {name}’s events page on another site'),
+  'source_no' => array('content', 'listing#events', 'Said no to reading {name}’s events page on another site'),
+  'review_ok' => array('reviews', 'listing#reviews', 'Published a review of {name}'),
+  'review_no' => array('reviews', 'listing#reviews', 'Declined a review of {name}'),
+  'premium_on' => array('premium', 'listing#premium', 'Made {name} premium'),
+  'premium_off' => array('premium', 'listing#premium', 'Turned premium off for {name}'),
+  'events_on' => array('premium', 'listing#premium', 'Let {name} have up to {n} events at once'),
+  'events_off' => array('premium', 'listing#premium', 'Put {name} back to one event at a time'),
+  'tile_off' => array('premium', 'listing#premium', 'Took {name}’s tile off the Sponsored page'),
+  'tile_on' => array('premium', 'listing#premium', 'Put {name}’s tile back on the Sponsored page'),
+  'pay_aside' => array('premium', 'listing#premium', 'Set aside a payment through Stripe that was held'),
+  'run_ok' => array('runs', 'pr', 'Approved a run’s pull request, #{n}: {name}'),
+  'run_no' => array('runs', 'pr', 'Declined a run’s pull request, #{n}: {name}'),
+  'run_undo' => array('runs', 'pr', 'Undid #{n}: {name}'),
+  'run_undoing' => array('runs', 'pr', 'Asked for an undo of #{n}, which GitHub hadn’t merged yet: {name}'),
+  'code_ok' => array('code', 'pr', 'Approved a code pull request, #{n}: {name}'),
+  'code_no' => array('code', 'pr', 'Declined a code pull request, #{n}: {name}'),
+  'code_undo' => array('code', 'pr', 'Undid a code merge, #{n}: {name}'),
+  'code_undoing' => array('code', 'pr', 'Asked for an undo of a code merge, #{n}, which GitHub hadn’t merged yet: {name}'),
+  'copy_publish' => array('wording', 'commit', 'Published {n} to the site’s wording (commit {commit})'),
+  'copy_restore' => array('wording', 'commit', 'Put back the wording from version {name} (commit {commit})'),
+  'switch_on' => array('switches', 'switch', 'Turned on “{name}”'),
+  'switch_off' => array('switches', 'switch', 'Turned off “{name}”'),
+  'ap_mode' => array('switches', 'mode', 'Set the autopilot to {name}'),
+  'ap_code' => array('switches', 'mode', 'Turned “Code merges by itself” {name}'),
+  'person_add' => array('people', 'person', 'Added {name} to the team as {thing}'),
+  'person_change' => array('people', 'person', 'Changed what {name} can do, to {thing}'),
+  'person_remove' => array('people', 'person', 'Took {name} off the team'),
+  'mail_send' => array('mail', 'mail', 'Sent a reply from Mail for you'),
+  'mail_done' => array('mail', 'mail', 'Closed an email in Mail for you with no reply'),
+  'mail_queue' => array('mail', 'mail', 'Gave an email in Mail for you to the runs'),
+  'queue_drop' => array('queue', 'queue', 'Took an item off the queue: {thing}'),
+  'closure_back' => array('families', 'closure', 'Took back a school closings alert'),
+  'groups_notice' => array('families', 'sent', 'Sent the notice to people in share groups'),
+  'listings_file' => array('downloads', 'listings', 'Downloaded {n} with their managers’ names and addresses'),
+);
+// Its own way into the accounts database, and the table, made the first time a line is written (the database only grows).
+// Never the page's connection: a page that has read one row of several still holds the database as it was then, and SQLite
+// refuses a write from there once anyone else has written, the page's own email count included. "about" has an index
+// because a listing's page asks for its own lines. null when there is no accounts database yet.
+function did_db() {
+  static $db = null;
+  if ($db !== null) return $db;
+  $file = dirname((string) $_SERVER['DOCUMENT_ROOT']) . '/phillyafterschool-data/groups.sqlite';
+  if (!is_file($file)) return null;
+  $d = new PDO('sqlite:' . $file);
+  $d->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+  $d->exec('PRAGMA busy_timeout=3000');
+  $d->exec("CREATE TABLE IF NOT EXISTS edit_actions (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, who TEXT NOT NULL, what TEXT NOT NULL, about TEXT NOT NULL DEFAULT '', line TEXT NOT NULL)");
+  $d->exec('CREATE INDEX IF NOT EXISTS edit_actions_about ON edit_actions (about)');
+  return $db = $d;
+}
+// One of the sentences with its {words} filled in: one line, and cut to a length. Anything shaped like an email address
+// is left out, as a net: no page passes one.
+function did_line($what, array $v) {
+  $w = array();
+  foreach ($v as $k => $x) $w['{' . $k . '}'] = trim((string) preg_replace('/\s+/u', ' ', mb_substr((string) $x, 0, 140)));
+  $s = (string) preg_replace('/\{\w+\}/', '', strtr(DID[$what][2], $w));
+  return mb_substr((string) preg_replace('/[^\s@<>()“”,:]+@[^\s@<>()“”,:]+\.[a-z]{2,}/iu', '(an address)', $s), 0, 300);
+}
+// Writes one line: $what a word from DID, $about what it is about, $v the words its sentence takes. Called once the thing
+// is done, and never in its way: a line that can't be kept says so in the server's log and nowhere else. Who is always
+// the signed-in account, never something the browser sent.
+function edit_did($what, $about = '', array $v = array()) {
+  $me = function_exists('edit_account') ? edit_account() : null;
+  if ($me === null || !isset(DID[$what])) return false;
+  try {
+    $db = did_db(); if ($db === null) return false;
+    $db->prepare('INSERT INTO edit_actions (at, who, what, about, line) VALUES (?, ?, ?, ?, ?)')->execute(array(time(), $me['email'], $what, mb_substr((string) $about, 0, 120), did_line($what, $v)));
+    return true;
+  } catch (Exception $e) { error_log('Who did what: a line couldn’t be kept (' . $what . '): ' . $e->getMessage()); return false; }
+}
+// A pull request's line: its title, as the pages keep it, goes in the sentence (a manager's event has the event's own
+// title in its pull request's, so its line doesn't repeat it). $did is what the autopilot's function gave: its third part
+// says whether it did something this time ("done"), or only began to ("started", an undo GitHub hasn't merged yet).
+// Nothing is written for a second press on something already done.
+function edit_did_pr($what, $n, array $did) {
+  $state = isset($did[2]) ? $did[2] : '';
+  if ($state === '') return false;
+  $title = '';
+  try {
+    $st = did_db()->prepare('SELECT title, branch FROM ap_prs WHERE pr = ?'); $st->execute(array((int) $n)); $r = $st->fetch(PDO::FETCH_ASSOC); $st->closeCursor();
+    if ($r) $title = strpos((string) $r['branch'], 'manager-event-') === 0 ? 'a program manager’s event' : (string) $r['title'];
+  } catch (Throwable $e) { $title = ''; }
+  return edit_did($state === 'started' ? $what . 'ing' : $what, '#' . (int) $n, array('n' => (int) $n, 'name' => $title !== '' ? $title : 'a pull request'));
+}
+
+// ----- reading it back -----
+// The words of one kind.
+function did_words($kind) { return array_keys(array_filter(DID, function ($d) use ($kind) { return $d[0] === $kind; })); }
+// The lines that match, newest first: array(rows, how many in all). $f: who (an address), kind, about; '' for any.
+function did_rows($db, array $f, $limit, $from = 0) {
+  if (!($db instanceof PDO)) return array(array(), 0);
+  $where = array('at > ?'); $args = array(time() - DID_DAYS * 86400);
+  if (!empty($f['who'])) { $where[] = 'who = ?'; $args[] = $f['who']; }
+  if (!empty($f['about'])) { $where[] = 'about = ?'; $args[] = $f['about']; }
+  if (!empty($f['kind'])) { $in = did_words($f['kind']); $where[] = 'what IN (' . implode(', ', array_fill(0, max(1, count($in)), '?')) . ')'; $args = array_merge($args, $in ? $in : array('')); }
+  try {
+    $st = $db->prepare('SELECT COUNT(*) FROM edit_actions WHERE ' . implode(' AND ', $where)); $st->execute($args); $n = (int) $st->fetchColumn();
+    $st = $db->prepare('SELECT id, at, who, what, about, line FROM edit_actions WHERE ' . implode(' AND ', $where) . ' ORDER BY id DESC LIMIT ' . max(1, (int) $limit) . ' OFFSET ' . max(0, (int) $from)); $st->execute($args);
+    return array($st->fetchAll(PDO::FETCH_ASSOC), $n);
+  } catch (Exception $e) { return array(array(), 0); }   // nobody has done anything yet: no table
+}
+// Who approved each of these pull requests on Needs you, by its number: the name the team knows them by.
+function did_approved($db, array $prs) {
+  if (!($db instanceof PDO) || !$prs) return array();
+  $who = array();
+  try {
+    $st = $db->prepare("SELECT about, who FROM edit_actions WHERE what IN ('run_ok', 'code_ok') AND about IN (" . implode(', ', array_fill(0, count($prs), '?')) . ') ORDER BY id');
+    $st->execute(array_map(function ($n) { return '#' . (int) $n; }, array_values($prs)));
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) $who[(int) substr((string) $r['about'], 1)] = (string) $r['who'];
+  } catch (Exception $e) { return array(); }
+  $names = did_names($db, $who);
+  return array_map(function ($x) use ($names) { return $names[$x]; }, $who);
+}
+// Everyone with a line, as address => name.
+function did_people($db) {
+  $who = array();
+  if ($db instanceof PDO) try { $st = $db->prepare('SELECT DISTINCT who FROM edit_actions WHERE at > ?'); $st->execute(array(time() - DID_DAYS * 86400)); $who = $st->fetchAll(PDO::FETCH_COLUMN); } catch (Exception $e) { $who = array(); }
+  $out = did_names($db, $who);
+  uksort($out, function ($a, $b) use ($out) { return strcasecmp($out[$a], $out[$b]) ?: strcmp($a, $b); });
+  return $out;
+}
+// What the team calls each of these addresses: the name on People, else the first name on their account, else the address.
+function did_names($db, array $who) {
+  $out = array();
+  foreach (array_unique(array_filter(array_map('strval', $who), 'strlen')) as $x) {
+    $n = '';
+    foreach (array('SELECT name FROM editors WHERE email = ?', 'SELECT first FROM users WHERE email = ?') as $sql) {
+      if ($n !== '') break;
+      try { $st = $db->prepare($sql); $st->execute(array($x)); $n = trim((string) $st->fetchColumn()); } catch (Exception $e) { $n = ''; }
+    }
+    $out[$x] = $n !== '' ? $n : $x;
+  }
+  return $out;
+}
+// Where a line leads, from a page under /edit/: '' when the thing has no page, is off the site, or is on a page this
+// person can't open. $o: "listings" the keys on the site, "repo" the repository, "open" the admin pages they can open.
+function did_link(array $r, array $o) {
+  if (!isset(DID[$r['what']])) return '';
+  list($to, $part) = explode('#', DID[$r['what']][1] . '#');
+  $about = (string) $r['about'];
+  $page = function ($at, $tail = '') use ($o) { return isset($o['open']['edit/' . $at]) ? '../' . $at . $tail : ''; };
+  if ($to === 'listing') return $about !== '' && isset($o['listings'][$about]) ? $page('listings/', '?l=' . rawurlencode($about) . '#' . $part) : '';
+  if ($to === 'pr') return $o['repo'] !== '' && preg_match('/^#(\d+)$/', $about, $m) ? 'https://github.com/' . $o['repo'] . '/pull/' . $m[1] : '';
+  if ($to === 'commit') return $o['repo'] !== '' && preg_match('/^[0-9a-f]{7,40}$/', $about) ? 'https://github.com/' . $o['repo'] . '/commit/' . $about : '';
+  if ($to === 'switch') return $page('switches/', '#sw-' . rawurlencode($about));
+  if ($to === 'mode') return $page('needs/', $about === 'code' ? '#code-mode' : '#switch');
+  if ($to === 'mail') return $page('needs/', '#mail');
+  if ($to === 'person') return $page('people/', '#p-' . substr(hash('sha256', $about), 0, 10));
+  if ($to === 'queue') return $page('queue/');
+  if ($to === 'sent') return $page('sent/');
+  if ($to === 'listings') return $page('listings/');
+  if ($to === 'closure') return $page('closures/', ctype_digit($about) ? '?e=' . $about . '#e' . $about : '');
+  return '';
+}
+// The day and the time a line was written, in Philadelphia.
+function did_when($t, $format) { $d = new DateTime('@' . (int) $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format($format); }
 
 // ----- GitHub, through the key file next to the public folder -----
 // Shared by edit/send.php (publishing copy) and edit/queue/ (sending work to the weekly run). build.mjs pastes this in
@@ -733,7 +937,7 @@ function ap_mode_set(array $ctx, string $to): array {
   if (($c === 200 || $c === 201) && is_array($r) && isset($r['commit']['sha'])) {
     if ($ctx['db'] !== null) { ap_meta_set($ctx['db'], 'ap_mode', $to); ap_meta_set($ctx['db'], 'ap_mode_at', (string) time()); }
     $say = array('off' => 'The autopilot is off: the gate does nothing.', 'shadow' => 'The autopilot is in shadow mode: the gate comments on each run’s pull request and merges nothing.', 'on' => 'The autopilot is on: a run’s pull request with nothing held merges itself, and the site publishes.');
-    return array(true, $say[$to] . ' (commit ' . substr((string) $r['commit']['sha'], 0, 7) . ')');
+    return array(true, $say[$to] . ' (commit ' . substr((string) $r['commit']['sha'], 0, 7) . ')', 'done');
   }
   if ($c === 409) return array(false, 'Someone else changed the switch at the same moment. Look again and try once more.');
   if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key. Check the key file on the server.');
@@ -751,7 +955,7 @@ function ap_code_mode_set(array $ctx, string $to): array {
   if (($c === 200 || $c === 201) && is_array($r) && isset($r['commit']['sha'])) {
     if ($ctx['db'] !== null) { ap_meta_set($ctx['db'], 'ap_code', $to); ap_meta_set($ctx['db'], 'ap_mode_at', (string) time()); }
     $say = $to === 'on' ? 'Code merges by itself: a code pull request with nothing on the hold list goes at the hourly merge, one an hour, and a held one waits here.' : 'Code merging by itself is off: every code pull request waits for you, and the gate only comments.';
-    return array(true, $say . ' (commit ' . substr((string) $r['commit']['sha'], 0, 7) . ')');
+    return array(true, $say . ' (commit ' . substr((string) $r['commit']['sha'], 0, 7) . ')', 'done');
   }
   if ($c === 409) return array(false, 'Someone else changed the switch at the same moment. Look again and try once more.');
   if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key. Check the key file on the server.');
@@ -760,6 +964,9 @@ function ap_code_mode_set(array $ctx, string $to): array {
 }
 
 // ----- Approve, Decline, Undo -----
+// Each of these, and the two settings above, gives array(whether it worked, what to say), and a third part when it did
+// something this time: "done", or "started" for an undo made that GitHub hasn't merged. Who did what (step A4) writes a
+// line for those, and none for a press on something already so.
 // Approve: merges a run's pull request at the commit the owner was shown, the way the gate would (one squash commit).
 // The merge is made with the site's key, not a workflow's token, so GitHub starts the publish by itself. Refused when
 // the pull request touches the switch, or anything but data and its evidence: those are merged on GitHub, by hand.
@@ -784,7 +991,7 @@ function ap_approve(array $ctx, int $n, string $head): array {
   list($c, $r) = $gh('PUT', '/repos/' . $ctx['repo'] . '/pulls/' . $n . '/merge', array('merge_method' => 'squash', 'sha' => $head, 'commit_title' => ap_cut(isset($p['title']) ? $p['title'] : 'Run', 180) . ' (#' . $n . ')', 'commit_message' => 'Approved from the Needs-you page.'));
   if ($c === 200 && is_array($r) && !empty($r['merged'])) {
     if ($ctx['db'] !== null) $ctx['db']->prepare("UPDATE ap_prs SET state = 'merged', merged = ?, merge_sha = ?, held = 0 WHERE pr = ?")->execute(array(time(), isset($r['sha']) ? (string) $r['sha'] : '', $n));
-    return array(true, 'Merged #' . $n . '. The site publishes it in a few minutes.');
+    return array(true, 'Merged #' . $n . '. The site publishes it in a few minutes.', 'done');
   }
   if ($c === 409) return array(false, '#' . $n . ' changed while it was being merged. Look at it again.');
   if ($c === 405) return array(false, 'GitHub won’t merge #' . $n . ' yet (it may still be checking it, or it conflicts with main). Try again in a minute.');
@@ -811,7 +1018,7 @@ function ap_code_approve(array $ctx, int $n, string $head): array {
   list($c, $r) = $gh('PUT', '/repos/' . $ctx['repo'] . '/pulls/' . $n . '/merge', array('merge_method' => 'squash', 'sha' => $head, 'commit_title' => ap_cut(isset($p['title']) ? $p['title'] : 'Code', 180) . ' (#' . $n . ')', 'commit_message' => 'Approved from the Needs-you page.'));
   if ($c === 200 && is_array($r) && !empty($r['merged'])) {
     if ($ctx['db'] !== null) $ctx['db']->prepare("UPDATE ap_prs SET state = 'merged', merged = ?, merge_sha = ?, held = 0 WHERE pr = ?")->execute(array(time(), isset($r['sha']) ? (string) $r['sha'] : '', $n));
-    return array(true, 'Merged #' . $n . '. The site builds, tests and publishes it in a few minutes.');
+    return array(true, 'Merged #' . $n . '. The site builds, tests and publishes it in a few minutes.', 'done');
   }
   if ($c === 409) return array(false, '#' . $n . ' changed while it was being merged. Look at it again.');
   if ($c === 405) return array(false, 'GitHub won’t merge #' . $n . ' yet (it may still be checking it, or it conflicts with main). Try again in a minute.');
@@ -828,7 +1035,7 @@ function ap_code_decline(array $ctx, int $n): array {
   list($c, $r) = $gh('PATCH', '/repos/' . $ctx['repo'] . '/pulls/' . $n, array('state' => 'closed'));
   if ($c === 200) {
     if ($ctx['db'] !== null) $ctx['db']->prepare("UPDATE ap_prs SET state = 'closed', closed = ?, held = 0 WHERE pr = ?")->execute(array(time(), $n));
-    return array(true, 'Closed #' . $n . ' without merging it. It can be reopened on GitHub.');
+    return array(true, 'Closed #' . $n . ' without merging it. It can be reopened on GitHub.', 'done');
   }
   if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key: it needs Pull requests, read and write, on this repository.');
   return array(false, 'GitHub didn’t close #' . $n . ' (HTTP ' . $c . ').');
@@ -843,7 +1050,7 @@ function ap_decline(array $ctx, int $n): array {
   list($c, $r) = $gh('PATCH', '/repos/' . $ctx['repo'] . '/pulls/' . $n, array('state' => 'closed'));
   if ($c === 200) {
     if ($ctx['db'] !== null) $ctx['db']->prepare("UPDATE ap_prs SET state = 'closed', closed = ?, held = 0 WHERE pr = ?")->execute(array(time(), $n));
-    return array(true, 'Closed #' . $n . ' without merging it. It can be reopened on GitHub.');
+    return array(true, 'Closed #' . $n . ' without merging it. It can be reopened on GitHub.', 'done');
   }
   if ($c === 401 || $c === 403) return array(false, 'GitHub refused the key: it needs Pull requests, read and write, on this repository.');
   return array(false, 'GitHub didn’t close #' . $n . ' (HTTP ' . $c . ').');
@@ -858,7 +1065,7 @@ function ap_undo(array $ctx, int $n): array {
   if (!$row) return array(false, 'Pull request #' . $n . ' isn’t a merged run.');
   if ((int) $row['undone'] > 0) return array(true, '#' . $n . ' is already undone.');
   $gh = $ctx['gh'];
-  $revert = (int) $row['undo_pr']; $head = '';
+  $revert = (int) $row['undo_pr']; $head = ''; $new = false;   // $new: this press made the revert
   if ($revert > 0) {
     list($c, $p) = $gh('GET', '/repos/' . $ctx['repo'] . '/pulls/' . $revert, null);
     if ($c === 200 && is_array($p) && !empty($p['merged'])) { $db->prepare('UPDATE ap_prs SET undone = ? WHERE pr = ?')->execute(array(max(1, ap_time(isset($p['merged_at']) ? $p['merged_at'] : '')), $n)); return array(true, '#' . $n . ' is already undone, by #' . $revert . '.'); }
@@ -878,7 +1085,7 @@ function ap_undo(array $ctx, int $n): array {
       if (preg_match('/conflict|could not|couldn.t|can.t be reverted|cannot be reverted|not be reverted|reverted automatically/iu', $msg)) return array(false, 'GitHub couldn’t take #' . $n . ' back by itself: a later change touched the same lines. Open #' . $n . ' on GitHub and use its Revert button, which shows the clash.');
       return array(false, 'GitHub didn’t make the undo' . ($msg !== '' ? ' (' . ap_cut($msg, 140) . ')' : ' (HTTP ' . $c . ')') . '.');
     }
-    $revert = (int) $made['number']; $head = isset($made['headRefOid']) ? (string) $made['headRefOid'] : '';
+    $revert = (int) $made['number']; $head = isset($made['headRefOid']) ? (string) $made['headRefOid'] : ''; $new = true;
     $db->prepare('UPDATE ap_prs SET undo_pr = ? WHERE pr = ?')->execute(array($revert, $n));
   }
   // GitHub works out whether a new pull request can merge a moment after it opens: a few tries.
@@ -893,10 +1100,10 @@ function ap_undo(array $ctx, int $n): array {
   }
   if ($c === 200) {
     $db->prepare('UPDATE ap_prs SET undone = ? WHERE pr = ?')->execute(array(time(), $n));
-    return array(true, 'Undone: #' . $revert . ' put back what #' . $n . ' changed. The site republishes in a few minutes.');
+    return array(true, 'Undone: #' . $revert . ' put back what #' . $n . ' changed. The site republishes in a few minutes.', 'done');
   }
-  if ($c === 401 || $c === 403) return array(false, 'The undo is ready as #' . $revert . ', but GitHub refused the key to merge it. Merge it on GitHub.');
-  return array(false, 'The undo is ready as #' . $revert . ', but GitHub hasn’t let it merge yet. Press Undo again in a minute, or merge it on GitHub.');
+  if ($c === 401 || $c === 403) return array(false, 'The undo is ready as #' . $revert . ', but GitHub refused the key to merge it. Merge it on GitHub.', $new ? 'started' : '');
+  return array(false, 'The undo is ready as #' . $revert . ', but GitHub hasn’t let it merge yet. Press Undo again in a minute, or merge it on GitHub.', $new ? 'started' : '');
 }
 // An undo made but not merged yet (GitHub was slow, or it was merged on GitHub): look once more. Gives how many settled.
 function ap_undo_check(array $ctx): int {
@@ -2266,6 +2473,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $msg = 'That didn’t go through. Try again.';
   $jump = '';
   $mid = isset($_POST['mail']) ? (int) $_POST['mail'] : 0;
+  // Mail for you. Who did what names the email by its number here (m12), never who wrote it or a word of it.
   if ($ok && in_array($do, array('mail_send', 'mail_done', 'mail_queue'), true)) {
     $jump = '#mail';
     $row = null;
@@ -2279,11 +2487,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           $text = isset($_POST['text']) && is_string($_POST['text']) ? trim(str_replace("\r", '', substr($_POST['text'], 0, 20000))) : '';
           if ($text === '') $msg = 'Write the reply first: it was empty.';
           elseif (!mail_reply_add($db, $mailKey, $mid, $text, 'owner')) $msg = 'The reply couldn’t be queued: the message can’t be opened on this server.';
-          else { mail_set_state($db, $mid, 'answered'); mail_settle_item($db, $mid, 'answered', time()); $msg = 'Your reply is on its way. The mailbox script sends it within ten minutes, from the site’s address, in the email’s own thread.'; }
-        } elseif ($do === 'mail_done') { mail_set_state($db, $mid, 'closed'); mail_settle_item($db, $mid, 'held', -5); $msg = 'Done: no reply goes out.'; }
+          else { mail_set_state($db, $mid, 'answered'); mail_settle_item($db, $mid, 'answered', time()); edit_did('mail_send', 'm' . $mid); $msg = 'Your reply is on its way. The mailbox script sends it within ten minutes, from the site’s address, in the email’s own thread.'; }
+        } elseif ($do === 'mail_done') { mail_set_state($db, $mid, 'closed'); mail_settle_item($db, $mid, 'held', -5); edit_did('mail_done', 'm' . $mid); $msg = 'Done: no reply goes out.'; }
         else {
           mail_set_state($db, $mid, 'queued', '');
           $db->prepare("UPDATE queue_items SET state = 'open', outcome = '', told = 0 WHERE id = ? AND state IN ('held', 'waiting')")->execute(array('m' . $mid));
+          edit_did('mail_queue', 'm' . $mid);
           $msg = 'It goes to the research runs with the next write of the queue, within the hour.';
         }
       } catch (Exception $e) { $msg = 'That couldn’t be saved.'; }
@@ -2302,6 +2511,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       try {
         $db->prepare("UPDATE reviews SET status = 'declined', decided = ? WHERE id = ?")->execute(array(time(), $rid));
         $db->prepare("UPDATE queue_items SET state = 'closed', outcome = 'declined', told = -6, decided = ? WHERE id = ?")->execute(array(time(), $rid));
+        edit_did('review_no', (string) $r['listing'], array('name' => nlabel($r['listing'])));
         $msg = 'Declined. It won’t go on the site, and the reviewer isn’t emailed.';
       } catch (Exception $e) { $msg = 'That couldn’t be saved.'; }
     }
@@ -2324,6 +2534,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $db->prepare("INSERT OR IGNORE INTO queue_items (id, kind, email, listing, what, seen, state, outcome, decided, told) VALUES (?, 'review', ?, ?, ?, ?, 'closed', 'published', ?, 0)")->execute(array($rid, (string) $r['email'], (string) $r['listing'], nlabel($r['listing']), time(), time()));
             $db->prepare("UPDATE queue_items SET state = 'closed', outcome = 'published', decided = ? WHERE id = ? AND told <= 0")->execute(array(time(), $rid));
           } catch (Exception $e) { /* the commit stands; the thank-you just doesn't go */ }
+          edit_did('review_ok', (string) $r['listing'], array('name' => nlabel($r['listing'])));
           $msg = 'Published: it’s on data/reviews.json on main' . ($put[1] !== '' ? ' (commit ' . $put[1] . ')' : '') . ', the site rebuilds in a few minutes, and the reviewer gets a thank-you within the hour.';
         }
       }
@@ -2339,9 +2550,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sid = isset($_POST['source']) ? (int) $_POST['source'] : 0;
     $jump = '#sources';
     try {
-      $st = $db->prepare("SELECT id FROM event_sources WHERE id = ? AND ok = 0"); $st->execute(array($sid));
-      if (!$st->fetch()) $msg = 'That page was already decided.';
-      else { $db->prepare('UPDATE event_sources SET ok = ? WHERE id = ?')->execute(array($do === 'source_yes' ? 1 : -1, $sid)); $msg = $do === 'source_yes' ? 'Yes: the queue run reads it at its next run, and its events wait for the manager’s OK.' : 'No: it isn’t read. Its manager sees that on their Events tab and types events in instead.'; }
+      $st = $db->prepare("SELECT id, listing FROM event_sources WHERE id = ? AND ok = 0"); $st->execute(array($sid)); $src = $st->fetch(PDO::FETCH_ASSOC);
+      if (!$src) $msg = 'That page was already decided.';
+      else { $db->prepare('UPDATE event_sources SET ok = ? WHERE id = ?')->execute(array($do === 'source_yes' ? 1 : -1, $sid)); edit_did($do, (string) $src['listing'], array('name' => nlabel($src['listing']))); $msg = $do === 'source_yes' ? 'Yes: the queue run reads it at its next run, and its events wait for the manager’s OK.' : 'No: it isn’t read. Its manager sees that on their Events tab and types events in instead.'; }
     } catch (Exception $e) { $msg = 'That couldn’t be done: the database isn’t ready for events pages yet.'; }
   }
   // The notice to everyone already in a share group (step C10): once, and only while the switch is on.
@@ -2352,7 +2563,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
       $db->exec("INSERT OR IGNORE INTO meta (k, v) VALUES ('who_notice_upto', '0')");
       $st = $db->prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('who_notice_at', ?)"); $st->execute(array((string) time()));
-      $msg = $st->rowCount() ? 'On its way: the first emails go within ten minutes, one to each person. Emails out counts them.' : 'It was already sent. It only goes once.';
+      $sent = $st->rowCount() > 0;
+      if ($sent) edit_did('groups_notice');
+      $msg = $sent ? 'On its way: the first emails go within ten minutes, one to each person. Emails out counts them.' : 'It was already sent. It only goes once.';
     } catch (Exception $e) { $msg = 'That couldn’t be done. Try again in a minute.'; }
   }
   // A held payment (step P7): set aside once it is dealt with in Stripe.
@@ -2362,22 +2575,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
       $st = $db->prepare("SELECT * FROM stripe_events WHERE id = ? AND state = 'held'"); $st->execute(array($pid)); $ev = $st->fetch(PDO::FETCH_ASSOC);
       if (!$ev) $msg = 'That payment was already dealt with.';
-      else { $db->prepare("UPDATE stripe_events SET state = 'aside', decided = ? WHERE id = ?")->execute(array(time(), $pid)); $msg = 'Set aside. Nothing changed on the site.'; }
+      else { $db->prepare("UPDATE stripe_events SET state = 'aside', decided = ? WHERE id = ?")->execute(array(time(), $pid)); edit_did('pay_aside', isset($ev['listing']) ? (string) $ev['listing'] : ''); $msg = 'Set aside. Nothing changed on the site.'; }
     } catch (Exception $e) { $msg = 'That couldn’t be done: the database isn’t ready for payments yet.'; }
   }
   elseif ($ok && !$ready && in_array($do, array('approve', 'decline', 'switch', 'code_approve', 'code_decline', 'code_mode', 'sync'), true)) $msg = 'GitHub can’t be reached from here: the key file is missing on the server.';
   elseif ($ok && in_array($do, array('approve', 'decline', 'switch', 'code_approve', 'code_decline', 'code_mode'), true) && !gh_allowed('needs-write', 30)) $msg = 'That’s a lot of changes in one hour. Wait a little and try again.';
-  elseif ($ok && $do === 'approve' && $pr > 0) { list($done, $msg) = ap_approve($ctx, $pr, isset($_POST['head']) && is_string($_POST['head']) ? $_POST['head'] : ''); if (!$done) $jump = '#pr-' . $pr; }
-  elseif ($ok && $do === 'decline' && $pr > 0) list($done, $msg) = ap_decline($ctx, $pr);
+  elseif ($ok && $do === 'approve' && $pr > 0) { list($done, $msg) = $did = ap_approve($ctx, $pr, isset($_POST['head']) && is_string($_POST['head']) ? $_POST['head'] : ''); edit_did_pr('run_ok', $pr, $did); if (!$done) $jump = '#pr-' . $pr; }
+  elseif ($ok && $do === 'decline' && $pr > 0) { list($done, $msg) = $did = ap_decline($ctx, $pr); edit_did_pr('run_no', $pr, $did); }
   // A code pull request (step W1): Approve merges the commit shown, Decline closes it.
-  elseif ($ok && $do === 'code_approve' && $pr > 0) { list($done, $msg) = ap_code_approve($ctx, $pr, isset($_POST['head']) && is_string($_POST['head']) ? $_POST['head'] : ''); $jump = $done ? '#code' : '#code-' . $pr; }
-  elseif ($ok && $do === 'code_decline' && $pr > 0) { list($done, $msg) = ap_code_decline($ctx, $pr); $jump = '#code'; }
-  elseif ($ok && $do === 'code_mode') { list($done, $msg) = ap_code_mode_set($ctx, isset($_POST['to']) && is_string($_POST['to']) ? $_POST['to'] : ''); $jump = '#switch'; }
+  elseif ($ok && $do === 'code_approve' && $pr > 0) { list($done, $msg) = $did = ap_code_approve($ctx, $pr, isset($_POST['head']) && is_string($_POST['head']) ? $_POST['head'] : ''); edit_did_pr('code_ok', $pr, $did); $jump = $done ? '#code' : '#code-' . $pr; }
+  elseif ($ok && $do === 'code_decline' && $pr > 0) { list($done, $msg) = $did = ap_code_decline($ctx, $pr); edit_did_pr('code_no', $pr, $did); $jump = '#code'; }
+  elseif ($ok && $do === 'code_mode') { $to = isset($_POST['to']) && is_string($_POST['to']) ? $_POST['to'] : ''; list($done, $msg) = $did = ap_code_mode_set($ctx, $to); if (isset($did[2])) edit_did('ap_code', 'code', array('name' => $to)); $jump = '#switch'; }
   elseif ($ok && $do === 'switch') {
     $to = isset($_POST['to']) && is_string($_POST['to']) ? $_POST['to'] : '';
     $passed = $db !== null && ap_report($db, $today)['passed'];
     if ($to === 'on' && !$passed && empty($_POST['anyway'])) { $msg = 'The shadow test hasn’t been passed yet. To switch on anyway, tick the box beside the button.'; $jump = '#switch'; }
-    else list($done, $msg) = ap_mode_set($ctx, $to);
+    else { list($done, $msg) = $did = ap_mode_set($ctx, $to); if (isset($did[2])) edit_did('ap_mode', 'autopilot', array('name' => $to)); }
   } elseif ($ok && $do === 'looked' && $db !== null) {
     $n = isset($_POST['n']) ? (int) $_POST['n'] : 0;
     try { $db->prepare('UPDATE ap_changes SET looked = ? WHERE pr = ? AND n = ?')->execute(array(time(), $pr, $n)); $msg = 'Noted: it looks right.'; } catch (Exception $e) { $msg = 'That couldn’t be noted.'; }
@@ -2451,7 +2664,7 @@ function code_review_html($p, $rv, $last) {
 <?php
 // The side menu's groups (TEAM_GROUPS in build.mjs): each heading, and its pages as array(address, name).
 function admin_groups() {
-  return json_decode('[["",[["edit/home/","Admin home"]]],["To do",[["edit/needs/","Needs you"],["edit/claims/","Claims"],["edit/updates/","Updates to approve"],["edit/queue/","The queue"]]],["Listings",[["edit/listings/","Listings"],["edit/premium/","Premium listings"],["edit/requests/","Families asking"]]],["Words and emails",[["edit/","Edit the site’s wording"],["edit/emails/","The site’s emails"],["edit/sent/","Emails out"]]],["Numbers",[["edit/stats/","Site numbers"],["edit/stats/schools/","By school"]]],["Running the site",[["edit/autopilot/","What the autopilot merged"],["edit/closures/","School closings"],["edit/switches/","Switches"]]],["People",[["edit/people/","People"]]]]', true);
+  return json_decode('[["",[["edit/home/","Admin home"]]],["To do",[["edit/needs/","Needs you"],["edit/claims/","Claims"],["edit/updates/","Updates to approve"],["edit/queue/","The queue"]]],["Listings",[["edit/listings/","Listings"],["edit/premium/","Premium listings"],["edit/requests/","Families asking"]]],["Words and emails",[["edit/","Edit the site’s wording"],["edit/emails/","The site’s emails"],["edit/sent/","Emails out"]]],["Numbers",[["edit/stats/","Site numbers"],["edit/stats/schools/","By school"]]],["Running the site",[["edit/autopilot/","What the autopilot merged"],["edit/closures/","School closings"],["edit/switches/","Switches"],["edit/actions/","Who did what"]]],["People",[["edit/people/","People"]]]]', true);
 }
 // What the side menu shows beside a page's name, and the admin home on that page's card: one count for each page that
 // has one, worked out once a request, only for the pages this person opens. 'n' is the number beside the name ('' for
@@ -2522,7 +2735,7 @@ function admin_side($here, $up) {
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css?v=42f6d786">
 <link rel="stylesheet" href="../../assets/frame.css?v=00085c66">
-<link rel="stylesheet" href="../../assets/admin.css?v=e6ac2851">
+<link rel="stylesheet" href="../../assets/admin.css?v=c1c27486">
 </head>
 <body>
 <div class="staging-bar" role="note" style="background:#F3C613;color:#0B2140;font-weight:700;font-size:15px;line-height:1.35;text-align:center;padding:8px 14px;border-bottom:3px solid #0B2140">Staging: not the real site. Emails, notifications and changes go to <a href="/outbox/" style="color:inherit;text-decoration:underline">the outbox</a>.</div>
