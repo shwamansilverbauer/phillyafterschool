@@ -1239,8 +1239,10 @@ const LST_SPACE = array('open' => 'Spots open', 'waitlist' => 'Waitlist', 'full'
 //   photos, logo, words, offer (its last day), pin, social, posts: what is on the listing; new: how many wait for a look
 //   space     null, or array(answer, when) while the answer is up
 //   asks      families waiting for an answer about pickup
+//   spots     families waiting to hear about space (step C3), at a program or a camp: one that asked both ways counts once
 // $o: 'list' (the build's listings: "m" for a claim's proof, "sc" for the schools it already serves), 'premium' (whether
-// premium is on for the site), 'always' (test listings premium without a payment), 'asks' (whether asks are on), 'now'.
+// premium is on for the site), 'always' (test listings premium without a payment), 'asks' (whether asks for pickup are
+// on), 'spots' (the kinds of ask about space that are on), 'now'.
 function lst_state($db, array $o, $key = '', $who = false) {
   $now = isset($o['now']) ? (int) $o['now'] : time(); $today = lst_iso($now); $list = $o['list'];
   $w = $key !== '' ? ' AND c.listing = ?' : ''; $a = $key !== '' ? array($key) : array();
@@ -1290,10 +1292,15 @@ function lst_state($db, array $o, $key = '', $who = false) {
     if ($rel === 'onsite' || $rel === 'pickup') continue;
     $at($r['listing']); $out[$r['listing']]['asks'] += (int) $r['n'];
   }
+  // Families waiting to hear about space: whichever of the two kinds is on (words from the code's own list, never typed).
+  $kinds = isset($o['spots']) ? array_values(array_intersect(array('spot', 'space'), $o['spots'])) : array();
+  if ($kinds) foreach (lst_rows($db, "SELECT c.listing, COUNT(DISTINCT c.home) AS n FROM requests c WHERE c.state = 'open' AND c.kind IN ('" . implode("', '", $kinds) . "')" . $w . ' GROUP BY c.listing', $a) as $r) {
+    $at($r['listing']); $out[$r['listing']]['spots'] = (int) $r['n'];
+  }
   return $out;
 }
 // A listing nobody has touched.
-function lst_none() { return array('claim' => '', 'since' => 0, 'how' => '', 'people' => array(), 'waiting' => 0, 'premium' => null, 'did' => null, 'photos' => 0, 'logo' => 0, 'words' => 0, 'offer' => '', 'pin' => 0, 'social' => 0, 'posts' => 0, 'new' => 0, 'space' => null, 'asks' => 0); }
+function lst_none() { return array('claim' => '', 'since' => 0, 'how' => '', 'people' => array(), 'waiting' => 0, 'premium' => null, 'did' => null, 'photos' => 0, 'logo' => 0, 'words' => 0, 'offer' => '', 'pin' => 0, 'social' => 0, 'posts' => 0, 'new' => 0, 'space' => null, 'asks' => 0, 'spots' => 0); }
 // What a listing has, in a few words: "3 photos, a logo, its own words, an offer to Jan 5, 2027".
 function lst_has(array $s) {
   $h = array();
@@ -1353,7 +1360,8 @@ function db() { return edit_db(); }
 const HIT_KINDS = array('view', 'site', 'signup', 'email', 'plan', 'ask', 'request');
 const SPACE_DAYS = 30;
 const UNPAID_DAYS = 7;
-const REQUEST_KINDS = array('pickup');
+const REQUEST_KINDS = array('pickup', 'spot', 'space');
+const SPOT_KINDS = array('spot', 'space');
 function now(): int { return time(); }
 function today_ny(): string { return (new DateTime('now', new DateTimeZone('America/New_York')))->format('Y-m-d'); }
 function q(string $sql, array $args = array()): PDOStatement { $st = db()->prepare($sql); $st->execute($args); return $st; }
@@ -1421,7 +1429,8 @@ function space_of(string $key): ?array {
 }
 function request_on(string $kind = ''): bool {
   global $CFG;
-  $on = isset($CFG['requests']) && is_array($CFG['requests']) ? array_values(array_intersect(REQUEST_KINDS, $CFG['requests'])) : array();
+  $want = isset($GLOBALS['PAS_ASKS']) && is_array($GLOBALS['PAS_ASKS']) ? $GLOBALS['PAS_ASKS'] : (isset($CFG['requests']) && is_array($CFG['requests']) ? $CFG['requests'] : array());   // the tests can choose the kinds for one request
+  $on = array_values(array_intersect(REQUEST_KINDS, $want));
   return $kind === '' ? count($on) > 0 : in_array($kind, $on, true);
 }
 function request_serves(string $key, string $school, array $over = array()): string {
@@ -1436,7 +1445,7 @@ function request_answer_of(string $key, string $kind, string $school): ?array {
 function requests_for_listing(string $key): array {
   $names = school_names(); $rows = array();
   foreach (q("SELECT kind, school, days FROM requests WHERE listing = ? AND state = 'open'", array($key)) as $r) {
-    if (!request_on((string) $r['kind'])) continue;
+    if (!request_on((string) $r['kind']) || in_array($r['kind'], SPOT_KINDS, true)) continue;
     $id = $r['kind'] . '|' . $r['school'];
     if (!isset($rows[$id])) $rows[$id] = array('kind' => (string) $r['kind'], 'school' => (string) $r['school'], 'n' => 0);
     $rows[$id]['n']++;
@@ -1453,6 +1462,17 @@ function requests_for_listing(string $key): array {
     $out[] = $x;
   }
   usort($out, function ($a, $b) { return $b['n'] <=> $a['n'] ?: strcasecmp($a['sn'], $b['sn']); });
+  return $out;
+}
+function spots_on(): bool { return request_on('spot') || request_on('space'); }
+function spots_waiting(string $key): array {
+  $out = array('spot' => 0, 'space' => 0, 'n' => 0); $homes = array();
+  if (!spots_on()) return $out;
+  foreach (q("SELECT home, kind FROM requests WHERE listing = ? AND state = 'open' AND kind IN ('spot', 'space')", array($key)) as $r) {
+    if (!request_on((string) $r['kind'])) continue;
+    $out[(string) $r['kind']]++; $homes[(int) $r['home']] = true;
+  }
+  $out['n'] = count($homes);
   return $out;
 }
 function events_on(): bool { global $CFG; if (isset($GLOBALS['PAS_EVENTS'])) return (bool) $GLOBALS['PAS_EVENTS']; return !empty($CFG['eventsOn']); }   // the tests can turn it off for one request
@@ -1497,7 +1517,7 @@ function ln($n) { return $n ? number_format($n) : '<span class="nil">0</span>'; 
 function lplural($n, $one, $many) { return number_format($n) . ' ' . ($n === 1 ? $one : $many); }
 $db = edit_db();
 $CFG['listings'] = array(); foreach ($LIST as $k => $x) $CFG['listings'][$k] = array('f' => array('schools' => $x['sc']));   // what request_serves() reads
-$opts = array('list' => $LIST, 'premium' => $PREMIUM_ON, 'always' => $CFG['premiumAlways'], 'asks' => request_on('pickup'));
+$opts = array('list' => $LIST, 'premium' => $PREMIUM_ON, 'always' => $CFG['premiumAlways'], 'asks' => request_on('pickup'), 'spots' => array_values(array_filter(SPOT_KINDS, 'request_on')));
 $hoodNames = function (array $x) use ($HOODS) { return implode(', ', array_map(function ($h) use ($HOODS) { return isset($HOODS[$h]) ? $HOODS[$h] : $h; }, $x['h'])); };
 $kindNames = function (array $x) use ($KINDS) { return implode(', ', array_map(function ($k) use ($KINDS) { return $KINDS[$k]; }, $x['k'])); };
 $REL = array('onsite' => 'runs at', 'pickup' => 'picks up from', 'nearby' => 'near, no pickup:');
@@ -1518,7 +1538,8 @@ if ($one) {
   $heldPay = !$decide ? array() : lst_rows($db, "SELECT created FROM stripe_events WHERE listing = ? AND state = 'held' ORDER BY created DESC", array($key));
   $space = $try(function () use ($key) { return space_of($key); }, null);
   $spaceWas = lst_rows($db, 'SELECT state, updated FROM space WHERE listing = ?', array($key));
-  $asks = $key[0] === 'p' && request_on() ? $try(function () use ($key) { return requests_for_listing($key); }, array()) : array();
+  $asks = $key[0] === 'p' && request_on('pickup') ? $try(function () use ($key) { return requests_for_listing($key); }, array()) : array();
+  $waits = $try(function () use ($key) { return spots_waiting($key); }, array('spot' => 0, 'space' => 0, 'n' => 0));   // to hear about space (step C3), at a camp too
   $stats = $try(function () use ($key) { return stats_of($key); }, null);
   $more = $s['premium'] ? $try(function () use ($key) { return stats_more($key); }, null) : null;
   // Words, offer, pin, links, photos and logo, on the listing and waiting. What a manager wrote is read only with Decide.
@@ -1596,7 +1617,7 @@ if (!$one) {
       $line = array($x['n'], str_replace(', ', '; ', $kindNames($x)), str_replace(', ', '; ', $hoodNames($x)), $at($x, 'onsite'), $at($x, 'pickup'),
         $s['claim'] === 'ok' ? 'yes' : 'no', $s['claim'] === 'ok' ? lst_iso($s['since']) : '', $s['claim'] === 'ok' ? $s['how'] : '', $s['waiting'] ? (string) $s['waiting'] : '', $p ? 'yes' : 'no', $p ? lst_iso($p['since']) : '', $p ? lst_paid($p) : '',
         $s['did'] ? lst_iso($s['did'][0]) : '', $s['did'] ? MGR_DID[$s['did'][1]] : '', (string) $s['photos'], $s['logo'] ? 'yes' : 'no', $s['words'] ? 'yes' : 'no', $s['offer'],
-        $s['space'] ? (isset(LST_SPACE[$s['space'][0]]) ? LST_SPACE[$s['space'][0]] : $s['space'][0]) : '', $s['space'] ? lst_iso($s['space'][1]) : '', (string) $s['asks'], $x['v'], $SITE_URL . '/' . $x['u']);
+        $s['space'] ? (isset(LST_SPACE[$s['space'][0]]) ? LST_SPACE[$s['space'][0]] : $s['space'][0]) : '', $s['space'] ? lst_iso($s['space'][1]) : '', (string) ($s['asks'] + $s['spots']), $x['v'], $SITE_URL . '/' . $x['u']);
       if ($decide) array_push($line, implode('; ', array_column($s['people'], 'name')), implode('; ', array_column($s['people'], 'email')));
       echo lst_csv($line);
     }
@@ -1658,17 +1679,17 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '14 of 14', '14 of 14 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '14 of 16', '14 of 16 on.', false);
   // how many listings are claimed, of all of them (step A3), the hidden test ones left out of both
   if (isset($open['edit/listings/'])) { $n = $num("SELECT COUNT(DISTINCT listing) FROM claims WHERE status = 'ok' AND listing NOT IN ('p:test-listing-premium', 'p:test-listing-free')"); $put('edit/listings/', (string) $n, $n . ' of 433 claimed.', false); }
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
   if (isset($open['edit/premium/'])) { $n = $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')'); $put('edit/premium/', (string) $n, $n . ' ' . ($n === 1 ? 'listing has' : 'listings have') . ' premium on.', false); }
   // what managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins
   if (isset($open['edit/updates/'])) { $n = $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')") + $num("SELECT COUNT(*) FROM events e JOIN claims c ON c.id = e.claim_id WHERE e.state IN ('sent', 'held') AND c.status = 'ok'"); $put('edit/updates/', $n ? (string) $n : '', $n ? $n . ' waiting.' : 'Nothing waiting.', true); }
-  // asks for pickup at listings nobody has claimed
+  // families' asks at listings nobody has claimed, of the kinds that are on
   if (isset($open['edit/requests/'])) {
     if (!true) $put('edit/requests/', '', 'Asks are switched off.', true);
-    else { $n = $num("SELECT COUNT(*) FROM requests r WHERE r.state = 'open' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')"); $put('edit/requests/', $n ? (string) $n : '', $n ? $n . ' open ' . ($n === 1 ? 'ask' : 'asks') . ' at listings nobody has claimed.' : 'No ask waiting at an unclaimed listing.', true); }
+    else { $n = $num("SELECT COUNT(*) FROM requests r WHERE r.state = 'open' AND r.kind IN ('pickup') AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')"); $put('edit/requests/', $n ? (string) $n : '', $n ? $n . ' open ' . ($n === 1 ? 'ask' : 'asks') . ' at listings nobody has claimed.' : 'No ask waiting at an unclaimed listing.', true); }
   }
   // People opens only for owners
   if (isset($open['edit/people/'])) { $n = $num('SELECT COUNT(*) FROM editors'); $put('edit/people/', (string) $n, $n . ' on the team, besides the owners.', false); }
@@ -1710,7 +1731,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=ecde1ee5">
+<link rel="stylesheet" href="../../assets/site.css?v=42f6d786">
 <link rel="stylesheet" href="../../assets/frame.css?v=00085c66">
 <link rel="stylesheet" href="../../assets/admin.css?v=e6ac2851">
 </head>
@@ -1772,16 +1793,17 @@ function admin_side($here, $up) {
     <p><?php if ($space) { ?><b><?php echo le(isset(LST_SPACE[$space['s']]) ? LST_SPACE[$space['s']] : $space['s']); ?></b>, said <?php echo le(lst_day($space['t'])); ?>. It stays up until <?php echo le(lst_day($space['t'] + SPACE_DAYS * 86400)); ?>.<?php } elseif ($spaceWas && $s['claim'] === 'ok') { ?>No answer now: the last one ran out <?php echo le(lst_day((int) $spaceWas[0]['updated'] + SPACE_DAYS * 86400)); ?>.<?php } else { ?>No answer.<?php } ?></p>
   </section>
 
-  <?php if ($key[0] === 'p' && request_on()) { ?><section id="asks">
-    <h2>Families asking<?php if ($s['asks']) echo ' (' . number_format($s['asks']) . ')'; ?></h2>
-    <?php if (!$asks) { ?><p>No family is waiting on it about pickup.</p><?php } else { ?>
+  <?php if (($key[0] === 'p' && request_on('pickup')) || spots_on()) { ?><section id="asks">
+    <h2>Families asking<?php if ($s['asks'] + $s['spots']) echo ' (' . number_format($s['asks'] + $s['spots']) . ')'; ?></h2>
+    <?php if (spots_on()) { ?><p><?php if (!$waits['n']) { ?>No family is waiting to hear about space.<?php } else { ?><b>About space</b>: <?php echo implode(', ', array_filter(array($waits['spot'] ? lplural($waits['spot'], 'family', 'families') . ' to hear when a spot opens' : '', $waits['space'] ? lplural($waits['space'], 'family', 'families') . ' whether there’s any' : ''))); ?>. Never who.<?php } ?></p><?php } ?>
+    <?php if ($key[0] === 'p' && request_on('pickup')) { ?><?php if (!$asks) { ?><p>No family is waiting on it about pickup.</p><?php } else { ?>
     <ul><?php foreach ($asks as $a) { ?><li><b><?php echo le($a['sn']); ?></b>: <?php echo $a['n'] ? lplural($a['n'], 'family', 'families') . ' waiting' : 'nobody waiting now'; ?><?php if ($a['answer']) { ?>. Answered <?php echo le(lst_iso_day($a['answer']['day'])); ?>: <?php echo $a['answer']['a'] === 'looking' ? 'looking into it' : 'not this year'; ?><?php } ?></li><?php } ?></ul>
-    <p class="hint">How many households asked whether it picks up from their school. Never who.</p><?php } ?>
+    <p class="hint">How many households asked whether it picks up from their school. Never who.</p><?php } ?><?php } ?>
   </section><?php } ?>
 
   <section id="numbers">
     <h2>Its numbers</h2>
-    <?php if (!$stats || $stats['since'] === '') { ?><p>Nothing counted yet.</p><?php } else { $HIT = array('view' => 'Page opened', 'signup' => 'Clicks to sign up', 'site' => 'Clicks to its website', 'plan' => 'Put on a family’s plan', 'email' => 'Asked for its emails', 'ask' => 'Questions sent') + (request_on() ? array('request' => 'Asked about pickup') : array()); ?>
+    <?php if (!$stats || $stats['since'] === '') { ?><p>Nothing counted yet.</p><?php } else { $HIT = array('view' => 'Page opened', 'signup' => 'Clicks to sign up', 'site' => 'Clicks to its website', 'plan' => 'Put on a family’s plan', 'email' => 'Asked for its emails', 'ask' => 'Questions sent') + (request_on('pickup') ? array('request' => 'Asked about pickup') : array()); ?>
     <div class="stat-scroll lst-nums"><table class="stat-table"><thead><tr><th scope="col"></th><th scope="col">Last 30 days</th><?php if ($stats['full']) { ?><th scope="col">The 30 before</th><?php } ?></tr></thead><tbody>
     <?php foreach ($HIT as $h => $label) { ?><tr><th scope="row"><?php echo $label; ?></th><td><?php echo ln($stats['now'][$h]); ?></td><?php if ($stats['full']) { ?><td><?php echo ln($stats['prev'][$h]); ?></td><?php } ?></tr><?php } ?>
     </tbody></table></div>
@@ -1849,7 +1871,7 @@ function admin_side($here, $up) {
       <?php if ($PREMIUM_ON) { ?><div class="cl-cell"><span class="cl-k">Premium</span><?php if ($s['premium']) { ?><b><?php echo le(lst_day($s['premium']['since'])); ?></b><span class="hint"><?php echo le(lst_paid($s['premium'])); ?></span><?php } else { ?><span class="hint">No</span><?php } ?></div><?php } ?>
       <div class="cl-cell"><span class="cl-k">Manager last active</span><?php if ($s['did']) { ?><?php echo le(lst_day($s['did'][0])); ?><span class="hint"><?php echo le(MGR_DID[$s['did'][1]]); ?></span><?php } else { ?><span class="hint"><?php echo $s['claim'] === 'ok' ? 'Nothing yet' : 'No manager'; ?></span><?php } ?></div>
       <div class="cl-cell"><span class="cl-k">What it has</span><?php $has = lst_has($s); if ($s['space']) { ?><span><?php echo le(LST_SPACE[$s['space'][0]] ?? $s['space'][0]); ?> <span class="hint">(<?php echo le(lst_day($s['space'][1])); ?>)</span></span><?php } ?><?php if ($has !== '') { ?><span><?php echo le(ucfirst($has)); ?></span><?php } ?><?php if ($s['new']) { ?><b class="lst-wait"><?php echo (int) $s['new']; ?> waiting for a look</b><?php } ?><?php if (!$s['space'] && $has === '' && !$s['new']) { ?><span class="hint">Nothing added</span><?php } ?></div>
-      <div class="cl-cell"><span class="cl-k">Families asking</span><?php echo $s['asks'] ? '<b>' . number_format($s['asks']) . '</b>' : '<span class="hint">None</span>'; ?></div>
+      <div class="cl-cell"><span class="cl-k">Families asking</span><?php echo $s['asks'] + $s['spots'] ? '<b>' . number_format($s['asks'] + $s['spots']) . '</b>' : '<span class="hint">None</span>'; ?></div>
     </li><?php } ?>
   </ol>
   <?php echo $pager(); ?>
@@ -1859,6 +1881,6 @@ function admin_side($here, $up) {
 
   </main>
 </div>
-<script src="../../assets/site.js?v=e0d6da7d" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=5f5ef4f9" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 </body>
 </html>

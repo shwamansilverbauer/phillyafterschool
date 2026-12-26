@@ -156,7 +156,7 @@ if ($on && is_file($file)) {
     foreach ($db->query("SELECT listing, school, COUNT(*) AS n, MAX(made) AS newest FROM requests WHERE state = 'open' AND kind = 'pickup' GROUP BY listing, school") as $q) {
       $key = (string) $q['listing'];
       if (!isset($LISTINGS[$key])) continue;   // a listing no longer on the site
-      if (!isset($rows[$key])) $rows[$key] = array('name' => $LISTINGS[$key][0], 'email' => $LISTINGS[$key][1], 'url' => $LISTINGS[$key][2], 'claimed' => isset($claimed[$key]), 'newest' => '', 'schools' => array());
+      if (!isset($rows[$key])) $rows[$key] = array('name' => $LISTINGS[$key][0], 'email' => $LISTINGS[$key][1], 'url' => $LISTINGS[$key][2], 'claimed' => isset($claimed[$key]), 'newest' => '', 'schools' => array(), 'spots' => array());
       $n = (int) $q['n']; $sn = isset($SCHOOLS[$q['school']]) ? $SCHOOLS[$q['school']] : (string) $q['school'];
       $d = DateTime::createFromFormat('!Y-m-d', (string) $q['newest']);
       $rows[$key]['schools'][] = array('name' => $sn, 'n' => $n, 'newest' => $d ? $d->format('M j') : (string) $q['newest'], 'line' => $n . ($n === 1 ? ' family at ' . $sn . ' has asked' : ' families at ' . $sn . ' have asked') . ' whether you pick up there');
@@ -188,17 +188,17 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '14 of 14', '14 of 14 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '14 of 16', '14 of 16 on.', false);
   // how many listings are claimed, of all of them (step A3), the hidden test ones left out of both
   if (isset($open['edit/listings/'])) { $n = $num("SELECT COUNT(DISTINCT listing) FROM claims WHERE status = 'ok' AND listing NOT IN ('p:test-listing-premium', 'p:test-listing-free')"); $put('edit/listings/', (string) $n, $n . ' of 433 claimed.', false); }
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
   if (isset($open['edit/premium/'])) { $n = $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')'); $put('edit/premium/', (string) $n, $n . ' ' . ($n === 1 ? 'listing has' : 'listings have') . ' premium on.', false); }
   // what managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins
   if (isset($open['edit/updates/'])) { $n = $num("SELECT (SELECT COUNT(*) FROM edits WHERE status = 'new') + (SELECT COUNT(*) FROM photos p JOIN claims c ON c.id = p.claim_id WHERE p.status = 'new' AND c.status = 'ok') + (SELECT COUNT(*) FROM extras e JOIN claims c ON c.id = e.claim_id WHERE e.status = 'new' AND c.status = 'ok')") + $num("SELECT COUNT(*) FROM events e JOIN claims c ON c.id = e.claim_id WHERE e.state IN ('sent', 'held') AND c.status = 'ok'"); $put('edit/updates/', $n ? (string) $n : '', $n ? $n . ' waiting.' : 'Nothing waiting.', true); }
-  // asks for pickup at listings nobody has claimed
+  // families' asks at listings nobody has claimed, of the kinds that are on
   if (isset($open['edit/requests/'])) {
     if (!true) $put('edit/requests/', '', 'Asks are switched off.', true);
-    else { $n = $num("SELECT COUNT(*) FROM requests r WHERE r.state = 'open' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')"); $put('edit/requests/', $n ? (string) $n : '', $n ? $n . ' open ' . ($n === 1 ? 'ask' : 'asks') . ' at listings nobody has claimed.' : 'No ask waiting at an unclaimed listing.', true); }
+    else { $n = $num("SELECT COUNT(*) FROM requests r WHERE r.state = 'open' AND r.kind IN ('pickup') AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')"); $put('edit/requests/', $n ? (string) $n : '', $n ? $n . ' open ' . ($n === 1 ? 'ask' : 'asks') . ' at listings nobody has claimed.' : 'No ask waiting at an unclaimed listing.', true); }
   }
   // People opens only for owners
   if (isset($open['edit/people/'])) { $n = $num('SELECT COUNT(*) FROM editors'); $put('edit/people/', (string) $n, $n . ' on the team, besides the owners.', false); }
@@ -240,7 +240,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=ecde1ee5">
+<link rel="stylesheet" href="../../assets/site.css?v=42f6d786">
 <link rel="stylesheet" href="../../assets/frame.css?v=00085c66">
 <link rel="stylesheet" href="../../assets/admin.css?v=e6ac2851">
 </head>
@@ -262,7 +262,7 @@ function admin_side($here, $up) {
 <?php if (edit_signed_in()) { $pasTeam = array(); foreach (edit_pages() as $pasP) $pasTeam[] = $pasP[0]; if ($pasTeam) echo '<script>try{localStorage.removeItem("pas-admin");localStorage.setItem("pas-team",' . json_encode(implode(',', $pasTeam)) . ')}catch(e){}</script>'; } ?>
 <div class="prose stats">
 <?php if (!$on) { ?>
-  <div class="panel"><p>Asks are switched off: <code>"requests"</code> under <code>"groups"</code> in site.config.json doesn’t list <code>pickup</code>.</p></div>
+  <div class="panel"><p>Asks are switched off. Turn them on from <a href="../switches/">Switches</a>.</p></div>
 <?php } elseif (!$rows) { ?>
   <div class="panel"><p>No family is waiting on an answer right now.</p></div>
 <?php } else { ?>
@@ -270,7 +270,7 @@ function admin_side($here, $up) {
   <?php foreach ($rows as $key => $r) { ?>
   <section class="panel req-row">
     <h2><?php echo htmlspecialchars($r['name'], ENT_QUOTES, 'UTF-8'); ?> <span class="hint"><?php echo $r['claimed'] ? '(claimed)' : '(not claimed)'; ?></span></h2>
-    <p class="hint"><?php if ($r['email'] !== '') { ?>Its website lists <a href="mailto:<?php echo htmlspecialchars($r['email'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($r['email'], ENT_QUOTES, 'UTF-8'); ?></a>. <?php } else { ?>Its website lists no email address. <?php } ?><a href="<?php echo htmlspecialchars($r['url'], ENT_QUOTES, 'UTF-8'); ?>">The listing</a></p>
+    <p class="hint"><?php if ($r['email'] !== '') { ?>Its website lists <a href="mailto:<?php echo htmlspecialchars($r['email'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($r['email'], ENT_QUOTES, 'UTF-8'); ?></a>. <?php } elseif ($key[0] === 'p') { ?>Its website lists no email address. <?php } ?><a href="<?php echo htmlspecialchars($r['url'], ENT_QUOTES, 'UTF-8'); ?>">The listing</a></p>
     <ul class="req-schools">
     <?php foreach ($r['schools'] as $sc) { ?><li><b><?php echo htmlspecialchars($sc['name'], ENT_QUOTES, 'UTF-8'); ?></b>: <?php echo number_format($sc['n']); ?> <?php echo $sc['n'] === 1 ? 'family' : 'families'; ?>, newest <?php echo htmlspecialchars($sc['newest'], ENT_QUOTES, 'UTF-8'); ?><?php if (!$r['claimed']) { ?> <button type="button" class="btn" data-copy="<?php echo htmlspecialchars($sc['line'], ENT_QUOTES, 'UTF-8'); ?>">Copy for the outreach sheet</button><?php } ?></li><?php } ?>
     </ul>
@@ -291,6 +291,6 @@ document.addEventListener('click', function (e) {
 </script>
   </main>
 </div>
-<script src="../../assets/site.js?v=e0d6da7d" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=5f5ef4f9" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 </body>
 </html>
