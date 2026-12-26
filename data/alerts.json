@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "site": "https://staging.phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3557,40 +3557,6 @@
     }
   },
   "alerts": [
-    {
-      "id": "campnews-flipout-camp-2026-12-22",
-      "kind": "update",
-      "date": "2026-12-22",
-      "sendOn": "2026-12-23",
-      "expires": "2026-12-25",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "flipout-camp"
-      ],
-      "when": "Update",
-      "title": "FlipOut Productions",
-      "text": "Summer 2027 is posted: 9 weeks from June 7, $465 a week.",
-      "url": "https://staging.phillyafterschool.org/programs/flipout-productions/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp"
-    },
-    {
-      "id": "added-pollock",
-      "kind": "added",
-      "date": "2026-12-23",
-      "sendOn": "2026-12-23",
-      "expires": "2026-12-25",
-      "schools": [],
-      "programs": [],
-      "waiting": [
-        "robert-b-pollock-school"
-      ],
-      "when": "New",
-      "title": "Pollock now has a page",
-      "text": "You asked to be told. 2 programs are listed for Pollock so far: the ones at the school, the ones that pick up from it and the ones close by.",
-      "url": "https://staging.phillyafterschool.org/pollock/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the page"
-    },
     {
       "id": "campnews-camp-tps-2026-12-24",
       "kind": "update",
@@ -9089,7 +9055,7 @@
       "id": "ev-b0000000001",
       "kind": "event",
       "date": "2027-01-02",
-      "sendOn": "2026-12-26",
+      "sendOn": "2026-12-27",
       "schools": [],
       "programs": [],
       "events": {
@@ -9112,7 +9078,7 @@
           "south-philadelphia",
           "whitman"
         ],
-        "told": "2026-12-26",
+        "told": "2026-12-27",
         "say": "New: Example: an open house, {day}",
         "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
       },
@@ -9150,7 +9116,7 @@
           "south-philadelphia",
           "whitman"
         ],
-        "told": "2026-12-26",
+        "told": "2026-12-27",
         "say": "Coming up: Example: an open house, {day}",
         "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
       },
@@ -9920,7 +9886,7 @@
       "id": "ev-b0000000002",
       "kind": "event",
       "date": "2027-01-08",
-      "sendOn": "2026-12-26",
+      "sendOn": "2026-12-27",
       "schools": [],
       "programs": [],
       "events": {
@@ -9931,7 +9897,7 @@
           "games"
         ],
         "hoods": [],
-        "told": "2026-12-26",
+        "told": "2026-12-27",
         "say": "New: Example: a parents’ night out, {day}",
         "text": "Parents’ night out from Test Listing (Premium). {where}. Ages 4 and up. {price}."
       },
@@ -9957,7 +9923,7 @@
           "games"
         ],
         "hoods": [],
-        "told": "2026-12-26",
+        "told": "2026-12-27",
         "say": "Coming up: Example: a parents’ night out, {day}",
         "text": "Parents’ night out from Test Listing (Premium). {where}. Ages 4 and up. {price}."
       },
@@ -11077,6 +11043,2434 @@
       "text": "From New Foundations’s own calendar. 8 listed programs have posted a camp: Butcher’s Sew Shop Junior, Elite Sports Factory, Kids on 12th, Makom Community, Philly Art Center, Queen Village, PlayArts day camps, The NeighborHub and The Schuylkill Center for Environmental Education.",
       "url": "https://staging.phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See New Foundations’s week"
+    },
+    {
+      "id": "week-adaire-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "adaire"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Adaire",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/adaire/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Adaire’s week"
+    },
+    {
+      "id": "week-add-b-anderson-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "add-b-anderson"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Add B. Anderson",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/add-b-anderson/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Add B. Anderson’s week"
+    },
+    {
+      "id": "week-anne-frank-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "anne-frank"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Anne Frank",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/anne-frank/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Anne Frank’s week"
+    },
+    {
+      "id": "week-as-jenks-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "as-jenks"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at A.S. Jenks",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/as-jenks/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See A.S. Jenks’s week"
+    },
+    {
+      "id": "week-bache-martin-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "bache-martin"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Bache-Martin",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/bache-martin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Bache-Martin’s week"
+    },
+    {
+      "id": "week-barry-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "barry"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Barry",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/barry/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Barry’s week"
+    },
+    {
+      "id": "week-bayard-taylor-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "bayard-taylor"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Bayard Taylor",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/bayard-taylor/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Bayard Taylor’s week"
+    },
+    {
+      "id": "week-ben-franklin-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "ben-franklin"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Ben Franklin",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/ben-franklin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ben Franklin’s week"
+    },
+    {
+      "id": "week-blaine-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "blaine"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Blaine",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/blaine/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Blaine’s week"
+    },
+    {
+      "id": "week-blankenburg-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "blankenburg"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Blankenburg",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/blankenburg/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Blankenburg’s week"
+    },
+    {
+      "id": "week-bluford-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "bluford"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Bluford",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/bluford/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Bluford’s week"
+    },
+    {
+      "id": "week-bregy-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "bregy"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Bregy",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/bregy/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Bregy’s week"
+    },
+    {
+      "id": "week-bryant-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "bryant"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Bryant",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/bryant/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Bryant’s week"
+    },
+    {
+      "id": "week-carnell-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "carnell"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Carnell",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/carnell/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Carnell’s week"
+    },
+    {
+      "id": "week-catharine-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "catharine"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Catharine",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/catharine/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Catharine’s week"
+    },
+    {
+      "id": "week-cayuga-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "cayuga"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Cayuga",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/cayuga/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Cayuga’s week"
+    },
+    {
+      "id": "week-childs-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "childs"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Childs",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/childs/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Childs’s week"
+    },
+    {
+      "id": "week-columbus-charter-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "columbus-charter"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Columbus Charter",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/columbus-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Columbus Charter’s week"
+    },
+    {
+      "id": "week-comegys-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "comegys"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Comegys",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/comegys/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Comegys’s week"
+    },
+    {
+      "id": "week-conwell-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "conwell"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Conwell",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/conwell/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Conwell’s week"
+    },
+    {
+      "id": "week-cook-wissahickon-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "cook-wissahickon"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Cook-Wissahickon",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/cook-wissahickon/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Cook-Wissahickon’s week"
+    },
+    {
+      "id": "week-cooke-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "cooke"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Cooke",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/cooke/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Cooke’s week"
+    },
+    {
+      "id": "week-coppin-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "coppin"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Coppin",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/coppin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Coppin’s week"
+    },
+    {
+      "id": "week-dick-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "dick"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at William Dick",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/dick/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See William Dick’s week"
+    },
+    {
+      "id": "week-dobson-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "dobson"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Dobson",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/dobson/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Dobson’s week"
+    },
+    {
+      "id": "week-duckrey-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "duckrey"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Duckrey",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/duckrey/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Duckrey’s week"
+    },
+    {
+      "id": "week-dunbar-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "dunbar"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Dunbar",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/dunbar/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Dunbar’s week"
+    },
+    {
+      "id": "week-edmonds-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "edmonds"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Edmonds",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/edmonds/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Edmonds’s week"
+    },
+    {
+      "id": "week-ellwood-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "ellwood"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Ellwood",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/ellwood/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ellwood’s week"
+    },
+    {
+      "id": "week-emlen-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "emlen"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Emlen",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/emlen/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Emlen’s week"
+    },
+    {
+      "id": "week-ethel-allen-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "ethel-allen"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Ethel Allen",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/ethel-allen/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ethel Allen’s week"
+    },
+    {
+      "id": "week-farrell-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "farrell"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Farrell",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/farrell/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Farrell’s week"
+    },
+    {
+      "id": "week-fell-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "fell"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Fell",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/fell/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Fell’s week"
+    },
+    {
+      "id": "week-fitzpatrick-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "fitzpatrick"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Fitzpatrick",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/fitzpatrick/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Fitzpatrick’s week"
+    },
+    {
+      "id": "week-forrest-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "forrest"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Forrest",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/forrest/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Forrest’s week"
+    },
+    {
+      "id": "week-gamp-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "gamp"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at GAMP",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/gamp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See GAMP’s week"
+    },
+    {
+      "id": "week-gideon-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "gideon"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Gideon",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/gideon/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Gideon’s week"
+    },
+    {
+      "id": "week-gompers-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "gompers"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Gompers",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/gompers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Gompers’s week"
+    },
+    {
+      "id": "week-greenberg-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "greenberg"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Greenberg",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/greenberg/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Greenberg’s week"
+    },
+    {
+      "id": "week-greenfield-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "greenfield"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Greenfield",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/greenfield/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Greenfield’s week"
+    },
+    {
+      "id": "week-hackett-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "hackett"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Hackett",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/hackett/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hackett’s week"
+    },
+    {
+      "id": "week-hamilton-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "hamilton"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Hamilton",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/hamilton/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hamilton’s week"
+    },
+    {
+      "id": "week-hartranft-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "hartranft"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Hartranft",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/hartranft/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hartranft’s week"
+    },
+    {
+      "id": "week-henry-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "henry"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at C.W. Henry",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/henry/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See C.W. Henry’s week"
+    },
+    {
+      "id": "week-heston-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "heston"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Heston",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/heston/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Heston’s week"
+    },
+    {
+      "id": "week-hopkinson-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "hopkinson"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Hopkinson",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/hopkinson/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Hopkinson’s week"
+    },
+    {
+      "id": "week-houston-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "houston"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Houston",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/houston/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Houston’s week"
+    },
+    {
+      "id": "week-jb-kelly-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "jb-kelly"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at J.B. Kelly",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/jb-kelly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See J.B. Kelly’s week"
+    },
+    {
+      "id": "week-jenks-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "jenks"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at J.S. Jenks",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/jenks/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See J.S. Jenks’s week"
+    },
+    {
+      "id": "week-jh-brown-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "jh-brown"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at J.H. Brown",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/jh-brown/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See J.H. Brown’s week"
+    },
+    {
+      "id": "week-juniata-park-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "juniata-park"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Juniata Park",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/juniata-park/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Juniata Park’s week"
+    },
+    {
+      "id": "week-kelley-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "kelley"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Kelley",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/kelley/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Kelley’s week"
+    },
+    {
+      "id": "week-key-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "key"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Key",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/key/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Key’s week"
+    },
+    {
+      "id": "week-kirkbride-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "kirkbride"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Kirkbride",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/kirkbride/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Kirkbride’s week"
+    },
+    {
+      "id": "week-lamberton-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "lamberton"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Lamberton",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/lamberton/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Lamberton’s week"
+    },
+    {
+      "id": "week-lea-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "lea"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Lea",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/lea/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Lea’s week"
+    },
+    {
+      "id": "week-lingelbach-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "lingelbach"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Lingelbach",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/lingelbach/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Lingelbach’s week"
+    },
+    {
+      "id": "week-locke-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "locke"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Locke",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/locke/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Locke’s week"
+    },
+    {
+      "id": "week-ludlow-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "ludlow"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Ludlow",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/ludlow/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Ludlow’s week"
+    },
+    {
+      "id": "week-marian-anderson-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "marian-anderson"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Marian Anderson",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/marian-anderson/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Marian Anderson’s week"
+    },
+    {
+      "id": "week-martha-washington-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "martha-washington"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Martha Washington",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/martha-washington/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Martha Washington’s week"
+    },
+    {
+      "id": "week-mayfair-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mayfair"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Mayfair",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/mayfair/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Mayfair’s week"
+    },
+    {
+      "id": "week-mccall-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mccall"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at McCall",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/mccall/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See McCall’s week"
+    },
+    {
+      "id": "week-mcclure-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mcclure"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at McClure",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/mcclure/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See McClure’s week"
+    },
+    {
+      "id": "week-mcdaniel-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mcdaniel"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at McDaniel",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/mcdaniel/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See McDaniel’s week"
+    },
+    {
+      "id": "week-mcmichael-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mcmichael"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at McMichael",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/mcmichael/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See McMichael’s week"
+    },
+    {
+      "id": "week-meredith-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "meredith"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Meredith",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/meredith/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Meredith’s week"
+    },
+    {
+      "id": "week-mifflin-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mifflin"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Mifflin",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/mifflin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Mifflin’s week"
+    },
+    {
+      "id": "week-moffet-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "moffet"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Moffet",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/moffet/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Moffet’s week"
+    },
+    {
+      "id": "week-morris-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "morris"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Robert Morris",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/morris/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Robert Morris’s week"
+    },
+    {
+      "id": "week-morton-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "morton"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Morton",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/morton/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Morton’s week"
+    },
+    {
+      "id": "week-mya-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mya"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at MYA",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/mya/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See MYA’s week"
+    },
+    {
+      "id": "week-nebinger-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "nebinger"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Nebinger",
+      "text": "Wednesday: Pretzel day. Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "Pretzel day"
+        },
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/nebinger/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Nebinger’s week"
+    },
+    {
+      "id": "week-new-foundations-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "new-foundations"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at New Foundations",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/new-foundations/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See New Foundations’s week"
+    },
+    {
+      "id": "week-oec-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "oec"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at OEC",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/oec/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See OEC’s week"
+    },
+    {
+      "id": "week-olney-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "olney"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Olney Elementary",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/olney/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Olney Elementary’s week"
+    },
+    {
+      "id": "week-peirce-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "peirce"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Peirce",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/peirce/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Peirce’s week"
+    },
+    {
+      "id": "week-penn-alexander-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "penn-alexander"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Penn Alexander",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/penn-alexander/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Penn Alexander’s week"
+    },
+    {
+      "id": "week-pennell-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "pennell"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Pennell",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/pennell/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Pennell’s week"
+    },
+    {
+      "id": "week-penrose-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "penrose"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Penrose",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/penrose/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Penrose’s week"
+    },
+    {
+      "id": "week-pollock-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "pollock"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Pollock",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/pollock/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Pollock’s week"
+    },
+    {
+      "id": "week-potter-thomas-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "potter-thomas"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Potter-Thomas",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/potter-thomas/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Potter-Thomas’s week"
+    },
+    {
+      "id": "week-powel-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "powel"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Powel",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/powel/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Powel’s week"
+    },
+    {
+      "id": "week-prince-hall-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "prince-hall"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Prince Hall",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/prince-hall/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Prince Hall’s week"
+    },
+    {
+      "id": "week-rhoads-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "rhoads"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Rhoads",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/rhoads/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Rhoads’s week"
+    },
+    {
+      "id": "week-rhodes-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "rhodes"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Rhodes",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/rhodes/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Rhodes’s week"
+    },
+    {
+      "id": "week-richmond-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "richmond"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Richmond",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/richmond/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Richmond’s week"
+    },
+    {
+      "id": "week-shawmont-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "shawmont"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Shawmont",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/shawmont/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Shawmont’s week"
+    },
+    {
+      "id": "week-sheppard-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "sheppard"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Sheppard",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/sheppard/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Sheppard’s week"
+    },
+    {
+      "id": "week-solis-cohen-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "solis-cohen"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Solis-Cohen",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/solis-cohen/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Solis-Cohen’s week"
+    },
+    {
+      "id": "week-southwark-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "southwark"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Southwark",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/southwark/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Southwark’s week"
+    },
+    {
+      "id": "week-stanton-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "stanton"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Stanton",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/stanton/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Stanton’s week"
+    },
+    {
+      "id": "week-steel-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "steel"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Steel",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/steel/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Steel’s week"
+    },
+    {
+      "id": "week-stephen-girard-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "stephen-girard"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Stephen Girard",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/stephen-girard/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Stephen Girard’s week"
+    },
+    {
+      "id": "week-sullivan-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "sullivan"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Sullivan",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/sullivan/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Sullivan’s week"
+    },
+    {
+      "id": "week-tilden-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "tilden"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Tilden",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/tilden/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Tilden’s week"
+    },
+    {
+      "id": "week-vare-washington-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "vare-washington"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Vare-Washington",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/vare-washington/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Vare-Washington’s week"
+    },
+    {
+      "id": "week-webster-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "webster"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Webster",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/webster/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Webster’s week"
+    },
+    {
+      "id": "week-welsh-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "welsh"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Welsh",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/welsh/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Welsh’s week"
+    },
+    {
+      "id": "week-willard-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "willard"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Willard",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/willard/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Willard’s week"
+    },
+    {
+      "id": "week-wright-2027-01-11",
+      "kind": "week",
+      "date": "2027-01-15",
+      "sendOn": "2027-01-10",
+      "expires": "2027-01-13",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "wright"
+      ],
+      "when": "Week of January 11",
+      "title": "This week at Wright",
+      "text": "Friday: No school: Staff professional development.",
+      "lines": [
+        {
+          "when": "Friday",
+          "what": "No school: Staff professional development"
+        }
+      ],
+      "first": "Friday: no school, Staff professional development",
+      "url": "https://staging.phillyafterschool.org/wright/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Wright’s week"
     },
     {
       "id": "reg-the-philadelphia-school-2027-01-17",
