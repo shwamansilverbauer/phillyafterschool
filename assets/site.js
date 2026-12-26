@@ -644,6 +644,10 @@ document.addEventListener('click', function (e) {
         m.title = 'What the program told us on ' + when + '. Check with the program before you count on it.';
         m.hidden = false;
       });
+      // What can be asked about space, now that the page knows what each listing says, and "Has space" on a school's
+      // page (step C3).
+      if (window.pasSpots) window.pasSpots(d);
+      if (window.pasSpace) window.pasSpace(d.space || {});
       // A program's standing answers about school closings (step P8), as its manager set them: they take the place of
       // what its website says.
       all(document, '[data-closure]').forEach(function (m) {
@@ -1454,6 +1458,25 @@ document.addEventListener('click', function (e) {
   all(document, '[data-ev-webcal],[data-ev-gcal]').forEach(function (a) { a.addEventListener('click', function () { track({ event: 'pas_event_add', method: 'phone' }); }); });
   all(document, '[data-ev-address]').forEach(function (i) { i.addEventListener('focus', function () { i.select(); }); });
 
+  // What the two kinds of ask share: for pickup, and about space (below it).
+  var askTools = (function () {
+    var host = document.querySelector('[data-ask][data-accounts],[data-spot][data-accounts]') || document.querySelector('[data-accounts]');
+    return {
+      OTHERS: 'You and {n} other families have asked.',
+      shortDay: function (iso) { var d = new Date(iso + 'T12:00:00Z'); return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); },
+      accounts: function (then) {   // the sign-in form lives in the accounts script, fetched only when it's needed
+        if (window.pasAccount) { then(window.pasAccount); return; }
+        var src = host ? host.getAttribute('data-accounts') : '';
+        if (!src) { then(null); return; }
+        var t = document.createElement('script'); t.src = src;
+        t.onload = function () { then(window.pasAccount || null); };
+        t.onerror = function () { then(null); };
+        document.body.appendChild(t);
+      },
+      accountPage: function () { var b = document.querySelector('a.brand'); return (b ? b.getAttribute('href').replace(/index\.html$/, '') : '') + 'account/'; }
+    };
+  })();
+
   // ----- asking a program for pickup from your school (Phase 14, Part 1; docs/requests.md) -----
   // A program that doesn't pick up from the family's school gets a button: "Ask for pickup from Nebinger", for the
   // school saved on this device (on a school's own page, that school; on the All programs page, under each program
@@ -1466,19 +1489,8 @@ document.addEventListener('click', function (e) {
     var slots = all(document, '[data-ask]');
     if (!slots.length || !MK) return;
     var DAYS = [['mon', 'Mon', 'Mondays'], ['tue', 'Tue', 'Tuesdays'], ['wed', 'Wed', 'Wednesdays'], ['thu', 'Thu', 'Thursdays'], ['fri', 'Fri', 'Fridays']];
-    var OTHERS = 'You and {n} other families have asked.';
+    var OTHERS = askTools.OTHERS, shortDay = askTools.shortDay, accounts = askTools.accounts;
     var dayWords = function (ids) { var w = DAYS.filter(function (d) { return ids.indexOf(d[0]) > -1; }).map(function (d) { return d[2]; }); return w.length < 2 ? w.join('') : w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1]; };
-    var shortDay = function (iso) { var d = new Date(iso + 'T12:00:00Z'); return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
-    var host = document.querySelector('[data-ask][data-accounts]') || document.querySelector('[data-accounts]');
-    var accounts = function (then) {   // the sign-in form lives in the accounts script, fetched only when it's needed
-      if (window.pasAccount) { then(window.pasAccount); return; }
-      var src = host ? host.getAttribute('data-accounts') : '';
-      if (!src) { then(null); return; }
-      var t = document.createElement('script'); t.src = src;
-      t.onload = function () { then(window.pasAccount || null); };
-      t.onerror = function () { then(null); };
-      document.body.appendChild(t);
-    };
     var covered = null;   // the schools with a page, for the picker, fetched once
     var loadSchools = function (src, then) {
       if (covered) { then(covered); return; }
@@ -1585,7 +1597,7 @@ document.addEventListener('click', function (e) {
           slot.appendChild(el('p', 'hint', pname + ' sees how many families asked, never who. We email you when it answers.'));
         }
         if (said) slot.appendChild(el('p', 'ask-status' + (saidBad ? ' bad' : ''), said));
-        if (said && /account page/.test(said)) { var fin = el('a', null, 'Finish your account'); fin.href = (document.querySelector('a.brand') ? document.querySelector('a.brand').getAttribute('href').replace(/index\.html$/, '') : '') + 'account/'; slot.appendChild(fin); }
+        if (said && /account page/.test(said)) { var fin = el('a', null, 'Finish your account'); fin.href = askTools.accountPage(); slot.appendChild(fin); }
         if (signing) slot.appendChild(signinBox);
       };
       painters.push(paint);
@@ -1593,6 +1605,134 @@ document.addEventListener('click', function (e) {
     });
     document.addEventListener('pas-school', paintAll);   // a school saved or changed somewhere on the page (the list's "Showing what works for")
     if (store('pas-in') === '1') MK.once().then(function () { paintAll(); if (location.hash === '#ask-pickup') { var a = document.getElementById('ask-pickup'); if (a && a.scrollIntoView) a.scrollIntoView(); } });
+  })();
+
+  // ----- asking about space (step C3; docs/requests.md, "Asks about space") -----
+  // A listing whose manager says Waitlist or Full gets "Tell me when a spot opens"; one that hasn't said gets "Ask about
+  // space", on its own page only. Neither shows until the public "claimed" answer has said what the listing says now,
+  // and neither shows at one that says it has spots. Like an ask for pickup: one tap, kept with the account, the
+  // managers see a number and never who, and signed out the sign-in opens in place ("r:spot:<listing>", "r:space:<listing>").
+  // Analytics hears the kind of ask, the step and the kind of program: never the listing.
+  (function () {
+    var slots = all(document, '[data-spot]');
+    if (!slots.length || !MK) return;
+    var SAID = null, CLAIMED = [];   // what each listing says, once the site has answered; null until then
+    var painters = [], paintAll = function () { painters.forEach(function (p) { p(); }); };
+    var mine = function (key, kind) { return (MK.state.requests || []).filter(function (r) { return r.kind === kind && r.listing === key && r.state === 'open'; })[0] || null; };
+    slots.forEach(function (slot) {
+      var key = slot.getAttribute('data-spot'), kinds = (slot.getAttribute('data-spot-kinds') || '').split(' ');
+      var pname = slot.getAttribute('data-spot-name') || 'This program', type = slot.getAttribute('data-spot-type') || '';
+      var said = '', saidBad = false, signing = false, waited = false;
+      var tell = function (kind, step) { track({ event: 'pas_request', request_kind: kind, step: step, program_type: type }); };
+      var say = function (msg, bad) { said = msg || ''; saidBad = !!bad; };
+      var signinBox = el('div', 'ask-signin'); signinBox.hidden = true;
+      var ask = function (kind) {
+        if (!MK.state.loaded && store('pas-in') === '1' && !waited) { waited = true; MK.once().then(function () { ask(kind); }); return; }
+        if (!MK.state.user) { open(kind); return; }
+        MK.api('request_add', { kind: kind, listing: key }).then(function (d) {
+          if (!d.ok) {
+            if (d.http === 401) { MK.state.user = null; try { window.localStorage.removeItem('pas-in'); } catch (e) { /* storage blocked */ } open(kind); return; }
+            say(d.message, true); if (d.error === 'already') MK.load().then(paintAll); else paint();
+            return;
+          }
+          MK.state.requests = d.requests || []; say(''); tell(kind, 'asked'); paintAll();
+        });
+      };
+      var stop = function (r) {
+        MK.api('request_stop', { kind: r.kind, listing: key }).then(function (d) {
+          if (!d.ok) { say(d.message, true); paint(); return; }
+          MK.state.requests = d.requests || []; say('Stopped. We won’t tell you about space at ' + pname + '.'); tell(r.kind, 'stopped'); paintAll();
+        });
+      };
+      var open = function (kind) {
+        signinBox.hidden = false; signinBox.textContent = 'Loading…'; signing = true; say('');
+        tell(kind, 'signin'); paint();
+        askTools.accounts(function (A) {
+          if (!A) { signinBox.hidden = true; signing = false; say('The sign-in couldn’t load. Check your connection and try again.', true); paint(); return; }
+          signinBox.textContent = '';
+          A.signIn(signinBox, 'r:' + kind + ':' + key, function (d) {
+            signinBox.hidden = true; signinBox.textContent = ''; signing = false;
+            MK.load().then(function () {
+              var r = d && d.request;
+              if (r && r.error && r.error !== 'already') say(r.error === 'said' && r.message ? 'You’re signed in. ' + r.message : 'You’re signed in, but the ask didn’t go through. Try the button again.', r.error !== 'said');
+              else { say(''); tell(kind, 'asked'); }
+              if (d && d.user && !d.user.ready) say((said ? said + ' ' : '') + 'One more step: add your name on your account page, so the site knows who you are.', false);
+              paintAll();
+            });
+          }, 'Sign in, and we’ll tell you when ' + pname + (kind === 'spot' ? ' has a spot' : ' answers') + '. If you’re new, this makes your free account. No password: we email you a 6-digit code, and you type it here.');
+          var first = signinBox.querySelector('input'); if (first) first.focus();
+        });
+      };
+      var paint = function () {
+        slot.textContent = '';
+        var sp = SAID && SAID[key], r = mine(key, 'spot') || mine(key, 'space');
+        if (r && kinds.indexOf(r.kind) < 0) r = null;
+        var kind = sp ? 'spot' : 'space', can = kinds.indexOf(kind) > -1;
+        // nothing until the site has said what the listing says, and nothing at one that says it has spots
+        if (!SAID || (sp && sp.s === 'open') || (!r && !can && !said)) { slot.hidden = true; return; }
+        slot.hidden = false;
+        if (r) {
+          var done = el('p', 'ask-done'); done.appendChild(el('b', null, 'Asked on ' + askTools.shortDay(r.made)));
+          done.appendChild(document.createTextNode((r.kind === 'spot' ? ' to hear when a spot opens.' : ' whether there’s space.') + (r.others ? ' ' + askTools.OTHERS.replace('{n}', r.others) : '')));
+          slot.appendChild(done);
+          slot.appendChild(el('p', 'hint', r.kind === 'spot' ? 'We’ll tell you once, when ' + pname + ' says it has spots.' : 'We’ll tell you once, when ' + pname + ' says.'));
+          var sb = el('button', 'clear', 'Stop'); sb.type = 'button'; sb.setAttribute('aria-label', 'Stop asking about space at ' + pname);
+          sb.addEventListener('click', function () { sb.disabled = true; stop(r); });
+          slot.appendChild(sb);
+        } else if (can) {
+          var b = el('button', 'btn ask-btn', kind === 'spot' ? 'Tell me when a spot opens' : 'Ask about space'); b.type = 'button';
+          b.setAttribute('aria-label', kind === 'spot' ? 'Tell me when a spot opens at ' + pname : 'Ask ' + pname + ' about space');
+          b.addEventListener('click', function () { b.disabled = true; ask(kind); });
+          slot.appendChild(b);
+          slot.appendChild(el('p', 'hint', kind === 'spot' ? 'We tell you once, when it says it has spots. ' + pname + ' sees how many families are waiting, never who.'
+            : CLAIMED.indexOf(key) > -1 ? 'It hasn’t said lately. ' + pname + ' sees how many families asked, never who. We tell you when it answers.'
+            : 'Nobody from ' + pname + ' has claimed this listing yet, so an answer can take a while. We tell you when there is one.'));
+        }
+        if (said) slot.appendChild(el('p', 'ask-status' + (saidBad ? ' bad' : ''), said));
+        if (said && /account page/.test(said)) { var fin = el('a', null, 'Finish your account'); fin.href = askTools.accountPage(); slot.appendChild(fin); }
+        if (signing) slot.appendChild(signinBox);
+      };
+      painters.push(paint);
+    });
+    window.pasSpots = function (d) {   // the public answer, once it is in
+      SAID = d.space || {}; CLAIMED = d.claimed || []; paintAll();
+      if (location.hash === '#ask-spot') { var a = document.getElementById('ask-spot'); if (a && !a.hidden && a.scrollIntoView) a.scrollIntoView(); }
+    };
+    if (store('pas-in') === '1') MK.once().then(paintAll);
+  })();
+
+  // ----- "Is there still space?" (step C3): where a link from that email lands. It asks once more, with the answer that
+  // was tapped first in line, because opening a link must change nothing: mail scanners open links. -----
+  (function () {
+    var box = document.querySelector('[data-space-answer]');
+    if (!box || !window.fetch) return;
+    var api = box.getAttribute('data-api'), Q = {};
+    location.search.replace(/^\?/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) { try { Q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { /* not a link of ours */ } } });
+    var tok = /^[0-9]{9,11}\.[0-9a-f]{40}$/.test(Q.t || '') ? Q.t : '', key = /^[pc]:[a-z0-9-]{1,80}$/.test(Q.l || '') ? Q.l : '';
+    var tools = function () { var p = el('p'), a = el('a', 'btn', 'Open your listing’s own page'); a.href = box.getAttribute('data-page') + (key ? '?l=' + encodeURIComponent(key) : ''); p.appendChild(a); return p; };
+    var say = function (text, bad) { box.textContent = ''; box.appendChild(el('p', bad ? 'g-status bad' : 'g-status', text)); box.appendChild(tools()); };
+    if (!tok || !key) { say('That link isn’t complete. Open it from the email again.', true); return; }
+    window.fetch(api + '?action=space_answer&t=' + encodeURIComponent(tok) + '&l=' + encodeURIComponent(key), { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) { say(d.message || 'That link didn’t work.', true); return; }
+      box.textContent = '';
+      box.appendChild(el('h2', null, d.listing));
+      box.appendChild(el('p', null, 'You said “' + d.now[0] + '” on ' + new Date(d.now[1] * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '.' + (d.waiting ? ' ' + d.waiting + (d.waiting === 1 ? ' family is' : ' families are') + ' waiting to hear about a spot.' : '') + ' What’s true now?'));
+      var row = el('div', 'actions cl-choices'), st = el('p', 'g-status'); st.setAttribute('aria-live', 'polite');
+      d.choices.forEach(function (c) {
+        var b = el('button', c[0] === Q.a ? 'btn primary' : 'btn', c[1]); b.type = 'button'; b.setAttribute('data-space-say', c[0]);
+        b.addEventListener('click', function () {
+          var on = function (v) { all(row, 'button').forEach(function (x) { x.disabled = !v; }); };
+          on(false);
+          window.fetch(api + '?action=space_answer', { method: 'POST', credentials: 'omit', headers: { 'X-PAS': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ t: tok, listing: key, answer: c[0] }) }).then(function (r) { return r.json(); }).then(function (r) {
+            if (!r.ok) { st.textContent = r.message || 'That didn’t go through. Try again.'; st.className = 'g-status bad'; on(true); return; }
+            row.remove(); st.className = 'g-status'; st.textContent = 'Thanks. Your listing says “' + r.said + '” now, with today’s date. It stays up for ' + r.days + ' days.';
+            box.appendChild(tools());
+          }, function () { st.textContent = 'That didn’t go through. Try again.'; st.className = 'g-status bad'; on(true); });
+        });
+        row.appendChild(b);
+      });
+      box.appendChild(row); box.appendChild(st);
+    }, function () { say('The site couldn’t be reached. Try again in a minute.', true); });
   })();
 
   // ----- asking for a review -----
@@ -6337,7 +6477,7 @@ document.addEventListener('click', function (e) {
     };
     var count = document.querySelector('#count'), clear = document.querySelector('#clear');
     var search = document.querySelector('#prog-search'), noMatch = document.querySelector('[data-nomatch]'), searchMore = document.querySelector('#search-more');
-    var FILTERS = ['kind', 'ekind', 'when', 'dkind', 'plan', 'type', 'grade', 'age', 'rel', 'hood', 'cost', 'day', 'school'];   // dkind: the kind of a sign-up date, plan: what is on the family's own plans (both on the sign-up calendar); ekind: the kind of an event, when: this weekend (both on the bulletin)
+    var FILTERS = ['kind', 'ekind', 'when', 'dkind', 'plan', 'type', 'grade', 'age', 'rel', 'hood', 'cost', 'day', 'space', 'school'];   // space: says it has spots (a school's page, step C3); dkind: the kind of a sign-up date, plan: what is on the family's own plans (both on the sign-up calendar); ekind: the kind of an event, when: this weekend (both on the bulletin)
     // Once the filters have scrolled off the top, a slim bar takes their place: a search box, and a button back to them.
     var qbar = document.getElementById('quickbar'), quick = null;
     if (qbar) quick = { bar: qbar, search: document.getElementById('quick-search'), go: document.getElementById('quick-filters'), n: document.getElementById('quick-n'), count: document.getElementById('quick-count'), clear: document.getElementById('quick-clear'), status: qbar.querySelector('.quick-status') };
@@ -6489,7 +6629,7 @@ document.addEventListener('click', function (e) {
       afterFilter = function () { if (drawMap) drawMap(); };
       if (here) order();
     })();
-    var blank = function () { return { kind: 'ALL', ekind: 'ALL', when: 'ALL', dkind: 'ALL', plan: 'ALL', type: 'ALL', grade: 'ALL', age: 'ALL', rel: 'ALL', hood: 'ALL', cost: 'ALL', day: 'ALL', school: 'ALL' }; };
+    var blank = function () { return { kind: 'ALL', ekind: 'ALL', when: 'ALL', dkind: 'ALL', plan: 'ALL', type: 'ALL', grade: 'ALL', age: 'ALL', rel: 'ALL', hood: 'ALL', cost: 'ALL', day: 'ALL', space: 'ALL', school: 'ALL' }; };
     var state = blank();
     var terms = [];
     var findBtn = function (f, v) { for (var i = 0; i < fbtns.length; i++) if (fbtns[i].getAttribute('data-f') === f && fbtns[i].getAttribute('data-v') === v) return fbtns[i]; return null; };
@@ -6529,6 +6669,7 @@ document.addEventListener('click', function (e) {
           && (state.ekind === 'ALL' || it.getAttribute('data-ekind') === state.ekind)
           && (!it.hasAttribute('data-edate') || (it.getAttribute('data-edate') >= evNow && (state.when === 'ALL' || evWeekend.indexOf(it.getAttribute('data-edate')) > -1)))   // an event: to come, and this weekend when that is picked
           && (state.plan === 'ALL' || inPlan(it, state.plan))
+          && (state.space === 'ALL' || hasSpace(it))
           && (state.type === 'ALL' || inList(it, 'data-types', state.type))
           && (state.rel === 'ALL' || it.getAttribute('data-rel') === state.rel)
           && (state.hood === 'ALL' || inList(it, 'data-hoods', state.hood))
@@ -6561,9 +6702,9 @@ document.addEventListener('click', function (e) {
       if (monthPaint) monthPaint();
       if (focusPaint) focusPaint();
       var bits = [];
-      ['plan', 'kind', 'ekind', 'when', 'dkind', 'school', 'type', 'rel', 'hood', 'cost', 'day'].forEach(function (f) {
+      ['plan', 'space', 'kind', 'ekind', 'when', 'dkind', 'school', 'type', 'rel', 'hood', 'cost', 'day'].forEach(function (f) {
         var b = state[f] !== 'ALL' ? findBtn(f, state[f]) : null;
-        if (b) bits.push(f === 'hood' ? 'in ' + b.getAttribute('data-label') : f === 'cost' || f === 'kind' || f === 'ekind' || f === 'when' || f === 'dkind' || f === 'plan' ? b.getAttribute('data-label').toLowerCase() : f === 'day' ? 'on ' + DAY_FULL[state.day] + 's' : f === 'school' ? WORKS.toLowerCase() + b.getAttribute('data-label') : b.getAttribute('data-label'));
+        if (b) bits.push(f === 'hood' ? 'in ' + b.getAttribute('data-label') : f === 'cost' || f === 'space' || f === 'kind' || f === 'ekind' || f === 'when' || f === 'dkind' || f === 'plan' ? b.getAttribute('data-label').toLowerCase() : f === 'day' ? 'on ' + DAY_FULL[state.day] + 's' : f === 'school' ? WORKS.toLowerCase() + b.getAttribute('data-label') : b.getAttribute('data-label'));
       });
       if (terms.length) bits.push('matching “' + search.value.trim() + '”');
       var what = (state.grade === 'ALL' ? '' : ' for ' + gradeLabel(state.grade)) + (state.age === 'ALL' ? '' : (state.grade === 'ALL' ? ' for ' : ' and ') + ageName(state.age)) + (bits.length ? ' (' + bits.join(', ') + ')' : '');
@@ -6688,6 +6829,25 @@ document.addEventListener('click', function (e) {
       }
       apply();
     });
+    // "Has space" (step C3), on a school's page: a row that joins the filters once a program on the page has said, in the
+    // last 30 days, that it has spots. It goes by the program's own word and nothing else. "?space=open" asks for it.
+    var OPEN = [], hasSpace = function (it) { var m = it.querySelector('[data-space]'); return !!m && OPEN.indexOf(m.getAttribute('data-space')) > -1; };
+    if (fbar.hasAttribute('data-has-space')) window.pasSpace = function (space) {
+      OPEN = Object.keys(space).filter(function (k) { return space[k] && space[k].s === 'open'; });
+      var n = items.filter(hasSpace).length;
+      if (!n || document.getElementById('by-space')) return;
+      var row = el('div', 'frow'), rail = el('div', 'rail');
+      row.id = 'by-space'; row.appendChild(el('span', 'flabel', 'Space'));
+      rail.setAttribute('role', 'group'); rail.setAttribute('aria-label', 'Space');
+      [['ALL', 'Any'], ['open', 'Has space', n]].forEach(function (o) {
+        var b = el('button', 'tbtn', o[1] + (o[2] ? ' (' + o[2] + ')' : ''));
+        b.type = 'button'; b.id = 'space-' + o[0]; b.setAttribute('data-f', 'space'); b.setAttribute('data-v', o[0]); b.setAttribute('data-label', o[1]); b.setAttribute('aria-pressed', String(state.space === o[0]));
+        rail.appendChild(b); fbtns.push(b); wireBtn(b);
+      });
+      row.appendChild(rail);
+      var before = fbar.querySelector('.nearbar'); if (before) before.parentNode.insertBefore(row, before); else fbar.appendChild(row);
+      if (q0.space === 'open') { state.space = 'open'; apply(); }
+    };
     if (fitLine && mineF) (function () {
       var ll = null; try { ll = (JSON.parse(fbar.getAttribute('data-fit-ll') || '{}') || {})[mineF.id] || null; } catch (e) { ll = null; }
       if (!ll) return;
@@ -6702,7 +6862,7 @@ document.addEventListener('click', function (e) {
         spot.hidden = false;
       });
     })();
-    var NAMES = { kind: 'kind', ekind: 'event_kind', when: 'when', dkind: 'date_kind', plan: 'plan', type: 'program_type', rel: 'relation', hood: 'neighborhood', grade: 'grade', age: 'age', cost: 'cost', day: 'day', school: 'school' };
+    var NAMES = { kind: 'kind', ekind: 'event_kind', when: 'when', dkind: 'date_kind', plan: 'plan', type: 'program_type', rel: 'relation', hood: 'neighborhood', grade: 'grade', age: 'age', cost: 'cost', day: 'day', space: 'space', school: 'school' };
     wireBtn = function (b) {
       if (b.tagName !== 'BUTTON') return;
       b.addEventListener('click', function () {

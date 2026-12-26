@@ -594,6 +594,8 @@
       if (em) { location.href = em[2] ? markHref(em[2]) + '#by-email' : markHref(em[1]) + '#like-these'; return true; }
       var rm = /^r:pickup:p:([a-z0-9-]+):[a-z0-9-]+(?::[a-z.]+)?$/.exec(next || '');   // signed in from "Ask for pickup": back to the program, where the ask now shows
       if (rm) { location.href = markHref('p:' + rm[1]) + '#ask-pickup'; return true; }
+      var sm = /^r:(?:spot|space):([pc]:[a-z0-9-]+)$/.exec(next || '');   // from "Tell me when a spot opens" or "Ask about space" (step C3)
+      if (sm) { location.href = markHref(sm[1]) + '#ask-spot'; return true; }
       var m = /^groups\?g=([A-Za-z0-9]+)$/.exec(next || '');
       if (m) { location.href = page('groups/') + '?g=' + m[1]; return true; }
       return false;
@@ -1717,13 +1719,38 @@
           var asks = p.requests || [];
           var DAYW = { mon: 'Mondays', tue: 'Tuesdays', wed: 'Wednesdays', thu: 'Thursdays', fri: 'Fridays' };
           var isoDay = function (iso) { var d = new Date(iso + 'T12:00:00Z'); return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
+          // about space (step C3): what was asked and when, what the listing says now, and "Got a spot" or "Stop"
+          var askSpace = function (r, li) {
+            var SAYS = { open: 'it has spots', waitlist: 'it has a waitlist', full: 'it’s full' }, now = r.space && SAYS[r.space.s] ? ' It says ' + SAYS[r.space.s] + ', as of ' + new Date(r.space.t * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '.' : '';
+            var line = (r.kind === 'spot' ? 'To hear when a spot opens, asked ' : 'Whether there’s space, asked ') + isoDay(r.made) + '.';
+            if (r.state === 'answered') line += ' We told you on ' + isoDay(r.told) + '.' + now;
+            else line += now + (r.others ? ' You and ' + r.others + ' other families are waiting.' : r.kind === 'spot' ? ' We’ll tell you once, when it says it has spots.' : ' We’ll tell you once, when it says.');
+            li.appendChild(el('span', 'hint', line));
+            var end = function (label, words, got) {
+              var b = btn('clear', label); b.setAttribute('aria-label', words + r.n);
+              b.addEventListener('click', function () {
+                b.disabled = true;
+                call('request_stop', { kind: r.kind, listing: r.listing, got: got }).then(function (x) { if (!x.ok) { b.disabled = false; return; } if (lastP) lastP.requests = x.requests || []; paintCard(); });
+              });
+              li.appendChild(b);
+            };
+            if (r.kind === 'spot') end('Got a spot', 'We got a spot at ', true);
+            if (r.state === 'open') end('Stop', 'Stop asking about space at ', false);
+            else if (r.kind !== 'spot') end('Remove', 'Remove the ask about space at ', false);
+            else end('Remove', 'Remove the ask for a spot at ', false);
+          };
           var askRow = row('What you’ve asked for', function (dd) {
-            if (!asks.length) { dd.appendChild(el('span', 'hint', 'Nothing yet. On a program that doesn’t pick up from your school, tap “Ask for pickup”, and we’ll email you when it answers.')); return; }
+            if (!asks.length) {
+              dd.appendChild(el('span', 'hint', 'Nothing yet.' + (REQUESTS.indexOf('pickup') > -1 ? ' On a program that doesn’t pick up from your school, tap “Ask for pickup”, and we’ll email you when it answers.' : '')
+                + (REQUESTS.indexOf('spot') > -1 ? ' On one that’s full or has a waitlist, tap “Tell me when a spot opens”.' : '')));
+              return;
+            }
             dd.appendChild(el('b', 'pc-n', String(asks.length)));
             var ul = el('ul', 'pc-list pc-asks');
             asks.forEach(function (r) {
-              var li = el('li'), a = el('a', null, r.n); a.href = markHref(r.listing) + '#ask-pickup';
+              var li = el('li'), a = el('a', null, r.n); a.href = markHref(r.listing) + (r.kind === 'pickup' ? '#ask-pickup' : '#ask-spot');
               var b0 = el('b'); b0.appendChild(a); li.appendChild(b0);
+              if (r.kind !== 'pickup') { askSpace(r, li); ul.appendChild(li); return; }
               var line = 'Pickup from ' + r.sn + (r.days.length ? ' on ' + listWords(r.days.map(function (x) { return DAYW[x] || x; })) : '') + ', asked ' + isoDay(r.made) + '. ';
               if (r.served) line += 'It picks up there now.';
               else if (r.state === 'answered' || (r.answer && r.answer.a === 'no')) line += 'It says it can’t add that school this year.';
@@ -1738,7 +1765,7 @@
               li.appendChild(sb); ul.appendChild(li);
             });
             dd.appendChild(ul);
-            dd.appendChild(el('span', 'hint pc-wide', 'The program sees how many families asked, never who. We email you once when it answers, or adds your school.'));
+            dd.appendChild(el('span', 'hint pc-wide', 'The program sees how many families asked, never who. We ' + (asks.some(function (r) { return r.kind !== 'pickup'; }) ? 'tell' : 'email') + ' you once when it answers' + (asks.some(function (r) { return r.kind === 'pickup'; }) ? ', or adds your school.' : '.')));
           });
           askRow.id = 'asked';
         }
@@ -2791,11 +2818,26 @@
         // families asking (Phase 14): how many households asked whether it picks up from their school, by school, and
         // the answer given. A count, never who. Each school has three answers: adding the school (the listing's own
         // pickup field, on the Update tab), or one of two fixed words the families are told. On the listing's page it is
-        // a part of its own, shown while anyone has asked.
-        if (c.requests && (!lp || c.requests.length)) {
+        // a part of its own, shown while anyone has asked. Families waiting to hear about space (step C3) come first in
+        // it, as one number: the answer to them is "Is there space right now?", so the button goes there.
+        var spN = c.spots ? c.spots.n : 0;
+        if ((c.requests && (!lp || c.requests.length)) || spN) {
           var rqBox = el('div', 'claim-req'); rqBox.id = 'asking-' + c.listing.replace(/[^a-z0-9]/g, '-');
           rqBox.appendChild(el('h4', null, 'Families asking'));
-          rqBox.appendChild(el('p', 'hint', c.requests.length ? 'Families who asked whether you pick up from their school. You see how many, never who, and each family is told what you answer.' : 'When a family asks whether you pick up from their school, the count shows here, school by school. You never see who asked, and each family is told what you answer.'));
+          if (spN) {
+            var wtBox = el('div', 'claim-spots'), wtP = el('p'), bits = [];
+            wtP.appendChild(el('b', null, 'About space: ')); wtP.appendChild(document.createTextNode((spN === 1 ? '1 family.' : spN + ' families.')));
+            if (c.spots.spot) bits.push(c.spots.spot + (c.spots.spot === 1 ? ' wants' : ' want') + ' to hear when a spot opens'); if (c.spots.space) bits.push(c.spots.space + ' asked whether there’s any');
+            wtBox.appendChild(wtP);
+            wtBox.appendChild(el('p', 'hint', (c.space && c.space.s === 'open' ? 'You said “Spots open”, so they’re told shortly.' : bits.join(', and ') + '. ' + (c.space ? 'When you have a spot, say “Spots open” and they’re told, once.' : 'Say whether there’s space and they’re told what you say, once.')) + ' You see how many, never who.'));
+            if (!(c.space && c.space.s === 'open')) {
+              var wtA = el('div', 'actions'), wtB = btn('kid', c.space ? 'Change what your listing says' : 'Say if there’s space');
+              wtB.addEventListener('click', function () { pushStep('ask_space'); goPart(item, c, 'space', '.claim-space button'); });
+              wtA.appendChild(wtB); wtBox.appendChild(wtA);
+            }
+            rqBox.appendChild(wtBox);
+          }
+          if (c.requests && (c.requests.length || !spN)) rqBox.appendChild(el('p', 'hint', c.requests.length ? 'Families who asked whether you pick up from their school. You see how many, never who, and each family is told what you answer.' : 'When a family asks whether you pick up from their school, the count shows here, school by school. You never see who asked, and each family is told what you answer.'));
           var openPickup = function (sid) {   // "We pick up there now": the listing's own pickup schools, with this one picked
             goPart(item, c, 'dates');
             var sel = document.getElementById('lf-pick-' + c.listing);
@@ -2804,7 +2846,7 @@
             sel.focus(); if (sel.scrollIntoView) sel.scrollIntoView({ block: 'center' });
             pushStep('ask_pickup_now');
           };
-          if (c.requests.length) {
+          if (c.requests && c.requests.length) {
             var rul = el('ul');
             c.requests.forEach(function (r) {
               var li = el('li'), head = el('p');
@@ -2846,7 +2888,10 @@
           b.addEventListener('click', function () {
             call('space_set', { listing: c.listing, state: o[0] }).then(function (r) {
               if (!r.ok) { spSay.textContent = r.message || 'That didn’t save. Try again.'; return; }
-              pushStep('space_' + (o[0] || 'cleared')); cClaims = r.claims || cClaims; said = ''; render();
+              pushStep('space_' + (o[0] || 'cleared')); cClaims = r.claims || cClaims;
+              // who that answers (step C3): everyone waiting for a spot, or the ones who asked whether there's any
+              var told = !c.spots || !o[0] ? 0 : o[0] === 'open' ? c.spots.n : c.spots.space;
+              said = told ? 'Saved. We’ll tell the ' + (told === 1 ? 'family' : told + ' families') + ' who asked, about ten minutes from now (or in the morning, if it’s late).' : ''; saidBad = false; render();
             });
           });
           spRow.appendChild(b);
@@ -3113,6 +3158,13 @@
           'Say whether you pick up there now, are looking into it, or can’t this year. They’re told what you say, never who asked.', 'Answer them',
           function (item) { goPart(item, c, 'asking', '.claim-req li .actions button'); }];
       },
+      spots: function (c) {   // (step C3)
+        var n = c.spots ? c.spots.n : 0, who = n === 1 ? '1 family' : n + ' families';
+        return c.space ? [who + (n === 1 ? ' is' : ' are') + ' waiting to hear about a spot.', 'When one opens, say “Spots open” and they’re told, once. You never see who asked.', 'Say if a spot opened',
+          function (item) { goPart(item, c, 'space', '.claim-space button'); }]
+          : [who + (n === 1 ? ' wants' : ' want') + ' to hear about space.', 'Your listing doesn’t say whether there is any. One tap answers them all, and you never see who asked.', 'Say if there’s space',
+          function (item) { goPart(item, c, 'space', '.claim-space button'); }];
+      },
       event: function (c) {
         var first = !(c.events && c.events.list && c.events.list.length);
         return [first ? 'Post your first event.' : 'Post your next event.', 'An open house, a free trial class, a show: it gets a page of its own and a line on your listing. Posting is free.', 'Post an event',
@@ -3129,8 +3181,9 @@
     };
     // Where each part stands, on its row on a phone ("Your events: none yet").
     var lpNum = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    var lpAsking = function (c) { var n = c.spots ? c.spots.n : 0; (c.requests || []).forEach(function (r) { n += r.n; }); return n; };   // families waiting: about pickup, and about space (step C3)
     var LP_SAY = {
-      asking: function (c) { var n = 0; (c.requests || []).forEach(function (r) { n += r.n; }); return n ? (n === 1 ? '1 family waiting' : n + ' families waiting') : 'Answered'; },
+      asking: function (c) { var n = lpAsking(c); return n ? (n === 1 ? '1 family waiting' : n + ' families waiting') : 'Answered'; },
       events: function (c) {
         var E = c.events; if (!E) return '';
         var up = E.list.filter(function (x) { return x.look !== 'past' && x.on && x.entry.status === 'live'; }).length, way = Math.max(0, E.used - up);
@@ -3354,7 +3407,7 @@
     // rows: the phone's list, which has the words as well as the count.
     var lfItem = function (c, id, rows) {
       var a = lfDoor(el('a'), c, id), say = LP_SAY[id] ? LP_SAY[id](c) : '', n = 0;
-      if (id === 'asking') (c.requests || []).forEach(function (r) { n += r.n; });
+      if (id === 'asking') n = lpAsking(c);
       a.appendChild(el('span', 'adm-name', lfName(c, id)));
       if (n) { var b = el('span', 'adm-n adm-wait', lpNum(n)); b.setAttribute('aria-hidden', 'true'); a.appendChild(b); }
       if (say) {
