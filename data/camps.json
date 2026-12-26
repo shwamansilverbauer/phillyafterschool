@@ -760,7 +760,7 @@
           "url": "https://pafa-museum.coursestorm.com/category/summer-camp-2027"
         }
       ],
-      "checked": "2026-12-16",
+      "checked": "2026-12-26",
       "check": {
         "url": "https://www.pafa.org/education/center-for-art-education/youth-and-family/summer-art-camps",
         "how": "fetch",
@@ -1926,7 +1926,7 @@
           "url": "https://www.yesandcamp.org/summer-camps"
         }
       ],
-      "checked": "2026-12-21",
+      "checked": "2026-12-26",
       "check": {
         "url": "https://www.yesandcamp.org/summer-camps",
         "how": "browser",
@@ -2041,7 +2041,7 @@
           "url": "https://zoomdance.com/camps/"
         }
       ],
-      "checked": "2026-12-21",
+      "checked": "2026-12-26",
       "check": {
         "url": "https://zoomdance.com/camps/",
         "how": "browser",
@@ -2542,7 +2542,7 @@
           "url": "https://www.futurestars.com/"
         }
       ],
-      "checked": "2026-12-09",
+      "checked": "2026-12-26",
       "check": {
         "url": "https://www.hawkhilldaycamp.com/locations/hawk-hill-day-camp/",
         "how": "browser",
@@ -2900,7 +2900,7 @@
           "url": "https://phillywaldorf.com/info-registration"
         }
       ],
-      "checked": "2026-12-08",
+      "checked": "2026-12-26",
       "check": {
         "url": "https://phillywaldorf.com/info-registration",
         "how": "fetch",
@@ -3042,7 +3042,7 @@
           "url": "https://www.ensembleartsphilly.org/plan-your-visit/getting-here"
         }
       ],
-      "checked": "2026-12-21",
+      "checked": "2026-12-26",
       "check": {
         "url": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
         "how": "fetch",
@@ -3344,7 +3344,7 @@
           "url": "https://abingtonartcenter.org/studio-school/camps/"
         }
       ],
-      "checked": "2026-12-21",
+      "checked": "2026-12-26",
       "check": {
         "url": "https://abingtonartcenter.org/studio-school/camps/",
         "how": "browser",
@@ -3387,7 +3387,7 @@
           "url": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps/discount"
         }
       ],
-      "checked": "2026-12-15",
+      "checked": "2026-12-26",
       "check": {
         "url": "https://www.abington.psu.edu/continuing-education/youth-teen-programs/summer-camps",
         "how": "browser",
@@ -3480,7 +3480,7 @@
           "url": "https://www.germantownfriends.org/community/summer-camps"
         }
       ],
-      "checked": "2026-12-21",
+      "checked": "2026-12-26",
       "check": {
         "url": "https://www.germantownfriends.org/community/summer-camps",
         "how": "browser",
@@ -3630,7 +3630,7 @@
           "url": "https://www.baldwinschool.org/about/summer-at-baldwin"
         }
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-26",
       "check": {
         "url": "https://www.baldwinschool.org/about/summer-at-baldwin/summer-at-baldwin-information",
         "how": "browser",
@@ -4284,6 +4284,53 @@
         "look": "The register page gives the hours, the eight weeks and, in a “Table Master” frame under “RATES AND FEES (2027)”, the weekly price by unit. Care fees are on /faqs, the aid deadline on /financialaid and the bus plan on /explore.",
         "notes": "Read in a browser on 2026-12-24. The price table is a frame that loads only once scrolled to, so the page’s own text leaves it out. phillyjcc.com answers HTTP 403."
       }
+    },
+    {
+      "id": "rock-school-junior-intensive",
+      "name": "The Rock School Junior Intensive",
+      "what": "Four-day ballet weeks for children who want intensive training: ballet, yoga and another dance form such as jazz or character dance, in two groups by age and level.",
+      "types": [
+        "movement"
+      ],
+      "ages": "Ages 7–12: one group for ages 7–10, one for ages 9–12 with previous training",
+      "ageMin": 7,
+      "ageMax": 12,
+      "season": 2027,
+      "weeks": "June 14 to June 17 and August 2 to August 5, 2027, at the Philadelphia school",
+      "runs": [
+        [
+          "2027-06-14",
+          "2027-06-17"
+        ],
+        [
+          "2027-08-02",
+          "2027-08-05"
+        ]
+      ],
+      "hours": "Ages 7–10, 9 am to 12 pm; ages 9–12, 9 am to 2 pm",
+      "cost": "$225 a week for ages 7–10 and $350 a week for ages 9–12; two weeks are $400 and $550. $25 registration fee.",
+      "price": "paid",
+      "address": "1101 S Broad St",
+      "neighborhoods": [
+        "South Philadelphia"
+      ],
+      "phone": "267-554-3888",
+      "website": "https://www.therockschool.org/junior-intensive",
+      "signup": "The page says registration for the ages 7–10 group is coming soon, first come, first served, with no audition.",
+      "note": "Students must have reached their group’s age by June 15, 2027. The ages 9–12 group should be taking at least 3 to 4 hours of dance classes a week. The page also lists weeks in West Chester, which are left out.",
+      "sources": [
+        {
+          "label": "The Rock School: 2027 Junior Intensive",
+          "url": "https://www.therockschool.org/junior-intensive"
+        }
+      ],
+      "checked": "2026-12-26",
+      "check": {
+        "url": "https://www.therockschool.org/junior-intensive",
+        "how": "fetch",
+        "look": "Each age group has its own sessions, tuition and sample schedule. The session list says which weeks are in Philadelphia and which in West Chester.",
+        "notes": "Read with a plain fetch and a headless browser on 2026-12-26. The school’s summer Pre-Ballet for ages 3–6 is one class a week, not a camp."
+      }
     }
   ],
   "todo": [
@@ -4434,6 +4481,26 @@
       "name": "Roxy Summer Camp at Roxborough Church",
       "url": "https://www.roxboroughchurch.org/roxysummercamp",
       "why": "Nothing outside it stands behind it yet. Read on 2026-12-25: ages 2 to 12 at 8230 Ridge Avenue, June 15 to August 7, 2026, 8:30 am to 3:30 pm, $250 a week."
+    },
+    {
+      "name": "Super Star Summer Camp at The GC Academy (Cherry Hill)",
+      "url": "https://www.thegcacademy.com/summer-camp/",
+      "why": "Read on 2026-12-26: summer 2027 is posted (ten weeks from June 21 to August 27, 2027, ages 3–13, half and full days at 5 Larwin Road, Cherry Hill, NJ), but nothing outside it stands behind it yet, and New Jersey’s list of licensed youth camps answered HTTP 403 to a browser that day."
+    },
+    {
+      "name": "Mount Laurel YMCA summer camp",
+      "url": "https://www.philaymca.org/camps/summer-day-camp/mount-laurel-ymca-summer-camp/",
+      "why": "Read on 2026-12-26: summer 2027 is posted (weeks from June 21 to September 3, 2027 at the Y and five other sites, among them Maple Shade and Audubon; from $290 a week for members), but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser that day."
+    },
+    {
+      "name": "Moorestown Friends School Summer Camps",
+      "url": "https://www.mfriends.org/summer-camp-programs/",
+      "why": "Read on 2026-12-26: day, sports, arts and specialty camps for preschool to grade 10, with registration opening in January 2027, but no weeks, hours or prices yet. As a New Jersey camp it must also be found on the state’s list of licensed youth camps."
+    },
+    {
+      "name": "Westfield Friends School Summer Camp (Cinnaminson)",
+      "url": "https://www.westfieldfriends.org/apps/pages/summer-camp",
+      "why": "Read on 2026-12-26: an eight-week day camp for ages 2 to rising 4th grade, but its page says to check back in the spring for 2027 dates and rates. As a New Jersey camp it must also be found on the state’s list of licensed youth camps."
     }
   ],
   "dropped": [
@@ -5000,8 +5067,8 @@
       "website": "https://www.philaymca.org/",
       "town": "Philadelphia",
       "camp": "ymca-day-camps",
-      "checked": "2026-12-25",
-      "note": "Runs day camps at many branches. The Haverford branch’s camp waits for Josh, Rocky Run in Media is 15.6 miles from City Hall and stays out. The Willow Grove and Northeast Family branches are listed, and West Philadelphia and Columbia North were proposed on 2026-12-25; Christian Street and Ambler have 2027 planners not read yet."
+      "checked": "2026-12-26",
+      "note": "Runs day camps at many branches. Rocky Run in Media is 15.6 miles from City Hall and stays out. The Christian Street branch’s camp was proposed on 2026-12-26 in a separate pull request for Josh, and Mount Laurel is in todo until it is found on New Jersey’s list. Ambler’s distance from City Hall is not settled yet: the map service does not know its address."
     },
     {
       "name": "Haverford Township Parks and Recreation",
@@ -5063,8 +5130,8 @@
       "website": "https://www.darlingtonarts.org/",
       "town": "Garnet Valley, PA",
       "camp": null,
-      "checked": null,
-      "note": "Its home page links a Summer Arts Camp, still headed 2026 on 2026-12-23; how far it is from City Hall is not checked yet."
+      "checked": "2026-12-26",
+      "note": "Runs a Summer Arts Camp, but its address, 977 Shavertown Road, is 20.4 miles from City Hall, so it stays out (seen 2026-12-26)."
     },
     {
       "name": "JCC Camps at Medford",
@@ -5180,8 +5247,8 @@
       "website": "https://yous.life/",
       "town": "Philadelphia",
       "camp": null,
-      "checked": null,
-      "note": "Runs a fitness and mindfulness summer camp ($425 a week, no year on the page on 2026-12-24); not read in full yet."
+      "checked": "2026-12-26",
+      "note": "Runs a four-week fitness and mindfulness camp for ages 5 to 10 at 2212 Spruce St; proposed on 2026-12-26 in a separate pull request for Josh."
     },
     {
       "name": "Fitness Alive",
@@ -5207,8 +5274,8 @@
       "website": "https://www.phillykidzinitiative.com/",
       "town": "Philadelphia",
       "camp": null,
-      "checked": null,
-      "note": "Runs a six-week summer camp; its page still showed summer 2026 on 2026-12-24."
+      "checked": "2026-12-26",
+      "note": "Runs the free Summer Achievers camp at Anne Frank and Greenberg schools (June 22 to July 31, 2026), which the City’s Summer Achievers listing already covers."
     },
     {
       "name": "The Gymnastics and Cheerleading Academy",
@@ -5216,8 +5283,8 @@
       "website": "https://www.thegcacademy.com/",
       "town": "Cherry Hill, NJ",
       "camp": null,
-      "checked": null,
-      "note": "Runs Super Star Summer Camp, a day camp with gymnastics and swimming, according to a search; not read yet."
+      "checked": "2026-12-26",
+      "note": "Runs Super Star Summer Camp for ages 3 to 13, with summer 2027 posted; in todo, as nothing outside it stands behind it yet and New Jersey’s list could not be read on 2026-12-26."
     },
     {
       "name": "Moorestown Friends School",
@@ -5225,8 +5292,8 @@
       "website": "https://www.mfriends.org/",
       "town": "Moorestown, NJ",
       "camp": null,
-      "checked": null,
-      "note": "A Quaker school whose summer page names day, sports and arts camps for preschool to 10th grade and says 2027 registration opens in January 2027."
+      "checked": "2026-12-26",
+      "note": "A Quaker school whose summer camps for preschool to 10th grade open registration in January 2027; in todo until weeks and prices are posted."
     },
     {
       "name": "Westfield Friends School",
@@ -5234,8 +5301,8 @@
       "website": "https://www.westfieldfriends.org/",
       "town": "Cinnaminson, NJ",
       "camp": null,
-      "checked": null,
-      "note": "A Quaker school that runs a summer camp for ages 2 to rising 4th grade; its page says 2027 dates come in the spring."
+      "checked": "2026-12-26",
+      "note": "A Quaker school that runs an eight-week summer camp for ages 2 to rising 4th grade; in todo until its 2027 dates and rates are posted in the spring."
     },
     {
       "name": "Friends School Haverford",
@@ -5245,6 +5312,42 @@
       "camp": null,
       "checked": null,
       "note": "A Quaker school that runs a summer day camp at 851 Buck Lane; its page says registration opens in February and gave no weeks, ages or price on 2026-12-25."
+    },
+    {
+      "name": "Palmyra Cove Nature Park",
+      "kind": "nature",
+      "website": "https://www.palmyracove.org/",
+      "town": "Palmyra, NJ",
+      "camp": null,
+      "checked": null,
+      "note": "Its summer day camp page describes Cove Campers, a nature camp by the week, with no dates, ages or price on 2026-12-26."
+    },
+    {
+      "name": "Moorestown Township Parks and Recreation",
+      "kind": "community",
+      "website": "https://www.moorestown.nj.us/",
+      "town": "Moorestown, NJ",
+      "camp": null,
+      "checked": null,
+      "note": "A township department whose summer page lists camps at two schools, a camp for ages 4 and 5, and theater, art, robotics and sports camps; who may sign up is not checked yet."
+    },
+    {
+      "name": "Delran Township",
+      "kind": "community",
+      "website": "https://delrantownship.org/",
+      "town": "Delran, NJ",
+      "camp": null,
+      "checked": null,
+      "note": "Ran a summer camp from 10 am to 1 pm for two weeks in 2026, at Delran Community Park; who may sign up is not checked yet."
+    },
+    {
+      "name": "Evesham Township Recreation",
+      "kind": "community",
+      "website": "https://evesham-nj.org/",
+      "town": "Evesham, NJ",
+      "camp": null,
+      "checked": null,
+      "note": "Runs the Triple A Summer Camp, according to a search; its page came back empty to a browser on 2026-12-26."
     }
   ],
   "sweeps": [
@@ -5381,12 +5484,12 @@
     {
       "kind": "nature",
       "area": "Burlington County, NJ",
-      "done": null
+      "done": "2026-12-26"
     },
     {
       "kind": "community",
       "area": "Burlington County, NJ",
-      "done": null
+      "done": "2026-12-26"
     },
     {
       "kind": "arts",
