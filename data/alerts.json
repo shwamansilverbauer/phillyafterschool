@@ -3012,6 +3012,14 @@
       "name": "MoveMakers Philly"
     },
     {
+      "id": "christian-street-ymca-day-camp",
+      "name": "Christian Street YMCA summer camp"
+    },
+    {
+      "id": "yous-fitfulness-summer-camp",
+      "name": "Yous Fitfulness & Mindfulness Summer Camp"
+    },
+    {
       "id": "queen-and-rook-camp",
       "name": "Queen & Rook Game Cafe"
     },
@@ -9749,6 +9757,79 @@
       ]
     },
     {
+      "id": "campreg-christian-street-ymca-day-camp-2027-01-06",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Christian Street YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-03",
+      "when": "Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-christian-street-ymca-day-camp-2027-01-06-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Christian Street YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-06",
+      "when": "Today, Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-christian-street-ymca-day-camp-2027-01-06-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Christian Street YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-06",
+      "sendOn": "2027-01-05",
+      "expires": "2027-01-05",
+      "when": "Tomorrow, Wednesday, January 6 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for family memberships.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
+        ]
+      ]
+    },
+    {
       "id": "campreg-columbia-north-ymca-day-camp-2027-01-06",
       "schools": [],
       "programs": [],
@@ -10812,6 +10893,79 @@
         [
           "c:tyler-arboretum-summer-camp",
           "Tyler Arboretum summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-christian-street-ymca-day-camp-2027-01-13",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Christian Street YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-10",
+      "when": "Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-christian-street-ymca-day-camp-2027-01-13-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Christian Street YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-13",
+      "when": "Today, Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-christian-street-ymca-day-camp-2027-01-13-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Christian Street YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-12",
+      "expires": "2027-01-12",
+      "when": "Tomorrow, Wednesday, January 13 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for members.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
         ]
       ]
     },
@@ -15590,6 +15744,79 @@
         [
           "p:schuylkill-center",
           "The Schuylkill Center for Environmental Education"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-christian-street-ymca-day-camp-2027-01-20",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Christian Street YMCA summer camp",
+      "kind": "register",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-17",
+      "when": "Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-christian-street-ymca-day-camp-2027-01-20-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Christian Street YMCA summer camp",
+      "kind": "today",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-20",
+      "when": "Today, Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-christian-street-ymca-day-camp-2027-01-20-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Christian Street YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-01-20",
+      "sendOn": "2027-01-19",
+      "expires": "2027-01-19",
+      "when": "Tomorrow, Wednesday, January 20 · Opens",
+      "text": "Summer 2027 day camp sign-ups open for non-members.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
         ]
       ]
     },
@@ -24275,6 +24502,79 @@
         [
           "p:made-institute-after-school",
           "MADE Institute: After School Fashion Club"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-christian-street-ymca-day-camp-2027-03-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Christian Street YMCA summer camp",
+      "kind": "register",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-28",
+      "when": "Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-christian-street-ymca-day-camp-2027-03-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Christian Street YMCA summer camp",
+      "kind": "today",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-31",
+      "when": "Today, Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-christian-street-ymca-day-camp-2027-03-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "christian-street-ymca-day-camp"
+      ],
+      "title": "Christian Street YMCA summer camp",
+      "url": "https://staging.phillyafterschool.org/summer-camps/christian-street-ymca-day-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Christian Street YMCA summer camp",
+      "kind": "soon",
+      "date": "2027-03-31",
+      "sendOn": "2027-03-30",
+      "expires": "2027-03-30",
+      "when": "Tomorrow, Wednesday, March 31 · Price goes up",
+      "text": "Last day for $10 off each week of camp.",
+      "space": [
+        [
+          "c:christian-street-ymca-day-camp",
+          "Christian Street YMCA summer camp"
         ]
       ]
     },

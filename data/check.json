@@ -9335,9 +9335,9 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 89,
-      "showingNextSummer": 50,
-      "needingABrowser": 50,
+      "camps": 91,
+      "showingNextSummer": 51,
+      "needingABrowser": 51,
       "needingAPerson": 2,
       "notReadYet": 34
     },
@@ -9741,6 +9741,17 @@
         "look": "The summer camps page links to a page per camp (Imagination Camp, Theater Camp). Each has a “Dates” block and a “Tuition and Fees” section.",
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work.",
         "signup": "For 2026, dates came out January 15 and sign-ups opened January 27 for returning families and February 1 for new ones."
+      },
+      {
+        "camp": "yous-fitfulness-summer-camp",
+        "name": "Yous Fitfulness & Mindfulness Summer Camp",
+        "season": 2026,
+        "checked": "2026-12-26",
+        "url": "https://yous.life/summer-camp-program-philadelphia/",
+        "how": "fetch",
+        "look": "Weeks, ages, hours, care fees and price are in the block at the top; the FAQ further down repeats them.",
+        "notes": "Read with a plain fetch and a headless browser on 2026-12-26. The home page did not finish loading that day, but this page did.",
+        "signup": "Enrollment is by the week, with a waitlist once a week fills."
       },
       {
         "camp": "zoomdance-camp",
@@ -10223,6 +10234,17 @@
         "how": "browser",
         "look": "Weeks and themes are listed by age group, with a “Rates” block and an “Extended care” block between them.",
         "notes": "Read in a browser on 2026-12-10. The page gives the weeks with no year; the REGISTER links (Mindbody) carry the dates, such as date=2027-06-14."
+      },
+      {
+        "camp": "christian-street-ymca-day-camp",
+        "name": "Christian Street YMCA summer camp",
+        "season": 2027,
+        "checked": "2026-12-26",
+        "url": "https://www.philaymca.org/camps/summer-day-camp/christian-street-ymca-summer-camp/",
+        "how": "browser",
+        "look": "Registration dates, address, ages and hours are on the branch page. Weeks and prices are in the planner PDF behind “Download Camp Planner”.",
+        "notes": "In the planner, dots mark the weeks each camp runs, so look at the page as a picture as well as its text.",
+        "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members."
       },
       {
         "camp": "hawk-hill-day-camp",
