@@ -143,6 +143,19 @@ test('staging: a manager’s own edit from a claim at the program’s website go
   ok(st.outbox("SELECT who FROM outbox WHERE kind = 'email'").some(e => e.who === 'contact@phillyafterschool.org'), 'the owner’s note in the outbox too');
 });
 
+test('staging: asks about space (step C3): the outbox starts with “Is there still space?”, whose links work; an answer is told to the parent at once, in the outbox and nowhere else', async () => {
+  const { st, standin } = await staging();
+  const keys = st.sql("SELECT c.listing FROM claims c JOIN users u ON u.id = c.user_id WHERE u.email = 'manager@example.com' ORDER BY c.id").map(r => r.listing), to = who => st.outbox(`SELECT title, text FROM outbox WHERE kind = 'email' AND who = '${who}' ORDER BY id DESC`);
+  eq(st.sql('SELECT listing, state FROM space ORDER BY updated DESC').map(x => x.listing + ' ' + x.state).join(), `${keys[0]} open,${keys[1]} waitlist`, 'the camp hasn’t said');
+  eq(st.sql("SELECT listing, kind FROM requests WHERE state = 'open' ORDER BY id").map(x => x.listing + ' ' + x.kind).join(), `${keys[1]} spot,${keys[2]} space`, 'the parent waits for both');
+  const mail = to('manager@example.com').find(m => /still right/.test(m.title)); ok(mail, 'the email about the answer that is running out');
+  const link = new URL(mail.text.match(/https?:\/\/\S+\/managers\/space\/\?\S+/)[0]), t = link.searchParams.get('t'); eq(link.searchParams.get('l'), keys[1]);
+  const b = browser(st.base), was = to('parent@example.com').length, r = await b.call('POST', 'space_answer', { t, listing: keys[1], answer: 'open' }); eq(r.body && r.body.ok, true, r.text);
+  eq(to('parent@example.com').length, was + 1, 'told at once'); includes(to('parent@example.com')[0].title, 'says it has spots');
+  const m = browser(st.base); m.cookie = st.session('manager@example.com'); eq((await m.call('POST', 'space_set', { listing: keys[2], state: 'waitlist' })).body.ok, true); includes(to('parent@example.com')[0].title, 'has a waitlist right now');
+  eq(standin.mail.messages.length + standin.push.posts.length, 0, 'and nothing left the copy');
+});
+
 test('staging: a request for another host name is turned away, the API, the outbox and the admin pages alike', async () => {
   const { st } = await staging();
   const ask = (p, host) => new Promise((res, rej) => { const q = http.request({ host: '127.0.0.1', port: st.port, path: p, headers: { Host: host } }, x => { let b = ''; x.on('data', d => { b += d; }); x.on('end', () => res({ status: x.statusCode, body: b })); }); q.on('error', rej); q.end(); });

@@ -85,6 +85,32 @@ export function withChanges(feed, changed) {
   }
   return { ...feed, alerts };
 }
+// The feed with the program's own word on space (step C3; docs/requests.md, "What a program says about space"). An entry
+// names the listings whose answer its text can end with ("space"); space is the site's public answer: each listing's
+// last word ("s") and when it was said ("t"). An answer "days" old or less goes at the end with its day ("Spots open,
+// said Dec 3."), by the listing's name where the entry is about more than one, and in the Sunday email's lines the
+// same. A listing that hasn't said, or said it too long ago, adds nothing: the site never guesses. The same rule as
+// push_space() in src/server/groups-api.php.
+export function withSpace(feed, space, today) {
+  const say = feed.space;
+  if (!say || !say.words) return feed;
+  const oldest = isoAdd(today, -(say.days || 14));
+  const words = (list, named) => list.map(([key, name]) => {
+    const s = (space || {})[key];
+    if (!s || !say.words[s.s] || localDay(new Date(s.t * 1000)) < oldest) return '';
+    const day = new Date(s.t * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: ZONE });
+    return String(named || list.length > 1 ? say.words.named : say.words.one).replace(/\{(\w+)\}/g, (m, k) => ({ answer: say.words[s.s], day, listing: name })[k] ?? m).trim();
+  }).filter(Boolean).join(' ');
+  return { ...feed, alerts: feed.alerts.map(a => {
+    if (a.kind === 'week' && (a.lines || []).some(l => l.space)) {
+      let did = false;
+      const lines = a.lines.map(({ space: list, named, ...l }) => { const w = list ? words(list, named) : ''; if (!w) return l; did = true; return { ...l, what: `${l.what.replace(/\.$/, '')}. ${w.replace(/\.$/, '')}` }; });
+      return did ? { ...a, lines, text: lines.map(l => `${l.when}: ${l.what}.`).join(' ') } : { ...a, lines };
+    }
+    const w = a.space ? words(a.space) : '';
+    return w ? { ...a, text: `${a.text} ${w}`.trim() } : a;
+  }) };
+}
 // The words for one event follow, for "you're getting this because" and for its "Stop emails about ..." link.
 function eventWords(key, feed, a, use) {
   const m = feed.events || {}, w = m.words || {}, [type, hood] = key.split('@');
@@ -296,18 +322,20 @@ async function stoppedList(site) {
   }
 }
 
-// What programs have changed about their events since the site was built, from the site's own public answer (step B3).
-// Only asked for when the feed has events in it. If the site can't say, the emails go with what the build knew.
-async function changedEvents(feed) {
-  if (!feed.events) return {};
+// What programs have changed about their events since the site was built (step B3), and what each last said about space
+// (step C3), from the site's own public answer. Only asked for when the feed has a use for either. If the site can't
+// say, the emails go with what the build knew, and with nothing about space.
+async function siteSays(feed) {
+  if (!feed.events && !feed.space) return { events: {}, space: {} };
+  const part = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
   try {
     const r = await fetch((process.env.PAS_SITE_API || feed.site + '/groups/api.php') + '?action=claimed', { headers: { 'X-PAS': '1', accept: 'application/json' } });
     const d = await r.json();
     if (!r.ok || !d || d.ok !== true) throw new Error('the site answered ' + r.status);
-    return d.events && typeof d.events === 'object' ? d.events : {};
+    return { events: feed.events ? part(d.events) : {}, space: part(d.space) };
   } catch (err) {
-    console.log(`Events: couldn’t ask the site what changed since it was built (${String(err.message || err).slice(0, 120)}). The emails say what the last build knew.`);
-    return {};
+    console.log(`Events and space: couldn’t ask the site what changed since it was built (${String(err.message || err).slice(0, 120)}). The emails say what the last build knew.`);
+    return { events: {}, space: {} };
   }
 }
 
@@ -369,9 +397,9 @@ async function main() {
   // The emails first, then the site is asked to send the morning's notifications, with the day's totals for Emails out
   // (step A2). It is asked whatever happened with Klaviyo, so the notifications never wait on it.
   let totals = null, failed = null;
-  const changed = cfg.groups ? await changedEvents(feed) : {};
+  const { events: changed, space } = cfg.groups ? await siteSays(feed) : { events: {}, space: {} };
   if (Object.keys(changed).length) console.log(`${Object.keys(changed).length} event(s) changed since the site was built.`);
-  feed = withChanges(feed, changed);
+  feed = withSpace(withChanges(feed, changed), space, today);
   try { totals = await recordEmails(feed, today); } catch (err) { failed = err; }
   if (cfg.groups) await pushRun(feed.site, DRY, today, totals);
   if (failed) throw failed;

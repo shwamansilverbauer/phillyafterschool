@@ -88,7 +88,10 @@ callout. While asks are on (Phase 14), a band across the bottom of the card (`.s
 argument) holds "Ask for pickup from {School}" for the school saved on the device, one tap with nothing to choose,
 under the school labels and hidden when the program already serves that school (`askSlot()`, `#ask-pickup`); a school
 page's card for a program listed as nearby carries the same button for that school, and so does the All programs page,
-under each program listed as near the saved school. See `docs/requests.md`. A camp of its own (`campPage()`) has the same shape: a bare hero, a "Camp spotlight" (type, where,
+under each program listed as near the saved school. With asks about space on (step C3), the band also holds "Tell me when
+a spot opens" or "Ask about space" (`spotSlot()`, `#ask-spot`), whichever fits what the listing says, on a camp's own page
+too; a school page's cards have the first of them, and its filters a "Has space" row once a program there has said so. See
+`docs/requests.md`. A camp of its own (`campPage()`) has the same shape: a bare hero, a "Camp spotlight" (type, where,
 ages, price, dates, checked), then its Follow box. The sticky strip under the menu bar (`jumpNav()`) jumps
 between the spotlight, the sections, Schools and Reviews. The sections are `kindSection()` in
 `programPage()`; the follow box ("Follow it, or save it for later", `#follow`, `.follow-first`) sits under the

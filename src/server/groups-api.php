@@ -60,6 +60,8 @@ const MAX_CLAIMS = 12;      // listings one account can claim
 const MAX_CLAIMANTS = 5;    // accounts that can hold a claim on one listing
 const CLAIM_CODE_HOURS = 2;   // how long a code sent to a listing's own address works
 const SPACE_DAYS = 30;      // how long "spots open", "waitlist" or "full" stays up before the manager has to say it again
+const SPACE_AGAIN = 5;      // how many days before it runs out its managers are asked to say it again (step C3), with links that last SPACE_LINK_DAYS
+const SPACE_LINK_DAYS = 7;
 const HIT_KINDS = array('view', 'site', 'signup', 'email', 'plan', 'ask', 'request');   // what is counted for a listing, a number a day ("ask" and "request" only by the server, when a question is sent or a family asks for pickup)
 const EVENT_HIT_KINDS = array('view', 'file', 'signup');   // what is counted for an event (step B1): its page opened, saved to a phone, its sign-up link followed. Step B3 counts two more itself, never by a request: 'add' and 'auto', a family's calendar it went on
 const PUSH_SUBS = 8;         // devices one account can get notifications on
@@ -185,6 +187,9 @@ function db(): PDO {
     $db->exec('CREATE INDEX IF NOT EXISTS coparent_email ON coparent (email)');
     // "Is there space?": what a listing's own manager last said. One row per listing; it stops showing after SPACE_DAYS.
     $db->exec("CREATE TABLE IF NOT EXISTS space (listing TEXT PRIMARY KEY, state TEXT NOT NULL, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, updated INTEGER NOT NULL)");
+    // (step C3: "asked" is when its managers were last asked to say it again, before it runs out)
+    $scols = array(); foreach ($db->query('PRAGMA table_info(space)') as $c) $scols[] = $c['name'];
+    if (!in_array('asked', $scols, true)) $db->exec('ALTER TABLE space ADD COLUMN asked INTEGER NOT NULL DEFAULT 0');
     // A summer schedule kept in a profile: one per account. Each child's first name and their camps by week, nothing else.
     $db->exec('CREATE TABLE IF NOT EXISTS summers (user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, year INTEGER NOT NULL, json TEXT NOT NULL, updated INTEGER NOT NULL)');
     // "Your listing this month": a number for each listing, kind and day. Nothing about who.
@@ -1978,6 +1983,7 @@ function alerts_tally(array $e, string $day): void {
 function push_run(string $today, bool $dry): array {
   $feed = events_feed();
   if (!$feed) return array('people' => 0, 'sent' => 0, 'note' => 'no feed');
+  $feed = push_space($feed, $today);   // what programs say about space, as the emails say it (step C3)
   $stops = array(); foreach (q('SELECT h FROM stops') as $r) $stops[$r['h']] = true;
   $keys = array(); foreach (listings() as $k => $l) { $keys[] = $k; if (events_follow_on()) $keys[] = 'e:' . $k; }
   $people = 0; $sent = 0;
@@ -2179,8 +2185,10 @@ function claim_out(array $c): array {
     // its standing answers about school closings (step P8), for a program, while families' side is on
     'closure' => $c['status'] === 'ok' && $c['listing'][0] === 'p' && closures_families_on() ? (closures_policy_of($c['listing']) ?: array('c' => '', 'e' => '', 't' => 0)) : null,
     'stats' => $c['status'] === 'ok' && isset($l[$c['listing']]) ? stats_of($c['listing']) : null,
-    // "Families asking" (Phase 14): the open asks by school, and the answer given; null while asks are off
-    'requests' => $c['status'] === 'ok' && isset($l[$c['listing']]) && request_on() && $c['listing'][0] === 'p' ? requests_for_listing($c['listing']) : null,
+    // "Families asking" (Phase 14): the open asks for pickup by school, and the answer given; null while those are off
+    'requests' => $c['status'] === 'ok' && isset($l[$c['listing']]) && request_on('pickup') && $c['listing'][0] === 'p' ? requests_for_listing($c['listing']) : null,
+    // families waiting to hear about space (step C3), at a program or a camp; null while those asks are off
+    'spots' => $c['status'] === 'ok' && isset($l[$c['listing']]) && spots_on() ? spots_waiting($c['listing']) : null,
     'premium' => $c['status'] === 'ok' && isset($l[$c['listing']]) && is_premium($c['listing']) ? premium_out($c['listing']) : null,
     // a program free for families can turn premium on at no charge (step P7)
     'free' => !empty($l[$c['listing']]['fr']),
@@ -2854,20 +2862,26 @@ function tell_owner(string $subject, string $text, string $where = 'claims', str
 // The listing's managers see how many households asked, by school, and never who (claim_out). They answer with one of
 // two fixed words (request_answers: "looking", "no") or by adding the school to the listing; the morning job tells the
 // household (requests_run). Asks at a listing nobody has claimed wait for the owner on /edit/requests/, and nothing is
-// emailed about them. Nothing here goes to Klaviyo or to analytics. "requests" under "groups" in site.config.json lists
-// the kinds that are on; with none, every route below answers "off" and nothing about asks shows anywhere.
-const REQUEST_KINDS = array('pickup');   // what can be asked for; spots and space (Part 3) and a tax ID (Part 5) join later
+// emailed about them. Nothing here goes to Klaviyo or to analytics. "requests" (a switch on /edit/switches/) lists the
+// kinds that are on; with none, every route below answers "off" and nothing about asks shows anywhere.
+// Two more kinds are about space (step C3; "spots and space", below): "spot", to be told when a listing that says
+// Waitlist or Full has a spot, and "space", whether one that hasn't said has any. Both are for a program or a camp, with
+// no school, and are answered by the listing's own answer to "Is there space?", never by request_answers.
+const REQUEST_KINDS = array('pickup', 'spot', 'space');   // what can be asked for; a tax ID (Part 5) joins later
+const SPOT_KINDS = array('spot', 'space');
 const REQUEST_ANSWERS = array('looking', 'no');
 const REQUEST_DAYS = array('mon', 'tue', 'wed', 'thu', 'fri');
 const REQUEST_TELL_A_RUN = 300;   // households told in one morning run before the rest wait for the next
 function request_on(string $kind = ''): bool {
   global $CFG;
-  $on = isset($CFG['requests']) && is_array($CFG['requests']) ? array_values(array_intersect(REQUEST_KINDS, $CFG['requests'])) : array();
+  $want = isset($GLOBALS['PAS_ASKS']) && is_array($GLOBALS['PAS_ASKS']) ? $GLOBALS['PAS_ASKS'] : (isset($CFG['requests']) && is_array($CFG['requests']) ? $CFG['requests'] : array());   // the tests can choose the kinds for one request
+  $on = array_values(array_intersect(REQUEST_KINDS, $want));
   return $kind === '' ? count($on) > 0 : in_array($kind, $on, true);
 }
 // The numbers that shape asks ("requestRules" under "groups"): open, the most open asks a household can have; tell, the
 // count at one school that sends a listing's managers one email; others, how many other households must have asked
-// before an asker is told "you and 3 other families"; spaceDays, for Part 3.
+// before an asker is told "you and 3 other families"; spaceDays, how old a program's answer about space can be and still
+// be said in the date emails (push_space()).
 function request_rule(string $k): int {
   global $CFG;
   $d = array('open' => 12, 'tell' => 3, 'others' => 3, 'spaceDays' => 14);
@@ -2905,6 +2919,8 @@ function request_view(array $r): array {
     $n = (int) val("SELECT COUNT(*) FROM requests WHERE listing = ? AND kind = ? AND school = ? AND state = 'open' AND home != ?", array($key, $kind, $school, (int) $r['home']));
     if ($n >= request_rule('others')) $others = $n;
   }
+  // about space: when the household was told, and what the listing says now
+  if (in_array($kind, SPOT_KINDS, true)) return array('listing' => $key, 'n' => listing_plain($key), 'kind' => $kind, 'school' => '', 'state' => (string) $r['state'], 'made' => (string) $r['made'], 'told' => (string) $r['told'], 'others' => $others, 'space' => space_of($key));
   $rel = request_serves($key, $school);
   return array('listing' => $key, 'n' => listing_plain($key), 'kind' => $kind, 'school' => $school, 'sn' => isset($names[$school]) ? $names[$school] : $school,
     'days' => (string) $r['days'] === '' ? array() : explode(',', (string) $r['days']), 'state' => (string) $r['state'], 'made' => (string) $r['made'],
@@ -2921,6 +2937,12 @@ function request_make(array $u, string $kind, string $key, string $school, $days
     $rel = request_serves($key, $school);
     if ($rel === 'pickup' || $rel === 'onsite') return array(false, 'served', 'It already picks up from that school, or runs there.');
     $d = request_days($days);
+  } elseif (in_array($kind, SPOT_KINDS, true)) {
+    if (!preg_match('~^[pc]:[a-z0-9-]{1,80}$~', $key) || !isset($l[$key])) return array(false, 'listing', 'That isn’t a listing on the site.');
+    $sp = space_of($key);
+    if ($sp && $sp['s'] === 'open') return array(false, 'said', 'It says it has spots open right now.');
+    if ($sp && $kind === 'space') return array(false, 'said', $sp['s'] === 'full' ? 'It says it’s full right now.' : 'It says it has a waitlist right now.');
+    $school = ''; $d = '';
   } else return array(false, 'off', 'Asking isn’t available right now.');
   $home = request_home($u);
   $had = row('SELECT * FROM requests WHERE home = ? AND listing = ? AND kind = ? AND school = ?', array($home, $key, $kind, $school));
@@ -2929,27 +2951,30 @@ function request_make(array $u, string $kind, string $key, string $school, $days
   if (too_many('req:' . $u['id'], 20, 86400)) return array(false, 'slow', 'That’s a lot of asks for one day. Try again tomorrow.');
   note('req:' . $u['id']);
   $today = today_ny();
-  if ($had) q("UPDATE requests SET user_id = ?, days = ?, state = 'open', made = ?, told = '' WHERE id = ?", array($u['id'], $d, $today, $had['id']));   // stopped, or answered "not this year": asked again
+  $spot = in_array($kind, SPOT_KINDS, true);
+  if ($had) q("UPDATE requests SET user_id = ?, days = ?, state = 'open', made = ?, told = ? WHERE id = ?", array($u['id'], $d, $today, $spot ? (string) $had['told'] : '', $had['id']));   // stopped, or answered: asked again. The day a household was last told about space stays, so it is told once a day at most (spots_run)
   else q("INSERT INTO requests (home, user_id, listing, kind, school, days, state, made, told) VALUES (?, ?, ?, ?, ?, ?, 'open', ?, '')", array($home, $u['id'], $key, $kind, $school, $d, $today));
-  // one more for the listing's numbers ("request"), as a question is counted: not from the people who hold it
-  if (!holds($u, $key)) q('INSERT INTO hits (listing, k, day, n) VALUES (?, ?, ?, 1) ON CONFLICT(listing, k, day) DO UPDATE SET n = n + 1', array($key, 'request', $today));
-  bump('request');
+  // one more for the listing's numbers ("request", asks for pickup), as a question is counted: not from the people who
+  // hold it. Its managers see how many wait to hear about space as a number of its own (spots_waiting).
+  if (!$spot && !holds($u, $key)) q('INSERT INTO hits (listing, k, day, n) VALUES (?, ?, ?, 1) ON CONFLICT(listing, k, day) DO UPDATE SET n = n + 1', array($key, 'request', $today));
+  bump($spot ? $kind . '_ask' : 'request');
   return array(true, request_view(row('SELECT * FROM requests WHERE home = ? AND listing = ? AND kind = ? AND school = ?', array($home, $key, $kind, $school))));
 }
 // The household's own asks, open and answered, newest first: the profile's "What you've asked for" and the buttons.
 function requests_out(array $u): array {
   if (!request_on()) return array();
   $out = array();
-  foreach (q("SELECT * FROM requests WHERE home = ? AND state != 'stopped' ORDER BY made DESC, id DESC LIMIT 40", array(request_home($u))) as $r) if (in_array($r['kind'], REQUEST_KINDS, true)) $out[] = request_view($r);
+  foreach (q("SELECT * FROM requests WHERE home = ? AND state != 'stopped' ORDER BY made DESC, id DESC LIMIT 40", array(request_home($u))) as $r) if (request_on((string) $r['kind'])) $out[] = request_view($r);
   return $out;
 }
-// What a listing's managers see: for each kind and school, how many households have an open ask, and the answer they
-// gave. Counts, never who. (Asks no longer carry weekdays: a program that picks up from a school picks up every day.
-// The column stays, for the few asked with days on December 6, 2026, and the premium months carry the counts.)
+// What a listing's managers see: for each school, how many households have an open ask for pickup, and the answer they
+// gave. Counts, never who. The ones about space have no school: spots_waiting(). (Asks no longer carry weekdays: a
+// program that picks up from a school picks up every day. The column stays, for the few asked with days on December 6,
+// 2026, and the premium months carry the counts.)
 function requests_for_listing(string $key): array {
   $names = school_names(); $rows = array();
   foreach (q("SELECT kind, school, days FROM requests WHERE listing = ? AND state = 'open'", array($key)) as $r) {
-    if (!request_on((string) $r['kind'])) continue;
+    if (!request_on((string) $r['kind']) || in_array($r['kind'], SPOT_KINDS, true)) continue;
     $id = $r['kind'] . '|' . $r['school'];
     if (!isset($rows[$id])) $rows[$id] = array('kind' => (string) $r['kind'], 'school' => (string) $r['school'], 'n' => 0);
     $rows[$id]['n']++;
@@ -3012,7 +3037,7 @@ function requests_run(string $today, array $over = array()): array {
   $told = 0;
   foreach (q("SELECT * FROM requests WHERE state = 'open' ORDER BY id")->fetchAll() as $r) {
     if ($told >= REQUEST_TELL_A_RUN) break;
-    if (!request_on((string) $r['kind'])) continue;
+    if (!request_on((string) $r['kind']) || in_array($r['kind'], SPOT_KINDS, true)) continue;   // about space: spots_run()
     $rel = request_serves((string) $r['listing'], (string) $r['school'], $over);
     if ($r['kind'] === 'pickup' && ($rel === 'pickup' || $rel === 'onsite')) {
       q("UPDATE requests SET state = 'answered', told = ? WHERE id = ? AND state = 'open'", array($today, $r['id']));
@@ -3030,6 +3055,171 @@ function requests_run(string $today, array $over = array()): array {
     }
   }
   return $out;
+}
+// ---------- spots and space (step C3; docs/requests.md, "Asks about space") ----------
+// A listing's manager says "Spots open", "Waitlist" or "Full" (table space). A family asks to be told when a listing that
+// is full or has a waitlist has a spot ("spot"), or whether one that hasn't said has space ("space"). Its managers see how
+// many wait and never who, and the answer is the one they give there anyway. Setting it tells each household that waits
+// once: a "spot" ask on Spots open, a "space" ask on any of the three words. The site never guesses at space.
+const SPACE_WORDS = array('open' => 'Spots open', 'waitlist' => 'Waitlist', 'full' => 'Full');
+const SPOT_TELL_WAIT = 600;          // an answer is told once its manager has left it alone this long, in seconds: a wrong tap is put right first
+const SPOT_TELL_HOURS = array(7, 22);   // and never at night
+const SPOT_TELL_A_RUN = 60;          // households told in one ten-minute run before the rest wait for the next
+function spots_on(): bool { return request_on('spot') || request_on('space'); }
+function day_short(int $t): string { $d = new DateTime('@' . $t); $d->setTimezone(new DateTimeZone('America/New_York')); return $d->format('M j'); }
+// How many households wait to hear about space at a listing: by kind, and together (n: one that asked both ways counts
+// once). A count, never who.
+function spots_waiting(string $key): array {
+  $out = array('spot' => 0, 'space' => 0, 'n' => 0); $homes = array();
+  if (!spots_on()) return $out;
+  foreach (q("SELECT home, kind FROM requests WHERE listing = ? AND state = 'open' AND kind IN ('spot', 'space')", array($key)) as $r) {
+    if (!request_on((string) $r['kind'])) continue;
+    $out[(string) $r['kind']]++; $homes[(int) $r['home']] = true;
+  }
+  $out['n'] = count($homes);
+  return $out;
+}
+// A manager's answer about space, from the listing's tools or from a link in the email that asks for it again.
+function space_put(string $key, string $state, int $uid): void {
+  q('INSERT INTO space (listing, state, user_id, updated, asked) VALUES (?, ?, ?, ?, 0) ON CONFLICT(listing) DO UPDATE SET state = excluded.state, user_id = excluded.user_id, updated = excluded.updated, asked = 0', array($key, $state, $uid, now()));
+  bump('space_set');
+}
+// Every ten minutes, with the queue: each household whose ask the listing's answer settles is told once, ten minutes
+// after the answer was given, between 7 am and 10 pm. A household hears about one listing once a day at most, however
+// often the answer changes: a second message waits for the next morning, if the answer still stands then.
+function spots_run(int $hour, int $wait): array {
+  $res = array('told' => 0);
+  if (!spots_on() || $hour < SPOT_TELL_HOURS[0] || $hour >= SPOT_TELL_HOURS[1]) return $res;
+  $today = today_ny();
+  foreach (q("SELECT DISTINCT listing FROM requests WHERE state = 'open' AND kind IN ('spot', 'space') ORDER BY listing")->fetchAll() as $x) {
+    $key = (string) $x['listing']; $sp = space_of($key);
+    if (!$sp || !isset(listings()[$key]) || $sp['t'] > now() - $wait) continue;
+    $homes = array();
+    foreach (q("SELECT * FROM requests WHERE listing = ? AND state = 'open' AND kind IN ('spot', 'space') ORDER BY id", array($key))->fetchAll() as $r)
+      if (request_on((string) $r['kind']) && ($r['kind'] === 'space' || $sp['s'] === 'open')) $homes[(int) $r['home']][] = $r;
+    foreach ($homes as $home => $asks) {
+      if ($res['told'] >= SPOT_TELL_A_RUN) return $res;
+      if (val("SELECT 1 FROM requests WHERE home = ? AND listing = ? AND kind IN ('spot', 'space') AND told = ?", array($home, $key, $today))) continue;
+      // Marked first, so two runs at once never tell anyone twice; put back if the message couldn't be sent.
+      $mine = array();
+      foreach ($asks as $r) if (q("UPDATE requests SET state = 'answered', told = ? WHERE id = ? AND state = 'open'", array($today, $r['id']))->rowCount()) $mine[] = $r;
+      if (!$mine) continue;
+      if (spot_tell($mine[0], $sp)) { $res['told']++; bump('spot_told'); }
+      else foreach ($mine as $r) q("UPDATE requests SET state = 'open', told = ? WHERE id = ? AND state = 'answered' AND told = ?", array($r['told'], $r['id'], $today));
+    }
+  }
+  return $res;
+}
+// The one message: an email by the site's own mailer (never Klaviyo) to the adult who asked, or, for an account that
+// chose notifications in place of emails and has a device, a notification (and the email after all if no device took
+// it). It gives the program's own word and its day, and names the listing, never a child.
+function spot_tell(array $r, array $sp): bool {
+  global $CFG;
+  $to = $r['user_id'] !== null ? row('SELECT id, email, first, push_only FROM users WHERE id = ?', array((int) $r['user_id'])) : null;
+  if (!$to) $to = row('SELECT id, email, first, push_only FROM users WHERE id = ?', array((int) $r['home']));
+  if (!$to) return false;
+  $key = (string) $r['listing']; $url = listing_url($key);
+  $made = DateTime::createFromFormat('!Y-m-d', (string) $r['made'], new DateTimeZone('America/New_York'));
+  $v = array('site' => $CFG['siteName'], 'first' => (string) $to['first'], 'listing' => listing_plain($key), 'made' => $made ? $made->format('M j') : (string) $r['made'], 'said' => day_short((int) $sp['t']));
+  $send = function (string $hi, string $subject, array $lines, string $button, string $why, string $yours, string $eid) use ($to, $r, $url, $CFG) {
+    $lines = array_values(array_filter($lines, 'strlen'));
+    if ((int) $to['push_only'] && push_to_user((int) $to['id'], array('title' => mb_substr($subject, 0, 90, 'UTF-8'), 'body' => mb_substr(implode(' ', $lines), 0, 300, 'UTF-8'), 'url' => $url . '?utm_source=push&utm_medium=notification', 'tag' => 'spot-' . (int) $r['id']), 86400)) return true;
+    $asked = $CFG['siteUrl'] . '/profile/#asked';
+    $text = ($hi !== '' ? $hi . "\n\n" : '') . implode("\n\n", $lines) . "\n\n" . $button . ': ' . $url . "\n\n" . $why . ' ' . $asked;
+    return send_mail((string) $to['email'], $subject, $text, email_html($subject, paras(array_merge(array($hi), $lines)), $button, $url, $why, ' <a href="' . htmlspecialchars($asked, ENT_QUOTES, 'UTF-8') . '" style="color:#4D607A">' . htmlspecialchars($yours, ENT_QUOTES, 'UTF-8') . '</a>'), '', '', $eid);
+  };
+  if ($sp['s'] === 'open') {
+    /*EMAIL A spot opened (to a family that asked to hear about space)*/
+    $hi = $v['first'] !== '' ? t(__T("Hi {first},"), $v) : '';
+    return $send($hi, t(__T("{listing} says it has spots"), $v), array(
+      t(__T("{listing} says it has spots open, as of {said}. You asked on {made}, so we’re letting you know."), $v),
+      t(__T("That’s the program’s own word, and a spot can go quickly, so check with it before you count on one."), $v),
+      t(__T("If it fills up again, you can ask again from its listing."), $v)),
+      t(__T("See the listing"), $v), t(__T("You get this because you asked about space on {site}. What you’ve asked for is on your profile, where you can stop one."), $v), t(__T("Your asks"), $v), __EMAIL_ID__);
+  }
+  /*EMAIL An answer about space (to a family that asked whether there is any)*/
+  $hi = $v['first'] !== '' ? t(__T("Hi {first},"), $v) : '';
+  return $send($hi, $sp['s'] === 'full' ? t(__T("{listing} says it’s full right now"), $v) : t(__T("{listing} says it has a waitlist right now"), $v), array(
+    $sp['s'] === 'full' ? t(__T("You asked on {made} whether {listing} has space. It says it’s full, as of {said}."), $v) : t(__T("You asked on {made} whether {listing} has space. It says it has a waitlist, as of {said}."), $v),
+    request_on('spot') ? t(__T("Want to hear if a spot opens? “Tell me when a spot opens” is on its listing."), $v) : ''),
+    t(__T("See the listing"), $v), t(__T("You get this because you asked about space on {site}. What you’ve asked for is on your profile, where you can stop one."), $v), t(__T("Your asks"), $v), __EMAIL_ID__);
+}
+// The links in the email that asks a manager to say it again: signed for one listing, the answer it is about (its time)
+// and the account it was sent to, so a link works for that listing alone, once (the answer it is about is gone after
+// it), for a week, and only while that account's claim stands. Gives array(the answer's row, the account), or why not.
+function space_token(string $key, int $said, int $uid, int $exp): string { return $exp . '.' . substr(hash_hmac('sha256', 'sp|' . $key . '|' . $said . '|' . $uid . '|' . $exp, secret()), 0, 40); }
+function space_link(string $t, string $key): array {
+  if (!spots_on()) return array(null, 0, 'These links aren’t in use right now. Say whether there’s space from your listing’s own page.');
+  if (!preg_match('/^([0-9]{9,11})\.[0-9a-f]{40}$/D', $t, $m) || !isset(listings()[$key])) return array(null, 0, 'That link isn’t complete. Open it from the email again.');
+  if ((int) $m[1] < now()) return array(null, 0, 'That link has run out: it lasts ' . SPACE_LINK_DAYS . ' days. Say whether there’s space from your listing’s own page.');
+  $s = row('SELECT state, updated FROM space WHERE listing = ?', array($key));
+  if ($s) foreach (q("SELECT user_id FROM claims WHERE listing = ? AND status = 'ok'", array($key)) as $c)
+    if (hash_equals(space_token($key, (int) $s['updated'], (int) $c['user_id'], (int) $m[1]), $t)) return array($s, (int) $c['user_id'], '');
+  return array(null, 0, 'That link has been used, or the answer has changed since it was sent. You can change it any time from your listing’s own page.');
+}
+// The morning's part, from mgr_run(): an answer that comes down in SPACE_AGAIN days. One email to each person who holds
+// the listing, with all of theirs that are running out that morning, each with its three links. Once for each answer.
+function space_again(array $people): int {
+  if (!spots_on()) return 0;
+  $e = function ($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); };
+  $due = array();
+  foreach (q('SELECT listing, state, updated FROM space WHERE asked = 0 AND updated > ? AND updated <= ?', array(now() - SPACE_DAYS * 86400, now() - (SPACE_DAYS - SPACE_AGAIN) * 86400)) as $s) $due[(string) $s['listing']] = $s;
+  $sent = 0; $did = array();
+  foreach ($people as $uid => $p) {
+    $keys = array_values(array_filter(array_keys($p['keys']), function ($k) use ($due) { return isset($due[$k], SPACE_WORDS[$due[$k]['state']]); }));
+    if (!$keys || $sent >= 200) continue;
+    $exp = now() + SPACE_LINK_DAYS * 86400; $one = count($keys) === 1;
+    $v = array('site' => $GLOBALS['CFG']['siteName'], 'first' => $p['first'], 'listing' => listing_plain($keys[0]), 'answer' => SPACE_WORDS[$due[$keys[0]]['state']], 'keep' => SPACE_DAYS, 'last' => SPACE_LINK_DAYS);
+    /*EMAIL Is there still space (to the people who run a listing, before their answer runs out)*/
+    $subject = $one ? t(__T("Is “{answer}” still right for {listing}?"), $v) : t(__T("Is what you said about space still right?"), $v);
+    $lines = array($p['first'] !== '' ? t(__T("Hi {first},"), $v) : '', t(__T("Families see what you last said about space, with the day you said it. It comes off your listing after {keep} days unless you say it again."), $v),
+      t(__T("Tap what’s true now. Each link works once, for {last} days, and you don’t need to sign in."), $v));
+    $text = implode("\n\n", array_filter($lines, 'strlen')); $html = paras($lines);
+    foreach ($keys as $k) {
+      $s = $due[$k]; $w = spots_waiting($k);
+      $vk = array('listing' => listing_plain($k), 'answer' => SPACE_WORDS[$s['state']], 'said' => day_short((int) $s['updated']), 'ends' => day_short((int) $s['updated'] + SPACE_DAYS * 86400), 'waiting' => mgr_plural($w['n'], 'family is', 'families are')) + $v;
+      $now = t(__T("You said “{answer}” on {said}. It comes off on {ends}."), $vk) . ($w['n'] ? ' ' . t(__T("{waiting} waiting to hear about a spot."), $vk) : '');
+      $links = array(); foreach (SPACE_WORDS as $a => $word) $links[] = array($word, $GLOBALS['CFG']['siteUrl'] . '/managers/space/?t=' . space_token($k, (int) $s['updated'], (int) $uid, $exp) . '&l=' . rawurlencode($k) . '&a=' . $a);
+      $text .= "\n\n" . $vk['listing'] . "\n" . $now . "\n" . implode("\n", array_map(function ($x) { return $x[0] . ': ' . $x[1]; }, $links));
+      $html .= '<p style="margin:18px 0 4px;font-weight:bold">' . $e($vk['listing']) . '</p><p style="margin:0 0 8px">' . $e($now) . '</p><p style="margin:0">'
+        . implode(' ', array_map(function ($x) use ($e) { return '<a href="' . $e($x[1]) . '" style="display:inline-block;margin:0 6px 6px 0;background:#0B2140;color:#FFFFFF;text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:bold">' . $e($x[0]) . '</a>'; }, $links)) . '</p>';
+    }
+    if (mgr_send((int) $uid, (string) $p['email'], $subject, $text, $html, t(__T("Open your listing’s tools"), $v), $GLOBALS['CFG']['siteUrl'] . '/managers/', __EMAIL_ID__)) { $sent++; bump('space_again'); foreach ($keys as $k) $did[$k] = (int) $due[$k]['updated']; }
+  }
+  foreach ($did as $k => $t) q('UPDATE space SET asked = ? WHERE listing = ? AND updated = ?', array(now(), $k, $t));
+  return $sent;
+}
+// The feed with the program's own word on space (step C3): where an entry names a listing whose answer is "spaceDays"
+// old or less, its text ends with the answer and its day ("Spots open, said Dec 3."), by name where it names several, as
+// a day off does its camps. The Sunday email's lines the same. Nothing for a listing that hasn't said. $space is the
+// public "claimed" answer's, or null to read it here. The same rule as withSpace() in scripts/send-alerts.mjs.
+function push_space(array $feed, string $today, ?array $space = null): array {
+  if (!isset($feed['space']['words']) || !is_array($feed['space']['words'])) return $feed;
+  $W = $feed['space']['words']; $oldest = (new DateTime($today . ' -' . (int) $feed['space']['days'] . ' days'))->format('Y-m-d');
+  $zone = new DateTimeZone('America/New_York'); $kept = array();
+  $said = function (string $k) use (&$kept, $space, $W, $oldest, $zone) {
+    if (array_key_exists($k, $kept)) return $kept[$k];
+    $s = $space === null ? space_of($k) : (isset($space[$k]) ? (array) $space[$k] : null);
+    if (!$s || empty($W[$s['s']])) return $kept[$k] = null;
+    $d = new DateTime('@' . (int) $s['t']); $d->setTimezone($zone);
+    return $kept[$k] = $d->format('Y-m-d') >= $oldest ? array('{answer}' => (string) $W[$s['s']], '{day}' => $d->format('M j')) : null;
+  };
+  $words = function (array $list, bool $named = false) use ($said, $W) {
+    $out = array();
+    foreach ($list as $x) { $s = $said((string) $x[0]); if ($s) $out[] = trim(strtr((string) $W[$named || count($list) > 1 ? 'named' : 'one'], $s + array('{listing}' => (string) $x[1]))); }
+    return implode(' ', array_filter($out, 'strlen'));
+  };
+  foreach ($feed['alerts'] as $i => $a) {
+    if (isset($a['kind'], $a['lines']) && $a['kind'] === 'week') {
+      $did = false;
+      foreach ($a['lines'] as $j => $l) { $w = isset($l['space']) ? $words($l['space'], !empty($l['named'])) : ''; if ($w !== '') { $a['lines'][$j]['what'] = rtrim((string) $l['what'], '.') . '. ' . rtrim($w, '.'); $did = true; } }
+      if ($did) { $a['text'] = implode(' ', array_map(function ($l) { return $l['when'] . ': ' . $l['what'] . '.'; }, $a['lines'])); $feed['alerts'][$i] = $a; }
+    } elseif (isset($a['space'])) {
+      $w = $words($a['space']);
+      if ($w !== '') $feed['alerts'][$i]['text'] = trim($a['text'] . ' ' . $w);
+    }
+  }
+  return $feed;
 }
 // ---------- school closings and surprise early dismissals (step P8; docs/closures.md) ----------
 // The watch (closures_watch) reads the District's newest posts on each call of the site's ten-minute job (push_run,
@@ -3354,17 +3544,20 @@ function mgr_send(int $uid, string $to, string $subject, string $text, string $h
 // "What now?", with the space question as its last row whatever else is waiting; the monthly email says the first one
 // it has words for (mgr_prompt()), so its text is what it was before the list existed. The ids:
 //   asks    families waiting on an answer about pickup (Phase 14)
+//   spots   families waiting for a spot, or asking about space (step C3), until it says Spots open and they are told
 //   event   nothing coming up, while events are on (step B1). On the page only: the email says it from step B4
 //   space   no answer about space, or the last one ran out
 //   date    no sign-up date still to come, on a program
 //   review  no review published yet, on a program
 //   update  always, and last: "Something new this term?". The page leaves it out, since it always matches
-// Families waiting for a spot (C3) and a premium listing's visitors' schools (C4) go between asks and event when built.
+// A premium listing's visitors' schools (C4) go between spots and event when built.
 function mgr_next(string $key): array {
   $l = listings(); $x = isset($l[$key]) ? $l[$key] : array(); $out = array();
+  $sp = space_of($key);
   if (mgr_asks($key)) $out[] = 'asks';
+  if ((!$sp || $sp['s'] !== 'open') && spots_waiting($key)['n'] > 0) $out[] = 'spots';
   if (events_on() && isset($x['ev']) && events_limit($key) > 0 && events_used($key) === 0) $out[] = 'event';
-  if (!space_of($key)) $out[] = 'space';
+  if (!$sp) $out[] = 'space';
   if ($key[0] === 'p' && empty($x['u'])) $out[] = 'date';
   if ($key[0] === 'p' && empty($x['r'])) $out[] = 'review';
   $out[] = 'update';
@@ -3404,6 +3597,12 @@ function mgr_prompt(string $key): array {
       $first = $rest ? t(__T("{n} asked about pickup from {school}, and {more} about other schools."), $va) : t(__T("{n} asked about pickup from {school}."), $va);
       return array($first . ' ' . t(__T("Say whether you pick up there now, are looking into it, or can’t this year. They’re told what you say, and never who asked."), $va), t(__T("Answer them"), $va), $page);
     }
+    // then families waiting to hear about space (step C3): how many, and the one tap that tells them
+    if ($id === 'spots') {
+      $w = spots_waiting($key); $vs = $v + array('n' => mgr_plural($w['n'], 'family', 'families'));
+      if (space_of($key)) return array(t(__T("{n} asked to hear when a spot opens. When one does, say “Spots open” on your listing and they’re told, once. You never see who asked."), $vs), t(__T("Open your listing’s tools"), $v), $page);
+      return array(t(__T("{n} asked to hear about space, and your listing doesn’t say. Say whether there are spots, a waitlist or no room. It takes one tap, and they’re told what you say. You never see who asked."), $vs), t(__T("Say if there’s space"), $v), $page);
+    }
     if ($id === 'space') {
       $had = (bool) val('SELECT 1 FROM space WHERE listing = ?', array($key));
       $first = $had ? t(__T("Your answer about space has run out, so parents no longer see one."), $v) : t(__T("Parents can see on your listing whether you have room."), $v);
@@ -3428,11 +3627,13 @@ function mgr_numbers(string $key): string {
   if ($n['email']) $bits[] = t(__T("{n} asked for its emails"), array('n' => mgr_plural($n['email'], 'person', 'people')));
   if ($n['ask']) $bits[] = t(__T("{n} sent to you"), array('n' => mgr_plural($n['ask'], 'question', 'questions')));
   if ($n['request']) $bits[] = t(__T("{n} asked about pickup"), array('n' => mgr_plural($n['request'], 'family', 'families')));
+  $w = spots_waiting($key);
+  if ($w['n']) $bits[] = t(__T("{n} waiting to hear about a spot"), array('n' => mgr_plural($w['n'], 'family', 'families')));
   return $s . ($bits ? ' ' . t(__T("Also:"), $v) . ' ' . implode(', ', $bits) . '.' : '');
 }
 // The morning run. $today is a New York date; $opts lets the tests stand in for the calendar and the review counts.
 function mgr_run(string $today, array $opts = array()): array {
-  $sent = array('month' => 0, 'review' => 0, 'follow' => 0, 'ask' => 0, 'request' => 0);
+  $sent = array('month' => 0, 'review' => 0, 'follow' => 0, 'ask' => 0, 'request' => 0, 'space' => 0);
   $e = function ($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); };
   $l = listings();
   $fresh = isset($opts['fresh']) ? (int) $opts['fresh'] : MGR_FRESH_DAYS;
@@ -3563,6 +3764,9 @@ function mgr_run(string $today, array $opts = array()): array {
     }
     if ($reqNow) meta_set('mgr_req', json_encode((object) ($reqTold + $reqNow)));
   }
+
+  // 6. An answer about space that comes down in five days: say it again, in one tap (step C3).
+  $sent['space'] = space_again($people);
   return $sent;
 }
 
@@ -5897,7 +6101,7 @@ function owner_summary(string $today, string $clock, bool $force = false): array
   if ($codeMerged || $codeWait) $lines[] = array(t(__T("Code: {merged} merged yesterday{list}; {waiting} waiting for you{since}."), $v + array('merged' => count($codeMerged), 'list' => $codeMerged ? ' (' . implode('; ', $codeMerged) . ')' : '', 'waiting' => count($codeWait), 'since' => $since)), $codeWait ? $site . '/edit/needs/#code' : '');
   // Families' asks at listings nobody has claimed (Phase 14): nothing is emailed to those programs, so they wait here.
   if (request_on()) {
-    $un = $rows("SELECT r.listing, COUNT(*) AS n FROM requests r WHERE r.state = 'open' AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok') GROUP BY r.listing");
+    $un = $rows("SELECT r.listing, COUNT(*) AS n FROM requests r WHERE r.state = 'open' AND r.kind IN ('" . implode("', '", array_filter(REQUEST_KINDS, 'request_on')) . "') AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok') GROUP BY r.listing");
     $fam = 0; foreach ($un as $x) $fam += (int) $x['n'];
     if ($fam) $lines[] = array(t(__T("{n} asks from families wait at {m} listings nobody has claimed: copy them into the outreach sheet."), $v + array('n' => $fam, 'm' => count($un))), $site . '/edit/requests/');
   }
@@ -6041,10 +6245,12 @@ function sign_in(string $email, string $via, string $next, string $first = '', s
   // Signing in from "Ask for this school": the ask is counted as part of signing in.
   $asked = null;
   if (preg_match('~^a:([a-z0-9-]{1,80})$~', $next, $m)) { $r = school_ask_on($user['id'], $m[1]); $asked = array('school' => $m[1], 'new' => $r[0], 'count' => $r[1]); }
-  // Signing in from "Ask for pickup": the ask is made as part of signing in, from whichever device finishes it. A
+  // Signing in from "Ask for pickup", "Tell me when a spot opens" or "Ask about space": the ask is made as part of
+  // signing in, from whichever device finishes it. A
   // refusal (already asked, the limit) never stops the sign-in: the page shows where the ask stands.
   $request = null;
   if (preg_match('~^r:(pickup):(p:[a-z0-9-]{1,80}):([a-z0-9-]{1,80})(?::([a-z.]{3,19}))?$~', $next, $m)) { $r = request_make($user, $m[1], $m[2], $m[3], isset($m[4]) && $m[4] !== '' ? explode('.', $m[4]) : null); $request = $r[0] ? $r[1] : array('error' => $r[1]); }
+  if (preg_match('~^r:(spot|space):([pc]:[a-z0-9-]{1,80})$~', $next, $m)) { $r = request_make($user, $m[1], $m[2], '', null); $request = $r[0] ? $r[1] : array('error' => $r[1], 'message' => $r[2]); }
   out(array('ok' => true, 'next' => $next, 'new' => $new, 'user' => me_out($user), 'groups' => my_groups($user['id']), 'asked' => $asked, 'request' => $request) + ($new ? array('source' => $source[0]) : array()));   // the word alone, for the page's own count of sign-ups
 }
 function http_get(string $url): string {
@@ -6146,6 +6352,9 @@ if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') {
   // who is in a group (step C10): off or on for one request; its clock is the closings' (test_clock, below)
   $tw = isset($in['test_who']) && is_string($in['test_who']) ? $in['test_who'] : (isset($_GET['test_who']) && is_string($_GET['test_who']) ? $_GET['test_who'] : (isset($_SERVER['HTTP_X_PAS_TEST_WHO']) ? (string) $_SERVER['HTTP_X_PAS_TEST_WHO'] : ''));
   if ($tw === 'on' || $tw === 'off') $GLOBALS['PAS_WHO'] = $tw === 'on';
+  // the kinds of ask that are on, for one request ("pickup,spot", or "none")
+  $ta = isset($in['test_asks']) && is_string($in['test_asks']) ? $in['test_asks'] : (isset($_GET['test_asks']) && is_string($_GET['test_asks']) ? $_GET['test_asks'] : (isset($_SERVER['HTTP_X_PAS_TEST_ASKS']) ? (string) $_SERVER['HTTP_X_PAS_TEST_ASKS'] : ''));
+  if ($ta !== '') $GLOBALS['PAS_ASKS'] = explode(',', $ta);
   // bringing events in from a page or a sheet (step B2): off or on for one request
   $ti = isset($in['test_import']) && is_string($in['test_import']) ? $in['test_import'] : (isset($_GET['test_import']) && is_string($_GET['test_import']) ? $_GET['test_import'] : (isset($_SERVER['HTTP_X_PAS_TEST_IMPORT']) ? (string) $_SERVER['HTTP_X_PAS_TEST_IMPORT'] : ''));
   if ($ti === 'on' || $ti === 'off') $GLOBALS['PAS_IMPORT'] = $ti === 'on';
@@ -6213,7 +6422,7 @@ switch ($method . ' ' . $action) {
     $email = strtolower(str($in, 'email', 150));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) fail('email', 'That email address doesn’t look right.');
     $next = str($in, 'next', 200);
-    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|review|groups(\?g=[A-Za-z0-9]{6,24})?|dates|d:(p|c|s):[a-z0-9-]{1,80}|[fv]:(p|c|s):[a-z0-9-]{1,80}|f:e:([pc]:[a-z0-9-]{1,80}|[a-z-]{2,20}@[a-z0-9-]{2,80})|a:[a-z0-9-]{1,80}|r:pickup:p:[a-z0-9-]{1,80}:[a-z0-9-]{1,80}(?::[a-z]{3}(?:\.[a-z]{3}){0,4})?)$~', $next)) $next = 'account';
+    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|review|groups(\?g=[A-Za-z0-9]{6,24})?|dates|d:(p|c|s):[a-z0-9-]{1,80}|[fv]:(p|c|s):[a-z0-9-]{1,80}|f:e:([pc]:[a-z0-9-]{1,80}|[a-z-]{2,20}@[a-z0-9-]{2,80})|a:[a-z0-9-]{1,80}|r:pickup:p:[a-z0-9-]{1,80}:[a-z0-9-]{1,80}(?::[a-z]{3}(?:\.[a-z]{3}){0,4})?|r:(spot|space):[pc]:[a-z0-9-]{1,80})$~', $next)) $next = 'account';
     if (too_many('mail:' . h($email), 3, 900) || too_many('mail:' . h($email), 8, 86400) || too_many('ip:' . who(), 10, 900) || too_many('ip:' . who(), 40, 86400)) {
       fail('slow', 'That’s a lot of sign-in emails. Use the newest one, or wait 15 minutes and try again.', 429);
     }
@@ -6266,7 +6475,7 @@ switch ($method . ' ' . $action) {
     if (too_many('try:' . who(), 30, 900)) fail('slow', 'Too many tries. Wait 15 minutes and try again.', 429);
     note('try:' . who());
     $next = str($in, 'next', 200);
-    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|groups(\?g=[A-Za-z0-9]{6,24})?|dates|d:(p|c|s):[a-z0-9-]{1,80}|[fv]:(p|c|s):[a-z0-9-]{1,80}|f:e:([pc]:[a-z0-9-]{1,80}|[a-z-]{2,20}@[a-z0-9-]{2,80})|a:[a-z0-9-]{1,80}|r:pickup:p:[a-z0-9-]{1,80}:[a-z0-9-]{1,80}(?::[a-z]{3}(?:\.[a-z]{3}){0,4})?)$~', $next)) $next = 'account';
+    if (!preg_match('~^(board|account|profile|join|summer|daysoff|calendar|todo|passport|kids|managers|directors|groups(\?g=[A-Za-z0-9]{6,24})?|dates|d:(p|c|s):[a-z0-9-]{1,80}|[fv]:(p|c|s):[a-z0-9-]{1,80}|f:e:([pc]:[a-z0-9-]{1,80}|[a-z-]{2,20}@[a-z0-9-]{2,80})|a:[a-z0-9-]{1,80}|r:pickup:p:[a-z0-9-]{1,80}:[a-z0-9-]{1,80}(?::[a-z]{3}(?:\.[a-z]{3}){0,4})?|r:(spot|space):[pc]:[a-z0-9-]{1,80})$~', $next)) $next = 'account';
     $g = google_email(str($in, 'credential', 4200));
     sign_in($g['email'], 'google', $next, $g['first'], $g['last'], str($in, 'source', 100));
   }
@@ -6470,8 +6679,9 @@ switch ($method . ' ' . $action) {
     out(array('ok' => true) + events_marks($u) + (!empty($in['mine']) ? array('events' => events_mine($u)) : array()));
   }
 
-  // ----- asks (Phase 14, Part 1): a family asks a listing for something, pickup from its school to begin with. See
-  // "asks" above. The household's own asks also come with "marks" and "profile". -----
+  // ----- asks (Phase 14, Part 1): a family asks a listing for something: pickup from its school, to hear when a spot
+  // opens, or whether there's space (step C3). See "asks" above. The household's own asks also come with "marks" and
+  // "profile". -----
   case 'POST request_add': {
     $u = need_user();
     $r = request_make($u, str($in, 'kind', 12), str($in, 'listing', 90), str($in, 'school', 80), isset($in['days']) ? $in['days'] : null);
@@ -6482,7 +6692,8 @@ switch ($method . ' ' . $action) {
     $u = need_user();
     if (!request_on()) fail('off', 'Asking isn’t available right now.', 403);
     $st = q("UPDATE requests SET state = 'stopped' WHERE home = ? AND listing = ? AND kind = ? AND school = ? AND state != 'stopped'", array(request_home($u), str($in, 'listing', 90), str($in, 'kind', 12), str($in, 'school', 80)));
-    if ($st->rowCount()) bump('request_stop');
+    // "Got a spot" (step C3) is a stop too, counted by itself
+    if ($st->rowCount()) bump(!in_array(str($in, 'kind', 12), SPOT_KINDS, true) ? 'request_stop' : (!empty($in['got']) ? 'spot_got' : 'spot_stop'));
     out(array('ok' => true, 'requests' => requests_out($u)));
   }
   // A listing's manager answers the asks for one school with a fixed word: "looking" (we're looking into it), "no" (not
@@ -6490,7 +6701,7 @@ switch ($method . ' ' . $action) {
   case 'POST request_answer': {
     $u = need_user();
     $key = str($in, 'listing', 90); $kind = str($in, 'kind', 12); $school = str($in, 'school', 80); $ans = str($in, 'answer', 12);
-    if (!request_on($kind)) fail('off', 'Asking isn’t available right now.', 403);
+    if (!request_on($kind) || in_array($kind, SPOT_KINDS, true)) fail('off', 'Asking isn’t available right now.', 403);   // about space, the answer is "Is there space right now?" (space_set)
     if (!row("SELECT id FROM claims WHERE user_id = ? AND listing = ? AND status = 'ok'", array($u['id'], $key))) fail('claim', 'You can answer once your claim on this listing stands.', 403);
     if (!isset(school_names()[$school])) fail('school', 'Pick a school from the list.');
     if ($ans === '') q('DELETE FROM request_answers WHERE listing = ? AND kind = ? AND school = ?', array($key, $kind, $school));
@@ -6916,6 +7127,7 @@ switch ($method . ' ' . $action) {
       'closures' => $test && empty($in['closures_go']) ? array('state' => 'test') : closures_watch(),   // step P8
       'eventsTold' => $test && empty($in['events_go']) ? array('state' => 'test') : events_tell($test && preg_match('/^\d{2}$/', str($in, 'events_hour', 2)) ? (int) str($in, 'events_hour', 2) : (int) $nyNow->format('G'), $test && isset($in['events_wait']) ? (int) $in['events_wait'] : EVENT_TELL_WAIT),   // step B3
       'groupWho' => $test && empty($in['who_go']) ? array('state' => 'test') : who_run(),   // step C10
+      'spots' => $test && empty($in['spots_go']) ? array('state' => 'test') : spots_run($test && preg_match('/^\d{2}$/', str($in, 'spots_hour', 2)) ? (int) str($in, 'spots_hour', 2) : (int) $nyNow->format('G'), $test && isset($in['spots_wait']) ? (int) $in['spots_wait'] : SPOT_TELL_WAIT),   // step C3
       'offsite' => offsite_run($test && !empty($in['offsite_force'])));
     if (!$dry && !$open) out(array('ok' => true, 'ran' => false, 'why' => 'outside the morning', 'told' => $told) + $off);
     if (!$dry) {
@@ -7801,10 +8013,30 @@ switch ($method . ' ' . $action) {
     if ($state === '') q('DELETE FROM space WHERE listing = ?', array($key));
     else {
       if (!in_array($state, array('open', 'waitlist', 'full'), true)) fail('state', 'Pick open, waitlist or full.');
-      q('INSERT INTO space (listing, state, user_id, updated) VALUES (?, ?, ?, ?) ON CONFLICT(listing) DO UPDATE SET state = excluded.state, user_id = excluded.user_id, updated = excluded.updated', array($key, $state, $u['id'], now()));
-      bump('space_set');
+      space_put($key, $state, (int) $u['id']);
     }
     out(array('ok' => true, 'claims' => my_claims($u['id'])));
+  }
+  // A link from "Is there still space?" (step C3), opened: the three answers, so the page can ask once more (opening the
+  // link changes nothing by itself: mail scanners open links). Then the answer, with no sign-in.
+  case 'GET space_answer': {
+    $key = isset($_GET['l']) && is_string($_GET['l']) ? substr($_GET['l'], 0, 90) : '';
+    list($s, $uid, $why) = space_link(isset($_GET['t']) && is_string($_GET['t']) ? $_GET['t'] : '', $key);
+    if (!$s) fail('link', $why, 404);
+    $choices = array(); foreach (SPACE_WORDS as $a => $w) $choices[] = array($a, $w);
+    out(array('ok' => true, 'listing' => listing_plain($key), 'now' => array(SPACE_WORDS[$s['state']] ?? '', (int) $s['updated']), 'waiting' => spots_waiting($key)['n'], 'choices' => $choices));
+  }
+  case 'POST space_answer': {
+    $key = str($in, 'listing', 90);
+    list($s, $uid, $why) = space_link(str($in, 't', 80), $key);
+    if (!$s) fail('link', $why, 404);
+    $a = str($in, 'answer', 10);
+    if (!isset(SPACE_WORDS[$a])) fail('answer', 'Pick one of the three answers.');
+    if (too_many('spans:' . who(), 60, 3600)) fail('slow', 'That’s a lot of answers. Try again in a while.', 429);
+    note('spans:' . who());
+    space_put($key, $a, $uid);
+    bump('space_link');
+    out(array('ok' => true, 'said' => SPACE_WORDS[$a], 'days' => SPACE_DAYS));
   }
 
   // ----- school closings (step P8; docs/closures.md) -----

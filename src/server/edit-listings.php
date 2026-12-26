@@ -29,7 +29,7 @@ function ln($n) { return $n ? number_format($n) : '<span class="nil">0</span>'; 
 function lplural($n, $one, $many) { return number_format($n) . ' ' . ($n === 1 ? $one : $many); }
 $db = edit_db();
 $CFG['listings'] = array(); foreach ($LIST as $k => $x) $CFG['listings'][$k] = array('f' => array('schools' => $x['sc']));   // what request_serves() reads
-$opts = array('list' => $LIST, 'premium' => $PREMIUM_ON, 'always' => $CFG['premiumAlways'], 'asks' => request_on('pickup'));
+$opts = array('list' => $LIST, 'premium' => $PREMIUM_ON, 'always' => $CFG['premiumAlways'], 'asks' => request_on('pickup'), 'spots' => array_values(array_filter(SPOT_KINDS, 'request_on')));
 $hoodNames = function (array $x) use ($HOODS) { return implode(', ', array_map(function ($h) use ($HOODS) { return isset($HOODS[$h]) ? $HOODS[$h] : $h; }, $x['h'])); };
 $kindNames = function (array $x) use ($KINDS) { return implode(', ', array_map(function ($k) use ($KINDS) { return $KINDS[$k]; }, $x['k'])); };
 $REL = array('onsite' => 'runs at', 'pickup' => 'picks up from', 'nearby' => 'near, no pickup:');
@@ -50,7 +50,8 @@ if ($one) {
   $heldPay = !$decide ? array() : lst_rows($db, "SELECT created FROM stripe_events WHERE listing = ? AND state = 'held' ORDER BY created DESC", array($key));
   $space = $try(function () use ($key) { return space_of($key); }, null);
   $spaceWas = lst_rows($db, 'SELECT state, updated FROM space WHERE listing = ?', array($key));
-  $asks = $key[0] === 'p' && request_on() ? $try(function () use ($key) { return requests_for_listing($key); }, array()) : array();
+  $asks = $key[0] === 'p' && request_on('pickup') ? $try(function () use ($key) { return requests_for_listing($key); }, array()) : array();
+  $waits = $try(function () use ($key) { return spots_waiting($key); }, array('spot' => 0, 'space' => 0, 'n' => 0));   // to hear about space (step C3), at a camp too
   $stats = $try(function () use ($key) { return stats_of($key); }, null);
   $more = $s['premium'] ? $try(function () use ($key) { return stats_more($key); }, null) : null;
   // Words, offer, pin, links, photos and logo, on the listing and waiting. What a manager wrote is read only with Decide.
@@ -128,7 +129,7 @@ if (!$one) {
       $line = array($x['n'], str_replace(', ', '; ', $kindNames($x)), str_replace(', ', '; ', $hoodNames($x)), $at($x, 'onsite'), $at($x, 'pickup'),
         $s['claim'] === 'ok' ? 'yes' : 'no', $s['claim'] === 'ok' ? lst_iso($s['since']) : '', $s['claim'] === 'ok' ? $s['how'] : '', $s['waiting'] ? (string) $s['waiting'] : '', $p ? 'yes' : 'no', $p ? lst_iso($p['since']) : '', $p ? lst_paid($p) : '',
         $s['did'] ? lst_iso($s['did'][0]) : '', $s['did'] ? MGR_DID[$s['did'][1]] : '', (string) $s['photos'], $s['logo'] ? 'yes' : 'no', $s['words'] ? 'yes' : 'no', $s['offer'],
-        $s['space'] ? (isset(LST_SPACE[$s['space'][0]]) ? LST_SPACE[$s['space'][0]] : $s['space'][0]) : '', $s['space'] ? lst_iso($s['space'][1]) : '', (string) $s['asks'], $x['v'], $SITE_URL . '/' . $x['u']);
+        $s['space'] ? (isset(LST_SPACE[$s['space'][0]]) ? LST_SPACE[$s['space'][0]] : $s['space'][0]) : '', $s['space'] ? lst_iso($s['space'][1]) : '', (string) ($s['asks'] + $s['spots']), $x['v'], $SITE_URL . '/' . $x['u']);
       if ($decide) array_push($line, implode('; ', array_column($s['people'], 'name')), implode('; ', array_column($s['people'], 'email')));
       echo lst_csv($line);
     }
@@ -216,16 +217,17 @@ $btn = function ($do, $label, $cls = 'btn') { return '<button class="' . $cls . 
     <p><?php if ($space) { ?><b><?php echo le(isset(LST_SPACE[$space['s']]) ? LST_SPACE[$space['s']] : $space['s']); ?></b>, said <?php echo le(lst_day($space['t'])); ?>. It stays up until <?php echo le(lst_day($space['t'] + SPACE_DAYS * 86400)); ?>.<?php } elseif ($spaceWas && $s['claim'] === 'ok') { ?>No answer now: the last one ran out <?php echo le(lst_day((int) $spaceWas[0]['updated'] + SPACE_DAYS * 86400)); ?>.<?php } else { ?>No answer.<?php } ?></p>
   </section>
 
-  <?php if ($key[0] === 'p' && request_on()) { ?><section id="asks">
-    <h2>Families asking<?php if ($s['asks']) echo ' (' . number_format($s['asks']) . ')'; ?></h2>
-    <?php if (!$asks) { ?><p>No family is waiting on it about pickup.</p><?php } else { ?>
+  <?php if (($key[0] === 'p' && request_on('pickup')) || spots_on()) { ?><section id="asks">
+    <h2>Families asking<?php if ($s['asks'] + $s['spots']) echo ' (' . number_format($s['asks'] + $s['spots']) . ')'; ?></h2>
+    <?php if (spots_on()) { ?><p><?php if (!$waits['n']) { ?>No family is waiting to hear about space.<?php } else { ?><b>About space</b>: <?php echo implode(', ', array_filter(array($waits['spot'] ? lplural($waits['spot'], 'family', 'families') . ' to hear when a spot opens' : '', $waits['space'] ? lplural($waits['space'], 'family', 'families') . ' whether there’s any' : ''))); ?>. Never who.<?php } ?></p><?php } ?>
+    <?php if ($key[0] === 'p' && request_on('pickup')) { ?><?php if (!$asks) { ?><p>No family is waiting on it about pickup.</p><?php } else { ?>
     <ul><?php foreach ($asks as $a) { ?><li><b><?php echo le($a['sn']); ?></b>: <?php echo $a['n'] ? lplural($a['n'], 'family', 'families') . ' waiting' : 'nobody waiting now'; ?><?php if ($a['answer']) { ?>. Answered <?php echo le(lst_iso_day($a['answer']['day'])); ?>: <?php echo $a['answer']['a'] === 'looking' ? 'looking into it' : 'not this year'; ?><?php } ?></li><?php } ?></ul>
-    <p class="hint">How many households asked whether it picks up from their school. Never who.</p><?php } ?>
+    <p class="hint">How many households asked whether it picks up from their school. Never who.</p><?php } ?><?php } ?>
   </section><?php } ?>
 
   <section id="numbers">
     <h2>Its numbers</h2>
-    <?php if (!$stats || $stats['since'] === '') { ?><p>Nothing counted yet.</p><?php } else { $HIT = array('view' => 'Page opened', 'signup' => 'Clicks to sign up', 'site' => 'Clicks to its website', 'plan' => 'Put on a family’s plan', 'email' => 'Asked for its emails', 'ask' => 'Questions sent') + (request_on() ? array('request' => 'Asked about pickup') : array()); ?>
+    <?php if (!$stats || $stats['since'] === '') { ?><p>Nothing counted yet.</p><?php } else { $HIT = array('view' => 'Page opened', 'signup' => 'Clicks to sign up', 'site' => 'Clicks to its website', 'plan' => 'Put on a family’s plan', 'email' => 'Asked for its emails', 'ask' => 'Questions sent') + (request_on('pickup') ? array('request' => 'Asked about pickup') : array()); ?>
     <div class="stat-scroll lst-nums"><table class="stat-table"><thead><tr><th scope="col"></th><th scope="col">Last 30 days</th><?php if ($stats['full']) { ?><th scope="col">The 30 before</th><?php } ?></tr></thead><tbody>
     <?php foreach ($HIT as $h => $label) { ?><tr><th scope="row"><?php echo $label; ?></th><td><?php echo ln($stats['now'][$h]); ?></td><?php if ($stats['full']) { ?><td><?php echo ln($stats['prev'][$h]); ?></td><?php } ?></tr><?php } ?>
     </tbody></table></div>
@@ -293,7 +295,7 @@ $btn = function ($do, $label, $cls = 'btn') { return '<button class="' . $cls . 
       <?php if ($PREMIUM_ON) { ?><div class="cl-cell"><span class="cl-k">Premium</span><?php if ($s['premium']) { ?><b><?php echo le(lst_day($s['premium']['since'])); ?></b><span class="hint"><?php echo le(lst_paid($s['premium'])); ?></span><?php } else { ?><span class="hint">No</span><?php } ?></div><?php } ?>
       <div class="cl-cell"><span class="cl-k">Manager last active</span><?php if ($s['did']) { ?><?php echo le(lst_day($s['did'][0])); ?><span class="hint"><?php echo le(MGR_DID[$s['did'][1]]); ?></span><?php } else { ?><span class="hint"><?php echo $s['claim'] === 'ok' ? 'Nothing yet' : 'No manager'; ?></span><?php } ?></div>
       <div class="cl-cell"><span class="cl-k">What it has</span><?php $has = lst_has($s); if ($s['space']) { ?><span><?php echo le(LST_SPACE[$s['space'][0]] ?? $s['space'][0]); ?> <span class="hint">(<?php echo le(lst_day($s['space'][1])); ?>)</span></span><?php } ?><?php if ($has !== '') { ?><span><?php echo le(ucfirst($has)); ?></span><?php } ?><?php if ($s['new']) { ?><b class="lst-wait"><?php echo (int) $s['new']; ?> waiting for a look</b><?php } ?><?php if (!$s['space'] && $has === '' && !$s['new']) { ?><span class="hint">Nothing added</span><?php } ?></div>
-      <div class="cl-cell"><span class="cl-k">Families asking</span><?php echo $s['asks'] ? '<b>' . number_format($s['asks']) . '</b>' : '<span class="hint">None</span>'; ?></div>
+      <div class="cl-cell"><span class="cl-k">Families asking</span><?php echo $s['asks'] + $s['spots'] ? '<b>' . number_format($s['asks'] + $s['spots']) . '</b>' : '<span class="hint">None</span>'; ?></div>
     </li><?php } ?>
   </ol>
   <?php echo $pager(); ?>

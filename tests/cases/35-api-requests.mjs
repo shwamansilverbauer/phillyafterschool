@@ -19,7 +19,7 @@ test('an ask: one tap, once for a household, shared with a co-parent, never for 
   await pat.fails('POST', 'request_add', pickup(L, 'no-such-school'), 'school');
   await pat.fails('POST', 'request_add', pickup('c:' + camps().camps[0].id, s1), 'listing');
   await pat.fails('POST', 'request_add', pickup('p:no-such-program', s1), 'listing');
-  await pat.fails('POST', 'request_add', { kind: 'spot', listing: L, school: s1 }, 'off', 403);
+  await pat.fails('POST', 'request_add', { kind: 'tax', listing: L, school: s1 }, 'off', 403);   // not a kind of ask yet
   // The page no longer offers days (a program that picks up from a school picks up every day), but the server still
   // keeps weekdays from the list if they're sent, in weekday order, and drops anything else.
   const r = await pat.okay('POST', 'request_add', pickup(L, s1, ['wed', 'mon', 'sat', 'x']));

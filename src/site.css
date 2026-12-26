@@ -3316,7 +3316,10 @@ dialog.getapp .pas-dialog-in{text-align:left}
 .ask-pickup .ask-status{font-weight:600}
 .ask-pickup .ask-status.bad{color:var(--red)}
 .prog .ask-pickup{padding:10px 0 0;border-top:1px dashed var(--line)}
-.spot-foot:has(.ask-pickup[hidden]){display:none}
+/* asks about space (step C3): the width of the card, and room under the managers' count */
+.prog .ask-spot{grid-column:1/-1}
+.claim-req .claim-spots{margin-bottom:12px}
+.spot-foot:not(:has(.ask-pickup:not([hidden]))){display:none}
 .spot-foot .ask-pickup{margin:0 0 12px;padding:14px 0 0;border-top:1px solid var(--line)}
 /* under a row of the All programs page: tucked under the row's card, and gone when a filter hides the row */
 .schools .ask-row{margin:-12px 0 0;padding:12px 22px 14px;background:var(--surface);border:1px solid var(--line);border-top:1px dashed var(--line);border-radius:0 0 16px 16px}

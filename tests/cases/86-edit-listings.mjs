@@ -195,7 +195,7 @@ test('one listing’s page: its claim, premium, space, asks, numbers, events, wo
     includes(await press({ do: 'claim_remove', why: 'other', why_text: 'Test' }), 'told'); includes(part(o, 'claim'), 'Nobody has claimed it.'); includes(part(o, 'claim'), '1 claim declined or taken away'); excludes(part(o, 'claim'), 'Quillfeather');
     // A camp's page, a test listing's, one that isn't there, and an address that isn't a listing's at all.
     const camp = camps().camps[0], cp = (await owner.get(`listings/?l=c:${camp.id}`)).html;
-    includes(cp, ent(camp.name)); includes(cp, 'Summer camps'); matches(cp, /data\/camps\.json#L\d+/); excludes(cp, '<section id="asks">', 'nobody asks a camp for pickup');
+    includes(cp, ent(camp.name)); includes(cp, 'Summer camps'); matches(cp, /data\/camps\.json#L\d+/); includes(words(part(cp, 'asks')), 'No family is waiting to hear about space.'); excludes(part(cp, 'asks'), 'about pickup', 'nobody asks a camp for pickup');
     includes((await owner.get('listings/?l=p:test-listing-free')).html, 'a test listing, hidden from the rest of the site');
     for (const no of ['p:no-such-listing', '<script>', '../../x']) { const r = await owner.get('listings/?l=' + encodeURIComponent(no)); eq(r.status, 404); includes(r.html, 'There’s no listing at that address on the site now.'); excludes(r.html, '<script>"'); }
   } finally { site.dropEditors('lst-'); }

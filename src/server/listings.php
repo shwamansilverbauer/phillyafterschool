@@ -66,8 +66,10 @@ const LST_SPACE = array('open' => 'Spots open', 'waitlist' => 'Waitlist', 'full'
 //   photos, logo, words, offer (its last day), pin, social, posts: what is on the listing; new: how many wait for a look
 //   space     null, or array(answer, when) while the answer is up
 //   asks      families waiting for an answer about pickup
+//   spots     families waiting to hear about space (step C3), at a program or a camp: one that asked both ways counts once
 // $o: 'list' (the build's listings: "m" for a claim's proof, "sc" for the schools it already serves), 'premium' (whether
-// premium is on for the site), 'always' (test listings premium without a payment), 'asks' (whether asks are on), 'now'.
+// premium is on for the site), 'always' (test listings premium without a payment), 'asks' (whether asks for pickup are
+// on), 'spots' (the kinds of ask about space that are on), 'now'.
 function lst_state($db, array $o, $key = '', $who = false) {
   $now = isset($o['now']) ? (int) $o['now'] : time(); $today = lst_iso($now); $list = $o['list'];
   $w = $key !== '' ? ' AND c.listing = ?' : ''; $a = $key !== '' ? array($key) : array();
@@ -117,10 +119,15 @@ function lst_state($db, array $o, $key = '', $who = false) {
     if ($rel === 'onsite' || $rel === 'pickup') continue;
     $at($r['listing']); $out[$r['listing']]['asks'] += (int) $r['n'];
   }
+  // Families waiting to hear about space: whichever of the two kinds is on (words from the code's own list, never typed).
+  $kinds = isset($o['spots']) ? array_values(array_intersect(array('spot', 'space'), $o['spots'])) : array();
+  if ($kinds) foreach (lst_rows($db, "SELECT c.listing, COUNT(DISTINCT c.home) AS n FROM requests c WHERE c.state = 'open' AND c.kind IN ('" . implode("', '", $kinds) . "')" . $w . ' GROUP BY c.listing', $a) as $r) {
+    $at($r['listing']); $out[$r['listing']]['spots'] = (int) $r['n'];
+  }
   return $out;
 }
 // A listing nobody has touched.
-function lst_none() { return array('claim' => '', 'since' => 0, 'how' => '', 'people' => array(), 'waiting' => 0, 'premium' => null, 'did' => null, 'photos' => 0, 'logo' => 0, 'words' => 0, 'offer' => '', 'pin' => 0, 'social' => 0, 'posts' => 0, 'new' => 0, 'space' => null, 'asks' => 0); }
+function lst_none() { return array('claim' => '', 'since' => 0, 'how' => '', 'people' => array(), 'waiting' => 0, 'premium' => null, 'did' => null, 'photos' => 0, 'logo' => 0, 'words' => 0, 'offer' => '', 'pin' => 0, 'social' => 0, 'posts' => 0, 'new' => 0, 'space' => null, 'asks' => 0, 'spots' => 0); }
 // What a listing has, in a few words: "3 photos, a logo, its own words, an offer to Jan 5, 2027".
 function lst_has(array $s) {
   $h = array();

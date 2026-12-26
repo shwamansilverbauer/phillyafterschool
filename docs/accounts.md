@@ -339,7 +339,7 @@ wide box on a school page, the home page, the days-off page and `/alerts/` (thos
   `GET plan_keys` gives the household the listings on its own plans, by plan (`after`, `weekend`, `off`, `summer`),
   and nothing else, for the sign-up calendar's "On my plans" (see "The sign-up calendar" in `docs/pages.md`).
   While asks are on, `GET marks` also carries the household's asks (`requests`), so a program's page paints its Follow
-  box and its "Ask for pickup" button from one request (`MK.once()` in `site.js`).
+  box and its "Ask for pickup" and "Tell me when a spot opens" buttons from one request (`MK.once()` in `site.js`).
 - **The emails** are still sent from Klaviyo by `scripts/send-alerts.mjs`, which reads each address's `programs`,
   `camps` and `schools` properties there. The browser tells Klaviyo (public key, as the old form did): a follow
   subscribes the address to the dates list with `follows_from_account: true` and appends to the right property; an

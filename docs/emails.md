@@ -278,8 +278,13 @@ The pieces:
   events in it has its own heading, intro and reason ("you follow music near Bella Vista"), and a stop link for the
   follow and for that program's events. The words are in the feed (`events.words`), from "Events you follow" on
   `/edit/emails/`; the Klaviyo template doesn't change. Before it sends, the job asks the site what programs changed
-  since the build (`changedEvents()`, `withChanges()`); if the site can't say, the emails go with what the build knew.
+  since the build (`siteSays()`, `withChanges()`); if the site can't say, the emails go with what the build knew.
   See "Following events and adding them" in `docs/events.md`.
+- **What a program says about space** (step C3, while either ask about space is on). An entry that names a listing ends
+  with what its manager said, if that is 14 days old or less: "Spots open, said Dec 3." The job reads the answers from the
+  site as it sends (`siteSays()`, `withSpace()`), and the notifications do the same (`push_space()`); if the site can't say,
+  the emails go without it. The words are under "What a program says about space" on `/edit/emails/`, and the Klaviyo
+  template doesn't change. See "Asks about space" in `docs/requests.md`.
 - **"Posted" is read from the repository's history.** The build looks at every commit on the main line that
   touched `data/programs.json`, `data/camps.json` or `data/events.json` and notes the day each date (and each note in `updates`)
   first appeared (`firstSeen` in `build.mjs`), in Philadelphia time. So a date from the monthly check is announced
