@@ -11,6 +11,6 @@
   "eventsImport": true,
   "eventsFollow": true,
   "premiumCta": true,
-  "groupWho": false,
+  "groupWho": true,
   "shareKit": true
 }
