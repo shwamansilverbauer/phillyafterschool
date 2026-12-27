@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-stem-prep-summer-camp-2027-01-04@phillyafterschool.
+ org
+DTSTAMP:20261227T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:STEM Prep summer camp: Summer 2027 early registratio
+ n opens\, at a discounted rate
+DESCRIPTION:https://stempreparatory.org/apply?utm_source=phi
+ llyafterschool.org&utm_medium=referral&utm_campaign=director
+ y&utm_content=calendar\n\nFrom Philly After School: https://
+ phillyafterschool.org/
+URL:https://stempreparatory.org/apply
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:STEM Prep summer camp: Summer 2027 early registr
+ ation opens\, at a discounted rate
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
