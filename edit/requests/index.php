@@ -165,7 +165,7 @@ if ($on && is_file($file)) {
     }
     // Asks about space (step C3): a program or a camp, by kind.
     $say = array('spot' => array('To hear when a spot opens', 'to hear when you have a spot'), 'space' => array('Whether there’s space', 'whether you have space'));
-    foreach ($db->query("SELECT listing, kind, COUNT(*) AS n, MAX(made) AS newest FROM requests WHERE state = 'open' AND kind IN ('spot') GROUP BY listing, kind ORDER BY kind DESC") as $q) {
+    foreach ($db->query("SELECT listing, kind, COUNT(*) AS n, MAX(made) AS newest FROM requests WHERE state = 'open' AND kind IN ('spot', 'space') GROUP BY listing, kind ORDER BY kind DESC") as $q) {
       $key = (string) $q['listing'];
       if (!isset($LISTINGS[$key])) continue;
       if (!isset($rows[$key])) $rows[$key] = array('name' => $LISTINGS[$key][0], 'email' => $LISTINGS[$key][1], 'url' => $LISTINGS[$key][2], 'claimed' => isset($claimed[$key]), 'newest' => '', 'schools' => array(), 'spots' => array());
@@ -199,7 +199,7 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '15 of 16', '15 of 16 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '16 of 16', '16 of 16 on.', false);
   // how many listings are claimed, of all of them (step A3), the hidden test ones left out of both
   if (isset($open['edit/listings/'])) { $n = $num("SELECT COUNT(DISTINCT listing) FROM claims WHERE status = 'ok' AND listing NOT IN ('p:test-listing-premium', 'p:test-listing-free')"); $put('edit/listings/', (string) $n, $n . ' of 436 claimed.', false); }
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
@@ -209,7 +209,7 @@ function admin_counts() {
   // families' asks at listings nobody has claimed, of the kinds that are on
   if (isset($open['edit/requests/'])) {
     if (!true) $put('edit/requests/', '', 'Asks are switched off.', true);
-    else { $n = $num("SELECT COUNT(*) FROM requests r WHERE r.state = 'open' AND r.kind IN ('pickup', 'spot') AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')"); $put('edit/requests/', $n ? (string) $n : '', $n ? $n . ' open ' . ($n === 1 ? 'ask' : 'asks') . ' at listings nobody has claimed.' : 'No ask waiting at an unclaimed listing.', true); }
+    else { $n = $num("SELECT COUNT(*) FROM requests r WHERE r.state = 'open' AND r.kind IN ('pickup', 'spot', 'space') AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.listing = r.listing AND c.status = 'ok')"); $put('edit/requests/', $n ? (string) $n : '', $n ? $n . ' open ' . ($n === 1 ? 'ask' : 'asks') . ' at listings nobody has claimed.' : 'No ask waiting at an unclaimed listing.', true); }
   }
   // People opens only for owners
   if (isset($open['edit/people/'])) { $n = $num('SELECT COUNT(*) FROM editors'); $put('edit/people/', (string) $n, $n . ' on the team, besides the owners.', false); }
