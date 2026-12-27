@@ -1,0 +1,545 @@
+{
+  "run": "camps-2026-12-27",
+  "items": [
+    {
+      "item": "camp:nlarts-summer-camp",
+      "kind": "update",
+      "listing": "c:nlarts-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "ages",
+          "old": "Rising kindergarten to 5th grade, with a counselor-in-training program for grades 6–8",
+          "new": "Rising kindergarten to 6th grade, with a counselor-in-training program for grades 7–9",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "Hoagies: 4th grade through 6th grade",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": "Rising kindergarten to 5th grade, with a counselor-in-training program for grades 6–8",
+          "new": "Rising kindergarten to 6th grade, with a counselor-in-training program for grades 7–9",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "Jr. CiT’s (Counselors in Training): 7th grade through 9th Grade",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "2027 Summer Sessions & Camp Themes",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 15 to August 21, 2026, none the weeks of June 29 and July 20",
+          "new": "June 14 to July 2, 2027, the first three-week block, with no camp the week of July 5; dates for the later blocks aren’t posted yet",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "2027 Summer Sessions & Camp Themes",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 15 to August 21, 2026, none the weeks of June 29 and July 20",
+          "new": "June 14 to July 2, 2027, the first three-week block, with no camp the week of July 5; dates for the later blocks aren’t posted yet",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "Session 1  | June 14th - June 18th",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 15 to August 21, 2026, none the weeks of June 29 and July 20",
+          "new": "June 14 to July 2, 2027, the first three-week block, with no camp the week of July 5; dates for the later blocks aren’t posted yet",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "Session 3  | June 28th - July 2nd",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 15 to August 21, 2026, none the weeks of June 29 and July 20",
+          "new": "June 14 to July 2, 2027, the first three-week block, with no camp the week of July 5; dates for the later blocks aren’t posted yet",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "Please note: There is no camp the week of July 5th - July 9th.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June 15 to August 21, 2026, none the weeks of June 29 and July 20",
+          "new": "June 14 to July 2, 2027, the first three-week block, with no camp the week of July 5; dates for the later blocks aren’t posted yet",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "Each three-week block introduces a new creative concept",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": "After Hours care to 5:30 pm brings the week to $420.",
+          "new": "After Hours care to 5:30 pm brings the week to $440.",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "8:30am-5:30pm / with weekly After Hours - $440 | $420 for additional siblings",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": "$300 a week; $280 for siblings",
+          "new": "$320 a week; $300 for siblings. Counselors-in-training pay $150.",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "8:30am-3:30pm / without After Hours Care - $320 | $300 for additional siblings",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": "$300 a week; $280 for siblings",
+          "new": "$320 a week; $300 for siblings. Counselors-in-training pay $150.",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "8:30am-3:30pm | $150",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": 300,
+          "new": 320,
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "8:30am-3:30pm / without After Hours Care - $320 | $300 for additional siblings",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "Summer 2026 sold out and its waitlist closed.",
+          "new": "The page describes three blocks of three weeks each, with a break between them, but only the first block has dates so far.",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "we'll be exploring one big creative idea through three distinct blocks of programming. Each three-week block introduces a new creative concept",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": "Summer 2026 sold out and its waitlist closed.",
+          "new": "The page describes three blocks of three weeks each, with a break between them, but only the first block has dates so far.",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "Each camp block is separated by a scheduled break in summer programming.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "check.look",
+          "old": "Fees by grade group are in the “Information & Fees” section. Session dates are inside the headings under “Sessions & Themes”, which open on a click.",
+          "new": "Session dates are under “2027 Summer Sessions & Camp Themes”, block by block; fees by grade group are under “Information & Fees”.",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "2027 Summer Sessions & Camp Themes",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "check.notes",
+          "old": "Read with a headless browser on 2026-11-01; the session dates under “Sessions & Themes” come through in the page text without clicking. The old address /summer-art-camp-program is now a menu of programs.",
+          "new": "At the last read the second block had a theme but no session dates, and the third wasn’t shown, so look for those next. A headless browser gets all of it without clicking.",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "2027 Summer Sessions & Camp Themes",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page says registration opens in mid-January, with no day given.",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "Registration openning soon! Mid January.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-27].date",
+          "old": null,
+          "new": "2026-12-27",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "2027 Summer Sessions & Camp Themes",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-27].text",
+          "old": null,
+          "new": "Summer 2027 is posted.",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "2027 Summer Sessions & Camp Themes",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "900146840",
+          "source": "https://www.nlarts.org/summer-art-camp",
+          "quote": "",
+          "read": "2026-12-27",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:stem-prep-summer-camp",
+      "kind": "update",
+      "listing": "c:stem-prep-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June to August, at least 2 weeks; the weeks aren’t posted",
+          "new": "June 21 to August 13, 2027, no camp July 5",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "STEM Summer Camp begins Jun 21.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June to August, at least 2 weeks; the weeks aren’t posted",
+          "new": "June 21 to August 13, 2027, no camp July 5",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Last day of STEM Summer Camp is August 13.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June to August, at least 2 weeks; the weeks aren’t posted",
+          "new": "June 21 to August 13, 2027, no camp July 5",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Closed Jul 5 (Independence Day Observed).",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": "June to August, at least 2 weeks; the weeks aren’t posted",
+          "new": "June 21 to August 13, 2027, no camp July 5",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site.",
+          "new": "Early registration, at a discounted rate, opens January 4, 2027. Registration opens to all families January 24, 2027.",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Mon, Jan 4",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site.",
+          "new": "Early registration, at a discounted rate, opens January 4, 2027. Registration opens to all families January 24, 2027.",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Summer Camp Early Registration Opens — Discounted Rate",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site.",
+          "new": "Early registration, at a discounted rate, opens January 4, 2027. Registration opens to all families January 24, 2027.",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Sun, Jan 24\nSummer Camp Registration Opens — All Families",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site.",
+          "new": "Early registration, at a discounted rate, opens January 4, 2027. Registration opens to all families January 24, 2027.",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://stempreparatory.org/calendar].label",
+          "old": null,
+          "new": "STEM Prep calendar",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://stempreparatory.org/calendar].url",
+          "old": null,
+          "new": "https://stempreparatory.org/calendar",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "check.url",
+          "old": "https://stempreparatory.org/programs",
+          "new": "https://stempreparatory.org/calendar",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "check.look",
+          "old": "Open the “Programs” tab under the heading; the Summer Camp card is under “Events & Camps”. Rates are behind the “View Rates” button (a JotForm).",
+          "new": "The calendar lists every day of the year by month: sign-up days are in January, the first day of camp in June and the last in August. Rates are behind the “View Rates” button on the Programs page (a JotForm).",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "check.notes",
+          "old": "The old address, /stem-summer-camp, returns 404. The site also has a cookie banner (decline it).",
+          "new": "The whole calendar is in the page text for a headless browser. The Programs page has the Summer Camp card but no dates.",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].date",
+          "old": null,
+          "new": "2027-01-04",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Mon, Jan 4",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].date",
+          "old": null,
+          "new": "2027-01-04",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Summer Camp Early Registration Opens — Discounted Rate",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].date",
+          "old": null,
+          "new": "2027-01-04",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].label",
+          "old": null,
+          "new": "Summer 2027 early registration opens, at a discounted rate",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Mon, Jan 4",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].label",
+          "old": null,
+          "new": "Summer 2027 early registration opens, at a discounted rate",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Summer Camp Early Registration Opens — Discounted Rate",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].label",
+          "old": null,
+          "new": "Summer 2027 early registration opens, at a discounted rate",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].kind",
+          "old": null,
+          "new": "open",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Mon, Jan 4",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].kind",
+          "old": null,
+          "new": "open",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Summer Camp Early Registration Opens — Discounted Rate",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04].kind",
+          "old": null,
+          "new": "open",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-24].date",
+          "old": null,
+          "new": "2027-01-24",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Sun, Jan 24\nSummer Camp Registration Opens — All Families",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-24].date",
+          "old": null,
+          "new": "2027-01-24",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-24].label",
+          "old": null,
+          "new": "Summer 2027 registration opens to all families",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Sun, Jan 24\nSummer Camp Registration Opens — All Families",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-24].label",
+          "old": null,
+          "new": "Summer 2027 registration opens to all families",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-24].kind",
+          "old": null,
+          "new": "open",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "Sun, Jan 24\nSummer Camp Registration Opens — All Families",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-24].kind",
+          "old": null,
+          "new": "open",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-27].date",
+          "old": null,
+          "new": "2026-12-27",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "updates[2026-12-27].text",
+          "old": null,
+          "new": "Summer 2027 is posted.",
+          "source": "https://stempreparatory.org/calendar",
+          "quote": "View our full program schedule for August 2026 through August 2027.",
+          "read": "2026-12-27",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:fleisher-art-memorial-camp",
+      "kind": "update",
+      "listing": "c:fleisher-art-memorial-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:seaport-summer-camp",
+      "kind": "update",
+      "listing": "c:seaport-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:taller-puertorriqueno-camp",
+      "kind": "update",
+      "listing": "c:taller-puertorriqueno-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:skateboard-academy-rizzo-rink",
+      "kind": "update",
+      "listing": "c:skateboard-academy-rizzo-rink",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:ymca-day-camps",
+      "kind": "update",
+      "listing": "c:ymca-day-camps",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:greene-street-friends-summerfriends",
+      "kind": "update",
+      "listing": "c:greene-street-friends-summerfriends",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:riverbend-gladwyne-camp",
+      "kind": "update",
+      "listing": "c:riverbend-gladwyne-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:philadelphia-dance-academy",
+      "kind": "update",
+      "listing": "c:philadelphia-dance-academy",
+      "outcome": "no-change",
+      "fields": []
+    }
+  ]
+}
