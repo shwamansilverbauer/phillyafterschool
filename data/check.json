@@ -9335,9 +9335,9 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 91,
-      "showingNextSummer": 53,
-      "needingABrowser": 51,
+      "camps": 94,
+      "showingNextSummer": 54,
+      "needingABrowser": 53,
       "needingAPerson": 2,
       "notReadYet": 39
     },
@@ -9702,6 +9702,17 @@
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
+        "camp": "ardmore-avenue-youth-camp",
+        "name": "Ardmore Avenue Youth Camp",
+        "season": 2026,
+        "checked": "2026-12-27",
+        "url": "https://aaccnow.org/aacc-youth-camp",
+        "how": "browser",
+        "look": "Dates and hours are in the first paragraph; prices for residents and non-residents are below it, then ages.",
+        "notes": "Read in a browser on 2026-12-27.",
+        "signup": "For 2026, the form and payment were due June 20."
+      },
+      {
         "camp": "fleisher-art-memorial-camp",
         "name": "Fleisher Art Memorial",
         "season": 2026,
@@ -9711,6 +9722,17 @@
         "look": "The page describes summer camp by age group. The dates come in a news post on the same site, headed “Summer Camp Registration is Open!”.",
         "notes": "The page itself showed no dates or prices at the last read, and its “Summer Camp” link led to a page not found. The street address is Fleisher’s own building.",
         "signup": "Sign-ups for 2026 opened January 12."
+      },
+      {
+        "camp": "project-home-summer-camp",
+        "name": "Project HOME K-8 Summer Camp",
+        "season": 2026,
+        "checked": "2026-12-27",
+        "url": "https://www.projecthome.org/k-8-after-school",
+        "how": "browser",
+        "look": "The K-8 page has one paragraph on summer camp. Dates, hours and prices are on the year’s application form, a JotForm.",
+        "notes": "The 2026 form is form.jotform.com/260567407079161. A new form is made each year, so search for “Project HOME K-8 Summer Camp 2027 application”.",
+        "signup": "The 2026–27 after-school application also lets a family ask for a summer place."
       },
       {
         "camp": "seaport-summer-camp",
@@ -10279,6 +10301,16 @@
         "look": "The Summer Dance Programs page lists each program with Old City and Ardmore session tables (dates, hours, tuition) that open on a click under each heading; a headless browser gets their text.",
         "notes": "An older, undated page at /programs/summer-program2/ has prices that look like 2023. Do not use it.",
         "signup": "The page says summer enrollment opens December 1; its programs are headed 2027."
+      },
+      {
+        "camp": "quintessence-theatre-camp",
+        "name": "Quintessence Theatre Camp",
+        "season": 2027,
+        "checked": "2026-12-27",
+        "url": "https://www.quintessencetheatre.org/camp",
+        "how": "fetch",
+        "look": "The dates and ages are at the top of the camp page, with one line a week below. Prices and hours weren’t there on 2026-12-27.",
+        "notes": "The 2026 sessions, with prices and hours, are at /summer-camp-past. The site answers HTTP 429 when several pages are opened at once."
       },
       {
         "camp": "riverbend-gladwyne-camp",
