@@ -1,0 +1,823 @@
+{
+  "run": "camps-2026-12-27-held",
+  "items": [
+    {
+      "item": "camp:quintessence-theatre-camp",
+      "kind": "new-listing",
+      "listing": "c:quintessence-theatre-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Quintessence Theatre Camp",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "Quintessence Theatre Camp is part of our mission to develop the next generation of classical theatre lovers.",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Theatre games and exercises that build an original adaptation of a classic, from Winnie the Pooh to Shakespeare. Each week ends with a performance.",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "Using theatre games and exploratory exercises to develop an original adaptation of a classical piece of literature, each week ends with a performance.",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "theater"
+          ],
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "Quintessence Theatre Camp is part of our mission to develop the next generation of classical theatre lovers.",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 5–17, varying by session",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "AGES 5-17",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 5,
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "AGES 5-17",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 17,
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "AGES 5-17",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "2027 AGES 5-17",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to August 13, 2027, one theme a week, except a two-week session July 19 to 30",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "JUNE 21 - AUG 13 2027",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to August 13, 2027, one theme a week, except a two-week session July 19 to 30",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "July 19-30// Phoenix & Turtle Club Players Present",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Not posted yet",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "Quintessence Theatre Camp is part of our mission to develop the next generation of classical theatre lovers.",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Not posted yet",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "Quintessence Theatre Camp is part of our mission to develop the next generation of classical theatre lovers.",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "cost is a barrier for you, we do have scholarship opportunities available",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "Scholarships are available for families for whom cost is a barrier.",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "If you are interested in our summer camp programs, but cost is a barrier for you, we do have scholarship opportunities available.",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "7137 Germantown Ave",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "7137 Germantown Ave., (Mt. Airy) Philadelphia, PA 19119",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Mount Airy"
+          ],
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "7137 Germantown Ave., (Mt. Airy) Philadelphia, PA 19119",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-987-4450",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "215-987-4450",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.quintessencetheatre.org/camp",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "Quintessence Theatre Camp is part of our mission to develop the next generation of classical theatre lovers.",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page doesn’t say which ages each session takes, or where it meets; the address is the theater’s. The first week is shared with the Philadelphia School of Circus Arts.",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "Quintessence Theatre & Philadelphia School for Circus Arts Presents: Once Upon a Circus!",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "270469276",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.quintessencetheatre.org/camp].label",
+          "old": null,
+          "new": "Quintessence Theatre summer camp",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "Quintessence Theatre Camp is part of our mission to develop the next generation of classical theatre lovers.",
+          "read": "2026-12-27",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.quintessencetheatre.org/camp].url",
+          "old": null,
+          "new": "https://www.quintessencetheatre.org/camp",
+          "source": "https://www.quintessencetheatre.org/camp",
+          "quote": "Quintessence Theatre Camp is part of our mission to develop the next generation of classical theatre lovers.",
+          "read": "2026-12-27",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:project-home-summer-camp",
+      "kind": "new-listing",
+      "listing": "c:project-home-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Project HOME K-8 Summer Camp",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "The Project HOME K-8 Program runs Monday through Friday",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Six weeks of literacy and math, engineering and coding projects in a STEAM lab, yoga, dance and water play, with weekly trips.",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "Summer Camp runs for six weeks in July and August. Students develop literacy and math skills, create engineering and coding projects in our STEAM lab, engage in fun activities such as yoga, dance, and water play, and go on weekly trips.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "stem"
+          ],
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "Summer Camp runs for six weeks in July and August.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Rising kindergarten (age 5) to rising 8th grade",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "The Summer Camp is open to all rising Kindergarten (must be 5 years old) through rising 8th Grade students.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 5,
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "rising Kindergarten (must be 5 years old)",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 13,
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "through rising 8th Grade students",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "K-8 Summer Camp 2026 Application",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 29 to August 7, 2026",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "Summer Camp dates are Monday, June 29 - Friday, August 7.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 29 to August 7, 2026",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "K-8 Summer Camp 2026 Application",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8:30 am to 4 pm for kindergarten to 5th grade; 9:30 am to 4 pm for 6th to 8th grade",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "K-5th Grades: 8:30 am - 4:00 pm (Thursday Trip Days)",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8:30 am to 4 pm for kindergarten to 5th grade; 9:30 am to 4 pm for 6th to 8th grade",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "Middle School (6-8th Grades): 9:30 am - 4:00 pm",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$210 for one child, $395 for two, $555 for three or $690 for four, with an ELRC (child care subsidy) application, which every family must send in. Meals are included.",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "1 child ($210)",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$210 for one child, $395 for two, $555 for three or $690 for four, with an ELRC (child care subsidy) application, which every family must send in. Meals are included.",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "2 children ($395)",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$210 for one child, $395 for two, $555 for three or $690 for four, with an ELRC (child care subsidy) application, which every family must send in. Meals are included.",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "3 children ($555)",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$210 for one child, $395 for two, $555 for three or $690 for four, with an ELRC (child care subsidy) application, which every family must send in. Meals are included.",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "4 children ($690)",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$210 for one child, $395 for two, $555 for three or $690 for four, with an ELRC (child care subsidy) application, which every family must send in. Meals are included.",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "There is a fee to attend program, and all families must submit an ELRC application.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "There is a fee to attend program",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "Free if the family’s ELRC application is accepted.",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "If ELRC application is accepted, free.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1936 N Judson St",
+          "source": "https://www.projecthome.org/honickman-learning-center-comcast-technology-labs",
+          "quote": "1936 N Judson Street",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "North Philadelphia"
+          ],
+          "source": "https://www.projecthome.org/honickman-learning-center-comcast-technology-labs",
+          "quote": "In The Heart Of North Philadelphia",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-235-2900",
+          "source": "https://www.projecthome.org/honickman-learning-center-comcast-technology-labs",
+          "quote": "215-235-2900",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.projecthome.org/k-8-after-school",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "Summer Camp runs for six weeks in July and August.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://form.jotform.com/262105347305146",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "Summer Camp runs for six weeks in July and August.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The 2026–27 after-school application also lets a family ask for a summer place.",
+          "source": "https://form.jotform.com/262105347305146",
+          "quote": "K-8 After School & Summer Program Application 2026-2027",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The prices are from the 2026 application, which doesn’t say whether they are for a week or the whole camp. Children in ZIP codes 19121 and 19132 get priority, and campers attend at least 4 days a week.",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "Priority will be given for children living in 19121 and 19132 zip codes.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The prices are from the 2026 application, which doesn’t say whether they are for a week or the whole camp. Children in ZIP codes 19121 and 19132 get priority, and campers attend at least 4 days a week.",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "Your child(ren) must attend the program at least 4 days a week",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The prices are from the 2026 application, which doesn’t say whether they are for a week or the whole camp. Children in ZIP codes 19121 and 19132 get priority, and campers attend at least 4 days a week.",
+          "source": "https://form.jotform.com/260567407079161",
+          "quote": "K-8 Summer Camp 2026 Application",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "232555950",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.projecthome.org/k-8-after-school].label",
+          "old": null,
+          "new": "Project HOME K-8 program",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "Summer Camp runs for six weeks in July and August.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.projecthome.org/k-8-after-school].url",
+          "old": null,
+          "new": "https://www.projecthome.org/k-8-after-school",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "Summer Camp runs for six weeks in July and August.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://form.jotform.com/260567407079161].label",
+          "old": null,
+          "new": "Project HOME K-8 Summer Camp 2026 application",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "Summer Camp runs for six weeks in July and August.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://form.jotform.com/260567407079161].url",
+          "old": null,
+          "new": "https://form.jotform.com/260567407079161",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "Summer Camp runs for six weeks in July and August.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.projecthome.org/honickman-learning-center-comcast-technology-labs].label",
+          "old": null,
+          "new": "Honickman Learning Center",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "Summer Camp runs for six weeks in July and August.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.projecthome.org/honickman-learning-center-comcast-technology-labs].url",
+          "old": null,
+          "new": "https://www.projecthome.org/honickman-learning-center-comcast-technology-labs",
+          "source": "https://www.projecthome.org/k-8-after-school",
+          "quote": "Summer Camp runs for six weeks in July and August.",
+          "read": "2026-12-27",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:ardmore-avenue-youth-camp",
+      "kind": "new-listing",
+      "listing": "c:ardmore-avenue-youth-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Ardmore Avenue Youth Camp",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "ARDMORE AVENUE YOUTH CAMP",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A long-running six-week day camp at the Ardmore Avenue Community Center, with arts and crafts, games, group activities, special events and weekly day trips.",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "Participants will be involved in a range of activities including arts and crafts, games, group activities and special events. Weekly day trips will be a part of the programming for which additional fees will be charged. AAYC runs for 6 weeks.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp"
+          ],
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "ARDMORE AVENUE YOUTH CAMP",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 6–12, after kindergarten",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "This camp accepts campers ages 6 (having attended kindergarten) to 12.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 6,
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "This camp accepts campers ages 6 (having attended kindergarten) to 12.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 12,
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "This camp accepts campers ages 6 (having attended kindergarten) to 12.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "starting Monday, June 22, 2026",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 22 to July 31, 2026, as one six-week session",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "starting Monday, June 22, 2026, and will continue each weekday from 9:00 AM to 3:00 PM until Friday, July 31,2026.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3 pm",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "will continue each weekday from 9:00 AM to 3:00 PM",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$540 for the whole six weeks, $840 for two children and $1,140 for three; Lower Merion Township residents pay $450, $750 and $1,050. Weekly day trips cost extra.",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "1 CAMPER- $540",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$540 for the whole six weeks, $840 for two children and $1,140 for three; Lower Merion Township residents pay $450, $750 and $1,050. Weekly day trips cost extra.",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "2 CAMPERS- $840",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$540 for the whole six weeks, $840 for two children and $1,140 for three; Lower Merion Township residents pay $450, $750 and $1,050. Weekly day trips cost extra.",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "3 CAMPERS- $1140",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$540 for the whole six weeks, $840 for two children and $1,140 for three; Lower Merion Township residents pay $450, $750 and $1,050. Weekly day trips cost extra.",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "1 CAMPER- $450",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$540 for the whole six weeks, $840 for two children and $1,140 for three; Lower Merion Township residents pay $450, $750 and $1,050. Weekly day trips cost extra.",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "2 CAMPERS- $750",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$540 for the whole six weeks, $840 for two children and $1,140 for three; Lower Merion Township residents pay $450, $750 and $1,050. Weekly day trips cost extra.",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "3 CAMPERS- $1050",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$540 for the whole six weeks, $840 for two children and $1,140 for three; Lower Merion Township residents pay $450, $750 and $1,050. Weekly day trips cost extra.",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "Prices below are for your Camper's entire 6-week summer session.",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "1 CAMPER- $540",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "117 Ardmore Ave, Ardmore, PA 19003",
+          "source": "https://aaccnow.org/",
+          "quote": "Visit us at 117 Ardmore Ave, Ardmore Pa, 19003",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Ardmore, PA",
+          "source": "https://aaccnow.org/",
+          "quote": "Visit us at 117 Ardmore Ave, Ardmore Pa, 19003",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-896-7256",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "(610) 896-7256",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://aaccnow.org/aacc-youth-camp",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "ARDMORE AVENUE YOUTH CAMP",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "For 2026, the form and payment were due June 20.",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "make payment below by June 20th to reserve your Camper's space",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "For 2026, the form and payment were due June 20.",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "Registration for the upcoming 2026 Season is now open!",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page doesn’t say where camp meets. The address is the center’s temporary one, so ask before you sign up.",
+          "source": "https://aaccnow.org/",
+          "quote": "operating from a temporary location",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231741156",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://aaccnow.org/aacc-youth-camp].label",
+          "old": null,
+          "new": "Ardmore Avenue Youth Camp",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "ARDMORE AVENUE YOUTH CAMP",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://aaccnow.org/aacc-youth-camp].url",
+          "old": null,
+          "new": "https://aaccnow.org/aacc-youth-camp",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "ARDMORE AVENUE YOUTH CAMP",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://aaccnow.org/].label",
+          "old": null,
+          "new": "Ardmore Avenue Community Center",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "ARDMORE AVENUE YOUTH CAMP",
+          "read": "2026-12-27",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://aaccnow.org/].url",
+          "old": null,
+          "new": "https://aaccnow.org/",
+          "source": "https://aaccnow.org/aacc-youth-camp",
+          "quote": "ARDMORE AVENUE YOUTH CAMP",
+          "read": "2026-12-27",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}

@@ -217,6 +217,142 @@
    ]
   },
   {
+   "id": "quintessence-theatre-camp",
+   "name": "Quintessence Theatre Camp",
+   "what": "Theatre games and exercises that build an original adaptation of a classic, from Winnie the Pooh to Shakespeare. Each week ends with a performance.",
+   "types": [
+    "theater"
+   ],
+   "ages": "Ages 5–17, varying by session",
+   "ageMin": 5,
+   "ageMax": 17,
+   "season": 2027,
+   "weeks": "June 21 to August 13, 2027, one theme a week, except a two-week session July 19 to 30",
+   "hours": "Not posted yet",
+   "cost": "Not posted yet",
+   "price": "paid",
+   "aid": "Scholarships are available for families for whom cost is a barrier.",
+   "address": "7137 Germantown Ave",
+   "neighborhoods": [
+    "Mount Airy"
+   ],
+   "phone": "215-987-4450",
+   "website": "https://www.quintessencetheatre.org/camp",
+   "note": "The page doesn’t say which ages each session takes, or where it meets; the address is the theater’s. The first week is shared with the Philadelphia School of Circus Arts.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "270469276"
+   },
+   "sources": [
+    {
+     "label": "Quintessence Theatre summer camp",
+     "url": "https://www.quintessencetheatre.org/camp"
+    }
+   ],
+   "checked": "2026-12-27",
+   "check": {
+    "url": "https://www.quintessencetheatre.org/camp",
+    "how": "fetch",
+    "look": "The dates and ages are at the top of the camp page, with one line a week below. Prices and hours weren’t there on 2026-12-27.",
+    "notes": "The 2026 sessions, with prices and hours, are at /summer-camp-past. The site answers HTTP 429 when several pages are opened at once."
+   }
+  },
+  {
+   "id": "project-home-summer-camp",
+   "name": "Project HOME K-8 Summer Camp",
+   "what": "Six weeks of literacy and math, engineering and coding projects in a STEAM lab, yoga, dance and water play, with weekly trips.",
+   "types": [
+    "daycamp",
+    "stem"
+   ],
+   "ages": "Rising kindergarten (age 5) to rising 8th grade",
+   "ageMin": 5,
+   "ageMax": 13,
+   "season": 2026,
+   "weeks": "June 29 to August 7, 2026",
+   "hours": "8:30 am to 4 pm for kindergarten to 5th grade; 9:30 am to 4 pm for 6th to 8th grade",
+   "cost": "$210 for one child, $395 for two, $555 for three or $690 for four, with an ELRC (child care subsidy) application, which every family must send in. Meals are included.",
+   "price": "paid",
+   "aid": "Free if the family’s ELRC application is accepted.",
+   "address": "1936 N Judson St",
+   "neighborhoods": [
+    "North Philadelphia"
+   ],
+   "phone": "215-235-2900",
+   "website": "https://www.projecthome.org/k-8-after-school",
+   "registerUrl": "https://form.jotform.com/262105347305146",
+   "signup": "The 2026–27 after-school application also lets a family ask for a summer place.",
+   "note": "The prices are from the 2026 application, which doesn’t say whether they are for a week or the whole camp. Children in ZIP codes 19121 and 19132 get priority, and campers attend at least 4 days a week.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "232555950"
+   },
+   "sources": [
+    {
+     "label": "Project HOME K-8 program",
+     "url": "https://www.projecthome.org/k-8-after-school"
+    },
+    {
+     "label": "Project HOME K-8 Summer Camp 2026 application",
+     "url": "https://form.jotform.com/260567407079161"
+    },
+    {
+     "label": "Honickman Learning Center",
+     "url": "https://www.projecthome.org/honickman-learning-center-comcast-technology-labs"
+    }
+   ],
+   "checked": "2026-12-27",
+   "check": {
+    "url": "https://www.projecthome.org/k-8-after-school",
+    "how": "browser",
+    "look": "The K-8 page has one paragraph on summer camp. Dates, hours and prices are on the year’s application form, a JotForm.",
+    "notes": "The 2026 form is form.jotform.com/260567407079161. A new form is made each year, so search for “Project HOME K-8 Summer Camp 2027 application”."
+   }
+  },
+  {
+   "id": "ardmore-avenue-youth-camp",
+   "name": "Ardmore Avenue Youth Camp",
+   "what": "A long-running six-week day camp at the Ardmore Avenue Community Center, with arts and crafts, games, group activities, special events and weekly day trips.",
+   "types": [
+    "daycamp"
+   ],
+   "ages": "Ages 6–12, after kindergarten",
+   "ageMin": 6,
+   "ageMax": 12,
+   "season": 2026,
+   "weeks": "June 22 to July 31, 2026, as one six-week session",
+   "hours": "9 am to 3 pm",
+   "cost": "$540 for the whole six weeks, $840 for two children and $1,140 for three; Lower Merion Township residents pay $450, $750 and $1,050. Weekly day trips cost extra.",
+   "price": "paid",
+   "address": "117 Ardmore Ave, Ardmore, PA 19003",
+   "town": "Ardmore, PA",
+   "phone": "610-896-7256",
+   "website": "https://aaccnow.org/aacc-youth-camp",
+   "signup": "For 2026, the form and payment were due June 20.",
+   "note": "The camp page doesn’t say where camp meets. The address is the center’s temporary one, so ask before you sign up.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "231741156"
+   },
+   "sources": [
+    {
+     "label": "Ardmore Avenue Youth Camp",
+     "url": "https://aaccnow.org/aacc-youth-camp"
+    },
+    {
+     "label": "Ardmore Avenue Community Center",
+     "url": "https://aaccnow.org/"
+    }
+   ],
+   "checked": "2026-12-27",
+   "check": {
+    "url": "https://aaccnow.org/aacc-youth-camp",
+    "how": "browser",
+    "look": "Dates and hours are in the first paragraph; prices for residents and non-residents are below it, then ages.",
+    "notes": "Read in a browser on 2026-12-27."
+   }
+  },
+  {
    "id": "movemakers-camp",
    "name": "MoveMakers Philly",
    "what": "Hip hop dance or parkour and karate, with arts and crafts, outdoor play and games.",
