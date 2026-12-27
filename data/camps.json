@@ -92,7 +92,7 @@
           "url": "https://fleisher.org/children-and-youth-programs-2/"
         }
       ],
-      "checked": "2026-12-22",
+      "checked": "2026-12-27",
       "check": {
         "url": "https://fleisher.org/children-and-youth-programs-2/",
         "how": "fetch",
@@ -1322,7 +1322,7 @@
           "url": "https://philadelphiadanceacademy.com/summer-program/"
         }
       ],
-      "checked": "2026-12-19",
+      "checked": "2026-12-27",
       "check": {
         "url": "https://philadelphiadanceacademy.com/summer-program/",
         "how": "fetch",
@@ -1720,7 +1720,7 @@
           "url": "https://www.phillyseaport.org/camp"
         }
       ],
-      "checked": "2026-12-22",
+      "checked": "2026-12-27",
       "check": {
         "url": "https://www.phillyseaport.org/camp",
         "how": "fetch",
@@ -1758,7 +1758,7 @@
           "url": "https://tallerpr.org/education/summer-camp/"
         }
       ],
-      "checked": "2026-12-22",
+      "checked": "2026-12-27",
       "check": {
         "url": "https://tallerpr.org/education/summer-camp/",
         "how": "browser",
@@ -1853,7 +1853,7 @@
           "url": "https://www.philaymca.org/app/uploads/2026/12/Roxborough-YMCA-Day-Camp-2027-Summer-Planner.pdf"
         }
       ],
-      "checked": "2026-12-20",
+      "checked": "2026-12-27",
       "check": {
         "url": "https://www.philaymca.org/camps/summer-day-camp/",
         "how": "browser",
@@ -1986,15 +1986,15 @@
       "types": [
         "art"
       ],
-      "ages": "Rising kindergarten to 5th grade, with a counselor-in-training program for grades 6–8",
+      "ages": "Rising kindergarten to 6th grade, with a counselor-in-training program for grades 7–9",
       "ageMin": 5,
       "ageMax": 13,
-      "season": 2026,
-      "weeks": "June 15 to August 21, 2026, none the weeks of June 29 and July 20",
+      "season": 2027,
+      "weeks": "June 14 to July 2, 2027, the first three-week block, with no camp the week of July 5; dates for the later blocks aren’t posted yet",
       "hours": "8:30 am to 3:30 pm",
-      "extended": "After Hours care to 5:30 pm brings the week to $420.",
-      "cost": "$300 a week; $280 for siblings",
-      "weekly": 300,
+      "extended": "After Hours care to 5:30 pm brings the week to $440.",
+      "cost": "$320 a week; $300 for siblings. Counselors-in-training pay $150.",
+      "weekly": 320,
       "aid": "Scholarship awards are available.",
       "address": "700–702 N 3rd St",
       "neighborhoods": [
@@ -2002,7 +2002,7 @@
       ],
       "website": "https://www.nlarts.org/summer-art-camp",
       "price": "paid",
-      "note": "Summer 2026 sold out and its waitlist closed.",
+      "note": "The page describes three blocks of three weeks each, with a break between them, but only the first block has dates so far.",
       "program": "nlarts",
       "sources": [
         {
@@ -2010,12 +2010,23 @@
           "url": "https://www.nlarts.org/summer-art-camp"
         }
       ],
-      "checked": "2026-12-22",
+      "checked": "2026-12-27",
       "check": {
         "url": "https://www.nlarts.org/summer-art-camp",
         "how": "browser",
-        "look": "Fees by grade group are in the “Information & Fees” section. Session dates are inside the headings under “Sessions & Themes”, which open on a click.",
-        "notes": "Read with a headless browser on 2026-11-01; the session dates under “Sessions & Themes” come through in the page text without clicking. The old address /summer-art-camp-program is now a menu of programs."
+        "look": "Session dates are under “2027 Summer Sessions & Camp Themes”, block by block; fees by grade group are under “Information & Fees”.",
+        "notes": "At the last read the second block had a theme but no session dates, and the third wasn’t shown, so look for those next. A headless browser gets all of it without clicking."
+      },
+      "signup": "The page says registration opens in mid-January, with no day given.",
+      "updates": [
+        {
+          "date": "2026-12-27",
+          "text": "Summer 2027 is posted."
+        }
+      ],
+      "vouch": {
+        "kind": "nonprofit",
+        "ein": "900146840"
       }
     },
     {
@@ -2612,7 +2623,7 @@
           "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp"
         }
       ],
-      "checked": "2026-12-22",
+      "checked": "2026-12-27",
       "check": {
         "url": "https://theskateboardacademycom.bigcartel.com/product/rizzo-rink-sumer-sk8-camp",
         "how": "browser",
@@ -2727,8 +2738,8 @@
       "ages": "Ages 3–10",
       "ageMin": 3,
       "ageMax": 10,
-      "season": 2026,
-      "weeks": "June to August, at least 2 weeks; the weeks aren’t posted",
+      "season": 2027,
+      "weeks": "June 21 to August 13, 2027, no camp July 5",
       "hours": "Full days (the hours aren’t posted)",
       "cost": "Not on the site: the rates come from a “View Rates” form",
       "price": "paid",
@@ -2739,21 +2750,43 @@
       "phone": "267-687-2402",
       "website": "https://stempreparatory.org/programs",
       "registerUrl": "https://stempreparatory.org/apply",
-      "signup": "No dates or prices are posted for summer 2027 yet. Apply or schedule a tour on the site.",
+      "signup": "Early registration, at a discounted rate, opens January 4, 2027. Registration opens to all families January 24, 2027.",
       "note": "Minimum enrollment is 2 weeks.",
       "sources": [
         {
           "label": "STEM Prep programs",
           "url": "https://stempreparatory.org/programs"
+        },
+        {
+          "label": "STEM Prep calendar",
+          "url": "https://stempreparatory.org/calendar"
         }
       ],
-      "checked": "2026-12-22",
+      "checked": "2026-12-27",
       "check": {
-        "url": "https://stempreparatory.org/programs",
+        "url": "https://stempreparatory.org/calendar",
         "how": "browser",
-        "look": "Open the “Programs” tab under the heading; the Summer Camp card is under “Events & Camps”. Rates are behind the “View Rates” button (a JotForm).",
-        "notes": "The old address, /stem-summer-camp, returns 404. The site also has a cookie banner (decline it)."
-      }
+        "look": "The calendar lists every day of the year by month: sign-up days are in January, the first day of camp in June and the last in August. Rates are behind the “View Rates” button on the Programs page (a JotForm).",
+        "notes": "The whole calendar is in the page text for a headless browser. The Programs page has the Summer Camp card but no dates."
+      },
+      "dates": [
+        {
+          "date": "2027-01-04",
+          "label": "Summer 2027 early registration opens, at a discounted rate",
+          "kind": "open"
+        },
+        {
+          "date": "2027-01-24",
+          "label": "Summer 2027 registration opens to all families",
+          "kind": "open"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-27",
+          "text": "Summer 2027 is posted."
+        }
+      ]
     },
     {
       "id": "camp-nerd-street",
@@ -3070,7 +3103,7 @@
           "url": "https://greenestreetfriends.org/summerfriends"
         }
       ],
-      "checked": "2026-12-20",
+      "checked": "2026-12-27",
       "check": {
         "url": "https://greenestreetfriends.org/summerfriends",
         "how": "fetch",
@@ -3326,7 +3359,7 @@
           "url": "https://www.riverbendeec.org/summercamp/gladwyne"
         }
       ],
-      "checked": "2026-12-20",
+      "checked": "2026-12-27",
       "check": {
         "url": "https://www.riverbendeec.org/summercamp/gladwyne",
         "how": "browser",
@@ -4548,7 +4581,7 @@
     {
       "name": "Philadelphia Youth Basketball Early Years Summer Learning Camp",
       "url": "https://www.phillyyouthbasketball.org/programs",
-      "why": "Found on 2026-12-12: its programs page names an Early Years Summer Learning Camp for kindergarten to 4th grade at its center at 4250 Wissahickon Ave, but gives no dates, hours or cost. Still the same on 2026-12-20."
+      "why": "Found on 2026-12-12: its programs page names an Early Years Summer Learning Camp for kindergarten to 4th grade at its center at 4250 Wissahickon Ave, but gives no dates, hours or cost. Still the same on 2026-12-20. Still the same on 2026-12-27."
     },
     {
       "name": "Briar Bush Nature Center summer camps",
@@ -4624,6 +4657,31 @@
       "name": "Westfield Friends School Summer Camp (Cinnaminson)",
       "url": "https://www.westfieldfriends.org/apps/pages/summer-camp",
       "why": "Read on 2026-12-26: an eight-week day camp for ages 2 to rising 4th grade, but its page says to check back in the spring for 2027 dates and rates. As a New Jersey camp it must also be found on the state’s list of licensed youth camps."
+    },
+    {
+      "name": "Elite Sports Factory Sports Fun Day Camp",
+      "url": "https://elitesportsfactory.com/philadelphia-summer-camp",
+      "why": "Read on 2026-12-27: a day camp for ages 6–14 in Manayunk, 9 am to 3 pm at $395 a week, but its weeks (June 14–18 to August 30–September 3) are headed 2026 while the days fit 2027, and another page says 2027 dates are coming soon."
+    },
+    {
+      "name": "Skilladelphia Summer Camp",
+      "url": "https://www.skilladelphia.org/summer-camps",
+      "why": "Read on 2026-12-27: four weeks of basketball camp in July and August 2026, 8:30 am to 2:30 pm at $450 a week, but the page doesn’t say where camp meets or which ages it takes."
+    },
+    {
+      "name": "Philadelphia Gymnastics Center Summer Camp (Conshohocken)",
+      "url": "https://philadelphiagymnastics.com/camps-clinics/summer-camps/",
+      "why": "Nothing outside it stands behind it yet. Read on 2026-12-27: summer 2027 is posted (June 21 to August 27, 2027, full days $100 for ages 4–14 and half days $60 for ages 4–5, at 200 W. Ridge Pike)."
+    },
+    {
+      "name": "Camp Plex at Philly SkatePlex",
+      "url": "https://phillyskateplex.com/camp-plex-2/",
+      "why": "Nothing outside it stands behind it yet. Read on 2026-12-27: one week for ages 4–12 in Northeast Philadelphia (August 17 to 21, 2026, 9 am to 3:30 pm, $275)."
+    },
+    {
+      "name": "Burlington County Footlighters Summer Camp (Cinnaminson)",
+      "url": "https://www.bcfootlighters.com/summer-camp",
+      "why": "Read on 2026-12-27: a four-week theater camp for ages 5–15, still showing summer 2026 ($900 a session). As a New Jersey camp it must also be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser that day."
     }
   ],
   "dropped": [
@@ -5244,8 +5302,8 @@
       "website": "https://hedgerowtheatre.org/",
       "town": "Rose Valley, PA",
       "camp": null,
-      "checked": null,
-      "note": "Runs a summer theatre camp, according to a search; on 2026-12-24 its home page opened with no camp on it, and its Theatre School page answered HTTP 429."
+      "checked": "2026-12-27",
+      "note": "Its Theatre School page showed only a winter musical for ages 8 to 16 on 2026-12-27, with no summer camp yet."
     },
     {
       "name": "Darlington Arts Center",
@@ -5361,8 +5419,8 @@
       "website": "https://elitesportsfactory.com/",
       "town": "Philadelphia",
       "camp": null,
-      "checked": "2026-12-25",
-      "note": "Runs sports day camps at $395 a week; its page still showed 2026 on 2026-12-25, and nothing outside it is known to stand behind it."
+      "checked": "2026-12-27",
+      "note": "Runs sports day camps at $395 a week; in todo, as its page heads the weeks 2026 but the days fit 2027."
     },
     {
       "name": "Yous Fitfulness",
@@ -5471,6 +5529,51 @@
       "camp": null,
       "checked": null,
       "note": "Runs the Triple A Summer Camp, according to a search; its page came back empty to a browser on 2026-12-26."
+    },
+    {
+      "name": "Quintessence Theatre",
+      "kind": "arts",
+      "website": "https://www.quintessencetheatre.org/",
+      "town": "Philadelphia",
+      "camp": null,
+      "checked": "2026-12-27",
+      "note": "Runs a summer theatre camp for ages 5 to 17 in Mount Airy; proposed on 2026-12-27 in a separate pull request for Josh."
+    },
+    {
+      "name": "Project HOME",
+      "kind": "community",
+      "website": "https://www.projecthome.org/",
+      "town": "Philadelphia",
+      "camp": null,
+      "checked": "2026-12-27",
+      "note": "Runs a six-week K-8 camp in North Philadelphia; proposed on 2026-12-27 in a separate pull request for Josh."
+    },
+    {
+      "name": "Ardmore Avenue Community Center",
+      "kind": "community",
+      "website": "https://aaccnow.org/",
+      "town": "Ardmore, PA",
+      "camp": null,
+      "checked": "2026-12-27",
+      "note": "Runs a six-week day camp for ages 6 to 12; proposed on 2026-12-27 in a separate pull request for Josh."
+    },
+    {
+      "name": "Burlington County Footlighters",
+      "kind": "arts",
+      "website": "https://www.bcfootlighters.com/",
+      "town": "Cinnaminson, NJ",
+      "camp": null,
+      "checked": "2026-12-27",
+      "note": "A community theater that runs a four-week summer camp for ages 5 to 15; in todo, as the state’s camp list couldn’t be read."
+    },
+    {
+      "name": "Rowan College at Burlington County",
+      "kind": "college",
+      "website": "https://rcbc.edu/",
+      "town": "Mount Laurel, NJ",
+      "camp": null,
+      "checked": "2026-12-27",
+      "note": "Has run youth programs in past summers; its camps address answered 404 on 2026-12-27 and its home page links no summer camp."
     }
   ],
   "sweeps": [
@@ -5617,12 +5720,12 @@
     {
       "kind": "arts",
       "area": "Burlington County, NJ",
-      "done": null
+      "done": "2026-12-27"
     },
     {
       "kind": "college",
       "area": "Burlington County, NJ",
-      "done": null
+      "done": "2026-12-27"
     },
     {
       "kind": "sports",
