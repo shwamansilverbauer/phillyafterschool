@@ -1,0 +1,217 @@
+{
+  "run": "weekly-2026-12-28-1459-held",
+  "items": [
+    {
+      "item": "news:2026-12-27",
+      "kind": "news",
+      "listing": "n:2026-12-27|Hear when a spot opens",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "date",
+          "old": null,
+          "new": "2026-12-27",
+          "source": "https://phillyafterschool.org/programs/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "title",
+          "old": null,
+          "new": "Hear when a spot opens",
+          "source": "https://phillyafterschool.org/programs/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "text",
+          "old": null,
+          "new": "When a program or camp says it has a waitlist or is full, its page now has a “Tell me when a spot opens” button, and one that hasn’t said has “Ask about space”. With a free account you ask in one tap, and you hear once, by email or a notification, when whoever runs it answers. The program sees how many families are waiting, never who. A school’s page can also be filtered to “Has space” once a program there says it has spots.",
+          "source": "https://phillyafterschool.org/programs/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "href",
+          "old": null,
+          "new": "programs/",
+          "source": "https://phillyafterschool.org/programs/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "link",
+          "old": null,
+          "new": "See after-school programs",
+          "source": "https://phillyafterschool.org/programs/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "news:2026-12-25",
+      "kind": "news",
+      "listing": "n:2026-12-25|See who’s in your share group",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "date",
+          "old": null,
+          "new": "2026-12-25",
+          "source": "https://phillyafterschool.org/account/#plans",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "title",
+          "old": null,
+          "new": "See who’s in your share group",
+          "source": "https://phillyafterschool.org/account/#plans",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "text",
+          "old": null,
+          "new": "Everyone in a share group can now see how many adults can see it and their names, before adding a week to it too. If you joined a group before this, you’re asked once whether to show your name, and until you answer you’re counted but not named. Everyone in the group is told when someone new joins, and a group holds up to 20 adults. A week shared with one person works as it did.",
+          "source": "https://phillyafterschool.org/account/#plans",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "href",
+          "old": null,
+          "new": "account/#plans",
+          "source": "https://phillyafterschool.org/account/#plans",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "link",
+          "old": null,
+          "new": "See your plans and groups",
+          "source": "https://phillyafterschool.org/account/#plans",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "news:2026-12-24",
+      "kind": "news",
+      "listing": "n:2026-12-24|Send your school’s page to other parents",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "date",
+          "old": null,
+          "new": "2026-12-24",
+          "source": "https://phillyafterschool.org/schools/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "title",
+          "old": null,
+          "new": "Send your school’s page to other parents",
+          "source": "https://phillyafterschool.org/schools/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "text",
+          "old": null,
+          "new": "Every school’s page now has a button, “Send to other parents at your school”, that opens your phone’s share menu with a short message and the link. Beside it, “or get materials to share” has messages to paste into a class chat, a Facebook group or a newsletter, and a flyer to print. Only the school’s page is sent, nothing about you or your child.",
+          "source": "https://phillyafterschool.org/schools/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "href",
+          "old": null,
+          "new": "schools/",
+          "source": "https://phillyafterschool.org/schools/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "link",
+          "old": null,
+          "new": "Find your school",
+          "source": "https://phillyafterschool.org/schools/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "news:2026-12-24",
+      "kind": "news",
+      "listing": "n:2026-12-24|See what we’ll send you, and when",
+      "outcome": "held",
+      "fields": [
+        {
+          "path": "date",
+          "old": null,
+          "new": "2026-12-24",
+          "source": "https://phillyafterschool.org/account/#upcoming-notifications",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "title",
+          "old": null,
+          "new": "See what we’ll send you, and when",
+          "source": "https://phillyafterschool.org/account/#upcoming-notifications",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "text",
+          "old": null,
+          "new": "Your Parent Portal has a new “Upcoming notifications” tab. It lists what we’ll send you over the next 30 days, morning by morning, from the schools, programs and camps you follow. Each line says which follow brings it, with a way to stop it there.",
+          "source": "https://phillyafterschool.org/account/#upcoming-notifications",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "href",
+          "old": null,
+          "new": "account/#upcoming-notifications",
+          "source": "https://phillyafterschool.org/account/#upcoming-notifications",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "link",
+          "old": null,
+          "new": "See what’s coming",
+          "source": "https://phillyafterschool.org/account/#upcoming-notifications",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
