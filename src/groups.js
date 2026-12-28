@@ -646,7 +646,7 @@
       account.textContent = '';
       var box = el('section', 'panel ff-screen'); box.id = 'first-follow';
       box.appendChild(el('h2', null, 'Want ' + possessive(sname) + ' dates by email?'));
-      box.appendChild(el('p', null, 'Sign-up dates and days off, about two emails a month. Every email has a link that stops it, and your profile lists what you follow.'));
+      box.appendChild(el('p', null, 'Sign-up dates and days off, about two emails a month' + (ainfo.newAt ? ', and once a month what’s new there' : '') + '. Every email has a link that stops it, and your profile lists what you follow.'));
       var acts = el('div', 'actions'), yes = btn('btn primary', 'Yes, email me'), no = btn('btn', 'Not now');
       acts.appendChild(yes); acts.appendChild(no); box.appendChild(acts);
       var wk = el('label', 'follow-check'), wb = el('input'); wb.type = 'checkbox'; wb.id = 'ff-week'; wb.checked = false;
@@ -1019,6 +1019,7 @@
             var mb = el('div'); mutedBox.appendChild(mb);
             fill(mb, named.muted, '', 'Allow emails again', function (x) { return MK.unmute(x.k); });
           }
+          if (typeof paintNewAt === 'function') paintNewAt();   // the schools followed decide which ticks there are (step P9d)
           fill(favBox, named.favs, 'No favorites yet. Tap “Save to favorites” on a program’s or camp’s page.', 'Remove', function (x) { return MK.fav(x.k, false); }, true);
         };
         MK.load().then(function () { drawMarks(); paintWeek(); paintCard(); });
@@ -1165,6 +1166,27 @@
       });
       var devNote = el('p', 'hint'); sch.appendChild(devNote);
       mail.appendChild(wkRow); mail.appendChild(wkNote);
+      // "New at your school" (step P9d): part of the emails about a school, on the first Sunday of a month when something
+      // is new there. A tick for each school this account hears about turns it off by itself, or back on.
+      var naBox = el('div', 'g-newat'), naList = el('div'), naNote = el('p', 'hint'); naBox.id = 'new-at'; naBox.hidden = true; naNote.setAttribute('aria-live', 'polite');
+      naBox.appendChild(el('h3', null, 'New at your school'));
+      naBox.appendChild(el('p', 'hint', 'Once a month, in the first Sunday’s email: programs new to the site, programs whose own people have claimed their listing, and new reviews. It only comes when something is new.'));
+      naBox.appendChild(naList); naBox.appendChild(naNote);
+      mail.appendChild(naBox);
+      var paintNewAt = function () {
+        if (!ainfo.newAt || !MK) return;
+        var ids = []; MK.state.follows.forEach(function (k) { var id = k.slice(2); if (/^[sw]:/.test(k) && ids.indexOf(id) < 0 && schoolName(id)) ids.push(id); });
+        naBox.hidden = !ids.length; naList.textContent = '';
+        ids.forEach(function (id) {
+          var lab = el('label', 'g-check'), cb = el('input'); cb.type = 'checkbox'; cb.checked = (MK.state.newOff || []).indexOf(id) < 0; cb.setAttribute('data-new-at', id);
+          lab.appendChild(cb); lab.appendChild(el('span', null, 'Tell me what’s new at ' + schoolName(id)));
+          cb.addEventListener('change', function () {
+            var want = cb.checked; cb.disabled = true; naNote.textContent = 'Saving…';
+            MK.follow('n:' + id, want).then(function (r) { if (r && r.ok === false) { cb.disabled = false; cb.checked = !want; naNote.textContent = r.message; return; } naNote.textContent = want ? 'On.' : 'Off. The school’s dates still come.'; paintNewAt(); });
+          });
+          naList.appendChild(lab);
+        });
+      };
       // School closings (step P8): an email (or a notification, for an account that takes its dates that way) when a
       // school it keeps or follows closes, opens late or dismisses early. Off until ticked, one school at a time, and
       // only schools that go by the District's calendar: a charter announces its own.
@@ -1946,12 +1968,13 @@
               var li = el('li'), say = el('div', 'up-say'), t = el('b'); if (it.u) t.appendChild(link(it.t, page(it.u.split('#')[0]) + (it.u.indexOf('#') > -1 ? '#' + it.u.split('#')[1] : ''))); else t.textContent = it.t;
               say.appendChild(t); if (it.text) say.appendChild(el('span', 'hint', it.text));
               it.why.forEach(function (w) {
-                var line = el('span', 'up-why', 'Because you follow '); line.appendChild(link(w.n, markHref(w.k))); line.appendChild(document.createTextNode('. '));
+                var isNew = w.k.charAt(0) === 'n';   // "New at <school>" (step P9d) comes with the school, and is stopped by itself
+                var line = el('span', 'up-why', isNew ? 'Once a month, with the school’s dates. ' : 'Because you follow '); if (!isNew) { line.appendChild(link(w.n, markHref(w.k))); line.appendChild(document.createTextNode('. ')); }
                 var st = btn('clear', 'Stop these'); st.setAttribute('aria-label', 'Stop following ' + w.n);
                 st.addEventListener('click', function () {
                   if (!window.pasMarks) return;
                   st.disabled = true;
-                  window.pasMarks.follow(w.k, false).then(function (r) { if (r && r.ok === false) { st.disabled = false; nNote.textContent = r.message; nNote.className = 'g-status bad'; return; } if (typeof drawMarks === 'function') drawMarks(); again(nNote, 'Stopped: ' + w.n + '. You can follow it again from its page.'); });
+                  window.pasMarks.follow(w.k, false).then(function (r) { if (r && r.ok === false) { st.disabled = false; nNote.textContent = r.message; nNote.className = 'g-status bad'; return; } if (typeof drawMarks === 'function') drawMarks(); again(nNote, 'Stopped: ' + w.n + (isNew ? '. You can turn it back on under Emails and notifications, on the Account tab.' : '. You can follow it again from its page.')); });
                 });
                 line.appendChild(st); say.appendChild(line);
               });

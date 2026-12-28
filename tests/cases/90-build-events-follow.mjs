@@ -19,7 +19,7 @@ function build(list, sw) {
   // "Who's in a group" and asks about space are off in this copy, whatever the owner has them set to: each gives the
   // privacy page a later date of its own.
   const swFile = path.join(work, 'data/switches.json'), now = JSON.parse(fs.readFileSync(swFile, 'utf8'));
-  fs.writeFileSync(swFile, JSON.stringify({ ...now, groupWho: false, requests: ['pickup'], ...sw }, null, 2));
+  fs.writeFileSync(swFile, JSON.stringify({ ...now, groupWho: false, requests: ['pickup'], newAtSchool: false, ...sw }, null, 2));
   fs.writeFileSync(path.join(work, 'data/events.json'), asFile(list));
   // The privacy page's own date, fixed in this copy: the real one moves whenever the page changes, and what is checked is
   // that the lines about events bring a date of their own only while the switch is on.

@@ -367,6 +367,7 @@ from the admin's side menu and the admin home.
     adding them" in `docs/events.md`.
   - "Who's in a group" (`"groupWho"`): that bullet in `docs/accounts.md`.
   - "The share kit on every school's page" (`"shareKit"`): "The share kit" in `docs/pages.md`.
+  - "“New at your school”, once a month" (`"newAtSchool"`): "New at your school" in `docs/emails.md`.
   - "Sign-up dates need an account" (`"datesNeedAccount"`): the section of that name in `docs/pages.md`.
 - **Trying out.** All in `docs/program-managers.md`, and all three go in step W3a.
   - "The managers page opens on the listing" (`"listingPage"`): the section of that name, and "Premium inside the page

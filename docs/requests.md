@@ -125,7 +125,8 @@ asks become a column of it.
 ### The new account's dates screen
 
 After "Finish your account" keeps a school, one more screen (`firstFollow()` in `groups.js`):
-"Want Nebinger's dates by email? Sign-up dates and days off, about two emails a month." with "Yes, email me" (a follow of
+"Want Nebinger's dates by email? Sign-up dates and days off, about two emails a month." (and, with `"newAtSchool"` on, "once a
+month what's new there": "New at your school" in `docs/emails.md`) with "Yes, email me" (a follow of
 `s:<school>`) and "Not now", and under them an unticked box for the Sunday email (`w:<school>`). Nothing is ticked, and
 it is asked once: the step before it only shows to an account with no name yet. An account made with Google already has
 its name, so it skips "Finish your account" and this screen with it. It had a switch until step W3b, and is a part of

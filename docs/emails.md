@@ -193,7 +193,7 @@ own key.
 - **What is sent.** `push_run()` in the server reads the same feed the emails are worked out from
   (`data/alerts.json`, written by the build) and, for each account with a device, works out what is due today from
   what it follows (`push_due()`, the same rules as `dueFor()` in `scripts/send-alerts.mjs`: schools, programs, camps,
-  the Sunday week, and nothing about a listing stopped from an email). One notification a morning: the first date
+  the Sunday week, what's new at a school once a month, and nothing about a listing stopped from an email). One notification a morning: the first date
   named, the rest counted. Each date is told to each account once (`push_sent`). There is no catching up on a
   missed morning and no "welcome" notification. The same morning run also tells a family that asked a program for
   pickup what became of the ask (Phase 14, `requests_run()`): one email and one notification, once, see
@@ -285,6 +285,9 @@ The pieces:
   site as it sends (`siteSays()`, `withSpace()`), and the notifications do the same (`push_space()`); if the site can't say,
   the emails go without it. The words are under "What a program says about space" on `/edit/emails/`, and the Klaviyo
   template doesn't change. See "Asks about space" in `docs/requests.md`.
+- **New at your school** (step P9d, with `"newAtSchool"` on): on the first Sunday of a month, what is new at each school a
+  person hears about, after everything else in that morning's one email. The job asks the site for it as it sends
+  (`GET new_at`, `withNew()`); the Klaviyo template doesn't change. See "New at your school" below.
 - **"Posted" is read from the repository's history.** The build looks at every commit on the main line that
   touched `data/programs.json`, `data/camps.json` or `data/events.json` and notes the day each date (and each note in `updates`)
   first appeared (`firstSeen` in `build.mjs`), in Philadelphia time. So a date from the monthly check is announced
@@ -371,6 +374,52 @@ The things a family has to remember that aren't on the district calendar: pictur
   off. The feed has one `week` entry per school per week, sent the Sunday before (`sendOn`) and only when the
   week has something other than the every-week things (`special`). Someone who turns it on by Tuesday still gets
   that week's. The entry carries `lines` (day by day), which the email template lists, and `text` as a fallback.
+
+## New at your school
+
+Once a month, what is new at a school, for the people who get emails about it (step P9d; the switch `"newAtSchool"` on
+`/edit/switches/`, off when built). It is part of the date emails, not an email of its own.
+
+- **When.** The first Sunday of the month (the first `alerts.sendDay` of it), the morning "This week at your school" goes
+  too. Everything due a person one morning is one email, so the two are never two emails in a week, and one
+  notification for an account that takes those. A school with nothing new sends nothing. Each thing is told once: a month's
+  news is what became new from the first Sunday before, that day included, up to this one, that day not. A morning the job
+  missed is made up on either of the next two, like any date.
+- **What counts as new**, in this order: **a listing** new to the site (running at the school first, then picking up from
+  it, then near it); **a claim**, the first one on a listing that stands, unless the listing is new that month as well;
+  **a parent's review**, as a number. Each by name, whoever pays for what. Not news: a program that came with the school's
+  own page (whoever asked for the school was told that day), a listing that was here and has added the school, a camp (camps aren't tied
+  to schools), a hidden test listing, and a kid's review, because nothing about a child goes in an email. A review's words
+  and who wrote it are never in it, and neither is who claimed a listing.
+- **Who.** An account that follows the school's dates (`s:<school>`) or gets its Sunday email (`w:<school>`). A school that
+  is only saved isn't enough: the privacy page says "you hear only about what you follow", and an account that follows
+  nothing never hears from the site. Following every school (`s:all`) doesn't bring it, and an address on the list with
+  no account isn't sent it, because it would have no way to stop this alone. Nor is someone who joined the day before
+  (their welcome email leaves it out). A listing the person stopped from an email is left out for them.
+- **How long.** Eight lines a school at most (`max` in `newAtMail()`), then "And more: 3 more on Nebinger's page".
+- **Stopping it.** By itself, with the key `n:<school>`: the first link at the foot of the email ("Stop emails about “New at
+  Nebinger”"), a tick for each school under "New at your school" on the account page's Account tab, or "Stop these" in
+  Upcoming notifications. Nobody follows `n:<school>`: there is no row in `follows` and nothing for Klaviyo to be told,
+  only the scrambled `mute|n:<school>` entry in the stopped list, which the job and the notifications both read
+  (`withoutStopped()`, `muted_keys()`). It stays stopped if the school is followed again. `GET marks` gives the schools
+  it is stopped for as `newOff`.
+- **Where it is worked out: on the site, once.** `newat_entries()` in `groups-api.php` writes a feed entry (kind `new`) for
+  each school with something new. The notifications, Upcoming notifications and "Tomorrow morning" on Emails out call it;
+  the email job asks for the same entries (`GET new_at`, public, nothing about any account) and adds them to its feed
+  (`withNew()`). It can't be in the feed the build writes: who has claimed what is only in the accounts database, and the
+  publishing job's shallow copy can't tell when a listing was added. What one person is told of an entry is
+  `newat_for()` in the API and `newFor()` in `scripts/send-alerts.mjs`: one rule, written twice, and test 107 compares them.
+- **The day a thing was first here** is kept in `site_seen`: `p:<program>`, `s:<school>` and `r:<review id>`, noted by
+  `seen_note()` with the site's hourly work, whether the switch is on or not. What was on the site the first time it ran has no
+  day, so nothing old is ever new, and the first month to be sent goes by what has turned up since then. Nothing in the
+  table is about an account.
+- **If the site can't answer** (three tries), the morning's other emails go without it, and the log says so. Whoever had
+  something else due that morning then misses that month's news; for the rest, the next hourly run tries again.
+- **Words.** Under "New at your school, once a month" on `/edit/emails/` (`NEW_WORDS` in `build.mjs`), carried by the feed as
+  `newAt`. Beside other dates the email keeps its own heading and intro, and its subject ends with "and what's new at your
+  school"; by itself it has a heading, an intro and a reason of its own. The Klaviyo template and flow don't change: the
+  entry carries `lines`, as the Sunday email's does.
+- **Turning it off** stops it everywhere from the next publish. What people stopped is kept.
 
 ## An email to you for each new account
 

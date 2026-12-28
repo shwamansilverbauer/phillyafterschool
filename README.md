@@ -25,7 +25,7 @@ agents: the commands, the standing rules and which file to open for a task.
 | [`docs/events.md`](docs/events.md) | **Events from listings, and the bulletin.** What counts as an event, how one reaches the site from a manager's form, the data file, an event's page, the bulletin, the limits and the switch, bringing events in from a page or a sheet (step B2), and how families follow events, add them to a calendar and hear when one changes (step B3). |
 | [`docs/requests.md`](docs/requests.md) | **Asks.** A family asking a program for pickup from its school: the button, what is kept, what managers see and answer, who is told, and the owner's page of asks at unclaimed listings. |
 | [`docs/program-managers.md`](docs/program-managers.md) | **Program managers, premium listings and reviews.** What managers can do, premium listings, the monthly numbers, space, granting a claim by hand, and reviews. |
-| [`docs/emails.md`](docs/emails.md) | **Editing the wording, and emails to parents.** The /edit/ wording and email editor, date emails, push notifications, this week at your school, the owner notes, the morning summary, Emails out (what went out, and "Send it to me"), and the mailbox script with the outreach sender. |
+| [`docs/emails.md`](docs/emails.md) | **Editing the wording, and emails to parents.** The /edit/ wording and email editor, date emails, push notifications, this week at your school, new at your school, the owner notes, the morning summary, Emails out (what went out, and "Send it to me"), and the mailbox script with the outreach sender. |
 | [`docs/search-and-analytics.md`](docs/search-and-analytics.md) | **Search engines and analytics.** Being found by search engines, analytics, telling parents and managers apart in it, where sign-ups come from, and the numbers by school. |
 
 ## Every section, and where it is
@@ -145,6 +145,7 @@ The docs refer to each other by section name ("see \"Site admins\""). This list 
   - [Notifications without an app](docs/emails.md#notifications-without-an-app)
   - [Dates by email](docs/emails.md#dates-by-email)
   - [This week at your school](docs/emails.md#this-week-at-your-school)
+  - [New at your school](docs/emails.md#new-at-your-school)
   - [An email to you for each new account](docs/emails.md#an-email-to-you-for-each-new-account)
   - [An email to you for each answer](docs/emails.md#an-email-to-you-for-each-answer)
   - [The morning summary](docs/emails.md#the-morning-summary)

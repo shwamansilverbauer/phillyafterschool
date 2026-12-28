@@ -12,5 +12,6 @@
   "eventsFollow": true,
   "premiumCta": true,
   "groupWho": true,
-  "shareKit": true
+  "shareKit": true,
+  "newAtSchool": false
 }
