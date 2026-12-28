@@ -162,6 +162,54 @@
    }
   },
   {
+   "id": "fitness-alive-swim-camp",
+   "name": "Fitness Alive summer swim camps",
+   "what": "Week-long swim camps with a small-group swim lesson and open swim each day, plus crafts, games and sports indoors and out.",
+   "types": [
+    "movement"
+   ],
+   "ages": "Ages 6–12",
+   "ageMin": 6,
+   "ageMax": 12,
+   "season": 2026,
+   "weeks": "June 15 to June 26 and August 3 to August 14, 2026, in four one-week camps",
+   "runs": [
+    [
+     "2026-06-15",
+     "2026-06-26"
+    ],
+    [
+     "2026-08-03",
+     "2026-08-14"
+    ]
+   ],
+   "hours": "9 am to 3 pm, with drop-off from 8:45 am",
+   "cost": "$500 a week",
+   "weekly": 500,
+   "price": "paid",
+   "address": "714 Reed St",
+   "neighborhoods": [
+    "Passyunk Square"
+   ],
+   "phone": "267-702-6043",
+   "website": "https://fitnessalivephilly.com/camp",
+   "signup": "The page says summer 2027 camp information will be available in January, and has a waitlist that gets early access to registration.",
+   "note": "The weeks and price shown are summer 2026’s. Campers must already be comfortable in the water: able to submerge and paddle. A camp week can’t be booked by the day.",
+   "sources": [
+    {
+     "label": "Fitness Alive summer swim camps",
+     "url": "https://fitnessalivephilly.com/camp"
+    }
+   ],
+   "checked": "2026-12-28",
+   "check": {
+    "url": "https://fitnessalivephilly.com/camp",
+    "how": "fetch",
+    "look": "The line about next summer is at the top. Last summer’s weeks are under “2026 Camp Info”; the price sits in the collapsed “2026 Pricing” section of the Swim Camp FAQ.",
+    "notes": "Read with a plain fetch and a headless browser on 2026-12-28. The price is in the page a plain fetch gets; in a browser it stays hidden until its section is opened."
+   }
+  },
+  {
    "id": "music-theatre-philly-camp",
    "name": "Music Theatre Philly",
    "what": "Kids rehearse songs, dances and scenes on a weekly musical theme and perform a live show. Two-week camps stage a junior musical.",
