@@ -1,0 +1,736 @@
+{
+  "run": "camps-2026-12-28",
+  "items": [
+    {
+      "item": "camp:main-line-art-center-camp",
+      "kind": "new-listing",
+      "listing": "c:main-line-art-center-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Main Line Art Center Summer Art Camp",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Summer Art Camp: A Summer of Color!",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Weekly art camps in the center’s studios: a mix of art styles and materials for ages 5–9, and studios in one medium for pre-teens and teens. Each week ends with an Art Party.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Palette Pals offers an exciting tour of art styles and mediums that focus on fun",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Weekly art camps in the center’s studios: a mix of art styles and materials for ages 5–9, and studios in one medium for pre-teens and teens. Each week ends with an Art Party.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Ages 5-9 · Palette Pals",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Weekly art camps in the center’s studios: a mix of art styles and materials for ages 5–9, and studios in one medium for pre-teens and teens. Each week ends with an Art Party.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "focused, in-depth learning and experimentation with a single medium",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Weekly art camps in the center’s studios: a mix of art styles and materials for ages 5–9, and studios in one medium for pre-teens and teens. Each week ends with an Art Party.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "We end each week with an Art Party at 3:00 PM on the last day",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "art"
+          ],
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Summer Art Camp: A Summer of Color!",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 5–16, in three groups: 5–9, 10–12 and 13–16",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Palette Pals (5-9 yrs) can register for either a full-day or half-day session (morning or afternoon). Pre-teens (10-12 yrs) and teens (13-16 yrs) can pair morning and afternoon camps for a full-day experience, or choose a half-day camp (morning or afternoon).",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 5,
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Palette Pals (5-9 yrs) can register for either a full-day or half-day session (morning or afternoon). Pre-teens (10-12 yrs) and teens (13-16 yrs) can pair morning and afternoon camps for a full-day experience, or choose a half-day camp (morning or afternoon).",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 16,
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Palette Pals (5-9 yrs) can register for either a full-day or half-day session (morning or afternoon). Pre-teens (10-12 yrs) and teens (13-16 yrs) can pair morning and afternoon camps for a full-day experience, or choose a half-day camp (morning or afternoon).",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "2026 Summer Art Camp Brochure",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to August 21, 2026, in ten one-week sessions",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "June 15 – August 21, 2026",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Full day 9 am to 3:30 pm for ages 5–9; half days 9 am to 12 pm or 12:30 to 3:30 pm. Ages 10 and up can pair a morning and an afternoon camp.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Full-Day Camp 9 am-3:30 pm $514 M, $568 NM",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Full day 9 am to 3:30 pm for ages 5–9; half days 9 am to 12 pm or 12:30 to 3:30 pm. Ages 10 and up can pair a morning and an afternoon camp.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Half-Day Camp 9 am-12 pm or 12:30-3:30 pm $257 M, $284 NM",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "Full day 9 am to 3:30 pm for ages 5–9; half days 9 am to 12 pm or 12:30 to 3:30 pm. Ages 10 and up can pair a morning and an afternoon camp.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Palette Pals (5-9 yrs) can register for either a full-day or half-day session (morning or afternoon). Pre-teens (10-12 yrs) and teens (13-16 yrs) can pair morning and afternoon camps for a full-day experience, or choose a half-day camp (morning or afternoon).",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "After care 3:30 to 5 pm, $130 a week or $35 a day.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "After Care 3:30-5 pm $130/week or $35/day",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Ages 5–9: $568 a week for a full day ($514 for members), $284 for a half day ($257). Ages 13–16: $292 a half day ($265).",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Full-Day Camp 9 am-3:30 pm $514 M, $568 NM",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Ages 5–9: $568 a week for a full day ($514 for members), $284 for a half day ($257). Ages 13–16: $292 a half day ($265).",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Half-Day Camp 9 am-12 pm or 12:30-3:30 pm $257 M, $284 NM",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Ages 5–9: $568 a week for a full day ($514 for members), $284 for a half day ($257). Ages 13–16: $292 a half day ($265).",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Studios 9 am-12 pm or 12:30-3:30 pm $265 M, $292 NM",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Ages 5–9: $568 a week for a full day ($514 for members), $284 for a half day ($257). Ages 13–16: $292 a half day ($265).",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Palette Pals (5-9 yrs) can register for either a full-day or half-day session (morning or afternoon). Pre-teens (10-12 yrs) and teens (13-16 yrs) can pair morning and afternoon camps for a full-day experience, or choose a half-day camp (morning or afternoon).",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 568,
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Full-Day Camp 9 am-3:30 pm $514 M, $568 NM",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "Full-Day Camp 9 am-3:30 pm $514 M, $568 NM",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "Limited scholarship funds for families for whom cost is a barrier, through a form on the camp page.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "scholarships are reserved for those whom cost is a barrier to participation. The Art Center has limited scholarship funds available.",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Haverford, PA",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "746 Panmure Road · Haverford, PA 19041",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "746 Panmure Rd, Haverford, PA 19041",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "746 Panmure Road · Haverford, PA 19041",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-525-0272",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "call 610-525-0272 x110",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://mainlineart.org/classes/summer-art-camp/",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page still shows summer 2026. The weeks with June 19 and July 3 were four days.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "2026 Summer Art Camp Brochure",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page still shows summer 2026. The weeks with June 19 and July 3 were four days.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "June 15 – 18 (no 6/19, 4-day camp)",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The camp page still shows summer 2026. The weeks with June 19 and July 3 were four days.",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "June 29 – July 2 (no 7/3, 4-day camp)",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231429811",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://mainlineart.org/classes/summer-art-camp/].label",
+          "old": null,
+          "new": "Main Line Art Center: Summer Art Camp",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://mainlineart.org/classes/summer-art-camp/].url",
+          "old": null,
+          "new": "https://mainlineart.org/classes/summer-art-camp/",
+          "source": "https://mainlineart.org/classes/summer-art-camp/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:pyo-summer-string-camp",
+      "kind": "new-listing",
+      "listing": "c:pyo-summer-string-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "PYO Music Institute Summer String Camp",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "The PYO Music Institute Summer String Camp",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp for young string players: string ensembles, technique classes, solo performances, sight-reading, musical arts and crafts and games, with a concert each week.",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "String ensemble rehearsals that develop teamwork and musicality",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp for young string players: string ensembles, technique classes, solo performances, sight-reading, musical arts and crafts and games, with a concert each week.",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Weekly group concerts featuring all campers",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp for young string players: string ensembles, technique classes, solo performances, sight-reading, musical arts and crafts and games, with a concert each week.",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Musical arts and crafts, games, and more!",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "music"
+          ],
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "The PYO Music Institute Summer String Camp",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 6 and up, with at least one year of playing",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "offers young string players ages 6 and above an engaging summer experience filled with music, friendship, and opportunities to grow. From students with at least one year of playing experience to advanced musicians",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 6,
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "offers young string players ages 6 and above an engaging summer experience filled with music, friendship, and opportunities to grow. From students with at least one year of playing experience to advanced musicians",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "REGISTER FOR SUMMER 2027!",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "August 2 to August 13, 2027, in two one-week sessions",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Week A: Monday, August 2 – Friday, August 6, 2027",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "August 2 to August 13, 2027, in two one-week sessions",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Week B: Monday, August 9 – Friday, August 13, 2027",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 4 pm",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Hours: Monday–Friday, 9:00 a.m.–4:00 p.m.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$850 for one week or $1,650 for both; $800 or $1,520 when registered by December 31, 2026",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Early Registration Rates (through December 31, 2026):",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$850 for one week or $1,650 for both; $800 or $1,520 when registered by December 31, 2026",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "One Week: $800",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$850 for one week or $1,650 for both; $800 or $1,520 when registered by December 31, 2026",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Both Weeks: $1,520",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$850 for one week or $1,650 for both; $800 or $1,520 when registered by December 31, 2026",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "One Week: $850",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$850 for one week or $1,650 for both; $800 or $1,520 when registered by December 31, 2026",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Both Weeks: $1,650",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 850,
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "One Week: $850",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "One Week: $850",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "Financial aid is available for students who demonstrate financial need, by application on request.",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Financial Aid is available for students who demonstrate financial need. Applications are available upon request.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Bryn Mawr, PA",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Location: Parish House, Church of the Redeemer, Bryn Mawr, PA",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "Church of the Redeemer, 230 Pennswood Rd, Bryn Mawr, PA 19010",
+          "source": "https://pyomusic.org/prysm-strings-main-line-click-layout-draft/",
+          "quote": "230 Pennswood Road, Bryn Mawr, PA 19010",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "Church of the Redeemer, 230 Pennswood Rd, Bryn Mawr, PA 19010",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Location: Parish House, Church of the Redeemer, Bryn Mawr, PA",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215.545.0502",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "215.545.0502",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://pyomusic.org/summer-string-camp/",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://campscui.active.com/orgs/PhiladelphiaYouthOrchestra?season=3903045",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration for summer 2027 is open.",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "REGISTER FOR SUMMER 2027!",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration for summer 2027 is open.",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Registration is now open!",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2026-12-31].date",
+          "old": null,
+          "new": "2026-12-31",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Early Registration Rates (through December 31, 2026):",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2026-12-31].label",
+          "old": null,
+          "new": "Last day to save $50 on one week or $130 on both",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Register by December 31, and save $50 on one week or $130 on both weeks of Summer String Camp!",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "dates[2026-12-31].kind",
+          "old": null,
+          "new": "early",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Early Registration Rates (through December 31, 2026):",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Campers should be taking private lessons and able to play a one-octave scale and a piece from Suzuki Book 1 or its equivalent. The institute’s Summer Jazz Camp is for ages 14–21, and it also runs a Summer Band Camp for ages 10–16.",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "Students should be actively taking private lessons and be able to play a one-octave scale along with a piece from Suzuki Book 1 or its equivalent.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Campers should be taking private lessons and able to play a one-octave scale and a piece from Suzuki Book 1 or its equivalent. The institute’s Summer Jazz Camp is for ages 14–21, and it also runs a Summer Band Camp for ages 10–16.",
+          "source": "https://pyomusic.org/summer-jazz-camp/",
+          "quote": "Summer Jazz Camp is recommended for student musicians ages 14–21",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Campers should be taking private lessons and able to play a one-octave scale and a piece from Suzuki Book 1 or its equivalent. The institute’s Summer Jazz Camp is for ages 14–21, and it also runs a Summer Band Camp for ages 10–16.",
+          "source": "https://pyomusic.org/summer-band-camp/",
+          "quote": "Summer Band Camp is recommended for student musicians ages 10–16",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "236392235",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://pyomusic.org/summer-string-camp/].label",
+          "old": null,
+          "new": "PYO Music Institute: Summer String Camp",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://pyomusic.org/summer-string-camp/].url",
+          "old": null,
+          "new": "https://pyomusic.org/summer-string-camp/",
+          "source": "https://pyomusic.org/summer-string-camp/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://pyomusic.org/prysm-strings-main-line-click-layout-draft/].label",
+          "old": null,
+          "new": "PYO Music Institute: the Bryn Mawr address",
+          "source": "https://pyomusic.org/prysm-strings-main-line-click-layout-draft/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://pyomusic.org/prysm-strings-main-line-click-layout-draft/].url",
+          "old": null,
+          "new": "https://pyomusic.org/prysm-strings-main-line-click-layout-draft/",
+          "source": "https://pyomusic.org/prysm-strings-main-line-click-layout-draft/",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:wissahickon-figure-skating",
+      "kind": "update",
+      "listing": "c:wissahickon-figure-skating",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:ceo-camp-phield-house",
+      "kind": "update",
+      "listing": "c:ceo-camp-phield-house",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:circus-arts-camp",
+      "kind": "update",
+      "listing": "c:circus-arts-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:work-to-ride-camp",
+      "kind": "update",
+      "listing": "c:work-to-ride-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:skate-the-foundry-camp",
+      "kind": "update",
+      "listing": "c:skate-the-foundry-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:natural-creativity-camp",
+      "kind": "update",
+      "listing": "c:natural-creativity-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:la-salle-steam-summer-camp",
+      "kind": "update",
+      "listing": "c:la-salle-steam-summer-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:mister-johns-music-camp",
+      "kind": "update",
+      "listing": "c:mister-johns-music-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:makom-community-camp",
+      "kind": "update",
+      "listing": "c:makom-community-camp",
+      "outcome": "no-change",
+      "fields": []
+    }
+  ]
+}
