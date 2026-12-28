@@ -1,0 +1,323 @@
+{
+  "run": "camps-2026-12-28-held",
+  "items": [
+    {
+      "item": "camp:fitness-alive-swim-camp",
+      "kind": "new-listing",
+      "listing": "c:fitness-alive-swim-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Fitness Alive summer swim camps",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "FITNESS ALIVE SUMMER SWIM CAMPS",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Week-long swim camps with a small-group swim lesson and open swim each day, plus crafts, games and sports indoors and out.",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "All Fitness Alive swim camps include daily small-group swim instruction with our team of knowledgable, passionate coaches — plus open swim with silly pool games; crafts, games and sports indoors and out",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "FITNESS ALIVE SUMMER SWIM CAMPS",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 6–12",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Swimmers must be ages 6 - 12 to enroll in Summer Camp.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 6,
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Swimmers must be ages 6 - 12 to enroll in Summer Camp.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 12,
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Swimmers must be ages 6 - 12 to enroll in Summer Camp.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Week 1: June 15-19, 2026 - South Philly",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to June 26 and August 3 to August 14, 2026, in four one-week camps",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Week 1: June 15-19, 2026 - South Philly",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to June 26 and August 3 to August 14, 2026, in four one-week camps",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Week 2: June 22-26, 2026 - South Philly",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to June 26 and August 3 to August 14, 2026, in four one-week camps",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Week 3: August 3-7, 2026 - South Philly",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to June 26 and August 3 to August 14, 2026, in four one-week camps",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Week 4: August 10-14, 2026 - South Philly",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2026-06-15",
+              "2026-06-26"
+            ],
+            [
+              "2026-08-03",
+              "2026-08-14"
+            ]
+          ],
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Week 1: June 15-19, 2026 - South Philly",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2026-06-15",
+              "2026-06-26"
+            ],
+            [
+              "2026-08-03",
+              "2026-08-14"
+            ]
+          ],
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Week 2: June 22-26, 2026 - South Philly",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2026-06-15",
+              "2026-06-26"
+            ],
+            [
+              "2026-08-03",
+              "2026-08-14"
+            ]
+          ],
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Week 3: August 3-7, 2026 - South Philly",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2026-06-15",
+              "2026-06-26"
+            ],
+            [
+              "2026-08-03",
+              "2026-08-14"
+            ]
+          ],
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Week 4: August 10-14, 2026 - South Philly",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3 pm, with drop-off from 8:45 am",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "All camps run from 9am - 3pm, Monday through Friday, with morning drop-off beginning at 8:45am.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$500 a week",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Pricing: $500/swimmer per week",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 500,
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Pricing: $500/swimmer per week",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Pricing: $500/swimmer per week",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "714 Reed St",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "all camps will be located in South Philly (714 Reed Street) for campers ages 6-12",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Passyunk Square"
+          ],
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "all camps will be located in South Philly (714 Reed Street) for campers ages 6-12",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-702-6043",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "267-702-6043",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://fitnessalivephilly.com/camp",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page says summer 2027 camp information will be available in January, and has a waitlist that gets early access to registration.",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Info on our Summer 2027 camps will be available in January.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page says summer 2027 camp information will be available in January, and has a waitlist that gets early access to registration.",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "get on our waitlist and you’ll be the first to receive the 2027 camp deets, plus early access to camp registration",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The weeks and price shown are summer 2026’s. Campers must already be comfortable in the water: able to submerge and paddle. A camp week can’t be booked by the day.",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "Registration is open for Fitness Alive’s Swim Camps for Summer 2026!",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The weeks and price shown are summer 2026’s. Campers must already be comfortable in the water: able to submerge and paddle. A camp week can’t be booked by the day.",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "can confidently submerge and paddle in the water",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The weeks and price shown are summer 2026’s. Campers must already be comfortable in the water: able to submerge and paddle. A camp week can’t be booked by the day.",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "partial enrollment cannot be accommodated",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://fitnessalivephilly.com/camp].label",
+          "old": null,
+          "new": "Fitness Alive summer swim camps",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://fitnessalivephilly.com/camp].url",
+          "old": null,
+          "new": "https://fitnessalivephilly.com/camp",
+          "source": "https://fitnessalivephilly.com/camp",
+          "quote": "",
+          "read": "2026-12-28",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
