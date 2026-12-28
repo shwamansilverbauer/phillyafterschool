@@ -2475,7 +2475,7 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '16 of 16', '16 of 16 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '17 of 17', '17 of 17 on.', false);
   // how many listings are claimed, of all of them (step A3), the hidden test ones left out of both
   if (isset($open['edit/listings/'])) { $n = $num("SELECT COUNT(DISTINCT listing) FROM claims WHERE status = 'ok' AND listing NOT IN ('p:test-listing-premium', 'p:test-listing-free')"); $put('edit/listings/', (string) $n, $n . ' of 439 claimed.', false); }
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
@@ -2601,6 +2601,6 @@ function admin_side($here, $up) {
 </div>
   </main>
 </div>
-<script src="../../assets/site.js?v=5f5ef4f9" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=cc55d163" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 </body>
 </html>

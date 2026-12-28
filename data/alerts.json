@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "site": "https://staging.phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3590,30 +3590,35 @@
       "named": "{listing}: {answer}, said {day}."
     }
   },
+  "newAt": {
+    "day": 0,
+    "max": 8,
+    "url": "https://staging.phillyafterschool.org/{id}/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+    "words": {
+      "title": "New at {school}",
+      "since": "Since {day}",
+      "button": "See {school}’s page",
+      "listing": "New listing",
+      "onsite": "{listing}, right at {school}",
+      "pickup": "{listing}, which picks up from {school}",
+      "nearby": "{listing}, close to {school}",
+      "claimed": "Newly claimed",
+      "claimedWhat": "{listing}. The people who run it look after its listing now",
+      "review": "New review",
+      "reviews": "New reviews",
+      "reviewWhat": "A parent reviewed {listing}",
+      "reviewsWhat": "{n} parents reviewed {listing}",
+      "more": "And more",
+      "moreWhat": "{n} more on {school}’s page",
+      "heading": "New at your schools",
+      "intro": "New for families at {school} in the last month. This comes once a month at most, and only when something is new.",
+      "reason": "you get emails about {school}",
+      "stop": "“New at {school}”",
+      "also": "and what’s new at your school",
+      "alsoNote": "Plus what’s new at your school."
+    }
+  },
   "alerts": [
-    {
-      "id": "campnews-camp-tps-2026-12-24",
-      "kind": "update",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-25",
-      "expires": "2026-12-27",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "camp-tps"
-      ],
-      "when": "Update",
-      "title": "Camp TPS at The Philadelphia School",
-      "text": "Summer 2027 sign-ups are open.",
-      "url": "https://staging.phillyafterschool.org/programs/the-philadelphia-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "space": [
-        [
-          "c:camp-tps",
-          "Camp TPS at The Philadelphia School"
-        ]
-      ]
-    },
     {
       "id": "campnews-nlarts-summer-camp-2026-12-27",
       "kind": "update",
@@ -9267,7 +9272,7 @@
       "id": "ev-b0000000001",
       "kind": "event",
       "date": "2027-01-02",
-      "sendOn": "2026-12-28",
+      "sendOn": "2026-12-29",
       "schools": [],
       "programs": [],
       "events": {
@@ -9290,7 +9295,7 @@
           "south-philadelphia",
           "whitman"
         ],
-        "told": "2026-12-28",
+        "told": "2026-12-29",
         "say": "New: Example: an open house, {day}",
         "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
       },
@@ -9328,7 +9333,7 @@
           "south-philadelphia",
           "whitman"
         ],
-        "told": "2026-12-28",
+        "told": "2026-12-29",
         "say": "Coming up: Example: an open house, {day}",
         "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
       },
@@ -10465,7 +10470,7 @@
       "id": "ev-b0000000002",
       "kind": "event",
       "date": "2027-01-08",
-      "sendOn": "2026-12-28",
+      "sendOn": "2026-12-29",
       "schools": [],
       "programs": [],
       "events": {
@@ -10476,7 +10481,7 @@
           "games"
         ],
         "hoods": [],
-        "told": "2026-12-28",
+        "told": "2026-12-29",
         "say": "New: Example: a parents’ night out, {day}",
         "text": "Parents’ night out from Test Listing (Premium). {where}. Ages 4 and up. {price}."
       },
@@ -10502,7 +10507,7 @@
           "games"
         ],
         "hoods": [],
-        "told": "2026-12-28",
+        "told": "2026-12-29",
         "say": "Coming up: Example: a parents’ night out, {day}",
         "text": "Parents’ night out from Test Listing (Premium). {where}. Ages 4 and up. {price}."
       },
