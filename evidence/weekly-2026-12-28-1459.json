@@ -1,0 +1,121 @@
+{
+  "run": "weekly-2026-12-28-1459",
+  "items": [
+    {
+      "item": "link:pafa-saturday-art",
+      "kind": "link",
+      "listing": "p:pafa-saturday-art",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "website",
+          "old": "https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes",
+          "new": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "Saturday Studio Art Classes give teens the chance to build strong foundational skills that will support them in every artistic pursuit.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes].label",
+          "old": "PAFA Saturday Studio Art Classes",
+          "new": null,
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "Saturday Studio Art Classes give teens the chance to build strong foundational skills that will support them in every artistic pursuit.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes].url",
+          "old": "https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes",
+          "new": null,
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "Saturday Studio Art Classes give teens the chance to build strong foundational skills that will support them in every artistic pursuit.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.pafa.org/academy/pre-college/saturday-studio-art-classes].label",
+          "old": null,
+          "new": "PAFA Saturday Studio Art Classes",
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "Saturday Studio Art Classes give teens the chance to build strong foundational skills that will support them in every artistic pursuit.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.pafa.org/academy/pre-college/saturday-studio-art-classes].url",
+          "old": null,
+          "new": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "Saturday Studio Art Classes give teens the chance to build strong foundational skills that will support them in every artistic pursuit.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.cost",
+          "old": "$480 a term. Family-level members get 10% off.",
+          "new": "$480 a term. Members at the Dual Plus level and above get 10% off.",
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "2027 Program Dates: January 30 – April 17 Drawing (7 weeks) Time: 10:00 AM – 12:00 PM Cost: $480 Register → PAFA Museum members at the Dual Plus level and above get a 10% discount.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.url",
+          "old": "https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes",
+          "new": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "Saturday Studio Art Classes give teens the chance to build strong foundational skills that will support them in every artistic pursuit.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.check.url",
+          "old": "https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes",
+          "new": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "Saturday Studio Art Classes give teens the chance to build strong foundational skills that will support them in every artistic pursuit.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes].label",
+          "old": "PAFA Saturday Studio Art Classes",
+          "new": null,
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "Saturday Studio Art Classes give teens the chance to build strong foundational skills that will support them in every artistic pursuit.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes].url",
+          "old": "https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes",
+          "new": null,
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "Saturday Studio Art Classes give teens the chance to build strong foundational skills that will support them in every artistic pursuit.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://www.pafa.org/academy/pre-college/saturday-studio-art-classes].label",
+          "old": null,
+          "new": "PAFA Saturday Studio Art Classes",
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "Saturday Studio Art Classes give teens the chance to build strong foundational skills that will support them in every artistic pursuit.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        },
+        {
+          "path": "weekend.sources[https://www.pafa.org/academy/pre-college/saturday-studio-art-classes].url",
+          "old": null,
+          "new": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "source": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+          "quote": "Saturday Studio Art Classes give teens the chance to build strong foundational skills that will support them in every artistic pursuit.",
+          "read": "2026-12-28",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
