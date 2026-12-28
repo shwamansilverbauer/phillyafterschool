@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3591,29 +3591,6 @@
     }
   },
   "alerts": [
-    {
-      "id": "campnews-camp-tps-2026-12-24",
-      "kind": "update",
-      "date": "2026-12-24",
-      "sendOn": "2026-12-25",
-      "expires": "2026-12-27",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "camp-tps"
-      ],
-      "when": "Update",
-      "title": "Camp TPS at The Philadelphia School",
-      "text": "Summer 2027 sign-ups are open.",
-      "url": "https://phillyafterschool.org/programs/the-philadelphia-school/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "space": [
-        [
-          "c:camp-tps",
-          "Camp TPS at The Philadelphia School"
-        ]
-      ]
-    },
     {
       "id": "campnews-nlarts-summer-camp-2026-12-27",
       "kind": "update",
