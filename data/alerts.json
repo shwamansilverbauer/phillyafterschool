@@ -3004,6 +3004,10 @@
       "name": "Mister John’s Music"
     },
     {
+      "id": "fitness-alive-swim-camp",
+      "name": "Fitness Alive summer swim camps"
+    },
+    {
       "id": "music-theatre-philly-camp",
       "name": "Music Theatre Philly"
     },
@@ -3366,6 +3370,14 @@
     {
       "id": "rock-school-junior-intensive",
       "name": "The Rock School Junior Intensive"
+    },
+    {
+      "id": "main-line-art-center-camp",
+      "name": "Main Line Art Center Summer Art Camp"
+    },
+    {
+      "id": "pyo-summer-string-camp",
+      "name": "PYO Music Institute Summer String Camp"
     }
   ],
   "added": {
@@ -3999,6 +4011,79 @@
         [
           "c:philly-rock-gym-camps",
           "Philadelphia Rock Gym summer camps"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-pyo-summer-string-camp-2026-12-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "pyo-summer-string-camp"
+      ],
+      "title": "PYO Music Institute Summer String Camp",
+      "url": "https://phillyafterschool.org/summer-camps/pyo-summer-string-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at PYO Music Institute Summer String Camp",
+      "kind": "register",
+      "date": "2026-12-31",
+      "sendOn": "2026-12-27",
+      "when": "Thursday, December 31 · Price goes up",
+      "text": "Last day to save $50 on one week or $130 on both.",
+      "space": [
+        [
+          "c:pyo-summer-string-camp",
+          "PYO Music Institute Summer String Camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-pyo-summer-string-camp-2026-12-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "pyo-summer-string-camp"
+      ],
+      "title": "PYO Music Institute Summer String Camp",
+      "url": "https://phillyafterschool.org/summer-camps/pyo-summer-string-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at PYO Music Institute Summer String Camp",
+      "kind": "today",
+      "date": "2026-12-31",
+      "sendOn": "2026-12-31",
+      "when": "Today, Thursday, December 31 · Price goes up",
+      "text": "Last day to save $50 on one week or $130 on both.",
+      "space": [
+        [
+          "c:pyo-summer-string-camp",
+          "PYO Music Institute Summer String Camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-pyo-summer-string-camp-2026-12-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "pyo-summer-string-camp"
+      ],
+      "title": "PYO Music Institute Summer String Camp",
+      "url": "https://phillyafterschool.org/summer-camps/pyo-summer-string-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at PYO Music Institute Summer String Camp",
+      "kind": "soon",
+      "date": "2026-12-31",
+      "sendOn": "2026-12-30",
+      "expires": "2026-12-30",
+      "when": "Tomorrow, Thursday, December 31 · Price goes up",
+      "text": "Last day to save $50 on one week or $130 on both.",
+      "space": [
+        [
+          "c:pyo-summer-string-camp",
+          "PYO Music Institute Summer String Camp"
         ]
       ]
     },

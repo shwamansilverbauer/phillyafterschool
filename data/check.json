@@ -9335,11 +9335,11 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 94,
-      "showingNextSummer": 54,
-      "needingABrowser": 53,
+      "camps": 97,
+      "showingNextSummer": 55,
+      "needingABrowser": 54,
       "needingAPerson": 2,
-      "notReadYet": 39
+      "notReadYet": 44
     },
     "list": [
       {
@@ -9425,25 +9425,6 @@
         "notes": "Details live on the shop’s Jumbula registration site. It now refuses a plain fetch, but a headless browser reads it."
       },
       {
-        "camp": "ceo-camp-phield-house",
-        "name": "C.E.O. Camp at Phield House",
-        "season": 2026,
-        "checked": "2026-12-23",
-        "url": "https://www.phieldhouse.com/youth/summer-camp/",
-        "how": "fetch",
-        "look": "The week list, weekly price and before and after care terms are in the body text of the Phield House summer camp page.",
-        "notes": "ceocampspa.com is the same camp but returns only a title to a plain fetch."
-      },
-      {
-        "camp": "circus-arts-camp",
-        "name": "Philadelphia School of Circus Arts",
-        "season": 2026,
-        "checked": "2026-12-23",
-        "url": "https://phillycircus.com/camp/",
-        "how": "browser",
-        "look": "Price, hours, age groups and care fees are in the camp page text. The week dates sit behind the enrollment link."
-      },
-      {
         "camp": "college-settlement-day-camp",
         "name": "Day Camp at the Summer Camps at College Settlement",
         "season": 2026,
@@ -9453,58 +9434,6 @@
         "look": "Session dates, ages, the daily schedule and the Philadelphia bus stops are in the Day Camp page text. Prices are a PDF on /pricing-and-discounts.",
         "notes": "The next summer’s registration day sits above the last summer’s session dates. The site sometimes answers with an error on the first try, so try again. A donation pop-up covers the page buttons, so read the text or the links in the HTML.",
         "signup": "Summer 2027 registration opens February 1, 2027."
-      },
-      {
-        "camp": "la-salle-steam-summer-camp",
-        "name": "La Salle University STEAM Summer Enrichment Camp",
-        "season": 2026,
-        "checked": "2026-12-23",
-        "url": "https://www.lasalle.edu/summer-camp/",
-        "how": "fetch",
-        "look": "The theme and dates sit under the theme heading near the top; grades are in the paragraph below; registration dates under “Registration”.",
-        "notes": "Read with a headless browser on 2026-12-12 (lasalle.edu/?p=456 redirects here). Hours and tuition are only on the registration form PDF linked from the page.",
-        "signup": "For 2026, registration opened March 2 and forms and payment were due June 5. Families register with an online form or a paper form sent by email or mail."
-      },
-      {
-        "camp": "natural-creativity-camp",
-        "name": "Creativity Camp at Natural Creativity",
-        "season": 2026,
-        "checked": "2026-12-23",
-        "url": "https://www.naturalcreativity.org/summercamp",
-        "how": "fetch",
-        "look": "The weeks, ages and hours are in the page’s description at the top, with the line saying when the next summer’s details go live. The address is in the footer.",
-        "notes": "The camp sent its 2027 weeks and weekly price through the site’s form in November 2026, before its page posted them. Add them once the page does (February 2027), or sooner if Josh confirms them with the camp.",
-        "signup": "Natural Creativity says its 2027 camp details go live in February 2027. The weeks shown are its 2026 ones."
-      },
-      {
-        "camp": "skate-the-foundry-camp",
-        "name": "Skate The Foundry skateboard camp",
-        "season": 2026,
-        "checked": "2026-12-23",
-        "url": "https://www.skatethefoundry.com/camp/",
-        "how": "browser",
-        "look": "“Summer Camp Details” gives the price, then a week-by-week list of dates. Ages and hours are under “Additional Information”.",
-        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The page is long because it embeds reviews."
-      },
-      {
-        "camp": "wissahickon-figure-skating",
-        "name": "Wissahickon Skating Club figure skating camp",
-        "season": 2026,
-        "checked": "2026-12-23",
-        "url": "https://www.wissskating.com/index.php/new-figure-skating-schedules-general-info-2026/get-the-edge-summer-figure-skating-camp-save-the-date/",
-        "how": "fetch",
-        "look": "Dates, hours and prices are in the body text of the camp’s product page.",
-        "notes": "Older copies of this camp are still up on the club’s calendar. The club’s hockey camp page still showed 2024 dates on this check."
-      },
-      {
-        "camp": "work-to-ride-camp",
-        "name": "Work to Ride at Chamounix Equestrian Center",
-        "season": 2026,
-        "checked": "2026-12-23",
-        "url": "https://worktoride.net/summer-camp/",
-        "how": "fetch",
-        "look": "Dates sit under a “Summer Camp Dates” heading and prices are in each camp type’s line. Sign-up is by PDF forms.",
-        "signup": "The page is headed 2027 and says to check back for dates."
       },
       {
         "camp": "camp-nerd-street",
@@ -9765,15 +9694,96 @@
         "signup": "For 2026 the interest form opened March 1, with a May 31 deadline."
       },
       {
-        "camp": "mister-johns-music-camp",
-        "name": "Mister John’s Music",
-        "season": 2027,
-        "checked": "2026-12-09",
-        "url": "https://misterjohnsmusic.com/summer-camp/",
+        "camp": "ceo-camp-phield-house",
+        "name": "C.E.O. Camp at Phield House",
+        "season": 2026,
+        "checked": "2026-12-28",
+        "url": "https://www.phieldhouse.com/youth/summer-camp/",
         "how": "fetch",
-        "look": "Weeks and themes are a dated list in the page body, with the weekly price and the early and late fees in the text beside it.",
-        "notes": "The Register buttons come back with empty links through a plain fetch.",
-        "signup": "Registration for summer 2027 opens January 11, 2027."
+        "look": "The week list, weekly price and before and after care terms are in the body text of the Phield House summer camp page.",
+        "notes": "ceocampspa.com is the same camp but returns only a title to a plain fetch."
+      },
+      {
+        "camp": "circus-arts-camp",
+        "name": "Philadelphia School of Circus Arts",
+        "season": 2026,
+        "checked": "2026-12-28",
+        "url": "https://phillycircus.com/camp/",
+        "how": "browser",
+        "look": "Price, hours, age groups and care fees are in the camp page text. The week dates sit behind the enrollment link."
+      },
+      {
+        "camp": "fitness-alive-swim-camp",
+        "name": "Fitness Alive summer swim camps",
+        "season": 2026,
+        "checked": "2026-12-28",
+        "url": "https://fitnessalivephilly.com/camp",
+        "how": "fetch",
+        "look": "The line about next summer is at the top. Last summer’s weeks are under “2026 Camp Info”; the price sits in the collapsed “2026 Pricing” section of the Swim Camp FAQ.",
+        "notes": "Read with a plain fetch and a headless browser on 2026-12-28. The price is in the page a plain fetch gets; in a browser it stays hidden until its section is opened.",
+        "signup": "The page says summer 2027 camp information will be available in January, and has a waitlist that gets early access to registration."
+      },
+      {
+        "camp": "la-salle-steam-summer-camp",
+        "name": "La Salle University STEAM Summer Enrichment Camp",
+        "season": 2026,
+        "checked": "2026-12-28",
+        "url": "https://www.lasalle.edu/summer-camp/",
+        "how": "fetch",
+        "look": "The theme and dates sit under the theme heading near the top; grades are in the paragraph below; registration dates under “Registration”.",
+        "notes": "Read with a headless browser on 2026-12-12 (lasalle.edu/?p=456 redirects here). Hours and tuition are only on the registration form PDF linked from the page.",
+        "signup": "For 2026, registration opened March 2 and forms and payment were due June 5. Families register with an online form or a paper form sent by email or mail."
+      },
+      {
+        "camp": "main-line-art-center-camp",
+        "name": "Main Line Art Center Summer Art Camp",
+        "season": 2026,
+        "checked": "2026-12-28",
+        "url": "https://mainlineart.org/classes/summer-art-camp/",
+        "how": "browser",
+        "look": "The season’s dates are under the heading, the sessions are listed A to J, and each age group has its own price table (M is members, NM non-members).",
+        "notes": "Read in a headless browser on 2026-12-28; a plain fetch was not tried."
+      },
+      {
+        "camp": "natural-creativity-camp",
+        "name": "Creativity Camp at Natural Creativity",
+        "season": 2026,
+        "checked": "2026-12-28",
+        "url": "https://www.naturalcreativity.org/summercamp",
+        "how": "fetch",
+        "look": "The weeks, ages and hours are in the page’s description at the top, with the line saying when the next summer’s details go live. The address is in the footer.",
+        "notes": "The camp sent its 2027 weeks and weekly price through the site’s form in November 2026, before its page posted them. Add them once the page does (February 2027), or sooner if Josh confirms them with the camp.",
+        "signup": "Natural Creativity says its 2027 camp details go live in February 2027. The weeks shown are its 2026 ones."
+      },
+      {
+        "camp": "skate-the-foundry-camp",
+        "name": "Skate The Foundry skateboard camp",
+        "season": 2026,
+        "checked": "2026-12-28",
+        "url": "https://www.skatethefoundry.com/camp/",
+        "how": "browser",
+        "look": "“Summer Camp Details” gives the price, then a week-by-week list of dates. Ages and hours are under “Additional Information”.",
+        "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work. The page is long because it embeds reviews."
+      },
+      {
+        "camp": "wissahickon-figure-skating",
+        "name": "Wissahickon Skating Club figure skating camp",
+        "season": 2026,
+        "checked": "2026-12-28",
+        "url": "https://www.wissskating.com/index.php/new-figure-skating-schedules-general-info-2026/get-the-edge-summer-figure-skating-camp-save-the-date/",
+        "how": "fetch",
+        "look": "Dates, hours and prices are in the body text of the camp’s product page.",
+        "notes": "Older copies of this camp are still up on the club’s calendar. The club’s hockey camp page still showed 2024 dates on this check."
+      },
+      {
+        "camp": "work-to-ride-camp",
+        "name": "Work to Ride at Chamounix Equestrian Center",
+        "season": 2026,
+        "checked": "2026-12-28",
+        "url": "https://worktoride.net/summer-camp/",
+        "how": "fetch",
+        "look": "Dates sit under a “Summer Camp Dates” heading and prices are in each camp type’s line. Sign-up is by PDF forms.",
+        "signup": "The page is headed 2027 and says to check back for dates."
       },
       {
         "camp": "morris-arboretum-camp",
@@ -9870,16 +9880,6 @@
         "look": "The programs overview lists each camp’s location, ages, dates, hours and price range in plain text. Week packages (/enrollment/pricing), daily schedules (/enrollment/dates-and-schedules) and before and after care (/programs/additional-options) sit in tabs a browser shows only on a click.",
         "notes": "A plain fetch got HTTP 403 on 2026-12-14; a browser reads it. Prices are packages of three to seven weeks, not a weekly rate.",
         "signup": "Enrollment for summer 2027 opens January 4, 2027, through CampMinder."
-      },
-      {
-        "camp": "makom-community-camp",
-        "name": "Makom Community",
-        "season": 2027,
-        "checked": "2026-12-21",
-        "url": "https://makomcommunity.org/schools-out-camp/",
-        "how": "fetch",
-        "look": "“Camp Days for the 2026-2027 school year” is a dated list; Summer Break Camp is the last line. The $90 day price and the $100 late price are in the text above it.",
-        "notes": "The site lists two addresses (2401 Washington Ave and 1311 S Juniper St) without saying which holds camp; Makom’s manager told us camp is at 2401 Washington Ave."
       },
       {
         "camp": "miquon-day-camp",
@@ -10343,6 +10343,38 @@
         "look": "The summer day camp page lists every branch and a Camp Finder. Week dates and member and non-member rates are most likely in the registration portal or the linked Camp Handbook PDF.",
         "notes": "Each branch has its own page, on the pattern philaymca.org/camps/summer-day-camp/roxborough-ymca-summer-camp/; the registration dates sit at the top of the branch page under “Registration Dates”.",
         "signup": "Sign-ups for summer 2027 open January 6, 2027 for family memberships, January 13 for members and January 20 for non-members. The 2027 Day Camp Handbook is coming soon."
+      },
+      {
+        "camp": "makom-community-camp",
+        "name": "Makom Community",
+        "season": 2027,
+        "checked": "2026-12-28",
+        "url": "https://makomcommunity.org/schools-out-camp/",
+        "how": "fetch",
+        "look": "“Camp Days for the 2026-2027 school year” is a dated list; Summer Break Camp is the last line. The $90 day price and the $100 late price are in the text above it.",
+        "notes": "The site lists two addresses (2401 Washington Ave and 1311 S Juniper St) without saying which holds camp; Makom’s manager told us camp is at 2401 Washington Ave."
+      },
+      {
+        "camp": "mister-johns-music-camp",
+        "name": "Mister John’s Music",
+        "season": 2027,
+        "checked": "2026-12-28",
+        "url": "https://misterjohnsmusic.com/summer-camp/",
+        "how": "fetch",
+        "look": "Weeks and themes are a dated list in the page body, with the weekly price and the early and late fees in the text beside it.",
+        "notes": "The Register buttons come back with empty links through a plain fetch.",
+        "signup": "Registration for summer 2027 opens January 11, 2027."
+      },
+      {
+        "camp": "pyo-summer-string-camp",
+        "name": "PYO Music Institute Summer String Camp",
+        "season": 2027,
+        "checked": "2026-12-28",
+        "url": "https://pyomusic.org/summer-string-camp/",
+        "how": "fetch",
+        "look": "“Camp Dates & Registration” gives both weeks, the hours and the place; early and regular tuition are listed below it.",
+        "notes": "Read with a plain fetch on 2026-12-28. The camp page names the church but not its street address, which is on the institute’s PRYSM Strings Main Line page.",
+        "signup": "Registration for summer 2027 is open."
       }
     ],
     "todo": [
@@ -10442,12 +10474,12 @@
       {
         "name": "Briar Bush Nature Center summer camps",
         "url": "https://www.briarbush.org/summer-camp-guide",
-        "why": "Read on 2026-12-13: summer 2027 is posted (nature camps for ages 4–12 in Abington, members’ registration January 28, 2027 and general registration January 29), but the camp is run by Abington Township’s Parks and Recreation Department, and none of the kinds of vouch covers a township, so it waits for Josh. Still the same on 2026-12-21."
+        "why": "Read on 2026-12-13: summer 2027 is posted (nature camps for ages 4–12 in Abington, members’ registration January 28, 2027 and general registration January 29), but the camp is run by Abington Township’s Parks and Recreation Department, and none of the kinds of vouch covers a township, so it waits for Josh. Still the same on 2026-12-21. Still the same on 2026-12-28."
       },
       {
         "name": "Abington Friends School Summer Camp",
         "url": "https://www.abingtonfriends.net/our-community/summer-camp",
-        "why": "Read in a browser on 2026-12-14: a day camp for ages 3 to 12 at the school in Jenkintown, but the page still gives summer 2026 (June 22 to July 31, 2026) and no hours or price. Still the same on 2026-12-21."
+        "why": "Read in a browser on 2026-12-14: a day camp for ages 3 to 12 at the school in Jenkintown, but the page still gives summer 2026 (June 22 to July 31, 2026) and no hours or price. Still the same on 2026-12-21. On 2026-12-28 its page answered HTTP 403."
       },
       {
         "name": "Cheltenham Center for the Arts Summer Art Camp",
@@ -10538,6 +10570,31 @@
         "name": "Burlington County Footlighters Summer Camp (Cinnaminson)",
         "url": "https://www.bcfootlighters.com/summer-camp",
         "why": "Read on 2026-12-27: a four-week theater camp for ages 5–15, still showing summer 2026 ($900 a session). As a New Jersey camp it must also be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser that day."
+      },
+      {
+        "name": "DEAN Adventure Camps at Haverford College",
+        "url": "https://deanadventurecamps.com/haverford-summer-camp",
+        "why": "Nothing outside it stands behind it yet. Read on 2026-12-28: summer 2027 is posted (June 14 to August 20, 2027, rising pre-K and up in Haverford, PA, 7:30 am to 5:30 pm, from $799 a week), with registration opening January 8."
+      },
+      {
+        "name": "Pig Iron Theatre Company summer camp",
+        "url": "https://pigiron.org/science-fiction-theatre-camp-2026/",
+        "why": "Read on 2026-12-28: a one-week theater camp for ages 8–10 at 1417 N 2nd Street (June 22–26, 9 am to 3 pm, $475), run by the nonprofit Pig Iron Theatre Company (EIN 13-3874192), but the page’s text gives no year (only its address says 2026) and nothing for 2027 is posted."
+      },
+      {
+        "name": "PYO Music Institute Summer Band Camp (Bryn Mawr)",
+        "url": "https://pyomusic.org/summer-band-camp/",
+        "why": "Read on 2026-12-28: summer 2027 is posted (July 26 to 30, 2027, 9 am to 4 pm, ages 10–16, $850, or $800 by December 31, 2026) at The Shipley School in Bryn Mawr, but no street address for it was found on the institute’s site."
+      },
+      {
+        "name": "West Park Cultural Center summer camp",
+        "url": "https://www.westparkcultural.org/",
+        "why": "Found on 2026-12-28 as an arts and nature camp in West Philadelphia, according to a search; its site answered HTTP 502 and 503 that day."
+      },
+      {
+        "name": "Friends School Haverford Summer Camp",
+        "url": "https://www.friendshaverford.org/friends-school-haverford-summer-camp/",
+        "why": "Read on 2026-12-28: a day camp at 851 Buck Lane, Haverford, PA, with registration opening in February, but the page gives no weeks, ages or price."
       }
     ],
     "dropped": [
