@@ -119,6 +119,11 @@ const SWITCHES = [
     on: 'Every school’s page gets “Send to other parents at your school”, one tap to a phone’s share sheet with a short message and the school’s link (on a computer it copies them), and a page of its own at /<school>/share/: three messages ready to paste (a class chat, a Facebook group, a newsletter), a half-page flyer with a code to scan, and the picture the link shows in a chat. A parent is asked once whether they know another parent there, right after saving a school and after finishing a plan. Program managers get a line ready to paste for their own families under “Spread the word” and in the email that says a claim is confirmed. A school that isn’t covered yet says “Know a program here? Tell us”, which opens the suggestion form on that school. Each link says where it was shared, so By school counts the accounts it brings. Nothing about a parent or a child is in any of them.',
     off: 'None of that: no share pages, no button or question, no line for managers, and the claim emails as they were. A flyer or a link already out there still opens the school’s page.',
     cost: 'Nothing: no new email, and nothing outside the site.' },
+  // What's new at a school, once a month (step P9d; docs/emails.md, "New at your school").
+  { id: 'newAtSchool', key: 'newAtSchool', name: '“New at your school”, once a month', part: 'Step P9d',
+    on: 'On the first Sunday of the month, a parent who follows a school’s dates or gets its Sunday email is told what’s new there since the first Sunday before: programs new to the site, programs whose own people have claimed their listing, and new reviews from parents. It’s part of that morning’s one email, the same one “This week at your school” comes in, so nobody gets a second email for it, and a parent who takes notifications gets it there instead. A school with nothing new sends nothing. Each one has a link that stops it alone, and the account page has a tick for each school. An account that follows no school hears nothing.',
+    off: 'Nothing about what’s new is emailed or sent to a phone, and nothing about it shows on the account page. A parent who stopped it stays stopped if you turn it on again.',
+    cost: 'Nothing new at today’s size. It goes through Klaviyo in the date email, so a parent with nothing else that Sunday counts as one more email in Klaviyo’s month.' },
   { id: 'datesNeedAccount', key: 'datesNeedAccount', name: 'Sign-up dates need an account', part: 'Dec 2026',
     on: 'When sign-ups open stays open to everyone (it’s what parents search for). When an early price ends, when aid is due and the last day to enroll show only to someone signed in: on /sign-up-dates/, on every program and camp page, on a school’s list and in its “This week”. Signed out, each spot says what is posted (“When the price goes up is posted.”) with “Log in to see it” and “Create a free account”, which bring the person back to the same page. The Sign-up dates box on the home page shows only signed in. The pages stay in Google.',
     off: 'Everyone sees every date, as before, and the home page shows Sign-up dates to everyone. Date emails and update emails need an account (a follow) either way.',
@@ -1889,6 +1894,7 @@ const alertsFeed = () => ({
   added: addedEmail,
   ...(EVENTS_FOLLOW ? { events: eventsMail() } : {}),
   ...(SPOTS ? { space: spaceMail() } : {}),
+  ...(NEW_AT_SCHOOL ? { newAt: newAtMail() } : {}),
   alerts: [...alertItems, ...lateAlertItems()].map(feedEntry).sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id)),
 });
 // The sign-up box. With a school or a program it asks for a first name and an email; without either it also asks which school.
@@ -1953,7 +1959,7 @@ ${events ? `  <div class="follow-events needs-js-block" data-follow-events="${es
 ` : ''}  <div class="follow-signin" data-follow-signin hidden></div>
   <p class="follow-status" data-follow-status aria-live="polite"></p>
   <div class="follow-more" data-follow-more hidden></div>
-  <p class="hint">${hint} ${fav ? T(`Both use a free account.`) : T(`Following uses a free account.`)}</p>
+  <p class="hint">${hint} ${NEW_AT_SCHOOL && (pick || key.startsWith('s:')) ? T(`On the first {day} of the month, the email also says what’s new at the school, if anything is.`, { day: SEND_DAY_NAME }) + ' ' : ''}${fav ? T(`Both use a free account.`) : T(`Following uses a free account.`)}</p>
   <noscript><p class="hint">${T(`Following needs JavaScript.`)}</p></noscript>
 </div>`;
 // Wherever a sign-up form for dates used to sit: the follow box when accounts are on, the plain form when they aren't.
@@ -3236,7 +3242,8 @@ ${GROUPS.photos || GROUPS.premium !== 'off' ? `    <li>${T(`A photo you send for
     <li>${T(`Every date email has a link for each listing in it, “Stop emails about …”. It stops that one listing without signing in, including its dates that would have reached you through a school you follow, and you can undo it on the spot or from your account page.`)}</li>
     <li>${T(`That link works because it carries a random code that belongs to your account. The code is kept with your account and on your email-list profile, and it can do one thing: stop emails. It can’t open your account or show anything in it, and the page it opens never says whose it is.`)}</li>
     <li>${T(`So that a stop always holds, we keep a list of what has been stopped in a scrambled form that can’t be read back into a person or a listing without that code. The entry for a deleted account stays on that list, so its emails stay stopped.`)}</li>
-    <li>${T(`“This week at your school” is an email you turn on in your account, for the school kept there. It is off until you tick it. It works like following: which school it is for is kept in your account and on your email-list profile, and you can turn it off there or from the link in any of those emails.`)}</li>${EVENTS_FOLLOW ? `
+    <li>${T(`“This week at your school” is an email you turn on in your account, for the school kept there. It is off until you tick it. It works like following: which school it is for is kept in your account and on your email-list profile, and you can turn it off there or from the link in any of those emails.`)}</li>${NEW_AT_SCHOOL ? `
+    <li>${T(`If you follow a school’s dates, or get its “This week at your school”, the email on the first Sunday of the month also says what’s new at that school, when something is: programs new to this site, programs whose own people have claimed their listing, and new reviews from parents. It uses nothing about you but which school you follow. You can turn it off by itself, in your account or from the link in the email.`)}</li>` : ''}${EVENTS_FOLLOW ? `
     <li>${T(`You can follow events as well: one program’s, or a kind of event near a neighborhood you pick. That is kept in your account and on your email-list profile like anything else you follow, as the program or as the kind and the neighborhood, and it stops the same way.`)}</li>
     <li>${T(`“Subscribe on my phone” gives your calendar app an address with the program, or the kind and the neighborhood, that you picked. Nothing about you is in it, it needs no account, and we keep no list of who uses it.`)}</li>` : ''}
     <li>${T(`A favorite is different. It is kept in your account and nowhere else: it isn’t sent to Klaviyo, and it sends no email.`)}</li>
@@ -3287,7 +3294,7 @@ ${GROUPS.photos || GROUPS.premium !== 'off' ? `    <li>${T(`A photo you send for
   <p>${T(`To have a review taken down, your email address removed from the date emails, or a suggestion and your contact details deleted, email`)} ${mail}${T(`. Say what you sent and roughly when, and it will be removed.`)}</p>${GROUPS ? `
   <p>${T(`You can delete your account, and everything kept with it, from your account page. To ask what we hold about you or your child, or for anything else about your information, write to the same address.`)}</p>` : ''}${cfg.termsOperator ? `
   <p>${T(`{site} is run by {who}, a Pennsylvania limited liability company.`, { site: cfg.siteName, who: cfg.termsOperator })}</p>` : ''}
-  <p class="hint">${T(`Last updated {date}. If this page changes in a way that matters, the date changes with it.`, { date: longDate([cfg.privacyUpdated || TODAY, EVENTS_FOLLOW ? PRIVACY_EVENTS : '', GROUP_WHO ? PRIVACY_WHO : '', SPOTS ? PRIVACY_SPOTS : ''].sort().pop()) })}</p>
+  <p class="hint">${T(`Last updated {date}. If this page changes in a way that matters, the date changes with it.`, { date: longDate([cfg.privacyUpdated || TODAY, EVENTS_FOLLOW ? PRIVACY_EVENTS : '', GROUP_WHO ? PRIVACY_WHO : '', SPOTS ? PRIVACY_SPOTS : '', NEW_AT_SCHOOL ? PRIVACY_NEW : ''].sort().pop()) })}</p>
 </div>`;
   return layout({ title: 'Privacy', description: `What ${cfg.siteName} collects, where it goes and how to have it removed, in plain English.`, pathName: 'privacy/', depth: 1, current: null, hero, body, showStreet: 'parked' });
 }
@@ -4461,6 +4468,10 @@ const PREMIUM_CTA = LISTING_FRAME && cfg.groups.premiumCta === true;
 // Following events, adding them, and the account's two tabs (step B3): "eventsFollow" on /edit/switches/, only with
 // events on and the date emails set up.
 const EVENTS_FOLLOW = EVENTS && !!ALERTS && cfg.groups.eventsFollow === true;
+// What's new at a school, once a month (step P9d): "newAtSchool" on /edit/switches/. The API has it as "newAtSchool" and
+// works out what is new (newat_entries()); the account page learns of it from its own data ("newAt" in groups-data).
+const NEW_AT_SCHOOL = !!GROUPS && !!ALERTS && cfg.groups.newAtSchool === true;
+const PRIVACY_NEW = '2026-12-27';   // the day the privacy page's line about it was written: it, and this date, show only while it is on, like PRIVACY_EVENTS
 const PRIVACY_EVENTS = '2026-12-23';   // the day the privacy page's lines about it were written: they, and this date, show only while it is on ("privacyUpdated" in site.config.json is the page's date without them)
 const EVENT_RULES = (() => {
   const d = { free: 1, max: 10, graceDays: 14, remindDays: 3, nearMiles: 1, daysAhead: 120, bulletinMin: 10 }, r = (cfg.groups && cfg.groups.eventsRules) || {};
@@ -4626,6 +4637,28 @@ const eventAlerts = e => {
   }; };
   return [one('event', `ev-${e.id}`, told, EVENT_WORDS.sayNew), ...(soon > told ? [one('event-soon', `ev-${e.id}-soon-${e.date}`, soon, EVENT_WORDS.saySoon)] : [])];
 };
+// ----- what's new at a school, once a month (step P9d; docs/emails.md, "New at your school") -----
+// Its words, edited at /edit/emails/. The feed carries them, with the day of the week it goes (the first of the month:
+// "This week at your school" goes that morning too, so the two are one email) and how many lines one school can have.
+// What is new isn't known here: a claim is only in the accounts database, and the publishing job can't tell when a
+// listing was added. The site fills the words in (newat_entries() in groups-api.php) for the email job, the
+// notifications and the account's Upcoming notifications alike.
+const NEW_EMAIL = 'New at your school, once a month (in the date emails sent through Klaviyo, and the notifications)';
+const NEW_WORDS = {
+  title: 'New at {school}', since: 'Since {day}', button: 'See {school}’s page',
+  listing: 'New listing', onsite: '{listing}, right at {school}', pickup: '{listing}, which picks up from {school}', nearby: '{listing}, close to {school}',
+  claimed: 'Newly claimed', claimedWhat: '{listing}. The people who run it look after its listing now',
+  review: 'New review', reviews: 'New reviews', reviewWhat: 'A parent reviewed {listing}', reviewsWhat: '{n} parents reviewed {listing}',
+  more: 'And more', moreWhat: '{n} more on {school}’s page',
+  heading: 'New at your schools', intro: 'New for families at {school} in the last month. This comes once a month at most, and only when something is new.',
+  reason: 'you get emails about {school}', stop: '“New at {school}”',
+  also: 'and what’s new at your school', alsoNote: 'Plus what’s new at your school.',
+};
+if (NEW_AT_SCHOOL) for (const t of Object.values(NEW_WORDS)) emailCopy(NEW_EMAIL, t);   // listed for editing even in a month with nothing new
+const newAtMail = () => ({ day: SEND_DAY, max: 8, url: mailUrl('{id}/'), words: Object.fromEntries(Object.entries(NEW_WORDS).map(([k, t]) => [k, emailCopy(NEW_EMAIL, t)])) });
+// The parents' reviews on the site, by the site's own id, for the day each was first here (seen_note() in the API). A
+// kid's review isn't one of them: nothing about a child goes in an email.
+const reviewIds = () => Object.fromEntries(reviews.filter(r => r.id && !r.kid).map(r => [r.id, 'p:' + r.programId]));
 // The follows an "Events" tick stands for: the listing's own, and its summer camp's when that is a listing too, while
 // either has an event coming up.
 const evFollowKeys = (...keys) => EVENTS_FOLLOW && upcomingEvents.some(e => keys.includes(e.host)) ? keys.map(k => 'e:' + k).join(' ') : '';
@@ -5145,7 +5178,7 @@ ${hero}
     <p class="hint">${T(`Making an account means you agree to the`)} <a href="${link('terms/', 1)}">${T(`terms of use`)}</a>.</p>` : ''}
     <p class="hint">${T(`Run a program or camp?`)} <a href="${link('managers/', 1)}">${T(`Claim your listing`)}</a>${T(`. It’s the same account.`)}</p>
   </section>
-  <script type="application/json" id="groups-data">${JSON.stringify({ grades: GRADES, ages: AGES, schools: [...schools].sort((a, b) => a.shortName.localeCompare(b.shortName)).map(s => ({ id: s.id, name: s.shortName, ...(CLOSURES.families && clDistrict(s) ? { d: 1 } : {}) })), ...(CLOSURES.families ? { closures: 1 } : {}), hoods: accountHoods(), news: NEWS.slice(0, 5), ...(register ? {} : { programs: Object.fromEntries(programs.map(p => [p.id, p.name])), camps: Object.fromEntries(summerCamps.map(c => [c.id, c.name])) }) }).replace(/</g, '\\u003c')}</script>
+  <script type="application/json" id="groups-data">${JSON.stringify({ grades: GRADES, ages: AGES, schools: [...schools].sort((a, b) => a.shortName.localeCompare(b.shortName)).map(s => ({ id: s.id, name: s.shortName, ...(CLOSURES.families && clDistrict(s) ? { d: 1 } : {}) })), ...(CLOSURES.families ? { closures: 1 } : {}), ...(NEW_AT_SCHOOL ? { newAt: 1 } : {}), hoods: accountHoods(), news: NEWS.slice(0, 5), ...(register ? {} : { programs: Object.fromEntries(programs.map(p => [p.id, p.name])), camps: Object.fromEntries(summerCamps.map(c => [c.id, c.name])) }) }).replace(/</g, '\\u003c')}</script>
 </div>`;
   return layout({ title: register ? 'Create a free account' : 'Your account', description: register ? `Create a free ${cfg.siteName} account to keep your week, days-off and summer plans, see the whole year in one private calendar, plan with your co-parent, and give your kids a Kids’ Playground of their own.` : `Sign in to ${cfg.siteName} to keep your school and week in a profile, or to share a week.`, pathName: register ? 'register/' : 'account/', depth: 1, current: null, hero: heroGrid, body, noindex: true, quiet: !register, theme: 'acct-head', scripts: groupsScript(1) });
 }
@@ -5158,7 +5191,7 @@ function profilePage() {
   const body = `<div ${groupsAttrs(1)} data-clarity-mask="true" style="display:contents">
   <noscript><p class="ask">${T(`Your profile needs JavaScript turned on.`)}</p></noscript>
   <div class="g-page" id="account" data-view="profile"></div>
-  <script type="application/json" id="groups-data">${JSON.stringify({ grades: GRADES, ages: AGES, schools: [...schools].sort((a, b) => a.shortName.localeCompare(b.shortName)).map(s => ({ id: s.id, name: s.shortName, ...(CLOSURES.families && clDistrict(s) ? { d: 1 } : {}) })), ...(CLOSURES.families ? { closures: 1 } : {}), hoods: accountHoods(), news: NEWS.slice(0, 5), programs: Object.fromEntries(programs.map(p => [p.id, p.name])) }).replace(/</g, '\\u003c')}</script>
+  <script type="application/json" id="groups-data">${JSON.stringify({ grades: GRADES, ages: AGES, schools: [...schools].sort((a, b) => a.shortName.localeCompare(b.shortName)).map(s => ({ id: s.id, name: s.shortName, ...(CLOSURES.families && clDistrict(s) ? { d: 1 } : {}) })), ...(CLOSURES.families ? { closures: 1 } : {}), ...(NEW_AT_SCHOOL ? { newAt: 1 } : {}), hoods: accountHoods(), news: NEWS.slice(0, 5), programs: Object.fromEntries(programs.map(p => [p.id, p.name])) }).replace(/</g, '\\u003c')}</script>
 </div>`;
   return layout({ title: 'My profile', description: `Your ${cfg.siteName} profile: you, your kids, your school, what you follow, your favorites and your plans, on one card.`, pathName: 'profile/', depth: 1, current: null, hero, body, noindex: true, quiet: true, scripts: groupsScript(1) });
 }
@@ -6117,7 +6150,7 @@ function groupPage() {
 // The server side: one file, copied from src/server with the few settings it needs.
 function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
-  const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, listingPage: LISTING_PAGE, groupWho: GROUP_WHO, ...READ_BACK, districtOff: DISTRICT_OFF, ...EVENTS_CONF() });
+  const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, listingPage: LISTING_PAGE, groupWho: GROUP_WHO, newAtSchool: NEW_AT_SCHOOL, reviewIds: reviewIds(), ...READ_BACK, districtOff: DISTRICT_OFF, ...EVENTS_CONF() });
   let src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
   checkSendIds(src, 'src/server/groups-api.php');   // every email it sends is counted under its own name (step A2)
   // A staging copy (step S1): the database starts with four made-up accounts, and a notification, a commit, Google and a
@@ -7627,7 +7660,7 @@ ${editEmailsPage()}`;
 // morning's email will say for a school or a listing. Its config: the emails the site's own mailer sends, in the order
 // The site's emails lists them, each with whether it is on that page (one switched off there, such as the answer
 // copies, is listed only if it went out); whether the site's own outreach sender is on; and the schools and listings
-// to pick from. The API's own push_due(), push_note(), push_ahead(), push_space() and push_feed() go in at /*DUE*/, so "Tomorrow
+// to pick from. The API's own push_due(), push_note(), push_ahead(), push_space(), push_feed() and newat_entries() go in at /*DUE*/, so "Tomorrow
 // morning" gives the answer the morning's emails and notifications give.
 function editSentPhp() {
   const php = v => JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -7642,9 +7675,11 @@ function editSentPhp() {
   ].filter(([, list]) => list.length);
   const extra = `$EMAILS_OUT = json_decode('${php(out)}', true);
 $OUTREACH_ON = ${OUTREACH === 'on' ? 'true' : 'false'};
-$PICK = json_decode('${php(pick)}', true);`;
+$PICK = json_decode('${php(pick)}', true);
+$CFG = json_decode('${php(NEW_AT_SCHOOL ? { newAtSchool: true, reviewIds: reviewIds(), listings: Object.fromEntries(Object.entries(listed).filter(([k, v]) => k.startsWith('p:') && !v.h).map(([k, v]) => [k, { n: v.n, f: { schools: v.f.schools } }])) } : {})}', true);
+function db(): PDO { return edit_db(); }   // the API's functions below read through the admin pages' own connection`;
   return editAutopilotPage('src/server/edit-sent.php', { title: 'Emails out', description: 'What the site sent, by which sender, and what tomorrow morning’s email will say.', pathName: 'edit/sent/', extra, need: ['/*DUE*/'] })
-    .replace('/*DUE*/', () => apiConstsPhp(['SPACE_DAYS']) + '\n' + apiFunctionsPhp(['push_feed', 'event_fits', 'push_due', 'push_note', 'push_ahead', 'push_space']));
+    .replace('/*DUE*/', () => apiConstsPhp(['SPACE_DAYS']) + '\n' + apiFunctionsPhp(['push_feed', 'event_fits', 'push_due', 'push_note', 'push_ahead', 'push_space', 'q', 'listings', 'newat_on', 'newat_day', 'newat_issues', 'newat_facts', 'newat_entries', 'newat_for']));
 }
 
 function editPage() {

@@ -283,6 +283,17 @@ function staging_seed(PDO $db): void {
           break;
         }
       }
+      // The parent follows the saved school's dates and gets its Sunday email, and two programs there (not the manager's,
+      // where there are others) count as new today, so Upcoming notifications and Emails out have "New at" the school to
+      // show for the next first Sunday (step P9d)
+      if (!empty($CFG['newAtSchool']) && $school !== '') {
+        foreach (array('s:', 'w:') as $k) $db->prepare('INSERT OR IGNORE INTO follows (user_id, k, live, synced, created) VALUES (?, ?, 1, 1, ?)')->execute(array($ids['parent'], $k . $school, $t));
+        $at = array(); foreach (listings() as $k => $x) if ($k[0] === 'p' && empty($x['h']) && isset($x['f']['schools'][$school])) $at[] = $k;
+        $seen = $db->prepare('INSERT OR REPLACE INTO site_seen (k, day) VALUES (?, ?)');
+        foreach (listings() as $k => $x) if ($k[0] === 'p' && empty($x['h'])) $seen->execute(array($k, in_array($k, array_slice($at, -2), true) ? today_ny() : ''));
+        foreach ($sids as $id) $seen->execute(array('s:' . $id, ''));
+        $db->prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('seen_from', ?)")->execute(array(today_ny()));
+      }
       // the manager's three listings: the first two programs a claim at their own website stands for, and the first
       // summer camp, given by hand; the first is premium
       $progs = array(); $camps = array();

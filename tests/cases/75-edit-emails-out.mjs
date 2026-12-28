@@ -129,8 +129,11 @@ test('Tomorrow morning: a school’s or a listing’s dates due that morning, wo
   const off = feed.alerts.find(a => a.kind === 'dayoff' && (a.schools || []).includes('*'));
   const sid = feed.schools[0].id;
   const wantS = dueFor(a => { const s = a.schools || []; return (s.includes('*') && !(a.notSchools || []).includes(sid)) || s.includes(sid); }, off.sendOn);
+  // On the first Sunday of a month the page has what's new at the school too (step P9d), which is worked out on the site
+  // from what other tests have claimed there.
+  const fresh = (await (await fetch(`${site.base}/groups/api.php?action=new_at&day=${off.sendOn}`, { headers: { 'X-PAS': '1' } })).json()).new.filter(a => a.newAt === sid && a.sendOn === off.sendOn).length, nS = wantS.length + fresh;
   t = block((await owner.get(`sent/?for=s:${sid}&day=${off.sendOn}`)).html, 'tomorrow');
-  includes(t, wantS.length === 1 ? 'is due one date tomorrow morning' : `is due ${wantS.length} dates tomorrow morning`);
+  includes(t, nS === 1 ? 'is due one date tomorrow morning' : `is due ${nS} dates tomorrow morning`);
   // Nothing due that morning, and a key that isn't a school or a listing shows nothing.
   t = block((await owner.get(`sent/?for=p:${encodeURIComponent(pid)}&day=2031-01-01`)).html, 'tomorrow');
   includes(t, 'Nothing is due tomorrow morning for a family that follows');

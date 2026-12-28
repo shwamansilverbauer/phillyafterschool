@@ -52,6 +52,11 @@ test('staging: the database starts with four made-up accounts at example.com, ma
   // and a share group from before names showed in one (step C10): the parent and the team member haven't answered, the owner has
   eq(st.sql('SELECT u.email, m.role, m.named > 0 AS yes FROM members m JOIN users u ON u.id = m.user_id ORDER BY m.id').map(x => `${x.email.split('@')[0]} ${x.role} ${+x.yes}`).join(', '), 'manager owner 0, parent member 0, team viewer 0, owner member 1');
   eq(st.sql('SELECT COUNT(*) AS n FROM kids')[0].n, 1); eq(st.sql('SELECT COUNT(*) AS n FROM invites')[0].n, 1);
+  // the parent hears about the school, and two programs there count as new today (step P9d): the account's Upcoming
+  // notifications have them for the next first Sunday of a month
+  eq(st.sql(`SELECT k FROM follows WHERE user_id = ${p.id} AND k LIKE '%:nebinger' ORDER BY k`).map(r => r.k).join(), 's:nebinger,w:nebinger');
+  eq(st.sql("SELECT COUNT(*) AS n FROM site_seen WHERE day != ''")[0].n, 2); const fresh = (await (await fetch(`${st.base}/groups/api.php?action=new_at`, { headers: { 'X-PAS': '1' } })).json()).new;
+  ok(fresh.some(a => a.newAt === 'nebinger' && a.lines.filter(l => l.when === 'New listing').length === 2), 'New at Nebinger has both');
   // Who did what starts with something on it (step A4), by the owner and the team member
   eq(st.sql("SELECT who, what FROM edit_actions ORDER BY id").map(x => `${x.who.split('@')[0]} ${x.what}`).join(', '), 'owner person_add, owner claim_grant, owner premium_on, team copy_publish');
   // made once: more requests make nothing more

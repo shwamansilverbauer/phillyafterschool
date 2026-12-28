@@ -313,6 +313,10 @@ function db(): PDO {
     $db->exec("CREATE TABLE IF NOT EXISTS closure_policy (listing TEXT PRIMARY KEY, closed TEXT NOT NULL DEFAULT '', early TEXT NOT NULL DEFAULT '', user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, updated INTEGER NOT NULL)");
     $db->exec('CREATE TABLE IF NOT EXISTS closure_optins (user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, school TEXT NOT NULL, made INTEGER NOT NULL, PRIMARY KEY (user_id, school))');
     $db->exec("CREATE TABLE IF NOT EXISTS closure_sent (event_id INTEGER NOT NULL REFERENCES closure_events(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, role TEXT NOT NULL, how TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL, fixed INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (event_id, user_id, role))");
+    // The day each program ("p:<id>"), school ("s:<id>") and parent's review ("r:<its id>") was first on the site, for
+    // "New at your school" (step P9d; seen_note()). What was here before the first note has no day (''). Nothing about
+    // any account.
+    $db->exec("CREATE TABLE IF NOT EXISTS site_seen (k TEXT PRIMARY KEY, day TEXT NOT NULL DEFAULT '')");
     if (!$hadTally) {   // start the daily counts from what is already here
       $day = "strftime('%Y-%m-%d', created, 'unixepoch', '-4 hours')";
       $db->exec("INSERT OR IGNORE INTO tally (k, day, n) SELECT 'account', $day, COUNT(*) FROM users GROUP BY 2");
@@ -807,7 +811,10 @@ const MAX_FAVS = 120;
 // Is this something that can be followed or saved? A program or camp on the site, or (to follow) a school it covers.
 function mark_name(string $k, bool $schoolsToo): ?string {
   if (strncmp($k, 'e:', 2) === 0) return $schoolsToo ? event_mark_name($k) : null;   // events (step B3): followed, never a favorite
-  if (!preg_match('~^(p|c|s|w):[a-z0-9-]{1,80}$~', $k)) return null;
+  if (!preg_match('~^(p|c|s|w|n):[a-z0-9-]{1,80}$~', $k)) return null;
+  // "n:<school>" is "New at <school>" (step P9d). Nobody follows it: it comes with the school's dates or its Sunday email,
+  // and can be stopped by itself, so it has a name here for the link in the email and for the account page.
+  if ($k[0] === 'n') { $n = school_names(); $id = substr($k, 2); return $schoolsToo && isset($n[$id]) ? 'New at ' . $n[$id] : null; }
   // "w:<school>" is the Sunday email, "This week at <school>": followed like anything else, for a school with a page
   if ($k[0] === 'w') { $n = school_names(); $id = substr($k, 2); return $schoolsToo && isset($n[$id]) ? 'This week at ' . $n[$id] : null; }
   if ($k[0] === 's') { $n = school_names(); $id = substr($k, 2); return !$schoolsToo ? null : ($id === 'all' ? 'Every school on the site' : (isset($n[$id]) ? $n[$id] : null)); }
@@ -844,7 +851,7 @@ function only_mark(int $uid, string $k, string $was, string $now): void {
   if ($now !== '') stop_mark($uid, 'only|' . $k . '|' . $now, true);
 }
 function follow_on(int $uid, string $k, string $kinds = ''): bool {
-  if (mark_name($k, true) === null) return false;
+  if ($k[0] === 'n' || mark_name($k, true) === null) return false;
   stop_mark($uid, $k, false); stop_mark($uid, 'mute|' . $k, false); stop_mark($uid, '*', false);
   $had = row('SELECT live, kinds FROM follows WHERE user_id = ? AND k = ?', array($uid, $k));
   if ($had && (int) $had['live'] === 1) {
@@ -894,7 +901,10 @@ function marks_out(int $uid): array {
     if (!isset($live[$k]) && isset($have[stop_hash($code, 'mute|' . $k)])) $mutes[] = array('k' => $k, 'n' => $n);
     if ($ev && !isset($live['e:' . $k]) && isset($have[stop_hash($code, 'mute|e:' . $k)])) $mutes[] = array('k' => 'e:' . $k, 'n' => 'Events from ' . $n);
   }
-  return array('follows' => $follows, 'favs' => $favs, 'sync' => $sync, 'stop' => $code, 'muted' => $mutes);
+  // the schools whose "New at your school" is stopped, among the ones followed (step P9d): the ticks on the account page
+  $off = array();
+  if (newat_on() && $have) foreach ($follows as $f) { $id = substr($f['k'], 2); if (($f['k'][0] === 's' || $f['k'][0] === 'w') && !in_array($id, $off, true) && isset($have[stop_hash($code, 'mute|n:' . $id)])) $off[] = $id; }
+  return array('follows' => $follows, 'favs' => $favs, 'sync' => $sync, 'stop' => $code, 'muted' => $mutes) + (newat_on() ? array('newOff' => $off) : array());
 }
 function clean_week($w): string {
   $known = programs();
@@ -1917,6 +1927,7 @@ function push_due(array $follows, array $mutedKeys, array $feed, string $today):
   foreach ($feed['alerts'] as $a) {
     if (!is_array($a) || !isset($a['id'], $a['date'], $a['sendOn'])) continue;
     if ((isset($a['expires']) ? $a['expires'] : $a['date']) < $today) continue;
+    if (isset($a['newAt'])) { $a = newat_for($a, $follows, $mutedKeys, $feed); if ($a) $wanted[] = $a; continue; }   // what's new at a school (step P9d)
     $isMuted = false;
     foreach ($list($a, 'programs') as $id) if (in_array('p:' . $id, $mutedKeys, true)) $isMuted = true;
     foreach ($list($a, 'camps') as $id) if (in_array('c:' . $id, $mutedKeys, true)) $isMuted = true;
@@ -1947,10 +1958,13 @@ function push_note(array $items, array $feed): array {
   $say = isset($a['say']) && is_string($a['say']) ? trim($a['say']) : '';
   if ($say !== '' && in_array($k, array('register', 'soon', 'today'), true)) $t = $say;
   $event = in_array($k, array('event', 'event-soon'), true);   // an event (step B3): its own words say which day
-  $title = $event ? ($say !== '' ? $say : $t) : ($k === 'soon' ? 'Tomorrow: ' . $t : ($k === 'today' ? 'Today: ' . $t : ($k === 'dayoff' ? 'No school ' . $short($a['date']) : ($k === 'week' || $k === 'added' ? $t : ($k === 'update' ? $t . ': an update' : ($k === 'camp' ? preg_replace('/: camp on a day off$/', '', $t) . ' camp, ' . $short($a['date']) : $short($a['date']) . ': ' . $t))))));
+  $title = $event ? ($say !== '' ? $say : $t) : ($k === 'soon' ? 'Tomorrow: ' . $t : ($k === 'today' ? 'Today: ' . $t : ($k === 'dayoff' ? 'No school ' . $short($a['date']) : ($k === 'week' || $k === 'added' || $k === 'new' ? $t : ($k === 'update' ? $t . ': an update' : ($k === 'camp' ? preg_replace('/: camp on a day off$/', '', $t) . ' camp, ' . $short($a['date']) : $short($a['date']) . ': ' . $t))))));
   $body = $k === 'dayoff' ? preg_replace('/^No school: /', '', $t) . '. ' . (isset($a['text']) ? $a['text'] : '') : (isset($a['text']) ? (string) $a['text'] : '');
-  $more = count($items) - 1;
-  if ($more > 0) $body = rtrim($body) . ' Plus ' . $more . ' more ' . ($more === 1 ? 'date' : 'dates') . ' today.';
+  // what's new at a school (step P9d) isn't a date: after one, it is said in its own words
+  $news = $k === 'new' ? 0 : count(array_filter($items, function ($x) { return isset($x['kind']) && $x['kind'] === 'new'; }));
+  $more = count($items) - 1 - $news;
+  if ($more > 0) $body = rtrim($body) . ' Plus ' . $more . ' more ' . ($k === 'new' ? ($more === 1 ? 'school' : 'schools') : ($more === 1 ? 'date' : 'dates')) . ' today.';
+  if ($news && !empty($feed['newAt']['words']['alsoNote'])) $body = rtrim($body) . ' ' . $feed['newAt']['words']['alsoNote'];
   $url = isset($a['url']) ? (string) $a['url'] : (isset($feed['site']) ? $feed['site'] . '/' : '/');
   $url = str_replace(array('utm_source=klaviyo', 'utm_medium=email'), array('utm_source=push', 'utm_medium=notification'), $url);
   return array('title' => mb_substr($title, 0, 90, 'UTF-8'), 'body' => mb_substr(trim($body), 0, 300, 'UTF-8'), 'url' => $url, 'tag' => 'dates-' . $a['id']);
@@ -1971,6 +1985,119 @@ function push_ahead(array $follows, array $mutedKeys, array $feed, string $from,
   }
   return $out;
 }
+// ----- what's new at a school, once a month (step P9d; docs/emails.md, "New at your school") -----
+// While "newAtSchool" is on. On the first Sunday of a month an account that follows a school's dates ("s:<school>"), or
+// gets its Sunday email ("w:<school>"), is told what is new there since the first Sunday before: programs new to the
+// site, programs whose own people have claimed their listing, and parents' reviews. It is one more entry in that
+// morning's one email or notification, and the Sunday email is another, so the two can't be two emails in a week. A
+// school with nothing new has no entry. It is worked out here once, for the email job (GET new_at), the notifications,
+// Upcoming notifications and Emails out: who has claimed what is only in this database, and the publishing job can't
+// tell when a listing was added. Every line is something the site's own pages already say. No plan, account or saved
+// school is read to write it.
+function newat_on(): bool { global $CFG; if (isset($GLOBALS['PAS_NEWAT'])) return (bool) $GLOBALS['PAS_NEWAT']; return !empty($CFG['newAtSchool']); }   // the tests can turn it off for one request
+// The day each program, school and parent's review was first on the site, noted with the site's hourly work and kept
+// whether the switch is on or not, so the first month has something to go by. The first note of all marks what is here
+// already with no day: it isn't new.
+function seen_note(string $day): int {
+  global $CFG; $keys = array(); $have = array(); $n = 0;
+  foreach (listings() as $k => $l) if ($k[0] === 'p' && empty($l['h'])) $keys[] = $k;
+  foreach (schools() as $id) $keys[] = 's:' . $id;
+  foreach (isset($CFG['reviewIds']) && is_array($CFG['reviewIds']) ? $CFG['reviewIds'] : array() as $id => $k) $keys[] = 'r:' . $id;
+  foreach (q('SELECT k FROM site_seen') as $r) $have[$r['k']] = 1;
+  $new = array_values(array_filter($keys, function ($k) use ($have) { return !isset($have[$k]); }));
+  $first = meta_get('seen_from') === '';
+  if (!$new && !$first) return 0;
+  db()->exec('BEGIN IMMEDIATE');
+  try {
+    foreach ($new as $k) $n += q('INSERT OR IGNORE INTO site_seen (k, day) VALUES (?, ?)', array($k, $first ? '' : $day))->rowCount();
+    if ($first) meta_set('seen_from', $day);
+    db()->exec('COMMIT');
+  } catch (Exception $e) { db()->exec('ROLLBACK'); return 0; }
+  return $n;
+}
+// The first of a weekday in a month (0 is Sunday): "2027-02", 0 gives 2027-02-07.
+function newat_day(string $month, int $dow): string {
+  $d = new DateTime($month . '-01', new DateTimeZone('UTC'));
+  return $d->modify('+' . (($dow - (int) $d->format('w') + 7) % 7) . ' days')->format('Y-m-d');
+}
+// The mornings it goes that matter on a day: this month's while it can still go (a missed morning is made up on either
+// of the next two, as for any date email), and next month's. Each is array(from, on): what was new from "from" up to,
+// and not on, "on", so each thing is told once.
+function newat_issues(string $today, int $dow): array {
+  $out = array(); $m = new DateTime(substr($today, 0, 7) . '-01', new DateTimeZone('UTC'));
+  for ($i = 0; $i < 2; $i++) {
+    $on = newat_day($m->format('Y-m'), $dow); $from = newat_day((clone $m)->modify('-1 month')->format('Y-m'), $dow);
+    if ((new DateTime($on . ' +2 days'))->format('Y-m-d') >= $today) $out[] = array($from, $on);
+    $m->modify('+1 month');
+  }
+  return $out;
+}
+// What became new between two days, as array(kind, listing, how many, its day): "listing", "claimed" (the first claim on
+// it that stands) and "review" (parents' only). A program new to the site isn't said twice for being claimed as well.
+function newat_facts(string $from, string $on): array {
+  global $CFG; $l = listings(); $out = array(); $fresh = array(); $rv = array();
+  $of = isset($CFG['reviewIds']) && is_array($CFG['reviewIds']) ? $CFG['reviewIds'] : array();
+  foreach (q("SELECT k, day FROM site_seen WHERE day >= ? AND day < ? AND k NOT LIKE 's:%' ORDER BY k", array($from, $on)) as $r) {
+    $k = (string) $r['k'];
+    if ($k[0] === 'p' && isset($l[$k])) { $out[] = array('listing', $k, 1, (string) $r['day']); $fresh[$k] = 1; }
+    elseif ($k[0] === 'r' && isset($of[substr($k, 2)], $l[$of[substr($k, 2)]])) { $p = $of[substr($k, 2)]; $rv[$p] = (isset($rv[$p]) ? $rv[$p] : 0) + 1; }
+  }
+  $ny = new DateTimeZone('America/New_York');
+  foreach (q("SELECT listing, MIN(MAX(created, decided)) AS t FROM claims WHERE status = 'ok' GROUP BY listing ORDER BY listing") as $r) {
+    $k = (string) $r['listing']; if (!isset($l[$k]) || !empty($l[$k]['h']) || isset($fresh[$k])) continue;
+    $d = new DateTime('@' . (int) $r['t']); $day = $d->setTimezone($ny)->format('Y-m-d');
+    if ($day >= $from && $day < $on) $out[] = array('claimed', $k, 1, $day);
+  }
+  foreach ($rv as $k => $n) $out[] = array('review', $k, $n, '');
+  return $out;
+}
+// The feed's entries for it: one for each school with something new, for each morning in newat_issues(), worded from the
+// feed ("newAt", written by the build and edited at /edit/emails/). A line says which listing it is about ("of"), so one
+// an account stopped is left out for that account. The listings first (running at the school, then picking up there, then
+// near it), then the claims, then the reviews, each by name: nothing a program pays for changes it. A program that came
+// with the school's own page isn't new there: whoever asked for the school was told when its page went up.
+function newat_entries(array $feed, string $today): array {
+  $N = isset($feed['newAt']) && is_array($feed['newAt']) ? $feed['newAt'] : null; $out = array();
+  if (!newat_on() || !$N || empty($N['words'])) return $out;
+  $W = $N['words']; $l = listings(); $long = function ($iso) { return (new DateTime($iso))->format('F j'); };
+  try {
+    $page = array(); foreach (q("SELECT k, day FROM site_seen WHERE k LIKE 's:%' AND day != ''") as $r) $page[substr($r['k'], 2)] = (string) $r['day'];
+    foreach (newat_issues($today, (int) $N['day']) as $x) {
+      $by = array();
+      foreach (newat_facts($x[0], $x[1]) as $f) foreach ((array) $l[$f[1]]['f']['schools'] as $s => $rel) {
+        if ($f[0] === 'listing' && isset($page[$s]) && $f[3] <= $page[$s]) continue;
+        $by[$s][] = array('rank' => ($f[0] === 'listing' ? (int) array_search($rel, array('onsite', 'pickup', 'nearby'), true) : ($f[0] === 'claimed' ? 3 : 4)), 'f' => $f, 'n' => (string) $l[$f[1]]['n'], 'rel' => (string) $rel);
+      }
+      foreach ($feed['schools'] as $sc) {
+        $s = (string) $sc['id']; if (empty($by[$s])) continue;
+        usort($by[$s], function ($a, $b) { return $a['rank'] <=> $b['rank'] ?: strcasecmp($a['n'], $b['n']); });
+        $v = array('{school}' => (string) $sc['name'], '{day}' => $long($x[0])); $lines = array();
+        foreach ($by[$s] as $one) {
+          $k = $one['f'][0]; $many = $k === 'review' && $one['f'][2] > 1; $with = $v + array('{listing}' => $one['n'], '{n}' => (string) $one['f'][2]);
+          $what = $k === 'listing' ? (isset($W[$one['rel']]) ? $one['rel'] : 'nearby') : ($k === 'claimed' ? 'claimedWhat' : ($many ? 'reviewsWhat' : 'reviewWhat'));
+          $lines[] = array('when' => strtr((string) $W[$k === 'review' && $many ? 'reviews' : $k], $with), 'what' => rtrim(strtr((string) $W[$what], $with), '.'), 'of' => $one['f'][1], 'n' => $one['n']);
+        }
+        $out[] = array('id' => 'new-' . $s . '-' . $x[1], 'kind' => 'new', 'newAt' => $s, 'school' => (string) $sc['name'], 'date' => $x[1], 'sendOn' => $x[1], 'expires' => (new DateTime($x[1] . ' +2 days'))->format('Y-m-d'),
+          'schools' => array(), 'programs' => array(), 'when' => strtr((string) $W['since'], $v), 'title' => strtr((string) $W['title'], $v), 'text' => '', 'lines' => $lines,
+          'url' => str_replace('{id}', $s, (string) $N['url']), 'button' => strtr((string) $W['button'], $v));
+      }
+    }
+  } catch (Throwable $e) { return array(); }   // the dates never wait on it
+  return $out;
+}
+// A school's news as one account is told it, or null: only for a school it follows or gets the Sunday email of, unless it
+// stopped this by itself ("n:<school>"); without the listings it stopped from an email; and "max" lines at most, the
+// rest as a number. The same rule as newFor() in scripts/send-alerts.mjs.
+function newat_for(array $a, array $follows, array $mutedKeys, array $feed): ?array {
+  $s = (string) $a['newAt']; $N = isset($feed['newAt']) ? $feed['newAt'] : null;
+  if (!$N || in_array('n:' . $s, $mutedKeys, true) || !(in_array('s:' . $s, $follows, true) || in_array('w:' . $s, $follows, true))) return null;
+  $left = array_values(array_filter((array) $a['lines'], function ($x) use ($mutedKeys) { return !in_array($x['of'], $mutedKeys, true); }));
+  $max = max(1, (int) $N['max']); $more = count($left) - $max;
+  if (!$left) return null;
+  if ($more > 0) { $left = array_slice($left, 0, $max); $left[] = array('when' => (string) $N['words']['more'], 'what' => rtrim(strtr((string) $N['words']['moreWhat'], array('{n}' => (string) $more, '{school}' => (string) $a['school'])), '.')); }
+  $a['lines'] = $left; $a['text'] = implode(' ', array_map(function ($x) { return $x['when'] . ': ' . $x['what'] . '.'; }, $left));
+  return $a;
+}
 // The morning's date emails, as the job that tells Klaviyo counted them (step A2): "people" emailed today and the
 // "dates" those emails carried, two whole numbers. Kept in tally as alerts_people and alerts_dates for the day, the
 // latest answer replacing the one before, since each run of the job counts the whole day again. Nothing about who.
@@ -1986,8 +2113,10 @@ function push_run(string $today, bool $dry): array {
   $feed = events_feed();
   if (!$feed) return array('people' => 0, 'sent' => 0, 'note' => 'no feed');
   $feed = push_space($feed, $today);   // what programs say about space, as the emails say it (step C3)
+  $feed['alerts'] = array_merge($feed['alerts'], newat_entries($feed, $today));   // and what's new at each school (step P9d)
   $stops = array(); foreach (q('SELECT h FROM stops') as $r) $stops[$r['h']] = true;
   $keys = array(); foreach (listings() as $k => $l) { $keys[] = $k; if (events_follow_on()) $keys[] = 'e:' . $k; }
+  if (newat_on()) foreach (schools() as $id) $keys[] = 'n:' . $id;
   $people = 0; $sent = 0;
   foreach (q('SELECT DISTINCT user_id FROM push_subs ORDER BY user_id') as $r) {
     $uid = (int) $r['user_id'];
@@ -5029,11 +5158,12 @@ function event_put(array $u, string $id, string $how, ?array $now = null): strin
   bump($how === 'auto' ? 'event_auto' : 'event_add');
   return '';
 }
-// The listings, and the listings' events, one account stopped from an email.
+// The listings, the listings' events and "New at" a school (step P9d) that one account stopped.
 function muted_keys(int $uid): array {
   $code = stop_code($uid); $have = array(); $out = array();
   foreach (q('SELECT h FROM stops') as $r) $have[$r['h']] = 1;
   if ($have) foreach (listings() as $k => $l) foreach (array($k, 'e:' . $k) as $x) if (isset($have[stop_hash($code, 'mute|' . $x)])) $out[] = $x;
+  if ($have && newat_on()) foreach (schools() as $id) if (isset($have[stop_hash($code, 'mute|n:' . $id)])) $out[] = 'n:' . $id;
   return $out;
 }
 // "Put them on my calendar automatically": each event coming up that a ticked follow brings goes on the household's
@@ -5101,6 +5231,7 @@ function events_feed(): ?array {
 }
 // Which follows bring an entry of the feed, so its line in Upcoming notifications can stop one of them.
 function push_why(array $follows, array $mutedKeys, array $a): array {
+  if (isset($a['newAt'])) return array('n:' . $a['newAt']);   // stopped by itself, not with the school (step P9d)
   if (isset($a['events']['host'])) return event_fits($follows, $mutedKeys, $a['events']);
   $has = function ($key, $id) use ($a) { return isset($a[$key]) && is_array($a[$key]) && in_array($id, $a[$key], true); };
   $out = array();
@@ -5122,6 +5253,7 @@ function events_ahead(array $u): array {
   $today = events_today(); $clock = (new DateTime('now', new DateTimeZone('America/New_York')))->format('H:i');
   $from = isset($GLOBALS['PAS_EVDAY']) || $clock < PUSH_WINDOW[0] ? $today : (new DateTime($today . ' +1 day'))->format('Y-m-d');
   $to = (new DateTime($from . ' +' . (EVENT_AHEAD_DAYS - 1) . ' days'))->format('Y-m-d');
+  $feed['alerts'] = array_merge($feed['alerts'], newat_entries($feed, $today));   // as things stand now: more can be new by then (step P9d)
   $feed['alerts'] = array_values(array_filter($feed['alerts'], function ($a) use ($from, $to) { return isset($a['sendOn']) && $a['sendOn'] >= $from && $a['sendOn'] <= $to; }));
   $device = (bool) val('SELECT 1 FROM push_subs WHERE user_id = ?', array($u['id'])); $muted = muted_keys((int) $u['id']);
   foreach (push_ahead($follows, $muted, $feed, $from, EVENT_AHEAD_DAYS) as $day => $due) {
@@ -6354,6 +6486,9 @@ if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') {
   // who is in a group (step C10): off or on for one request; its clock is the closings' (test_clock, below)
   $tw = isset($in['test_who']) && is_string($in['test_who']) ? $in['test_who'] : (isset($_GET['test_who']) && is_string($_GET['test_who']) ? $_GET['test_who'] : (isset($_SERVER['HTTP_X_PAS_TEST_WHO']) ? (string) $_SERVER['HTTP_X_PAS_TEST_WHO'] : ''));
   if ($tw === 'on' || $tw === 'off') $GLOBALS['PAS_WHO'] = $tw === 'on';
+  // what's new at a school (step P9d): off or on for one request; its day is following events' (test_evday, below)
+  $tn = isset($in['test_newat']) && is_string($in['test_newat']) ? $in['test_newat'] : (isset($_GET['test_newat']) && is_string($_GET['test_newat']) ? $_GET['test_newat'] : (isset($_SERVER['HTTP_X_PAS_TEST_NEWAT']) ? (string) $_SERVER['HTTP_X_PAS_TEST_NEWAT'] : ''));
+  if ($tn === 'on' || $tn === 'off') $GLOBALS['PAS_NEWAT'] = $tn === 'on';
   // the kinds of ask that are on, for one request ("pickup,spot", or "none")
   $ta = isset($in['test_asks']) && is_string($in['test_asks']) ? $in['test_asks'] : (isset($_GET['test_asks']) && is_string($_GET['test_asks']) ? $_GET['test_asks'] : (isset($_SERVER['HTTP_X_PAS_TEST_ASKS']) ? (string) $_SERVER['HTTP_X_PAS_TEST_ASKS'] : ''));
   if ($ta !== '') $GLOBALS['PAS_ASKS'] = explode(',', $ta);
@@ -6644,6 +6779,10 @@ switch ($method . ' ' . $action) {
     $u = need_user();
     $k = str($in, 'key', 90);
     if (mark_name($k, true) === null) fail('key', 'That isn’t something on the site to follow.');
+    if ($k[0] === 'n') {   // "New at <school>" (step P9d): it comes with the school, so all there is to do is stop it, or take that back
+      stop_mark($u['id'], 'mute|' . $k, empty($in['on']));
+      out(array('ok' => true) + marks_out($u['id']) + events_marks($u));
+    }
     if (!empty($in['on'])) {
       if (!follow_on($u['id'], $k, $k[0] === 'e' ? '' : follow_kinds(isset($in['kinds']) ? $in['kinds'] : null))) fail('full', 'That’s the most one account can follow (' . MAX_FOLLOWS . '). Stop following something first.');
     } else {
@@ -6752,7 +6891,8 @@ switch ($method . ' ' . $action) {
     $alsoEv = false;
     if ($do === 'stop' && !$all && preg_match('~^[pc]:~', $k) && events_follow_on() && val('SELECT live FROM follows WHERE user_id = ? AND k = ?', array($uid, 'e:' . $k))) { follow_off($uid, 'e:' . $k); $alsoEv = true; }
     if ($do === 'stop') {
-      if ($all) { follow_off_all($uid); stop_mark($uid, '*', true); } else { follow_off($uid, $k); stop_mark($uid, 'mute|' . $k, true); }
+      if ($all) { follow_off_all($uid); stop_mark($uid, '*', true); }
+      else { if ($k[0] !== 'n') follow_off($uid, $k); stop_mark($uid, 'mute|' . $k, true); }   // "New at <school>" (step P9d) isn't a follow of its own
       bump($all ? 'stop_all' : 'stop_one');
     } elseif ($do === 'undo' && !$all) {
       stop_mark($uid, 'mute|' . $k, false);
@@ -7000,6 +7140,17 @@ switch ($method . ' ' . $action) {
     out(array('ok' => true, 'claimed' => $keys, 'photos' => (object) $photos, 'space' => (object) $space, 'premium' => $prem, 'offers' => (object) $offers, 'closure' => (object) $closure) + (events_on() ? array('events' => (object) $events) : array()));
   }
 
+  // What's new at each school that has something new (step P9d), as entries for the dates feed: the job that sends the
+  // emails asks for it, and adds them to its own copy. Public, and only what the site's pages already say; nothing about
+  // any account. "day" is for its dry runs, which can pretend it is another day.
+  case 'GET new_at': {
+    $day = isset($_GET['day']) && is_string($_GET['day']) && preg_match('/^\d{4}-\d{2}-\d{2}$/D', $_GET['day']) && checkdate((int) substr($_GET['day'], 5, 2), (int) substr($_GET['day'], 8, 2), (int) substr($_GET['day'], 0, 4)) ? $_GET['day'] : today_ny();
+    if (too_many('newat:' . who(), 240, 3600)) fail('slow', 'Too many tries. Wait a few minutes and try again.', 429);
+    note('newat:' . who());
+    $feed = newat_on() ? push_feed() : null;
+    out(array('ok' => true, 'new' => $feed ? newat_entries($feed, $day) : array()));
+  }
+
   // The approved photo for a listing. Public: it is what the listing page shows.
   case 'GET photo': {
     $key = isset($_GET['l']) && is_string($_GET['l']) ? substr($_GET['l'], 0, 90) : '';
@@ -7119,6 +7270,7 @@ switch ($method . ' ' . $action) {
     if ($test && in_array(str($in, 'test_fresh', 5), array('hold', 'wait'), true)) $GLOBALS['PAS_REVIEW_FRESH'] = str($in, 'test_fresh', 5);
     if ($test && in_array(str($in, 'readback', 3), array('on', 'off'), true)) $GLOBALS['PAS_READBACK'] = str($in, 'readback', 3) === 'on';   // step M1, either way
     $nyNow = new DateTime('now', new DateTimeZone('America/New_York'));
+    if (!$dry && (!$test || !empty($in['seen_go']))) seen_note($test && preg_match('/^\d{4}-\d{2}-\d{2}$/', str($in, 'seen_day', 10)) ? str($in, 'seen_day', 10) : today_ny());   // step P9d: what is on the site for the first time today
     $off = $dry ? array() : array('queue' => queue_run($test && !empty($in['queue_force'])),
       'digest' => signup_digest($digestDay, (int) $nyNow->format('G'), $test && !empty($in['digest_force'])),
       'summary' => $test && empty($in['summary_go']) ? array('state' => 'test') : owner_summary($test && preg_match('/^\d{4}-\d{2}-\d{2}$/', str($in, 'summary_today', 10)) ? str($in, 'summary_today', 10) : today_ny(), $test && preg_match('/^\d{2}:\d{2}$/', str($in, 'summary_clock', 5)) ? str($in, 'summary_clock', 5) : $nyNow->format('H:i')),

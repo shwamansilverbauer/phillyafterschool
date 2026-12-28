@@ -322,7 +322,7 @@ wide box on a school page, the home page, the days-off page and `/alerts/` (thos
   neighborhood (`POST basics`). The account page's "Finish your account" step asks the same. The neighborhood list
   is every neighborhood the site names (`accountHoods()`), plus "Somewhere else".
 - **A new account leaves following something** (Phase 14). When "Finish your account" keeps a school, one more screen
-  follows it, on its own: "Want Nebinger's dates by email? Sign-up dates and days off, about two emails a month." with "Yes, email me" (a follow of `s:<school>`) and "Not now", and under
+  follows it, on its own: "Want Nebinger's dates by email? Sign-up dates and days off, about two emails a month." (with `"newAtSchool"` on, "and once a month what's new there") with "Yes, email me" (a follow of `s:<school>`) and "Not now", and under
   them an unticked box for the Sunday email (`w:<school>`). Nothing is ticked, and it is asked once (`firstFollow()` in
   `groups.js`). An account that follows nothing never hears from the site, which is why it's asked. See
   `docs/requests.md`.
@@ -374,6 +374,10 @@ each school that brought it, and "See everything you follow".
   (`withoutStopped()`), so a stop holds even if Klaviyo was never told, which it can't be from a browser that
   isn't signed in. If the list can't be fetched the job fails without sending, and the next hourly run tries
   again. The owner's own browser still tells Klaviyo (`unappend`) the next time they visit signed in.
+- **One part of a school's emails** can be stopped by itself: "New at Nebinger" (step P9d), with the key `n:<school>`. It isn't
+  a follow, so only its `mute|n:<school>` entry is kept, and the school and its Sunday email still come. The account page
+  has a tick for each school under "New at your school" (`#new-at`, with the emails, while `"newAtSchool"` is on). See "New at your
+  school" in `docs/emails.md`.
 - **Muted.** Stopping from an email mutes the listing: nothing about it is sent to that person, even when it
   serves a school they follow. Unfollowing on the site only drops the direct follow, and its events' follow with it.
   The account page lists muted listings under "Stopped from an email" with "Allow emails again" (`POST unmute`); following the listing again
@@ -454,7 +458,7 @@ its own page.
   the others; its line says "Add your kids first", "2 classes to confirm", "Not started" (no child has picked a bulb
   or met Eddie yet) or "Playing", from the same `passport` call the page makes; Update your profile goes to the
   profile. The other tabs: Account (`#you`: name, email address, mobile number, then "Emails and notifications": the
-  Sunday email, notifications on this device and listings stopped from an email; then signing out and deleting),
+  Sunday email, what's new at your school while `"newAtSchool"` is on, notifications on this device and listings stopped from an email; then signing out and deleting),
   Kids' Playground, Favorites, and Plans & sharing. A program manager's account has no overview and opens on
   Account. Signed out, it is where people log in, with the same example week ("Sam's week") beside the heading as
   the sign-up page.

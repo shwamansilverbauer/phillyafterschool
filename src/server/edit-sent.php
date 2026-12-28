@@ -6,7 +6,7 @@
 // the site), outreach (the mailbox script's sender, while it is on), and phone notifications. Numbers only: never who,
 // and never an email's words (the site keeps no copy of any email it sent). Opens with Emails, like The site's emails.
 // Generated into edit/sent/index.php by build.mjs, which fills in the marked lines (the config with every email's id
-// and name, the sign-in check, and the API's own push_due(), push_note(), push_ahead(), push_space() and push_feed() for "Tomorrow
+// and name, the sign-in check, and the API's own push_due(), push_note(), push_ahead(), push_space(), push_feed() and newat_entries() for "Tomorrow
 // morning") and lays out the page from the parts after /*HERO*/ and /*BODY*/; edit this file, not the copy in dist/.
 /*CONFIG*/
 /*AUTH*/
@@ -101,9 +101,10 @@ if ($pickName !== '') {
   }
   if (!$feed) $feedOk = false;
   else {
+    $feed['alerts'] = array_merge($feed['alerts'], newat_entries($feed, $tomorrow));   // what's new at a school, once a month (step P9d)
     $a = push_ahead(array($picked), array(), $feed, $tomorrow, 1);
     $due = isset($a[$tomorrow]) ? $a[$tomorrow] : array();
-    if ($picked[0] === 's') { $w = push_ahead(array('w:' . substr($picked, 2)), array(), $feed, $tomorrow, 1); $sunday = isset($w[$tomorrow]) ? $w[$tomorrow] : array(); }
+    if ($picked[0] === 's') { $w = push_ahead(array('w:' . substr($picked, 2)), array(), $feed, $tomorrow, 1); $sunday = array_values(array_filter(isset($w[$tomorrow]) ? $w[$tomorrow] : array(), function ($x) { return $x['kind'] !== 'new'; })); }   // what's new there is in the list above already
   }
 }
 $longDay = function ($iso) { $d = DateTime::createFromFormat('!Y-m-d', $iso, new DateTimeZone('UTC')); return $d ? $d->format('l, F j') : $iso; };
@@ -141,7 +142,7 @@ $longDay = function ($iso) { $d = DateTime::createFromFormat('!Y-m-d', $iso, new
 
   <section id="morning">
   <h2>The morning and Sunday emails</h2>
-  <p>The dates emails Klaviyo sends from the site’s dates feed: the news of a sign-up date, its reminders, days off, the welcome email, and on Sundays this week at your school. Each morning the job that tells Klaviyo who is due one hands the site the day’s totals: how many people got an email, and how many dates those emails carried between them.</p>
+  <p>The dates emails Klaviyo sends from the site’s dates feed: the news of a sign-up date, its reminders, days off, the welcome email, on Sundays this week at your school, and on the first Sunday of a month what’s new at a school (while that is on at <a href="../switches/">Switches</a>). Each morning the job that tells Klaviyo who is due one hands the site the day’s totals: how many people got an email, and how many dates those emails carried between them.</p>
   <?php if (!$alerts) { ?><p class="hint">Nothing counted yet. The morning job hands its totals over from the day Emails out went up.</p><?php } else { ?>
   <div class="stat-scroll"><table class="stat-table"><thead><tr><th scope="col">Morning</th><th scope="col">People emailed</th><th scope="col">Dates in them</th></tr></thead><tbody>
   <?php foreach ($alerts as $d => $c) { ?><tr><th scope="row"><?php echo se($dayName($d)); ?></th><td><?php echo sn($c[0]); ?></td><td><?php echo sn($c[1]); ?></td></tr><?php } ?>

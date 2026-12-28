@@ -111,6 +111,30 @@ export function withSpace(feed, space, today) {
     return w ? { ...a, text: `${a.text} ${w}`.trim() } : a;
   }) };
 }
+// The feed with what's new at each school this month (step P9d; docs/emails.md, "New at your school"): the entries the
+// site worked out (GET new_at), after everything else, so a date always comes first. Nothing when the feed doesn't have
+// its words ("newAt"), and only entries in the shape the site makes, for a school in this feed.
+export function withNew(feed, list) {
+  if (!feed.newAt || !Array.isArray(list)) return feed;
+  const day = /^\d{4}-\d{2}-\d{2}$/, text = x => typeof x === 'string';
+  const ok = a => a && a.kind === 'new' && feed.schools.some(s => s.id === a.newAt) && day.test(a.sendOn) && day.test(a.expires) && a.id === `new-${a.newAt}-${a.sendOn}` && [a.title, a.when, a.url, a.button].every(text)
+    && a.url.startsWith(feed.site + '/') && Array.isArray(a.lines) && a.lines.every(l => l && [l.when, l.what, l.of, l.n].every(text));
+  return { ...feed, alerts: [...feed.alerts, ...list.filter(ok).map(a => ({ ...a, schools: [], programs: [] }))] };
+}
+// A school's news as one person is told it, or null: only for a school whose dates or Sunday email an account of theirs
+// gets (an address with no account has no way to stop this alone, so it isn't sent it), unless they stopped it by
+// itself; without the listings they stopped from an email; and "max" lines at most, the rest as a number. The same rule
+// as newat_for() in src/server/groups-api.php.
+export function newFor(person, a, feed) {
+  const muted = person.muted || [], mine = [person.school, ...(person.schools || []), ...(person.weeks || [])];
+  if (!feed.newAt || !person.stopCode || !mine.includes(a.newAt) || muted.includes('n:' + a.newAt)) return null;
+  const all = a.lines.filter(l => !muted.includes(l.of)), more = all.length - feed.newAt.max, w = feed.newAt.words;
+  if (!all.length) return null;
+  const left = more > 0 ? [...all.slice(0, feed.newAt.max), { when: w.more, what: w.moreWhat.replace('{n}', more).replace('{school}', a.school).replace(/\.$/, '') }] : all;
+  const names = [...new Set(all.map(l => l.n))];
+  return { ...a, lines: left.map(({ when, what }) => ({ when, what })), text: left.map(l => `${l.when}: ${l.what}.`).join(' '),
+    first: names.length > 2 ? `${names[0]} and ${names.length - 1} more` : names.join(' and ') };
+}
 // The words for one event follow, for "you're getting this because" and for its "Stop emails about ..." link.
 function eventWords(key, feed, a, use) {
   const m = feed.events || {}, w = m.words || {}, [type, hood] = key.split('@');
@@ -141,9 +165,10 @@ export function dueFor(person, feed, today) {
   const muted = person.muted || [];
   const isMuted = a => (a.programs || []).some(id => muted.includes('p:' + id)) || (a.camps || []).some(id => muted.includes('c:' + id));
   const byEvent = a => !!a.events && eventFits(person, a.events).length > 0;
-  const wanted = feed.alerts.filter(a => (a.expires || a.date) >= today && !isMuted(a) && (bySchool(a) || byProgram(a) || byCamp(a) || byWaiting(a) || byWeek(a) || byEvent(a)));
+  const news = feed.alerts.filter(a => a.kind === 'new' && a.expires >= today).map(a => newFor(person, a, feed)).filter(Boolean);   // what's new at a school (step P9d)
+  const wanted = feed.alerts.filter(a => a.kind !== 'new' && (a.expires || a.date) >= today && !isMuted(a) && (bySchool(a) || byProgram(a) || byCamp(a) || byWaiting(a) || byWeek(a) || byEvent(a)));
   const got = new Set(wanted.map(a => a.id));
-  const ahead = wanted.filter(a => !(a.within && got.has(a.within)));   // a day-off entry already names the camp
+  const ahead = [...wanted.filter(a => !(a.within && got.has(a.within))), ...news];   // a day-off entry already names the camp
   // A sign-up date has up to three entries: the news, a reminder the day before ("-eve") and one on the day ("-day").
   // One email never carries two of them: the earliest kind that is due stands for the date. An event has two, the news
   // and a reminder ("-soon-<its day>"), and the same holds.
@@ -152,7 +177,7 @@ export function dueFor(person, feed, today) {
   const welcomeDay = isoAdd(person.joined, 1);
   const out = [];
   if (today >= welcomeDay && today <= isoAdd(welcomeDay, CATCH_UP)) {
-    const items = once(ahead.filter(a => a.sendOn <= welcomeDay));
+    const items = once(ahead.filter(a => a.sendOn <= welcomeDay && a.kind !== 'new'));   // nothing is new to someone who joined yesterday
     if (items.length) out.push({ kind: 'welcome', id: 'welcome', items });
   }
   for (let n = CATCH_UP; n >= 0; n--) {
@@ -174,8 +199,12 @@ export function eventFor(person, due, feed) {
     ...(person.programs || []).map(id => (feed.programs || []).find(p => p.id === id)?.name),
     ...(person.camps || []).map(id => (feed.camps || []).find(c => c.id === id)?.name),
   ].filter(Boolean);
-  const onlyAdded = due.items.every(a => a.kind === 'added');
-  const onlyWeek = due.items.every(a => a.kind === 'week');
+  // What's new at a school (step P9d) is one more part of whatever goes that morning: the rest reads as it would without
+  // it, and the subject says it is there. An email with nothing else in it has words of its own, from the feed.
+  const isNew = a => a.kind === 'new', dates = due.items.filter(a => !isNew(a)), onlyNew = !dates.length, nw = (feed.newAt || {}).words || {};
+  const newNames = due.items.filter(isNew).map(a => a.school), newSchools = newNames.length > 1 ? `${newNames.slice(0, -1).join(', ')} and ${newNames[newNames.length - 1]}` : newNames[0] || '';
+  const onlyAdded = !onlyNew && dates.every(a => a.kind === 'added');
+  const onlyWeek = !onlyNew && dates.every(a => a.kind === 'week');
   const weekNames = (person.weeks || []).map(id => feed.schools.find(x => x.id === id)?.name).filter(Boolean);
   const names = followed.length > 3 ? `${followed.slice(0, 2).join(', ')} and ${followed.length - 2} more` : followed.length > 1 ? `${followed.slice(0, -1).join(', ')} and ${followed[followed.length - 1]}` : followed[0];
   const whose = school ? ` for ${school.name} families` : everySchool ? '' : schoolNames ? ` for ${schoolNames}` : followed.length === 1 ? ` at ${followed[0]}` : followed.length ? ' at the programs you asked about' : '';
@@ -183,10 +212,11 @@ export function eventFor(person, due, feed) {
   // for a feed that predates that.
   const added = { heading: 'Your school is here', intro: 'The school you were waiting for has its own page now.', reason: 'you asked to be told when this school was added', ...(feed.added || {}) };
   // Events (step B3): their words come from the feed, edited at /edit/emails/. An email with nothing else in it says so.
-  const isEvent = a => a.kind === 'event' || a.kind === 'event-soon', onlyEvents = due.items.every(isEvent), ew = (feed.events || {}).words || {};
+  const isEvent = a => a.kind === 'event' || a.kind === 'event-soon', onlyEvents = !onlyNew && dates.every(isEvent), ew = (feed.events || {}).words || {};
   const whyEvents = [...new Set(due.items.filter(isEvent).flatMap(a => eventFits(person, a.events).map(k => eventWords(k, feed, a, 'why'))))].filter(Boolean);
   const whyEvent = whyEvents.length > 3 ? `${whyEvents.slice(0, 2).join(', ')} and ${whyEvents.length - 2} more` : whyEvents.length > 1 ? `${whyEvents.slice(0, -1).join(', ')} and ${whyEvents[whyEvents.length - 1]}` : whyEvents[0] || '';
-  const reason = onlyAdded ? added.reason
+  const reason = onlyNew ? (nw.reason || 'you get emails about {school}').replace('{school}', newSchools)
+    : onlyAdded ? added.reason
     : onlyEvents && whyEvent ? whyEvent
     : onlyWeek && weekNames.length ? `you turned on “This week at ${weekNames.join(' and ')}” in your profile`
     : [school ? `you asked for ${school.name} dates` : everySchool ? 'you asked for dates for every school' : schoolNames ? `you asked for ${schoolNames} dates` : '', followed.length ? `you asked to hear about ${names}` : '', weekNames.length && due.items.some(a => a.kind === 'week') ? `you turned on “This week at ${weekNames.join(' and ')}”` : '', whyEvent].filter(Boolean).join(' and ') || 'you asked for dates';
@@ -194,17 +224,18 @@ export function eventFor(person, due, feed) {
   // A sign-up date whose kind the feed words ("say", from the sign-up calendar) leads with those words:
   // "Tomorrow: last day for the early price at Camp X". Without them, as before: "Tomorrow: Camp X".
   const said = a => a.say && ['register', 'soon', 'today'].includes(a.kind) ? (a.kind === 'soon' ? 'Tomorrow: ' : a.kind === 'today' ? 'Today: ' : `${shortDay(a.date)}: `) + a.say : '';
-  const lead = isEvent(first) ? first.say || first.title : said(first) ? said(first) : first.kind === 'week' ? first.title + (first.first ? ': ' + first.first : '') : first.kind === 'added' ? first.title : first.kind === 'soon' ? `Tomorrow: ${first.title}` : first.kind === 'today' ? `Today: ${first.title}` : first.kind === 'dayoff' ? `No school ${shortDay(first.date)} (${first.title.replace(/^No school: /, '')})` : first.kind === 'update' ? `${first.title}: an update` : first.kind === 'camp' ? `${first.title.replace(/: camp on a day off$/, '')} camp, ${shortDay(first.date)}` : `${shortDay(first.date)}: ${first.title}`;
-  const more = due.items.length - 1;
+  const lead = isNew(first) ? first.title + (first.first ? ': ' + first.first : '') : isEvent(first) ? first.say || first.title : said(first) ? said(first) : first.kind === 'week' ? first.title + (first.first ? ': ' + first.first : '') : first.kind === 'added' ? first.title : first.kind === 'soon' ? `Tomorrow: ${first.title}` : first.kind === 'today' ? `Today: ${first.title}` : first.kind === 'dayoff' ? `No school ${shortDay(first.date)} (${first.title.replace(/^No school: /, '')})` : first.kind === 'update' ? `${first.title}: an update` : first.kind === 'camp' ? `${first.title.replace(/: camp on a day off$/, '')} camp, ${shortDay(first.date)}` : `${shortDay(first.date)}: ${first.title}`;
+  const more = onlyNew ? 0 : dates.length - 1;
   const subject = due.kind === 'welcome'
     ? `You’re on the list. Here’s what’s coming up${school ? ' for ' + school.name : followed.length === 1 && !mine.length ? ' at ' + followed[0] : ''}`
-    : lead + (more ? `, plus ${more} more date${more > 1 ? 's' : ''}` : '');
-  const line = a => a.kind === 'week' ? a.text : a.kind === 'dayoff' || a.kind === 'camp' ? a.title : `${a.title}: ${a.text.replace(/\.$/, '')}`;
+    : lead + (more ? `, plus ${more} more date${more > 1 ? 's' : ''}` : '') + (onlyNew ? (newNames.length > 1 ? `, and ${newNames.length - 1} more school${newNames.length > 2 ? 's' : ''}` : '') : newNames.length && nw.also ? `, ${nw.also}` : '');
+  const line = a => a.kind === 'week' || isNew(a) ? a.text : a.kind === 'dayoff' || a.kind === 'camp' ? a.title : `${a.title}: ${a.text.replace(/\.$/, '')}`;
   // One link for each listing in this email, and for each school followed that put something in it: it stops that
   // one, and nothing else. Only an address whose follows are kept by an account has a code for the links.
   const stops = [];
   if (person.stopCode) {
     const add = (key, name) => { if (name && stops.length < 8 && !stops.some(x => x.key === key)) stops.push({ key, name, url: `${feed.site}/alerts/stop/#c=${person.stopCode}&k=${key}` }); };
+    for (const a of due.items.filter(isNew)) add('n:' + a.newAt, (nw.stop || '“New at {school}”').replace('{school}', a.school));   // this alone, not the school; first, so a long email still has it
     for (const a of due.items) {
       for (const id of a.programs || []) add('p:' + id, (feed.programs || []).find(p => p.id === id)?.name);
       for (const id of a.camps || []) add('c:' + id, (feed.camps || []).find(c => c.id === id)?.name);
@@ -221,13 +252,14 @@ export function eventFor(person, due, feed) {
     kind: due.kind,
     subject,
     preview: due.kind === 'welcome' ? `${due.items.length} date${due.items.length > 1 ? 's' : ''} already on the calendar.` : due.items.map(line).join(' · ').slice(0, 160),
-    heading: onlyAdded ? added.heading : onlyEvents && due.kind !== 'welcome' ? (due.items.every(a => a.kind === 'event') ? ew.headNew : due.items.every(a => a.kind === 'event-soon') ? ew.headSoon : ew.headBoth) || first.title : onlyWeek ? (due.items.length === 1 ? first.title : 'This week at your schools') : due.kind === 'welcome' ? 'You’re on the list' : due.items.every(a => a.kind === 'today') ? 'Today' : due.items.every(a => a.kind === 'soon') ? 'Tomorrow' : due.items.every(a => a.kind === 'soon' || a.kind === 'today') ? 'Today and tomorrow' : due.items.every(a => a.kind === 'register' || a.kind === 'update') ? 'Just posted' : 'Dates coming up',
-    intro: onlyAdded ? added.intro
-      : onlyEvents ? (due.kind === 'welcome' ? ew.introWelcome : due.items.every(a => a.kind === 'event') ? ew.introNew : due.items.every(a => a.kind === 'event-soon') ? ew.introSoon : ew.introBoth) || ''
+    heading: onlyNew ? (newNames.length > 1 && nw.heading) || first.title : onlyAdded ? added.heading : onlyEvents && due.kind !== 'welcome' ? (dates.every(a => a.kind === 'event') ? ew.headNew : dates.every(a => a.kind === 'event-soon') ? ew.headSoon : ew.headBoth) || first.title : onlyWeek ? (dates.length === 1 ? first.title : 'This week at your schools') : due.kind === 'welcome' ? 'You’re on the list' : dates.every(a => a.kind === 'today') ? 'Today' : dates.every(a => a.kind === 'soon') ? 'Tomorrow' : dates.every(a => a.kind === 'soon' || a.kind === 'today') ? 'Today and tomorrow' : dates.every(a => a.kind === 'register' || a.kind === 'update') ? 'Just posted' : 'Dates coming up',
+    intro: onlyNew ? (nw.intro || '').replace('{school}', newSchools)
+      : onlyAdded ? added.intro
+      : onlyEvents ? (due.kind === 'welcome' ? ew.introWelcome : dates.every(a => a.kind === 'event') ? ew.introNew : dates.every(a => a.kind === 'event-soon') ? ew.introSoon : ew.introBoth) || ''
       : onlyWeek ? 'Here’s the week ahead: days off, the school’s own dates and sign-ups at the programs that serve it.'
       : due.kind === 'welcome'
       ? `Here is what’s already on the calendar${whose}. After this you’ll hear from us the morning after a sign-up date is posted, then the day before and the morning of, and on ${feed.sendDay} mornings ahead of a day off.`
-      : due.items.every(a => a.kind === 'today') ? `It’s today${whose}.` : due.items.every(a => a.kind === 'soon') ? `A reminder: this is tomorrow${whose}.` : due.items.every(a => a.kind === 'soon' || a.kind === 'today') ? `Reminders${whose}.` : due.items.every(a => a.kind === 'register' || a.kind === 'update') ? `Just posted${whose}.${due.items.every(a => a.kind === 'register' && isoAdd(a.sendOn, 1) < a.date) ? ' We’ll remind you the day before and that morning.' : ''}` : `Here’s what’s coming up${whose}.`,
+      : dates.every(a => a.kind === 'today') ? `It’s today${whose}.` : dates.every(a => a.kind === 'soon') ? `A reminder: this is tomorrow${whose}.` : dates.every(a => a.kind === 'soon' || a.kind === 'today') ? `Reminders${whose}.` : dates.every(a => a.kind === 'register' || a.kind === 'update') ? `Just posted${whose}.${dates.every(a => a.kind === 'register' && isoAdd(a.sendOn, 1) < a.date) ? ' We’ll remind you the day before and that morning.' : ''}` : `Here’s what’s coming up${whose}.`,
     reason,
     school: school ? school.id : everySchool ? 'all' : '',
     programs: person.programs || [],
@@ -269,7 +301,7 @@ export function withoutStopped(person, stopped, feed) {
     camps: (person.camps || []).filter(id => !off('c:' + id)),
     weeks: (person.weeks || []).filter(id => !off('w:' + id)),
     events: (person.events || []).filter(k => !off('e:' + k)),
-    muted: [...(feed?.programs || []).map(x => 'p:' + x.id), ...(feed?.camps || []).map(x => 'c:' + x.id)].flatMap(key => feed?.events ? [key, 'e:' + key] : [key]).filter(key => has('mute|' + key)) };
+    muted: [...(feed?.programs || []).map(x => 'p:' + x.id), ...(feed?.camps || []).map(x => 'c:' + x.id)].flatMap(key => feed?.events ? [key, 'e:' + key] : [key]).concat(feed?.newAt ? feed.schools.map(x => 'n:' + x.id) : []).filter(key => has('mute|' + key)) };
 }
 // An account can choose notifications on its phone instead of these emails. The site says so in the same list, as
 // one more scrambled entry ("nomail"), and only while the account still has a device that can get them.
@@ -339,6 +371,24 @@ async function siteSays(feed) {
   }
 }
 
+// What's new at each school this month (step P9d), from the site: only it knows who has claimed what, and when a listing
+// was first here. Asked for only when the feed carries the words for it, and a few times over, because it goes once a
+// month. If the site still can't say, the morning's other emails go without it.
+async function siteNew(feed, today) {
+  if (!feed.newAt) return [];
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const r = await fetch((process.env.PAS_SITE_API || feed.site + '/groups/api.php') + '?action=new_at&day=' + today, { headers: { 'X-PAS': '1', accept: 'application/json' } });
+      const d = await r.json();
+      if (!r.ok || !d || d.ok !== true || !Array.isArray(d.new)) throw new Error('the site answered ' + r.status);
+      return d.new;
+    } catch (err) {
+      if (attempt >= 3) { console.log(`New at your school: couldn’t ask the site what’s new (${String(err.message || err).slice(0, 120)}). The other emails go without it.`); return []; }
+      await new Promise(done => setTimeout(done, attempt * 2000));
+    }
+  }
+}
+
 // ----- Klaviyo -----
 async function call(method, url, body) {
   for (let attempt = 1; ; attempt++) {
@@ -399,7 +449,9 @@ async function main() {
   let totals = null, failed = null;
   const { events: changed, space } = cfg.groups ? await siteSays(feed) : { events: {}, space: {} };
   if (Object.keys(changed).length) console.log(`${Object.keys(changed).length} event(s) changed since the site was built.`);
-  feed = withSpace(withChanges(feed, changed), space, today);
+  feed = withNew(withSpace(withChanges(feed, changed), space, today), cfg.groups ? await siteNew(feed, today) : []);
+  const fresh = feed.alerts.filter(a => a.kind === 'new' && a.sendOn <= today).length;
+  if (fresh) console.log(`New at your school: ${fresh} school(s) have something new this month.`);
   try { totals = await recordEmails(feed, today); } catch (err) { failed = err; }
   if (cfg.groups) await pushRun(feed.site, DRY, today, totals);
   if (failed) throw failed;

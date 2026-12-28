@@ -737,7 +737,7 @@ more in the read-only job; then it is squash-merged at the commit the gate check
 (#123)"), and `publish.yml` is started, which builds and tests a third time before anything is live. A failed build or
 test labels it `needs-josh` with the reason in the gate's comment; one that no longer merges cleanly is held for a
 session to bring up to date; one that moved loses its label and the gate looks again. A pull request whose title names a
-step in `code.emailSteps` (M2, P8, B3, C10, C3, C4, C5: they change what parents are emailed) isn't taken on a day, in New
+step in `code.emailSteps` (M2, P8, B3, C10, C3, C4, C5, P9d: they change what parents are emailed) isn't taken on a day, in New
 York, that another of them merged: it waits for the next day, whatever its label. Code pull requests judged while the
 mode was off go back to the gate, five an hour, once it is on.
 

@@ -1041,6 +1041,7 @@ document.addEventListener('click', function (e) {
       if (d.lists) state.lists = d.lists;
       if (d.requests) state.requests = d.requests;   // the household's own asks, while asks are on
       if (d.adds) state.adds = d.adds;   // the events on My kids' calendar, by id (step B3)
+      state.newOff = d.newOff || [];   // the followed schools whose "New at your school" is stopped (step P9d)
       state.stop = d.stop || '';
       state.loaded = true;
       if (state.user) sync(d.sync);
@@ -1085,7 +1086,7 @@ document.addEventListener('click', function (e) {
     var raw = (location.hash || '').replace(/^#/, '') || (location.search || '').replace(/^\?/, ''), got = {};
     raw.split('&').forEach(function (p) { var i = p.indexOf('='); if (i > 0) { try { got[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); } catch (e) { /* not ours */ } } });
     try { history.replaceState(null, '', location.pathname); } catch (e) { /* the address stays as it was */ }
-    var c = /^[a-f0-9]{32}$/.test(got.c || '') ? got.c : '', k = /^(p|c|s|w):[a-z0-9-]{1,80}$/.test(got.k || '') || /^e:([pc]:[a-z0-9-]{1,80}|[a-z-]{2,20}@[a-z0-9-]{2,80})$/.test(got.k || '') || got.k === 'm:listing' ? got.k : '';
+    var c = /^[a-f0-9]{32}$/.test(got.c || '') ? got.c : '', k = /^(p|c|s|w|n):[a-z0-9-]{1,80}$/.test(got.k || '') || /^e:([pc]:[a-z0-9-]{1,80}|[a-z-]{2,20}@[a-z0-9-]{2,80})$/.test(got.k || '') || got.k === 'm:listing' ? got.k : '';
     var account = (stopEl.getAttribute('data-root') || '') + 'account/' + (stopEl.getAttribute('data-index') || '') + '#following';
     var btn = function (cls, text, go) { var b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', function () { go(b); }); return b; };
     var paint = function (parts) { box.textContent = ''; parts.forEach(function (x) { if (x) box.appendChild(x); }); };
@@ -1097,22 +1098,23 @@ document.addEventListener('click', function (e) {
     };
     var ask = function (action, key) { return MK.api('stop', { c: c, k: key, 'do': action }); };
     var failed = function (d) { paint([el('h2', null, 'That didn’t work'), el('p', null, d.message || 'Something went wrong. Please try again.'), signIn()]); };
+    var isNew = k.charAt(0) === 'n';   // "New at <school>" (step P9d): one part of the school's emails, stopped by itself
     var isEv = k.charAt(0) === 'e';   // events from one program, or a kind near a neighborhood (step B3)
     var done = function (d, name, was) {
       var acts = el('div', 'actions');
-      acts.appendChild(btn('btn', 'Undo', function (b) { b.disabled = true; MK.api('stop', { c: c, k: k, 'do': 'undo', follow: was, events: !!d.events }).then(function (r) { if (!r.ok) return failed(r); paint([el('h2', null, 'Undone. Emails about ' + name + ' will keep coming.'), still(r.left.filter(function (x) { return x.k !== k; }))]); }); }));
-      paint([el('h2', null, k.charAt(0) === 'w' ? 'Done. “' + name + '” is off.' : 'Done. No more emails about ' + name + '.'), el('p', null, k.charAt(0) === 'w' ? 'The Sunday email is off. You can turn it back on in your profile.' : k.charAt(0) === 's' ? 'You won’t get this school’s dates or its days off.' : k === 'm:listing' ? 'The monthly numbers and the notes about new reviews and followers have stopped. Emails about your claim and about things you send in still come. You can turn these back on on the managers page.' : isEv ? 'Events already on My kids’ calendar stay there. Anything else you follow stays as it is.' : 'That includes its dates that would have reached you through a school you follow.'), still(d.left), acts]);
+      acts.appendChild(btn('btn', 'Undo', function (b) { b.disabled = true; MK.api('stop', { c: c, k: k, 'do': 'undo', follow: was, events: !!d.events }).then(function (r) { if (!r.ok) return failed(r); paint([el('h2', null, isNew ? 'Undone. “' + name + '” will keep coming.' : 'Undone. Emails about ' + name + ' will keep coming.'), still(r.left.filter(function (x) { return x.k !== k; }))]); }); }));
+      paint([el('h2', null, k.charAt(0) === 'w' || isNew ? 'Done. “' + name + '” is off.' : 'Done. No more emails about ' + name + '.'), el('p', null, isNew ? 'The rest of what you get about the school still comes. You can turn this back on in your account, under “Emails and notifications”.' : k.charAt(0) === 'w' ? 'The Sunday email is off. You can turn it back on in your profile.' : k.charAt(0) === 's' ? 'You won’t get this school’s dates or its days off.' : k === 'm:listing' ? 'The monthly numbers and the notes about new reviews and followers have stopped. Emails about your claim and about things you send in still come. You can turn these back on on the managers page.' : isEv ? 'Events already on My kids’ calendar stay there. Anything else you follow stays as it is.' : 'That includes its dates that would have reached you through a school you follow.'), still(d.left), acts]);
       MK.load();   // if this browser is signed in, the email list is told straight away
     };
     if (!c || !k) { paint([el('h2', null, 'This link is missing something'), el('p', null, 'It may have been cut off on its way from the email. You can stop following from your profile instead.'), signIn()]); return; }
     ask('look', k).then(function (d) {
       if (!d.ok) return failed(d);
       var name = isEv && !/^STEM/.test(d.name) ? d.name.charAt(0).toLowerCase() + d.name.slice(1) : d.name;
-      if (d.muted && !d.on) { paint([el('h2', null, 'Emails about ' + name + ' are already stopped'), still(d.left), signIn()]); return; }
+      if (d.muted && !d.on) { paint([el('h2', null, isNew ? '“' + name + '” is already off' : 'Emails about ' + name + ' are already stopped'), still(d.left), signIn()]); return; }
       var acts = el('div', 'actions');
       acts.appendChild(btn('btn primary', 'Stop these emails', function (b) { b.disabled = true; ask('stop', k).then(function (r) { if (!r.ok) return failed(r); done(r, name, d.on); }); }));
       var keep = el('a', 'btn', 'Keep them'); keep.href = stopEl.getAttribute('data-root') || './'; acts.appendChild(keep);
-      var parts = [el('h2', null, k.charAt(0) === 'w' ? 'Stop “' + name + '”?' : 'Stop emails about ' + name + '?'), el('p', null, k.charAt(0) === 'w' ? 'The Sunday email about the week ahead will stop. Anything else you follow stays as it is.' : k === 'm:listing' ? 'These are the monthly numbers and the notes about new reviews and new followers. Your listing and your claim stay as they are.' : isEv ? 'No more emails or notifications when one is posted or coming up. Anything else you follow stays as it is.' : 'You’ll stop getting its sign-up dates and reminders. Anything else you follow stays as it is.'), acts];
+      var parts = [el('h2', null, k.charAt(0) === 'w' || isNew ? 'Stop “' + name + '”?' : 'Stop emails about ' + name + '?'), el('p', null, isNew ? 'What’s new at the school, once a month, will stop. Its dates and anything else you follow stay as they are.' : k.charAt(0) === 'w' ? 'The Sunday email about the week ahead will stop. Anything else you follow stays as it is.' : k === 'm:listing' ? 'These are the monthly numbers and the notes about new reviews and new followers. Your listing and your claim stay as they are.' : isEv ? 'No more emails or notifications when one is posted or coming up. Anything else you follow stays as it is.' : 'You’ll stop getting its sign-up dates and reminders. Anything else you follow stays as it is.'), acts];
       if (d.left.length > 1) {
         var armed = false;
         parts.push(btn('clear', 'Stop every date email instead', function (b) {

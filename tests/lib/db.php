@@ -16,6 +16,8 @@
 //   php tests/lib/db.php <groups.sqlite> space-age <listing> <days>    -> a manager's answer about space given that many days ago (step M3)
 //   php tests/lib/db.php <groups.sqlite> ask-told <listing> <days>     -> the families told about space at a listing, told that many days ago (step C3)
 //   php tests/lib/db.php <groups.sqlite> event-ask <id> <gone|''> <days> -> a question about an event from its page or sheet, asked that many days ago, or none ('') (step B2)
+//   php tests/lib/db.php <groups.sqlite> seen <key> <day, '' or forget>  -> the day a program, school or review was first on the site (step P9d)
+//   php tests/lib/db.php <groups.sqlite> claim-age <listing> <days>  -> the claims on a listing, made that many days ago (step P9d)
 //   php tests/lib/db.php <groups.sqlite> user-age <email> <days>      -> an account made, its last plan kept and everything it follows followed, that many days ago (step P9a)
 //   php tests/lib/db.php <groups.sqlite> source-due <listing>           -> a listing's events page and sheet as if never read, so the hourly job reads the sheet again (step B2)
 $file = $argv[1] ?? '';
@@ -86,6 +88,15 @@ if ($mode === 'event-ask') {   // as if a page or a sheet had said something els
   $st = $db->prepare('UPDATE events SET ask = ? WHERE id = ?'); $st->execute(array($ask, $argv[3] ?? ''));
   echo json_encode(array('changed' => $st->rowCount()));
   exit;
+}
+if ($mode === 'seen') {   // the day a program, a school or a review was first on the site, or forget it was ever seen (step P9d)
+  if ($argv[4] === 'forget') $db->prepare('DELETE FROM site_seen WHERE k = ?')->execute(array($argv[3]));
+  else $db->prepare('INSERT INTO site_seen (k, day) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET day = excluded.day')->execute(array($argv[3], (string) $argv[4]));
+  echo json_encode(array('ok' => true)); exit;
+}
+if ($mode === 'claim-age') {   // the claims on a listing, as if they had been made and decided that many days ago (step P9d)
+  $st = $db->prepare('UPDATE claims SET created = ?, decided = ? WHERE listing = ?'); $t = time() - (int) $argv[4] * 86400; $st->execute(array($t, $t, $argv[3]));
+  echo json_encode(array('changed' => $st->rowCount())); exit;
 }
 if ($mode === 'user-age') {   // as if the account had been made, had last kept a plan and had followed what it follows that long ago (step P9a)
   $t = time() - (int) round(86400 * (float) ($argv[4] ?? 0)); $day = (new DateTime('@' . $t))->setTimezone(new DateTimeZone('America/New_York'))->format('Y-m-d');
