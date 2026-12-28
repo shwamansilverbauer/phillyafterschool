@@ -153,12 +153,60 @@
           "url": "https://misterjohnsmusic.com/summer-camp/"
         }
       ],
-      "checked": "2026-12-09",
+      "checked": "2026-12-28",
       "check": {
         "url": "https://misterjohnsmusic.com/summer-camp/",
         "how": "fetch",
         "look": "Weeks and themes are a dated list in the page body, with the weekly price and the early and late fees in the text beside it.",
         "notes": "The Register buttons come back with empty links through a plain fetch."
+      }
+    },
+    {
+      "id": "fitness-alive-swim-camp",
+      "name": "Fitness Alive summer swim camps",
+      "what": "Week-long swim camps with a small-group swim lesson and open swim each day, plus crafts, games and sports indoors and out.",
+      "types": [
+        "movement"
+      ],
+      "ages": "Ages 6–12",
+      "ageMin": 6,
+      "ageMax": 12,
+      "season": 2026,
+      "weeks": "June 15 to June 26 and August 3 to August 14, 2026, in four one-week camps",
+      "runs": [
+        [
+          "2026-06-15",
+          "2026-06-26"
+        ],
+        [
+          "2026-08-03",
+          "2026-08-14"
+        ]
+      ],
+      "hours": "9 am to 3 pm, with drop-off from 8:45 am",
+      "cost": "$500 a week",
+      "weekly": 500,
+      "price": "paid",
+      "address": "714 Reed St",
+      "neighborhoods": [
+        "Passyunk Square"
+      ],
+      "phone": "267-702-6043",
+      "website": "https://fitnessalivephilly.com/camp",
+      "signup": "The page says summer 2027 camp information will be available in January, and has a waitlist that gets early access to registration.",
+      "note": "The weeks and price shown are summer 2026’s. Campers must already be comfortable in the water: able to submerge and paddle. A camp week can’t be booked by the day.",
+      "sources": [
+        {
+          "label": "Fitness Alive summer swim camps",
+          "url": "https://fitnessalivephilly.com/camp"
+        }
+      ],
+      "checked": "2026-12-28",
+      "check": {
+        "url": "https://fitnessalivephilly.com/camp",
+        "how": "fetch",
+        "look": "The line about next summer is at the top. Last summer’s weeks are under “2026 Camp Info”; the price sits in the collapsed “2026 Pricing” section of the Swim Camp FAQ.",
+        "notes": "Read with a plain fetch and a headless browser on 2026-12-28. The price is in the page a plain fetch gets; in a browser it stays hidden until its section is opened."
       }
     },
     {
@@ -1288,7 +1336,7 @@
           "url": "https://www.wissskating.com/index.php/new-figure-skating-schedules-general-info-2026/get-the-edge-summer-figure-skating-camp-save-the-date/"
         }
       ],
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "check": {
         "url": "https://www.wissskating.com/index.php/new-figure-skating-schedules-general-info-2026/get-the-edge-summer-figure-skating-camp-save-the-date/",
         "how": "fetch",
@@ -1432,7 +1480,7 @@
           "url": "https://www.phieldhouse.com/youth/summer-camp/"
         }
       ],
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "check": {
         "url": "https://www.phieldhouse.com/youth/summer-camp/",
         "how": "fetch",
@@ -1777,7 +1825,7 @@
           "url": "https://phillycircus.com/camp/"
         }
       ],
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "check": {
         "url": "https://phillycircus.com/camp/",
         "how": "browser",
@@ -1814,7 +1862,7 @@
           "url": "https://worktoride.net/summer-camp/"
         }
       ],
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "check": {
         "url": "https://worktoride.net/summer-camp/",
         "how": "fetch",
@@ -2431,7 +2479,7 @@
           "url": "https://www.skatethefoundry.com/camp/"
         }
       ],
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "check": {
         "url": "https://www.skatethefoundry.com/camp/",
         "how": "browser",
@@ -2996,7 +3044,7 @@
           "url": "https://makomcommunity.org/schools-out-camp/"
         }
       ],
-      "checked": "2026-12-21",
+      "checked": "2026-12-28",
       "check": {
         "url": "https://makomcommunity.org/schools-out-camp/",
         "how": "fetch",
@@ -3038,7 +3086,7 @@
           "url": "https://www.naturalcreativity.org/summercamp"
         }
       ],
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "check": {
         "url": "https://www.naturalcreativity.org/summercamp",
         "how": "fetch",
@@ -3420,7 +3468,7 @@
           "url": "https://www.lasalle.edu/summer-camp/"
         }
       ],
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "check": {
         "url": "https://www.lasalle.edu/summer-camp/",
         "how": "fetch",
@@ -4623,6 +4671,99 @@
         "look": "Each age group has its own sessions, tuition and sample schedule. The session list says which weeks are in Philadelphia and which in West Chester.",
         "notes": "Read with a plain fetch and a headless browser on 2026-12-26. The school’s summer Pre-Ballet for ages 3–6 is one class a week, not a camp."
       }
+    },
+    {
+      "id": "main-line-art-center-camp",
+      "name": "Main Line Art Center Summer Art Camp",
+      "what": "Weekly art camps in the center’s studios: a mix of art styles and materials for ages 5–9, and studios in one medium for pre-teens and teens. Each week ends with an Art Party.",
+      "types": [
+        "art"
+      ],
+      "ages": "Ages 5–16, in three groups: 5–9, 10–12 and 13–16",
+      "ageMin": 5,
+      "ageMax": 16,
+      "season": 2026,
+      "weeks": "June 15 to August 21, 2026, in ten one-week sessions",
+      "hours": "Full day 9 am to 3:30 pm for ages 5–9; half days 9 am to 12 pm or 12:30 to 3:30 pm. Ages 10 and up can pair a morning and an afternoon camp.",
+      "extended": "After care 3:30 to 5 pm, $130 a week or $35 a day.",
+      "cost": "Ages 5–9: $568 a week for a full day ($514 for members), $284 for a half day ($257). Ages 13–16: $292 a half day ($265).",
+      "weekly": 568,
+      "price": "paid",
+      "aid": "Limited scholarship funds for families for whom cost is a barrier, through a form on the camp page.",
+      "town": "Haverford, PA",
+      "address": "746 Panmure Rd, Haverford, PA 19041",
+      "phone": "610-525-0272",
+      "website": "https://mainlineart.org/classes/summer-art-camp/",
+      "note": "The camp page still shows summer 2026. The weeks with June 19 and July 3 were four days.",
+      "vouch": {
+        "kind": "nonprofit",
+        "ein": "231429811"
+      },
+      "sources": [
+        {
+          "label": "Main Line Art Center: Summer Art Camp",
+          "url": "https://mainlineart.org/classes/summer-art-camp/"
+        }
+      ],
+      "checked": "2026-12-28",
+      "check": {
+        "url": "https://mainlineart.org/classes/summer-art-camp/",
+        "how": "browser",
+        "look": "The season’s dates are under the heading, the sessions are listed A to J, and each age group has its own price table (M is members, NM non-members).",
+        "notes": "Read in a headless browser on 2026-12-28; a plain fetch was not tried."
+      }
+    },
+    {
+      "id": "pyo-summer-string-camp",
+      "name": "PYO Music Institute Summer String Camp",
+      "what": "A day camp for young string players: string ensembles, technique classes, solo performances, sight-reading, musical arts and crafts and games, with a concert each week.",
+      "types": [
+        "music"
+      ],
+      "ages": "Ages 6 and up, with at least one year of playing",
+      "ageMin": 6,
+      "season": 2027,
+      "weeks": "August 2 to August 13, 2027, in two one-week sessions",
+      "hours": "9 am to 4 pm",
+      "cost": "$850 for one week or $1,650 for both; $800 or $1,520 when registered by December 31, 2026",
+      "weekly": 850,
+      "price": "paid",
+      "aid": "Financial aid is available for students who demonstrate financial need, by application on request.",
+      "town": "Bryn Mawr, PA",
+      "address": "Church of the Redeemer, 230 Pennswood Rd, Bryn Mawr, PA 19010",
+      "phone": "215.545.0502",
+      "website": "https://pyomusic.org/summer-string-camp/",
+      "registerUrl": "https://campscui.active.com/orgs/PhiladelphiaYouthOrchestra?season=3903045",
+      "signup": "Registration for summer 2027 is open.",
+      "dates": [
+        {
+          "date": "2026-12-31",
+          "label": "Last day to save $50 on one week or $130 on both",
+          "kind": "early"
+        }
+      ],
+      "note": "Campers should be taking private lessons and able to play a one-octave scale and a piece from Suzuki Book 1 or its equivalent. The institute’s Summer Jazz Camp is for ages 14–21, and it also runs a Summer Band Camp for ages 10–16.",
+      "vouch": {
+        "kind": "nonprofit",
+        "ein": "236392235"
+      },
+      "sources": [
+        {
+          "label": "PYO Music Institute: Summer String Camp",
+          "url": "https://pyomusic.org/summer-string-camp/"
+        },
+        {
+          "label": "PYO Music Institute: the Bryn Mawr address",
+          "url": "https://pyomusic.org/prysm-strings-main-line-click-layout-draft/"
+        }
+      ],
+      "checked": "2026-12-28",
+      "check": {
+        "url": "https://pyomusic.org/summer-string-camp/",
+        "how": "fetch",
+        "look": "“Camp Dates & Registration” gives both weeks, the hours and the place; early and regular tuition are listed below it.",
+        "notes": "Read with a plain fetch on 2026-12-28. The camp page names the church but not its street address, which is on the institute’s PRYSM Strings Main Line page."
+      }
     }
   ],
   "todo": [
@@ -4722,12 +4863,12 @@
     {
       "name": "Briar Bush Nature Center summer camps",
       "url": "https://www.briarbush.org/summer-camp-guide",
-      "why": "Read on 2026-12-13: summer 2027 is posted (nature camps for ages 4–12 in Abington, members’ registration January 28, 2027 and general registration January 29), but the camp is run by Abington Township’s Parks and Recreation Department, and none of the kinds of vouch covers a township, so it waits for Josh. Still the same on 2026-12-21."
+      "why": "Read on 2026-12-13: summer 2027 is posted (nature camps for ages 4–12 in Abington, members’ registration January 28, 2027 and general registration January 29), but the camp is run by Abington Township’s Parks and Recreation Department, and none of the kinds of vouch covers a township, so it waits for Josh. Still the same on 2026-12-21. Still the same on 2026-12-28."
     },
     {
       "name": "Abington Friends School Summer Camp",
       "url": "https://www.abingtonfriends.net/our-community/summer-camp",
-      "why": "Read in a browser on 2026-12-14: a day camp for ages 3 to 12 at the school in Jenkintown, but the page still gives summer 2026 (June 22 to July 31, 2026) and no hours or price. Still the same on 2026-12-21."
+      "why": "Read in a browser on 2026-12-14: a day camp for ages 3 to 12 at the school in Jenkintown, but the page still gives summer 2026 (June 22 to July 31, 2026) and no hours or price. Still the same on 2026-12-21. On 2026-12-28 its page answered HTTP 403."
     },
     {
       "name": "Cheltenham Center for the Arts Summer Art Camp",
@@ -4818,6 +4959,31 @@
       "name": "Burlington County Footlighters Summer Camp (Cinnaminson)",
       "url": "https://www.bcfootlighters.com/summer-camp",
       "why": "Read on 2026-12-27: a four-week theater camp for ages 5–15, still showing summer 2026 ($900 a session). As a New Jersey camp it must also be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser that day."
+    },
+    {
+      "name": "DEAN Adventure Camps at Haverford College",
+      "url": "https://deanadventurecamps.com/haverford-summer-camp",
+      "why": "Nothing outside it stands behind it yet. Read on 2026-12-28: summer 2027 is posted (June 14 to August 20, 2027, rising pre-K and up in Haverford, PA, 7:30 am to 5:30 pm, from $799 a week), with registration opening January 8."
+    },
+    {
+      "name": "Pig Iron Theatre Company summer camp",
+      "url": "https://pigiron.org/science-fiction-theatre-camp-2026/",
+      "why": "Read on 2026-12-28: a one-week theater camp for ages 8–10 at 1417 N 2nd Street (June 22–26, 9 am to 3 pm, $475), run by the nonprofit Pig Iron Theatre Company (EIN 13-3874192), but the page’s text gives no year (only its address says 2026) and nothing for 2027 is posted."
+    },
+    {
+      "name": "PYO Music Institute Summer Band Camp (Bryn Mawr)",
+      "url": "https://pyomusic.org/summer-band-camp/",
+      "why": "Read on 2026-12-28: summer 2027 is posted (July 26 to 30, 2027, 9 am to 4 pm, ages 10–16, $850, or $800 by December 31, 2026) at The Shipley School in Bryn Mawr, but no street address for it was found on the institute’s site."
+    },
+    {
+      "name": "West Park Cultural Center summer camp",
+      "url": "https://www.westparkcultural.org/",
+      "why": "Found on 2026-12-28 as an arts and nature camp in West Philadelphia, according to a search; its site answered HTTP 502 and 503 that day."
+    },
+    {
+      "name": "Friends School Haverford Summer Camp",
+      "url": "https://www.friendshaverford.org/friends-school-haverford-summer-camp/",
+      "why": "Read on 2026-12-28: a day camp at 851 Buck Lane, Haverford, PA, with registration opening in February, but the page gives no weeks, ages or price."
     }
   ],
   "dropped": [
@@ -5573,8 +5739,8 @@
       "website": "https://fitnessalivephilly.com/",
       "town": "Philadelphia",
       "camp": null,
-      "checked": null,
-      "note": "Runs swim camps in South Philadelphia for ages 6 to 12; its page says summer 2027 details come in January."
+      "checked": "2026-12-28",
+      "note": "Runs swim camps in South Philadelphia for ages 6 to 12; proposed on 2026-12-28 in a separate pull request. Its page says summer 2027 details come in January."
     },
     {
       "name": "Martial Posture",
@@ -5627,8 +5793,8 @@
       "website": "https://www.friendshaverford.org/",
       "town": "Haverford, PA",
       "camp": null,
-      "checked": null,
-      "note": "A Quaker school that runs a summer day camp at 851 Buck Lane; its page says registration opens in February and gave no weeks, ages or price on 2026-12-25."
+      "checked": "2026-12-28",
+      "note": "A Quaker school that runs a summer day camp at 851 Buck Lane; in todo, as its page gives no weeks, ages or price."
     },
     {
       "name": "Palmyra Cove Nature Park",
@@ -5710,6 +5876,42 @@
       "camp": null,
       "checked": "2026-12-27",
       "note": "Has run youth programs in past summers; its camps address answered 404 on 2026-12-27 and its home page links no summer camp."
+    },
+    {
+      "name": "Main Line Art Center",
+      "kind": "arts",
+      "website": "https://mainlineart.org/",
+      "town": "Haverford, PA",
+      "camp": "main-line-art-center-camp",
+      "checked": "2026-12-28",
+      "note": "A nonprofit art center that runs weekly art camps for ages 5 to 16, added on 2026-12-28."
+    },
+    {
+      "name": "PYO Music Institute",
+      "kind": "arts",
+      "website": "https://pyomusic.org/",
+      "town": "Philadelphia",
+      "camp": "pyo-summer-string-camp",
+      "checked": "2026-12-28",
+      "note": "Runs summer string, band and jazz camps; the string camp in Bryn Mawr was added on 2026-12-28 and the jazz camp is for ages 14 to 21."
+    },
+    {
+      "name": "Sofive Mount Laurel",
+      "kind": "sports",
+      "website": "https://www.sofive.com/",
+      "town": "Mount Laurel, NJ",
+      "camp": null,
+      "checked": null,
+      "note": "An indoor soccer center that runs a summer camp, according to a search; the camp’s page came back empty to a browser on 2026-12-28."
+    },
+    {
+      "name": "Life Time Mount Laurel",
+      "kind": "sports",
+      "website": "https://www.lifetime.life/locations/nj/mount-laurel.html",
+      "town": "Mount Laurel, NJ",
+      "camp": null,
+      "checked": null,
+      "note": "A fitness club whose summer camp is only for children with a junior membership, according to its camp page on 2026-12-28."
     }
   ],
   "sweeps": [
@@ -5866,12 +6068,12 @@
     {
       "kind": "sports",
       "area": "Burlington County, NJ",
-      "done": null
+      "done": "2026-12-28"
     },
     {
       "kind": "school",
       "area": "Bucks County, PA",
-      "done": null
+      "done": "2026-12-28"
     },
     {
       "kind": "nature",
