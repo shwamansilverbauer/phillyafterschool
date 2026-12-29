@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-12-27",
+    "title": "Hear when a spot opens",
+    "text": "When a program or camp says it has a waitlist or is full, its page now has a “Tell me when a spot opens” button, and one that hasn’t said has “Ask about space”. With a free account you ask in one tap, and you hear once, by email or a notification, when whoever runs it answers. The program sees how many families are waiting, never who. A school’s page can also be filtered to “Has space” once a program there says it has spots.",
+    "href": "programs/",
+    "link": "See after-school programs"
+  },
+  {
+    "date": "2026-12-25",
+    "title": "See who’s in your share group",
+    "text": "Everyone in a share group can now see how many adults can see it and their names, before adding a week to it too. If you joined a group before this, you’re asked once whether to show your name, and until you answer you’re counted but not named. Everyone in the group is told when someone new joins, and a group holds up to 20 adults. A week shared with one person works as it did.",
+    "href": "account/#plans",
+    "link": "See your plans and groups"
+  },
+  {
+    "date": "2026-12-24",
+    "title": "Send your school’s page to other parents",
+    "text": "Every school’s page now has a button, “Send to other parents at your school”, that opens your phone’s share menu with a short message and the link. Beside it, “or get materials to share” has messages to paste into a class chat, a Facebook group or a newsletter, and a flyer to print. Only the school’s page is sent, nothing about you or your child.",
+    "href": "schools/",
+    "link": "Find your school"
+  },
+  {
+    "date": "2026-12-24",
+    "title": "See what we’ll send you, and when",
+    "text": "Your Parent Portal has a new “Upcoming notifications” tab. It lists what we’ll send you over the next 30 days, morning by morning, from the schools, programs and camps you follow. Each line says which follow brings it, with a way to stop it there.",
+    "href": "account/#upcoming-notifications",
+    "link": "See what’s coming"
+  },
+  {
     "date": "2026-12-23",
     "title": "One more school: Pollock",
     "text": "Robert B. Pollock School, on Welsh Road in the Northeast, has its own page now, with what runs in the building: before and after care from Young Achievers Learning Center and the school’s own after-school activities. We found no program that picks up there yet, and none a short walk away. That makes 124 schools in all.",
