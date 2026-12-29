@@ -481,9 +481,11 @@ test('the gate in the workflow: shadow mode comments and labels and merges nothi
     const g0 = (...a) => execFileSync('git', a, { cwd: work, env, stdio: ['ignore', 'pipe', 'pipe'] });
     g0('init', '-q', '-b', 'main'); g0('add', '-A'); g0('commit', '-q', '-m', 'main'); g0('remote', 'add', 'origin', 'file://' + bare); g0('push', '-q', 'origin', 'main');
     gh.main = sh(work, 'rev-parse', 'HEAD');
-    // The run's branch: one real listing's hours get a sentence its own page shows, with its evidence file.
+    // The run's branch: one real listing's hours get a sentence its own page shows, with its evidence file. A listing
+    // whose website the gate can read by itself, not one data/reading.json keeps for a browser or a person.
+    const byHand = JSON.parse(fs.readFileSync(path.join(work, 'data/reading.json'), 'utf8')).map(r => r.match.toLowerCase());
     const programs = JSON.parse(fs.readFileSync(path.join(work, 'data/programs.json'), 'utf8'));
-    const p = programs.find(x => typeof x.hours === 'string' && !x.told && x.website && !/google|facebook|sawyer|philasd|phila\.gov/.test(x.website) && (x.sources || []).some(s => s.url.startsWith(x.website)));
+    const p = programs.find(x => typeof x.hours === 'string' && !x.told && x.website && !/google|facebook|sawyer|philasd|phila\.gov/.test(x.website) && !byHand.some(m => x.website.toLowerCase().includes(m)) && (x.sources || []).some(s => s.url.startsWith(x.website)));
     const src = p.sources.find(s => s.url.startsWith(p.website)).url;
     page(src, `<h1>${p.name}</h1><p>Snacks are served every afternoon.</p>`);
     const branch = 'queue-2026-11-21-0610';
