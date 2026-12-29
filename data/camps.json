@@ -101,6 +101,94 @@
    }
   },
   {
+   "id": "holy-child-academy-summer-camp",
+   "name": "Holy Child Academy Summer Camp",
+   "what": "A day camp at Holy Child Academy in Drexel Hill, by the half or full day, three to five days a week: Little Dragons for the youngest children and a traditional camp for older ones.",
+   "types": [
+    "daycamp"
+   ],
+   "ages": "Little Dragons for rising Nursery 2 and Nursery 3; traditional camp for rising Pre-K to 6th grade",
+   "season": 2027,
+   "weeks": "June 14 to August 13, 2027, nine weeks; no camp July 5",
+   "hours": "8:30 am to 4:30 pm; half days end at 12:30 pm",
+   "extended": "Before and after care are offered for an additional fee; the page doesn’t give the price.",
+   "cost": "$395 for five full days, $315 for four and $235 for three. Half days: $315 for five, $250 for four and $190 for three.",
+   "weekly": 395,
+   "price": "paid",
+   "town": "Drexel Hill, PA",
+   "address": "475 Shadeland Ave, Drexel Hill, PA 19026",
+   "phone": "610-259-2712",
+   "website": "https://www.holychildacademy.com/student-life/summer-camp",
+   "signup": "The page links 2027 summer camp registration online.",
+   "note": "The page gives grades, not ages, so ask how old a child must be for Little Dragons. Rising 7th and 8th graders can join a junior counselor-in-training program.",
+   "vouch": {
+    "kind": "school",
+    "url": "https://www.holychildacademy.com/student-life/summer-camp"
+   },
+   "sources": [
+    {
+     "label": "Holy Child Academy Summer Camp",
+     "url": "https://www.holychildacademy.com/student-life/summer-camp"
+    }
+   ],
+   "checked": "2026-12-29",
+   "check": {
+    "url": "https://www.holychildacademy.com/student-life/summer-camp",
+    "how": "browser",
+    "look": "The weeks, hours, grades and rates by the number of days are in the page text under “2027 Summer Camp Registration”.",
+    "notes": "A plain fetch got HTTP 403 on 2026-12-29 while a browser read the camp page; its FAQ and news pages showed a bot check."
+   }
+  },
+  {
+   "id": "falcon-hill-camp-rosemont",
+   "name": "Falcon Hill Camp at Holy Child School at Rosemont",
+   "what": "A day camp at Holy Child School at Rosemont for boys and girls from any school: Falcon Camp, Kinder Camp and Fun Camp by age, plus one-week camps in basketball, cooking, drones, science, literacy, math and theater.",
+   "types": [
+    "daycamp",
+    "stem",
+    "movement"
+   ],
+   "ages": "Ages 3–13",
+   "ageMin": 3,
+   "ageMax": 13,
+   "season": 2027,
+   "weeks": "June 14 to August 27, 2027, in nine one-week sessions: eight from June 14 to August 6, then one from August 23 to 27",
+   "runs": [
+    [
+     "2027-06-14",
+     "2027-08-06"
+    ],
+    [
+     "2027-08-23",
+     "2027-08-27"
+    ]
+   ],
+   "price": "paid",
+   "town": "Bryn Mawr, PA",
+   "address": "1344 Montgomery Ave, Bryn Mawr, PA 19010",
+   "phone": "610-922-1000",
+   "website": "https://www.holychildrosemont.org/student-experience/summer-camps",
+   "signup": "Registration is online. A $150 deposit per child holds each week, and the balance is due April 5, 2027.",
+   "note": "Falcon Camp, Kinder Camp and Fun Camp run in the first eight sessions; the last one, August 23 to 27, has academic camps only. The dance and field hockey camps are for the school’s own students. The hours and prices weren’t read, so ask the school. The school’s address line says Rosemont; the camp page says Bryn Mawr.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "231887550"
+   },
+   "sources": [
+    {
+     "label": "Holy Child School at Rosemont: summer camps",
+     "url": "https://www.holychildrosemont.org/student-experience/summer-camps"
+    }
+   ],
+   "checked": "2026-12-29",
+   "check": {
+    "url": "https://www.holychildrosemont.org/student-experience/summer-camps",
+    "how": "browser",
+    "look": "The sessions are listed near the top and again in the “Overview Schedule” table, with ages or grades. Hours and early-bird pricing sit in collapsed sections under “Camp Details 2027”.",
+    "notes": "A browser read the page on 2026-12-29, without the collapsed sections; minutes later the site answered HTTP 403 with a bot check, so the hours and prices still need reading."
+   }
+  },
+  {
    "id": "mister-johns-music-camp",
    "name": "Mister John’s Music",
    "what": "Instrument lessons, show choir, percussion and art around a weekly music theme, ending in a showcase.",

@@ -1,0 +1,522 @@
+{
+  "run": "camps-2026-12-29-held",
+  "items": [
+    {
+      "item": "camp:holy-child-academy-summer-camp",
+      "kind": "new-listing",
+      "listing": "c:holy-child-academy-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Holy Child Academy Summer Camp",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "2027 Summer Camp Registration",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp at Holy Child Academy in Drexel Hill, by the half or full day, three to five days a week: Little Dragons for the youngest children and a traditional camp for older ones.",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Little Dragons camp is for rising Nursery 2 and Nursery 3 students. Traditional camp is available for rising Pre-K students through rising 6th graders.",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp at Holy Child Academy in Drexel Hill, by the half or full day, three to five days a week: Little Dragons for the youngest children and a traditional camp for older ones.",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Half Days: 3 half days - $190 4 half days - $250 5 half days - $315",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp at Holy Child Academy in Drexel Hill, by the half or full day, three to five days a week: Little Dragons for the youngest children and a traditional camp for older ones.",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Full Days: 3 full days - $235 4 full days - $315 5 full days - $395",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp"
+          ],
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "We’re thrilled to offer 9 full weeks of camp from June 14 – August 13, 2027 (no camp on July 5).",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Little Dragons for rising Nursery 2 and Nursery 3; traditional camp for rising Pre-K to 6th grade",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Little Dragons camp is for rising Nursery 2 and Nursery 3 students. Traditional camp is available for rising Pre-K students through rising 6th graders.",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "2027 Summer Camp Registration",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 13, 2027, nine weeks; no camp July 5",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "We’re thrilled to offer 9 full weeks of camp from June 14 – August 13, 2027 (no camp on July 5).",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "8:30 am to 4:30 pm; half days end at 12:30 pm",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Our half day program runs from 8:30-12:30 and our full day program runs from 8:30-4:30.",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Before and after care are offered for an additional fee; the page doesn’t give the price.",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Before and after care options are also available for an additional fee.",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$395 for five full days, $315 for four and $235 for three. Half days: $315 for five, $250 for four and $190 for three.",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Full Days: 3 full days - $235 4 full days - $315 5 full days - $395",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$395 for five full days, $315 for four and $235 for three. Half days: $315 for five, $250 for four and $190 for three.",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Half Days: 3 half days - $190 4 half days - $250 5 half days - $315",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 395,
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Full Days: 3 full days - $235 4 full days - $315 5 full days - $395",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Full Days: 3 full days - $235 4 full days - $315 5 full days - $395",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Drexel Hill, PA",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Holy Child Academy 475 Shadeland AvenueDrexel HillPA19026 610-259-2712",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "475 Shadeland Ave, Drexel Hill, PA 19026",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Holy Child Academy 475 Shadeland AvenueDrexel HillPA19026 610-259-2712",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-259-2712",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Holy Child Academy 475 Shadeland AvenueDrexel HillPA19026 610-259-2712",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page links 2027 summer camp registration online.",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "2027 Summer Camp Registration",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page gives grades, not ages, so ask how old a child must be for Little Dragons. Rising 7th and 8th graders can join a junior counselor-in-training program.",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Junior Counselor-in-Training for rising 7th and 8th graders!",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page gives grades, not ages, so ask how old a child must be for Little Dragons. Rising 7th and 8th graders can join a junior counselor-in-training program.",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "Little Dragons camp is for rising Nursery 2 and Nursery 3 students. Traditional camp is available for rising Pre-K students through rising 6th graders.",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.holychildacademy.com/student-life/summer-camp",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "2027 Summer Camp Registration",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "school",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.url",
+          "old": null,
+          "new": "https://www.holychildacademy.com/student-life/summer-camp",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.holychildacademy.com/student-life/summer-camp].label",
+          "old": null,
+          "new": "Holy Child Academy Summer Camp",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "2027 Summer Camp Registration",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.holychildacademy.com/student-life/summer-camp].url",
+          "old": null,
+          "new": "https://www.holychildacademy.com/student-life/summer-camp",
+          "source": "https://www.holychildacademy.com/student-life/summer-camp",
+          "quote": "2027 Summer Camp Registration",
+          "read": "2026-12-29",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:falcon-hill-camp-rosemont",
+      "kind": "new-listing",
+      "listing": "c:falcon-hill-camp-rosemont",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Falcon Hill Camp at Holy Child School at Rosemont",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "All families welcome! Falcon Hill Camp is open to families around the Main Line; you do not need to be a student at our school to register. *Dance and Field Hockey camps offered to HC students only",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp at Holy Child School at Rosemont for boys and girls from any school: Falcon Camp, Kinder Camp and Fun Camp by age, plus one-week camps in basketball, cooking, drones, science, literacy, math and theater.",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "All families welcome! Falcon Hill Camp is open to families around the Main Line; you do not need to be a student at our school to register. *Dance and Field Hockey camps offered to HC students only",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp at Holy Child School at Rosemont for boys and girls from any school: Falcon Camp, Kinder Camp and Fun Camp by age, plus one-week camps in basketball, cooking, drones, science, literacy, math and theater.",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "Falcon Camp (Signature) Kinder Camp (Signature) Fun Camp (Signature)",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "stem",
+            "movement"
+          ],
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "9 fun-filled weeks of camps from June through August for boys and girls ages 3-13 located in Bryn Mawr, PA",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 3–13",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "9 fun-filled weeks of camps from June through August for boys and girls ages 3-13 located in Bryn Mawr, PA",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 3,
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "9 fun-filled weeks of camps from June through August for boys and girls ages 3-13 located in Bryn Mawr, PA",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 13,
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "9 fun-filled weeks of camps from June through August for boys and girls ages 3-13 located in Bryn Mawr, PA",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "Overview Schedule for Summer 2027",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 27, 2027, in nine one-week sessions: eight from June 14 to August 6, then one from August 23 to 27",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "June Camps Session 1 - June 14-18 Session 2 - June 21-25 Session 3 - June 28-July 2 July Camps Session 4 - July 5- July 9 Session 5 - July 12-16 Session 6 - July 19-23 Session 7 - July 26-30 August Camps Session 8 - August 2-6 Session 9 - August 23-27",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 27, 2027, in nine one-week sessions: eight from June 14 to August 6, then one from August 23 to 27",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "Overview Schedule for Summer 2027",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-08-06"
+            ],
+            [
+              "2027-08-23",
+              "2027-08-27"
+            ]
+          ],
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "June Camps Session 1 - June 14-18 Session 2 - June 21-25 Session 3 - June 28-July 2 July Camps Session 4 - July 5- July 9 Session 5 - July 12-16 Session 6 - July 19-23 Session 7 - July 26-30 August Camps Session 8 - August 2-6 Session 9 - August 23-27",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "runs",
+          "old": null,
+          "new": [
+            [
+              "2027-06-14",
+              "2027-08-06"
+            ],
+            [
+              "2027-08-23",
+              "2027-08-27"
+            ]
+          ],
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "Overview Schedule for Summer 2027",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "The deposit is $150 per camper, per camp week that you sign up for.",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Bryn Mawr, PA",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "9 fun-filled weeks of camps from June through August for boys and girls ages 3-13 located in Bryn Mawr, PA",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1344 Montgomery Ave, Bryn Mawr, PA 19010",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "1344 Montgomery Avenue RosemontPA19010 610-922-1000",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1344 Montgomery Ave, Bryn Mawr, PA 19010",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "9 fun-filled weeks of camps from June through August for boys and girls ages 3-13 located in Bryn Mawr, PA",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-922-1000",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "1344 Montgomery Avenue RosemontPA19010 610-922-1000",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration is online. A $150 deposit per child holds each week, and the balance is due April 5, 2027.",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "The deposit is $150 per camper, per camp week that you sign up for.",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration is online. A $150 deposit per child holds each week, and the balance is due April 5, 2027.",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "The balance must be paid in full on Monday, April 5, 2027.",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Falcon Camp, Kinder Camp and Fun Camp run in the first eight sessions; the last one, August 23 to 27, has academic camps only. The dance and field hockey camps are for the school’s own students. The hours and prices weren’t read, so ask the school. The school’s address line says Rosemont; the camp page says Bryn Mawr.",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "June Camps Session 1 - June 14-18 Session 2 - June 21-25 Session 3 - June 28-July 2 July Camps Session 4 - July 5- July 9 Session 5 - July 12-16 Session 6 - July 19-23 Session 7 - July 26-30 August Camps Session 8 - August 2-6 Session 9 - August 23-27",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Falcon Camp, Kinder Camp and Fun Camp run in the first eight sessions; the last one, August 23 to 27, has academic camps only. The dance and field hockey camps are for the school’s own students. The hours and prices weren’t read, so ask the school. The school’s address line says Rosemont; the camp page says Bryn Mawr.",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "All families welcome! Falcon Hill Camp is open to families around the Main Line; you do not need to be a student at our school to register. *Dance and Field Hockey camps offered to HC students only",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Falcon Camp, Kinder Camp and Fun Camp run in the first eight sessions; the last one, August 23 to 27, has academic camps only. The dance and field hockey camps are for the school’s own students. The hours and prices weren’t read, so ask the school. The school’s address line says Rosemont; the camp page says Bryn Mawr.",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "1344 Montgomery Avenue RosemontPA19010 610-922-1000",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Falcon Camp, Kinder Camp and Fun Camp run in the first eight sessions; the last one, August 23 to 27, has academic camps only. The dance and field hockey camps are for the school’s own students. The hours and prices weren’t read, so ask the school. The school’s address line says Rosemont; the camp page says Bryn Mawr.",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "9 fun-filled weeks of camps from June through August for boys and girls ages 3-13 located in Bryn Mawr, PA",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "All families welcome! Falcon Hill Camp is open to families around the Main Line; you do not need to be a student at our school to register. *Dance and Field Hockey camps offered to HC students only",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231887550",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.holychildrosemont.org/student-experience/summer-camps].label",
+          "old": null,
+          "new": "Holy Child School at Rosemont: summer camps",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "9 fun-filled weeks of camps from June through August for boys and girls ages 3-13 located in Bryn Mawr, PA",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.holychildrosemont.org/student-experience/summer-camps].url",
+          "old": null,
+          "new": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "source": "https://www.holychildrosemont.org/student-experience/summer-camps",
+          "quote": "9 fun-filled weeks of camps from June through August for boys and girls ages 3-13 located in Bryn Mawr, PA",
+          "read": "2026-12-29",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
