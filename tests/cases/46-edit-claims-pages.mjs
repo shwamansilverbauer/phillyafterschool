@@ -93,9 +93,11 @@ test('Premium listings: only the premium ones, 10 to a page, newest first, with 
   try {
     const live = () => site.sql("SELECT listing FROM premium WHERE (ends = 0 OR ends > strftime('%s','now')) AND (unpaid = 0 OR unpaid > strftime('%s','now') - 604800)").map(r => r.listing);
     let c = await page(site, 'claims/');
-    // Enough premium listings for two pages: claimed listings given by hand, then made premium by hand from Claims.
+    // Enough premium listings for two pages: claimed listings given by hand, then made premium by hand from Claims. Each
+    // has a name no other listing has, since the page is read by name and many schools' clubs share one; and none that
+    // charges, which later files are short of.
     const taken = new Set(site.sql('SELECT listing FROM claims').map(r => r.listing));
-    const free = programs().filter(p => !p.scope && !taken.has('p:' + p.id));
+    const all = programs(), free = all.filter(p => !p.scope && p.price !== 'paid' && !taken.has('p:' + p.id) && all.filter(x => x.name.includes(p.name)).length === 1);
     const made = [];
     for (let i = 0; live().length < 12; i++) {
       const email = someone('prem' + i), key = 'p:' + free[i].id; site.seed(email, 'Kai', 'Ortiz');
