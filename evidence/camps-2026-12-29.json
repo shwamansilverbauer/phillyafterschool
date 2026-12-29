@@ -1,0 +1,448 @@
+{
+  "run": "camps-2026-12-29",
+  "items": [
+    {
+      "item": "camp:girl-scouts-shelly-ridge-day-camp",
+      "kind": "new-listing",
+      "listing": "c:girl-scouts-shelly-ridge-day-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Camp Shelly Ridge day camp (Girl Scouts of Eastern Pennsylvania)",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "Camp Shelly Ridge | Day and Overnight Camp",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "name",
+          "old": null,
+          "new": "Camp Shelly Ridge day camp (Girl Scouts of Eastern Pennsylvania)",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "home to Council headquarters for the Girl Scouts of Eastern Pennsylvania",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A Girl Scout day camp in Lafayette Hill with swimming, archery, hiking, a climbing wall and bouldering, arts and crafts, low ropes and outdoor cooking.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "Swimming, Archery, Hiking, Climbing Wall & Bouldering",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A Girl Scout day camp in Lafayette Hill with swimming, archery, hiking, a climbing wall and bouldering, arts and crafts, low ropes and outdoor cooking.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "Arts & Crafts, Gaga, Low Ropes, Outdoor Cooking, and more!",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A Girl Scout day camp in Lafayette Hill with swimming, archery, hiking, a climbing wall and bouldering, arts and crafts, low ropes and outdoor cooking.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "located just outside of Philadelphia in Lafayette Hill",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "nature"
+          ],
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "Swimming, Archery, Hiking, Climbing Wall & Bouldering",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Girls entering 1st through 12th grade",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "experiences for girls entering 1st through 12th grade.",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "2027 Summer Camp Registration Now Open!",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 28 to August 20, 2027, eight weeks",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "Day Camp Info 8 Weeks Offered June 28 to August 20",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 28 to August 20, 2027, eight weeks",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "2027 Summer Camp Registration Now Open!",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 4 pm. Drop-off 8:30 to 9 am; pick-up 4 to 4:40 pm.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "9 AM - 4 PM (Click for more information about pick-up and drop-off times and PM extended care availability)",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 4 pm. Drop-off 8:30 to 9 am; pick-up 4 to 4:40 pm.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "8:30-9AM",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 4 pm. Drop-off 8:30 to 9 am; pick-up 4 to 4:40 pm.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "4-4:40PM",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Extended care 4:30 to 6 pm, $85 a week. An after-camp swim club is $100 a week, or $150 with extended care.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "Extended Care* 4:30-6PM *Additional $85/week",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Extended care 4:30 to 6 pm, $85 a week. An after-camp swim club is $100 a week, or $150 with extended care.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "*Additional $100/week *Swim Club + Extended Care $150/week",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "The cost is $85.00 per week, round trip.",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "Camp financial aid for Girl Scouts of Eastern Pennsylvania members covers 50% of one camp session, first come, first served until funds run out.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/camp-fa-application.html",
+          "quote": "Camp financial aid is awarded on a first-come, first served basis until funds are exhausted, and covers 50% of one camp session per camp season.",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "bus",
+          "old": null,
+          "new": "Seven stops in Philadelphia, $85 a week round trip: 42nd and Spruce, 44th and Larchwood, 46th and Chester, 18th and Fitzwater, 18th and Market, 18th and Fairmount, and 27th and Brown.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "There are 7 stops to select from Philadelphia. The cost is $85.00 per week, round trip. 42nd and Spruce St. pick up 7:00 AM, drop off 6:10 PM 44th and Larchwood St. pick up 7:05 AM, drop off 5:40 PM 46th and Chester Ave.",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "bus",
+          "old": null,
+          "new": "Seven stops in Philadelphia, $85 a week round trip: 42nd and Spruce, 44th and Larchwood, 46th and Chester, 18th and Fitzwater, 18th and Market, 18th and Fairmount, and 27th and Brown.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "18th and Fitzwater St. pick up 7:30 AM, drop off 4:55 PM 18th and Market St. pick up 7:45 AM, drop off at 17th & Market St. 4:40PM 18th and Fairmount Ave. pick up 7:55 AM, drop off 4:30 PM 27th and Brown St.",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Lafayette Hill, PA",
+          "source": "https://www.gsep.org/en/discover/our-council/contact.html",
+          "quote": "Shelly Ridge 330 Manor Road Miquon (Lafayette Hill), PA 19444",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "330 Manor Rd, Lafayette Hill, PA 19444",
+          "source": "https://www.gsep.org/en/discover/our-council/contact.html",
+          "quote": "Shelly Ridge 330 Manor Road Miquon (Lafayette Hill), PA 19444",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-564-2030",
+          "source": "https://www.gsep.org/en/discover/our-council/contact.html",
+          "quote": "Phone: 215-564-2030",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration for 2027 summer camp is open.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "2027 Summer Camp Registration Now Open!",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page prints the weeks without a year; its days of the week and its 2027 registration notice fit 2027. The price of each session is only in the camp guide. Every camper needs a 2027 Girl Scout membership; girls who aren’t members can join when they register.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors.html",
+          "quote": "All campers must purchase, renew, or have an active 2027 membership to attend camp.",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page prints the weeks without a year; its days of the week and its 2027 registration notice fit 2027. The price of each session is only in the camp guide. Every camper needs a 2027 Girl Scout membership; girls who aren’t members can join when they register.",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "2027 Summer Camp Registration Now Open!",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "Camp Shelly Ridge | Day and Overnight Camp",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "231352309",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html].label",
+          "old": null,
+          "new": "Camp Shelly Ridge",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "Camp Shelly Ridge | Day and Overnight Camp",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html].url",
+          "old": null,
+          "new": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+          "quote": "Camp Shelly Ridge | Day and Overnight Camp",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors.html].label",
+          "old": null,
+          "new": "Girl Scouts of Eastern Pennsylvania: camp and outdoors",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors.html",
+          "quote": "All campers must purchase, renew, or have an active 2027 membership to attend camp.",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors.html].url",
+          "old": null,
+          "new": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors.html",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors.html",
+          "quote": "All campers must purchase, renew, or have an active 2027 membership to attend camp.",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/camp-fa-application.html].label",
+          "old": null,
+          "new": "Camp financial aid application",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/camp-fa-application.html",
+          "quote": "Camp Financial Aid Application",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/camp-fa-application.html].url",
+          "old": null,
+          "new": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/camp-fa-application.html",
+          "source": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/camp-fa-application.html",
+          "quote": "Camp Financial Aid Application",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.gsep.org/en/discover/our-council/contact.html].label",
+          "old": null,
+          "new": "Girl Scouts of Eastern Pennsylvania: contact",
+          "source": "https://www.gsep.org/en/discover/our-council/contact.html",
+          "quote": "Shelly Ridge 330 Manor Road Miquon (Lafayette Hill), PA 19444",
+          "read": "2026-12-29",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.gsep.org/en/discover/our-council/contact.html].url",
+          "old": null,
+          "new": "https://www.gsep.org/en/discover/our-council/contact.html",
+          "source": "https://www.gsep.org/en/discover/our-council/contact.html",
+          "quote": "Shelly Ridge 330 Manor Road Miquon (Lafayette Hill), PA 19444",
+          "read": "2026-12-29",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:friends-central-summer-programs",
+      "kind": "update",
+      "listing": "c:friends-central-summer-programs",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "signup",
+          "old": "Enrollment for summer 2027 opens January 4, 2027, through CampMinder.",
+          "new": "Enrollment for summer 2027 opens January 4, 2027 at 10 am, through CampMinder.",
+          "source": "https://www.fcsprograms.org/about-us/programs-overview",
+          "quote": "Registration for our 2027 Summer Programs offerings will open on Monday, January 4, 2027 at 10am.",
+          "read": "2026-12-29",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:flipout-camp",
+      "kind": "update",
+      "listing": "c:flipout-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "signup",
+          "old": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings.",
+          "new": "The page says registration is now open, and also to mark January 1 to get a place. $25 off when you register before March 1; 10% off for siblings.",
+          "source": "https://www.flipoutproductions.com/summer-camp",
+          "quote": "Registration is now OPEN!",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings.",
+          "new": "The page says registration is now open, and also to mark January 1 to get a place. $25 off when you register before March 1; 10% off for siblings.",
+          "source": "https://www.flipoutproductions.com/summer-camp",
+          "quote": "Mark your calendar for January 1 and grab your camper's place early.",
+          "read": "2026-12-29",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings.",
+          "new": "The page says registration is now open, and also to mark January 1 to get a place. $25 off when you register before March 1; 10% off for siblings.",
+          "source": "https://www.flipoutproductions.com/summer-camp",
+          "quote": "Save $25 when you register before March 1st! Registering for siblings? Take advantage of our 10% off sibling discount.",
+          "read": "2026-12-29",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:butchers-sew-shop-camp",
+      "kind": "update",
+      "listing": "c:butchers-sew-shop-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:clay-studio-camp",
+      "kind": "update",
+      "listing": "c:clay-studio-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:drexel-young-dragons",
+      "kind": "update",
+      "listing": "c:drexel-young-dragons",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:legacy-tennis-camp",
+      "kind": "update",
+      "listing": "c:legacy-tennis-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:parks-and-rec-art-camp",
+      "kind": "update",
+      "listing": "c:parks-and-rec-art-camp",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:mpfs-summer-friends",
+      "kind": "update",
+      "listing": "c:mpfs-summer-friends",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:moore-young-artists",
+      "kind": "update",
+      "listing": "c:moore-young-artists",
+      "outcome": "no-change",
+      "fields": []
+    },
+    {
+      "item": "camp:lavner-tech-camp-upenn",
+      "kind": "update",
+      "listing": "c:lavner-tech-camp-upenn",
+      "outcome": "no-change",
+      "fields": []
+    }
+  ]
+}
