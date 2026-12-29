@@ -65,6 +65,8 @@ test('staging: the database starts with four made-up accounts at example.com, ma
   // the owner is this copy's owner, and the team member sees only Marketing's pages
   const own = await page(`${st.base}/edit/home/`, 'pas_s=' + st.session('owner@example.com'));
   eq(own.status, 200); includes(own.html, 'class="adm-top"'); includes(own.html, 'Staging: not the real site.'); includes(own.html, 'People');
+  // two made-up searches that found nothing (step P9e) are leads on the queue's page
+  const leads = (await page(`${st.base}/edit/queue/`, 'pas_s=' + st.session('owner@example.com'))).html; includes(leads, 'A search that found nothing'); includes(leads, 'made-up fencing club'); includes(leads, 'made-up kite camp');
   const team = 'pas_s=' + st.session('team@example.com');
   eq((await page(`${st.base}/edit/home/`, team)).status, 200);
   eq((await page(`${st.base}/edit/needs/`, team)).status, 303, 'Marketing can’t open Needs you');

@@ -6889,7 +6889,29 @@ document.addEventListener('click', function (e) {
       apply();
     });
     if (search) {
-      var searchTimer = null;
+      var searchTimer = null, missTimer = null;
+      // A search that finds nothing on this list, filters or not, may be a program the site is missing (step P9e). Once the
+      // typing has stopped, the words, the kind of list and the school's page go to the site, which counts them: nothing
+      // about who. This device sends the same words once, so a count is about people and not about one person's tries; it
+      // remembers a number made from them, not the words. Only a list marked data-leads does this.
+      var missed = function (settled) {
+        clearTimeout(missTimer);
+        var from = fbar.getAttribute('data-leads'), words = search.value.replace(/\s+/g, ' ').trim().toLowerCase();
+        if (!from || words.length < 3 || !noMatch || noMatch.hidden) return;
+        if (!settled) { missTimer = setTimeout(function () { missed(true); }, 3000); return; }
+        if (!hitApi || !window.fetch || navigator.webdriver || store('pas-edit') === '1') return;   // as hit() leaves out
+        var mark = 5381, sent = [];
+        for (var i = 0; i < words.length; i++) mark = (mark * 33 + words.charCodeAt(i)) >>> 0;
+        try { sent = JSON.parse(store('pas-miss') || '[]'); } catch (e) { sent = []; }
+        if (!Array.isArray(sent)) sent = [];
+        if (sent.indexOf(mark) > -1) return;
+        store('pas-miss', JSON.stringify(sent.concat(mark).slice(-60)));
+        try { window.fetch(hitApi + '?action=search_miss', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-PAS': '1' }, body: JSON.stringify({ q: words, l: from, s: fSchool || '' }) }).catch(function () { /* counting never gets in the way */ }); } catch (e) { /* nor here */ }
+      };
+      if (fbar.hasAttribute('data-leads')) {
+        search.addEventListener('change', function () { missed(true); });   // Enter, or leaving the box
+        window.addEventListener('pagehide', function () { if (document.activeElement === search) missed(true); });
+      }
       search.addEventListener('input', function () {
         terms = search.value.toLowerCase().split(/\s+/).filter(Boolean).map(function (w) {
           return new RegExp('(^|[^a-z0-9-])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));   // match from the start of a word
@@ -6898,6 +6920,7 @@ document.addEventListener('click', function (e) {
         clearTimeout(searchTimer);   // report the search once typing pauses, not on every key
         var term = search.value.trim().toLowerCase();
         if (term.length >= 3) searchTimer = setTimeout(function () { track({ event: 'pas_search', search_term: term, results: found, school: fSchool }); }, 1200);
+        missed(false);
       });
     }
     if (quick) {

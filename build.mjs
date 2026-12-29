@@ -124,6 +124,11 @@ const SWITCHES = [
     on: 'On the first Sunday of the month, a parent who follows a school’s dates or gets its Sunday email is told what’s new there since the first Sunday before: programs new to the site, programs whose own people have claimed their listing, and new reviews from parents. It’s part of that morning’s one email, the same one “This week at your school” comes in, so nobody gets a second email for it, and a parent who takes notifications gets it there instead. A school with nothing new sends nothing. Each one has a link that stops it alone, and the account page has a tick for each school. An account that follows no school hears nothing.',
     off: 'Nothing about what’s new is emailed or sent to a phone, and nothing about it shows on the account page. A parent who stopped it stays stopped if you turn it on again.',
     cost: 'Nothing new at today’s size. It goes through Klaviyo in the date email, so a parent with nothing else that Sunday counts as one more email in Klaviyo’s month.' },
+  // Search on the school pages (step P9e; docs/search-and-analytics.md, "Search on school pages").
+  { id: 'schoolSearch', key: 'schoolSearch', name: 'Search on school pages', part: 'Step P9e',
+    on: 'Every school’s page answers the questions parents type, in plain words from what the page already has: when school lets out, who picks up, what runs at the school and the next day off. Its title in search results says what’s there (“After-school programs at Nebinger, and who picks up”). A school, its neighborhood and the kinds of program there link to each other. A summer camp that has posted its weeks and still has a sign-up day ahead tells search engines its dates, its place and the day sign-ups open. And when the same words have been typed twice into a list’s search box and nothing matched (a phone or computer sends them once), they go to the private queue as a lead for the queue run, with how many times and on which school’s page, never who.',
+    off: 'The school pages, their titles and the links as they were, no such markup, and a search that finds nothing goes to Google Analytics only, as before. Words already kept are not sent to the queue, and are deleted after 90 days.',
+    cost: 'Nothing. The queue run looks up at most five leads each time.' },
   { id: 'datesNeedAccount', key: 'datesNeedAccount', name: 'Sign-up dates need an account', part: 'Dec 2026',
     on: 'When sign-ups open stays open to everyone (it’s what parents search for). When an early price ends, when aid is due and the last day to enroll show only to someone signed in: on /sign-up-dates/, on every program and camp page, on a school’s list and in its “This week”. Signed out, each spot says what is posted (“When the price goes up is posted.”) with “Log in to see it” and “Create a free account”, which bring the person back to the same page. The Sign-up dates box on the home page shows only signed in. The pages stay in Google.',
     off: 'Everyone sees every date, as before, and the home page shows Sign-up dates to everyone. Date emails and update emails need an account (a follow) either way.',
@@ -590,6 +595,10 @@ if (daysOff) {
 const DATE_KINDS = ['open', 'early', 'aid', 'last'];
 // The share kit on every school's page (step P9b): "shareKit" on /edit/switches/. sharePage() and what is beside it have it.
 const SHARE_KIT = !!(cfg.groups && cfg.groups.shareKit === true);
+// Search on the school pages (step P9e): "schoolSearch" on /edit/switches/. schoolQuestions(), schoolTitle(), the links
+// between a school, its neighborhood and its kinds of program, campEventLd() and the lists' data-leads mark go by it.
+const SCHOOL_SEARCH = !!(cfg.groups && cfg.groups.schoolSearch === true);
+const PRIVACY_SEARCH = '2026-12-29';   // the day the privacy page's line about searches that find nothing was written: it, and this date, show only while the switch is on
 const datesPath = 'sign-up-dates/';   // the sign-up calendar: every date ahead on one page (datesPage)
 const kindError = (d, where) => d.kind !== undefined && !DATE_KINDS.includes(d.kind) ? `${where}: "kind" on a date is one of ${DATE_KINDS.map(k => `"${k}"`).join(', ')} (it says "${d.kind}" for ${d.date || '?'})` : '';
 for (const p of programs) for (const d of p.register?.dates || []) {
@@ -1555,7 +1564,9 @@ function focusCard(mode, depth, noun = 'camps') {
   return '';
 }
 // rows: filter rows of a page's own, put after the Kind row (the sign-up calendar's kind of date)
-function filterBar({ list, depth, school = null, show = {}, near = false, focus = '', focusNoun, searchLabel, placeholder = 'Its name, or try drums, art, chess…', rows = '' }) {
+function filterBar({ list, depth, school = null, show = {}, near = false, focus = '', focusNoun, searchLabel, placeholder = 'Its name, or try drums, art, chess…', rows = '', leads = '' }) {
+  // leads: on a list of what the site has, the kind it lists (after, weekend, off, summer or all). While "schoolSearch" is
+  // on, a search that finds nothing there is counted as a possible missing program (site.js; step P9e).
   const on = { q: true, type: true, grade: true, age: false, hood: true, cost: true, ...show };
   const btn = (f, v, label, n, cls = 'tbtn', extra = '') => `<button type="button" class="${cls}" id="${f}-${v}" data-f="${f}" data-v="${v}" data-label="${esc(label)}" aria-pressed="${v === 'ALL'}"${extra}>${esc(label)}${n === null ? '' : ` (${n})`}</button>`;
   const KIND_LABEL = { after: 'After school', weekend: 'Weekends', off: 'Day camps', summer: 'Summer' };
@@ -1584,7 +1595,7 @@ function filterBar({ list, depth, school = null, show = {}, near = false, focus 
     return `<button type="button" class="gbtn" id="age-${a}" data-f="age" data-v="${a}" aria-pressed="${a === 'ALL'}" aria-label="${a === 'ALL' ? 'All ages' : a === String(AGE_TOP) ? `Age ${AGE_TOP} and up` : 'Age ' + a}, ${n} listings"><span class="g">${label}</span><span class="n">${n}</span></button>`;
   }).join('') : '';
   const both = on.grade && on.age;
-  return `<div class="fbar needs-js-block" data-filters${school ? ` data-school="${esc(school.id)}"${SPOTS ? ' data-has-space="1"' : ''}` : ''}>
+  return `<div class="fbar needs-js-block" data-filters${school ? ` data-school="${esc(school.id)}"${SPOTS ? ' data-has-space="1"' : ''}` : ''}${leads && SCHOOL_SEARCH && GROUPS && !PREVIEW ? ` data-leads="${leads}"` : ''}>
     ${focus && !school ? focusCard(focus, depth, focusNoun) : ''}
     <div class="fbar-top">
     ${on.q ? `<div class="finder">
@@ -2257,7 +2268,7 @@ ${schoolRows}
     title: programTitle(p),
     description: camp ? `${fullName(p)}: ${String(p.what || '').replace(/\.$/, '')}. ${(t => t.charAt(0).toUpperCase() + t.slice(1))(kinds.map(k => KIND_WORD[k]).join(', '))}: dates, hours, grades and how to register.` : `${fullName(p)}: ${String(p.what || '').replace(/\.$/, '')}. ${servedSummary(p)}. ${kinds.length > 1 ? 'Also ' + kinds.slice(1).map(k => KIND_WORD[k]).join(', ') + '. ' : ''}Grades, hours, cost, registration and parent reviews.`,
     pathName: programPath(p), depth: D, current: null, hero, body, ...(p.hidden ? { noindex: true } : {}),
-    jsonLd: { '@context': 'https://schema.org', '@graph': [thing, crumbs] },
+    jsonLd: { '@context': 'https://schema.org', '@graph': [thing, crumbs, ...[tied && !p.hidden && campEventLd(tied, url)].filter(Boolean)] },
   });
 }
 
@@ -2268,7 +2279,7 @@ function programsPage() {
   const { sections } = typeSections('after', list, 1, null, p => askRowSlot(p));
   const hero = `    <h1>${T(`After-school programs`)}</h1>
     <p class="lede">${T(`All {n} after-school programs on this site, across every school, sorted by what they are. Narrow them by type, grade or neighborhood, then open one for its hours, cost and how to register.`, { n: list.length })}</p>`;
-  const body = `${filterBar({ list, depth: 1, show: { day: true }, near: true, focus: 'school', searchLabel: `Find a program`, placeholder: 'A name, or try drums, art, chess…' })}
+  const body = `${filterBar({ list, depth: 1, leads: 'after', show: { day: true }, near: true, focus: 'school', searchLabel: `Find a program`, placeholder: 'A name, or try drums, art, chess…' })}
 ${noMatch(1)}${PICKUP_ASKS ? `
 <div hidden data-ask-host ${groupsAttrs(1)} data-accounts="${link('assets/groups.js', 1)}${GROUPS_V}"></div>` : ''}
 ${sections}
@@ -2295,7 +2306,14 @@ const KIND_LIST = () => ({ after: 'programs/', weekend: weekendPath, off: dayCam
 const ofKind = k => k === 'after' ? [...citywide].sort((a, b) => a.name.localeCompare(b.name)) : k === 'weekend' ? weekendPrograms : k === 'off' ? campPrograms : [...summerCamps].sort((a, b) => a.name.localeCompare(b.name));
 const typeCount = t => new Set(KINDS.flatMap(k => ofKind(k).filter(p => p.types.includes(t.id)).map(p => p.id))).size;   // distinct listings, over every kind
 const liveTypes = () => TYPES.filter(t => typeCount(t));
-const typeChips = (depth, skip) => liveTypes().filter(t => t.id !== skip).map(t => `<a class="tchip" style="--tc:${t.color}" href="${link('types/' + t.id + '/', depth)}">${typeIcon(t)}<span>${esc(t.label)}</span></a>`).join('');
+const typeChips = (depth, skip) => typeChipsOf(liveTypes().filter(t => t.id !== skip), depth);
+const typeChipsOf = (types, depth) => types.map(t => `<a class="tchip" style="--tc:${t.color}" href="${link('types/' + t.id + '/', depth)}">${typeIcon(t)}<span>${esc(t.label)}</span></a>`).join('');
+// Links between a neighborhood and the kinds of program there (step P9e): everything based in one, whatever part of the
+// year it fills, the way its page lists it; the kinds among those; and, the other way, the neighborhoods that have a kind,
+// the ones with the most of it first. A plain link each way: no filter in the address, so each page has one address.
+const basedIn = h => [...h.programs, ...weekendPrograms.filter(p => programHoods(p).includes(h.name)), ...campPrograms.filter(p => programHoods(p).includes(h.name)), ...summerCamps.filter(c => (c.neighborhoods || []).includes(h.name))];
+const hoodTypes = h => { const has = new Set(basedIn(h).flatMap(x => x.types)); return liveTypes().filter(t => has.has(t.id)); };
+const typeHoods = t => { if (!SCHOOL_SEARCH) return []; const n = h => new Set(basedIn(h).filter(x => x.types.includes(t.id)).map(x => x.id)).size; return hoods.map(h => [h, n(h)]).filter(x => x[1]).sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).map(x => x[0]); };
 // The sections of a mixed list: one per kind that has anything, each with a heading, a count and its rows. The rows
 // are the same ones the kind's own list uses, so a listing that fills two parts of the year is in two sections.
 const kindSections = (byKind, depth, { h = 'h2', lead = {} } = {}) => KINDS.filter(k => byKind[k]?.length).map(k => `<section class="section kind-list kind-${k}" id="list-${k}" data-group data-jump-to="${KIND_NAME[k]}">
@@ -2344,7 +2362,7 @@ function typePage(t) {
   const hero = `    <p class="where"><a href="${link('types/', D)}">${T(`All types`)}</a></p>
     <h1>${esc(t.label)}</h1>
     <p class="lede">${T(`Everything on this site in this group, whatever part of the year it fills. Pick a kind, a grade or a neighborhood to narrow it down.`)}</p>`;
-  const body = `${filterBar({ list: shapedAll(byKind), depth: D, show: { type: false, age: true } }).replace('data-filters', 'data-filters data-noun="listing" data-nouns="listings"')}
+  const body = `${filterBar({ list: shapedAll(byKind), depth: D, leads: 'all', show: { type: false, age: true } }).replace('data-filters', 'data-filters data-noun="listing" data-nouns="listings"')}
 ${noMatch(D)}
 ${kindSections(byKind, D)}
 ${schoolClubs.length ? `<section class="section school-clubs" data-school-clubs>
@@ -2358,7 +2376,12 @@ ${schoolClubs.map(({ s, p, clubs }) => `    <li data-school="${esc(s.id)}"><b><a
 </section>` : `<section class="section">
   <p>${T(`Clubs a school runs for its own students aren’t in this list. They’re on that school’s page.`)} <a href="${link('schools/', D)}">${T(`Find your school.`)}</a></p>
 </section>`}
-<section class="section">
+${typeHoods(t).length ? `<section class="section" id="type-hoods">
+  <h2>${T(`{type} by neighborhood`, { type: t.label })}</h2>
+  <p>${T(`Each neighborhood’s page has its schools, and everything else based there.`)}</p>
+  <p class="chips-row">${typeHoods(t).map(h => `<a class="btn" href="${link(hoodPath(h), D)}">${esc(h.name)}</a>`).join('')}</p>
+</section>
+` : ''}<section class="section">
   <h2>${T(`Other kinds of program`)}</h2>
   <div class="chips-row">${typeChips(D, t.id)}</div>
 </section>`;
@@ -2387,7 +2410,7 @@ function byDayPage() {
       ${[...WEEK, 'sat', 'sun'].map(d => `<span><a href="?day=${d}">${DAY_NAME[d].slice(0, 3)}</a> <b>${onDay(d)}</b></span>`).join('\n      ')}
     </div>`;
   const body = `${pageNav(jumpNav())}
-${filterBar({ list: shapedAll(byKind), depth: D, show: { day: true, age: true } }).replace('data-filters', 'data-filters data-noun="listing" data-nouns="listings"')}
+${filterBar({ list: shapedAll(byKind), depth: D, leads: 'all', show: { day: true, age: true } }).replace('data-filters', 'data-filters data-noun="listing" data-nouns="listings"')}
 ${noMatch(D)}
 ${kindSections(byKind, D, { lead: { after: T(`A program that doesn’t publish its days shows under every weekday.`), weekend: T(`Weekend classes go by where they are. Any child can sign up, whichever school they go to.`) } })}
 <section class="section">
@@ -2634,8 +2657,86 @@ ${weeks.some(w => w.lines.some(l => l.kind === 'event')) ? `    <p class="wk-eve
   </section>`;
 }
 
+// ----- search on the school pages (step P9e; docs/search-and-analytics.md, "Search on school pages") -----
+// The questions parents type about a school, answered from what its page already holds: when it lets out, who picks up,
+// what runs at the school and the next day off. One template a sentence for every school, edited on /edit/. Each answer
+// is made twice from the same words, as the page shows it and as plain text for the page's structured data (FAQPage), so
+// the two always say the same. A question the data can't answer isn't asked: a school with no dismissal time and nothing
+// about it, or a charter whose own calendar isn't in data/schools.json, since the District's may not be its.
+const fillIn = (text, v) => text.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m));
+const longDayYear = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const upFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
+function schoolQuestions(s) {
+  const D = 1, list = forSchool(s), v = { school: s.shortName }, out = [];
+  const of = k => list.filter(p => p.schools[s.id].relation === k);
+  const say = (text, more = {}) => ({ html: T(text, { ...v, ...more }), text: isRemoved(copyId(text)) ? '' : fillIn(copyNow(text), { ...v, ...more }) });
+  const plain = text => ({ html: esc(text), text });
+  const names = l => ({ list: true, html: `<ul>${l.map(p => `<li><a href="${link(programPath(p), D)}">${esc(p.name)}</a></li>`).join('')}</ul>`, text: l.map(p => p.name).join('; ') + '.' });
+  const add = (id, q, parts) => {
+    const shown = parts.filter(x => x && x.text);
+    if (!q.text || !shown.length) return;   // a question, or all of its answer, taken off on /edit/
+    let html = '', line = [];
+    const flush = () => { if (line.length) html += `<p>${line.join(' ')}</p>`; line = []; };
+    for (const x of shown) { if (x.list) { flush(); html += x.html; } else line.push(x.html); }
+    flush();
+    out.push({ id, q, html, text: shown.map(x => x.text).join(' ') });
+  };
+  // When it lets out. The note beside the time is the page's own ("grades 6–8 at 3:24"), written as a sentence here.
+  const note = s.dismissalNote ? plain(upFirst(s.dismissalNote.trim()).replace(/([^.!?])$/, '$1.')) : null;
+  if (s.dismissal || note) add('dismissal', say(`What time does {school} let out?`), [s.dismissal ? say(`{school} lets out at {time}.`, { time: s.dismissal }) : null, note, s.dismissal ? null : say(`School office: {phone}.`, { phone: s.phone })]);
+  // Who picks up, and what runs in the building.
+  const pick = of('pickup'), here = of('onsite'), near = of('nearby');
+  add('pickup', say(`Who picks up from {school}?`), pick.length
+    ? [pick.length === 1 ? say(`One program we list says it picks children up from {school}:`) : say(`{n} programs we list say they pick children up from {school}:`, { n: pick.length }), names(pick), say(`Pickup lists change every year, so ask about {school} and the days you need.`)]
+    : [say(`No program we’ve found says it picks up from {school}.`), !near.length ? null : near.length === 1 ? say(`One on this page is close by, if you can get your child there.`) : say(`{n} on this page are close by, if you can get your child there.`, { n: near.length })]);
+  add('onsite', say(`Which after-school programs run at {school}?`), here.length
+    ? [here.length === 1 ? say(`One runs in the building or on school grounds, so there’s no travel:`) : say(`{n} run in the building or on school grounds, so there’s no travel:`, { n: here.length }), names(here)]
+    : [say(`We haven’t found one that runs at the school itself.`)]);
+  // The next day off, by the calendar the school keeps. In the middle of a break: the break, then the one after it.
+  const days = s.calendar || clDistrict(s) ? schoolOff(s) : [];
+  if (days.length) {
+    const now = days[0].date <= TODAY ? days[0] : null, next = now ? days[1] : days[0];
+    const name = d => lowerSeason(dayLabel(d)), when = d => d.end && d.end !== d.date ? `${longDayYear(d.date).replace(/, \d{4}$/, '')} to ${longDayYear(d.end)}` : longDayYear(d.date);
+    const src = s.calendar ? s.calendar.source : daysOff.source, dist = next && (s.calendar ? offDays.find(o => o.dates.includes(next.dates[0] || next.date)) : next);
+    add('day-off', say(`When is {school}’s next day off?`), [
+      now ? say(`{school} is off now for {name}, through {day}.`, { name: name(now), day: longDayYear(now.until) }) : null,
+      !next ? null : now ? say(`The next day off after that is {day}, for {name}.`, { name: name(next), day: when(next) }) : say(`{school}’s next day off is {day}, for {name}.`, { name: name(next), day: when(next) }),
+      src ? { html: `<span class="hint">${T(`From the`)} <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.label)}</a>.${dist ? ` <a href="${link(dayPath(dist), D)}">${T(`Who’s open that day`)}</a>` : ''}</span>`, text: `${copyNow(`From the`)} ${src.label}.` } : null]);
+  }
+  return out;
+}
+const questionsHtml = (s, qs) => !qs.length ? '' : `<section class="section qa" id="questions">
+    <h2>${T(`Quick answers about {school}`, { school: s.shortName })}</h2>
+    <div class="qa-list">
+${qs.map(x => `      <div class="qa-item" id="q-${x.id}"><h3>${x.q.html}</h3>${x.html}</div>`).join('\n')}
+    </div>
+  </section>`;
+const questionsLd = (s, qs) => ({ '@type': 'FAQPage', '@id': `${cfg.siteUrl}/${s.id}/#questions`, mainEntity: qs.map(x => ({ '@type': 'Question', name: x.q.text, acceptedAnswer: { '@type': 'Answer', text: x.text } })) });
+// A school page's title, the way parents type it, saying only what the page has: "at" a school where something runs, "who
+// picks up" where someone does, and "near" where neither.
+const schoolTitle = s => {
+  const t = tally(s), n = s.shortName;
+  if (!SCHOOL_SEARCH) return `${n} after-school programs and aftercare`;
+  if (t.onsite && t.pickup) return firstFit(`After-school programs at ${n}, and who picks up`, `After-school programs at ${n}`);
+  if (t.onsite) return firstFit(`After-school programs and aftercare at ${n}`, `After-school programs at ${n}`);
+  if (t.pickup) return firstFit(`Who picks up from ${n}: after-school programs`, `Who picks up from ${n}`);
+  return `After-school programs near ${n}`;
+};
+// From a school to its neighborhood's page and to each kind of program on its own page.
+const keepLooking = s => {
+  const has = new Set(forSchool(s).flatMap(p => p.types)), types = liveTypes().filter(t => has.has(t.id)), at = schoolHoods(s);
+  return !at.length && !types.length ? '' : `<section class="section" id="keep-looking">
+    <h2>${T(`Keep looking near {school}`, { school: s.shortName })}</h2>
+    ${at.length ? `<p>${T(`Weekend classes, day camps and summer camps take children from any school, so they’re listed by neighborhood.`)}</p>
+    <p class="chips-row">${at.map(n => `<a class="btn" href="${link(`neighborhoods/${hoodSlug(n)}/`, 1)}">${T(`Everything in {name}`, { name: n })}</a>`).join('')}</p>` : ''}
+    ${types.length ? `<p>${T(`The kinds of program {school} has, across the whole city:`, { school: s.shortName })}</p>
+    <div class="chips-row">${typeChipsOf(types, 1)}</div>` : ''}
+  </section>`;
+};
+
 function schoolPage(s) {
   const list = forSchool(s);
+  const qs = SCHOOL_SEARCH ? schoolQuestions(s) : [];
   const t = tally(s);
   const groups = Object.entries(REL).filter(([k]) => t[k]).map(([k, v]) => `<section class="group" data-group>
   <h2>${T(v.title, { s: s.shortName })} (<span class="n">${t[k]}</span>)</h2>
@@ -2666,8 +2767,8 @@ ${list.filter(p => p.schools[s.id].relation === k).map(p => card(p, s)).join('\n
   const wk0 = schoolWeek(s, thisMonday());
   const body = `<div data-school-page="${esc(s.id)}" style="display:contents">
   ${nextOff(1, list, schoolOff(s))}
-  <p class="nextoff wk-jump"><a href="#this-week">${T(`This week at {school}`, { school: s.shortName })}</a>${wk0.lines.length ? ` <span class="hint">${esc(wk0.lines.length === 1 ? '1 thing on' : wk0.lines.length + ' things on')}</span>` : ''}</p>
-  ${filterBar({ list, depth: 1, school: s, show: { hood: false }, near: true })}
+  <p class="nextoff wk-jump"><a href="#this-week">${T(`This week at {school}`, { school: s.shortName })}</a>${wk0.lines.length ? ` <span class="hint">${esc(wk0.lines.length === 1 ? '1 thing on' : wk0.lines.length + ' things on')}</span>` : ''}${qs.length ? ` <a href="#questions">${T(`Quick answers about {school}`, { school: s.shortName })}</a>` : ''}</p>
+  ${filterBar({ list, depth: 1, school: s, leads: 'after', show: { hood: false }, near: true })}
   <div class="legend">
     <span><i class="cell on">3</i> grade served</span>
     <span><i class="cell">7</i> not served</span>
@@ -2685,7 +2786,7 @@ ${groups}
     <div class="actions">${kitButton(s, 'school')} <a href="${link(kitPath(s), 1)}">${T(KIT_MORE)}</a></div>
     <p class="hint" data-kit-say aria-live="polite"></p>
   </div>
-  ` : ''}${schoolWeekSection(s)}
+  ` : ''}${qs.length ? questionsHtml(s, qs) + '\n  ' : ''}${schoolWeekSection(s)}
   ${datesBox(1, { key: 's:' + s.id, name: s.shortName, place: 'school', cls: 'wide', title: T(`Get {school} dates by email`, { school: s.shortName }), lede: T(`Sign-up openings and deadlines for these programs, and a heads-up before each day off.`), hint: T(`Sign-up dates reach you the morning after they’re posted here, then again the day before and at about 8 that morning. Days off come in a {day} round-up.`, { day: SEND_DAY_NAME }), old: { school: s, place: 'school', title: T(`Get {school} dates by email`, { school: s.shortName }), lede: T(`Sign-up openings and deadlines for these programs, and a heads-up before each day off.`) } })}
   ${s.checkedNoPickup?.length ? `<section class="notes">
     <h2>${T(`Checked, and not listing {school} pickup`, { school: s.shortName })}</h2>
@@ -2705,15 +2806,16 @@ ${groups}
       <li>${T(`Free, city-funded programs are in the city’s`)} <a href="https://www.phila.gov/ost/program-locator/#/" target="_blank" rel="noopener">${T(`After School and Summer Program Locator`)}</a>.</li>
       ${(s.notes || []).map(x => `<li>${esc(x)}</li>`).join('\n      ')}
     </ul>
-  </section>
+  </section>${SCHOOL_SEARCH ? '\n  ' + keepLooking(s) : ''}
 </div>`;
   return layout({
-    title: `${s.shortName} after-school programs and aftercare`,
+    title: schoolTitle(s),
     shareImage: { page: true, alt: `${cfg.siteName}: after-school programs for ${s.name}` },
     description: `Aftercare and after-school programs for ${s.name}, Philadelphia: ${list.length} options at the school, with pickup, or nearby. Hours, cost and how to register.`,
     jsonLd: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'ItemList', name: `After-school programs for ${s.name}`, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: fullName(p), url: `${cfg.siteUrl}/${programPath(p)}` })) },
       { '@type': 'BreadcrumbList', itemListElement: [[cfg.siteName, cfg.siteUrl + '/'], [s.name, `${cfg.siteUrl}/${s.id}/`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+      ...(qs.length ? [questionsLd(s, qs)] : []),
     ] },
     pathName: s.id + '/', depth: 1, current: null, hero, body, scripts: kitScript(1),
   });
@@ -3013,7 +3115,12 @@ ${wkNear.map(p => listRow('weekend', p, D)).join('\n')}
   </div>
   <p><a class="btn" href="${link(weekendPath, D)}?hood=${hoodSlug(wkArea)}">${T(`All weekend classes in {area}`, { area: wkArea })}</a></p>
 </section>` : ''}
-<section class="section">
+${SCHOOL_SEARCH && hoodTypes(h).length ? `<section class="section" id="kinds-here">
+  <h2>${T(`What runs in {name}, by kind`, { name: h.name })}</h2>
+  <p>${T(`Each one opens that kind of program across the whole city.`)}</p>
+  <div class="chips-row">${typeChipsOf(hoodTypes(h), D)}</div>
+</section>
+` : ''}<section class="section">
   <h2>${T(`Other neighborhoods`)}</h2>
   <p class="chips-row">${others.map(x => `<a class="btn" href="${link(hoodPath(x), D)}">${esc(x.name)}</a>`).join('')}</p>
 </section>`;
@@ -3268,7 +3375,8 @@ ${GROUPS.photos || GROUPS.premium !== 'off' ? `    <li>${T(`A photo you send for
   </ul>
   ` : ''}<h2 id="analytics" data-jump-to="Analytics">${T(`Analytics and recordings`)}</h2>
   <ul>
-    <li>${T(`Google Analytics records which pages are visited and which buttons, filters and searches are used, along with general details such as device type and approximate location. That includes the words typed into the program search box.`)}</li>
+    <li>${T(`Google Analytics records which pages are visited and which buttons, filters and searches are used, along with general details such as device type and approximate location. That includes the words typed into the program search box.`)}</li>${SCHOOL_SEARCH && GROUPS ? `
+    <li>${T(`When you search a list and nothing matches, the words you typed are also sent to us, with which list it was and which school’s page, so we can look for a program we’re missing. We keep the words and how many times they were typed for 90 days, and nothing about who typed them. Once the same words have been typed twice, they go on the private list our research run works from, which keeps them longer. Please leave names out of the search box, a child’s most of all.`)}</li>` : ''}
     <li>${T(`Microsoft Clarity records how pages are used, including heatmaps and replays of scrolling and clicking, to help us improve the site. We have set it to hide form fields and the roster page.`)}</li>
     <li>${T(`Klaviyo, the email service, also has a small script on the public pages. It sets a cookie so that a visit that started from one of its emails can be tied to that address, and it records which pages that visit saw. It is not loaded on the pages listed above either.`)}</li>
     <li>${T(`These services use cookies and similar technologies, and Google, Microsoft and Klaviyo handle that data under their own privacy terms:`)} <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">${T(`how Google uses information from sites that use its services`)}</a>, <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener">${T(`the Microsoft Privacy Statement`)}</a>, <a href="https://www.klaviyo.com/legal/privacy-notice" target="_blank" rel="noopener">${T(`Klaviyo’s privacy notice`)}</a>.</li>
@@ -3294,7 +3402,7 @@ ${GROUPS.photos || GROUPS.premium !== 'off' ? `    <li>${T(`A photo you send for
   <p>${T(`To have a review taken down, your email address removed from the date emails, or a suggestion and your contact details deleted, email`)} ${mail}${T(`. Say what you sent and roughly when, and it will be removed.`)}</p>${GROUPS ? `
   <p>${T(`You can delete your account, and everything kept with it, from your account page. To ask what we hold about you or your child, or for anything else about your information, write to the same address.`)}</p>` : ''}${cfg.termsOperator ? `
   <p>${T(`{site} is run by {who}, a Pennsylvania limited liability company.`, { site: cfg.siteName, who: cfg.termsOperator })}</p>` : ''}
-  <p class="hint">${T(`Last updated {date}. If this page changes in a way that matters, the date changes with it.`, { date: longDate([cfg.privacyUpdated || TODAY, EVENTS_FOLLOW ? PRIVACY_EVENTS : '', GROUP_WHO ? PRIVACY_WHO : '', SPOTS ? PRIVACY_SPOTS : '', NEW_AT_SCHOOL ? PRIVACY_NEW : ''].sort().pop()) })}</p>
+  <p class="hint">${T(`Last updated {date}. If this page changes in a way that matters, the date changes with it.`, { date: longDate([cfg.privacyUpdated || TODAY, EVENTS_FOLLOW ? PRIVACY_EVENTS : '', GROUP_WHO ? PRIVACY_WHO : '', SPOTS ? PRIVACY_SPOTS : '', NEW_AT_SCHOOL ? PRIVACY_NEW : '', SCHOOL_SEARCH && GROUPS ? PRIVACY_SEARCH : ''].sort().pop()) })}</p>
 </div>`;
   return layout({ title: 'Privacy', description: `What ${cfg.siteName} collects, where it goes and how to have it removed, in plain English.`, pathName: 'privacy/', depth: 1, current: null, hero, body, showStreet: 'parked' });
 }
@@ -3906,7 +4014,7 @@ ${pageNav(`<div class="tabs view-switch page-views" id="off-page-views" role="gr
   <h2>${T(`Who runs something when school is closed`)}</h2>
   <p>${T(`{n} listed programs say they run camps or full days on days off. Children from any school can go, so start from where you live. {m} of them had no dates on their site when we checked, so ask which days they cover.`, { n: campPrograms.length, m: noDates.length })}</p>
   ${lowCost().offFree.length && lowCost().count >= 3 ? `<p><a href="${link(freeCampsPath + '#days-off', D)}">${T(`Free day camps on days off`)}</a>: ${T(`the programs whose days-off camps cost nothing, with the free summer camps.`)}</p>` : ''}
-  ${filterBar({ list: campPrograms.map(p => shapeFor('off', p)), depth: D, show: { grade: false, age: true, day: false }, near: true, focus: 'near', focusNoun: 'programs', searchLabel: `Looking for a particular program?`, placeholder: 'A name or a neighborhood, or try art, chess…' }).replace('data-filters', 'data-filters data-noschool')}
+  ${filterBar({ list: campPrograms.map(p => shapeFor('off', p)), depth: D, leads: 'off', show: { grade: false, age: true, day: false }, near: true, focus: 'near', focusNoun: 'programs', searchLabel: `Looking for a particular program?`, placeholder: 'A name or a neighborhood, or try art, chess…' }).replace('data-filters', 'data-filters data-noschool')}
   ${noMatch(D)}
   ${dc.sections}
   ${planLine(T(`Pick a camp, or a day at home, for every day off this year.`), [[link(offPath, D), T(`Plan the days off`)]])}
@@ -6150,7 +6258,7 @@ function groupPage() {
 // The server side: one file, copied from src/server with the few settings it needs.
 function groupsApiPhp() {
   const end = daysOff?.lastDay ? new Date(new Date(daysOff.lastDay + 'T12:00:00Z').getTime() + 14 * 86400000).toISOString().slice(0, 10) : '';
-  const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, listingPage: LISTING_PAGE, groupWho: GROUP_WHO, newAtSchool: NEW_AT_SCHOOL, reviewIds: reviewIds(), ...READ_BACK, districtOff: DISTRICT_OFF, ...EVENTS_CONF() });
+  const conf = JSON.stringify({ closures: closuresConf(), siteName: cfg.siteName, siteUrl: cfg.siteUrl, repo: /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || '') ? cfg.repo : '', backupRepo: /^[\w.-]+\/[\w.-]+$/.test(cfg.backupRepo || '') ? cfg.backupRepo : '', opsRepo: OPS_REPO, ownerNotes: OWNER_NOTES, autopilot: AP_CONF, queueReplies: cfg.queueReplies !== false, from: cfg.contactEmail, admins: GATED ? ADMINS : [], yearEnd: end, googleClientId: GROUPS.google, grades: GRADES, ages: AGES, listings: claimListings(), camps: summerCamps.map(c => c.id), photos: GROUPS.photos, premium: GROUPS.premium, premiumPage: PM_LISTED, premiumAlways: testListings.filter(p => p.premium === true).map(p => 'p:' + p.id), hoods: Object.fromEntries(accountHoods().map(h => [h.id, h.name])), acts: KIDS_ACTS.map(a => a.id), citySchools: Object.fromEntries(finderData.schools.filter(r => !r[5]).map(r => [r[0], `${r[1]} (${r[2]})`])), managerFields: cfg.groups?.managerFields === 'review' ? 'review' : 'publish', moderation: MODERATION, claimByCode: CLAIM_BY_CODE, reviewNewAccount: REVIEW_NEW_ACCOUNT, peopleMail: PEOPLE_MAIL, outreach: OUTREACH, requests: REQUESTS, requestRules: REQUEST_RULES, team: TEAM_CONF, stripe: STRIPE_CONF, listingPage: LISTING_PAGE, groupWho: GROUP_WHO, newAtSchool: NEW_AT_SCHOOL, schoolSearch: SCHOOL_SEARCH, reviewIds: reviewIds(), ...READ_BACK, districtOff: DISTRICT_OFF, ...EVENTS_CONF() });
   let src = phpCopy(fs.readFileSync(path.join(ROOT, 'src/server/groups-api.php'), 'utf8'));
   checkSendIds(src, 'src/server/groups-api.php');   // every email it sends is counted under its own name (step A2)
   // A staging copy (step S1): the database starts with four made-up accounts, and a notification, a commit, Google and a
@@ -7774,6 +7882,8 @@ $PEOPLE_MAIL = ${JSON.stringify(PEOPLE_MAIL)};
 $EVENTS_ON = ${EVENTS ? 'true' : 'false'};
 $EVENTS_IMPORT = ${EVENTS_IMPORT ? 'true' : 'false'};
 $GROUP_WHO = ${GROUP_WHO ? 'true' : 'false'};
+$SCHOOL_SEARCH = ${SCHOOL_SEARCH ? 'true' : 'false'};
+$SCHOOLS = json_decode('${php(Object.fromEntries(schools.map(s => [s.id, s.shortName])))}', true);
 $NAMES = json_decode('${names}', true);
 $CITY = json_decode('${city}', true);`;
   const logic = src.replace('/*MAILER*/', () => mailerPhp()).replace('/*CONFIG*/', () => config).replace('/*AUTH*/', () => editAuthPhp()).replace('/*ACTIONS*/', () => actionsPhp()).replace('/*GH*/', () => ghPhp()).replace('/*QUEUE*/', () => queuePhp()).replace('/*MAIL*/', () => mailPhp()).replace('/*CONTENT*/', () => contentPhp()).replace('/*EVENTS*/', () => eventsPhp());
@@ -7785,11 +7895,12 @@ $CITY = json_decode('${city}', true);`;
     <p class="hint">${e(`ny(${x}["when"])`)}<?php if (${x}["school"] !== '') { ?> · school: ${e(`${x}["school"]`)}<?php } ?><?php if (${x}["pickup"] !== '') { ?> · picks up: ${e(`${x}["pickup"]`)}<?php } ?><?php if (${x}["campType"] !== '') { ?> · ${e(`${x}["campType"]`)}<?php } ?><?php if (${x}["sentBy"] !== '') { ?> · sent by: ${e(`${x}["sentBy"]`)}<?php } ?> · <code>${e(`${x}["id"]`)}</code></p>
     ${where === 'open' ? '' : `<p><b>${e(`state_line(${x})`)}</b><?php if ((int) ${x}["row"]["decided"] > 0) { ?> · ${e(`ny(${x}["row"]["decided"])`)}<?php } ?>${pr(x)}<?php $tl = told_line(${x}["row"]); if ($tl !== '') { ?> · ${e('$tl')}<?php } ?></p>`}
     <?php if (${x}["website"] !== '') { ?><p>Website: <a href="${e(`${x}["website"]`)}" rel="noopener nofollow" target="_blank">${e(`${x}["website"]`)}</a></p><?php } ?>
+    <?php if (isset(${x}["extra"]["search"])) { ?><p>“${e(`${x}["extra"]["search"]`)}”, typed ${`<?php echo (int) ${x}["extra"]["times"]; ?>`} times in the last 90 days, with nothing found${`<?php if (${x}["extra"]["schools"]) { ?>`} on the page for ${e(`search_places(${x}["extra"]["schools"])`)}<?php } ?>.</p><?php } ?>
     <?php if (${x}["details"] !== '') { ?><pre class="edit-ask">${e(`${x}["details"]`)}</pre><?php } ?>
     ${where === 'open' || where === 'held' ? `<form method="post" action="./" class="actions"><input type="hidden" name="csrf" value="${e('$csrf')}"><button class="btn" type="submit" name="do" value="drop:${e(`${x}["id"]`)}">Not for the run</button></form>` : ''}
   </div>`;
   const hero = `    <h1>The research runs’ queue</h1>
-    <p class="lede">What came in through the site and needs a program’s website read: suggestions, updates, changes managers proposed, your own notes. The site writes it to the private ops repository by itself every hour, the runs check each item against the provider’s own site, and each sender is emailed once when their item is settled.</p>`;
+    <p class="lede">What came in through the site and needs a program’s website read: suggestions, updates, changes managers proposed, your own notes${SCHOOL_SEARCH ? ', searches that found nothing' : ''}. The site writes it to the private ops repository by itself every hour, the runs check each item against the provider’s own site, and each sender is emailed once when their item is settled.</p>`;
   const body = `<div class="prose stats" data-queue-page>
 <?php if ($said !== '') { ?><p class="flag">${e('$said')}</p><?php } ?>
   <?php if ($OPS === '') { ?><p class="flag">The private queue is off: <code>opsRepo</code> isn’t set in <code>site.config.json</code>.</p><?php } ?>
@@ -9105,6 +9216,29 @@ function summerBlock(c, D, inProgram = false) {
     </article>
     <p class="hint">${T(`Dates, prices and openings change, and many camps fill early. Confirm with the camp before you plan around a week.`)} <a href="${link(datesPath, D)}">${T(`Every camp’s sign-up dates, in one list.`)}</a></p>`;
 }
+// A summer camp as an event, for search engines (step P9e): once it has posted next summer's first and last day and where
+// it is, and for as long as the day sign-ups open is still ahead. The event is the camp, never the day sign-ups open:
+// Google's rules for events leave out a sale or a deadline, and have a place for the day booking opens (offers.validFrom).
+// A camp often opens to its members first, so that day is the last of its "open" dates, when anyone can book. Only what
+// the page shows everyone goes in: no early price, aid date or last day to enroll, which can need an account.
+const campSpan = c => {
+  if (Array.isArray(c.runs) && c.runs.length) return [c.runs.map(r => r[0]).sort()[0], c.runs.map(r => r[1]).sort().pop()];
+  const M = MONTH_NAMES.join('|'), m = new RegExp(`(${M}) (\\d{1,2}) to (?:(${M}) )?(\\d{1,2}), (\\d{4})`).exec(String(c.weeks || ''));
+  if (!m) return null;
+  const day = (mo, d) => `${m[5]}-${String(MONTH_NAMES.indexOf(mo) + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  return [day(m[1], m[2]), day(m[3] || m[1], m[4])];
+};
+const campEventLd = (c, url) => {
+  const opens = (c.dates || []).filter(d => d.date >= TODAY && dateKind(d) === 'open' && !dateLocked(d)).map(d => d.date).sort().pop();
+  const span = campSpan(c), streets = streetAddresses(c.address || '');
+  if (!SCHOOL_SEARCH || !opens || !span || span[0] > span[1] || !streets.length || c.season !== summerYear || !span.every(d => d.startsWith(summerYear + '-')) || opens > span[1]) return null;
+  const places = streets.map(a => { const town = townOf(a).split(', '); return { '@type': 'Place', name: c.name, address: { '@type': 'PostalAddress', streetAddress: a.split(',')[0], addressLocality: town[0] || 'Philadelphia', addressRegion: town[1] || 'PA', addressCountry: 'US' } }; });
+  const price = campPrice(c) === 'Free' ? 0 : c.weekly > 0 ? c.weekly : null;
+  return { '@type': 'Event', '@id': url + '#summer-' + summerYear, name: /summer/i.test(c.name) ? `${c.name} ${summerYear}` : /camp/i.test(c.name) ? `${c.name}, summer ${summerYear}` : `${c.name} summer camp ${summerYear}`, description: c.what, url, startDate: span[0], endDate: span[1],
+    eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: places.length === 1 ? places[0] : places,
+    organizer: { '@type': 'Organization', name: c.name, url: c.website },
+    offers: { '@type': 'Offer', url: c.registerUrl || c.website, validFrom: opens, ...(price === null ? {} : { price, priceCurrency: 'USD' }) } };
+};
 // A camp with no school-year listing: a page of its own, the same shape as a program's, with just a Summer section.
 function campPage(c) {
   const D = 2, year = summerYear;
@@ -9163,6 +9297,7 @@ ${near.map(([x, m]) => `<a class="prow" href="${campLink(x, D)}"><h3>${esc(x.nam
     jsonLd: { '@context': 'https://schema.org', '@graph': [
       { '@type': c.address && coordsOf(c.address).length ? 'LocalBusiness' : 'Organization', '@id': url + '#camp', name: c.name, description: c.what, url: c.website, ...(coordsOf(c.address).length ? { address: c.town ? `${streetAddresses(c.address)[0]}` : `${streetAddresses(c.address)[0]}, Philadelphia, PA`, geo: { '@type': 'GeoCoordinates', latitude: coordsOf(c.address)[0][0], longitude: coordsOf(c.address)[0][1] } } : {}), ...(c.phone ? { telephone: '+1-' + c.phone } : {}) },
       { '@type': 'BreadcrumbList', itemListElement: [[cfg.siteName, cfg.siteUrl + '/'], ['Summer camps', `${cfg.siteUrl}/${campsPath}`], [c.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+      ...[campEventLd(c, url)].filter(Boolean),
     ] },
   });
 }
@@ -9200,7 +9335,7 @@ function summerCampsPage() {
   ${lowCost().count >= 3 ? `<p><a href="${link(freeCampsPath, D)}">${T(`Free and low-cost camps`)}</a>: ${T(`the free ones, the lowest weekly prices, and the camps that help families with the cost.`)}</p>` : ''}
   <p><a href="${link(datesPath, D)}">${T(`Sign-up dates`)}</a>: ${T(`when each camp opens registration, and when its early-bird price ends, in date order.`)}</p>
 </section>
-${filterBar({ list: shaped, depth: D, show: { grade: false, age: true }, near: true, focus: 'near', focusNoun: 'camps', searchLabel: `Looking for a particular camp?`, placeholder: 'Its name, or try art, tennis, Mount Airy…' }).replace('data-filters', 'data-filters data-noun="camp" data-nouns="camps"')}
+${filterBar({ list: shaped, depth: D, leads: 'summer', show: { grade: false, age: true }, near: true, focus: 'near', focusNoun: 'camps', searchLabel: `Looking for a particular camp?`, placeholder: 'Its name, or try art, tennis, Mount Airy…' }).replace('data-filters', 'data-filters data-noun="camp" data-nouns="camps"')}
 <p class="hint">${T(`Grades here are worked out from each camp’s ages, so check the ages on the camp’s page. Each camp has its own page with everything it posts.`)}</p>
 ${noMatch(D)}
 ${sc.sections}
@@ -9441,7 +9576,7 @@ function weekendPage() {
   const wk = typeSections('weekend', weekendPrograms, D, shape);
   const hero = `    <h1>${T(`Saturday and Sunday classes`)}</h1>
     <p class="lede">${T(`Weekend classes for kids across the city: what runs, on which day, and where. Open one for its term, times and cost.`)}</p>`;
-  const body = `${filterBar({ list: weekendPrograms.map(shape), depth: D, show: { grade: false, age: true, cost: false, day: false }, near: true, focus: 'near', focusNoun: 'classes', searchLabel: `Looking for a particular class?`, placeholder: 'A name or a neighborhood, or try piano, acting…' }).replace('data-filters', 'data-filters data-noschool')}
+  const body = `${filterBar({ list: weekendPrograms.map(shape), depth: D, leads: 'weekend', show: { grade: false, age: true, cost: false, day: false }, near: true, focus: 'near', focusNoun: 'classes', searchLabel: `Looking for a particular class?`, placeholder: 'A name or a neighborhood, or try piano, acting…' }).replace('data-filters', 'data-filters data-noschool')}
 <p class="hint">${T(`A weekend class has no school pickup, so this list goes by where the class is. Any child can sign up, whichever school they go to.`)}</p>
 ${noMatch(D)}
 ${wk.sections}

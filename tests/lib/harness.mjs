@@ -261,8 +261,8 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   // (step M1), sign-up dates needing an account, school closings, the watch and families' side (P8),
   // events from listings (B1), with made-up events in place of the live file's (tests/lib/events.mjs), and the
   // managers page opening on the listing (M3), that page in a frame of its own (M5), bringing events in from a page
-  // or a sheet (B2), "Get premium" in the frame (M6), following events and adding them (B3), who is in a group (C10), the share kit (P9b), and
-  // what's new at a school once a month (P9d).
+  // or a sheet (B2), "Get premium" in the frame (M6), following events and adding them (B3), who is in a group (C10), the share kit (P9b),
+  // what's new at a school once a month (P9d), and search on the school pages (P9e).
   // The builds with them off are tested on their own (34-build-requests.mjs, 101-build-spots.mjs, 43-api-stripe.mjs,
   // 50-build-dates-gate.mjs; read-back off in 48-api-read-back.mjs; closings off and the watch alone in
   // 62-api-closures.mjs and 63-build-closures.mjs; events off in 70-build-events.mjs and 71-api-events.mjs; the listing's page off in
@@ -271,10 +271,11 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
   // bringing events in off in 82-api-events-import.mjs; "Get premium" off in 85-web-managers-frame.mjs,
   // 88-build-get-premium.mjs and 89-web-get-premium.mjs; following events off in 90-build-events-follow.mjs and
   // 91-api-events-follow.mjs; who is in a group off in 95-api-group-who.mjs and 96-build-group-who.mjs; the share kit off in
-  // 98-build-share-kit.mjs; what's new at a school off in 106-build-new-at-school.mjs and 107-api-new-at-school.mjs).
+  // 98-build-share-kit.mjs; what's new at a school off in 106-build-new-at-school.mjs and 107-api-new-at-school.mjs; search
+  // on the school pages off in 109-build-school-search.mjs and 110-api-search-misses.mjs).
   const swFile = path.join(copy, 'data/switches.json');
   const sw = fs.existsSync(swFile) ? JSON.parse(fs.readFileSync(swFile, 'utf8')) : {};
-  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup', 'spot', 'space'], sponsored: true, readBack: true, datesNeedAccount: true, closures: ['watch', 'families'], events: true, listingPage: true, listingFrame: true, eventsImport: true, premiumCta: true, eventsFollow: true, groupWho: true, shareKit: true, newAtSchool: true }, null, 2) + '\n');
+  fs.writeFileSync(swFile, JSON.stringify({ ...sw, requests: ['pickup', 'spot', 'space'], sponsored: true, readBack: true, datesNeedAccount: true, closures: ['watch', 'families'], events: true, listingPage: true, listingFrame: true, eventsImport: true, premiumCta: true, eventsFollow: true, groupWho: true, shareKit: true, newAtSchool: true, schoolSearch: true }, null, 2) + '\n');
   const made = await import('./events.mjs');
   fs.writeFileSync(path.join(copy, 'data/events.json'), made.asFile(made.FIXTURES));
   log(`building for ${TODAY} …`);
@@ -343,6 +344,8 @@ export async function startSite({ scratch, standin, log = () => {} } = {}) {
     // The day a program ("p:<id>"), a school ("s:<id>") or a review ("r:<id>") was first on the site, as the host has it:
     // a day, '' for one that was always there, or null to forget it (step P9d). And a claim, as if it had stood that long.
     seen(k, day) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'seen', k, day === null ? 'forget' : day], { encoding: 'utf8' })); },
+    // Words searched for that found nothing, as if typed that many days ago; n 0 forgets them (step P9e).
+    miss(words, school, list, days, n) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'miss', words, school, list, String(days), String(n)], { encoding: 'utf8' })); },
     claimAge(listing, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'claim-age', listing, String(days)], { encoding: 'utf8' })); },
     askTold(listing, days) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'ask-told', listing, String(days)], { encoding: 'utf8' })); },   // families told about space that many days ago (step C3)
     sql(q) { return JSON.parse(execFileSync('php', [path.join(ROOT, 'tests/lib/db.php'), path.join(dataDir, 'groups.sqlite'), 'select', q], { encoding: 'utf8' })); },

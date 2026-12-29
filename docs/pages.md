@@ -419,6 +419,9 @@ with a site there, and programs from elsewhere that pick up from a school there.
 `neighborhood` text (use " / " between two names for a school on a border) and each program's `neighborhoods`
 list. A new neighborhood name anywhere in the data creates its page; spell names the same way each time.
 
+While `"schoolSearch"` is on, each one also links to the kinds of program based there (`#kinds-here`), and each kind's
+page to its neighborhoods (`#type-hoods`): "Search on school pages" in `docs/search-and-analytics.md`.
+
 ## The menu
 
 The header has two groups that open (Programs, whose first item is `/all-programs/`, the page that sorts every
