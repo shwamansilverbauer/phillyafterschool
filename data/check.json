@@ -7571,7 +7571,7 @@
       "lists": []
     },
     {
-      "url": "https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes",
+      "url": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
       "how": "fetch",
       "programs": [
         "pafa-saturday-art"
@@ -9030,15 +9030,6 @@
       "look": "Each studio’s weekly schedule has a Saturday row listing times and class names."
     },
     {
-      "program": "pafa-saturday-art",
-      "term": "Fall 2026: October 24 to December 12. Spring 2027: January 30 to April 17.",
-      "checked": "2026-12-01",
-      "url": "https://www.pafa.org/education/center-art-education/youth-family/saturday-studio-art-classes",
-      "how": "fetch",
-      "look": "Each term block gives its dates, the 10 am to noon time and the $480 price.",
-      "notes": "An older Young Artist Academy page on the same site still shows a 2025 class; ignore it."
-    },
-    {
       "program": "pennsport-school-of-dance",
       "term": "2026–27 season. The schedule is marked tentative.",
       "checked": "2026-12-01",
@@ -9090,6 +9081,15 @@
       "how": "fetch",
       "look": "The classes page lists the Philadelphia Saturday Studio schedule by age group with each class’s hour.",
       "notes": "Tuition isn’t posted there; the page says to contact the studio."
+    },
+    {
+      "program": "pafa-saturday-art",
+      "term": "Fall 2026: October 24 to December 12. Spring 2027: January 30 to April 17.",
+      "checked": "2026-12-28",
+      "url": "https://www.pafa.org/academy/pre-college/saturday-studio-art-classes",
+      "how": "fetch",
+      "look": "Each term block gives its dates, the 10 am to noon time and the $480 price.",
+      "notes": "An older Young Artist Academy page on the same site still shows a 2025 class; ignore it."
     }
   ],
   "told": [
