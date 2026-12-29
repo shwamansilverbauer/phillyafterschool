@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "site": "https://staging.phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -4474,7 +4474,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at A.S. Jenks",
-      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
       "lines": [
         {
           "when": "Monday",
@@ -4495,17 +4495,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter recess"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
@@ -5125,7 +5114,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at Childs",
-      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
       "lines": [
         {
           "when": "Monday",
@@ -5146,17 +5135,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter recess"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
@@ -5176,7 +5154,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at Columbus Charter",
-      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
       "lines": [
         {
           "when": "Monday",
@@ -5197,17 +5175,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter recess"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
@@ -5427,7 +5394,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at Coppin",
-      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
       "lines": [
         {
           "when": "Monday",
@@ -5448,17 +5415,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter recess"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
@@ -5878,7 +5834,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at Fell",
-      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
       "lines": [
         {
           "when": "Monday",
@@ -5899,17 +5855,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter recess"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
@@ -6849,7 +6794,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at Key",
-      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
       "lines": [
         {
           "when": "Monday",
@@ -6870,17 +6815,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter recess"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
@@ -6900,7 +6834,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at Kirkbride",
-      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
       "lines": [
         {
           "when": "Monday",
@@ -6921,17 +6855,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter recess"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
@@ -7471,7 +7394,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at Mastery Thomas",
-      "text": "Monday: No school: Winter break. Tuesday: No school: Winter break. Wednesday: No school: Winter break. Thursday: No school: Winter break. Friday: No school: Winter break. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter break. Tuesday: No school: Winter break. Wednesday: No school: Winter break. Thursday: No school: Winter break. Friday: No school: Winter break.",
       "lines": [
         {
           "when": "Monday",
@@ -7492,17 +7415,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter break"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter break; Tuesday: no school, Winter break",
@@ -8002,7 +7914,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at Nebinger",
-      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
       "lines": [
         {
           "when": "Monday",
@@ -8023,17 +7935,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter recess"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
@@ -8773,7 +8674,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at Southwark",
-      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
       "lines": [
         {
           "when": "Monday",
@@ -8794,17 +8695,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter recess"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
@@ -8904,7 +8794,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at Stephen Girard",
-      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
       "lines": [
         {
           "when": "Monday",
@@ -8925,17 +8815,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter recess"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
@@ -9075,7 +8954,7 @@
       ],
       "when": "Week of December 28",
       "title": "This week at Vare-Washington",
-      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "text": "Monday: No school: Winter recess. Tuesday: No school: Winter recess. Wednesday: No school: Winter recess. Thursday: No school: Winter recess. Friday: No school: Winter recess.",
       "lines": [
         {
           "when": "Monday",
@@ -9096,17 +8975,6 @@
         {
           "when": "Friday",
           "what": "No school: Winter recess"
-        },
-        {
-          "when": "Saturday",
-          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
-          "ev": "b0000000001",
-          "at": "Saturday, January 2, 2027, 10 am to noon"
-        },
-        {
-          "when": "More events",
-          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
-          "ev": "*"
         }
       ],
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
@@ -9352,82 +9220,6 @@
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
       "url": "https://staging.phillyafterschool.org/wright/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Wright’s week"
-    },
-    {
-      "id": "ev-b0000000001",
-      "kind": "event",
-      "date": "2027-01-02",
-      "sendOn": "2026-12-29",
-      "schools": [],
-      "programs": [],
-      "events": {
-        "id": "b0000000001",
-        "host": "p:test-listing-premium",
-        "by": "Test Listing (Premium)",
-        "topics": [
-          "art"
-        ],
-        "hoods": [
-          "bella-vista",
-          "dickinson-narrows",
-          "east-passyunk",
-          "greenwich",
-          "lower-moyamensing",
-          "newbold",
-          "passyunk-square",
-          "pennsport",
-          "pennsport-dickinson-narrows",
-          "south-philadelphia",
-          "whitman"
-        ],
-        "told": "2026-12-29",
-        "say": "New: Example: an open house, {day}",
-        "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
-      },
-      "when": "Saturday, January 2, 2027, 10 am to noon",
-      "title": "Example: an open house",
-      "say": "New: Example: an open house, Sat Jan 2",
-      "text": "Open house from Test Listing (Premium). 1901 S 9th St. All ages. Free.",
-      "url": "https://staging.phillyafterschool.org/bulletin/staging-example-open-house-0001/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the event"
-    },
-    {
-      "id": "ev-b0000000001-soon-2027-01-02",
-      "kind": "event-soon",
-      "date": "2027-01-02",
-      "sendOn": "2026-12-30",
-      "schools": [],
-      "programs": [],
-      "events": {
-        "id": "b0000000001",
-        "host": "p:test-listing-premium",
-        "by": "Test Listing (Premium)",
-        "topics": [
-          "art"
-        ],
-        "hoods": [
-          "bella-vista",
-          "dickinson-narrows",
-          "east-passyunk",
-          "greenwich",
-          "lower-moyamensing",
-          "newbold",
-          "passyunk-square",
-          "pennsport",
-          "pennsport-dickinson-narrows",
-          "south-philadelphia",
-          "whitman"
-        ],
-        "told": "2026-12-29",
-        "say": "Coming up: Example: an open house, {day}",
-        "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
-      },
-      "when": "Saturday, January 2, 2027, 10 am to noon",
-      "title": "Example: an open house",
-      "say": "Coming up: Example: an open house, Sat Jan 2",
-      "text": "Open house from Test Listing (Premium). 1901 S 9th St. All ages. Free.",
-      "url": "https://staging.phillyafterschool.org/bulletin/staging-example-open-house-0001/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the event"
     },
     {
       "id": "campreg-camp-schuylkill-2027-01-04",
@@ -10555,7 +10347,7 @@
       "id": "ev-b0000000002",
       "kind": "event",
       "date": "2027-01-08",
-      "sendOn": "2026-12-29",
+      "sendOn": "2026-12-30",
       "schools": [],
       "programs": [],
       "events": {
@@ -10566,7 +10358,7 @@
           "games"
         ],
         "hoods": [],
-        "told": "2026-12-29",
+        "told": "2026-12-30",
         "say": "New: Example: a parents’ night out, {day}",
         "text": "Parents’ night out from Test Listing (Premium). {where}. Ages 4 and up. {price}."
       },
@@ -10592,7 +10384,7 @@
           "games"
         ],
         "hoods": [],
-        "told": "2026-12-29",
+        "told": "2026-12-30",
         "say": "Coming up: Example: a parents’ night out, {day}",
         "text": "Parents’ night out from Test Listing (Premium). {where}. Ages 4 and up. {price}."
       },
@@ -10602,6 +10394,38 @@
       "text": "Parents’ night out from Test Listing (Premium). The gym at the test listing. Ages 4 and up. $50 a child.",
       "url": "https://staging.phillyafterschool.org/bulletin/staging-example-parents-night-out-0002/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
       "button": "See the event"
+    },
+    {
+      "id": "week-as-jenks-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "as-jenks"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at A.S. Jenks",
+      "text": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/as-jenks/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See A.S. Jenks’s week"
     },
     {
       "id": "week-byers-2027-01-04",
@@ -10626,6 +10450,102 @@
       "first": "Monday: no school, Staff professional development",
       "url": "https://staging.phillyafterschool.org/byers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Russell Byers’s week"
+    },
+    {
+      "id": "week-childs-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "childs"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Childs",
+      "text": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/childs/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Childs’s week"
+    },
+    {
+      "id": "week-columbus-charter-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "columbus-charter"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Columbus Charter",
+      "text": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/columbus-charter/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Columbus Charter’s week"
+    },
+    {
+      "id": "week-coppin-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "coppin"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Coppin",
+      "text": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/coppin/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Coppin’s week"
     },
     {
       "id": "week-esperanza-elementary-2027-01-04",
@@ -10658,6 +10578,38 @@
       "first": "Monday: no school, Winter recess; Tuesday: no school, Winter recess",
       "url": "https://staging.phillyafterschool.org/esperanza-elementary/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Esperanza Elementary’s week"
+    },
+    {
+      "id": "week-fell-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "fell"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Fell",
+      "text": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/fell/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Fell’s week"
     },
     {
       "id": "week-gla-southwest-2027-01-04",
@@ -10772,6 +10724,70 @@
       "button": "See Independence Charter’s week"
     },
     {
+      "id": "week-key-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "key"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Key",
+      "text": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/key/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Key’s week"
+    },
+    {
+      "id": "week-kirkbride-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "kirkbride"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Kirkbride",
+      "text": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/kirkbride/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Kirkbride’s week"
+    },
+    {
       "id": "week-lea-2027-01-04",
       "kind": "week",
       "date": "2027-01-08",
@@ -10810,6 +10826,74 @@
       "first": "Monday: Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 6–10, January to March; Tuesday: Last day, MADE Institute: After School Fashion Club: Registration deadline, ages 11 and up, January to March",
       "url": "https://staging.phillyafterschool.org/lea/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Lea’s week"
+    },
+    {
+      "id": "week-mastery-thomas-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "mastery-thomas"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Mastery Thomas",
+      "text": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/mastery-thomas/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Mastery Thomas’s week"
+    },
+    {
+      "id": "week-nebinger-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "nebinger"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Nebinger",
+      "text": "Wednesday: Pretzel day. Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Wednesday",
+          "what": "Pretzel day"
+        },
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/nebinger/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Nebinger’s week"
     },
     {
       "id": "week-penn-alexander-2027-01-04",
@@ -10852,6 +10936,70 @@
       "button": "See Penn Alexander’s week"
     },
     {
+      "id": "week-southwark-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "southwark"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Southwark",
+      "text": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/southwark/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Southwark’s week"
+    },
+    {
+      "id": "week-stephen-girard-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "stephen-girard"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Stephen Girard",
+      "text": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/stephen-girard/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Stephen Girard’s week"
+    },
+    {
       "id": "week-tacony-2027-01-04",
       "kind": "week",
       "date": "2027-01-08",
@@ -10874,6 +11022,38 @@
       "first": "Monday: no school, Staff professional development",
       "url": "https://staging.phillyafterschool.org/tacony/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Tacony Academy’s week"
+    },
+    {
+      "id": "week-vare-washington-2027-01-04",
+      "kind": "week",
+      "date": "2027-01-08",
+      "sendOn": "2027-01-03",
+      "expires": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "weeks": [
+        "vare-washington"
+      ],
+      "when": "Week of January 4",
+      "title": "This week at Vare-Washington",
+      "text": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon. More events: Every event coming up is at staging.phillyafterschool.org/bulletin/.",
+      "lines": [
+        {
+          "when": "Saturday",
+          "what": "Example: an open house, Test Listing (Premium), 10 am to noon",
+          "ev": "b0000000001",
+          "at": "Saturday, January 9, 2027, 10 am to noon"
+        },
+        {
+          "when": "More events",
+          "what": "Every event coming up is at staging.phillyafterschool.org/bulletin/",
+          "ev": "*"
+        }
+      ],
+      "only": true,
+      "first": "Saturday: Example: an open house, Test Listing (Premium), 10 am to noon",
+      "url": "https://staging.phillyafterschool.org/vare-washington/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
+      "button": "See Vare-Washington’s week"
     },
     {
       "id": "week-wissahickon-charter-awbury-2027-01-04",
@@ -10922,6 +11102,82 @@
       "first": "Monday: no school, Professional development, school closed",
       "url": "https://staging.phillyafterschool.org/wissahickon-charter-fernhill/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#this-week",
       "button": "See Wissahickon Charter (Fernhill)’s week"
+    },
+    {
+      "id": "ev-b0000000001",
+      "kind": "event",
+      "date": "2027-01-09",
+      "sendOn": "2026-12-30",
+      "schools": [],
+      "programs": [],
+      "events": {
+        "id": "b0000000001",
+        "host": "p:test-listing-premium",
+        "by": "Test Listing (Premium)",
+        "topics": [
+          "art"
+        ],
+        "hoods": [
+          "bella-vista",
+          "dickinson-narrows",
+          "east-passyunk",
+          "greenwich",
+          "lower-moyamensing",
+          "newbold",
+          "passyunk-square",
+          "pennsport",
+          "pennsport-dickinson-narrows",
+          "south-philadelphia",
+          "whitman"
+        ],
+        "told": "2026-12-30",
+        "say": "New: Example: an open house, {day}",
+        "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
+      },
+      "when": "Saturday, January 9, 2027, 10 am to noon",
+      "title": "Example: an open house",
+      "say": "New: Example: an open house, Sat Jan 9",
+      "text": "Open house from Test Listing (Premium). 1901 S 9th St. All ages. Free.",
+      "url": "https://staging.phillyafterschool.org/bulletin/staging-example-open-house-0001/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the event"
+    },
+    {
+      "id": "ev-b0000000001-soon-2027-01-09",
+      "kind": "event-soon",
+      "date": "2027-01-09",
+      "sendOn": "2027-01-06",
+      "schools": [],
+      "programs": [],
+      "events": {
+        "id": "b0000000001",
+        "host": "p:test-listing-premium",
+        "by": "Test Listing (Premium)",
+        "topics": [
+          "art"
+        ],
+        "hoods": [
+          "bella-vista",
+          "dickinson-narrows",
+          "east-passyunk",
+          "greenwich",
+          "lower-moyamensing",
+          "newbold",
+          "passyunk-square",
+          "pennsport",
+          "pennsport-dickinson-narrows",
+          "south-philadelphia",
+          "whitman"
+        ],
+        "told": "2026-12-30",
+        "say": "Coming up: Example: an open house, {day}",
+        "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
+      },
+      "when": "Saturday, January 9, 2027, 10 am to noon",
+      "title": "Example: an open house",
+      "say": "Coming up: Example: an open house, Sat Jan 9",
+      "text": "Open house from Test Listing (Premium). 1901 S 9th St. All ages. Free.",
+      "url": "https://staging.phillyafterschool.org/bulletin/staging-example-open-house-0001/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the event"
     },
     {
       "id": "campreg-mister-johns-music-camp-2027-01-11",
