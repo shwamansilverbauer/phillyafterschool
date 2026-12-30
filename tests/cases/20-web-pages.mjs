@@ -1,6 +1,6 @@
 // The pages in a browser: they load clean, the sign-up notice sits where it should, quiet pages call nobody,
 // and signing in through the page works end to end.
-import { test, ok, eq, includes, excludes, matches, someone, codeIn, TODAY } from '../lib/harness.mjs';
+import { test, ok, eq, deepEq, includes, excludes, matches, someone, codeIn, TODAY } from '../lib/harness.mjs';
 import { schools, programs, daysOff, camps, weekendProgram, dayOffProgram } from '../lib/data.mjs';
 const flat = s => s.replace(/\s+/g, ' ').trim();
 
@@ -371,14 +371,55 @@ test('“Get the app”: on a phone the steps (or the browser’s own prompt), o
   ok(!(await page.locator('#getapp').evaluate(d => d.open)), 'Got it closes it');
   eq(t.errors.length, 0, t.errors.join(' | '));
   await t.close();
-  // A computer whose browser can install a site: the footer, not the menu; with no prompt offered, the steps for it.
-  const t2 = await b.context(ctx.site, { width: 1280, height: 900 });
-  page = await t2.open('/');
-  ok(await page.locator('.foot-app-btn').isVisible(), 'in the footer on a computer');
-  ok(!(await page.locator('.nav .nav-app').isVisible()), 'not in the menu bar');
+  // A computer whose browser can install a site: the footer, not the menu. What such a browser offers differs from one
+  // machine to the next (one has navigator.install(), another doesn't), so each case settles it before the page loads:
+  // no install call, or one that works, or one that fails with the error named; and no prompt but one made up here.
+  const computer = async (install = '') => {
+    const t = await b.context(ctx.site, { width: 1280, height: 900 });
+    await t.ctx.addInitScript(how => {
+      window.asked = { install: 0, prompt: 0 };
+      delete Navigator.prototype.install;
+      if (how) Navigator.prototype.install = () => { window.asked.install++; return how === 'works' ? Promise.resolve({}) : Promise.reject(new DOMException('made up', how)); };
+      if (!('onbeforeinstallprompt' in window)) window.onbeforeinstallprompt = null;
+      window.addEventListener('beforeinstallprompt', e => { if (e.isTrusted) e.stopImmediatePropagation(); });   // the browser's own
+    }, install);
+    page = await t.open('/');
+    eq(await page.evaluate(() => typeof navigator.install), install ? 'function' : 'undefined', 'the browser offers what the case says');
+    ok(await page.locator('.foot-app-btn').isVisible(), 'in the footer on a computer');
+    ok(!(await page.locator('.nav .nav-app').isVisible()), 'not in the menu bar');
+    return t;
+  };
+  const steps = async () => { await page.waitForSelector('#getapp[open]', { timeout: 5000 }); ok(await page.locator('#getapp [data-plat="desktop"]').isVisible(), 'the computer’s steps'); };
+  const added = async () => { await page.waitForFunction(() => (localStorage.getItem('pas-home') || '').includes('"off":1'), null, { timeout: 5000 }); ok(!(await page.locator('#getapp').evaluate(d => d.open)), 'and no steps'); };
+  const asked = () => page.evaluate(() => window.asked);
+  // No install call and no prompt: the steps for it.
+  let t2 = await computer();
   await page.locator('.foot-app-btn').click();
-  await page.waitForSelector('#getapp[open]', { timeout: 5000 });
-  ok(await page.locator('#getapp [data-plat="desktop"]').isVisible(), 'the computer’s steps');
+  await steps();
+  eq(t2.errors.length, 0, t2.errors.join(' | '));
+  await t2.close();
+  // An install call that works: the browser does the rest, and the device remembers it's added.
+  t2 = await computer('works');
+  await page.locator('.foot-app-btn').click();
+  await added();
+  deepEq(await asked(), { install: 1, prompt: 0 }, 'the install call, once');
+  eq(t2.errors.length, 0, t2.errors.join(' | '));
+  await t2.close();
+  // One that fails for a reason of its own, not because the person said no (AbortError): the steps after all.
+  t2 = await computer('DataError');
+  await page.locator('.foot-app-btn').click();
+  await steps();
+  deepEq(await asked(), { install: 1, prompt: 0 }, 'after the install call');
+  excludes(await page.evaluate(() => localStorage.getItem('pas-home') || ''), '"off":1', 'and not remembered as added');
+  eq(t2.errors.length, 0, t2.errors.join(' | '));
+  await t2.close();
+  // The browser has offered its own prompt: the button opens that.
+  t2 = await computer();
+  await page.evaluate(() => window.dispatchEvent(Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: () => { window.asked.prompt++; return Promise.resolve(); }, userChoice: Promise.resolve({ outcome: 'accepted' }) })));
+  await page.locator('.foot-app-btn').click();
+  await added();
+  deepEq(await asked(), { install: 0, prompt: 1 }, 'the prompt, once');
+  eq(t2.errors.length, 0, t2.errors.join(' | '));
   await t2.close();
   // Firefox on a computer can't install a site: no button anywhere.
   const t3 = await b.context(ctx.site, { width: 1280, height: 900, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0' });
