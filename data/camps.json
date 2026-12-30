@@ -463,7 +463,7 @@
      "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP"
     }
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "check": {
     "url": "https://www.queenrookkeep.com/product/Summercamp/GUYDZS52EHKPGJPXAUNJ7HMP",
     "how": "browser",
@@ -641,7 +641,7 @@
      "url": "https://parentinfantcenter.org/programs/summer-camp"
     }
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "check": {
     "url": "https://parentinfantcenter.org/programs/summer-camp",
     "how": "fetch",
@@ -682,7 +682,7 @@
      "url": "https://philadelphiacityrowing.org/summer-camp/"
     }
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "check": {
     "url": "https://philadelphiacityrowing.org/summer-camp/",
     "how": "fetch",
@@ -714,7 +714,7 @@
      "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/"
     }
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "check": {
     "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/",
     "how": "fetch",
@@ -1080,7 +1080,7 @@
      "url": "https://ardentheatre.org/wp-content/uploads/2026/02/FY27_Summer-Camp-Kids-Digital-Brochure-compressed.pdf"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-30",
    "check": {
     "url": "https://ardentheatre.org/arden-drama-school",
     "how": "browser",
@@ -2102,7 +2102,7 @@
      "url": "https://www.phila.gov/2026-05-08-register-now-make-this-summer-unforgettable-with-summer-achievers-summer-camp-at-edey-schools-2/"
     }
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "check": {
     "url": "https://www.phila.gov/programs/extended-day-extended-year/",
     "how": "fetch",
@@ -3422,7 +3422,7 @@
      "url": "https://playonphilly.org/programs/summer-program/"
     }
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-30",
    "check": {
     "url": "https://playonphilly.org/programs/summer-program/",
     "how": "browser",
@@ -3645,7 +3645,7 @@
      "url": "https://www.gacamp.org/day-camp"
     }
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "check": {
     "url": "https://www.gacamp.org/dates-rates",
     "how": "fetch",
@@ -4143,7 +4143,7 @@
      "url": "https://www.philaymca.org/app/uploads/2026/12/Haverford-YMCA-Day-Camp-2027-Summer-Planner.pdf"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-30",
    "check": {
     "url": "https://www.philaymca.org/camps/summer-day-camp/haverford-ymca-summer-camp/",
     "how": "browser",
@@ -4309,7 +4309,7 @@
      "url": "https://www.philaymca.org/app/uploads/2026/12/Northeast-Family-YMCA-Day-Camp-2027-Summer-Planner.pdf"
     }
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-30",
    "check": {
     "url": "https://www.philaymca.org/camps/summer-day-camp/northeast-family-ymca-summer-camp/",
     "how": "browser",
@@ -4376,7 +4376,7 @@
      "url": "https://www.philaymca.org/app/uploads/2026/12/Willow-Grove-YMCA-Day-Camp-2027-Summer-Planner.pdf"
     }
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-30",
    "check": {
     "url": "https://www.philaymca.org/camps/summer-day-camp/willow-grove-ymca-summer-camp/",
     "how": "browser",
@@ -4816,6 +4816,125 @@
     "look": "“Day Camp Info” has the weeks and hours; “Camp Hours” and “Bussing Information” lower down have extended care and the bus stops. The end of the page says which summer’s registration is open.",
     "notes": "Read with a plain fetch on 2026-12-29. Session prices are only in the camp guide, a flipbook with no readable text. The dates carry no year, so check the weekdays."
    }
+  },
+  {
+   "id": "wolf-pac-summer-theatre-camp",
+   "name": "Wolf Performing Arts Center Summer Theatre Camp",
+   "what": "A theater camp where each session ends in a performance: one-week sessions built on fairy tales for younger children, and two-week sessions putting on an abridged Broadway musical for rising 4th to 8th graders.",
+   "types": [
+    "theater"
+   ],
+   "ages": "Rising kindergarten to 8th grade, in three groups: kindergarten, grades 1–3 and grades 4–8",
+   "season": 2027,
+   "weeks": "June 14 to August 27, 2027, no camp June 28 to July 5",
+   "hours": "9 am to 4 pm, Monday to Friday",
+   "extended": "Before care from 8 am, $65 a week. After care to 5:30 pm, $97.50 a week.",
+   "cost": "$495 a week for rising kindergarten to 3rd grade, or $415 for the four-day week of July 6. Two-week sessions for grades 4–8 are $945, or $870 for Session 2.",
+   "weekly": 495,
+   "price": "paid",
+   "aid": "A limited number of need-based scholarships, by application at any time.",
+   "town": "Bryn Mawr, PA",
+   "address": "1240 Montrose Ave, Bryn Mawr, PA 19010",
+   "phone": "610-642-0233",
+   "website": "https://www.wolfperformingartscenter.org/camp-faqs",
+   "signup": "Registration for summer 2027 is open.",
+   "note": "Rising 9th to 12th graders can join as counselors in training.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "203193765"
+   },
+   "sources": [
+    {
+     "label": "Wolf Performing Arts Center: summer camp",
+     "url": "https://www.wolfperformingartscenter.org/camp-faqs"
+    },
+    {
+     "label": "Minis camp (rising kindergarten)",
+     "url": "https://www.wolfperformingartscenter.org/minis-camp"
+    },
+    {
+     "label": "Players camp (rising grades 1–3)",
+     "url": "https://www.wolfperformingartscenter.org/players-camp"
+    },
+    {
+     "label": "Company camp (rising grades 4–8)",
+     "url": "https://www.wolfperformingartscenter.org/company-camp"
+    },
+    {
+     "label": "Financial scholarships",
+     "url": "https://www.wolfperformingartscenter.org/financial-scholarships"
+    }
+   ],
+   "checked": "2026-12-30",
+   "check": {
+    "url": "https://www.wolfperformingartscenter.org/camp-faqs",
+    "how": "fetch",
+    "look": "The dates and the week off are at the top; before and after care prices are in the questions lower down. Each group’s page (Minis, Players, Company) has its weeks, hours and tuition.",
+    "notes": "The Summer Camp link leads to the Camp FAQs page. Hours and tuition sit in collapsed sections that a plain fetch returns. The site answers “too many requests” when several pages are opened at once."
+   }
+  },
+  {
+   "id": "penn-charter-summer-camps",
+   "name": "Penn Charter Summer Camps",
+   "what": "A day camp on the school’s 47-acre East Falls campus with instructional and free swimming, tennis, art, archery, music, dance, drama and sports, plus a sports camp and one-week specialty camps in performing arts, Minecraft, Legos, debate, skateboarding and more.",
+   "types": [
+    "daycamp",
+    "movement",
+    "theater",
+    "art",
+    "stem"
+   ],
+   "ages": "Day Camp ages 3–13, toilet-trained; across all the camps, ages 3–17",
+   "ageMin": 3,
+   "ageMax": 17,
+   "season": 2027,
+   "weeks": "June 21 to July 23, 2027 for Day Camp, closed July 5",
+   "hours": "9 am to 3 pm",
+   "extended": "8 to 9 am, $50; 3 to 5 pm, $125; both, $150.",
+   "cost": "Day Camp is $555 a week, or $505 for a four-day week. Specialty camps are priced on their own pages.",
+   "weekly": 555,
+   "price": "paid",
+   "address": "3000 W School House Ln",
+   "neighborhoods": [
+    "East Falls"
+   ],
+   "phone": "215.844.3460",
+   "website": "https://www.penncharter.com/summercamp",
+   "registerUrl": "https://penncharter.bravoenrollment.com/auth/login",
+   "signup": "Early-bird registration for summer 2027 is open, with 5% off for registering by January 31, 2027.",
+   "dates": [
+    {
+     "date": "2027-01-31",
+     "label": "Last day for 5% off with early-bird registration",
+     "kind": "early"
+    }
+   ],
+   "note": "The school’s early-bird announcement speaks to current Penn Charter families and returning camp families, so ask the camp if you are new to it. The camp page also lists weeks before and after Day Camp’s; each specialty camp’s own page has its dates. A 25% deposit is due for Day Camp.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "230953760"
+   },
+   "sources": [
+    {
+     "label": "Penn Charter: Summer Camp",
+     "url": "https://www.penncharter.com/summercamp"
+    },
+    {
+     "label": "Penn Charter Day Camp",
+     "url": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp"
+    },
+    {
+     "label": "Penn Charter home page (early-bird announcement)",
+     "url": "https://www.penncharter.com/"
+    }
+   ],
+   "checked": "2026-12-30",
+   "check": {
+    "url": "https://www.penncharter.com/summercamp",
+    "how": "browser",
+    "look": "The summer camp page lists the weeks and every camp; each camp’s own page has its ages, dates, hours and price. The early-bird day is in a school post in the feed on the home page.",
+    "notes": "Camp pages carry no year beside their dates; the summer camp page says 2027. Some camps’ links lead to pages whose addresses name another camp, so go by the heading. The specialty camps differ in ages, weeks and price."
+   }
   }
  ],
  "todo": [
@@ -4857,7 +4976,7 @@
   {
    "name": "Code Ninjas South Philadelphia camps",
    "url": "https://www.codeninjas.com/pa-south-philadelphia",
-   "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading. On 2026-12-08 its camps page listed only winter break camps. On 2026-12-16 its camps page still listed only winter break camps. On 2026-12-23 it still listed only winter break camps."
+   "why": "Dropped on 2026-10-07 as “location coming soon”, but the center is open at 777 S Broad St (2026-11-22) and its page offers camps. The summer 2027 weeks and price still need reading. On 2026-12-08 its camps page listed only winter break camps. On 2026-12-16 its camps page still listed only winter break camps. On 2026-12-23 it still listed only winter break camps. On 2026-12-30 its camps page still listed nothing for summer."
   },
   {
    "name": "Snapology of Philadelphia",
@@ -4873,19 +4992,14 @@
    "why": "Found on 2026-12-07 as a day camp at the Kroc Center in North Philadelphia; its camp page returned 404 to a browser that day, so it could not be read. Still the same on 2026-12-14. Still 404 on 2026-12-22. Still 404 on 2026-12-29."
   },
   {
-   "name": "Penn Charter summer camps",
-   "url": "https://www.penncharter.com/",
-   "why": "Found on 2026-12-08: its old camp pages are gone after a 2026 redesign, and the site answered with a Cloudflare bot check to a browser and HTTP 403 to a plain fetch, so it needs a person. On 2026-12-16 a browser read the home page, but it links no summer camp page. On 2026-12-23 its home page still linked no summer camp page."
-  },
-  {
    "name": "ESF Dream Camp",
    "url": "https://www.esfdreamcamp.org/dream-camp-foundation/programs/foundation-summer-camp/",
-   "why": "Read on 2026-12-08: a free five-week summer camp for grades 1–12 from under-resourced communities, run by the ESF Dream Camp Foundation (EIN 23-3045020), but its site gives no Philadelphia location, dates or way to apply. Still no Philadelphia location, dates or way to apply on 2026-12-16. Still the same on 2026-12-23."
+   "why": "Read on 2026-12-08: a free five-week summer camp for grades 1–12 from under-resourced communities, run by the ESF Dream Camp Foundation (EIN 23-3045020), but its site gives no Philadelphia location, dates or way to apply. Still no Philadelphia location, dates or way to apply on 2026-12-16. Still the same on 2026-12-23. Still no dates or way to apply on 2026-12-30."
   },
   {
    "name": "Summers@Smith at Smith Memorial Playground",
    "url": "https://www.smithplayground.org/impact",
-   "why": "Read on 2026-12-08: a free six-week full-day camp for 30 children with breakfast and lunch, but the page gives no ages or dates and says to email camp@smithplayground.org. Still the same on 2026-12-16. Still the same on 2026-12-23."
+   "why": "Read on 2026-12-08: a free six-week full-day camp for 30 children with breakfast and lunch, but the page gives no ages or dates and says to email camp@smithplayground.org. Still the same on 2026-12-16. Still the same on 2026-12-23. Still the same on 2026-12-30."
   },
   {
    "name": "KleinLife Summer Day Camp",
@@ -4950,7 +5064,7 @@
   {
    "name": "ESF Summer Camps at Moorestown",
    "url": "https://www.esfcamps.com/moorestown/",
-   "why": "Read on 2026-12-23: summer 2027 is posted (June 21 to August 20, 2027, rising preschool to 10th grade, at William Allen Middle School and Moorestown High School in Moorestown, NJ), and ESF Summer Camps is on New Jersey’s list of licensed youth camps, but nothing outside it stands behind it yet."
+   "why": "Read on 2026-12-23: summer 2027 is posted (June 21 to August 20, 2027, rising preschool to 10th grade, at William Allen Middle School and Moorestown High School in Moorestown, NJ), and ESF Summer Camps is on New Jersey’s list of licensed youth camps, but nothing outside it stands behind it yet. Still the same on 2026-12-30."
   },
   {
    "name": "Delaware County Community College Summer Kids Camps",
@@ -5051,6 +5165,31 @@
    "name": "Gladwyne Montessori summer camp",
    "url": "https://www.gladwyne.org/school-life-community/summer-camps",
    "why": "Read on 2026-12-29: a summer camp at the school in Gladwyne, PA, still showing its 2026 dates and fees."
+  },
+  {
+   "name": "Summer Circuits robotics camp (Brooklyn Robot Foundry Philly)",
+   "url": "https://brooklynrobotfoundry.com/philadelphia/product/summer-circuits/",
+   "why": "Read on 2026-12-30: summer 2027 is posted (June 21 to September 3, 2027, ages 4–11, 9 am to 5 pm), with registration opening January 25, 2027, but the page gives no street address for its Glenside site and no price."
+  },
+  {
+   "name": "Lavner Summer Camps at Waldron Mercy Academy (Merion Station)",
+   "url": "https://www.lavnercampsandprograms.com/location/merion-station-pa-summer-camps-tech-camps-stem-camps/",
+   "why": "Nothing outside it stands behind it yet: the school’s site doesn’t name it. Read on 2026-12-30: summer 2027 is posted (June 21 to August 20, 2027, ages 6–14, 9 am to 3 pm) at 513 Montgomery Avenue."
+  },
+  {
+   "name": "Shipley Day Camp (Bryn Mawr)",
+   "url": "https://www.shipleyschool.org/shipley-day-camp",
+   "why": "A search shows summer 2027 posted at The Shipley School, but its page answered HTTP 403 to a browser on 2026-12-30, so it needs a person."
+  },
+  {
+   "name": "French for Fun Summer Camp (Bala Cynwyd)",
+   "url": "https://frenchschoolphila.org/summer-camp/",
+   "why": "Found on 2026-12-30 as a French immersion camp at the French International School of Philadelphia. The site’s robots.txt closes it to an AI crawler and a plain fetch gets a bot check, so a person has to read it."
+  },
+  {
+   "name": "Theatre Exile summer theatre camp",
+   "url": "https://www.theatreexile.org/summer-theatre-camp",
+   "why": "Found on 2026-12-30 as a theater camp for grades 6–12 in South Philadelphia, according to a search; its site answered “too many requests” (HTTP 429) that day."
   }
  ],
  "dropped": [
@@ -5112,9 +5251,9 @@
    "kind": "school",
    "website": "https://www.penncharter.com/",
    "town": "Philadelphia",
-   "camp": null,
-   "checked": "2026-12-08",
-   "note": "Has run summer camps on its East Falls campus (in todo); its site answered with a bot check on 2026-12-08."
+   "camp": "penn-charter-summer-camps",
+   "checked": "2026-12-30",
+   "note": "Runs Day Camp, Sports Camp and one-week specialty camps on its East Falls campus."
   },
   {
    "name": "Germantown Friends School",
@@ -5572,8 +5711,8 @@
    "website": "https://www.shipleyschool.org/",
    "town": "Bryn Mawr, PA",
    "camp": null,
-   "checked": "2026-12-21",
-   "note": "An independent school that runs Shipley Day Camp; its camp page answered with a bot check (HTTP 403) to a browser on 2026-12-21."
+   "checked": "2026-12-30",
+   "note": "An independent school that runs Shipley Day Camp; its camp page answered HTTP 403 to a browser on 2026-12-21 and 2026-12-30."
   },
   {
    "name": "Benchmark School",
@@ -6042,6 +6181,51 @@
    "camp": null,
    "checked": "2026-12-29",
    "note": "Runs a summer camp; its page still showed 2026 on 2026-12-29."
+  },
+  {
+   "name": "Wolf Performing Arts Center",
+   "kind": "arts",
+   "website": "https://www.wolfperformingartscenter.org/",
+   "town": "Bryn Mawr, PA",
+   "camp": "wolf-pac-summer-theatre-camp",
+   "checked": "2026-12-30",
+   "note": "Runs a summer theatre camp for rising kindergarten to 8th grade."
+  },
+  {
+   "name": "French International School of Philadelphia",
+   "kind": "school",
+   "website": "https://frenchschoolphila.org/",
+   "town": "Bala Cynwyd, PA",
+   "camp": null,
+   "checked": "2026-12-30",
+   "note": "Runs French for Fun Summer Camp; its site has to be read by a person, so the camp is on the to-do list."
+  },
+  {
+   "name": "Brooklyn Robot Foundry Philly",
+   "kind": "arts",
+   "website": "https://brooklynrobotfoundry.com/philadelphia/welcome/",
+   "town": "Glenside, PA",
+   "camp": null,
+   "checked": "2026-12-30",
+   "note": "Runs Summer Circuits robotics camps at sites around Philadelphia; on the to-do list until its page gives a street address."
+  },
+  {
+   "name": "Elmwood Park Zoo",
+   "kind": "nature",
+   "website": "https://elmwoodparkzoo.org/",
+   "town": "Norristown, PA",
+   "camp": null,
+   "checked": "2026-12-30",
+   "note": "Runs zoo camps for ages 3 and up, but it is about 15.6 miles from City Hall, with no bus from Philadelphia on its camp page."
+  },
+  {
+   "name": "Alliance Française de Philadelphie",
+   "kind": "community",
+   "website": "https://www.afphila.com/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-30",
+   "note": "Its children’s programs page listed French classes and no summer camp on 2026-12-30."
   }
  ],
  "sweeps": [
@@ -6218,12 +6402,12 @@
   {
    "kind": "arts",
    "area": "Bucks County, PA",
-   "done": null
+   "done": "2026-12-30"
   },
   {
    "kind": "college",
    "area": "Bucks County, PA",
-   "done": null
+   "done": "2026-12-30"
   },
   {
    "kind": "sports",
