@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "site": "https://staging.phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -10351,7 +10351,7 @@
       "id": "ev-b0000000002",
       "kind": "event",
       "date": "2027-01-08",
-      "sendOn": "2026-12-30",
+      "sendOn": "2026-12-31",
       "schools": [],
       "programs": [],
       "events": {
@@ -10362,7 +10362,7 @@
           "games"
         ],
         "hoods": [],
-        "told": "2026-12-30",
+        "told": "2026-12-31",
         "say": "New: Example: a parents’ night out, {day}",
         "text": "Parents’ night out from Test Listing (Premium). {where}. Ages 4 and up. {price}."
       },
@@ -10388,7 +10388,7 @@
           "games"
         ],
         "hoods": [],
-        "told": "2026-12-30",
+        "told": "2026-12-31",
         "say": "Coming up: Example: a parents’ night out, {day}",
         "text": "Parents’ night out from Test Listing (Premium). {where}. Ages 4 and up. {price}."
       },
@@ -11111,7 +11111,7 @@
       "id": "ev-b0000000001",
       "kind": "event",
       "date": "2027-01-09",
-      "sendOn": "2026-12-30",
+      "sendOn": "2026-12-31",
       "schools": [],
       "programs": [],
       "events": {
@@ -11134,7 +11134,7 @@
           "south-philadelphia",
           "whitman"
         ],
-        "told": "2026-12-30",
+        "told": "2026-12-31",
         "say": "New: Example: an open house, {day}",
         "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
       },
@@ -11172,7 +11172,7 @@
           "south-philadelphia",
           "whitman"
         ],
-        "told": "2026-12-30",
+        "told": "2026-12-31",
         "say": "Coming up: Example: an open house, {day}",
         "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
       },
