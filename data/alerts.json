@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "site": "https://phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3604,6 +3604,34 @@
       "full": "Full",
       "one": "{answer}, said {day}.",
       "named": "{listing}: {answer}, said {day}."
+    }
+  },
+  "newAt": {
+    "day": 0,
+    "max": 8,
+    "url": "https://phillyafterschool.org/{id}/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+    "words": {
+      "title": "New at {school}",
+      "since": "Since {day}",
+      "button": "See {school}’s page",
+      "listing": "New listing",
+      "onsite": "{listing}, right at {school}",
+      "pickup": "{listing}, which picks up from {school}",
+      "nearby": "{listing}, close to {school}",
+      "claimed": "Newly claimed",
+      "claimedWhat": "{listing}. The people who run it look after its listing now",
+      "review": "New review",
+      "reviews": "New reviews",
+      "reviewWhat": "A parent reviewed {listing}",
+      "reviewsWhat": "{n} parents reviewed {listing}",
+      "more": "And more",
+      "moreWhat": "{n} more on {school}’s page",
+      "heading": "New at your schools",
+      "intro": "New for families at {school} in the last month. This comes once a month at most, and only when something is new.",
+      "reason": "you get emails about {school}",
+      "stop": "“New at {school}”",
+      "also": "and what’s new at your school",
+      "alsoNote": "Plus what’s new at your school."
     }
   },
   "alerts": [
