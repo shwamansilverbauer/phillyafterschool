@@ -851,7 +851,7 @@
      "url": "https://www.phila.gov/services/culture-recreation/activities-and-events/register-for-summer-camp/"
     }
    ],
-   "checked": "2026-12-24",
+   "checked": "2026-12-29",
    "check": {
     "url": "https://www.phila.gov/2026-05-22-get-creative-this-summer-at-a-philadelphia-parks-rec-art-camp/",
     "how": "fetch",
@@ -924,7 +924,7 @@
      "url": "https://butcher-s-sew-shop-junior.jumbula.com/summer-camp"
     }
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-29",
    "check": {
     "url": "https://butcher-s-sew-shop-junior.jumbula.com/summer-camp",
     "how": "browser",
@@ -964,7 +964,7 @@
      "url": "https://www.theclaystudio.org/camp-policies"
     }
    ],
-   "checked": "2026-12-24",
+   "checked": "2026-12-29",
    "check": {
     "url": "https://www.theclaystudio.org/camp-policies",
     "how": "browser",
@@ -1062,7 +1062,7 @@
      "url": "https://moore.edu/academics/youth-education/youth-programs-academic-calendar/"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "check": {
     "url": "https://moore.edu/academics/youth-education/",
     "how": "fetch",
@@ -1289,7 +1289,7 @@
    ],
    "phone": "215-350-6575",
    "website": "https://www.flipoutproductions.com/summer-camp",
-   "signup": "Registration for summer camp opens January 1, 2027. $25 off when you register before March 1; 10% off for siblings.",
+   "signup": "The page says registration is now open, and also to mark January 1 to get a place. $25 off when you register before March 1; 10% off for siblings.",
    "note": "The camp page says $25 off for registering before March 1, while its booking list takes $30 off until February 1; ask the gym which applies. No session is listed for the weeks of June 21 and June 28.",
    "program": "flipout-productions",
    "sources": [
@@ -1298,7 +1298,7 @@
      "url": "https://www.flipoutproductions.com/summer-camp"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "check": {
     "url": "https://www.flipoutproductions.com/summer-camp",
     "how": "browser",
@@ -1525,7 +1525,7 @@
      "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/"
     }
    ],
-   "checked": "2026-12-24",
+   "checked": "2026-12-29",
    "check": {
     "url": "https://legacyyte.org/tennis_camps/full-day-summer-camp/",
     "how": "fetch",
@@ -2607,7 +2607,7 @@
      "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "check": {
     "url": "https://www.lavnercampsandprograms.com/location/philadelphia-pa-summer-camps-tech-camps-stem-camps-university-of-pennsylvania-upenn/",
     "how": "browser",
@@ -3591,7 +3591,7 @@
      "url": "https://drexel.edu/excite/learning/young-dragons"
     }
    ],
-   "checked": "2026-12-24",
+   "checked": "2026-12-29",
    "check": {
     "url": "https://drexel.edu/excite/learning/young-dragons",
     "how": "browser",
@@ -3660,7 +3660,7 @@
    "phone": "610-645-5132",
    "website": "https://www.fcsprograms.org/",
    "registerUrl": "https://friendscentral.campintouch.com/ui/forms/application/camper/App",
-   "signup": "Enrollment for summer 2027 opens January 4, 2027, through CampMinder.",
+   "signup": "Enrollment for summer 2027 opens January 4, 2027 at 10 am, through CampMinder.",
    "dates": [
     {
      "date": "2027-01-04",
@@ -3683,7 +3683,7 @@
      "url": "https://www.fcsprograms.org/programs/additional-options"
     }
    ],
-   "checked": "2026-12-21",
+   "checked": "2026-12-29",
    "check": {
     "url": "https://www.fcsprograms.org/about-us/programs-overview",
     "how": "browser",
@@ -4284,7 +4284,7 @@
      "url": "https://www.mpfs.org/school-life/summer-friends-camp"
     }
    ],
-   "checked": "2026-12-21",
+   "checked": "2026-12-29",
    "check": {
     "url": "https://www.mpfs.org/school-life/summer-friends-camp",
     "how": "browser",
@@ -4852,38 +4852,90 @@
     "look": "“Camp Dates & Registration” gives both weeks, the hours and the place; early and regular tuition are listed below it.",
     "notes": "Read with a plain fetch on 2026-12-28. The camp page names the church but not its street address, which is on the institute’s PRYSM Strings Main Line page."
    }
+  },
+  {
+   "id": "girl-scouts-shelly-ridge-day-camp",
+   "name": "Camp Shelly Ridge day camp (Girl Scouts of Eastern Pennsylvania)",
+   "what": "A Girl Scout day camp in Lafayette Hill with swimming, archery, hiking, a climbing wall and bouldering, arts and crafts, low ropes and outdoor cooking.",
+   "types": [
+    "daycamp",
+    "nature"
+   ],
+   "ages": "Girls entering 1st through 12th grade",
+   "season": 2027,
+   "weeks": "June 28 to August 20, 2027, eight weeks",
+   "hours": "9 am to 4 pm. Drop-off 8:30 to 9 am; pick-up 4 to 4:40 pm.",
+   "extended": "Extended care 4:30 to 6 pm, $85 a week. An after-camp swim club is $100 a week, or $150 with extended care.",
+   "price": "paid",
+   "aid": "Camp financial aid for Girl Scouts of Eastern Pennsylvania members covers 50% of one camp session, first come, first served until funds run out.",
+   "bus": "Seven stops in Philadelphia, $85 a week round trip: 42nd and Spruce, 44th and Larchwood, 46th and Chester, 18th and Fitzwater, 18th and Market, 18th and Fairmount, and 27th and Brown.",
+   "town": "Lafayette Hill, PA",
+   "address": "330 Manor Rd, Lafayette Hill, PA 19444",
+   "phone": "215-564-2030",
+   "website": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+   "signup": "Registration for 2027 summer camp is open.",
+   "note": "The page prints the weeks without a year; its days of the week and its 2027 registration notice fit 2027. The price of each session is only in the camp guide. Every camper needs a 2027 Girl Scout membership; girls who aren’t members can join when they register.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "231352309"
+   },
+   "sources": [
+    {
+     "label": "Camp Shelly Ridge",
+     "url": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html"
+    },
+    {
+     "label": "Girl Scouts of Eastern Pennsylvania: camp and outdoors",
+     "url": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors.html"
+    },
+    {
+     "label": "Camp financial aid application",
+     "url": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/camp-fa-application.html"
+    },
+    {
+     "label": "Girl Scouts of Eastern Pennsylvania: contact",
+     "url": "https://www.gsep.org/en/discover/our-council/contact.html"
+    }
+   ],
+   "checked": "2026-12-29",
+   "check": {
+    "url": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html",
+    "how": "fetch",
+    "look": "“Day Camp Info” has the weeks and hours; “Camp Hours” and “Bussing Information” lower down have extended care and the bus stops. The end of the page says which summer’s registration is open.",
+    "notes": "Read with a plain fetch on 2026-12-29. Session prices are only in the camp guide, a flipbook with no readable text. The dates carry no year, so check the weekdays."
+   }
   }
  ],
  "todo": [
   {
    "name": "University City Arts League art day camps",
    "url": "http://www.ucartsleague.org/",
-   "why": "Not read yet: the site could not be opened on 2026-10-07 or 2026-11-09 (the browser got an error page), and a search turned up no other site for it. The site’s address did not resolve on 2026-12-07 either. Still the same on 2026-12-14. The address still did not resolve on 2026-12-22."
+   "why": "Not read yet: the site could not be opened on 2026-10-07 or 2026-11-09 (the browser got an error page), and a search turned up no other site for it. The site’s address did not resolve on 2026-12-07 either. Still the same on 2026-12-14. The address still did not resolve on 2026-12-22. The address still did not resolve on 2026-12-29."
   },
   {
    "name": "Philadelphia Girls Choir choral camp",
    "url": "https://www.phillygirlschoir.org/choral-camp/",
-   "why": "The camp address still leads to the Philadelphia Youth Choral Ensembles home page (pycemusic.org), with no camp on it (2026-11-01). The camp address returned an error (502) on 2026-12-07. Still the same on 2026-12-14. On 2026-12-22 the camp address led to a bot check."
+   "why": "The camp address still leads to the Philadelphia Youth Choral Ensembles home page (pycemusic.org), with no camp on it (2026-11-01). The camp address returned an error (502) on 2026-12-07. Still the same on 2026-12-14. On 2026-12-22 the camp address led to a bot check. On 2026-12-29 the camp address returned an error (502)."
   },
   {
    "name": "Girls Rock Philly",
    "url": "https://www.girlsrockphilly.org/summercamp",
-   "why": "Its Summer Camp link still points to a 2022 camp page on 2026-11-01; the home page gives no camp dates. Still no camp dates on its home page on 2026-12-07. Still the same on 2026-12-14. On 2026-12-22 its summer camp page said applications are not yet open and gave only 2019 dates."
+   "why": "Its Summer Camp link still points to a 2022 camp page on 2026-11-01; the home page gives no camp dates. Still no camp dates on its home page on 2026-12-07. Still the same on 2026-12-14. On 2026-12-22 its summer camp page said applications are not yet open and gave only 2019 dates. On 2026-12-29 its site answered HTTP 429, so it could not be read."
   },
   {
    "name": "Move It Kidz 4 Fitness",
    "url": "https://moveitkidz4fitness.com/k4f-summer-camp",
-   "why": "Its camp page still returned “page not found” on 2026-11-01. The camp page still returned 404 on 2026-12-07. Still the same on 2026-12-14. Still 404 on 2026-12-22."
+   "why": "Its camp page still returned “page not found” on 2026-11-01. The camp page still returned 404 on 2026-12-07. Still the same on 2026-12-14. Still 404 on 2026-12-22. Still 404 on 2026-12-29."
   },
   {
    "name": "Ed Snider Youth Hockey & Education camps",
    "url": "https://sniderhockey.org/hockey/",
-   "why": "Read in a browser on 2026-11-01: the hockey page has a Summer Camps tab, but its dates, ages, cost and rinks are still not in the page text. Still no summer camp dates on the hockey page on 2026-12-07. Still the same on 2026-12-14. Still no summer camp dates on 2026-12-22."
+   "why": "Read in a browser on 2026-11-01: the hockey page has a Summer Camps tab, but its dates, ages, cost and rinks are still not in the page text. Still no summer camp dates on the hockey page on 2026-12-07. Still the same on 2026-12-14. Still no summer camp dates on 2026-12-22. Still no summer camp dates on 2026-12-29."
   },
   {
    "name": "Wissahickon Skating Club hockey camp",
    "url": "https://www.wissskating.com/camps/",
-   "why": "The camps page returned a 404 on 2026-11-01. Still 404 on 2026-12-07. Still the same on 2026-12-14. Still 404 on 2026-12-22."
+   "why": "The camps page returned a 404 on 2026-11-01. Still 404 on 2026-12-07. Still the same on 2026-12-14. Still 404 on 2026-12-22. Still 404 on 2026-12-29."
   },
   {
    "name": "CORA Early Years at Huntingdon Mills",
@@ -4904,14 +4956,9 @@
    "why": "Left out on 2026-10-07 for being outside the city (Not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. On 2026-12-10 no camp page with its 2026 or 2027 location was found; the sessions found were for adults, at Germantown Academy in Fort Washington. On 2026-12-18 still no camp page with a 2027 location was found; the sessions found were 2026 ones at Germantown Academy in Fort Washington. On 2026-12-25 the likely camp page on HousePaws’ site answered 404."
   },
   {
-   "name": "Girl Scouts day camp at Shelly Ridge",
-   "why": "Left out on 2026-11-01 for being outside the city (Its own site places Camp Shelly Ridge in Lafayette Hill, “right outside of Philadelphia”, so it is not inside the city). Read it again: since 2026-12-06 the site lists day camps within 15 miles of City Hall, in Pennsylvania or New Jersey. Read on 2026-12-08: the page says camp 2027 registration opens December 16, 2026, and lists day camp weeks (June 28 to August 20) and hours with no year beside them, while other parts of the page are from an older summer; the 2027 camp guide is a flipbook with no readable text, so it needs a person. Still the same on 2026-12-16: the page says camp registration opens December 16, and the 2027 camp guide is still a flipbook. On 2026-12-22 the page said 2027 summer camp registration is open, still with no year beside the day camp weeks.",
-   "url": "https://www.gsep.org/en/members/for-girl-scouts/camp-and-outdoors/our-camp-locations/camp-shelly-ridge.html"
-  },
-  {
    "name": "Kroctastic Day Camp at the Salvation Army Kroc Center",
    "url": "https://easternusa.salvationarmy.org/philadelphia-kroc/camp",
-   "why": "Found on 2026-12-07 as a day camp at the Kroc Center in North Philadelphia; its camp page returned 404 to a browser that day, so it could not be read. Still the same on 2026-12-14. Still 404 on 2026-12-22."
+   "why": "Found on 2026-12-07 as a day camp at the Kroc Center in North Philadelphia; its camp page returned 404 to a browser that day, so it could not be read. Still the same on 2026-12-14. Still 404 on 2026-12-22. Still 404 on 2026-12-29."
   },
   {
    "name": "Penn Charter summer camps",
@@ -5011,7 +5058,7 @@
   {
    "name": "Mount Laurel YMCA summer camp",
    "url": "https://www.philaymca.org/camps/summer-day-camp/mount-laurel-ymca-summer-camp/",
-   "why": "Read on 2026-12-26: summer 2027 is posted (weeks from June 21 to September 3, 2027 at the Y and five other sites, among them Maple Shade and Audubon; from $290 a week for members), but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser that day."
+   "why": "Read on 2026-12-26: summer 2027 is posted (weeks from June 21 to September 3, 2027 at the Y and five other sites, among them Maple Shade and Audubon; from $290 a week for members), but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser that day. Still the same on 2026-12-29: the state’s list answered HTTP 403 to a browser."
   },
   {
    "name": "Moorestown Friends School Summer Camps",
@@ -5072,6 +5119,26 @@
    "name": "Friends School Haverford Summer Camp",
    "url": "https://www.friendshaverford.org/friends-school-haverford-summer-camp/",
    "why": "Read on 2026-12-28: a day camp at 851 Buck Lane, Haverford, PA, with registration opening in February, but the page gives no weeks, ages or price."
+  },
+  {
+   "name": "Summer REACH at St. Peter’s School",
+   "url": "https://www.st-peters-school.org/summer-reach",
+   "why": "Read on 2026-12-29: the school at 319 Lombard St gives its summer 2027 dates (June 21 to August 13, 2027) and says registration opens in January, but no ages, hours or price yet."
+  },
+  {
+   "name": "Summer at AIS (The Agnes Irwin School)",
+   "url": "https://www.agnesirwin.org/about/summeratais-landing-page",
+   "why": "Read on 2026-12-29: registration opens January 13, 2027 at 7 pm, and the page says its summer 2027 details will be posted January 8, 2027; no weeks, ages or price yet."
+  },
+  {
+   "name": "Plymouth Meeting Friends School summer camps",
+   "url": "https://www.pmfs1780.org/school-life/summer-camp",
+   "why": "Read on 2026-12-29: Seedlings Camp for ages 3–7 and Saplings camps for older children in Plymouth Meeting, PA, still showing summer 2026; the page says to check back later for 2027 registration."
+  },
+  {
+   "name": "Gladwyne Montessori summer camp",
+   "url": "https://www.gladwyne.org/school-life-community/summer-camps",
+   "why": "Read on 2026-12-29: a summer camp at the school in Gladwyne, PA, still showing its 2026 dates and fees."
   }
  ],
  "dropped": [
@@ -5917,8 +5984,8 @@
    "website": "https://evesham-nj.org/",
    "town": "Evesham, NJ",
    "camp": null,
-   "checked": null,
-   "note": "Runs the Triple A Summer Camp, according to a search; its page came back empty to a browser on 2026-12-26."
+   "checked": "2026-12-29",
+   "note": "Runs the Triple A Summer Camp in Marlton, about 16 miles from City Hall with no bus from Philadelphia on its page, so it stays out."
   },
   {
    "name": "Quintessence Theatre",
@@ -6000,6 +6067,69 @@
    "camp": null,
    "checked": null,
    "note": "A fitness club whose summer camp is only for children with a junior membership, according to its camp page on 2026-12-28."
+  },
+  {
+   "name": "Girl Scouts of Eastern Pennsylvania",
+   "kind": "nature",
+   "website": "https://www.gsep.org/",
+   "town": "Lafayette Hill, PA",
+   "camp": "girl-scouts-shelly-ridge-day-camp",
+   "checked": "2026-12-29",
+   "note": "Runs a day camp for girls at Camp Shelly Ridge, added on 2026-12-29; its other camps are farther out or overnight."
+  },
+  {
+   "name": "Holy Child Academy",
+   "kind": "school",
+   "website": "https://www.holychildacademy.com/",
+   "town": "Drexel Hill, PA",
+   "camp": null,
+   "checked": "2026-12-29",
+   "note": "Runs a nine-week summer camp; its listing was sent to Josh on 2026-12-29."
+  },
+  {
+   "name": "Holy Child School at Rosemont",
+   "kind": "school",
+   "website": "https://www.holychildrosemont.org/",
+   "town": "Rosemont, PA",
+   "camp": null,
+   "checked": "2026-12-29",
+   "note": "Runs Falcon Hill Camp; its listing was sent to Josh on 2026-12-29."
+  },
+  {
+   "name": "St. Peter’s School",
+   "kind": "school",
+   "website": "https://www.st-peters-school.org/",
+   "town": "Philadelphia",
+   "camp": null,
+   "checked": "2026-12-29",
+   "note": "Runs Summer REACH; its 2027 dates are posted but not its ages or price, so it waits on the to-do list."
+  },
+  {
+   "name": "The Agnes Irwin School",
+   "kind": "school",
+   "website": "https://www.agnesirwin.org/",
+   "town": "Rosemont, PA",
+   "camp": null,
+   "checked": "2026-12-29",
+   "note": "Runs Summer at AIS; its 2027 details are due on January 8, 2027."
+  },
+  {
+   "name": "Plymouth Meeting Friends School",
+   "kind": "school",
+   "website": "https://www.pmfs1780.org/",
+   "town": "Plymouth Meeting, PA",
+   "camp": null,
+   "checked": "2026-12-29",
+   "note": "Runs Seedlings and Saplings summer camps; nothing for 2027 was posted on 2026-12-29."
+  },
+  {
+   "name": "Gladwyne Montessori",
+   "kind": "school",
+   "website": "https://www.gladwyne.org/",
+   "town": "Gladwyne, PA",
+   "camp": null,
+   "checked": "2026-12-29",
+   "note": "Runs a summer camp; its page still showed 2026 on 2026-12-29."
   }
  ],
  "sweeps": [
@@ -6166,12 +6296,12 @@
   {
    "kind": "nature",
    "area": "Bucks County, PA",
-   "done": null
+   "done": "2026-12-29"
   },
   {
    "kind": "community",
    "area": "Bucks County, PA",
-   "done": null
+   "done": "2026-12-29"
   },
   {
    "kind": "arts",

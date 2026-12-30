@@ -478,5 +478,17 @@
     "how": "person",
     "why": "It answered a plain fetch and a browser with a “One moment, please” bot check on 2026-12-25, so a person has to read its drama camp page.",
     "seen": "2026-12-25"
+  },
+  {
+    "match": "holychildacademy.com",
+    "how": "browser",
+    "why": "A plain fetch of its summer camp page got HTTP 403 on 2026-12-29, while a headless browser read it; its FAQ and news pages showed a bot check.",
+    "seen": "2026-12-29"
+  },
+  {
+    "match": "holychildrosemont.org",
+    "how": "browser",
+    "why": "A plain fetch of its summer camps page got HTTP 403 on 2026-12-29. A headless browser read it once, then got a bot check minutes later, so it may need a person.",
+    "seen": "2026-12-29"
   }
 ]
