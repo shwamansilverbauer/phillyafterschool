@@ -1,0 +1,124 @@
+{
+  "run": "camps-2026-12-30-held",
+  "items": [
+    {
+      "item": "camp:philly-art-center",
+      "kind": "update",
+      "listing": "c:philly-art-center",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "season",
+          "old": 2026,
+          "new": 2027,
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "June 14 – Sept 3 plus by-the-day Vacation Camps June 8-11 (and in Cherry Hill June 14-18)! Camp spots go quick, register early! 2027 REGISTRATION OPENS JANUARY 6th | 10AM",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": "June 8 to August 31, 2026, booked by the week",
+          "new": "June 14 to September 3, 2027, booked by the week",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "June 14 – Sept 3 plus by-the-day Vacation Camps June 8-11 (and in Cherry Hill June 14-18)! Camp spots go quick, register early! 2027 REGISTRATION OPENS JANUARY 6th | 10AM",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "updates[2026-12-30]",
+          "old": null,
+          "new": {
+            "date": "2026-12-30",
+            "text": "Summer 2027 is posted."
+          },
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "June 14 – Sept 3 plus by-the-day Vacation Camps June 8-11 (and in Cherry Hill June 14-18)! Camp spots go quick, register early! 2027 REGISTRATION OPENS JANUARY 6th | 10AM",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "extended",
+          "old": "Early care from 8:15 am, $47 a week. Late care to 5:30 pm, $105 a week.",
+          "new": "Early care from 8:15 am, $50 a week. Late care to 5:30 pm, $112 a week.",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "Early Care: $50 Late Care: $112",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "extended",
+          "old": "Early care from 8:15 am, $47 a week. Late care to 5:30 pm, $105 a week.",
+          "new": "Early care from 8:15 am, $50 a week. Late care to 5:30 pm, $112 a week.",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "Early Care drop off starts at 8:15am. Late Care runs 3:00-5:30pm.",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "check.look",
+          "old": "The “By-the-week” date line is near the top and prices are in the “Weekly Rates” list on the same page. Sign-up buttons go to Captyn.",
+          "new": "The summer’s dates are in the paragraph above “2027 REGISTRATION OPENS”; prices are under “2027 WEEKLY RATES” on the same page. Sign-up buttons go to Captyn.",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "June 14 – Sept 3 plus by-the-day Vacation Camps June 8-11 (and in Cherry Hill June 14-18)! Camp spots go quick, register early! 2027 REGISTRATION OPENS JANUARY 6th | 10AM",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "check.notes",
+          "old": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only.",
+          "new": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only. By-the-day vacation camps run June 8 to 11, before the summer weeks start. The date line gives no year; the registration line under it says 2027.",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "June 14 – Sept 3 plus by-the-day Vacation Camps June 8-11 (and in Cherry Hill June 14-18)! Camp spots go quick, register early! 2027 REGISTRATION OPENS JANUARY 6th | 10AM",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": "$485 a week for kids camp, $495 for tween camp, $515 for tween sewing",
+          "new": "$490 a week for kids camp, $500 for tween camp, $525 for tween sewing",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "2027 WEEKLY RATES Kids Camp: $490 Tween Camp: $500 Tween Sewing: $525",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": 485,
+          "new": 490,
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "2027 WEEKLY RATES Kids Camp: $490 Tween Camp: $500 Tween Sewing: $525",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30. Full camp information posts December 28 at 10 am.",
+          "new": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30.",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "June 14 – Sept 3 plus by-the-day Vacation Camps June 8-11 (and in Cherry Hill June 14-18)! Camp spots go quick, register early! 2027 REGISTRATION OPENS JANUARY 6th | 10AM",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30. Full camp information posts December 28 at 10 am.",
+          "new": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30.",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "20% Off Early Bird Offer through February 28.",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30. Full camp information posts December 28 at 10 am.",
+          "new": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30.",
+          "source": "https://phillyartcenter.com/camps/summer-camps/",
+          "quote": "Early Bird pricing excludes Extra Care and peak weeks June 14th + 21st and August 16th, 23rd + 30th",
+          "read": "2026-12-30",
+          "how": "fetch"
+        }
+      ]
+    }
+  ]
+}
