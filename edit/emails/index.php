@@ -401,9 +401,9 @@ function admin_counts() {
   $put = function ($to, $n, $say, $wait) use (&$out) { $out[$to] = array('n' => $n, 'say' => $say, 'wait' => $wait); };
   if (isset($open['edit/stats/'])) { $n = $num('SELECT COUNT(*) FROM users'); $put('edit/stats/', number_format($n), number_format($n) . ' ' . ($n === 1 ? 'account' : 'accounts') . '.', false); }
   // the switches as this build turned them, the same as the switches page and the admin home's list
-  if (isset($open['edit/switches/'])) $put('edit/switches/', '17 of 17', '17 of 17 on.', false);
+  if (isset($open['edit/switches/'])) $put('edit/switches/', '18 of 18', '18 of 18 on.', false);
   // how many listings are claimed, of all of them (step A3), the hidden test ones left out of both
-  if (isset($open['edit/listings/'])) { $n = $num("SELECT COUNT(DISTINCT listing) FROM claims WHERE status = 'ok' AND listing NOT IN ('p:test-listing-premium', 'p:test-listing-free')"); $put('edit/listings/', (string) $n, $n . ' of 443 claimed.', false); }
+  if (isset($open['edit/listings/'])) { $n = $num("SELECT COUNT(DISTINCT listing) FROM claims WHERE status = 'ok' AND listing NOT IN ('p:test-listing-premium', 'p:test-listing-free')"); $put('edit/listings/', (string) $n, $n . ' of 449 claimed.', false); }
   // listings with premium on now (a row past its end, or unpaid for a week, no longer counts)
   if (isset($open['edit/premium/'])) { $n = $num('SELECT COUNT(*) FROM premium WHERE (ends = 0 OR ends > ' . time() . ') AND (unpaid = 0 OR unpaid > ' . (time() - 7 * 86400) . ')'); $put('edit/premium/', (string) $n, $n . ' ' . ($n === 1 ? 'listing has' : 'listings have') . ' premium on.', false); }
   // what managers sent that waits on Updates to approve: proposed changes, photos and logos, and words, lines and pins
@@ -453,7 +453,7 @@ function admin_side($here, $up) {
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0A3566">
 <link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=42f6d786">
+<link rel="stylesheet" href="../../assets/site.css?v=d53780b3">
 <link rel="stylesheet" href="../../assets/frame.css?v=00085c66">
 <link rel="stylesheet" href="../../assets/admin.css?v=c1c27486">
 </head>
@@ -1156,6 +1156,6 @@ function admin_side($here, $up) {
 </div>
   </main>
 </div>
-<script src="../../assets/site.js?v=cc55d163" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
+<script src="../../assets/site.js?v=284dc7e0" data-edit="{&quot;js&quot;:&quot;../../assets/edit.js?v=1646bb83&quot;,&quot;send&quot;:&quot;../../edit/send.php&quot;,&quot;home&quot;:&quot;../../edit/&quot;,&quot;contact&quot;:&quot;contact@phillyafterschool.org&quot;}" data-api="../../groups/api.php"></script>
 </body>
 </html>

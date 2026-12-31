@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-penn-charter-summer-camps-2027-01-31@phillyaftersch
+ ool.org
+DTSTAMP:20261231T120000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Penn Charter Summer Camps: Last day for 5% off with 
+ early-bird registration
+DESCRIPTION:https://penncharter.bravoenrollment.com/auth/log
+ in?utm_source=staging.phillyafterschool.org&utm_medium=refer
+ ral&utm_campaign=directory&utm_content=calendar\n\nFrom Phil
+ ly After School: https://staging.phillyafterschool.org/
+URL:https://penncharter.bravoenrollment.com/auth/login
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Penn Charter Summer Camps: Last day for 5% off w
+ ith early-bird registration
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

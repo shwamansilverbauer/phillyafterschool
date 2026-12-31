@@ -3808,3 +3808,10 @@ details.sw-row[open]>summary.sw-top{padding-bottom:6px}
 .kit-after .hint{flex-basis:100%;font-weight:400}
 .claim-kit-line{font:inherit;font-size:.95rem;width:100%;max-width:640px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 @media print{.kit-ask,.kit-after,.kit-plan{display:none!important}}
+
+/* ---------- quick answers on a school's page (step P9e): a question, then what the page's own data says ---------- */
+.qa-list{columns:2 340px;column-gap:16px;margin-bottom:-16px}
+.qa-item{break-inside:avoid;margin:0 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.qa-item h3,.qa-item p{margin:0}
+.qa-item ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:6px}
+.qa-item li{overflow-wrap:anywhere}
