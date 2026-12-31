@@ -18,7 +18,9 @@ covered, how a test is written and what to do when one fails is in `tests/README
 
 A test sets up what it needs instead of taking what the machine or the first row gives it. What the browser offers is
 put in place, or taken away, by a script added before the page loads; a listing is picked by what the test expects of it
-(that it charges, that no other listing has its name), not for being the first one no test has used.
+(that it charges, that no other listing has its name), not for being the first one no test has used. A value a test
+gives a real listing is picked against what the listing has that day (a summer the camp isn't on yet), so a run that
+updates the listing doesn't turn the test's change into no change.
 
 Every pull request into `main` runs them too (`.github/workflows/test.yml`), so a proposal from the monthly or weekly
 check shows a green tick or a red cross before it is merged; screenshots of a failed browser test are kept on the run
