@@ -1,0 +1,785 @@
+{
+  "run": "camps-2026-12-30",
+  "items": [
+    {
+      "item": "camp:wolf-pac-summer-theatre-camp",
+      "kind": "new-listing",
+      "listing": "c:wolf-pac-summer-theatre-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Wolf Performing Arts Center Summer Theatre Camp",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Wolf Performing Arts Center, 1240 Montrose Avenue, Bryn Mawr, PA 19010",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "name",
+          "old": null,
+          "new": "Wolf Performing Arts Center Summer Theatre Camp",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Wolf PAC Summer Theatre Camp is the epitome of a “process over product” experience.",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A theater camp where each session ends in a performance: one-week sessions built on fairy tales for younger children, and two-week sessions putting on an abridged Broadway musical for rising 4th to 8th graders.",
+          "source": "https://www.wolfperformingartscenter.org/company-camp",
+          "quote": "In a series of two-week sessions, COMPANY invites our 4th-8th grade campers into the spotlight with a lineup of energizing Broadway hits.",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A theater camp where each session ends in a performance: one-week sessions built on fairy tales for younger children, and two-week sessions putting on an abridged Broadway musical for rising 4th to 8th graders.",
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Minis one-week sessions are back for more theatre camp fun",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A theater camp where each session ends in a performance: one-week sessions built on fairy tales for younger children, and two-week sessions putting on an abridged Broadway musical for rising 4th to 8th graders.",
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Each session will work towards a final presentation of an abridged performance",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "theater"
+          ],
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Wolf PAC Summer Theatre Camp is the epitome of a “process over product” experience.",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Rising kindergarten to 8th grade, in three groups: kindergarten, grades 1–3 and grades 4–8",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Our Minis program returns for rising kindergarten campers",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Rising kindergarten to 8th grade, in three groups: kindergarten, grades 1–3 and grades 4–8",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Known as the Players, our 1st-3rd graders will embark on bold quests each week",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Rising kindergarten to 8th grade, in three groups: kindergarten, grades 1–3 and grades 4–8",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "The Company brings Broadway titles center stage for rising 4th-8th graders",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Register for Summer 2027! June 14-August 27",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 27, 2027, no camp June 28 to July 5",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Camp Dates: June 14 - August 27, 2027",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 14 to August 27, 2027, no camp June 28 to July 5",
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Note: There is no camp June 28th-July 5th",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 4 pm, Monday to Friday",
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Before Care (8:00 - 9:00am) and After Care (4:00 - 5:30pm) is offered Monday-Friday of each session for Minis, Players, and Company.",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 4 pm, Monday to Friday",
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Pickup begins at 3:50pm",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Before care from 8 am, $65 a week. After care to 5:30 pm, $97.50 a week.",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "8:00-9:00am $65/week for an hour",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Before care from 8 am, $65 a week. After care to 5:30 pm, $97.50 a week.",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "4:00-5:30pm $97.50/week for an hour and a half",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$495 a week for rising kindergarten to 3rd grade, or $415 for the four-day week of July 6. Two-week sessions for grades 4–8 are $945, or $870 for Session 2.",
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Tuition: $495",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$495 a week for rising kindergarten to 3rd grade, or $415 for the four-day week of July 6. Two-week sessions for grades 4–8 are $945, or $870 for Session 2.",
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Week 3 • July 6 - 9, 2027 (no camp July 5th, tuition prorated)",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$495 a week for rising kindergarten to 3rd grade, or $415 for the four-day week of July 6. Two-week sessions for grades 4–8 are $945, or $870 for Session 2.",
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Tuition: $415",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 495,
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Tuition: $495",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 495,
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Week 3 • July 6 - 9, 2027 (no camp July 5th, tuition prorated)",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 495,
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Tuition: $415",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$495 a week for rising kindergarten to 3rd grade, or $415 for the four-day week of July 6. Two-week sessions for grades 4–8 are $945, or $870 for Session 2.",
+          "source": "https://www.wolfperformingartscenter.org/players-camp",
+          "quote": "Tuition: $495",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$495 a week for rising kindergarten to 3rd grade, or $415 for the four-day week of July 6. Two-week sessions for grades 4–8 are $945, or $870 for Session 2.",
+          "source": "https://www.wolfperformingartscenter.org/players-camp",
+          "quote": "Players Rising Grades 1-3",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$495 a week for rising kindergarten to 3rd grade, or $415 for the four-day week of July 6. Two-week sessions for grades 4–8 are $945, or $870 for Session 2.",
+          "source": "https://www.wolfperformingartscenter.org/company-camp",
+          "quote": "Sessions 1, 3, 4, & 5: $945",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$495 a week for rising kindergarten to 3rd grade, or $415 for the four-day week of July 6. Two-week sessions for grades 4–8 are $945, or $870 for Session 2.",
+          "source": "https://www.wolfperformingartscenter.org/company-camp",
+          "quote": "Session 2 prorated: $870",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$495 a week for rising kindergarten to 3rd grade, or $415 for the four-day week of July 6. Two-week sessions for grades 4–8 are $945, or $870 for Session 2.",
+          "source": "https://www.wolfperformingartscenter.org/company-camp",
+          "quote": "our 4th-8th grade campers",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Tuition: $495",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "A limited number of need-based scholarships, by application at any time.",
+          "source": "https://www.wolfperformingartscenter.org/financial-scholarships",
+          "quote": "We offer a limited number of needs-based scholarships to students in our classes, performances, workshops, private lessons and camps that illustrate a significant financial need.",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "aid",
+          "old": null,
+          "new": "A limited number of need-based scholarships, by application at any time.",
+          "source": "https://www.wolfperformingartscenter.org/financial-scholarships",
+          "quote": "Families may apply for scholarships at any time.",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "town",
+          "old": null,
+          "new": "Bryn Mawr, PA",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "1240 Montrose Avenue, Bryn Mawr, PA 19010 • 610-642-0233",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "1240 Montrose Ave, Bryn Mawr, PA 19010",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "1240 Montrose Avenue, Bryn Mawr, PA 19010 • 610-642-0233",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "610-642-0233",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "1240 Montrose Avenue, Bryn Mawr, PA 19010 • 610-642-0233",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Camp Dates: June 14 - August 27, 2027",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Wolf Performing Arts Center is a non-profit 501 (c)(3)",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "203193765",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Wolf Performing Arts Center is a non-profit 501 (c)(3)",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Registration for summer 2027 is open.",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Register for Summer 2027! June 14-August 27",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "Rising 9th to 12th graders can join as counselors in training.",
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "For our rising 9th-12th graders, we continue to offer many options including Counselor in Training(CIT).",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.wolfperformingartscenter.org/camp-faqs]",
+          "old": null,
+          "new": {
+            "label": "Wolf Performing Arts Center: summer camp",
+            "url": "https://www.wolfperformingartscenter.org/camp-faqs"
+          },
+          "source": "https://www.wolfperformingartscenter.org/camp-faqs",
+          "quote": "Camp Dates: June 14 - August 27, 2027",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.wolfperformingartscenter.org/minis-camp]",
+          "old": null,
+          "new": {
+            "label": "Minis camp (rising kindergarten)",
+            "url": "https://www.wolfperformingartscenter.org/minis-camp"
+          },
+          "source": "https://www.wolfperformingartscenter.org/minis-camp",
+          "quote": "Minis one-week sessions are back for more theatre camp fun",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.wolfperformingartscenter.org/players-camp]",
+          "old": null,
+          "new": {
+            "label": "Players camp (rising grades 1–3)",
+            "url": "https://www.wolfperformingartscenter.org/players-camp"
+          },
+          "source": "https://www.wolfperformingartscenter.org/players-camp",
+          "quote": "Players Rising Grades 1-3",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.wolfperformingartscenter.org/company-camp]",
+          "old": null,
+          "new": {
+            "label": "Company camp (rising grades 4–8)",
+            "url": "https://www.wolfperformingartscenter.org/company-camp"
+          },
+          "source": "https://www.wolfperformingartscenter.org/company-camp",
+          "quote": "our 4th-8th grade campers",
+          "read": "2026-12-30",
+          "how": "fetch"
+        },
+        {
+          "path": "sources[https://www.wolfperformingartscenter.org/financial-scholarships]",
+          "old": null,
+          "new": {
+            "label": "Financial scholarships",
+            "url": "https://www.wolfperformingartscenter.org/financial-scholarships"
+          },
+          "source": "https://www.wolfperformingartscenter.org/financial-scholarships",
+          "quote": "We offer a limited number of needs-based scholarships",
+          "read": "2026-12-30",
+          "how": "fetch"
+        }
+      ]
+    },
+    {
+      "item": "camp:penn-charter-summer-camps",
+      "kind": "new-listing",
+      "listing": "c:penn-charter-summer-camps",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Penn Charter Summer Camps",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "Penn Charter Summer Camps, on a 47-acre campus, offer engaging, active, creative and fun summers for children 3-17.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp on the school’s 47-acre East Falls campus with instructional and free swimming, tennis, art, archery, music, dance, drama and sports, plus a sports camp and one-week specialty camps in performing arts, Minecraft, Legos, debate, skateboarding and more.",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "Penn Charter Summer Camps, on a 47-acre campus, offer engaging, active, creative and fun summers for children 3-17.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp on the school’s 47-acre East Falls campus with instructional and free swimming, tennis, art, archery, music, dance, drama and sports, plus a sports camp and one-week specialty camps in performing arts, Minecraft, Legos, debate, skateboarding and more.",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "One-week specialty camps offer something for everyone",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp on the school’s 47-acre East Falls campus with instructional and free swimming, tennis, art, archery, music, dance, drama and sports, plus a sports camp and one-week specialty camps in performing arts, Minecraft, Legos, debate, skateboarding and more.",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "Sports Camp keeps campers active with varied contests, archery, swimming and day trips.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A day camp on the school’s 47-acre East Falls campus with instructional and free swimming, tennis, art, archery, music, dance, drama and sports, plus a sports camp and one-week specialty camps in performing arts, Minecraft, Legos, debate, skateboarding and more.",
+          "source": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp",
+          "quote": "Activities include instructional swimming, free swimming, tennis, art, archery, music, dance, drama, sports and games, electives, summer themes and more.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "movement",
+            "theater",
+            "art",
+            "stem"
+          ],
+          "source": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp",
+          "quote": "Activities include instructional swimming, free swimming, tennis, art, archery, music, dance, drama, sports and games, electives, summer themes and more.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "daycamp",
+            "movement",
+            "theater",
+            "art",
+            "stem"
+          ],
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "improve your Minecraft game, build with Legos and more",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Day Camp ages 3–13, toilet-trained; across all the camps, ages 3–17",
+          "source": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp",
+          "quote": "Ages: 3*–13 *Campers must be fully toilet trained.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Day Camp ages 3–13, toilet-trained; across all the camps, ages 3–17",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "Penn Charter Summer Camps, on a 47-acre campus, offer engaging, active, creative and fun summers for children 3-17.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 3,
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "Penn Charter Summer Camps, on a 47-acre campus, offer engaging, active, creative and fun summers for children 3-17.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 17,
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "Penn Charter Summer Camps, on a 47-acre campus, offer engaging, active, creative and fun summers for children 3-17.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "2027 Early Bird Registration now open!",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to July 23, 2027 for Day Camp, closed July 5",
+          "source": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp",
+          "quote": "June 21–July 23 (closed July 5)",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to July 23, 2027 for Day Camp, closed July 5",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "2027 Early Bird Registration now open!",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 21 to July 23, 2027 for Day Camp, closed July 5",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "6.14– 6.18 6.21 – 6.25 6.28 – 7.02 7.05 – 7.09 7.12 – 7.16 7.19 – 7.23 7.26 – 7.30 8.02 - 8.06",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The school’s early-bird announcement speaks to current Penn Charter families and returning camp families, so ask the camp if you are new to it. The camp page also lists weeks before and after Day Camp’s; each specialty camp’s own page has its dates. A 25% deposit is due for Day Camp.",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "2027 Early Bird Registration now open!",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The school’s early-bird announcement speaks to current Penn Charter families and returning camp families, so ask the camp if you are new to it. The camp page also lists weeks before and after Day Camp’s; each specialty camp’s own page has its dates. A 25% deposit is due for Day Camp.",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "6.14– 6.18 6.21 – 6.25 6.28 – 7.02 7.05 – 7.09 7.12 – 7.16 7.19 – 7.23 7.26 – 7.30 8.02 - 8.06",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3 pm",
+          "source": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp",
+          "quote": "9:00 a.m.–3:00 p.m.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "8 to 9 am, $50; 3 to 5 pm, $125; both, $150.",
+          "source": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp",
+          "quote": "a.m. only: 8:00 a.m.–9:00 a.m. $50 p.m. only: 3:00 p.m.–5:00 p.m. $125 a.m. & p.m. bundle: 8:00 a.m.–5:00 p.m. $150",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "Day Camp is $555 a week, or $505 for a four-day week. Specialty camps are priced on their own pages.",
+          "source": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp",
+          "quote": "Cost: $555/week and $505/week for 4-day",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 555,
+          "source": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp",
+          "quote": "Cost: $555/week and $505/week for 4-day",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp",
+          "quote": "Cost: $555/week and $505/week for 4-day",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "3000 W School House Ln",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "3000 West School House Lane Philadelphia, PA 19144 215.844.3460",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215.844.3460",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "3000 West School House Lane Philadelphia, PA 19144 215.844.3460",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "East Falls"
+          ],
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "in the East Falls neighborhood of Philadelphia",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://www.penncharter.com/summercamp",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "2027 Early Bird Registration now open!",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://penncharter.bravoenrollment.com/auth/login",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "2027 Early Bird Registration now open!",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.kind",
+          "old": null,
+          "new": "nonprofit",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "William Penn Charter School is an independent Friends school",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "vouch.ein",
+          "old": null,
+          "new": "230953760",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "William Penn Charter School is an independent Friends school",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Early-bird registration for summer 2027 is open, with 5% off for registering by January 31, 2027.",
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "2027 Early Bird Registration now open!",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Early-bird registration for summer 2027 is open, with 5% off for registering by January 31, 2027.",
+          "source": "https://www.penncharter.com/",
+          "quote": "If you register by January 31, 2027, you receive a 5% discount.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-31]",
+          "old": null,
+          "new": {
+            "date": "2027-01-31",
+            "label": "Last day for 5% off with early-bird registration",
+            "kind": "early"
+          },
+          "source": "https://www.penncharter.com/",
+          "quote": "If you register by January 31, 2027, you receive a 5% discount.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The school’s early-bird announcement speaks to current Penn Charter families and returning camp families, so ask the camp if you are new to it. The camp page also lists weeks before and after Day Camp’s; each specialty camp’s own page has its dates. A 25% deposit is due for Day Camp.",
+          "source": "https://www.penncharter.com/",
+          "quote": "Current PC families and returning camp families can explore our many camp options",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The school’s early-bird announcement speaks to current Penn Charter families and returning camp families, so ask the camp if you are new to it. The camp page also lists weeks before and after Day Camp’s; each specialty camp’s own page has its dates. A 25% deposit is due for Day Camp.",
+          "source": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp",
+          "quote": "Deposit: 25%",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.penncharter.com/summercamp]",
+          "old": null,
+          "new": {
+            "label": "Penn Charter: Summer Camp",
+            "url": "https://www.penncharter.com/summercamp"
+          },
+          "source": "https://www.penncharter.com/summercamp",
+          "quote": "Penn Charter Summer Camps, on a 47-acre campus, offer engaging, active, creative and fun summers for children 3-17.",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp]",
+          "old": null,
+          "new": {
+            "label": "Penn Charter Day Camp",
+            "url": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp"
+          },
+          "source": "https://www.penncharter.com/about/news/news-detail/~board/summer-camp/post/day-camp",
+          "quote": "Cost: $555/week and $505/week for 4-day",
+          "read": "2026-12-30",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.penncharter.com/]",
+          "old": null,
+          "new": {
+            "label": "Penn Charter home page (early-bird announcement)",
+            "url": "https://www.penncharter.com/"
+          },
+          "source": "https://www.penncharter.com/",
+          "quote": "If you register by January 31, 2027, you receive a 5% discount.",
+          "read": "2026-12-30",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
