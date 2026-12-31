@@ -2377,7 +2377,7 @@ if ($have) {
   // The events managers sent that nobody has passed yet (step B1), oldest first, each with why it waits.
   $eventsNew = ev_waiting($db, true);
   // For someone without Decide: the title and kind the site has for each event on it, as on Listings (editListingsPhp).
-  $eventsBuilt = json_decode('{"b0000000002":{"t":"Example: a parents’ night out","k":"night-out"},"b0000000001":{"t":"Example: an open house","k":"open-house"},"b0000000003":{"t":"Example: a singalong on Zoom","k":"family"}}', true);
+  $eventsBuilt = json_decode('{"b0000000001":{"t":"Example: an open house","k":"open-house"},"b0000000002":{"t":"Example: a parents’ night out","k":"night-out"},"b0000000003":{"t":"Example: a singalong on Zoom","k":"family"}}', true);
   try { $mq = $db->query("SELECT v FROM meta WHERE k = 'ap_mode'"); $AP_MODE = (string) $mq->fetchColumn(); } catch (Exception $e) { $AP_MODE = ''; }
   // Updates settled in the last 90 days, newest first, so what a manager asked for stays on this page once it's done.
   try {
