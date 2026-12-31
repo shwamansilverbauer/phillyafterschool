@@ -2992,12 +2992,28 @@
   ],
   "camps": [
     {
+      "id": "philly-inmovement-summer-camp",
+      "name": "Philly InMovement summer camp"
+    },
+    {
+      "id": "northwestern-stables-summer-camp",
+      "name": "Northwestern Stables Summer Camp"
+    },
+    {
       "id": "philly-art-center",
       "name": "Philly Art Center"
     },
     {
       "id": "fleisher-art-memorial-camp",
       "name": "Fleisher Art Memorial"
+    },
+    {
+      "id": "holy-child-academy-summer-camp",
+      "name": "Holy Child Academy Summer Camp"
+    },
+    {
+      "id": "falcon-hill-camp-rosemont",
+      "name": "Falcon Hill Camp at Holy Child School at Rosemont"
     },
     {
       "id": "mister-johns-music-camp",
@@ -3382,6 +3398,14 @@
     {
       "id": "girl-scouts-shelly-ridge-day-camp",
       "name": "Camp Shelly Ridge day camp (Girl Scouts of Eastern Pennsylvania)"
+    },
+    {
+      "id": "wolf-pac-summer-theatre-camp",
+      "name": "Wolf Performing Arts Center Summer Theatre Camp"
+    },
+    {
+      "id": "penn-charter-summer-camps",
+      "name": "Penn Charter Summer Camps"
     }
   ],
   "added": {
@@ -4431,6 +4455,54 @@
         [
           "c:miquon-day-camp",
           "Miquon Day Camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-philly-inmovement-summer-camp-2027-01-04",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-inmovement-summer-camp"
+      ],
+      "title": "Philly InMovement summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/philly-inmovement-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly InMovement summer camp",
+      "kind": "register",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-03",
+      "when": "Monday, January 4 · Opens",
+      "text": "Enrollment at the returning-camper price begins.",
+      "space": [
+        [
+          "c:philly-inmovement-summer-camp",
+          "Philly InMovement summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-philly-inmovement-summer-camp-2027-01-04-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-inmovement-summer-camp"
+      ],
+      "title": "Philly InMovement summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/philly-inmovement-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly InMovement summer camp",
+      "kind": "today",
+      "date": "2027-01-04",
+      "sendOn": "2027-01-04",
+      "when": "Today, Monday, January 4 · Opens",
+      "text": "Enrollment at the returning-camper price begins.",
+      "space": [
+        [
+          "c:philly-inmovement-summer-camp",
+          "Philly InMovement summer camp"
         ]
       ]
     },
@@ -6434,6 +6506,79 @@
         [
           "c:ymca-day-camps",
           "Greater Philadelphia YMCA day camps"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-philly-inmovement-summer-camp-2027-01-14",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-inmovement-summer-camp"
+      ],
+      "title": "Philly InMovement summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/philly-inmovement-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly InMovement summer camp",
+      "kind": "register",
+      "date": "2027-01-14",
+      "sendOn": "2027-01-10",
+      "when": "Thursday, January 14 · Opens",
+      "text": "Enrollment for summer 2027 opens.",
+      "space": [
+        [
+          "c:philly-inmovement-summer-camp",
+          "Philly InMovement summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-philly-inmovement-summer-camp-2027-01-14-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-inmovement-summer-camp"
+      ],
+      "title": "Philly InMovement summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/philly-inmovement-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly InMovement summer camp",
+      "kind": "today",
+      "date": "2027-01-14",
+      "sendOn": "2027-01-14",
+      "when": "Today, Thursday, January 14 · Opens",
+      "text": "Enrollment for summer 2027 opens.",
+      "space": [
+        [
+          "c:philly-inmovement-summer-camp",
+          "Philly InMovement summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-philly-inmovement-summer-camp-2027-01-14-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "philly-inmovement-summer-camp"
+      ],
+      "title": "Philly InMovement summer camp",
+      "url": "https://phillyafterschool.org/summer-camps/philly-inmovement-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Philly InMovement summer camp",
+      "kind": "soon",
+      "date": "2027-01-14",
+      "sendOn": "2027-01-13",
+      "expires": "2027-01-13",
+      "when": "Tomorrow, Thursday, January 14 · Opens",
+      "text": "Enrollment for summer 2027 opens.",
+      "space": [
+        [
+          "c:philly-inmovement-summer-camp",
+          "Philly InMovement summer camp"
         ]
       ]
     },
@@ -12320,6 +12465,79 @@
         [
           "c:hawk-hill-day-camp",
           "Hawk Hill Day Camp at Saint Joseph’s University (Future Stars)"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-penn-charter-summer-camps-2027-01-31",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "penn-charter-summer-camps"
+      ],
+      "title": "Penn Charter Summer Camps",
+      "url": "https://phillyafterschool.org/summer-camps/penn-charter-summer-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Penn Charter Summer Camps",
+      "kind": "register",
+      "date": "2027-01-31",
+      "sendOn": "2027-01-24",
+      "when": "Sunday, January 31 · Price goes up",
+      "text": "Last day for 5% off with early-bird registration.",
+      "space": [
+        [
+          "c:penn-charter-summer-camps",
+          "Penn Charter Summer Camps"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-penn-charter-summer-camps-2027-01-31-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "penn-charter-summer-camps"
+      ],
+      "title": "Penn Charter Summer Camps",
+      "url": "https://phillyafterschool.org/summer-camps/penn-charter-summer-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Penn Charter Summer Camps",
+      "kind": "today",
+      "date": "2027-01-31",
+      "sendOn": "2027-01-31",
+      "when": "Today, Sunday, January 31 · Price goes up",
+      "text": "Last day for 5% off with early-bird registration.",
+      "space": [
+        [
+          "c:penn-charter-summer-camps",
+          "Penn Charter Summer Camps"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-penn-charter-summer-camps-2027-01-31-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "penn-charter-summer-camps"
+      ],
+      "title": "Penn Charter Summer Camps",
+      "url": "https://phillyafterschool.org/summer-camps/penn-charter-summer-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "early",
+      "say": "last day for the early price at Penn Charter Summer Camps",
+      "kind": "soon",
+      "date": "2027-01-31",
+      "sendOn": "2027-01-30",
+      "expires": "2027-01-30",
+      "when": "Tomorrow, Sunday, January 31 · Price goes up",
+      "text": "Last day for 5% off with early-bird registration.",
+      "space": [
+        [
+          "c:penn-charter-summer-camps",
+          "Penn Charter Summer Camps"
         ]
       ]
     },

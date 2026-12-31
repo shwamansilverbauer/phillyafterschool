@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-philly-inmovement-summer-camp-2027-01-04@phillyafte
+ rschool.org
+DTSTAMP:20261231T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Philly InMovement summer camp: Enrollment at the ret
+ urning-camper price begins
+DESCRIPTION:https://app.iclasspro.com/parentportal/inmovemen
+ t?utm_source=phillyafterschool.org&utm_medium=referral&utm_c
+ ampaign=directory&utm_content=calendar\n\nFrom Philly After 
+ School: https://phillyafterschool.org/
+URL:https://app.iclasspro.com/parentportal/inmovement
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Philly InMovement summer camp: Enrollment at the
+  returning-camper price begins
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
