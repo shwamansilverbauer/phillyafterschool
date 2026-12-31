@@ -13,6 +13,6 @@
   "premiumCta": true,
   "groupWho": true,
   "shareKit": true,
-  "newAtSchool": false,
+  "newAtSchool": true,
   "schoolSearch": false
 }

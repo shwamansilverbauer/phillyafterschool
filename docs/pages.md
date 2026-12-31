@@ -7,8 +7,10 @@ Every school in `data/all-schools.json` that isn't covered has a page of its own
 two, measured in a straight line from the school's coordinates, plus the nearest covered school. It never says a
 program picks up from the school, because nobody has checked. A page with fewer than three things nearby is marked
 `noindex` and left out of the sitemap, so search engines aren't handed near-empty pages; the rest are indexed. The
-schools page links to all of them. `/schools/request/?s=ID`, the old address, forwards to the school's page, and with
-no school chosen it is still the search box. The preview copy has no school pages and keeps the one shared page.
+schools page links to all of them, and each one links to the schools closest to it ("Other schools close by",
+`schoolsBy()`: up to six within two miles, covered or not). `/schools/request/?s=ID`, the old address, forwards to the
+school's page, and with no school chosen it is still the search box. The preview copy has no school pages and keeps the
+one shared page.
 
 On a school's page, "Ask for this school" needs a free account, so each family counts once however many times the
 button is pressed and scripts can't inflate a count. Signed in, the button asks straight away (`POST

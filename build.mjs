@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { streetAddresses, addressKey, townOf } from './scripts/addresses.mjs';
-import { TITLE_MAX, DESC_MAX, withSiteName, firstFit, fitDescription } from './scripts/snippets.mjs';
+import { TITLE_MAX, DESC_MAX, withSiteName, firstFit, fitDescription, firstSentences } from './scripts/snippets.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PREVIEW = process.env.PREVIEW === '1';
@@ -1298,10 +1298,24 @@ const reviewsBlock = (revs, kids, id) => {
 // A source named by both the listing and one of its school entries is linked once.
 const sourceLinks = (list, p = null, school = null) => { const own = p ? ownHosts(p) : null; const seen = new Set(); return list.filter(s => !seen.has(s.url) && seen.add(s.url)).map(s => `<a href="${esc(own?.has(bareHost(s.url)) ? outUrl(s.url, { type: 'source', school, program: p }) : s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(''); };
 const programPath = p => `programs/${p.id}/`;
+// An address as search engines read it: the street, the town and the state each in their own field. A program in two
+// places gets its first as its address and both as its locations; words with no street in them go in as they are.
+const placeLd = (text, name) => {
+  if (!text) return {};
+  const post = a => { const town = townOf(a).split(', '); return { '@type': 'PostalAddress', streetAddress: a.split(',')[0], addressLocality: town[0] || 'Philadelphia', addressRegion: town[1] || 'PA', addressCountry: 'US' }; };
+  const streets = streetAddresses(text);
+  if (!streets.length) return { address: `${text}, Philadelphia, PA` };
+  return { address: post(streets[0]), ...(streets.length > 1 ? { location: streets.map(a => ({ '@type': 'Place', name, address: post(a) })) } : {}) };
+};
 // "School clubs and teams" means nothing away from its school's page, so on its own it carries the school's name.
 const fullName = p => {
   const at = schools.filter(s => p.schools[s.id]);
-  return at.length === 1 && p.schools[at[0].id].relation === 'onsite' && !p.name.includes(at[0].shortName) ? `${p.name} at ${at[0].shortName}` : p.name;
+  if (at.length !== 1 || p.schools[at[0].id].relation !== 'onsite' || p.name.includes(at[0].shortName)) return p.name;
+  // "… at Olney" at Olney Elementary: the name already says where, so its last words grow into the school's name
+  // rather than saying it twice ("… at Olney at Olney Elementary").
+  const said = / at ([^:()]+)$/.exec(p.name);
+  const same = said && (at[0].shortName.startsWith(said[1] + ' ') || said[1] === at[0].name.split(' ').map(w => w[0]).join(''));   // or its initials: "at ICS"
+  return same ? `${p.name.slice(0, said.index)} at ${at[0].shortName}` : `${p.name} at ${at[0].shortName}`;
 };
 
 // ---------- neighborhoods ----------
@@ -1489,12 +1503,12 @@ function listRow(kind, x, depth, shaped = null) {
     extra = [...servedBy(x).map(s => s.shortName), ...hoods];
   } else if (kind === 'weekend') {
     const w = x.weekend, weekday = Object.keys(x.schools || {}).length && x.scope !== 'weekend';
-    href = link(programPath(x), depth) + '#weekend'; line = weekday && w.summary ? w.summary : x.what;
+    href = link(programPath(x), depth) + '#weekend'; line = weekday && w.summary ? firstSentences(w.summary) : x.what;
     side = `${mini('Type', tags)}${mini('Days', w.days.map(d => `<span class="wkday">${WK_DAY[d]}</span>`).join(' '))}${area}`;
     extra = [...hoods, ...w.days.map(d => WEEKEND_DAY[d])];
   } else if (kind === 'off') {
     const breaks = offBreaks(x), shown = breaks.slice(0, 3), more = breaks.length - shown.length;
-    href = link(programPath(x), depth) + '#days-off'; line = x.daysOff.summary || x.what;
+    href = link(programPath(x), depth) + '#days-off'; line = firstSentences(x.daysOff.summary) || x.what;
     side = `${mini('Type', tags)}${area}${mini('Days off', `<span class="dates">${breaks.length ? esc(shown.join(' · ')) + (more ? ` <b>+${more} more</b>` : '') : T(`No dates posted yet`)}</span>`)}`;
     extra = [...hoods, ...breaks];
   } else {
@@ -2034,27 +2048,70 @@ const programAddress = p => {
   return served.length === 1 && p.schools[served[0].id].relation === 'onsite' ? `${served[0].name}, ${served[0].address.split(',')[0]}` : '';
 };
 
-// The site name carries "after school" into the title when it fits. When it doesn't, the title says it itself,
-// unless the program's own name already does or the result would run long.
+// A program's title in search results: its own name first, then Philadelphia, then what the page answers, in the first
+// wording that fits. Parents look a program up by name, often with "philadelphia" or "after school" beside it, and a
+// name on its own can belong to a place in another city. A name that already says Philadelphia (or Philly) isn't given
+// it twice, "pickup" is said only of a program that collects from a school, and a name too long for any of it goes alone.
 // A program that holds a summer camp says so, with next summer's year once the camp has posted it: parents search
 // "<name> summer camp" and "summer camps 2027", and a title of "hours, cost and pickup" matched neither.
+const saysPhilly = n => /\bphil(?:ly|adelphia)\b/i.test(n);
+// A name in brackets at the end of a long one ("… (Girl Scouts of Eastern Pennsylvania)") gives its room to what the page is.
+const titleName = n => n.length > 44 && / \([^()]+\)$/.test(n) ? n.replace(/ \([^()]+\)$/, '') : n;
+const picksUp = p => Object.values(p.schools || {}).some(x => x.relation === 'pickup');
 const programTitle = p => {
+  const n = titleName(fullName(p)), at = saysPhilly(n) ? n : `${n}, Philadelphia`;
+  const both = (...said) => [...said.map(x => `${at}: ${x}`), ...said.map(x => `${n}: ${x}`)];   // every wording with the city, then without
   const camp = campOf(p), yr = camp && camp.season >= summerYear ? ` ${summerYear}` : '';
   if (campOnly(p) && camp) {
-    const parts = long => [`summer camp${yr}`, ...(p.daysOff ? [long ? 'day camps on days off' : 'day camps'] : []), ...(p.weekend ? ['weekend classes'] : [])];
-    const n = fullName(p);
-    const noYear = t => t.replace(` ${summerYear}`, '');
-    const wk = p.weekend ? [`${n}: summer camp${yr} and weekend classes`, `${n}: summer camp and weekend classes`] : [];
-    return firstFit(`${n}: ${listNames(parts(true))}`, `${n}: ${listNames(parts(false))}`, noYear(`${n}: ${listNames(parts(false))}`), ...wk, `${n}: summer camp${yr}`, `${n}: summer camp`);
+    const parts = long => listNames([`summer camp${yr}`, ...(p.daysOff ? [long ? 'day camps on days off' : 'day camps'] : []), ...(p.weekend ? ['weekend classes'] : [])]);
+    return firstFit(`${at}: ${parts(true)}`, `${at}: ${parts(false)}`, `${n}: ${parts(true)}`, `${n}: ${parts(false)}`, ...both(`summer camp${yr}`), ...both('summer camp'), `${n}: camps`, n);
   }
-  if (campOnly(p)) return p.daysOff && p.weekend ? `${fullName(p)}: day camps and weekend classes` : p.weekend ? `${fullName(p)}: weekend classes for kids` : `${fullName(p)}: day camps when school is closed`;
-  const n = fullName(p), plain = `${n}: hours, cost and pickup`, said = `${n} after school: hours, cost, pickup`;
-  if (camp) {
-    const both = /after[- ]?school|aftercare/i.test(n) ? `${n} and summer camp` : `${n}: after school and summer camp`;
-    if (both.length <= TITLE_MAX) return firstFit(both + yr, both);
+  if (campOnly(p)) return p.daysOff && p.weekend ? firstFit(...both('day camps and weekend classes'), n)
+    : p.weekend ? firstFit(...both('weekend classes for kids', 'weekend classes'), n)
+    : firstFit(...both('day camps when school is closed', 'day camps on days off'), `${n}: day camps`, n);
+  const named = /after[- ]?school|aftercare/i.test(n);
+  if (camp) return named ? firstFit(...both(`hours, cost and summer camp${yr}`), `${n} and summer camp${yr}`, `${n} and summer camp`, n)
+    : firstFit(...both(`after school and summer camp${yr}`), ...both('after school and summer camp'), ...both('after school and camps'), at, n);
+  const lead = named ? [] : [`${at}: after-school hours${picksUp(p) ? ', cost, pickup' : ' and cost'}`];
+  return picksUp(p) ? firstFit(...lead, ...both('hours, cost and pickup', 'cost and pickup'), at, n) : firstFit(...lead, `${at}: hours and cost`, at, n);
+};
+// A camp's title: its name, next summer's year once it has posted it, and Philadelphia (or near it), in the first wording
+// that fits. A name that already says "summer camp" takes the year itself and then what the page has, rather than saying
+// it twice ("… summer camp: summer camp 2027").
+const campTitle = c => {
+  const n = titleName(c.name), yr = c.season >= summerYear ? ` ${summerYear}` : '', city = c.town ? 'near Philadelphia' : 'Philadelphia';
+  const at = saysPhilly(n) ? '' : `, ${city}`, where = saysPhilly(n) ? '' : c.town ? ' near Philadelphia' : ' in Philadelphia';
+  if (/\bsummer\b/i.test(n) && /\bcamps?\b/i.test(n)) {
+    const has = listNames([campAges(c) && 'ages', campWeeksShort(c) && 'weeks', campPrice(c) && 'prices'].filter(Boolean)), facts = has ? `: ${has}` : '';
+    return firstFit(`${n}${yr}${at}${facts}`, `${n}${yr}${at}`, `${n}${yr}${facts}`, `${n}${yr}`, n);
   }
-  if (`${plain} | ${cfg.siteName}`.length <= TITLE_MAX) return plain;
-  return said.length <= TITLE_MAX && !/after[- ]?school|aftercare/i.test(n) ? said : plain;
+  return firstFit(`${n}: summer camp${yr}${where}`, ...(yr && /\bcamps?\b/i.test(n) ? [`${n}: summer${yr}${where}`] : []), `${n}: summer camp${yr}`, `${n}: summer camp`, `${n}${at}`, n);
+};
+// Its description: what it is, then the schools it serves (what a parent checks first), then the rest of its year, its
+// grades and last pickup, and whatever else still fits. The schools it picks up from keep their place: when what it is
+// runs long, that is the part that gives (unless it already speaks of pickup itself).
+const servedShort = p => {
+  const of = k => servedBy(p).filter(s => p.schools[s.id].relation === k).map(s => s.shortName);
+  const some = l => l.length <= 3 ? listNames(l) : `${l[0]}, ${l[1]} and ${l.length - 2} more schools`;
+  const pick = of('pickup'), on = of('onsite'), near = of('nearby');
+  if (pick.length) return `Picks up from ${some(pick)}.`;
+  if (on.length) return on.length === 1 && fullName(p).includes(on[0]) ? '' : `Runs at ${some(on)}.`;
+  return near.length ? `Near ${some(near)}.` : '';
+};
+const programDescription = (p, kinds, reviews) => {
+  const rest = kinds.filter(k => k !== 'after');
+  const word = { weekend: 'weekend classes', off: 'day camps when school is closed', summer: 'summer camp' };
+  const what = `${fullName(p)}: ${String(p.what || '').replace(/\.$/, '')}.`;
+  let served = servedShort(p), out = fitDescription(what);
+  if (picksUp(p) && !/pick(?:s|ed)?[- ]?up/i.test(out)) for (const x of [served, served.replace(/from .*/, `from ${plural(servedBy(p).filter(s => p.schools[s.id].relation === 'pickup').length, 'school', 'schools')}.`)]) {
+    const kept = fitDescription(what, DESC_MAX - x.length - 1);
+    if (!kept.endsWith('…')) { out = kept; served = x; break; }
+  }
+  const more = [served, rest.length ? (t => t.charAt(0).toUpperCase() + t.slice(1) + '.')(`${kinds.includes('after') ? 'also ' : ''}${listNames(rest.map(k => word[k]))}`) : '',
+    !p._grades || !p._grades.length ? '' : `${p._grades.length > 1 ? 'Grades' : 'Grade'} ${gradeText(p)}${p.pickupBy && kinds.includes('after') ? `, until ${p.pickupBy}` : ''}.`,
+    kinds.includes('after') ? 'Hours, cost and how to register.' : 'Dates, hours, cost and how to register.', reviews ? 'Parent reviews.' : ''];
+  for (const x of more) if (x && `${out} ${x}`.length <= DESC_MAX) out += ` ${x}`;
+  return out;
 };
 
 // A long row on a program's page shows its first two lines; a tap opens the rest. It is a <details>, so it works
@@ -2254,7 +2311,7 @@ ${schoolRows}
     '@type': address ? 'LocalBusiness' : 'Organization',
     '@id': url + '#program',
     name: fullName(p), description: p.what, url: p.website,
-    ...(address ? { address: `${address}, Philadelphia, PA` } : {}),
+    ...placeLd(address, fullName(p)),
     ...(p.phone ? { telephone: '+1-' + p.phone } : {}),
     areaServed: served.map(s => ({ '@type': 'School', name: s.name, address: s.address })),
     ...(revs.length ? {
@@ -2263,10 +2320,9 @@ ${schoolRows}
     } : {}),
   };
   const crumbs = { '@type': 'BreadcrumbList', itemListElement: [[cfg.siteName, cfg.siteUrl + '/'], camp ? (p.daysOff ? ['Day-camp programs', `${cfg.siteUrl}/${dayCampsPath}`] : ['Weekend classes', `${cfg.siteUrl}/${weekendPath}`]) : ['Programs', cfg.siteUrl + '/programs/'], [fullName(p), url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
-  const KIND_WORD = { after: 'after school', weekend: 'weekend classes', off: 'day camps when school is closed', summer: 'summer camp' };
   return layout({
     title: programTitle(p),
-    description: camp ? `${fullName(p)}: ${String(p.what || '').replace(/\.$/, '')}. ${(t => t.charAt(0).toUpperCase() + t.slice(1))(kinds.map(k => KIND_WORD[k]).join(', '))}: dates, hours, grades and how to register.` : `${fullName(p)}: ${String(p.what || '').replace(/\.$/, '')}. ${servedSummary(p)}. ${kinds.length > 1 ? 'Also ' + kinds.slice(1).map(k => KIND_WORD[k]).join(', ') + '. ' : ''}Grades, hours, cost, registration and parent reviews.`,
+    description: programDescription(p, kinds, revs.length),
     pathName: programPath(p), depth: D, current: null, hero, body, ...(p.hidden ? { noindex: true } : {}),
     jsonLd: { '@context': 'https://schema.org', '@graph': [thing, crumbs, ...[tied && !p.hidden && campEventLd(tied, url)].filter(Boolean)] },
   });
@@ -2349,7 +2405,7 @@ function typesPage() {
   <div class="chips-row big">${typeChips(1)}</div>
   <p>${T(`A program can sit in more than one group: a rec center is also aftercare, and a school’s clubs may include music and chess.`)}</p>
 </section>`;
-  return layout({ title: 'Programs, classes and camps by type', description: `Browse Philadelphia after-school programs, weekend classes, day camps and summer camps by type: ${listNames(liveTypes().map(t => t.label.toLowerCase()))}.`, pathName: 'types/', depth: 1, current: null, hero, body, showStreet: 'parked',
+  return layout({ title: 'Philadelphia kids’ programs, classes and camps by type', description: `Browse Philadelphia after-school programs, weekend classes, day camps and summer camps by type: ${listNames(liveTypes().map(t => t.label.toLowerCase()))}.`, pathName: 'types/', depth: 1, current: null, hero, body, showStreet: 'parked',
     jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: liveTypes().map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.label, url: `${cfg.siteUrl}/types/${t.id}/` })) } });
 }
 function typePage(t) {
@@ -2417,7 +2473,7 @@ ${kindSections(byKind, D, { lead: { after: T(`A program that doesn’t publish i
   <p>${T(`Day camps run on dates, not weekdays, and summer camps by the week:`)} <a href="${link(dayCampsPath, D)}">${T(`day-camp programs`)}</a> · <a href="${link(campsPath, D)}">${T(`summer camps`)}</a>.</p>
 </section>`;
   return layout({
-    title: 'Programs by day of the week, Monday to Sunday',
+    title: 'After-school and weekend programs in Philadelphia, by day',
     description: `After-school programs and weekend classes for kids in Philadelphia by day of the week: what runs on each weekday, Saturday and Sunday, with grades, cost and how to register.`,
     pathName: byDayPath, depth: D, current: null, hero, body,
     jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: [...byKind.after, ...byKind.weekend.filter(p => !byKind.after.includes(p))].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: fullName(p), url: `${cfg.siteUrl}/${programPath(p)}` })) },
@@ -2480,7 +2536,7 @@ ${rows}
   <p>${T(`Each of these has a page showing what’s close to it, where you can ask for it and be told when it’s added.`)}</p>
   <ul class="plain cols">${uncovered.map(x => `<li><a href="${link(uncoveredPath(x), 1)}">${esc(x.name)}</a></li>`).join('')}</ul>
 </section>` : ''}`;
-  return layout({ title: 'Schools', description: `Find after-school programs by school in Philadelphia. ${listNames(schools.map(s => s.shortName))} are covered so far; ask for yours.`, pathName: 'schools/', depth: 1, current: 'schools/', hero, body, showStreet: 'parked',
+  return layout({ title: 'Find after-school programs by school in Philadelphia', description: `Find after-school programs by school in Philadelphia. ${listNames(schools.map(s => s.shortName))} are covered so far; ask for yours.`, pathName: 'schools/', depth: 1, current: 'schools/', hero, body, showStreet: 'parked',
     jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Schools', itemListElement: [...schools].sort((a, b) => a.shortName.localeCompare(b.shortName)).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: `${cfg.siteUrl}/${x.id}/` })) } });
 }
 
@@ -2522,6 +2578,13 @@ function askPanel(D, x) {
   </div>` : `${T(`Know which programs pick up from this school?`)} <a href="${link('suggest/', D)}?kind=school${x ? `&amp;newschool=${encodeURIComponent(x.name)}` : ''}">${T(`Tell us, and it gets covered faster.`)}</a></p>
   </div>`}`;
 }
+// The schools closest to one with no page yet, covered or not, within two miles: a parent whose school has little near it
+// can look next door, and search engines reach each of these pages from more than the one long list on /schools/. A
+// school whose own page is kept out of search (fewer than three things near it) isn't one of them.
+const schoolsBy = x => finderNear().filter(y => y.id !== x.id).map(y => [y.href, y.name, milesApart([x.lat, x.lng], y.at)]).filter(y => y[2] <= 2).sort((a, b) => a[2] - b[2] || a[1].localeCompare(b[1])).slice(0, 6);
+const finderNear = (() => { let got; return () => got || (got = [
+  ...schools.filter(s => SCHOOL_LL[s.id]).map(s => ({ id: s.id, href: `${s.id}/`, name: s.shortName, at: SCHOOL_LL[s.id] })),
+  ...uncoveredIndexed().map(y => ({ id: y.id, href: uncoveredPath(y), name: y.name, at: [y.lat, y.lng] }))]); })();
 function uncoveredSchoolPage(x) {
   const D = 2, row = finderData.schools.find(y => y[0] === x.id), near = nearbyFor(x);
   const total = near.after.length + near.weekend.length + near.camps.length;
@@ -2550,7 +2613,7 @@ ${near.after.map(([p, m]) => `<a class="prow" href="${link(programPath(p), D)}">
     <h2>${T(`Weekend classes within two miles`)}</h2>
     <p>${T(`Saturday and Sunday classes take children from any school.`)}</p>
     <div class="schools">
-${near.weekend.map(([p, m]) => `<a class="prow" href="${link(weekendPath, D)}#${esc(p.id)}"><h3>${esc(p.name)}</h3><span class="what">${esc(p.weekend.summary)}</span><span class="tally">${milesPill(m)}${p.weekend.days.map(d => `<span class="pill nearby">${WEEKEND_DAY[d]}</span>`).join('')}${programHoods(p).map(n => `<span class="pill hood">${esc(n)}</span>`).join('')}</span></a>`).join('\n')}
+${near.weekend.map(([p, m]) => `<a class="prow" href="${link(weekendPath, D)}#${esc(p.id)}"><h3>${esc(p.name)}</h3><span class="what">${esc(firstSentences(p.weekend.summary))}</span><span class="tally">${milesPill(m)}${p.weekend.days.map(d => `<span class="pill nearby">${WEEKEND_DAY[d]}</span>`).join('')}${programHoods(p).map(n => `<span class="pill hood">${esc(n)}</span>`).join('')}</span></a>`).join('\n')}
     </div>
     <p><a class="btn" href="${link(weekendPath, D)}">${T(`All weekend classes`)}</a></p>
   </section>` : ''}
@@ -2566,15 +2629,19 @@ ${near.camps.map(([c, m]) => `<a class="prow" href="${campLink(c, D)}"><h3>${esc
     <p>${closest && closest.miles <= 2 ? T(`The closest school with a page is {name}, about {miles} away. Programs that serve it may reach {school} too, but ask each one.`, { name: closest.name, miles: closest.miles === 1 ? '1 mile' : closest.miles + ' miles', school: x.name }) : T(`No school with a page is close by yet. You can still browse by neighborhood or look through every program.`)}</p>
     <div class="actions">${closest && closest.miles <= 2 ? `<a class="btn" href="${link(closest.id + '/', D)}">See ${esc(closest.name)}</a>` : ''}<a class="btn" href="${link('neighborhoods/', D)}">${T(`Browse by neighborhood`)}</a><a class="btn" href="${link('all-programs/', D)}">${T(`All programs`)}</a></div>
   </section>
-  <section class="section" id="req-search">
+  ${schoolsBy(x).length ? `<section class="section" id="schools-by">
+    <h2>${T(`Other schools close by`)}</h2>
+    <p class="chips-row">${schoolsBy(x).map(([href, name]) => `<a class="btn" href="${link(href, D)}">${esc(name)}</a>`).join('')}</p>
+  </section>
+  ` : ''}<section class="section" id="req-search">
     <h2>${T(`Look up another school`)}</h2>
     ${finderBox(D, `School name`)}
   </section>
 </div>`;
   const url = `${cfg.siteUrl}/${uncoveredPath(x)}`;
   return layout({
-    title: `After-school programs near ${x.name}`,
-    description: `What’s near ${x.name} in Philadelphia: ${plural(near.after.length, 'after-school program', 'after-school programs')} within a mile, plus weekend classes and summer camps close by. Ask for the school to be covered.`,
+    title: firstFit(`After-school programs near ${x.name}, Philadelphia`, `After-school programs near ${x.name}`, `After school near ${x.name}`, `Aftercare near ${x.name}`),
+    description: `What’s near ${x.name} in Philadelphia: ${plural(near.after.length, 'after-school program', 'after-school programs')} within a mile${near.weekend.length + near.camps.length ? `, plus ${listNames([near.weekend.length && 'weekend classes', near.camps.length && 'summer camps'].filter(Boolean))} close by` : ''}. See how far, or ask for the school to be covered.`,
     pathName: uncoveredPath(x), depth: D, current: null, hero, body, noindex: total < 3,
     jsonLd: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[cfg.siteName, cfg.siteUrl + '/'], ['Schools', cfg.siteUrl + '/schools/'], [x.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   });
@@ -3054,13 +3121,28 @@ ${weekendPrograms.length ? `<section class="section" id="weekends">
   <p class="chips-row">${weekendByArea().map(([a, l]) => `<a class="btn" href="${link(weekendPath, 1)}?hood=${hoodSlug(a)}">${esc(a)} (${l.length})</a>`).join('')}<a class="btn quiet" href="${link(weekendPath, 1)}">${T(`All weekend classes`)}</a></p>
 </section>` : ''}`;
   return layout({
-    title: 'Programs, classes and camps by neighborhood',
+    title: 'Philadelphia kids’ programs and camps by neighborhood',
     description: `After-school programs, weekend classes, camps and schools in ${listNames(hoods.map(h => h.name))}, Philadelphia: what’s based in each neighborhood and who picks up.`,
     pathName: 'neighborhoods/', depth: 1, current: null, hero, body, showStreet: 'parked',
     jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: hoods.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h.name, url: `${cfg.siteUrl}/${hoodPath(h)}` })) },
   });
 }
 
+// A neighborhood's description: the counts of what is there, two names when there's room for them, and the rest of the line.
+const hoodDescription = (h, n) => {
+  const counts = [n.based.length && plural(n.based.length, 'after-school program', 'after-school programs'), n.weekend.length && plural(n.weekend.length, 'weekend class', 'weekend classes'),
+    n.off.length && plural(n.off.length, 'day-camp program', 'day-camp programs'), n.summer.length && plural(n.summer.length, 'summer camp', 'summer camps')].filter(Boolean);
+  let out = `${counts.length ? listNames(counts) : 'Programs and schools'} in ${h.name}, Philadelphia${n.comes.length ? `, plus ${plural(n.comes.length, 'program that picks up', 'programs that pick up')} here from elsewhere` : ''}.`;
+  const names = n.based.map(fullName), some = names.length > 2 ? [3, 2].map(k => ` Programs include ${listNames(names.slice(0, k))}.`) : [];
+  for (const x of [some.find(x => out.length + x.length <= DESC_MAX), ' Hours, cost, pickup and reviews.']) if (x && out.length + x.length <= DESC_MAX) out += x;
+  return out;
+};
+// A neighborhood's title says only what its page has: "and camps" on a page with none sends a parent back to the results.
+const hoodTitle = (name, n) => {
+  const kinds = (after, weekend) => listNames([n.after && after, n.weekend && weekend, n.camps && 'camps'].filter(Boolean)) || 'schools and programs';
+  const long = kinds('after-school programs', 'weekend classes'), short = kinds('after school', 'weekends');
+  return firstFit(`${name}, Philadelphia: ${long}`, `${name}, Philadelphia: ${short}`, `${name}: ${long}`, `${name}: ${short}`, `${name}, Philadelphia`);
+};
 function neighborhoodPage(h) {
   const D = 2;
   const here = new Set(h.programs.map(p => p.id));
@@ -3126,8 +3208,8 @@ ${SCHOOL_SEARCH && hoodTypes(h).length ? `<section class="section" id="kinds-her
 </section>`;
   const url = `${cfg.siteUrl}/${hoodPath(h)}`;
   return layout({
-    title: firstFit(`${h.name}, Philadelphia: after-school programs, weekend classes and camps`, `${h.name}, Philadelphia: after-school programs and camps`, `${h.name}: after-school programs and camps`),
-    description: `${plural(based.length, 'after-school program', 'after-school programs')} based in ${h.name}, Philadelphia${comes.length ? `, plus ${comes.length} more that pick up from ${listNames(h.schools.map(s => s.shortName))}` : ''}${wkHere.length ? `, ${plural(wkHere.length, 'weekend class', 'weekend classes')}` : ''}${sumHere.length ? `, ${plural(sumHere.length, 'summer camp', 'summer camps')}` : ''}. Hours, cost, pickup and reviews.`,
+    title: hoodTitle(h.name, { after: based.length + comes.length, weekend: wkHere.length, camps: offHere.length + sumHere.length }),
+    description: hoodDescription(h, { based, comes, weekend: wkHere, off: offHere, summer: sumHere }),
     pathName: hoodPath(h), depth: D, current: null, hero, body,
     jsonLd: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'ItemList', name: `Programs in ${h.name}`, itemListElement: [...[...based, ...comes].map(p => [fullName(p), programPath(p)]), ...wkHere.filter(p => !based.includes(p) && !comes.includes(p)).map(p => [fullName(p), programPath(p)]), ...sumHere.filter(c => !c.program).map(c => [c.name, campPath(c)])].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, url: `${cfg.siteUrl}/${path}` })) },
@@ -3941,7 +4023,9 @@ ${rest.map(p => `    <li><a href="${link(programPath(p), D)}">${esc(fullName(p))
 </section>
 </div>`;
   const generic = /professional development|conferences/i.test(d.name);
-  const title = d.end ? `${label} camps in Philadelphia, ${shortDate(d.date)} to ${shortDate(d.end)}` : generic ? `No school ${monthDay(d.date)}, ${year}: day camps in Philadelphia` : `${label} ${year}: day camps in Philadelphia (${shortDate(d.date)})`;
+  // In the title the day goes by what parents type, "MLK Day" and "Spring break"; its full name is the page's heading.
+  const typed = label.replace(/^Dr\. Martin Luther King Jr\. Day$/, 'MLK Day').replace(/ and Good Friday$/, '');
+  const title = d.end ? firstFit(...(d.end.startsWith(year) ? [`${typed} camps in Philadelphia, ${shortDate(d.date)} to ${shortDate(d.end)}, ${year}`] : []), `${typed} camps in Philadelphia, ${shortDate(d.date)} to ${shortDate(d.end)}`) : generic ? `No school ${monthDay(d.date)}, ${year}: day camps in Philadelphia` : `${typed} ${year}: day camps in Philadelphia (${shortDate(d.date)})`;
   const description = open.length
     ? `${open.length} day ${open.length === 1 ? 'camp' : 'camps'} listed for ${label}, ${when}, ${year}, when Philadelphia district schools are closed: what each runs, where it is and how to sign up.`
     : `Philadelphia district schools are closed for ${label}, ${when}, ${year}. No listed program has posted a camp for it yet; see which ones run camps on days off.`;
@@ -3989,6 +4073,9 @@ ${chartRows}
 `;
   return { noDates, dated, days, chartSection, cards };
 }
+// A day off nobody planned: where a snow day or a late opening is announced, on the pages about the planned ones.
+const closingsLine = D => !CLOSURES.families || PREVIEW ? '' : `<p>${T(`Closed for snow, or opening late?`)} <a href="${link('closures/', D)}">${T(`School closings and early dismissals`)}</a> ${T(`has the District’s announcement and which programs say they’re open.`)}</p>
+  `;
 const offFacts = () => `<div class="facts">
       <span>School year <b>${esc(daysOff.schoolYear)}</b></span>
       <span><b>${offDays.reduce((n, d) => n + d.dates.filter(y => y >= TODAY).length, 0)}</b> days off to come</span>
@@ -4025,7 +4112,7 @@ ${pageNav(`<div class="tabs view-switch page-views" id="off-page-views" role="gr
   <ul class="plain off-dates">
 ${offDays.map(d => { const n = campsOn(d).length; return `    <li data-until="${d.until}"><a href="${link(dayPath(d), D)}"><b>${d.end ? `${shortDate(d.date)} – ${shortDate(d.end)}` : dayDate(d.date)}</b> <span>${esc(d.name)}</span></a> <span class="pill ${n ? 'onsite' : 'nearby'}">${n ? `${n} ${n === 1 ? 'camp' : 'camps'} posted` : 'None posted yet'}</span>${d.note ? ` <span class="hint">${esc(d.note)}</span>` : ''}</li>`; }).join('\n')}
   </ul>
-  <p class="src">Calendar: <a href="${esc(daysOff.source.url)}" target="_blank" rel="noopener">${esc(daysOff.source.label)}</a></p>
+  ${closingsLine(D)}<p class="src">Calendar: <a href="${esc(daysOff.source.url)}" target="_blank" rel="noopener">${esc(daysOff.source.label)}</a></p>
 </section>
 <section class="section" id="plan-it">
   <h2>${T(`Plan each day off`)}</h2>
@@ -4123,12 +4210,12 @@ ${jumpNav()}
 ${chartSection}
 <section class="section" id="more">
   <p><a class="btn" href="${link(dayCampsPath, D)}">${T(`Every day off this year, and who runs camps`)}</a></p>
-  <p class="hint">${T(`Dates come from each program’s own website. Check with the program before you count on a spot.`)}</p>
+  ${closingsLine(D)}<p class="hint">${T(`Dates come from each program’s own website. Check with the program before you count on a spot.`)}</p>
 </section>
 </div>`;
   return layout({
-    title: `Plan the days off school`,
-    description: `A free planner for the days School District of Philadelphia schools are closed in ${daysOff.schoolYear}: where each child will be, who’s open, and what’s left to sign up for.`,
+    title: `Philadelphia school days off ${daysOff.schoolYear}, with a free planner`,
+    description: `The days off still to come for School District of Philadelphia schools in ${daysOff.schoolYear}, who posts a camp for each, and a free planner for your kids.`,
     pathName: offPath, depth: D, current: offPath, hero, body, next: GATE ? 'daysoff' : '', showStreet: 'dayoff', scripts: (GROUPS ? groupsScript(D) : '') + kitScript(D),
     shareImage: { file: 'share-days-off.png', alt: `${cfg.siteName} day-off programs: a park on a morning with no school, a kite going up and a school bus parked` },
   });
@@ -9289,7 +9376,7 @@ ${near.map(([x, m]) => `<a class="prow" href="${campLink(x, D)}"><h3>${esc(x.nam
   const url = `${cfg.siteUrl}/${campPath(c)}`;
   const desc = [campAges(c), campWeeksShort(c), campHoursShort(c), campPrice(c)].filter(Boolean).join(', ');
   return layout({
-    title: (where => c.season >= year ? firstFit(`${c.name}: summer camp ${year} ${where}`, `${c.name}: summer camp ${year}`, `${c.name}: summer camp ${where}`) : `${c.name}: summer camp ${where}`)(c.town ? 'near Philadelphia' : 'in Philadelphia'),
+    title: campTitle(c),
     // Everything, when it fits; when it doesn't, the ages and the weekly price stay up front, in brackets after the name,
     // and the summary follows (ended at a sentence or clause by layout()).
     description: (full => full.length <= DESC_MAX ? full : `${c.name}${(f => f ? ` (${f})` : '')([campAges(c), campPrice(c)].filter(Boolean).map(x => x.charAt(0).toLowerCase() + x.slice(1)).join(', '))}: ${c.what.replace(/\.$/, '')}.`)(`${c.name}: ${c.what.replace(/\.$/, '')}. ${desc ? desc + '. ' : ''}Weeks, hours, cost and how to sign up.`),
@@ -9339,7 +9426,7 @@ ${filterBar({ list: shaped, depth: D, leads: 'summer', show: { grade: false, age
 <p class="hint">${T(`Grades here are worked out from each camp’s ages, so check the ages on the camp’s page. Each camp has its own page with everything it posts.`)}</p>
 ${noMatch(D)}
 ${sc.sections}
-${planLine(T(`Line up a camp for every week of the summer, or see which camps run in each week first.`), [[link(summerPath, D), T(`Plan your summer`)]])}
+${planLine(T(`Line up a camp for every week of the summer, or see which camps run in each week first.`), [[link(summerPath, D), T(`Plan your summer`)], [link(weeksPath, D), T(`Which camps run each week`)]])}
 ${todo.length ? `<section class="section">
   <h2>${T(`Camps we haven’t been able to read yet`)}</h2>
   <p>${T(`These run day camps in or near the city too. Their details go up once we’ve read them on the camp’s own site.`)}</p>
@@ -9459,7 +9546,7 @@ function closuresPage() {
   </section>
   <script type="application/json" id="closures-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 </div>`;
-  return layout({ title: 'School closings, late openings and early dismissals in Philadelphia', description: 'When Philadelphia schools close, open late or dismiss early: the District’s announcement, and which after-school programs say they’re open.', pathName: closuresPath, depth: D, hero, body });
+  return layout({ title: 'Philadelphia school closings, delays and early dismissals', description: 'When Philadelphia schools close, open late or dismiss early: the District’s announcement, and which after-school programs say they’re open.', pathName: closuresPath, depth: D, hero, body });
 }
 function closuresAnswerPage() {
   const D = 2;
@@ -9567,7 +9654,7 @@ const weekendAreas = p => campAreas({ neighborhoods: programHoods(p) });
 const weekendByArea = () => [...CAMP_AREAS.map(a => a[0]), 'Elsewhere in the city'].map(a => [a, weekendPrograms.filter(p => weekendAreas(p)[0] === a)]).filter(([, l]) => l.length);
 const weekendRow = (p, depth) => `<a class="prow" href="${link(weekendPath, depth)}#${esc(p.id)}">
   <h3>${esc(p.name)}</h3>
-  <span class="what">${esc(p.weekend.summary)}</span>
+  <span class="what">${esc(firstSentences(p.weekend.summary))}</span>
   <span class="tally">${p.weekend.days.map(d => `<span class="pill nearby">${WEEKEND_DAY[d]}</span>`).join('')}${programHoods(p).map(n => `<span class="pill hood">${esc(n)}</span>`).join('')}<span class="hint">Grades ${esc(gradeText(p.weekend._grades !== undefined ? { ...p, _grades: p.weekend._grades } : p))}</span></span>
 </a>`;
 function weekendPage() {
@@ -9670,7 +9757,7 @@ function allProgramsPage() {
   </ul>
 </section>`;
   return layout({
-    title: 'All programs: after school, weekends, day camps, summer',
+    title: 'Philadelphia kids’ programs: after school, weekends, camps',
     description: `Every kind of kids’ program on ${cfg.siteName}: ${citywide.length} after-school programs${weekendPrograms.length ? `, weekend classes at ${weekendPrograms.length} places` : ''}${daysOff ? `, ${campPrograms.length} with day camps` : ''}${summerCamps.length ? ` and ${summerCamps.length} summer camps` : ''}.`,
     pathName: allPath, depth: D, current: null, hero, body, showStreet: 'parked',
     jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'All programs', url: `${cfg.siteUrl}/${allPath}`, mainEntity: { '@type': 'ItemList', itemListElement: kinds.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: `${cfg.siteUrl}/${x.ld}` })) } },
