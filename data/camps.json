@@ -3,6 +3,108 @@
  "checked": "2026-10-07",
  "camps": [
   {
+   "id": "philly-inmovement-summer-camp",
+   "name": "Philly InMovement summer camp",
+   "what": "Weekly movement camps in Queen Village and at the Bok building: gymnastics, rock climbing, ninja obstacle courses and group games, an aerials camp with silks and hoop, and gymnastics intensives at Bok.",
+   "types": [
+    "movement"
+   ],
+   "ages": "Kinder Camp ages 4–5; Enrichment, Aerials and Gymnastics Intensive camps ages 6 and up",
+   "ageMin": 4,
+   "season": 2027,
+   "hours": "9 am to 3 pm, Monday to Friday",
+   "extended": "Aftercare 3 to 5 pm, $155.15 a week.",
+   "cost": "$525 a week, enrolled by the full week; four-day weeks are prorated. A 50% deposit is due at enrollment.",
+   "weekly": 525,
+   "price": "paid",
+   "address": "500 Kenilworth St; 700 E Passyunk Ave; 1901 S 9th St (Bok)",
+   "neighborhoods": [
+    "Queen Village",
+    "East Passyunk"
+   ],
+   "phone": "267-239-0844",
+   "website": "https://phillyinmovement.com/summer-camp/",
+   "registerUrl": "https://app.iclasspro.com/parentportal/inmovement",
+   "signup": "Enrollment for summer 2027 opens January 14, 2027. From January 4 to 13, enrollments are at the returning-camper price.",
+   "dates": [
+    {
+     "date": "2027-01-04",
+     "label": "Enrollment at the returning-camper price begins",
+     "kind": "open"
+    },
+    {
+     "date": "2027-01-14",
+     "label": "Enrollment for summer 2027 opens",
+     "kind": "open"
+    }
+   ],
+   "note": "The page is headed Summer Camp 2027 but doesn’t list the weeks. The Intermediate Gymnastics Intensive asks for recent classes at InMovement or an assessment. No refunds after April 1.",
+   "sources": [
+    {
+     "label": "Philly InMovement summer camp",
+     "url": "https://phillyinmovement.com/summer-camp/"
+    },
+    {
+     "label": "inMovement at Bok",
+     "url": "https://phillyinmovement.com/inmovement-at-bok/"
+    }
+   ],
+   "checked": "2026-12-31",
+   "check": {
+    "url": "https://phillyinmovement.com/summer-camp/",
+    "how": "browser",
+    "look": "The gyms and the day enrollment opens are at the top, then a block for each camp with its ages, hours and weekly price. The returning-camper days are in the cancellation policy.",
+    "notes": "No weeks are on the page. The sign-up portal asks for a location first, and may list the weeks once enrollment opens."
+   }
+  },
+  {
+   "id": "northwestern-stables-summer-camp",
+   "name": "Northwestern Stables Summer Camp",
+   "what": "A horse camp on the edge of the Wissahickon: a riding lesson and horse care every morning, in groups by riding level, then crafts, hikes or water play and barn chores.",
+   "types": [
+    "movement",
+    "nature"
+   ],
+   "ages": "Ages 7–13",
+   "ageMin": 7,
+   "ageMax": 13,
+   "season": 2026,
+   "weeks": "June 15 to August 14, 2026, in one-week sessions, none June 29 to July 3",
+   "hours": "9 am to 3 pm, Monday to Friday; no after care",
+   "cost": "$470 a week; a single Spirit Day is $94",
+   "weekly": 470,
+   "price": "paid",
+   "address": "120 W Northwestern Ave",
+   "neighborhoods": [
+    "Chestnut Hill"
+   ],
+   "phone": "215-242-8892",
+   "website": "https://northwesternstables.com/programs/summer-camp/",
+   "signup": "The page still describes summer 2026; no sign-up date for next summer is posted.",
+   "note": "The weeks and prices are summer 2026’s. That year June 29 to July 2 were Spirit Days, booked one day at a time.",
+   "vouch": {
+    "kind": "nonprofit",
+    "ein": "232865409"
+   },
+   "sources": [
+    {
+     "label": "Northwestern Stables: Summer Camp",
+     "url": "https://northwesternstables.com/programs/summer-camp/"
+    },
+    {
+     "label": "About Northwestern Stables",
+     "url": "https://northwesternstables.com/about/"
+    }
+   ],
+   "checked": "2026-12-31",
+   "check": {
+    "url": "https://northwesternstables.com/programs/summer-camp/",
+    "how": "browser",
+    "look": "Cost, hours and the list of weeks are at the top; ages and a typical day are below.",
+    "notes": "The page’s text says a ten-week program, but its list gives eight camp weeks, four single Spirit Days and a week for the riding team only. The nonprofit’s name is on the About page."
+   }
+  },
+  {
    "id": "philly-art-center",
    "name": "Philly Art Center",
    "what": "Kids make 2-D and 3-D art around weekly themes, with outdoor play and story breaks. Tweens take specialty studio camps.",

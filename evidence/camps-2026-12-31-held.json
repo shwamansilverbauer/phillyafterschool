@@ -1,0 +1,629 @@
+{
+  "run": "camps-2026-12-31-held",
+  "items": [
+    {
+      "item": "camp:philly-inmovement-summer-camp",
+      "kind": "new-listing",
+      "listing": "c:philly-inmovement-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Philly InMovement summer camp",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Summer Camp 2027",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Weekly movement camps in Queen Village and at the Bok building: gymnastics, rock climbing, ninja obstacle courses and group games, an aerials camp with silks and hoop, and gymnastics intensives at Bok.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "gymnastics, rock climbing, ninja obstacle courses, sports, group games, relay races and more!",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "Weekly movement camps in Queen Village and at the Bok building: gymnastics, rock climbing, ninja obstacle courses and group games, an aerials camp with silks and hoop, and gymnastics intensives at Bok.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Your child will explore apparatuses such as Silks, Lyra (hoop), Hammock and Dance Trapeze.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "movement"
+          ],
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Join us for an array of physical activities; gymnastics, rock climbing, ninja obstacle courses",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Kinder Camp ages 4–5; Enrichment, Aerials and Gymnastics Intensive camps ages 6 and up",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Kinder Camp – East Passyunk Ave. 4-5yrs",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Kinder Camp ages 4–5; Enrichment, Aerials and Gymnastics Intensive camps ages 6 and up",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Enrichment Camp – Kenilworth St. 6yrs+",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Kinder Camp ages 4–5; Enrichment, Aerials and Gymnastics Intensive camps ages 6 and up",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Aerials Camp – Kenilworth St. 6yrs+",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Kinder Camp ages 4–5; Enrichment, Aerials and Gymnastics Intensive camps ages 6 and up",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Beginner & Intermediate Intensive Camp – Bok 6yrs+",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 4,
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Kinder Camp – East Passyunk Ave. 4-5yrs",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2027,
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Summer Camp 2027",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3 pm, Monday to Friday",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Monday to Friday – 9:00 am to 3:00 pm",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Aftercare 3 to 5 pm, $155.15 a week.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Monday to Friday – 3:00 pm to 5:00 pm",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "extended",
+          "old": null,
+          "new": "Aftercare 3 to 5 pm, $155.15 a week.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "$155.15 per week, enrollment is for the full week",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$525 a week, enrolled by the full week; four-day weeks are prorated. A 50% deposit is due at enrollment.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "$525 per week, enrollment is for the full week (4 day weeks will be prorated)",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$525 a week, enrolled by the full week; four-day weeks are prorated. A 50% deposit is due at enrollment.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "50% deposit payment will be due at enrollment",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 525,
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "$525 per week, enrollment is for the full week (4 day weeks will be prorated)",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "$525 per week, enrollment is for the full week (4 day weeks will be prorated)",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "500 Kenilworth St; 700 E Passyunk Ave; 1901 S 9th St (Bok)",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "500 Kenilworth St.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "500 Kenilworth St; 700 E Passyunk Ave; 1901 S 9th St (Bok)",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "700 East Passyunk Ave.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "500 Kenilworth St; 700 E Passyunk Ave; 1901 S 9th St (Bok)",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "1901 S 9th St.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Queen Village",
+            "East Passyunk"
+          ],
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Philly inMovement (Queen Village)",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "267-239-0844",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "267-239-0844",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Enrollment for summer 2027 opens January 14, 2027. From January 4 to 13, enrollments are at the returning-camper price.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Enrollment Opens January 14th",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Enrollment for summer 2027 opens January 14, 2027. From January 4 to 13, enrollments are at the returning-camper price.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "January 4th – 13th: Enrollments processed at the Returning Camper Price during this window are nonrefundable.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "Enrollment for summer 2027 opens January 14, 2027. From January 4 to 13, enrollments are at the returning-camper price.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Summer Camp 2027",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04]",
+          "old": null,
+          "new": {
+            "date": "2027-01-04",
+            "label": "Enrollment at the returning-camper price begins",
+            "kind": "open"
+          },
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "January 4th – 13th: Enrollments processed at the Returning Camper Price during this window are nonrefundable.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-04]",
+          "old": null,
+          "new": {
+            "date": "2027-01-04",
+            "label": "Enrollment at the returning-camper price begins",
+            "kind": "open"
+          },
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Summer Camp 2027",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-14]",
+          "old": null,
+          "new": {
+            "date": "2027-01-14",
+            "label": "Enrollment for summer 2027 opens",
+            "kind": "open"
+          },
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Enrollment Opens January 14th",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-14]",
+          "old": null,
+          "new": {
+            "date": "2027-01-14",
+            "label": "Enrollment for summer 2027 opens",
+            "kind": "open"
+          },
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Summer Camp 2027",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page is headed Summer Camp 2027 but doesn’t list the weeks. The Intermediate Gymnastics Intensive asks for recent classes at InMovement or an assessment. No refunds after April 1.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Summer Camp 2027",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page is headed Summer Camp 2027 but doesn’t list the weeks. The Intermediate Gymnastics Intensive asks for recent classes at InMovement or an assessment. No refunds after April 1.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "have taken Gym 2 or Gym 3, or participated in our Fast-track program at InMovement in the last 6 months.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The page is headed Summer Camp 2027 but doesn’t list the weeks. The Intermediate Gymnastics Intensive asks for recent classes at InMovement or an assessment. No refunds after April 1.",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "After April 1st: No refunds will be issued for cancellations or changes.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://phillyinmovement.com/summer-camp/",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "registerUrl",
+          "old": null,
+          "new": "https://app.iclasspro.com/parentportal/inmovement",
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://phillyinmovement.com/summer-camp/]",
+          "old": null,
+          "new": {
+            "label": "Philly InMovement summer camp",
+            "url": "https://phillyinmovement.com/summer-camp/"
+          },
+          "source": "https://phillyinmovement.com/summer-camp/",
+          "quote": "Summer Camp 2027",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://phillyinmovement.com/inmovement-at-bok/]",
+          "old": null,
+          "new": {
+            "label": "inMovement at Bok",
+            "url": "https://phillyinmovement.com/inmovement-at-bok/"
+          },
+          "source": "https://phillyinmovement.com/inmovement-at-bok/",
+          "quote": "inMovement at Bok",
+          "read": "2026-12-31",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:northwestern-stables-summer-camp",
+      "kind": "new-listing",
+      "listing": "c:northwestern-stables-summer-camp",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "name",
+          "old": null,
+          "new": "Northwestern Stables Summer Camp",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Registration for 2026 Summer Camp",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "name",
+          "old": null,
+          "new": "Northwestern Stables Summer Camp",
+          "source": "https://northwesternstables.com/about/",
+          "quote": "Northwestern Stables, Inc., is a 501(c)3 nonprofit organization.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A horse camp on the edge of the Wissahickon: a riding lesson and horse care every morning, in groups by riding level, then crafts, hikes or water play and barn chores.",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "All groups prepare their horses for a one-hour lesson with a senior instructor.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A horse camp on the edge of the Wissahickon: a riding lesson and horse care every morning, in groups by riding level, then crafts, hikes or water play and barn chores.",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Campers assist with feeding the horses their grain, sweeping the barn, and caring for the tack.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "what",
+          "old": null,
+          "new": "A horse camp on the edge of the Wissahickon: a riding lesson and horse care every morning, in groups by riding level, then crafts, hikes or water play and barn chores.",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "A popular time of day where the campers toss horse shoes, go on hikes, or cool down with water play.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "types",
+          "old": null,
+          "new": [
+            "movement",
+            "nature"
+          ],
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Northwestern Stables offers an exciting hands-on equestrian experience for children ages 7 to 13.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "ages",
+          "old": null,
+          "new": "Ages 7–13",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "hands-on equestrian experience for children ages 7 to 13.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "ageMin",
+          "old": null,
+          "new": 7,
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "children ages 7 to 13",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "ageMax",
+          "old": null,
+          "new": 13,
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "children ages 7 to 13",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "season",
+          "old": null,
+          "new": 2026,
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Registration for 2026 Summer Camp",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to August 14, 2026, in one-week sessions, none June 29 to July 3",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Weeks of Camp: June 15-19; June 22-26; July 6-10; July 13-17; July 20-24; July 27-31; August 3-7; August 10-14.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to August 14, 2026, in one-week sessions, none June 29 to July 3",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Spirit Days (single day registration): June 29, June 30, July 1 and July 2",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "weeks",
+          "old": null,
+          "new": "June 15 to August 14, 2026, in one-week sessions, none June 29 to July 3",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Registration for 2026 Summer Camp",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "hours",
+          "old": null,
+          "new": "9 am to 3 pm, Monday to Friday; no after care",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Monday-Friday from 9 am to 3 pm (no after camp care available)",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "cost",
+          "old": null,
+          "new": "$470 a week; a single Spirit Day is $94",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Camp Cost: $470 for one week; $94 for each Spirit Day",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "weekly",
+          "old": null,
+          "new": 470,
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Camp Cost: $470 for one week",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "price",
+          "old": null,
+          "new": "paid",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Camp Cost: $470 for one week",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "address",
+          "old": null,
+          "new": "120 W Northwestern Ave",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "120 W Northwestern Ave, Philadelphia, PA 19118",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "neighborhoods",
+          "old": null,
+          "new": [
+            "Chestnut Hill"
+          ],
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "120 W Northwestern Ave, Philadelphia, PA 19118",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "phone",
+          "old": null,
+          "new": "215-242-8892",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "(215) 242-8892",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "signup",
+          "old": null,
+          "new": "The page still describes summer 2026; no sign-up date for next summer is posted.",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Registration for 2026 Summer Camp",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The weeks and prices are summer 2026’s. That year June 29 to July 2 were Spirit Days, booked one day at a time.",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Registration for 2026 Summer Camp",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "note",
+          "old": null,
+          "new": "The weeks and prices are summer 2026’s. That year June 29 to July 2 were Spirit Days, booked one day at a time.",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Spirit Days (single day registration): June 29, June 30, July 1 and July 2",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "vouch",
+          "old": null,
+          "new": {
+            "kind": "nonprofit",
+            "ein": "232865409"
+          },
+          "source": "https://northwesternstables.com/about/",
+          "quote": "Northwestern Stables, Inc., is a 501(c)3 nonprofit organization.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "website",
+          "old": null,
+          "new": "https://northwesternstables.com/programs/summer-camp/",
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://northwesternstables.com/programs/summer-camp/]",
+          "old": null,
+          "new": {
+            "label": "Northwestern Stables: Summer Camp",
+            "url": "https://northwesternstables.com/programs/summer-camp/"
+          },
+          "source": "https://northwesternstables.com/programs/summer-camp/",
+          "quote": "Registration for 2026 Summer Camp",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://northwesternstables.com/about/]",
+          "old": null,
+          "new": {
+            "label": "About Northwestern Stables",
+            "url": "https://northwesternstables.com/about/"
+          },
+          "source": "https://northwesternstables.com/about/",
+          "quote": "Northwestern Stables, Inc., is a 501(c)3 nonprofit organization.",
+          "read": "2026-12-31",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}
