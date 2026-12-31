@@ -220,6 +220,14 @@ All built by `build.mjs` unless it says otherwise.
   `scripts/snippets.mjs`: whole sentences up to 140 characters, never a cut one) and the listing's own page has all of
   it. The same paragraph used to sit on up to five pages, and a search for CoCo Academy showed the STEM list instead of
   CoCo's page. The search box on a list still finds what it found: it reads the listing, not the row.
+  **A row never reads surer than the full text.** After the opening it keeps any later sentence that says the program
+  may not be running as listed (on hold, sign-ups closed, a day cancelled if too few sign up), has no room (full, sold
+  out, a waitlist), or that what the site has is old or unconfirmed (no dates posted yet, a page that says two things,
+  an entry from 2023, "so ask", "call to confirm"). The words are `UNSURE` in `scripts/snippets.mjs`, and they lean to
+  keeping. A price, what to bring, extra care, a day it is known to be closed and the last day to register are left to
+  the listing's page. A warning worded in a way `UNSURE` doesn't know is still dropped, so write one in the words above,
+  or put it in the first sentence. Test 112 goes through every listing. Between #215 and this fix, both on Dec 31, 2026,
+  21 of the 55 texts that were cut lost one, Skate the Foundry's camps on hold among them.
 
 - **No page that only the sitemap knows.** The week-by-week camp chart (`/summer-camps/weeks/`) is linked from the camps
   list, the closings page (`/closures/`) from the day-camps and days-off pages (`closingsLine()`), and a school with no
