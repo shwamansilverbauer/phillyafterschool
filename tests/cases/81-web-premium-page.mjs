@@ -27,7 +27,7 @@ async function premiumOn(site, key) {
 // Listings nobody in the tests has claimed, asked about or posted for (the tests share one database).
 const used = site => new Set(site.sql('SELECT listing FROM claims UNION SELECT listing FROM requests UNION SELECT listing FROM events UNION SELECT listing FROM space UNION SELECT listing FROM premium').map(r => r.listing));
 const freshProgram = (site, free = false) => { const u = used(site); return programs().find(p => (free ? p.price === 'free' : p.price === 'paid') && !p.scope && !p.clubs && !u.has('p:' + p.id) && Object.keys(p.schools || {}).length); };
-const freshCamp = site => { const u = used(site); return camps().camps.find(c => !c.program && !u.has('c:' + c.id)); };
+const freshCamp = site => { const u = used(site); return camps().camps.find(c => c.price === 'paid' && !c.program && !u.has('c:' + c.id)); };   // (one that charges: a camp free for families has no Sponsored tile)
 const steps = page => page.evaluate(() => (window.dataLayer || []).filter(x => x && x.event === 'pas_claim').map(x => x.step));
 // A manager holding the listings given, with a browser of their own.
 async function manager(ctx, tag, keys) {
