@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { test, ok, eq, deepEq, includes, excludes, matches, someone, ROOT } from '../lib/harness.mjs';
-import { programs } from '../lib/data.mjs';
+import { programs, schools } from '../lib/data.mjs';
 import { asFile, plus, today } from '../lib/events.mjs';
 
 const REPO = 'shwamansilverbauer/phillyafterschool';
@@ -36,10 +36,12 @@ function pages(site, cookie) {
 }
 const last = site => site.sql('SELECT id, who, what, about, line FROM edit_actions ORDER BY id DESC LIMIT 1')[0];
 const count = site => (site.sql("SELECT 1 FROM sqlite_master WHERE name = 'edit_actions'").length ? site.sql('SELECT COUNT(*) AS n FROM edit_actions')[0].n : 0);   // no table until the first line
-// Programs nobody in the tests has touched, with no price posted, so the later files' paid and free ones are left alone.
+// Programs nobody in the tests has touched, with no price posted, so the later files' paid and free ones are left alone;
+// each with a name the site shows as it is (it adds "at Mifflin" to one that runs at that school alone and doesn't say so).
+const plainName = p => { const at = schools().filter(s => p.schools[s.id]); return at.length !== 1 || p.schools[at[0].id].relation !== 'onsite' || p.name.includes(at[0].shortName); };
 const spare = (site, n) => {
   const used = new Set(site.sql('SELECT listing FROM claims UNION SELECT listing FROM requests UNION SELECT listing FROM events UNION SELECT listing FROM space').map(r => r.listing));
-  const list = programs().filter(p => !p.price && !p.scope && !p.clubs && !p.weekend && !(p.notPosted || []).length && Object.keys(p.schools || {}).length && !used.has('p:' + p.id)).slice(-n);
+  const list = programs().filter(p => !p.price && !p.scope && !p.clubs && !p.weekend && !(p.notPosted || []).length && Object.keys(p.schools || {}).length && !used.has('p:' + p.id) && plainName(p)).slice(-n);
   eq(list.length, n, 'listings nobody has touched');
   return list;
 };

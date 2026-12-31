@@ -290,7 +290,7 @@ test('claims by code: off until it’s switched on; then a code goes to the list
   const t = Date.now().toString(36);
   const ON = { test_claim_code: true };
   const held = new Set(site.sql(`SELECT listing FROM claims WHERE status != 'declined'`).map(r => r.listing));   // other tests may hold some
-  const p = programs().find(x => x.email && x.website && !x.clubs && !held.has('p:' + x.id));
+  const p = programs().find(x => x.email && x.email === x.email.toLowerCase() && x.website && !x.clubs && !held.has('p:' + x.id));   // (in lowercase, as the site keeps an address: its start is compared below)
   ok(p, 'a program whose website publishes an email address');
   const key = 'p:' + p.id;
   const pat = ctx.api().as(`pat${t}@example.test`, 'Pat', 'Lee');
