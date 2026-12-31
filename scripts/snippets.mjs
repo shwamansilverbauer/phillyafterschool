@@ -39,14 +39,40 @@ export function fitDescription(text, max = DESC_MAX) {
   return d.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[\s,;:.—–-]+$/, '') + '…';
 }
 
+// How a listing says that a program may not be running as listed, or that what the site has is old or unconfirmed. The
+// words were settled on Dec 31, 2026 from every sentence the rows were dropping. They lean to keeping: one sentence too
+// many makes a row a line longer, one too few sends a parent to a closed door. Not here, because it is simply so: a
+// price, what to bring, extra care, a day it is known to be closed (the row's dates leave that day out), the last day
+// to register. A new way of saying it goes here and in tests/cases/112.
+const UNSURE = [
+  // It may not be running as listed: stopped, stopping, or changing.
+  /\bon hold\b|\bpaused?\b|\bsuspended\b|\bpostponed\b|\bcancell?ed\b|\bdiscontinued\b|\bno longer\b|\bfurther notice\b|\btemporar|\btentative/i,
+  /\b(?:registration|enrollment|sign-?ups?)\b[^.;]{0,25}\bclosed\b|\bmarked closed\b|\bclosed (?:for (?:registration|the season|repairs|renovations?)|when we|until)\b/i,
+  /\b(?:may|might|could|can) change\b|\bsubject to\b|\btoo few\b|\benough (?:children|kids|families|sign)|\bexpected to (?:begin|start|open|reopen|run|return|resume)\b|\b(?:plans?|hopes?) to\b/i,
+  // It runs, with no room in it ("full", but not "full days" or "full of games").
+  /\bsold out\b|\bfully booked\b|\bwait-? ?list|\b(?:is|are|was|were|now|already|as) full\b(?! (?:day|week|of)|-)/i,
+  // When it runs isn't known: nothing posted yet, or the page doesn't say, or says two things.
+  /(?:n[’']t|\bnot)\s+(?:(?:yet|been|always|currently|now)\s+)*(?:posted|listed|published|announced|confirmed|updated|set|final|say|give|list|print|show|name|mention|match|agree|post|confirm|run|running|open|offered|enrolling|taking|accepting)\b/i,
+  /\bno (?:set |new )?(?:dates?|days|hours|times|schedule|sessions)\b|\bso far\b|\byet\b|\bannounced\b|\bTB[AD]\b|\bto be (?:confirmed|determined|decided)\b|\bunconfirmed\b|\bunclear\b|\bin one place\b|\b(?:dates|days|hours|times) here are\b/i,
+  // It sends the parent to find out.
+  /\b(?:so|or) ask\b|\bask\b(?! (?:\w+ )?questions)|\bcall\b|\bconfirm\b|\bdouble-check\b|\bcheck (?:with|before|its|the|for|that|whether|which|back)\b|\bcontact (?:the|them|it)\b/i,
+  // It is old, or only what a page said on the day it was read.
+  /\bwhen (?:we|it was|this was) (?:last )?(?:checked|read|looked)\b|\bwe (?:couldn[’']t|could not)\b|\b(?:page|site|listing) said\b|\blast (?:school )?(?:year|season|summer|fall|autumn|winter|spring|term)\b|\bout of date\b/i,
+  /\bentered in\b|\b(?:is|are|was|were|dates?|dated) from (?:the |last |early |late |spring |summer |fall |winter )*20\d\d\b|\bstill (?:describes?|shows?|lists?|says?|gives?)\b/i,
+];
+
 // The opening of a longer text, for a row on a list: the whole sentences that fit in max, or, when those say too little
 // ("Free."), up to the end of the next one, however long. A sentence is never cut, so a row never drops half a fact. The
 // rest is on the listing's own page, which is then the one place that says it all: a paragraph repeated on five lists
 // gives a search engine no reason to pick the listing.
+// But a row never reads surer than the full text: a later sentence that says the listing may not hold (UNSURE) stays,
+// after the opening. "Skateboard camps for ages 7–13" on its own reads as running, and those camps are on hold.
 const OPENING = 40;
 export function firstSentences(text, max = 140) {
   const d = String(text || '').replace(/\s+/g, ' ').trim();
   if (d.length <= max) return d;
   const ends = [...sentenceEnds(d), d.length], fits = ends.filter(at => at <= max).pop() || 0;
-  return d.slice(0, fits >= OPENING ? fits : ends.find(at => at > fits));
+  const opening = fits >= OPENING ? fits : ends.find(at => at > fits);
+  const later = ends.filter(at => at > opening).map((at, i, all) => d.slice(i ? all[i - 1] : opening, at).trim());
+  return [d.slice(0, opening), ...later.filter(s => UNSURE.some(re => re.test(s)))].join(' ');
 }
