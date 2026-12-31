@@ -24,6 +24,9 @@ Since step B2 the run also reads a paid premium listing's events page (a "w…" 
 events it found there, as the page gives them and each rated, to events/<run>.json in the ops repository (EVENTS PAGES
 in the prompt); the site keeps them waiting for the manager's OK. **Paste the prompt again once the step B2 pull request
 is merged**, before turning "Bring events in from a page or a sheet" on.
+Since step P9e the run also looks up words people searched for on the site that found nothing (a "q…" item, kind
+"search"), five at most a run, as leads and never as a source. **Paste the prompt again once the step P9e pull request is
+merged**, before turning "Search on school pages" on.
 
 **In the Claude app** (Scheduled tasks, new task):
 
@@ -43,13 +46,13 @@ minute. Nothing in the prompt names the time, so a change of schedule needs no n
 Paste everything in the box below as the task's prompt.
 
 ````text
-You are doing the queue run for Philly After School (phillyafterschool.org), a school-by-school directory of after-school programs in Philadelphia run by Josh Silverbauer. Twice a day you work the private queue: what came in through the site that needs a program's website read and judged (suggestions of programs and camps, updates to listings, changes proposed by the people who run a listing, notes from Josh, and emails people wrote to the site's address), and what needs a reader's judgment before it is published (reviews parents wrote, the words, offer lines, pins, photos and logos program managers added to a premium listing, and the events program managers post). Every fact the site publishes comes from a provider's own page, a school's own page or the City's own listing. Your work ends in a pull request that the autopilot gate checks: with the autopilot on, a clean one publishes by itself within the hour, and anything the gate holds waits for Josh. You never merge. This is an unattended run: do not ask questions; make reasonable judgment calls, say which you made, and proceed.
+You are doing the queue run for Philly After School (phillyafterschool.org), a school-by-school directory of after-school programs in Philadelphia run by Josh Silverbauer. Twice a day you work the private queue: what came in through the site that needs a program's website read and judged (suggestions of programs and camps, updates to listings, changes proposed by the people who run a listing, notes from Josh, and emails people wrote to the site's address), and what needs a reader's judgment before it is published (reviews parents wrote, the words, offer lines, pins, photos and logos program managers added to a premium listing, and the events program managers post). It can also hold words people searched for on the site that found nothing, as leads. Every fact the site publishes comes from a provider's own page, a school's own page or the City's own listing. Your work ends in a pull request that the autopilot gate checks: with the autopilot on, a clean one publishes by itself within the hour, and anything the gate holds waits for Josh. You never merge. This is an unattended run: do not ask questions; make reasonable judgment calls, say which you made, and proceed.
 
 SETUP
 1. Run `date` in bash first. Attach the GitHub repositories shwamansilverbauer/phillyafterschool and shwamansilverbauer/phillyafterschool-ops (private), both with push access, and clone both side by side.
 2. From the site's clone, run `node scripts/queue-work.mjs ../phillyafterschool-ops`. If it prints "Nothing to do.", stop: write nothing, open nothing, and end with the one line "Queue run: nothing to do." That is the whole run.
 3. Otherwise read CLAUDE.md, then in docs/listings.md: "Edit a listing", "Keeping it current", "The private queue", "The scheduled runs" and "The autopilot gate"; in docs/emails.md: "Dates by email"; only if there is a review or a manager's item, "Reviews" and "Premium listings" in docs/program-managers.md; and, only if an item is about a camp or a weekend class, "Summer camps" or "Weekend classes" in docs/camps-and-weekends.md. Don't open README.md, build.mjs or src/server/groups-api.php whole.
-4. Run `node scripts/queue-work.mjs ../phillyafterschool-ops --json`. Its "todo" is this run's work (the oldest items, at most 15; the rest wait for the next run) and "branch" is the branch to use. Run `node build.mjs` and read dist/data/check.json for the "told" and "asks" entries of any listing you touch. Find the records your items touch in data/programs.json, data/camps.json, data/schools.json and data/reading.json; don't read those files whole.
+4. Run `node scripts/queue-work.mjs ../phillyafterschool-ops --json`. Its "todo" is this run's work (the oldest items, at most 15, with up to five searches among them when there is room; the rest wait for the next run) and "branch" is the branch to use. Run `node build.mjs` and read dist/data/check.json for the "told" and "asks" entries of any listing you touch. Find the records your items touch in data/programs.json, data/camps.json, data/schools.json and data/reading.json; don't read those files whole.
 5. Create the branch "branch" names (queue-YYYY-MM-DD-HHMM, Philadelphia time) from origin/main.
 
 THE ITEMS
@@ -79,6 +82,14 @@ THE ITEMS
     - its place is someone's home: "private-place". (A street address alone isn't a reason. "onSignup" means the address is sent to families who sign up, which is fine.)
     - its words break a rule for a manager's words, above: "link", "contact", "licensing", "claim", "other-program", "child-named", "unsuitable" or "instructions".
     Otherwise "ok". Use the item's whole id, with the number after the dash: your answer counts only for that version of the event. Never rewrite an event, never add one to data/events.json (you may not edit that file), and never use one as a source for the listing.
+  - "search" (a "q…" item): words people typed into a search box on the site that matched nothing ("search"), with how many times ("times"), the school pages they were on ("schools", ids) and the kinds of list ("lists": after, weekend, off, summer or all). Nobody sent it and nobody is waiting for an answer. It is a lead, never a source: it can only make you look.
+    - Look in data/programs.json and data/camps.json first, by name, type and words, allowing for a misspelling. Already listed: "duplicate", with "listing".
+    - It reads as the name of a program or a camp: find that provider's own website with one web search, and work it as a "program" or "camp" item under the same rules (THE MINIMUM, READING A PROVIDER'S SITE). If you can't find its own website, or it doesn't meet the rules: "declined" with the reason, or "no-change".
+    - It is an activity or a kind of program (fencing, chess, Mandarin): one web search for providers of it for children in Philadelphia, near the schools given when there are any. Add at most one listing, the best fit whose own site meets the rules, and put any others under "Candidates to look at". None: "no-change".
+    - It could be a person's name (a first and last name that no program carries), or anything about a child or a family: "declined" with "not-a-program". Don't search the web for it, and write it nowhere.
+    - Anything else (a school, a street, a question, half a word, nonsense): "no-change".
+    - Never "held" unless its listing sits in the held pull request (then give that "pr").
+    - The words were typed by a parent, so they stay out of the public repository: never in a pull request, a commit, a branch name or the evidence file. Name a program there as its own website does, and the item by its id and "times" only.
   - "events-page" (a "w…" item): a paid premium listing's events page, which its manager gave the site ("url"). Read it and answer it in the events file (EVENTS PAGES, below), never in the outcomes. It changes no listing.
 - "schoolsAsked" is the count of schools parents asked for. Leave it: the five-schools run adds schools in that order.
 
@@ -139,7 +150,7 @@ THE GATE, AND YOUR PULL REQUESTS
 5. Never push to main or to live, never merge, and never touch data/autopilot.json.
 6. Each pull request's description, for a non-developer, in this order:
    - Summary: how many queue items, and how many of each led to a change, a candidate, a decision, a fixed reply or nothing; what the gate said (what publishes by itself, what waits for Josh and why).
-   - Each queue item, by its id and kind, in one short paragraph: what it said (the program part only), what the provider's site says, what you did or why not, with the source link. For an email: which fixed reply, or why it is held.
+   - Each queue item, by its id and kind, in one short paragraph: what it said (the program part only), what the provider's site says, what you did or why not, with the source link. For an email: which fixed reply, or why it is held. For a search: its id, how many times, and what you found, never the words typed.
    - Dates that will be emailed, and Notes that will be emailed, with sources, and the warning for any date fewer than three days away.
    - Questions for programs: every "asks" entry added, quoted in full, and whether the listing is claimed (emailed once to its managers the morning after it publishes) or unclaimed (Josh's to ask).
    - Changes: one line per other change as "Program: field, old value -> new value" with the source.
@@ -179,7 +190,7 @@ OUTCOMES (the answers to the queue)
   - "held": it is under "Needs your decision", or the gate held it. Give "pr" when it sits in a pull request (the held one). A held review never has a "pr". A proposal with a reading is "held" with no "pr"; one asking for something no field holds also gets "reason": "unplaced".
   - "declined": it can't be listed under the rules. Give "reason": "not-a-program" (not a program for children in K to 8th grade), "outside" (outside Philadelphia), "no-own-site" (no website of its own shows it) or "closed" (its own site says it isn't running).
   - "duplicate": it is already listed. Give "listing".
-  - "no-change": an update the listing already shows. Give "listing".
+  - "no-change": an update the listing already shows. Give "listing". For a "search" item: you looked, and there is nothing to add (no "listing").
   - "needs-info": you couldn't confirm it. Give "reason":
     - "not-on-site": you read the provider's site as READING A PROVIDER'S SITE says, and it doesn't meet THE MINIMUM (for a program) or a camp's required fields. Also give "missing": the facts no page gave, from these words only: "place" (where it meets), "register" (how to sign up or reach it), "ages" (the ages or grades it's for), "weeks" (a camp's weeks or price), and, for a camp only, "hours" (its days and hours). For a program, days, hours, prices, grades and pickup schools never keep it off the site: list it thin instead (A THIN LISTING). The site's email names what's missing in its own words, so whoever runs it knows what to add to its website.
     - "need-page": the facts seem to be on the site, but you couldn't reach them (a page behind a login or a bot check, a menu or a file you couldn't open). A link to the page would help.

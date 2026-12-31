@@ -320,14 +320,16 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   when new words wait for an event that is up already): rated in `decisions/<run>.json` like a manager's words, up to 20 a
   run on top, and a rating counts only for the version it names (`docs/events.md`). Since step B2, while
   `eventsImport` is on, also a paid premium listing's events page (kind `events-page`, id `w<source>-<n>`, with the
-  `listing`, `program` and `url`), up to five a run: answered in `events/<run>.json` (below).
+  `listing`, `program` and `url`), up to five a run: answered in `events/<run>.json` (below). Since step P9e, while
+  `schoolSearch` is on, also words people searched for that found nothing (kind `search`, id `q…`), once they have been
+  typed twice: see "Searches that found nothing" in `docs/search-and-analytics.md`.
 - **How it gets there.** The hourly `push_run` call (`.github/workflows/alerts.yml` makes it every hour, and
   `scripts/send-alerts.mjs` in the morning) writes `queue/open.json` to the ops repository through the same key file
   `/edit/` publishes with (`phillyafterschool-github.key`, whose token needs that repository: Contents, read and
   write). One commit, made only when the queue has changed, at most once in 50 minutes. The shared code is
   `src/server/queue.php`, pasted into `groups/api.php` and `/edit/queue/` by the build.
 - **What the file holds.** `items`, each with its stable `id` (`s…` a suggestion, `e…` a proposed change, `n…` a
-  note, `m…` an email, `w…` an events page), `kind` (`program`, `camp`, `update`, `proposal`, `note`, `mail`), `when`, and as given
+  note, `m…` an email, `w…` an events page, `q…` a search), `kind` (`program`, `camp`, `update`, `proposal`, `note`, `mail`), `when`, and as given
   `program`, `website`, `listing`, `school`, `pickup`, `campType`, `sentBy` and `details`. An email carries its
   scrubbed `subject` and `details` (addresses, phone numbers and the sender's own name taken out), `attachments` (a
   count), `inThread` (an earlier email's id in the same thread), and `from`, what the host worked out in place of the
@@ -346,6 +348,8 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   the waiting photo for 24 to 30 hours (`photo_look` in the API; the link changes every six hours, so a waiting photo
   rewrites the queue at most four times a day). These are words and pictures people sent: not scrubbed, since they
   are what would be published, and never a source for a listing.
+  A search (`q…`, kind `search`) carries only `search` (the words), `times`, `schools` (the ids of the school pages it was
+  typed on) and `lists`: no sender, since the site keeps none.
   In place of any address an item carries `sender`, a token (`k` and 16 hex digits, a keyed
   hash of the address): the same person always has the same token, so a run can see three items from one sender,
   and only the host can match it to an address, through the `queue_items` table in the accounts database.
@@ -365,7 +369,8 @@ reaches the public repository. (Until November 2026 the owner ticked items on `/
   the file's, and only a `published` item takes the file's (a `held` item waits on a pull request only when it names
   one itself); `tokens` is how many model tokens the run used, if it knows. An email (`m…`) can also be `answered`,
   with `reply` one of `how-to-claim`, `delete-account`, `stop-emails` or `add-school`, or `spam` (settled with no
-  reply); and `published` with `"reply": "thanks-updated"` for a program's own word (DKIM passed for a listing's own
+  reply); a search (`q…`) `held` with no pull request is kept as `no-change`, since there is nothing in it for the owner
+  to decide; and `published` with `"reply": "thanks-updated"` for a program's own word (DKIM passed for a listing's own
   domain, about that listing), recorded as a `told` entry. A review (`v…`) can only be `published` (with the pull
   request it is in), `held` (with no pull request: it waits on the Needs-you page and its words stay on the host),
   `declined` or `failed`. Nothing else in the file is read: any words a run writes there are ignored, and an item

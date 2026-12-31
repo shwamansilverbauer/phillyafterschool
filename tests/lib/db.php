@@ -6,7 +6,7 @@
 //   php tests/lib/db.php <groups.sqlite> age <sid> <idle days> <age days> -> a sign-in last used, and begun, that long ago
 //   php tests/lib/db.php <groups.sqlite> photo                         -> {"id":..}: a listing photo's record (its file is the test's to write)
 //   php tests/lib/db.php <groups.sqlite> unmeta <key>                  -> forgets one of the server's own values in meta
-//   php tests/lib/db.php <groups.sqlite> unthrottle-ip                 -> forgets what is counted against the tests' one address (127.0.0.1): sign-in emails, and the hourly job's look for new accounts to tell the owner about
+//   php tests/lib/db.php <groups.sqlite> unthrottle-ip                 -> forgets what is counted against the tests' one address (127.0.0.1): sign-in emails, the hourly job's look for new accounts to tell the owner about, and searches that found nothing
 //   php tests/lib/db.php <groups.sqlite> editor <email> <name>         -> a row of the editors table as it was before step A1 (no preset, no permissions)
 //   php tests/lib/db.php <groups.sqlite> editors-drop <prefix>         -> takes the team rows whose address starts with that off again
 //   php tests/lib/db.php <groups.sqlite> event-live <entry as JSON>    -> an event on the tests' pages, as if its listing's manager had posted it (step B1)
@@ -19,6 +19,7 @@
 //   php tests/lib/db.php <groups.sqlite> seen <key> <day, '' or forget>  -> the day a program, school or review was first on the site (step P9d)
 //   php tests/lib/db.php <groups.sqlite> claim-age <listing> <days>  -> the claims on a listing, made that many days ago (step P9d)
 //   php tests/lib/db.php <groups.sqlite> user-age <email> <days>      -> an account made, its last plan kept and everything it follows followed, that many days ago (step P9a)
+//   php tests/lib/db.php <groups.sqlite> miss <words> <school> <list> <days> <n> -> words searched for that found nothing, that many days ago; n 0 forgets them (step P9e)
 //   php tests/lib/db.php <groups.sqlite> source-due <listing>           -> a listing's events page and sheet as if never read, so the hourly job reads the sheet again (step B2)
 $file = $argv[1] ?? '';
 $mode = $argv[2] ?? '';
@@ -54,7 +55,7 @@ if ($mode === 'age') {   // as the server would have left it at that last visit:
   exit;
 }
 if ($mode === 'unthrottle-ip') {   // every test signs in from 127.0.0.1: a late test that uses the real email flow starts below the address's limit
-  $st = $db->prepare("DELETE FROM throttle WHERE k LIKE 'ip:%' OR k LIKE 'catchup:%'"); $st->execute();
+  $st = $db->prepare("DELETE FROM throttle WHERE k LIKE 'ip:%' OR k LIKE 'catchup:%' OR k LIKE 'miss:%'"); $st->execute();
   echo json_encode(array('changed' => $st->rowCount()));
   exit;
 }
@@ -92,6 +93,12 @@ if ($mode === 'event-ask') {   // as if a page or a sheet had said something els
 if ($mode === 'seen') {   // the day a program, a school or a review was first on the site, or forget it was ever seen (step P9d)
   if ($argv[4] === 'forget') $db->prepare('DELETE FROM site_seen WHERE k = ?')->execute(array($argv[3]));
   else $db->prepare('INSERT INTO site_seen (k, day) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET day = excluded.day')->execute(array($argv[3], (string) $argv[4]));
+  echo json_encode(array('ok' => true)); exit;
+}
+if ($mode === 'miss') {   // words searched for that found nothing, as if typed that many days ago; 0 times forgets the words (step P9e)
+  $day = (new DateTime('-' . (int) ($argv[6] ?? 0) . ' days', new DateTimeZone('America/New_York')))->format('Y-m-d');
+  if ((int) ($argv[7] ?? 0) < 1) $db->prepare('DELETE FROM search_misses WHERE q = ?')->execute(array($argv[3]));
+  else $db->prepare('INSERT INTO search_misses (q, school, list, day, n) VALUES (?, ?, ?, ?, ?) ON CONFLICT(q, school, list, day) DO UPDATE SET n = n + excluded.n')->execute(array($argv[3], (string) $argv[4], (string) $argv[5], $day, (int) $argv[7]));
   echo json_encode(array('ok' => true)); exit;
 }
 if ($mode === 'claim-age') {   // the claims on a listing, as if they had been made and decided that many days ago (step P9d)

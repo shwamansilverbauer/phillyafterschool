@@ -294,6 +294,11 @@ function staging_seed(PDO $db): void {
         foreach ($sids as $id) $seen->execute(array('s:' . $id, ''));
         $db->prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('seen_from', ?)")->execute(array(today_ny()));
       }
+      // Two made-up searches that found nothing, typed often enough to be leads (step P9e), so the queue's page shows them
+      if (!empty($CFG['schoolSearch'])) {
+        $miss = $db->prepare('INSERT OR IGNORE INTO search_misses (q, school, list, day, n) VALUES (?, ?, ?, ?, ?)');
+        $miss->execute(array('made-up fencing club', $school, 'after', today_ny(), 3)); $miss->execute(array('made-up kite camp', '', 'summer', today_ny(), 2));
+      }
       // the manager's three listings: the first two programs a claim at their own website stands for, and the first
       // summer camp, given by hand; the first is premium
       $progs = array(); $camps = array();

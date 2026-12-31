@@ -45,9 +45,11 @@ function host_secret() {
   return strlen($raw) === 64 && ctype_xdigit($raw) ? (string) hex2bin($raw) : '';
 }
 function queue_page_ctx() {
-  global $ROOT, $NAMES, $CITY, $OPS, $SITE_URL, $REVIEW_FRESH, $PEOPLE_MAIL, $EVENTS_ON, $EVENTS_IMPORT;   // (the last three were read without "global" before step B2, so the Rush button wrote the queue without events)
-  return array('root' => $ROOT, 'db' => edit_db(), 'names' => $NAMES, 'city' => $CITY, 'secret' => host_secret(), 'gh' => 'gh', 'ops' => $OPS, 'site' => $SITE_URL, 'fresh' => $REVIEW_FRESH, 'mail' => $PEOPLE_MAIL, 'events' => $EVENTS_ON, 'import' => !empty($EVENTS_IMPORT));
+  global $ROOT, $NAMES, $CITY, $OPS, $SITE_URL, $REVIEW_FRESH, $PEOPLE_MAIL, $EVENTS_ON, $EVENTS_IMPORT, $SCHOOL_SEARCH;   // (the last three were read without "global" before step B2, so the Rush button wrote the queue without events)
+  return array('root' => $ROOT, 'db' => edit_db(), 'names' => $NAMES, 'city' => $CITY, 'secret' => host_secret(), 'gh' => 'gh', 'ops' => $OPS, 'site' => $SITE_URL, 'fresh' => $REVIEW_FRESH, 'mail' => $PEOPLE_MAIL, 'events' => $EVENTS_ON, 'import' => !empty($EVENTS_IMPORT), 'searches' => !empty($SCHOOL_SEARCH));
 }
+// The schools whose pages a search was typed on (step P9e), by their short names.
+function search_places($ids) { global $SCHOOLS; $n = array(); foreach ((array) $ids as $id) $n[] = isset($SCHOOLS[$id]) ? $SCHOOLS[$id] : (string) $id; return implode(', ', $n); }
 // Who asked for each school from an account, for this page only, so the owner can write to them when the school goes
 // up. Read from the log next to the public folder; never written to the queue.
 function queue_askers() {
@@ -65,7 +67,7 @@ function queue_askers() {
 
 $csrf = hash_hmac('sha256', 'queue-form', edit_key());
 $said = isset($_GET['said']) && is_string($_GET['said']) ? substr($_GET['said'], 0, 400) : '';
-$KIND = array('program' => 'A program that’s missing', 'camp' => 'A camp that’s missing', 'update' => 'An update to a listing', 'proposal' => 'Proposed by the people who run it', 'note' => 'Your note', 'mail' => 'An email someone wrote', 'review' => 'A review');
+$KIND = array('program' => 'A program that’s missing', 'camp' => 'A camp that’s missing', 'update' => 'An update to a listing', 'proposal' => 'Proposed by the people who run it', 'note' => 'Your note', 'mail' => 'An email someone wrote', 'review' => 'A review', 'search' => 'A search that found nothing');
 $OUTCOME = array('published' => 'Published', 'held' => 'Held for you', 'declined' => 'Declined', 'duplicate' => 'Already listed', 'needs-info' => 'Needs more information', 'no-change' => 'Already right on the site', 'failed' => 'The run couldn’t finish it', 'earlier' => 'Sent to the weekly run before the private queue');
 
 // ----- the buttons -----
@@ -86,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       if ($db !== null) { try { queue_schema($db); $db->prepare("UPDATE queue_items SET state = 'dropped', decided = ? WHERE id = ? AND state IN ('open', 'held')")->execute(array(time(), $id)); } catch (Exception $e) { /* the state file is enough */ } }
       // On Who did what (step A4): the kind of item and its listing, never what its sender wrote.
       if (!$was) {
-        $SAY = array('program' => 'a program that’s missing', 'camp' => 'a camp that’s missing', 'update' => 'an update to a listing', 'proposal' => 'a manager’s update', 'note' => 'a note for the runs', 'mail' => 'an email someone wrote', 'review' => 'a review');
+        $SAY = array('program' => 'a program that’s missing', 'camp' => 'a camp that’s missing', 'update' => 'an update to a listing', 'proposal' => 'a manager’s update', 'note' => 'a note for the runs', 'mail' => 'an email someone wrote', 'review' => 'a review', 'search' => 'a search that found nothing');
         $it = null; if ($db !== null) { try { $st = $db->prepare('SELECT kind, listing FROM queue_items WHERE id = ?'); $st->execute(array($id)); $it = $st->fetch(PDO::FETCH_ASSOC) ?: null; } catch (Exception $e) { $it = null; } }
         $on = $it && isset($NAMES[$it['listing']]) ? (string) $it['listing'] : '';
         edit_did('queue_drop', $on !== '' ? $on : $id, array('thing' => ($it && isset($SAY[$it['kind']]) ? $SAY[$it['kind']] : ($id[0] === 'n' ? $SAY['note'] : 'something sent in')) . ($on !== '' ? ' (' . $NAMES[$on] . ')' : '')));

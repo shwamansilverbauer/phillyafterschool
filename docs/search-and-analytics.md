@@ -106,6 +106,73 @@ the account they make, once, as a word and a school. It answers one question: wh
   (running there, picking up there or near it); and those programs' reviews on the site. Saved, planned and follows come
   from `school_numbers()` in the API, so anything that counts a school later gives the same answer.
 
+## Search on school pages
+
+Step P9e of the master plan, behind the `"schoolSearch"` switch. Parents search for a school by name ("nebinger after
+school", "who picks up from coppin"), so each school's page answers those questions. With the switch off, every page is
+as it was before.
+
+- **Quick answers** (`schoolQuestions()` in `build.mjs`, `#questions` on the page, above This week, with a link to it by
+  the "This week" line near the top). Up to four questions, each from data the page already holds: what time the school
+  lets out (`dismissal`, `dismissalNote`), who picks up and which programs run at the school (the links' `relation`), and
+  the next day off (the school's own `calendar`, or the District's for a District school; in the middle of a break, the
+  break and the day after it). Each sentence is one template for every school, edited on `/edit/`. A question the data
+  can't answer isn't asked: no dismissal question for a school that posts nothing about it, and no day off for a charter
+  or a private school whose own calendar isn't in `data/schools.json`, since the District's may not be its.
+- **The same answers as `FAQPage` markup** (`questionsLd()`), made from the same sentences, so what a search engine reads
+  is what the page says. Google stopped showing questions and answers under its results on May 7, 2026, so this won't
+  put a drop-down in Google. The questions on the page itself, and their plain answers, are the part that counts.
+- **Titles that say what parents type** (`schoolTitle()`), and only what the page has:
+
+  | The school has | Its title |
+  |---|---|
+  | programs in the building, and pickup | After-school programs at Nebinger, and who picks up |
+  | programs in the building only | After-school programs and aftercare at Potter-Thomas |
+  | pickup only | Who picks up from Columbus Charter: after-school programs |
+  | neither | After-school programs near … |
+
+- **Links between a school, its neighborhood and its kinds of program.** "Keep looking near Nebinger" (`#keep-looking`,
+  the last thing on a school's page) has its neighborhood's page and a chip for each kind of program it has; a
+  neighborhood's page has "What runs in …, by kind" (`#kinds-here`); a kind's page has "… by neighborhood"
+  (`#type-hoods`), the ones with the most first. Every link is a page's own address, with no filter in it, so each page
+  has one address in search.
+- **`Event` markup for a summer camp** (`campEventLd()`), on its own page, or its program's page when the camp is tied to
+  one. The event is the camp: its first and last day, its street address (or addresses) and its price a week, with
+  `offers.validFrom`, the day sign-ups open. A camp gets it only when its next summer's dates are exact, it has a street
+  address and a sign-up opening is still ahead (`kind` `open`; the last one, when it opens to members first). Google's
+  rules want a real event at a place, and say a sale or a deadline isn't one, so a sign-up day is never the event. An
+  early price, an aid deadline or the last day to enroll never goes in: they need an account
+  ("Sign-up dates need an account" in `docs/pages.md`). After-school programs have no single first and last day, so they
+  get none.
+
+## Searches that found nothing
+
+Also step P9e, and also only while `"schoolSearch"` is on. When words typed into a list's search box match nothing, on
+that list or past its filters, they may be a program the site is missing, so they become a lead for the queue run.
+
+- **Which lists.** The ones marked `data-leads` by `filterBar()`: a school's page and `/programs/` (`after`), weekend
+  classes (`weekend`), day camps (`off`), summer camps (`summer`), and the kinds' and By day pages (`all`). Not the
+  sign-up calendar, the bulletin or one day off's page: nothing matching there doesn't mean the site is missing it.
+- **What is sent.** Three seconds after the typing stops (or on leaving the box), `src/site.js` posts the words, the kind
+  of list and the school whose page it was to `?action=search_miss`. The same words go once from a device: it remembers a
+  number made from them (`pas-miss` in `localStorage`, the last 60), not the words. A browser a script drives and a
+  device signed in to `/edit/` send nothing, as with the other counts.
+- **What is kept** (`search_misses` in the accounts database): the words, the school, the kind of list, the day and a
+  count, for 90 days (`QUEUE_SEARCH_DAYS`). Nothing about who typed them. `search_words()` in `groups-api.php` keeps
+  only 3 to 40 characters and five words at most, and drops an address, a long number, "my son …" and the like, and
+  whatever the review rules catch (a link, contact details, a person named by a title, strong language, text to an AI).
+  At most 20 an hour are kept from one internet address.
+- **What the queue gets** (`queue_searches()` in `queue.php`): words typed at least twice (`QUEUE_SEARCH_MIN`), so a
+  child's name typed once never leaves the host, with how many times, on which schools' pages and on which kinds of list.
+  A plain name can't be told from a program's by a rule, so the run's instructions cover it: it never looks one up and
+  writes it nowhere. The words are typed by parents, so they stay in the private repository: a run never puts them in a
+  pull request, a commit or the evidence.
+- **What the run does** (kind `search` in `docs/runs/queue-run.md`): up to five a run, the most typed first, only in the
+  room the other items leave. It looks for the program's own site and works it like a suggestion, or answers that it is
+  already listed or there is nothing to add. Words it has settled come back only if they are still being typed next
+  school year (the item's id has the year in it). Nobody is emailed, and nothing goes to Needs you.
+- **Seeing them:** `/edit/queue/`, as "A search that found nothing", with "Not for the run" to take one off.
+
 ## Being found by search engines
 
 All built by `build.mjs` unless it says otherwise.
@@ -228,7 +295,8 @@ Set `gtmId` to load Google Tag Manager on every page. Every page view and event 
   `neighborhood`, `cost`, `day`, `space` (a school page's "Has space": `open`) or `school`. A Follow tapped on the sign-up calendar is `pas_alert_signup` with
   `place: dates`. `pas_filter_open` (school, from). `pas_search`
   (search_term, results, school) fires when someone pauses typing in a school page's search box; searches with zero
-  results show what parents want that isn't listed. `pas_near` (from: school, me, zip, hood or off) and `pas_map_open`.
+  results show what parents want that isn't listed (while `"schoolSearch"` is on, the queue run gets them too: "Searches
+  that found nothing"). `pas_near` (from: school, me, zip, hood or off) and `pas_map_open`.
   `pas_hero_tab` (hero_tab: after, off, summer or weekend) when someone picks a tab of the home page search by hand, and
   `pas_hero_search` (hero_tab; place: zip, neighborhood or none; day_off: next, later or all, on the Days Off tab) when
   that search sends them to a list. Never which ZIP code or neighborhood. `pas_school_pick` (school,

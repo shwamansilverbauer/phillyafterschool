@@ -317,6 +317,9 @@ function db(): PDO {
     // "New at your school" (step P9d; seen_note()). What was here before the first note has no day (''). Nothing about
     // any account.
     $db->exec("CREATE TABLE IF NOT EXISTS site_seen (k TEXT PRIMARY KEY, day TEXT NOT NULL DEFAULT '')");
+    // Searches that found nothing (step P9e): the words typed into a list's search box, the school whose page it was ('' on
+    // a citywide list), the kind of list, the day, and how many times. Nothing about who typed them, and kept 90 days.
+    $db->exec("CREATE TABLE IF NOT EXISTS search_misses (q TEXT NOT NULL, school TEXT NOT NULL DEFAULT '', list TEXT NOT NULL DEFAULT '', day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (q, school, list, day))");
     if (!$hadTally) {   // start the daily counts from what is already here
       $day = "strftime('%Y-%m-%d', created, 'unixepoch', '-4 hours')";
       $db->exec("INSERT OR IGNORE INTO tally (k, day, n) SELECT 'account', $day, COUNT(*) FROM users GROUP BY 2");
@@ -370,6 +373,7 @@ function tidy(): void {
   q('DELETE FROM hits WHERE day < ?', array((new DateTime('-400 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));
   q('DELETE FROM event_hits WHERE day < ?', array((new DateTime('-400 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));
   q('DELETE FROM event_adds WHERE day < ?', array((new DateTime('-60 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));   // events long over
+  q('DELETE FROM search_misses WHERE day < ?', array((new DateTime('-' . QUEUE_SEARCH_DAYS . ' days', new DateTimeZone('America/New_York')))->format('Y-m-d')));   // searches that found nothing (step P9e)
   q('DELETE FROM push_sent WHERE day < ?', array((new DateTime('-45 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));
   q('DELETE FROM hits_school WHERE month < ?', array((new DateTime('-400 days', new DateTimeZone('America/New_York')))->format('Y-m')));
   q("DELETE FROM extras WHERE kind = 'offer' AND until != '' AND until < ?", array((new DateTime('-30 days', new DateTimeZone('America/New_York')))->format('Y-m-d')));   // offers long past their last day
@@ -565,6 +569,25 @@ function too_many(string $key, int $max, int $seconds): bool {
   return (int) val('SELECT COUNT(*) FROM throttle WHERE k = ? AND t > ?', array($key, now() - $seconds)) >= $max;
 }
 function note(string $key): void { q('INSERT INTO throttle (k, t) VALUES (?, ?)', array($key, now())); }
+
+// ----- searches that found nothing (step P9e; docs/search-and-analytics.md, "Searches that found nothing") -----
+// While "schoolSearch" is on. What someone typed can be anything, a child's name included, so what is kept is as little
+// as makes a lead: a few plain words, never a number, an address or anything the review rules catch (a link, contact
+// details, a person named by a title, strong language, text to an AI), and nothing about who typed it.
+const SEARCHES_AN_HOUR = 20;   // searches kept from one internet address in an hour before the rest are dropped
+const SEARCH_LISTS = array('after', 'weekend', 'off', 'summer', 'all');   // the kind of list the search was on (data-leads)
+function search_on(): bool { global $CFG; if (isset($GLOBALS['PAS_SEARCH'])) return (bool) $GLOBALS['PAS_SEARCH']; return !empty($CFG['schoolSearch']); }   // the tests can turn it off for one request
+// The words as they are kept, or '' for words that aren't.
+function search_words(string $v): string {
+  $v = mb_strtolower(trim((string) preg_replace('/\s+/u', ' ', str_replace(array('’', '‘'), "'", $v))), 'UTF-8');
+  $n = mb_strlen($v, 'UTF-8');
+  if ($n < 3 || $n > 40 || count(explode(' ', $v)) > 5) return '';
+  if (!preg_match("/^[\p{L}\p{N}][\p{L}\p{N} .&'+-]*$/uD", $v) || preg_match('/\d{4}/', $v) || preg_match_all('/\p{L}/u', $v) < 3) return '';
+  if (preg_match('/\b(my|our|her|his|their) (son|daughter|kid|child|boy|girl|twin|nephew|niece|grandson|granddaughter)s?\b/u', $v)) return '';
+  // the rules look for a name by its capital letters, and a search box rarely gets any, so they read it both ways
+  foreach (array($v, mb_convert_case($v, MB_CASE_TITLE, 'UTF-8')) as $t) if (content_text_holds($t, mod_cfg(), mod_private(), 'review')) return '';
+  return $v;
+}
 
 // ---------- the request ----------
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
@@ -3998,7 +4021,8 @@ function queue_ctx(): array {
   return array('root' => dirname((string) $_SERVER['DOCUMENT_ROOT']), 'db' => db(), 'names' => $names,
     'city' => isset($CFG['citySchools']) && is_array($CFG['citySchools']) ? $CFG['citySchools'] : array(),
     'secret' => secret(), 'gh' => 'offsite_gh', 'ops' => ops_repo(), 'site' => (string) $CFG['siteUrl'], 'fresh' => review_fresh_mode(), 'mail' => people_mail(), 'events' => events_on(),
-    'import' => events_import_on(), 'importFor' => 'events_import_for');   // events pages to read (step B2): only for a listing that can bring events in
+    'import' => events_import_on(), 'importFor' => 'events_import_for',   // events pages to read (step B2): only for a listing that can bring events in
+    'searches' => search_on());   // searches that found nothing (step P9e)
 }
 // The hourly work: read the runs' answers, see which worked items have gone live, answer their senders, then write the
 // queue if it changed. At most once in 50 minutes, whoever asks (the tests can ask for it now).
@@ -4080,6 +4104,9 @@ function queue_apply(array $doc): array {
     // A review ("v…", Phase 6) is published in a pull request, held for the owner, or declined; nothing else fits one.
     $review = $id[0] === 'v';
     if ($review && !in_array($out, array('published', 'held', 'declined', 'failed'), true)) { $skipped++; continue; }
+    // Words people searched for (a "q…" lead, step P9e): nobody is waiting for an answer and there is nothing for the owner
+    // to decide, so one "held" with no pull request of its own is settled as nothing to add.
+    if ($id[0] === 'q' && $out === 'held' && !$pr) $out = 'no-change';
     $reply = $mail && isset($x['reply']) && is_string($x['reply']) && in_array($x['reply'], QUEUE_REPLIES, true) ? $x['reply'] : '';
     if (!$mail && ($out === 'answered' || $out === 'spam')) { $skipped++; continue; }
     if ($out === 'answered' && ($reply === '' || $reply === 'thanks-updated')) { $skipped++; continue; }
@@ -6489,6 +6516,9 @@ if (PHP_SAPI === 'cli-server' && (string) getenv('PAS_TEST_PUSH') !== '') {
   // what's new at a school (step P9d): off or on for one request; its day is following events' (test_evday, below)
   $tn = isset($in['test_newat']) && is_string($in['test_newat']) ? $in['test_newat'] : (isset($_GET['test_newat']) && is_string($_GET['test_newat']) ? $_GET['test_newat'] : (isset($_SERVER['HTTP_X_PAS_TEST_NEWAT']) ? (string) $_SERVER['HTTP_X_PAS_TEST_NEWAT'] : ''));
   if ($tn === 'on' || $tn === 'off') $GLOBALS['PAS_NEWAT'] = $tn === 'on';
+  // search on the school pages (step P9e): off or on for one request
+  $tq = isset($in['test_search']) && is_string($in['test_search']) ? $in['test_search'] : (isset($_GET['test_search']) && is_string($_GET['test_search']) ? $_GET['test_search'] : (isset($_SERVER['HTTP_X_PAS_TEST_SEARCH']) ? (string) $_SERVER['HTTP_X_PAS_TEST_SEARCH'] : ''));
+  if ($tq === 'on' || $tq === 'off') $GLOBALS['PAS_SEARCH'] = $tq === 'on';
   // the kinds of ask that are on, for one request ("pickup,spot", or "none")
   $ta = isset($in['test_asks']) && is_string($in['test_asks']) ? $in['test_asks'] : (isset($_GET['test_asks']) && is_string($_GET['test_asks']) ? $_GET['test_asks'] : (isset($_SERVER['HTTP_X_PAS_TEST_ASKS']) ? (string) $_SERVER['HTTP_X_PAS_TEST_ASKS'] : ''));
   if ($ta !== '') $GLOBALS['PAS_ASKS'] = explode(',', $ta);
@@ -6541,6 +6571,20 @@ switch ($method . ' ' . $action) {
     note($w);
     if (holds(current_user(), (string) $e['h'])) out(array('ok' => true));
     q('INSERT INTO event_hits (event, k, day, n) VALUES (?, ?, ?, 1) ON CONFLICT(event, k, day) DO UPDATE SET n = n + 1', array($id, $k, today_ny()));
+    out(array('ok' => true));
+  }
+
+  // ----- a search on a list that found nothing (step P9e): the words, the kind of list and the school whose page it was,
+  // one more for the day. The answer is the same whatever happened. -----
+  case 'POST search_miss': {
+    $words = search_on() ? search_words(str($in, 'q', 60)) : '';
+    if ($words === '') out(array('ok' => true));
+    $w = 'miss:' . who();
+    if (too_many($w, SEARCHES_AN_HOUR, 3600)) out(array('ok' => true));
+    note($w);
+    $sch = str($in, 's', 60); if (!in_array($sch, schools(), true)) $sch = '';
+    $list = str($in, 'l', 10); if (!in_array($list, SEARCH_LISTS, true)) $list = 'all';
+    q('INSERT INTO search_misses (q, school, list, day, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(q, school, list, day) DO UPDATE SET n = n + 1', array($words, $sch, $list, today_ny()));
     out(array('ok' => true));
   }
 
