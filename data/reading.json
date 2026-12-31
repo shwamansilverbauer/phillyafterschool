@@ -502,5 +502,35 @@
     "how": "browser",
     "why": "A plain fetch got HTTP 403 on 2026-12-30; a headless browser read the summer camp page and its camps’ own pages.",
     "seen": "2026-12-30"
+  },
+  {
+    "match": "kleinlife.org",
+    "how": "person",
+    "why": "Its robots.txt closes the site to ClaudeBot, anthropic-ai and other AI crawlers, so a person has to read its summer day camp page.",
+    "seen": "2026-12-31"
+  },
+  {
+    "match": "palmyracove.org",
+    "how": "person",
+    "why": "Its robots.txt closes the site to ClaudeBot, anthropic-ai and other AI crawlers, so a person has to read its summer day camp page.",
+    "seen": "2026-12-31"
+  },
+  {
+    "match": "phillyinmovement.com",
+    "how": "browser",
+    "why": "On 2026-12-31 the site dropped the connection of the project’s own reader (which names itself Chrome 130); a plain headless browser read the summer camp page.",
+    "seen": "2026-12-31"
+  },
+  {
+    "match": "northwesternstables.com",
+    "how": "browser",
+    "why": "On 2026-12-31 the site dropped the connection of the project’s own reader (which names itself Chrome 130); a plain headless browser read the summer camp and About pages.",
+    "seen": "2026-12-31"
+  },
+  {
+    "match": "tylerarboretum.org",
+    "how": "browser",
+    "why": "On 2026-12-31 the site dropped the connection of the project’s own reader (which names itself Chrome 130); a plain headless browser read the summer camp page.",
+    "seen": "2026-12-31"
   }
 ]
