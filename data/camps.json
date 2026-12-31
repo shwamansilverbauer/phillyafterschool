@@ -12,12 +12,12 @@
       "ages": "Kids camp ages 4–12; tween camp ages 9–13",
       "ageMin": 4,
       "ageMax": 13,
-      "season": 2026,
-      "weeks": "June 8 to August 31, 2026, booked by the week",
+      "season": 2027,
+      "weeks": "June 14 to September 3, 2027, booked by the week",
       "hours": "9 am to 3 pm",
-      "extended": "Early care from 8:15 am, $47 a week. Late care to 5:30 pm, $105 a week.",
-      "cost": "$485 a week for kids camp, $495 for tween camp, $515 for tween sewing",
-      "weekly": 485,
+      "extended": "Early care from 8:15 am, $50 a week. Late care to 5:30 pm, $112 a week.",
+      "cost": "$490 a week for kids camp, $500 for tween camp, $525 for tween sewing",
+      "weekly": 490,
       "address": "2333 Fairmount Ave; 514 Bainbridge St; 530 Carpenter Ln",
       "neighborhoods": [
         "Fairmount",
@@ -34,14 +34,14 @@
           "url": "https://phillyartcenter.com/camps/summer-camps/"
         }
       ],
-      "checked": "2026-12-25",
+      "checked": "2026-12-30",
       "check": {
         "url": "https://phillyartcenter.com/camps/summer-camps/",
         "how": "fetch",
-        "look": "The “By-the-week” date line is near the top and prices are in the “Weekly Rates” list on the same page. Sign-up buttons go to Captyn.",
-        "notes": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only."
+        "look": "The summer’s dates are in the paragraph above “2027 REGISTRATION OPENS”; prices are under “2027 WEEKLY RATES” on the same page. Sign-up buttons go to Captyn.",
+        "notes": "There is a fourth location in Cherry Hill, NJ, which is left out. Tween camps run on select weeks only. By-the-day vacation camps run June 8 to 11, before the summer weeks start. The date line gives no year; the registration line under it says 2027."
       },
-      "signup": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30. Full camp information posts December 28 at 10 am.",
+      "signup": "Summer 2027 registration opens January 6, 2027 at 10 am. Early birds get 20% off through February 28, 2027, except on Extra Care and the weeks of June 14 and 21 and August 16, 23 and 30.",
       "dates": [
         {
           "date": "2027-01-06",
@@ -58,6 +58,10 @@
         {
           "date": "2026-12-01",
           "text": "Summer 2027 sign-ups open January 6."
+        },
+        {
+          "date": "2026-12-30",
+          "text": "Summer 2027 is posted."
         }
       ]
     },
