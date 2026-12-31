@@ -108,7 +108,7 @@ the account they make, once, as a word and a school. It answers one question: wh
 
 ## Being found by search engines
 
-Six things, all built by `build.mjs` unless it says otherwise.
+All built by `build.mjs` unless it says otherwise.
 
 - **Titles and descriptions that fit a results page** (`scripts/snippets.mjs`, used by `layout()`). Google shows
   about 60 characters of a title and 155 of a description and cuts the rest with "…". So the site's name goes after a
@@ -126,15 +126,41 @@ Six things, all built by `build.mjs` unless it says otherwise.
 
 - **Titles that say what parents type.** The home page's title is the site's name and `tagline` in `site.config.json`
   ("Philly After School: Philadelphia aftercare and camps", 53 characters: Google cut the old one, "…programs and
-  camps", after 59). A program that holds a summer camp says "summer camp" in its title
-  (`programTitle()`: "ZAZZ: after school and summer camp", or for a program with no after-school part, "summer camp and
-  weekend classes" and the like), and adds next summer's year (`summerYear`) once its camp's `season` reaches it ("…
-  summer camp 2027"). A camp's own page does the same, and the camps list's title always names next summer, with its
-  description saying how many camps have posted it so far. Before this, 20 of the 30 camps that live on a program's page
-  had titles that never said "camp". The free and low-cost camps page (`/summer-camps/free-and-low-cost/`, see "Summer
-  camps") is there for searches like "free day camp philadelphia", and the sign-up calendar (`/sign-up-dates/`, see
-  "The sign-up calendar") for "when does summer camp registration open philadelphia": its title is "When summer camp
-  registration opens in Philadelphia (2027)", and its sitemap date is the newest check behind its dates.
+  camps", after 59). A program's page (`programTitle()`) starts with the program's own name, then Philadelphia, then
+  what the page answers, in the first wording that fits in 60: "Zhang Sah, Philadelphia: after-school hours, cost,
+  pickup", "LEGACY Champions on the Rise at OEC, Philadelphia". People look a program up by name, and a name alone can
+  be another city's too. A name that already says Philadelphia or Philly isn't given it twice; pickup is said only of
+  a program that picks up; words in brackets at the end of a long name give way (`titleName()`); a name that fills the
+  line goes alone. A program that holds a summer camp says "summer camp" ("ZAZZ, Philadelphia: after school and summer
+  camp"), with next summer's year (`summerYear`) once its camp's `season` reaches it. A camp's own page does the same
+  (`campTitle()`), and a camp whose name already says "summer camp" takes the year itself rather than saying it twice
+  ("Tyler Arboretum summer camp 2027, near Philadelphia"). The camps list's title always names next summer, with its
+  description saying how many camps have posted it so far. A neighborhood's title (`hoodTitle()`) promises weekend
+  classes or camps only where its page has them. A school with no page yet shortens the words before its name, never
+  the name ("After school near …"). Before Dec 31, 2026, 292 of the 345 program titles didn't say where they were, 104
+  ran past 60 characters, and most said "pickup" whether or not the program picks up. The free and low-cost camps page
+  (`/summer-camps/free-and-low-cost/`, see "Summer camps") is there for searches like "free day camp philadelphia",
+  and the sign-up calendar (`/sign-up-dates/`, see "The sign-up calendar") for "when does summer camp registration
+  open philadelphia": its title is "When summer camp registration opens in Philadelphia (2027)", and its sitemap date
+  is the newest check behind its dates.
+
+- **Descriptions that say who a program picks up from** (`programDescription()`): what it is, then "Picks up from
+  Nebinger, Meredith and 7 more schools.", then its other parts of the year, its grades and its last pickup, as far as
+  155 characters go. When what it is runs long, that is the part that is cut, not the schools. "Parent reviews" is
+  promised only once there is one. A neighborhood's (`hoodDescription()`) counts what is there and names a few.
+
+- **The whole text in one place.** A row on a list opens a long day-camp or weekend summary (`firstSentences()` in
+  `scripts/snippets.mjs`: whole sentences up to 140 characters, never a cut one) and the listing's own page has all of
+  it. The same paragraph used to sit on up to five pages, and a search for CoCo Academy showed the STEM list instead of
+  CoCo's page. The search box on a list still finds what it found: it reads the listing, not the row.
+
+- **No page that only the sitemap knows.** The week-by-week camp chart (`/summer-camps/weeks/`) is linked from the camps
+  list, the closings page (`/closures/`) from the day-camps and days-off pages (`closingsLine()`), and a school with no
+  page yet from the schools closest to it ("Other schools close by", `schoolsBy()`: up to six within two miles, leaving
+  out the ones kept out of search). Before, each of those schools had one link to it in the whole site.
+
+- **Addresses in fields** (`placeLd()`): a program's structured data gives its street, town and state each in its own
+  field, and both places of a program that has two.
 
 - **Events** (step B1, while the switch is on): each event's page carries an `Event` in its structured data (name, start
   and end with Philadelphia's offset that day, place or online, organizer, price, and `EventCancelled` when it is), is in
@@ -148,7 +174,7 @@ Six things, all built by `build.mjs` unless it says otherwise.
   then "Sign up on the camp's site", then "Full listing"), with the same search box and age, type and area filters
   as the list pages once more than two camps are posted (`filterBar()` + `itemAttrs()` on each card), then the
   programs that run days-off camps but haven't posted this one, and links to the day before and after. The title is what a
-  parent would type ("Election Day 2026: day camps in Philadelphia"). A day with no camp posted yet is built but
+  parent would type ("Election Day 2026: day camps in Philadelphia", "MLK Day 2027", "Spring break camps"). A day with no camp posted yet is built but
   marked `noindex` and left out of the sitemap, so search engines aren't handed an empty page; it joins the
   sitemap by itself the first night a camp is posted for it. The days list on `/days-off/` and the next-day-off
   strip link to these pages. Once a day has passed its page is no longer built, and `.htaccess` sends its old

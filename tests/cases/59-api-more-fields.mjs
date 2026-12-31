@@ -218,7 +218,11 @@ test('more fields: a camp’s weeks written as one range, and as runs and skips 
   try {
     await c.okay('POST', 'claim_add', { listing: PAC_CAMP });
     await j.okay('POST', 'claim_add', { listing: MJ_CAMP });
-    const Y = +today().slice(0, 4) + 1, first = `${Y}-06-14`, last = `${Y}-08-20`;
+    // The summer the manager moves the camp to. It has to differ from the one the real listing is on, or "season" isn't a
+    // changed field: next summer, unless the camp has posted it already (Philly Art Center did on December 30, 2026);
+    // then this summer before July, the one after from July on. Each falls inside the two years the site accepts.
+    const y0 = +today().slice(0, 4);
+    const Y = pc.season !== y0 + 1 ? y0 + 1 : today() < `${y0}-07-01` ? y0 : y0 + 2, first = `${Y}-06-14`, last = `${Y}-08-20`;
     await refused(c, PAC_CAMP, 'camp', { first: last, last: first }, 'weeks');
     await refused(c, PAC_CAMP, 'camp', { first: `${Y}-06-14`, last: `${Y + 1}-08-20` }, 'weeks');
     await refused(c, PAC_CAMP, 'camp', { first: plus(today(), -400), last: plus(today(), -300) }, 'weeks');
