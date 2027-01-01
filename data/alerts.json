@@ -1,6 +1,6 @@
 {
   "about": "Dated reminders for Philly After School. Each one is emailed on its sendOn day to the people who follow that school, program or camp. Sign-up dates go the morning after they are posted, again the day before and on the morning itself; days off go in the weekly round-up.",
-  "generated": "2026-12-31",
+  "generated": "2027-01-01",
   "site": "https://staging.phillyafterschool.org",
   "metric": "School dates",
   "sendDay": "Sunday",
@@ -3683,444 +3683,6 @@
       ]
     },
     {
-      "id": "campreg-lavner-tech-camp-upenn-2026-12-31",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "lavner-tech-camp-upenn"
-      ],
-      "title": "Camp Tech Revolution at UPenn (Lavner)",
-      "url": "https://staging.phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
-      "kind": "register",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-27",
-      "when": "Thursday, December 31 · Price goes up",
-      "text": "Last day to save $75 on a second week and $200 on each later week.",
-      "space": [
-        [
-          "c:lavner-tech-camp-upenn",
-          "Camp Tech Revolution at UPenn (Lavner)"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-lavner-tech-camp-upenn-2026-12-31-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "lavner-tech-camp-upenn"
-      ],
-      "title": "Camp Tech Revolution at UPenn (Lavner)",
-      "url": "https://staging.phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
-      "kind": "today",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-31",
-      "when": "Today, Thursday, December 31 · Price goes up",
-      "text": "Last day to save $75 on a second week and $200 on each later week.",
-      "space": [
-        [
-          "c:lavner-tech-camp-upenn",
-          "Camp Tech Revolution at UPenn (Lavner)"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-lavner-tech-camp-upenn-2026-12-31-eve",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "lavner-tech-camp-upenn"
-      ],
-      "title": "Camp Tech Revolution at UPenn (Lavner)",
-      "url": "https://staging.phillyafterschool.org/summer-camps/lavner-tech-camp-upenn/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Camp Tech Revolution at UPenn (Lavner)",
-      "kind": "soon",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-30",
-      "expires": "2026-12-30",
-      "when": "Tomorrow, Thursday, December 31 · Price goes up",
-      "text": "Last day to save $75 on a second week and $200 on each later week.",
-      "space": [
-        [
-          "c:lavner-tech-camp-upenn",
-          "Camp Tech Revolution at UPenn (Lavner)"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-macguffin-camps-2026-12-31",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "macguffin-camps"
-      ],
-      "title": "MacGuffin Theatre & Film Company",
-      "url": "https://staging.phillyafterschool.org/programs/macguffin-theatre/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at MacGuffin Theatre & Film Company",
-      "kind": "register",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-27",
-      "when": "Thursday, December 31 · Price goes up",
-      "text": "Last day for $50 off the Youth Musical Theatre Camps.",
-      "space": [
-        [
-          "c:macguffin-camps",
-          "MacGuffin Theatre & Film Company"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-macguffin-camps-2026-12-31-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "macguffin-camps"
-      ],
-      "title": "MacGuffin Theatre & Film Company",
-      "url": "https://staging.phillyafterschool.org/programs/macguffin-theatre/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at MacGuffin Theatre & Film Company",
-      "kind": "today",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-31",
-      "when": "Today, Thursday, December 31 · Price goes up",
-      "text": "Last day for $50 off the Youth Musical Theatre Camps.",
-      "space": [
-        [
-          "c:macguffin-camps",
-          "MacGuffin Theatre & Film Company"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-macguffin-camps-2026-12-31-eve",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "macguffin-camps"
-      ],
-      "title": "MacGuffin Theatre & Film Company",
-      "url": "https://staging.phillyafterschool.org/programs/macguffin-theatre/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at MacGuffin Theatre & Film Company",
-      "kind": "soon",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-30",
-      "expires": "2026-12-30",
-      "when": "Tomorrow, Thursday, December 31 · Price goes up",
-      "text": "Last day for $50 off the Youth Musical Theatre Camps.",
-      "space": [
-        [
-          "c:macguffin-camps",
-          "MacGuffin Theatre & Film Company"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-medical-explorers-2026-12-31",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "medical-explorers"
-      ],
-      "title": "Medical Explorers",
-      "url": "https://staging.phillyafterschool.org/summer-camps/medical-explorers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Medical Explorers",
-      "kind": "register",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-27",
-      "when": "Thursday, December 31 · Price goes up",
-      "text": "Last day for $75 off with the early-bird code.",
-      "space": [
-        [
-          "c:medical-explorers",
-          "Medical Explorers"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-medical-explorers-2026-12-31-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "medical-explorers"
-      ],
-      "title": "Medical Explorers",
-      "url": "https://staging.phillyafterschool.org/summer-camps/medical-explorers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Medical Explorers",
-      "kind": "today",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-31",
-      "when": "Today, Thursday, December 31 · Price goes up",
-      "text": "Last day for $75 off with the early-bird code.",
-      "space": [
-        [
-          "c:medical-explorers",
-          "Medical Explorers"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-medical-explorers-2026-12-31-eve",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "medical-explorers"
-      ],
-      "title": "Medical Explorers",
-      "url": "https://staging.phillyafterschool.org/summer-camps/medical-explorers/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Medical Explorers",
-      "kind": "soon",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-30",
-      "expires": "2026-12-30",
-      "when": "Tomorrow, Thursday, December 31 · Price goes up",
-      "text": "Last day for $75 off with the early-bird code.",
-      "space": [
-        [
-          "c:medical-explorers",
-          "Medical Explorers"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-music-theatre-philly-camp-2026-12-31",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "music-theatre-philly-camp"
-      ],
-      "title": "Music Theatre Philly",
-      "url": "https://staging.phillyafterschool.org/programs/music-theatre-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Music Theatre Philly",
-      "kind": "register",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-27",
-      "when": "Thursday, December 31 · Price goes up",
-      "text": "Last day for 20% off all camps with code EARLYBIRD27 (register before January 1).",
-      "space": [
-        [
-          "c:music-theatre-philly-camp",
-          "Music Theatre Philly"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-music-theatre-philly-camp-2026-12-31-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "music-theatre-philly-camp"
-      ],
-      "title": "Music Theatre Philly",
-      "url": "https://staging.phillyafterschool.org/programs/music-theatre-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Music Theatre Philly",
-      "kind": "today",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-31",
-      "when": "Today, Thursday, December 31 · Price goes up",
-      "text": "Last day for 20% off all camps with code EARLYBIRD27 (register before January 1).",
-      "space": [
-        [
-          "c:music-theatre-philly-camp",
-          "Music Theatre Philly"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-music-theatre-philly-camp-2026-12-31-eve",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "music-theatre-philly-camp"
-      ],
-      "title": "Music Theatre Philly",
-      "url": "https://staging.phillyafterschool.org/programs/music-theatre-philly/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Music Theatre Philly",
-      "kind": "soon",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-30",
-      "expires": "2026-12-30",
-      "when": "Tomorrow, Thursday, December 31 · Price goes up",
-      "text": "Last day for 20% off all camps with code EARLYBIRD27 (register before January 1).",
-      "space": [
-        [
-          "c:music-theatre-philly-camp",
-          "Music Theatre Philly"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-philly-rock-gym-camps-2026-12-31",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "philly-rock-gym-camps"
-      ],
-      "title": "Philadelphia Rock Gym summer camps",
-      "url": "https://staging.phillyafterschool.org/programs/philly-rock-gym-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Philadelphia Rock Gym summer camps",
-      "kind": "register",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-27",
-      "when": "Thursday, December 31 · Price goes up",
-      "text": "Last day to save 20% on summer camp.",
-      "space": [
-        [
-          "c:philly-rock-gym-camps",
-          "Philadelphia Rock Gym summer camps"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-philly-rock-gym-camps-2026-12-31-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "philly-rock-gym-camps"
-      ],
-      "title": "Philadelphia Rock Gym summer camps",
-      "url": "https://staging.phillyafterschool.org/programs/philly-rock-gym-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Philadelphia Rock Gym summer camps",
-      "kind": "today",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-31",
-      "when": "Today, Thursday, December 31 · Price goes up",
-      "text": "Last day to save 20% on summer camp.",
-      "space": [
-        [
-          "c:philly-rock-gym-camps",
-          "Philadelphia Rock Gym summer camps"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-philly-rock-gym-camps-2026-12-31-eve",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "philly-rock-gym-camps"
-      ],
-      "title": "Philadelphia Rock Gym summer camps",
-      "url": "https://staging.phillyafterschool.org/programs/philly-rock-gym-day-camps/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates#summer",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at Philadelphia Rock Gym summer camps",
-      "kind": "soon",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-30",
-      "expires": "2026-12-30",
-      "when": "Tomorrow, Thursday, December 31 · Price goes up",
-      "text": "Last day to save 20% on summer camp.",
-      "space": [
-        [
-          "c:philly-rock-gym-camps",
-          "Philadelphia Rock Gym summer camps"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-pyo-summer-string-camp-2026-12-31",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "pyo-summer-string-camp"
-      ],
-      "title": "PYO Music Institute Summer String Camp",
-      "url": "https://staging.phillyafterschool.org/summer-camps/pyo-summer-string-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at PYO Music Institute Summer String Camp",
-      "kind": "register",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-27",
-      "when": "Thursday, December 31 · Price goes up",
-      "text": "Last day to save $50 on one week or $130 on both.",
-      "space": [
-        [
-          "c:pyo-summer-string-camp",
-          "PYO Music Institute Summer String Camp"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-pyo-summer-string-camp-2026-12-31-day",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "pyo-summer-string-camp"
-      ],
-      "title": "PYO Music Institute Summer String Camp",
-      "url": "https://staging.phillyafterschool.org/summer-camps/pyo-summer-string-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at PYO Music Institute Summer String Camp",
-      "kind": "today",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-31",
-      "when": "Today, Thursday, December 31 · Price goes up",
-      "text": "Last day to save $50 on one week or $130 on both.",
-      "space": [
-        [
-          "c:pyo-summer-string-camp",
-          "PYO Music Institute Summer String Camp"
-        ]
-      ]
-    },
-    {
-      "id": "campreg-pyo-summer-string-camp-2026-12-31-eve",
-      "schools": [],
-      "programs": [],
-      "camps": [
-        "pyo-summer-string-camp"
-      ],
-      "title": "PYO Music Institute Summer String Camp",
-      "url": "https://staging.phillyafterschool.org/summer-camps/pyo-summer-string-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
-      "button": "See the camp",
-      "dateKind": "early",
-      "say": "last day for the early price at PYO Music Institute Summer String Camp",
-      "kind": "soon",
-      "date": "2026-12-31",
-      "sendOn": "2026-12-30",
-      "expires": "2026-12-30",
-      "when": "Tomorrow, Thursday, December 31 · Price goes up",
-      "text": "Last day to save $50 on one week or $130 on both.",
-      "space": [
-        [
-          "c:pyo-summer-string-camp",
-          "PYO Music Institute Summer String Camp"
-        ]
-      ]
-    },
-    {
       "id": "campreg-camp-beehive-2027-01-01",
       "schools": [],
       "programs": [],
@@ -6148,7 +5710,7 @@
       "id": "ev-b0000000001",
       "kind": "event",
       "date": "2027-01-09",
-      "sendOn": "2027-01-01",
+      "sendOn": "2027-01-02",
       "schools": [],
       "programs": [],
       "events": {
@@ -6171,7 +5733,7 @@
           "south-philadelphia",
           "whitman"
         ],
-        "told": "2027-01-01",
+        "told": "2027-01-02",
         "say": "New: Example: an open house, {day}",
         "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
       },
@@ -6209,7 +5771,7 @@
           "south-philadelphia",
           "whitman"
         ],
-        "told": "2027-01-01",
+        "told": "2027-01-02",
         "say": "Coming up: Example: an open house, {day}",
         "text": "Open house from Test Listing (Premium). {where}. All ages. {price}."
       },
@@ -7380,7 +6942,7 @@
       "id": "ev-b0000000002",
       "kind": "event",
       "date": "2027-01-15",
-      "sendOn": "2027-01-01",
+      "sendOn": "2027-01-02",
       "schools": [],
       "programs": [],
       "events": {
@@ -7391,7 +6953,7 @@
           "games"
         ],
         "hoods": [],
-        "told": "2027-01-01",
+        "told": "2027-01-02",
         "say": "New: Example: a parents’ night out, {day}",
         "text": "Parents’ night out from Test Listing (Premium). {where}. Ages 4 and up. {price}."
       },
@@ -7417,7 +6979,7 @@
           "games"
         ],
         "hoods": [],
-        "told": "2027-01-01",
+        "told": "2027-01-02",
         "say": "Coming up: Example: a parents’ night out, {day}",
         "text": "Parents’ night out from Test Listing (Premium). {where}. Ages 4 and up. {price}."
       },
