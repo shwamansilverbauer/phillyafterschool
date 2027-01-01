@@ -1,0 +1,417 @@
+{
+ "run": "camps-2027-01-01",
+ "items": [
+  {
+   "item": "camp:fleisher-art-memorial-camp",
+   "kind": "update",
+   "listing": "c:fleisher-art-memorial-camp",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "check.look",
+     "old": "The page describes summer camp by age group. The dates come in a news post on the same site, headed “Summer Camp Registration is Open!”.",
+     "new": "The page describes summer camp by age group. fleisher.org/summer-camp/ leads to the newest camp post on the same site, headed “Summer Camp Registration is Open!”, which has the dates.",
+     "source": "https://fleisher.org/children-and-youth-programs-2/",
+     "quote": "Learn more about Summer Camp.",
+     "read": "2027-01-01",
+     "how": "fetch"
+    },
+    {
+     "path": "check.notes",
+     "old": "The page itself showed no dates or prices at the last read, and its “Summer Camp” link led to a page not found. The street address is Fleisher’s own building.",
+     "new": "The newest camp post can still be last summer’s, so go by the year in its heading or address. The page itself shows no dates or prices. The street address is Fleisher’s own building.",
+     "source": "https://fleisher.org/children-and-youth-programs-2/",
+     "quote": "Learn more about Summer Camp.",
+     "read": "2027-01-01",
+     "how": "fetch"
+    }
+   ]
+  },
+  {
+   "item": "camp:esf-camps",
+   "kind": "update",
+   "listing": "c:esf-camps",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "signup",
+     "old": "Enrollment for 2027 opens in November 2026, online through Bravo Enrollment, with early-bird savings from November 16 (the program told us). Friends Select camp office 215-298-9145; Chestnut Hill 215-247-7010.",
+     "new": "Enrollment for summer 2027 opened November 20, online through Bravo Enrollment. Friends Select camp office 215-298-9145; Chestnut Hill 215-247-7010.",
+     "source": "https://www.esfcamps.com/friendsselect/rates/",
+     "quote": "ENROLLMENT FOR SUMMER 2027 OPENS NOVEMBER 20TH",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "extended",
+     "old": "Club OT extended day from 7:30 am and to 6 pm, with afternoon snacks: at Friends Select $72 a week for mornings, $195 for afternoons, $230 for both.",
+     "new": "Club OT extended day from 7:30 am and to 6 pm, with afternoon snacks: at Friends Select $75 a week for mornings, $200 for afternoons, $235 for both.",
+     "source": "https://www.esfcamps.com/friendsselect/rates/extended-day/",
+     "quote": "Super Saver: AM & PM Combo 7:30AM – 6:00PM $235 per week",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "extended",
+     "old": "Club OT extended day from 7:30 am and to 6 pm, with afternoon snacks: at Friends Select $72 a week for mornings, $195 for afternoons, $230 for both.",
+     "new": "Club OT extended day from 7:30 am and to 6 pm, with afternoon snacks: at Friends Select $75 a week for mornings, $200 for afternoons, $235 for both.",
+     "source": "https://www.esfcamps.com/friendsselect/rates/extended-day/",
+     "quote": "Drop Off Package Between 7:30AM – 8:45AM $75 per week",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "extended",
+     "old": "Club OT extended day from 7:30 am and to 6 pm, with afternoon snacks: at Friends Select $72 a week for mornings, $195 for afternoons, $230 for both.",
+     "new": "Club OT extended day from 7:30 am and to 6 pm, with afternoon snacks: at Friends Select $75 a week for mornings, $200 for afternoons, $235 for both.",
+     "source": "https://www.esfcamps.com/friendsselect/rates/extended-day/",
+     "quote": "Pick-Up Package Between 3:30PM – 6:00PM $200 per week",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "check.notes",
+     "old": "Read with a headless browser on 2026-11-01; the rate tables come through in the page text. An earlier check found the rates page gone; it is back at /friendsselect/rates/.",
+     "new": "The rate tables and a second, lower set of Club OT rates are hidden until opened, so they don’t come through in the visible text; read them in the page’s full text.",
+     "source": "https://www.esfcamps.com/friendsselect/rates/extended-day/",
+     "quote": "Extended Day Club OT Rates",
+     "read": "2027-01-01",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "camp:neighborhub-summer-in-the-city",
+   "kind": "update",
+   "listing": "c:neighborhub-summer-in-the-city",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "check.how",
+     "old": "fetch",
+     "new": "browser",
+     "source": "https://oldpinecommunitycenter.org/summer/",
+     "quote": "Each week, campers enjoy a variety of traditional summer camp activities and fun, combined with field trips and experiences unique to Philadelphia.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "check.notes",
+     "old": "Use the address with the closing slash: without it the site served a bot check on December 3, 2026. The new site, theneighborhubphilly.org/summer, still showed 2025's Discovery Camp weeks.",
+     "new": "A plain fetch got a bot check and a headless browser read the page. The new site, theneighborhubphilly.org/summer, repeats the ages, hours and weekly rate but still shows an earlier summer’s Discovery Camp weeks.",
+     "source": "https://oldpinecommunitycenter.org/summer/",
+     "quote": "Each week, campers enjoy a variety of traditional summer camp activities and fun, combined with field trips and experiences unique to Philadelphia.",
+     "read": "2027-01-01",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "camp:germantown-friends-summer-camps",
+   "kind": "update",
+   "listing": "c:germantown-friends-summer-camps",
+   "outcome": "no-change",
+   "fields": []
+  },
+  {
+   "item": "camp:ensemble-arts-summer-arts-sessions",
+   "kind": "update",
+   "listing": "c:ensemble-arts-summer-arts-sessions",
+   "outcome": "no-change",
+   "fields": []
+  },
+  {
+   "item": "camp:project-home-summer-camp",
+   "kind": "update",
+   "listing": "c:project-home-summer-camp",
+   "outcome": "no-change",
+   "fields": []
+  },
+  {
+   "item": "camp:ardmore-avenue-youth-camp",
+   "kind": "update",
+   "listing": "c:ardmore-avenue-youth-camp",
+   "outcome": "no-change",
+   "fields": []
+  },
+  {
+   "item": "camp:seaport-summer-camp",
+   "kind": "update",
+   "listing": "c:seaport-summer-camp",
+   "outcome": "no-change",
+   "fields": []
+  },
+  {
+   "item": "camp:kids-on-12th-summer-camp",
+   "kind": "update",
+   "listing": "c:kids-on-12th-summer-camp",
+   "outcome": "no-change",
+   "fields": []
+  },
+  {
+   "item": "camp:summerside-camps-sch",
+   "kind": "update",
+   "listing": "c:summerside-camps-sch",
+   "outcome": "no-change",
+   "fields": []
+  },
+  {
+   "item": "camp:camp-beehive",
+   "kind": "update",
+   "listing": "c:camp-beehive",
+   "outcome": "no-change",
+   "fields": []
+  },
+  {
+   "item": "camp:movement-callowhill-summer-camp",
+   "kind": "new-listing",
+   "listing": "c:movement-callowhill-summer-camp",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Movement Callowhill Summer Climbing Program",
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "Join us for Summer Program 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Week-long climbing camps at an indoor gym: knot tying and belaying, climbing games and team activities, for beginners and experienced climbers.",
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "Kids will learn essential climbing skills like knot tying and belaying, while enjoying climbing games and activities.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "Kids will learn essential climbing skills like knot tying and belaying, while enjoying climbing games and activities.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "ages",
+     "old": null,
+     "new": "Ages 6–13",
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "Open to youth ages 6–13.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "ageMin",
+     "old": null,
+     "new": 6,
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "Open to youth ages 6–13.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "ageMax",
+     "old": null,
+     "new": 13,
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "Open to youth ages 6–13.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "season",
+     "old": null,
+     "new": 2027,
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "Join us for Summer Program 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 14 to August 20, 2027, in one-week sessions, Monday to Friday",
+     "source": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs",
+     "quote": "1 of 5 — June 14, 2027, 9:00 AM – 3:00 PM",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 14 to August 20, 2027, in one-week sessions, Monday to Friday",
+     "source": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs?date=2027-08-16&course=Q291cnNlOjQ5ZjI2NmJlZWM0ZjlmMzBmZTVhMjg5NGQzZWFjY2Mw",
+     "quote": "5 of 5 — August 20, 2027, 9:00 AM – 3:00 PM",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "9 am to 3 pm",
+     "source": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs",
+     "quote": "1 of 5 — June 14, 2027, 9:00 AM – 3:00 PM",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$620 a week, or $125 for a single day",
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "6-13 LEVEL All levels 9 AM - 3 PM $620 /week",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$620 a week, or $125 for a single day",
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "$125 /day",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekly",
+     "old": null,
+     "new": 620,
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "6-13 LEVEL All levels 9 AM - 3 PM $620 /week",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "paid",
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "6-13 LEVEL All levels 9 AM - 3 PM $620 /week",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "1010 Callowhill St",
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "(215) 444-7625 1010 Callowhill St, Philadelphia, PA 19123",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "neighborhoods",
+     "old": null,
+     "new": [
+      "Callowhill"
+     ],
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "(215) 444-7625 1010 Callowhill St, Philadelphia, PA 19123",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-444-7625",
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "(215) 444-7625 1010 Callowhill St, Philadelphia, PA 19123",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "Join us for Summer Program 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "registerUrl",
+     "old": null,
+     "new": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs",
+     "source": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs",
+     "quote": "Booking opens Jan 13",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Booking for the summer 2027 weeks opens January 13.",
+     "source": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs",
+     "quote": "Booking opens Jan 13",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Booking for the summer 2027 weeks opens January 13.",
+     "source": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs",
+     "quote": "Join us for Summer Climbing Programs 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "dates[2027-01-13]",
+     "old": null,
+     "new": {
+      "date": "2027-01-13",
+      "label": "Booking for summer 2027 opens",
+      "kind": "open"
+     },
+     "source": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs",
+     "quote": "Booking opens Jan 13",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "dates[2027-01-13]",
+     "old": null,
+     "new": {
+      "date": "2027-01-13",
+      "label": "Booking for summer 2027 opens",
+      "kind": "open"
+     },
+     "source": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs",
+     "quote": "Join us for Summer Climbing Programs 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://movementgyms.com/callowhill/climbing/youth-programs/]",
+     "old": null,
+     "new": {
+      "label": "Movement Callowhill youth programs",
+      "url": "https://movementgyms.com/callowhill/climbing/youth-programs/"
+     },
+     "source": "https://movementgyms.com/callowhill/climbing/youth-programs/",
+     "quote": "Join us for Summer Program 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs]",
+     "old": null,
+     "new": {
+      "label": "Movement Callowhill summer program booking page",
+      "url": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs"
+     },
+     "source": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs",
+     "quote": "Booking opens Jan 13",
+     "read": "2027-01-01",
+     "how": "browser"
+    }
+   ]
+  }
+ ]
+}
