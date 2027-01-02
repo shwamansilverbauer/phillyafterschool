@@ -1448,6 +1448,184 @@
    ]
   },
   {
+   "id": "upenn-summer-rec-camp",
+   "name": "UPenn Summer Rec Camp",
+   "what": "A recreational day camp run by the University of Pennsylvania’s recreation program: outdoor games, team sports, rock climbing, crafts, fitness challenges and swimming.",
+   "types": [
+    "daycamp",
+    "movement"
+   ],
+   "ages": "Ages 6–12",
+   "ageMin": 6,
+   "ageMax": 12,
+   "season": 2027,
+   "weeks": "July 5 to July 30, 2027, in 4 one-week sessions",
+   "hours": "9 am to 3 pm, with check-in from 8 am",
+   "extended": "Aftercare from 3 to 5 pm, $120 a week.",
+   "cost": "$388 a week, or $362 with early-bird registration until February 1. Lunch and a T-shirt are included.",
+   "weekly": 388,
+   "price": "paid",
+   "address": "217 S 33rd St",
+   "neighborhoods": [
+    "University City"
+   ],
+   "website": "https://www.pennreccamps.com/",
+   "registerUrl": "https://www.pennreccamps.com/shop/EVENT",
+   "signup": "Early-bird registration for summer 2027 is open.",
+   "dates": [
+    {
+     "date": "2027-02-01",
+     "label": "Early-bird price ends; the regular $388 rate starts the same day",
+     "kind": "early"
+    }
+   ],
+   "note": "The address is the afternoon pickup spot, Shoemaker Green. Morning drop-off is at the Pottruck Health & Fitness Center at 37th and Walnut. The site says the early-bird price runs until February 1 and the regular rate starts on February 1, so register before then to be sure of it.",
+   "vouch": {
+    "kind": "provider",
+    "url": "https://almanac.upenn.edu/articles/2026-summer-camps-and-programs-at-penn"
+   },
+   "sources": [
+    {
+     "label": "UPenn Summer Rec Camp",
+     "url": "https://www.pennreccamps.com/"
+    },
+    {
+     "label": "UPenn Summer Rec Camp: registration",
+     "url": "https://www.pennreccamps.com/shop/EVENT"
+    },
+    {
+     "label": "UPenn Summer Rec Camp: facilities",
+     "url": "https://www.pennreccamps.com/Facilities"
+    }
+   ],
+   "checked": "2027-01-02",
+   "check": {
+    "url": "https://www.pennreccamps.com/shop/EVENT",
+    "how": "browser",
+    "look": "Each session is a product with its dates, hours, ages and both prices; aftercare is listed after each one. The home page gives the sessions and what is included.",
+    "notes": "A plain fetch returns an empty page. Drop-off and pickup places are on the Facilities page."
+   }
+  },
+  {
+   "id": "penn-squash-camp",
+   "name": "Penn Squash Camp",
+   "what": "Squash camp at the Penn Squash Center for beginner to elite players: technique and tactics, fitness training, match play and video analysis with Penn’s coaches.",
+   "types": [
+    "movement"
+   ],
+   "ages": "Ages 8–18, all levels",
+   "ageMin": 8,
+   "ageMax": 18,
+   "season": 2027,
+   "weeks": "June 13 to July 22, 2027, in 5 separate weeks; day campers come Monday to Thursday",
+   "runs": [
+    [
+     "2027-06-13",
+     "2027-06-17"
+    ],
+    [
+     "2027-06-20",
+     "2027-06-24"
+    ],
+    [
+     "2027-06-27",
+     "2027-07-01"
+    ],
+    [
+     "2027-07-11",
+     "2027-07-15"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-22"
+    ]
+   ],
+   "hours": "8:45 am to 4:30 pm; Thursday ends at 3 pm",
+   "cost": "$1,150 a week for day campers",
+   "weekly": 1150,
+   "price": "paid",
+   "address": "219 S 33rd St",
+   "neighborhoods": [
+    "University City"
+   ],
+   "website": "https://www.pennsquashcamp.com/",
+   "registerUrl": "https://www.pennsquashcamp.com/shop/EVENT",
+   "signup": "Registration for the 2027 weeks is online.",
+   "note": "The camp also has an overnight option. The Sunday dates at the start of most weeks are when overnight campers arrive.",
+   "vouch": {
+    "kind": "provider",
+    "url": "https://almanac.upenn.edu/articles/2026-summer-camps-and-programs-at-penn"
+   },
+   "sources": [
+    {
+     "label": "Penn Squash Camp",
+     "url": "https://www.pennsquashcamp.com/"
+    },
+    {
+     "label": "Penn Squash Camp: registration",
+     "url": "https://www.pennsquashcamp.com/shop/EVENT"
+    },
+    {
+     "label": "Penn Squash Camp: daily schedule",
+     "url": "https://www.pennsquashcamp.com/Content/115774"
+    },
+    {
+     "label": "Penn Squash Camp: facilities",
+     "url": "https://www.pennsquashcamp.com/Facilities"
+    }
+   ],
+   "checked": "2027-01-02",
+   "check": {
+    "url": "https://www.pennsquashcamp.com/shop/EVENT",
+    "how": "browser",
+    "look": "Each week is a product with its dates, ages, hours and separate day and overnight prices. The day camp’s own schedule is on the Itinerary page, below the overnight one.",
+    "notes": "A plain fetch returns an empty page. The Facilities page gives two street addresses for the center; 219 South 33rd Street is the one it gives for directions."
+   }
+  },
+  {
+   "id": "penn-tennis-camp",
+   "name": "Penn Tennis Camp",
+   "what": "A Wilson Collegiate Tennis Camp at the University of Pennsylvania: tennis instruction, drills and match play in small groups by age and ability, from beginners up.",
+   "types": [
+    "movement"
+   ],
+   "ages": "Ages 5–18",
+   "ageMin": 5,
+   "ageMax": 18,
+   "season": 2027,
+   "weeks": "June 7 to August 6, 2027, in 9 one-week sessions; the session of July 6 to July 9 is 4 days",
+   "hours": "9 am to 3 pm",
+   "extended": "Aftercare from 3 to 6 pm, run by the Penn Tennis Center: $200 a week or $60 a day.",
+   "cost": "$550 a week, or $475 for the 4-day session. Lunch is included.",
+   "weekly": 550,
+   "price": "paid",
+   "address": "240 S 31st St",
+   "neighborhoods": [
+    "University City"
+   ],
+   "website": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+   "registerUrl": "https://register.premiersportscamps.com/?locationId=EA5F34F5-B6AC-4090-8E49-A4BEE5342B45&sport=Tennis",
+   "signup": "Registration is online.",
+   "note": "The camp is run by Premier Sports Camps. Its page offers a discount for 3 or more weeks without saying how much.",
+   "vouch": {
+    "kind": "provider",
+    "url": "https://almanac.upenn.edu/articles/2026-summer-camps-and-programs-at-penn"
+   },
+   "sources": [
+    {
+     "label": "Penn Tennis Camp (Wilson Collegiate Tennis Camps)",
+     "url": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/"
+    }
+   ],
+   "checked": "2027-01-02",
+   "check": {
+    "url": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+    "how": "fetch",
+    "look": "“Camp Dates”, “Times”, “Fees” and “Ages” sit together under “Camp Details”; aftercare rates are under “Camp Notes”.",
+    "notes": "The page title still says 2026 while its dates and aftercare rates say 2027. wilsontenniscamps.com/penn/ leads here."
+   }
+  },
+  {
    "id": "philadelphia-ballet-camps",
    "name": "School of Philadelphia Ballet dance camps",
    "what": "Half-day themed ballet camps with a creative movement class, a snack, a craft and story rehearsal.",
