@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-movement-callowhill-summer-camp-2027-01-13@phillyaf
+ terschool.org
+DTSTAMP:20270102T120000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Movement Callowhill Summer Climbing Program: Booking
+  for summer 2027 opens
+DESCRIPTION:https://portal.movementgyms.com/callowhill/progr
+ ams/summer-climbing-programs?utm_source=staging.phillyafters
+ chool.org&utm_medium=referral&utm_campaign=directory&utm_con
+ tent=calendar\n\nFrom Philly After School: https://staging.p
+ hillyafterschool.org/
+URL:https://portal.movementgyms.com/callowhill/programs/summ
+ er-climbing-programs
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Movement Callowhill Summer Climbing Program: Boo
+ king for summer 2027 opens
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

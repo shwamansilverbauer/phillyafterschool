@@ -3406,6 +3406,10 @@
     {
       "id": "penn-charter-summer-camps",
       "name": "Penn Charter Summer Camps"
+    },
+    {
+      "id": "movement-callowhill-summer-camp",
+      "name": "Movement Callowhill Summer Climbing Program"
     }
   ],
   "added": {
@@ -6021,6 +6025,79 @@
         [
           "c:haverford-ymca-day-camp",
           "Haverford YMCA summer camp"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-movement-callowhill-summer-camp-2027-01-13",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "movement-callowhill-summer-camp"
+      ],
+      "title": "Movement Callowhill Summer Climbing Program",
+      "url": "https://staging.phillyafterschool.org/summer-camps/movement-callowhill-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Movement Callowhill Summer Climbing Program",
+      "kind": "register",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-10",
+      "when": "Wednesday, January 13 · Opens",
+      "text": "Booking for summer 2027 opens.",
+      "space": [
+        [
+          "c:movement-callowhill-summer-camp",
+          "Movement Callowhill Summer Climbing Program"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-movement-callowhill-summer-camp-2027-01-13-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "movement-callowhill-summer-camp"
+      ],
+      "title": "Movement Callowhill Summer Climbing Program",
+      "url": "https://staging.phillyafterschool.org/summer-camps/movement-callowhill-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Movement Callowhill Summer Climbing Program",
+      "kind": "today",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-13",
+      "when": "Today, Wednesday, January 13 · Opens",
+      "text": "Booking for summer 2027 opens.",
+      "space": [
+        [
+          "c:movement-callowhill-summer-camp",
+          "Movement Callowhill Summer Climbing Program"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-movement-callowhill-summer-camp-2027-01-13-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "movement-callowhill-summer-camp"
+      ],
+      "title": "Movement Callowhill Summer Climbing Program",
+      "url": "https://staging.phillyafterschool.org/summer-camps/movement-callowhill-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Movement Callowhill Summer Climbing Program",
+      "kind": "soon",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-12",
+      "expires": "2027-01-12",
+      "when": "Tomorrow, Wednesday, January 13 · Opens",
+      "text": "Booking for summer 2027 opens.",
+      "space": [
+        [
+          "c:movement-callowhill-summer-camp",
+          "Movement Callowhill Summer Climbing Program"
         ]
       ]
     },
