@@ -3112,6 +3112,10 @@
       "name": "School of Philadelphia Ballet dance camps"
     },
     {
+      "id": "movement-fishtown-summer-camp",
+      "name": "Movement Fishtown Summer Climbing Program"
+    },
+    {
       "id": "wissahickon-figure-skating",
       "name": "Wissahickon Skating Club figure skating camp"
     },
@@ -5634,6 +5638,79 @@
         [
           "c:movement-callowhill-summer-camp",
           "Movement Callowhill Summer Climbing Program"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-movement-fishtown-summer-camp-2027-01-13",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "movement-fishtown-summer-camp"
+      ],
+      "title": "Movement Fishtown Summer Climbing Program",
+      "url": "https://phillyafterschool.org/summer-camps/movement-fishtown-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Movement Fishtown Summer Climbing Program",
+      "kind": "register",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-10",
+      "when": "Wednesday, January 13 · Opens",
+      "text": "Booking for the full-day summer 2027 weeks opens.",
+      "space": [
+        [
+          "c:movement-fishtown-summer-camp",
+          "Movement Fishtown Summer Climbing Program"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-movement-fishtown-summer-camp-2027-01-13-day",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "movement-fishtown-summer-camp"
+      ],
+      "title": "Movement Fishtown Summer Climbing Program",
+      "url": "https://phillyafterschool.org/summer-camps/movement-fishtown-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Movement Fishtown Summer Climbing Program",
+      "kind": "today",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-13",
+      "when": "Today, Wednesday, January 13 · Opens",
+      "text": "Booking for the full-day summer 2027 weeks opens.",
+      "space": [
+        [
+          "c:movement-fishtown-summer-camp",
+          "Movement Fishtown Summer Climbing Program"
+        ]
+      ]
+    },
+    {
+      "id": "campreg-movement-fishtown-summer-camp-2027-01-13-eve",
+      "schools": [],
+      "programs": [],
+      "camps": [
+        "movement-fishtown-summer-camp"
+      ],
+      "title": "Movement Fishtown Summer Climbing Program",
+      "url": "https://phillyafterschool.org/summer-camps/movement-fishtown-summer-camp/?utm_source=klaviyo&utm_medium=email&utm_campaign=dates",
+      "button": "See the camp",
+      "dateKind": "open",
+      "say": "sign-ups open at Movement Fishtown Summer Climbing Program",
+      "kind": "soon",
+      "date": "2027-01-13",
+      "sendOn": "2027-01-12",
+      "expires": "2027-01-12",
+      "when": "Tomorrow, Wednesday, January 13 · Opens",
+      "text": "Booking for the full-day summer 2027 weeks opens.",
+      "space": [
+        [
+          "c:movement-fishtown-summer-camp",
+          "Movement Fishtown Summer Climbing Program"
         ]
       ]
     },

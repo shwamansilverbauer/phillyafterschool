@@ -9356,9 +9356,9 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 105,
-      "showingNextSummer": 63,
-      "needingABrowser": 61,
+      "camps": 106,
+      "showingNextSummer": 64,
+      "needingABrowser": 62,
       "needingAPerson": 2,
       "notReadYet": 58
     },
@@ -10473,6 +10473,17 @@
         "look": "The calendar marks the first day of each week; clicking one shows its five days, the hours, the price and when booking opens. Ages and prices are also on the gym’s youth programs page, under “Camps”.",
         "notes": "The page opens on the first week only. On 2027-01-01 each Monday from June 14 to August 16 was opened in turn, and the Mondays after it had no camp.",
         "signup": "Booking for the summer 2027 weeks opens January 13."
+      },
+      {
+        "camp": "movement-fishtown-summer-camp",
+        "name": "Movement Fishtown Summer Climbing Program",
+        "season": 2027,
+        "checked": "2027-01-01",
+        "url": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+        "how": "browser",
+        "look": "The calendar marks the first day of each week; clicking one shows its five days, the hours, the price and when booking opens. Ages and prices are also on the gym’s youth programs page, under “Camps”.",
+        "notes": "The page opens on the first week only. On 2027-01-01 each Monday from June 14 to August 16 was opened in turn, and the Mondays after it had no camp.",
+        "signup": "Booking for the full-day summer 2027 weeks opens January 13. The half-day week of June 14 could already be booked when we checked."
       },
       {
         "camp": "summerside-camps-sch",
