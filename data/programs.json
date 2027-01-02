@@ -2293,11 +2293,15 @@
       "note": "Call or stop by the rec center. There is no online sign-up.",
       "nextTerm": "In past years the city opened rec center after-school registration in early to mid August. Ask the center whether it takes children mid-year."
     },
-    "note": "The City’s finder has two after-school entries here, both open for registration: one free, for ages 5–12, and one at $25 a month for ages 6–12. Call to ask which is running and the hours.",
+    "note": "The City’s finder has two after-school entries here, both open for registration: one free, for ages 5–12, and one at $25 a month for ages 6–12, which says it picks up from Laura W. Waring School. Call to ask which is running and the hours.",
     "sources": [
       {
         "label": "City Parks & Rec finder",
         "url": "https://www.phila.gov/parks-rec-finder/#/locations"
+      },
+      {
+        "label": "City Parks & Rec finder: Clemente’s $25-a-month after school program",
+        "url": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9"
       },
       {
         "label": "City announcement, August 2024",
@@ -2309,10 +2313,19 @@
       "bache-martin": {
         "relation": "nearby",
         "distance": "about a third of a mile southeast, at 18th and Wallace",
-        "note": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
-        "checked": "2026-11-07"
+        "note": "The City’s listing names pickup from Laura W. Waring School only, so plan on walking over or ask the center.",
+        "checked": "2026-12-31"
       }
-    }
+    },
+    "pickupLists": [
+      {
+        "where": "City finder listing for Clemente’s after school program",
+        "text": "This program picks up from Laura W. Waring School.",
+        "url": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+        "read": "2026-12-31",
+        "how": "browser"
+      }
+    ]
   },
   {
     "id": "rumph-rec",

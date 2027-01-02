@@ -1,8 +1,8 @@
 {
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
-    "pages": 517,
-    "pagesNeedingABrowser": 113,
+    "pages": 518,
+    "pagesNeedingABrowser": 114,
     "pagesNeedingAPerson": 29,
     "links": 524,
     "pickupLinks": 138,
@@ -1010,12 +1010,6 @@
       "program": "childs-edey",
       "school": "childs",
       "relation": "onsite",
-      "checked": "2026-11-07"
-    },
-    {
-      "program": "clemente-playground",
-      "school": "bache-martin",
-      "relation": "nearby",
       "checked": "2026-11-07"
     },
     {
@@ -3947,6 +3941,12 @@
       "school": "pollock",
       "relation": "onsite",
       "checked": "2026-12-23"
+    },
+    {
+      "program": "clemente-playground",
+      "school": "bache-martin",
+      "relation": "nearby",
+      "checked": "2026-12-31"
     }
   ],
   "pages": [
@@ -8252,6 +8252,24 @@
           "where": "City finder listing for Columbus Square’s after school program",
           "text": "This program picks up students from Fanny Jackson Coppin Elementary School.",
           "read": "2026-11-01",
+          "how": "browser",
+          "by": "provider"
+        }
+      ]
+    },
+    {
+      "url": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+      "how": "browser",
+      "why": "A JavaScript app: a plain fetch returns no listings.",
+      "programs": [
+        "clemente-playground"
+      ],
+      "lists": [
+        {
+          "program": "clemente-playground",
+          "where": "City finder listing for Clemente’s after school program",
+          "text": "This program picks up from Laura W. Waring School.",
+          "read": "2026-12-31",
           "how": "browser",
           "by": "provider"
         }

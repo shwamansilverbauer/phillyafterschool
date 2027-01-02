@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://phillyafterschool.org/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://phillyafterschool.org/schools/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://phillyafterschool.org/schools/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/nebinger/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://phillyafterschool.org/meredith/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://phillyafterschool.org/coppin/</loc><lastmod>2026-12-17</lastmod></url>
@@ -15,7 +15,7 @@
   <url><loc>https://phillyafterschool.org/lingelbach/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://phillyafterschool.org/houston/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://phillyafterschool.org/childs/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://phillyafterschool.org/bache-martin/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://phillyafterschool.org/bache-martin/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/independence-charter/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://phillyafterschool.org/greenfield/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://phillyafterschool.org/jenks/</loc><lastmod>2026-11-15</lastmod></url>
@@ -126,8 +126,8 @@
   <url><loc>https://phillyafterschool.org/powel/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://phillyafterschool.org/wissahickon-charter-fernhill/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://phillyafterschool.org/pollock/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://phillyafterschool.org/types/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://phillyafterschool.org/types/aftercare/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://phillyafterschool.org/types/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://phillyafterschool.org/types/aftercare/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/types/music/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://phillyafterschool.org/types/theater/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://phillyafterschool.org/types/art/</loc><lastmod>2026-12-28</lastmod></url>
@@ -137,10 +137,10 @@
   <url><loc>https://phillyafterschool.org/types/games/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://phillyafterschool.org/types/nature/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://phillyafterschool.org/types/daycamp/</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://phillyafterschool.org/types/rec-center/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://phillyafterschool.org/by-day/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://phillyafterschool.org/types/rec-center/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://phillyafterschool.org/by-day/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/all-programs/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://phillyafterschool.org/programs/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://phillyafterschool.org/programs/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/programs/imagine-that-philly/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://phillyafterschool.org/programs/nebinger-clubs/</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://phillyafterschool.org/programs/girls-on-the-run/</loc><lastmod>2026-12-06</lastmod></url>
@@ -159,7 +159,7 @@
   <url><loc>https://phillyafterschool.org/programs/wharton-square-playground/</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://phillyafterschool.org/programs/disilvestro-playground/</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://phillyafterschool.org/programs/francisville-rec/</loc><lastmod>2026-11-07</lastmod></url>
-  <url><loc>https://phillyafterschool.org/programs/clemente-playground/</loc><lastmod>2026-11-07</lastmod></url>
+  <url><loc>https://phillyafterschool.org/programs/clemente-playground/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/programs/rumph-rec/</loc><lastmod>2026-11-07</lastmod></url>
   <url><loc>https://phillyafterschool.org/programs/mount-airy-playground/</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://phillyafterschool.org/programs/marian-anderson-rec/</loc><lastmod>2026-11-10</lastmod></url>
@@ -486,7 +486,7 @@
   <url><loc>https://phillyafterschool.org/programs/allens-lane-art-center/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://phillyafterschool.org/programs/yalc-pollock/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://phillyafterschool.org/programs/pollock-clubs/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://phillyafterschool.org/neighborhoods/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://phillyafterschool.org/neighborhoods/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/neighborhoods/west-philadelphia/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://phillyafterschool.org/neighborhoods/north-philadelphia/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://phillyafterschool.org/neighborhoods/queen-village/</loc><lastmod>2026-12-19</lastmod></url>
@@ -503,7 +503,7 @@
   <url><loc>https://phillyafterschool.org/neighborhoods/passyunk-square/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://phillyafterschool.org/neighborhoods/graduate-hospital/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://phillyafterschool.org/neighborhoods/juniata-park/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://phillyafterschool.org/neighborhoods/fairmount/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://phillyafterschool.org/neighborhoods/fairmount/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/neighborhoods/frankford/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://phillyafterschool.org/neighborhoods/olney/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://phillyafterschool.org/neighborhoods/oxford-circle/</loc><lastmod>2026-12-06</lastmod></url>
@@ -645,8 +645,8 @@
   <url><loc>https://phillyafterschool.org/summer-camps/penn-charter-summer-camps/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/academy-for-the-middle-years-at-northwest/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/allen-m-stearne-school/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://phillyafterschool.org/schools/alliance-for-progress-charter-school/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://phillyafterschool.org/schools/alliance-for-progress-charter-school-annex/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://phillyafterschool.org/schools/alliance-for-progress-charter-school/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://phillyafterschool.org/schools/alliance-for-progress-charter-school-annex/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/alternative-middle-years-at-james-martin/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/andrew-j-morrison-school/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/anna-b-day-school/</loc><lastmod>2026-12-31</lastmod></url>
@@ -666,10 +666,10 @@
   <url><loc>https://phillyafterschool.org/schools/feltonville-school-of-arts-and-sciences/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/first-philadelphia-preparatory-charter-school/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/fitler-academics-plus-school/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://phillyafterschool.org/schools/folk-arts-cultural-treasures-charter-school/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://phillyafterschool.org/schools/folk-arts-cultural-treasures-charter-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/freire-charter-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/general-david-b-birney-charter-school/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://phillyafterschool.org/schools/general-george-g-meade-school/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://phillyafterschool.org/schools/general-george-g-meade-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/general-louis-wagner-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/general-philip-kearny-school/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/george-w-sharswood-school/</loc><lastmod>2026-12-31</lastmod></url>
@@ -695,7 +695,7 @@
   <url><loc>https://phillyafterschool.org/schools/john-m-patterson-school/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/john-marshall-school/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/julia-de-burgos-school/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://phillyafterschool.org/schools/julia-r-masterman-school/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://phillyafterschool.org/schools/julia-r-masterman-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/julia-w-howe-school/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/kenderton-elementary-school/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/keystone-academy-charter-school/</loc><lastmod>2026-12-04</lastmod></url>
@@ -706,7 +706,7 @@
   <url><loc>https://phillyafterschool.org/schools/kipp-west-philadelphia-elementary-academy/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/kipp-west-philadelphia-preparatory-charter-school/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/laboratory-charter-school-of-communication-and-languages/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://phillyafterschool.org/schools/laura-w-waring-school/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://phillyafterschool.org/schools/laura-w-waring-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/lewis-c-cassidy-academics-plus-school/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/lewis-elkin-school/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/mariana-bracetti-academy-charter-school/</loc><lastmod>2026-12-29</lastmod></url>
@@ -726,11 +726,11 @@
   <url><loc>https://phillyafterschool.org/schools/overbrook-elementary-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/pan-american-academy-charter-school/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/penn-treaty-high-school/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://phillyafterschool.org/schools/people-for-people-charter-school/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://phillyafterschool.org/schools/people-for-people-charter-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/philadelphia-hebrew-public-charter-school/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/philadelphia-learning-academy-north/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/philadelphia-montessori-charter-school/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://phillyafterschool.org/schools/philadelphia-performing-arts-charter-school/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://phillyafterschool.org/schools/philadelphia-performing-arts-charter-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/philadelphia-performing-arts-charter-string-theory-e-campus/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/philadelphia-performing-arts-a-string-theory-charter-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/rhawnhurst-school/</loc><lastmod>2026-12-29</lastmod></url>
@@ -740,8 +740,8 @@
   <url><loc>https://phillyafterschool.org/schools/samuel-pennypacker-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/sankofa-freedom-academy-charter-school/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/southwest-leadership-academy-charter-school/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://phillyafterschool.org/schools/spring-garden-school/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://phillyafterschool.org/schools/the-academy-of-continued-education-school/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://phillyafterschool.org/schools/spring-garden-school/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://phillyafterschool.org/schools/the-academy-of-continued-education-school/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/the-philadelphia-charter-school-for-arts-and-sciences/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/the-science-leadership-academy-at-beeber/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://phillyafterschool.org/schools/theodore-roosevelt-school/</loc><lastmod>2026-12-31</lastmod></url>
