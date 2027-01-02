@@ -2,7 +2,7 @@
   "about": "Made by build.mjs from data/programs.json, data/schools.json and data/reading.json. docs/listings.md, \"Keeping it current\", says how to use it.",
   "summary": {
     "pages": 518,
-    "pagesNeedingABrowser": 114,
+    "pagesNeedingABrowser": 115,
     "pagesNeedingAPerson": 29,
     "links": 524,
     "pickupLinks": 138,
@@ -6229,7 +6229,8 @@
     },
     {
       "url": "https://oldpinecommunitycenter.org/afterschool/",
-      "how": "fetch",
+      "how": "browser",
+      "why": "A plain fetch of the summer camp page got a “please wait while your request is being verified” check on 2027-01-01, while a headless browser read it.",
       "programs": [
         "old-pine"
       ],
@@ -9127,7 +9128,7 @@
         "schools.*.address"
       ],
       "says": "Old Pine Community Center and The Neighborhub are the same building after a rebrand, at 401 Lombard St; Fall II starts November 2, 2026, registration is open, and families can join whenever there is space, with the fee pro-rated.",
-      "daysAgo": 74,
+      "daysAgo": 75,
       "stale": false
     },
     {
@@ -9142,7 +9143,7 @@
         "daysNote"
       ],
       "says": "After-school care is $250 a month for full time, 4 or more days a week, or $175 a month for part time, 3 days a week, with a snack included.",
-      "daysAgo": 58,
+      "daysAgo": 59,
       "stale": false
     },
     {
@@ -9163,7 +9164,7 @@
         "schools.meredith"
       ],
       "says": "Homework Club is Everland’s Monday aftercare, run with Prep Academy Tutors, for 2nd to 4th graders at Meredith only: staff pick up from Meredith and walk the group to Everland, children do homework in small groups with certified teachers and then have organized downtime, parents pick up from Everland between 5:45 and 6:00 pm, 1:1 tutoring during the club is $65 per 40-minute session, and the 2027 semester is 17 Mondays from January 4 to June 7, ending with a showcase.",
-      "daysAgo": 53,
+      "daysAgo": 54,
       "stale": false
     },
     {
@@ -9178,7 +9179,7 @@
         "rate"
       ],
       "says": "The base cost of Homework Club for the 2027 semester is $1,190, which works out to $70 per 3-hour session over its 17 Mondays.",
-      "daysAgo": 53,
+      "daysAgo": 54,
       "stale": false
     },
     {
@@ -9200,7 +9201,7 @@
         "schools.childs"
       ],
       "says": "Makom is aftercare and a day camp, at 2401 Washington Ave, Unit C1. Aftercare runs 4 to 6 pm, five days a week, with days that differ by age group; K–5 starts at $280 a month for Fridays only and grades 6 and 7 at $746 a month for 3 days, with tuition assistance. Day camps are for ages 4 and up. It does not pick up at Nebinger or Coppin (it needs at least four children from a school to pick up there); at Independence Charter it picks up for early dismissal on Wednesdays, and at Childs it has a special early Friday pickup for pre-K children. It also picks up at The Philadelphia School, and runs summer camp.",
-      "daysAgo": 51,
+      "daysAgo": 52,
       "stale": false
     },
     {
@@ -9217,7 +9218,7 @@
         "note"
       ],
       "says": "Enrollment is open. Dandelion After School runs 3 to 6 pm and costs $165 a month for each weekday enrolled, and tuition includes certain day-off camps. It is a self-directed space with cooking, group games, park trips, arts and crafts, messy science and building projects, and each child decides how to spend their afternoon.",
-      "daysAgo": 50,
+      "daysAgo": 51,
       "stale": false
     },
     {
@@ -9236,7 +9237,7 @@
         "schools"
       ],
       "says": "Dates: After school enrollment for K-5 students at Coppin and K-2 students at Nebinger open in March for the upcoming school year.  There is a non-refundable deposit due by June 1 for newly enrolled students or July 1 for return students.  The deposit is applied to September's tuition and then renewal is on the 1st of each month after that. Cost: PT at $175/mo for 3 set days or FT at $250/mo for 4+ days Days and hours: Monday to Friday, dismissal to 5:45pm.  We operate on the SDP closure schedule. Other: We operate on-site for students who attend Fanny Jackson Coppin or George W Nebinger. In addition, we offer a 6 week summer camp at either SDP school location.",
-      "daysAgo": 37,
+      "daysAgo": 38,
       "stale": false
     },
     {
@@ -9250,7 +9251,7 @@
         "pickupBy"
       ],
       "says": "Hours: 10:00 am to 4:00 pm.",
-      "daysAgo": 22,
+      "daysAgo": 23,
       "stale": false
     },
     {
@@ -9266,7 +9267,7 @@
         "cost"
       ],
       "says": "Dates: Sign-ups are open! The winter session runs January 3rd to March 14th; the spring session runs March 21st to June 6th (closed on Easter Sunday & Mother's Day) Cost: $600 Days and hours: Sundays 10am to 12pm for kids age 6-10; Sundays 2pm to 4pm for t(w)eens age 11 and up Other: Register on our website!",
-      "daysAgo": 22,
+      "daysAgo": 23,
       "stale": false
     },
     {
@@ -9279,7 +9280,7 @@
         "grades"
       ],
       "says": "Grades: 2 to 8.",
-      "daysAgo": 17,
+      "daysAgo": 18,
       "stale": false
     },
     {
@@ -9293,7 +9294,7 @@
         "weekend.cost"
       ],
       "says": "Weekend classes: Kids Sunday Sewing for ages 6–10 meets in the morning, and T(w)een Sunday Sewing for ages 11 and up meets in the afternoon, at the West Philly studio. Weekend cost: $600 for the 11-session term.",
-      "daysAgo": 17,
+      "daysAgo": 18,
       "stale": false
     },
     {
@@ -9307,7 +9308,7 @@
         "weekend.cost"
       ],
       "says": "Weekend term: Spring 2027: March 21 to June 6, with no class March 28 or May 30. Weekend cost: $600 for the 11-session term.",
-      "daysAgo": 17,
+      "daysAgo": 18,
       "stale": false
     },
     {
@@ -9320,7 +9321,7 @@
         "schools"
       ],
       "says": "Musicologie serves families at McCall, Nebinger, Meredith, Independence Charter, Greenfield, Stanton, Marian Anderson, Childs, Columbus Charter, Fanny Jackson Coppin and Vare-Washington; pickup isn’t in place yet, and it plans to add it at schools where there is enough interest.",
-      "daysAgo": 15,
+      "daysAgo": 16,
       "stale": false
     },
     {
@@ -9333,7 +9334,7 @@
         "cost"
       ],
       "says": "Cost: Ages 6–10: $400 (Mondays, 9 sessions) or $450 (Tuesdays or Wednesdays, 10 sessions) for January to March; $400 (Mondays, 9 sessions) or $500 (Tuesdays or Wednesdays, 11 sessions) for March to June. Ag.",
-      "daysAgo": 14,
+      "daysAgo": 15,
       "stale": false
     },
     {
@@ -9347,7 +9348,7 @@
         "grades"
       ],
       "says": "Days: Monday to Friday. Grades: PK to 8.",
-      "daysAgo": 14,
+      "daysAgo": 15,
       "stale": false
     }
   ],
@@ -9355,33 +9356,33 @@
   "camps": {
     "season": 2026,
     "summary": {
-      "camps": 104,
-      "showingNextSummer": 62,
-      "needingABrowser": 59,
+      "camps": 105,
+      "showingNextSummer": 63,
+      "needingABrowser": 61,
       "needingAPerson": 2,
-      "notReadYet": 54
+      "notReadYet": 58
     },
     "list": [
-      {
-        "camp": "neighborhub-summer-in-the-city",
-        "name": "The NeighborHub: Summer in the City",
-        "season": null,
-        "checked": "2026-12-23",
-        "url": "https://oldpinecommunitycenter.org/summer/",
-        "how": "fetch",
-        "look": "The Summer Camp page lists ages, hours, the weekly rate and the sibling discount. The register button goes to Jumbula.",
-        "notes": "Use the address with the closing slash: without it the site served a bot check on December 3, 2026. The new site, theneighborhubphilly.org/summer, still showed 2025's Discovery Camp weeks."
-      },
       {
         "camp": "ensemble-arts-summer-arts-sessions",
         "name": "Ensemble Arts Philly Middle School Summer Arts Sessions",
         "season": null,
-        "checked": "2026-12-26",
+        "checked": "2027-01-01",
         "url": "https://www.ensembleartsphilly.org/education-and-community-engagement/summer-camps",
         "how": "fetch",
         "look": "Under “Summer Arts Sessions (Middle School)”, which opens on a click in a browser; a plain fetch has the text in the HTML. “Program Dates” gives the days and hours, and the line under them says whether the application is open.",
         "notes": "Read on 2026-12-11 with a plain fetch and a headless browser. The dates have no year. The address is on /plan-your-visit/getting-here.",
         "signup": "By application and personal statement. The page says the application for this summer is closed and doesn’t say yet when next summer’s opens."
+      },
+      {
+        "camp": "neighborhub-summer-in-the-city",
+        "name": "The NeighborHub: Summer in the City",
+        "season": null,
+        "checked": "2027-01-01",
+        "url": "https://oldpinecommunitycenter.org/summer/",
+        "how": "browser",
+        "look": "The Summer Camp page lists ages, hours, the weekly rate and the sibling discount. The register button goes to Jumbula.",
+        "notes": "A plain fetch got a bot check and a headless browser read the page. The new site, theneighborhubphilly.org/summer, repeats the ages, hours and weekly rate but still shows an earlier summer’s Discovery Camp weeks."
       },
       {
         "camp": "coco-academy-summer-camp",
@@ -9444,70 +9445,6 @@
         "look": "The series page gives the season’s span, ages, drop-off and aftercare; each week shows up under “Schedule” once it is on sale, with its price at checkout. nerdstreet.com/camps lists the series.",
         "notes": "The same series covers venues outside Philadelphia (Rowan in New Jersey, Denver); only Localhost in Philly, 401 N Broad, is listed here.",
         "signup": "For summer 2026, Nerd Street said in December that the camps would go on sale in January. The 2027 weeks aren’t posted yet."
-      },
-      {
-        "camp": "kids-on-12th-summer-camp",
-        "name": "Kids on 12th summer camp",
-        "season": 2026,
-        "checked": "2026-12-25",
-        "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
-        "how": "browser",
-        "look": "The camp dates, daily hours and the three weekly prices are in an image on the rates page, not in its text; early drop-off and after care are listed beside it. Ages and activities are on the summer camp page (ko12.org/kids-summer-camp-philadelphia), with hours in its “Summer Camp Regular Hours” box.",
-        "notes": "The site moved from ko12kids.com to ko12.org; ko12.org/rates-summer-camp redirects to the rates page.",
-        "signup": "The camp’s pages still describe summer 2026; the 2027 weeks and prices aren’t posted yet. In 2026 the lowest weekly price was for weeks bought by March 31, and the camp says last summer sold out."
-      },
-      {
-        "camp": "germantown-friends-summer-camps",
-        "name": "Germantown Friends School Summer Camps",
-        "season": 2026,
-        "checked": "2026-12-26",
-        "url": "https://www.germantownfriends.org/community/summer-camps",
-        "how": "browser",
-        "look": "The intro gives the season’s dates. “Info & Logistics” has cost, discounts, the shuttle and example daily schedules; each camp’s grades, dates, times and price are in the “Camp Offerings & Schedule” list.",
-        "notes": "A plain fetch got HTTP 403 on 2026-12-08 and 2026-12-16; a headless browser read it on 2026-12-16.",
-        "signup": "The page still describes summer 2026; no registration date for next summer is posted."
-      },
-      {
-        "camp": "ardmore-avenue-youth-camp",
-        "name": "Ardmore Avenue Youth Camp",
-        "season": 2026,
-        "checked": "2026-12-27",
-        "url": "https://aaccnow.org/aacc-youth-camp",
-        "how": "browser",
-        "look": "Dates and hours are in the first paragraph; prices for residents and non-residents are below it, then ages.",
-        "notes": "Read in a browser on 2026-12-27.",
-        "signup": "For 2026, the form and payment were due June 20."
-      },
-      {
-        "camp": "fleisher-art-memorial-camp",
-        "name": "Fleisher Art Memorial",
-        "season": 2026,
-        "checked": "2026-12-27",
-        "url": "https://fleisher.org/children-and-youth-programs-2/",
-        "how": "fetch",
-        "look": "The page describes summer camp by age group. The dates come in a news post on the same site, headed “Summer Camp Registration is Open!”.",
-        "notes": "The page itself showed no dates or prices at the last read, and its “Summer Camp” link led to a page not found. The street address is Fleisher’s own building.",
-        "signup": "Sign-ups for 2026 opened January 12."
-      },
-      {
-        "camp": "project-home-summer-camp",
-        "name": "Project HOME K-8 Summer Camp",
-        "season": 2026,
-        "checked": "2026-12-27",
-        "url": "https://www.projecthome.org/k-8-after-school",
-        "how": "browser",
-        "look": "The K-8 page has one paragraph on summer camp. Dates, hours and prices are on the year’s application form, a JotForm.",
-        "notes": "The 2026 form is form.jotform.com/260567407079161. A new form is made each year, so search for “Project HOME K-8 Summer Camp 2027 application”.",
-        "signup": "The 2026–27 after-school application also lets a family ask for a summer place."
-      },
-      {
-        "camp": "seaport-summer-camp",
-        "name": "Seaport Summer Camp at Independence Seaport Museum",
-        "season": 2026,
-        "checked": "2026-12-27",
-        "url": "https://www.phillyseaport.org/camp",
-        "how": "fetch",
-        "look": "Weeks and themes are listed on the camp page with a registration link per week. Prices sit in a pricing section on the same page."
       },
       {
         "camp": "skateboard-academy-rizzo-rink",
@@ -9806,6 +9743,70 @@
         "notes": "Read in a browser on 2026-10-07; a plain fetch was not tried, so it may also work."
       },
       {
+        "camp": "ardmore-avenue-youth-camp",
+        "name": "Ardmore Avenue Youth Camp",
+        "season": 2026,
+        "checked": "2027-01-01",
+        "url": "https://aaccnow.org/aacc-youth-camp",
+        "how": "browser",
+        "look": "Dates and hours are in the first paragraph; prices for residents and non-residents are below it, then ages.",
+        "notes": "Read in a browser on 2026-12-27.",
+        "signup": "For 2026, the form and payment were due June 20."
+      },
+      {
+        "camp": "fleisher-art-memorial-camp",
+        "name": "Fleisher Art Memorial",
+        "season": 2026,
+        "checked": "2027-01-01",
+        "url": "https://fleisher.org/children-and-youth-programs-2/",
+        "how": "fetch",
+        "look": "The page describes summer camp by age group. fleisher.org/summer-camp/ leads to the newest camp post on the same site, headed “Summer Camp Registration is Open!”, which has the dates.",
+        "notes": "The newest camp post can still be last summer’s, so go by the year in its heading or address. The page itself shows no dates or prices. The street address is Fleisher’s own building.",
+        "signup": "Sign-ups for 2026 opened January 12."
+      },
+      {
+        "camp": "germantown-friends-summer-camps",
+        "name": "Germantown Friends School Summer Camps",
+        "season": 2026,
+        "checked": "2027-01-01",
+        "url": "https://www.germantownfriends.org/community/summer-camps",
+        "how": "browser",
+        "look": "The intro gives the season’s dates. “Info & Logistics” has cost, discounts, the shuttle and example daily schedules; each camp’s grades, dates, times and price are in the “Camp Offerings & Schedule” list.",
+        "notes": "A plain fetch got HTTP 403 on 2026-12-08 and 2026-12-16; a headless browser read it on 2026-12-16.",
+        "signup": "The page still describes summer 2026; no registration date for next summer is posted."
+      },
+      {
+        "camp": "kids-on-12th-summer-camp",
+        "name": "Kids on 12th summer camp",
+        "season": 2026,
+        "checked": "2027-01-01",
+        "url": "https://ko12.org/best-philadelphia-summer-camp-pricing-rates",
+        "how": "browser",
+        "look": "The camp dates, daily hours and the three weekly prices are in an image on the rates page, not in its text; early drop-off and after care are listed beside it. Ages and activities are on the summer camp page (ko12.org/kids-summer-camp-philadelphia), with hours in its “Summer Camp Regular Hours” box.",
+        "notes": "The site moved from ko12kids.com to ko12.org; ko12.org/rates-summer-camp redirects to the rates page.",
+        "signup": "The camp’s pages still describe summer 2026; the 2027 weeks and prices aren’t posted yet. In 2026 the lowest weekly price was for weeks bought by March 31, and the camp says last summer sold out."
+      },
+      {
+        "camp": "project-home-summer-camp",
+        "name": "Project HOME K-8 Summer Camp",
+        "season": 2026,
+        "checked": "2027-01-01",
+        "url": "https://www.projecthome.org/k-8-after-school",
+        "how": "browser",
+        "look": "The K-8 page has one paragraph on summer camp. Dates, hours and prices are on the year’s application form, a JotForm.",
+        "notes": "The 2026 form is form.jotform.com/260567407079161. A new form is made each year, so search for “Project HOME K-8 Summer Camp 2027 application”.",
+        "signup": "The 2026–27 after-school application also lets a family ask for a summer place."
+      },
+      {
+        "camp": "seaport-summer-camp",
+        "name": "Seaport Summer Camp at Independence Seaport Museum",
+        "season": 2026,
+        "checked": "2027-01-01",
+        "url": "https://www.phillyseaport.org/camp",
+        "how": "fetch",
+        "look": "Weeks and themes are listed on the camp page with a registration link per week. Prices sit in a pricing section on the same page."
+      },
+      {
         "camp": "morris-arboretum-camp",
         "name": "Nature Explorers at Morris Arboretum & Gardens",
         "season": 2027,
@@ -9836,17 +9837,6 @@
         "look": "A session list grouped by age band gives each session’s dates and price. Hours, after-camp and financial aid are in the text around it.",
         "notes": "The FAQ gives next summer’s season and hours, while the session list and prices sit under the last season’s heading until the page is updated.",
         "signup": "Registration for summer 2027 opens Monday, February 1, 2027 at 9 am; family members can sign up a week earlier, from Monday, January 25, 2027 at 9 am."
-      },
-      {
-        "camp": "esf-camps",
-        "name": "ESF Camps",
-        "season": 2027,
-        "checked": "2026-12-16",
-        "url": "https://www.esfcamps.com/friendsselect/rates/",
-        "how": "browser",
-        "look": "The season dates and grade range are on the location home page. Weekly tuition by weeks booked, the early-bird window and the holiday weeks are on the Tuition Rates & Savings page in tables that open on a click; Club OT prices are on the extended-day page.",
-        "notes": "Read with a headless browser on 2026-11-01; the rate tables come through in the page text. An earlier check found the rates page gone; it is back at /friendsselect/rates/.",
-        "signup": "Enrollment for 2027 opens in November 2026, online through Bravo Enrollment, with early-bird savings from November 16 (the program told us). Friends Select camp office 215-298-9145; Chestnut Hill 215-247-7010."
       },
       {
         "camp": "medical-explorers",
@@ -9945,17 +9935,6 @@
         "signup": "Registration for full weeks in summer 2027 is open. Single days open in June if there is space."
       },
       {
-        "camp": "camp-beehive",
-        "name": "Beehive summer crafting camps",
-        "season": 2027,
-        "checked": "2026-12-24",
-        "url": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
-        "how": "browser",
-        "look": "The Ethical Society page gives the number of weeks, the price and the early-bird date in two short paragraphs. The Bok page (/summer-camp-1) gives the ages, daily schedule and refund dates.",
-        "notes": "The week dates are only on Bookeo, which a person reads (see data/reading.json). The site answers HTTP 429 after a few pages, so open only these two.",
-        "signup": "Booking for the Ethical Society camp is open. The Bok page says 2027 information and booking are coming soon."
-      },
-      {
         "camp": "camp-kef",
         "name": "Camp Kef at the Kaiserman JCC",
         "season": 2027,
@@ -9987,17 +9966,6 @@
         "look": "Two blocks, Kids and T(w)een, each with a price, dates, hours and registration deadlines; the year is beside each session in the date picker.",
         "notes": "Read in a browser on 2026-12-24. The registration deadlines are printed without a year.",
         "signup": "The 2027 sessions are on sale on the page. Each closes a week before it starts: June 7, July 5 and July 19 for the kids’ sessions, and August 2 for the tween and teen session."
-      },
-      {
-        "camp": "summerside-camps-sch",
-        "name": "Summerside Camps at SCH Academy",
-        "season": 2027,
-        "checked": "2026-12-24",
-        "url": "https://www.sch.org/summerside-camps/rates-faqs",
-        "how": "browser",
-        "look": "“Dates & Times” gives the season and the daily schedule with before and after care prices; “Pricing/Rates” gives the Day Camp week and the range for other camps. Ages and themed weeks are on the Day Camp page.",
-        "notes": "A plain fetch got a Cloudflare “Just a moment” page (HTTP 403) on 2026-12-16 and a headless browser read every page; on 2026-12-08 the browser got the Cloudflare check too.",
-        "signup": "No registration date for summer 2027 is posted yet; the site offers a mailing list. Registration is through CampBrain."
       },
       {
         "camp": "uykq-summer-enrichment-camp",
@@ -10472,6 +10440,50 @@
         "look": "The registration timeline is at the top; dates, hours and care prices are under “Camp Details”, and the price tiers in the table below.",
         "notes": "The camp dates have no year beside them; the registration timeline above them says 2027. The nonprofit’s full name, John J. Tyler Arboretum, is on the history page.",
         "signup": "Registration for summer 2027 opens January 12, 2027 at 10 am for family-level members and returning campers, and January 13 at 10 am for everyone."
+      },
+      {
+        "camp": "camp-beehive",
+        "name": "Beehive summer crafting camps",
+        "season": 2027,
+        "checked": "2027-01-01",
+        "url": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+        "how": "browser",
+        "look": "The Ethical Society page gives the number of weeks, the price and the early-bird date in two short paragraphs. The Bok page (/summer-camp-1) gives the ages, daily schedule and refund dates.",
+        "notes": "The week dates are only on Bookeo, which a person reads (see data/reading.json). The site answers HTTP 429 after a few pages, so open only these two.",
+        "signup": "Booking for the Ethical Society camp is open. The Bok page says 2027 information and booking are coming soon."
+      },
+      {
+        "camp": "esf-camps",
+        "name": "ESF Camps",
+        "season": 2027,
+        "checked": "2027-01-01",
+        "url": "https://www.esfcamps.com/friendsselect/rates/",
+        "how": "browser",
+        "look": "The season dates and grade range are on the location home page. Weekly tuition by weeks booked, the early-bird window and the holiday weeks are on the Tuition Rates & Savings page in tables that open on a click; Club OT prices are on the extended-day page.",
+        "notes": "The rate tables and a second, lower set of Club OT rates are hidden until opened, so they don’t come through in the visible text; read them in the page’s full text.",
+        "signup": "Enrollment for summer 2027 opened November 20, online through Bravo Enrollment. Friends Select camp office 215-298-9145; Chestnut Hill 215-247-7010."
+      },
+      {
+        "camp": "movement-callowhill-summer-camp",
+        "name": "Movement Callowhill Summer Climbing Program",
+        "season": 2027,
+        "checked": "2027-01-01",
+        "url": "https://portal.movementgyms.com/callowhill/programs/summer-climbing-programs",
+        "how": "browser",
+        "look": "The calendar marks the first day of each week; clicking one shows its five days, the hours, the price and when booking opens. Ages and prices are also on the gym’s youth programs page, under “Camps”.",
+        "notes": "The page opens on the first week only. On 2027-01-01 each Monday from June 14 to August 16 was opened in turn, and the Mondays after it had no camp.",
+        "signup": "Booking for the summer 2027 weeks opens January 13."
+      },
+      {
+        "camp": "summerside-camps-sch",
+        "name": "Summerside Camps at SCH Academy",
+        "season": 2027,
+        "checked": "2027-01-01",
+        "url": "https://www.sch.org/summerside-camps/rates-faqs",
+        "how": "browser",
+        "look": "“Dates & Times” gives the season and the daily schedule with before and after care prices; “Pricing/Rates” gives the Day Camp week and the range for other camps. Ages and themed weeks are on the Day Camp page.",
+        "notes": "A plain fetch got a Cloudflare “Just a moment” page (HTTP 403) on 2026-12-16 and a headless browser read every page; on 2026-12-08 the browser got the Cloudflare check too.",
+        "signup": "No registration date for summer 2027 is posted yet; the site offers a mailing list. Registration is through CampBrain."
       }
     ],
     "todo": [
@@ -10581,22 +10593,22 @@
       {
         "name": "Haddonfield Friends School Summer Camp",
         "url": "https://hfsfriends.org/summer-camp/",
-        "why": "Found on 2026-12-17: the school’s own page names its summer camp in Haddonfield, NJ, but the dates, ages and prices are only in a Google Drive brochure and handbook the gate can’t read. As a New Jersey camp it must also be found on the state’s list of licensed youth camps. Still the same on 2026-12-24. Still the same on 2026-12-31."
+        "why": "Found on 2026-12-17: the school’s own page names its summer camp in Haddonfield, NJ, but the dates, ages and prices are only in a Google Drive brochure and handbook the gate can’t read. As a New Jersey camp it must also be found on the state’s list of licensed youth camps. Still the same on 2026-12-24. Still the same on 2026-12-31. The state’s list opened on 2027-01-01, and a search for its name found nothing."
       },
       {
         "name": "North Light Community Center summer camp",
         "url": "https://www.northlightcommunitycenter.org/",
-        "why": "Found on 2026-12-18: its home page names a full-day summer camp for ages 4 to 12 (grades K–6) at 175 Green Lane in Manayunk, running June to August, but no camp page with weeks, hours or cost could be found (the likely camp addresses answered 404). On 2026-12-25 the home page came back empty to a browser and the likely camp address still answered 404."
+        "why": "Found on 2026-12-18: its home page names a full-day summer camp for ages 4 to 12 (grades K–6) at 175 Green Lane in Manayunk, running June to August, but no camp page with weeks, hours or cost could be found (the likely camp addresses answered 404). On 2026-12-25 the home page came back empty to a browser and the likely camp address still answered 404. On 2027-01-01 its home page could be read again: a full-day camp for ages 4 to 12, June to August, but still no weeks, hours or cost."
       },
       {
         "name": "Perkins Center for the Arts Summer Arts Camp (Moorestown)",
         "url": "https://perkinsarts.org/education/summer-camp/",
-        "why": "Read on 2026-12-19: summer 2027 is posted (four two-week sessions from June 21 to August 13, 2027, 9 am to 4 pm, ages 6–14 at 395 Kings Highway, Moorestown, NJ, about 11 miles from City Hall), and the nonprofit Perkins Center For The Arts (EIN 22-2132838) runs it, but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which could not be read on 2026-12-19. Its price wasn’t on the page. The state’s list opened in a browser on 2026-12-23, and neither the center’s name nor its Moorestown address was on it, so it waits for Josh. The state’s list answered HTTP 403 to a browser on 2026-12-31."
+        "why": "Read on 2026-12-19: summer 2027 is posted (four two-week sessions from June 21 to August 13, 2027, 9 am to 4 pm, ages 6–14 at 395 Kings Highway, Moorestown, NJ, about 11 miles from City Hall), and the nonprofit Perkins Center For The Arts (EIN 22-2132838) runs it, but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which could not be read on 2026-12-19. Its price wasn’t on the page. The state’s list opened in a browser on 2026-12-23, and neither the center’s name nor its Moorestown address was on it, so it waits for Josh. The state’s list answered HTTP 403 to a browser on 2026-12-31. The state’s list opened again on 2027-01-01, and a search for its name found nothing."
       },
       {
         "name": "Markeim Summer Arts Camp (Haddonfield)",
         "url": "https://markeimartscenter.org/event/markeim-summer-arts-camp-2027/",
-        "why": "Read on 2026-12-21: summer 2027 is posted (eleven weeks from June 21 to September 3, 2027, grades K–5, $250 to $575 a week at 104 Walnut St, Haddonfield, NJ), run by the nonprofit Markeim Art Center (EIN 21-0732590), but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser on 2026-12-21. The state’s list opened on 2026-12-23, and neither the center’s name nor its Walnut Street address was on it, so it waits for Josh. The state’s list answered HTTP 403 to a browser on 2026-12-31."
+        "why": "Read on 2026-12-21: summer 2027 is posted (eleven weeks from June 21 to September 3, 2027, grades K–5, $250 to $575 a week at 104 Walnut St, Haddonfield, NJ), run by the nonprofit Markeim Art Center (EIN 21-0732590), but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser on 2026-12-21. The state’s list opened on 2026-12-23, and neither the center’s name nor its Walnut Street address was on it, so it waits for Josh. The state’s list answered HTTP 403 to a browser on 2026-12-31. The state’s list opened again on 2027-01-01, and a search for its name found nothing."
       },
       {
         "name": "ESF Summer Camps at Moorestown",
@@ -10611,32 +10623,32 @@
       {
         "name": "Roxy Summer Camp at Roxborough Church",
         "url": "https://www.roxboroughchurch.org/roxysummercamp",
-        "why": "Nothing outside it stands behind it yet. Read on 2026-12-25: ages 2 to 12 at 8230 Ridge Avenue, June 15 to August 7, 2026, 8:30 am to 3:30 pm, $250 a week."
+        "why": "Nothing outside it stands behind it yet. Read on 2026-12-25: ages 2 to 12 at 8230 Ridge Avenue, June 15 to August 7, 2026, 8:30 am to 3:30 pm, $250 a week. Still the same on 2027-01-01, with 2026 registration closed."
       },
       {
         "name": "Super Star Summer Camp at The GC Academy (Cherry Hill)",
         "url": "https://www.thegcacademy.com/summer-camp/",
-        "why": "Read on 2026-12-26: summer 2027 is posted (ten weeks from June 21 to August 27, 2027, ages 3–13, half and full days at 5 Larwin Road, Cherry Hill, NJ), but nothing outside it stands behind it yet, and New Jersey’s list of licensed youth camps answered HTTP 403 to a browser that day."
+        "why": "Read on 2026-12-26: summer 2027 is posted (ten weeks from June 21 to August 27, 2027, ages 3–13, half and full days at 5 Larwin Road, Cherry Hill, NJ), but nothing outside it stands behind it yet, and New Jersey’s list of licensed youth camps answered HTTP 403 to a browser that day. The state’s list opened on 2027-01-01, and searches for the gym’s name and street found nothing."
       },
       {
         "name": "Mount Laurel YMCA summer camp",
         "url": "https://www.philaymca.org/camps/summer-day-camp/mount-laurel-ymca-summer-camp/",
-        "why": "Read on 2026-12-26: summer 2027 is posted (weeks from June 21 to September 3, 2027 at the Y and five other sites, among them Maple Shade and Audubon; from $290 a week for members), but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser that day. Still the same on 2026-12-29: the state’s list answered HTTP 403 to a browser."
+        "why": "Read on 2026-12-26: summer 2027 is posted (weeks from June 21 to September 3, 2027 at the Y and five other sites, among them Maple Shade and Audubon; from $290 a week for members), but as a New Jersey camp it must be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser that day. Still the same on 2026-12-29: the state’s list answered HTTP 403 to a browser. The state’s list opened on 2027-01-01: the YMCA’s camps that showed first under its name, among them one at 1370 Hainesport-Mt Laurel Road, were marked inactive."
       },
       {
         "name": "Moorestown Friends School Summer Camps",
         "url": "https://www.mfriends.org/summer-camp-programs/",
-        "why": "Read on 2026-12-26: day, sports, arts and specialty camps for preschool to grade 10, with registration opening in January 2027, but no weeks, hours or prices yet. As a New Jersey camp it must also be found on the state’s list of licensed youth camps."
+        "why": "Read on 2026-12-26: day, sports, arts and specialty camps for preschool to grade 10, with registration opening in January 2027, but no weeks, hours or prices yet. As a New Jersey camp it must also be found on the state’s list of licensed youth camps. On 2027-01-01 the state’s list showed the school’s Summer Scholars camp as inactive."
       },
       {
         "name": "Westfield Friends School Summer Camp (Cinnaminson)",
         "url": "https://www.westfieldfriends.org/apps/pages/summer-camp",
-        "why": "Read on 2026-12-26: an eight-week day camp for ages 2 to rising 4th grade, but its page says to check back in the spring for 2027 dates and rates. As a New Jersey camp it must also be found on the state’s list of licensed youth camps."
+        "why": "Read on 2026-12-26: an eight-week day camp for ages 2 to rising 4th grade, but its page says to check back in the spring for 2027 dates and rates. As a New Jersey camp it must also be found on the state’s list of licensed youth camps. The state’s list opened on 2027-01-01, and a search for its name found nothing."
       },
       {
         "name": "Elite Sports Factory Sports Fun Day Camp",
         "url": "https://elitesportsfactory.com/philadelphia-summer-camp",
-        "why": "Read on 2026-12-27: a day camp for ages 6–14 in Manayunk, 9 am to 3 pm at $395 a week, but its weeks (June 14–18 to August 30–September 3) are headed 2026 while the days fit 2027, and another page says 2027 dates are coming soon."
+        "why": "Read on 2026-12-27: a day camp for ages 6–14 in Manayunk, 9 am to 3 pm at $395 a week, but its weeks (June 14–18 to August 30–September 3) are headed 2026 while the days fit 2027, and another page says 2027 dates are coming soon. Still the same on 2027-01-01."
       },
       {
         "name": "Skilladelphia Summer Camp",
@@ -10656,7 +10668,7 @@
       {
         "name": "Burlington County Footlighters Summer Camp (Cinnaminson)",
         "url": "https://www.bcfootlighters.com/summer-camp",
-        "why": "Read on 2026-12-27: a four-week theater camp for ages 5–15, still showing summer 2026 ($900 a session). As a New Jersey camp it must also be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser that day."
+        "why": "Read on 2026-12-27: a four-week theater camp for ages 5–15, still showing summer 2026 ($900 a session). As a New Jersey camp it must also be found on the state’s list of licensed youth camps, which answered HTTP 403 to a browser that day. The state’s list opened on 2027-01-01, and a search for its name found nothing."
       },
       {
         "name": "DEAN Adventure Camps at Haverford College",
@@ -10671,12 +10683,12 @@
       {
         "name": "PYO Music Institute Summer Band Camp (Bryn Mawr)",
         "url": "https://pyomusic.org/summer-band-camp/",
-        "why": "Read on 2026-12-28: summer 2027 is posted (July 26 to 30, 2027, 9 am to 4 pm, ages 10–16, $850, or $800 by December 31, 2026) at The Shipley School in Bryn Mawr, but no street address for it was found on the institute’s site."
+        "why": "Read on 2026-12-28: summer 2027 is posted (July 26 to 30, 2027, 9 am to 4 pm, ages 10–16, $850, or $800 by December 31, 2026) at The Shipley School in Bryn Mawr, but no street address for it was found on the institute’s site. Still no street address on 2027-01-01."
       },
       {
         "name": "West Park Cultural Center summer camp",
-        "url": "https://www.westparkcultural.org/",
-        "why": "Found on 2026-12-28 as an arts and nature camp in West Philadelphia, according to a search; its site answered HTTP 502 and 503 that day."
+        "url": "https://westparkcultural.org/program/camp-ginkgo",
+        "why": "Read on 2027-01-01: Camp Ginkgo, an arts and nature camp run by the nonprofit West Park Cultural Center (EIN 23-3085376), still showing summer 2026 (July 6 to July 31, 8 am to 3 pm, $215 a week with full and partial scholarships, two weeks at 5070 Parkside Ave and two in Merion), but the page gives no ages."
       },
       {
         "name": "Friends School Haverford Summer Camp",
@@ -10686,17 +10698,17 @@
       {
         "name": "Summer REACH at St. Peter’s School",
         "url": "https://www.st-peters-school.org/summer-reach",
-        "why": "Read on 2026-12-29: the school at 319 Lombard St gives its summer 2027 dates (June 21 to August 13, 2027) and says registration opens in January, but no ages, hours or price yet."
+        "why": "Read on 2026-12-29: the school at 319 Lombard St gives its summer 2027 dates (June 21 to August 13, 2027) and says registration opens in January, but no ages, hours or price yet. Still the same on 2027-01-01."
       },
       {
         "name": "Summer at AIS (The Agnes Irwin School)",
         "url": "https://www.agnesirwin.org/about/summeratais-landing-page",
-        "why": "Read on 2026-12-29: registration opens January 13, 2027 at 7 pm, and the page says its summer 2027 details will be posted January 8, 2027; no weeks, ages or price yet."
+        "why": "Read on 2026-12-29: registration opens January 13, 2027 at 7 pm, and the page says its summer 2027 details will be posted January 8, 2027; no weeks, ages or price yet. Still the same on 2027-01-01."
       },
       {
         "name": "Plymouth Meeting Friends School summer camps",
         "url": "https://www.pmfs1780.org/school-life/summer-camp",
-        "why": "Read on 2026-12-29: Seedlings Camp for ages 3–7 and Saplings camps for older children in Plymouth Meeting, PA, still showing summer 2026; the page says to check back later for 2027 registration."
+        "why": "Read on 2026-12-29: Seedlings Camp for ages 3–7 and Saplings camps for older children in Plymouth Meeting, PA, still showing summer 2026; the page says to check back later for 2027 registration. Still summer 2026 on 2027-01-01."
       },
       {
         "name": "Gladwyne Montessori summer camp",
@@ -10706,7 +10718,7 @@
       {
         "name": "Summer Circuits robotics camp (Brooklyn Robot Foundry Philly)",
         "url": "https://brooklynrobotfoundry.com/philadelphia/product/summer-circuits/",
-        "why": "Read on 2026-12-30: summer 2027 is posted (June 21 to September 3, 2027, ages 4–11, 9 am to 5 pm), with registration opening January 25, 2027, but the page gives no street address for its Glenside site and no price."
+        "why": "Read on 2026-12-30: summer 2027 is posted (June 21 to September 3, 2027, ages 4–11, 9 am to 5 pm), with registration opening January 25, 2027, but the page gives no street address for its Glenside site and no price. Still no street address or price on 2027-01-01."
       },
       {
         "name": "Lavner Summer Camps at Waldron Mercy Academy (Merion Station)",
@@ -10742,6 +10754,26 @@
         "name": "Sesame Rockwood Camps (Blue Bell)",
         "url": "https://sesamerockwood.com/",
         "why": "Read on 2026-12-31: a day camp at 1702 Yost Road in Blue Bell, PA, with summer 2027 posted (June 21 to August 13), but the page gives no ages or prices while a new site is built, and nothing outside it stands behind it yet: the American Camp Association’s list answered HTTP 403."
+      },
+      {
+        "name": "Walnut Hill College Summer Camps",
+        "url": "https://walnuthillcollege.edu/programs-classes/community-education/summer-camp/",
+        "why": "Nothing outside it stands behind it yet. Read on 2027-01-01: week-long cooking and pastry camps at 4207 Walnut St in West Philadelphia, July 5 to July 30, 2027, 9 am to 3 pm, with Kiddie Cooks for ages 7–10 and other weeks for ages 11–14. The college has no nonprofit record, and no price was read."
+      },
+      {
+        "name": "Gloucester County YMCA Summer Camp (Woodbury)",
+        "url": "https://www.ymcagloco.org/summer-camp/",
+        "why": "Nothing outside it stands behind it yet. Read on 2027-01-01: summer 2027 is open (eleven one-week sessions from mid June, ages 4–15, 9 am to 4 pm with free care from 7 am to 6 pm, $360 a week or $330 for members) at 235 E Red Bank Ave, Woodbury, NJ, and it is active on New Jersey’s list of licensed youth camps, but its parent’s nonprofit record (EIN 21-0635054) is filed as “Ymca Camp Ockanickon Inc”, a name its camp page doesn’t use."
+      },
+      {
+        "name": "Sea-fari Camp at the Center for Aquatic Sciences (Camden)",
+        "url": "https://aquaticsciences.org/camps/",
+        "why": "Read on 2027-01-01: a science camp at Adventure Aquarium in Camden, NJ, for ages 6–15, $450 a week with $25 off until March 7, 2027, run by the nonprofit The Center for Aquatic Sciences (EIN 52-1647018), but searches of New Jersey’s list of licensed youth camps for “aquatic” and “aquarium” didn’t find it, and its weeks weren’t read."
+      },
+      {
+        "name": "Sofive summer camps (Elkins Park, Cherry Hill and Mount Laurel)",
+        "url": "https://www.sofive.com/camps/elkins-park",
+        "why": "Nothing outside it stands behind it yet. Read on 2027-01-01: day camps at indoor soccer centers, June 14 to August 27 with no year printed, kindergarten to 8th grade in Elkins Park, PA. The Cherry Hill and Mount Laurel camps are active on New Jersey’s list of licensed youth camps."
       }
     ],
     "dropped": [
