@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Philly After School//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:camp-movement-fishtown-summer-camp-2027-01-13@phillyafte
+ rschool.org
+DTSTAMP:20270102T120000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Movement Fishtown Summer Climbing Program: Booking f
+ or the full-day summer 2027 weeks opens
+DESCRIPTION:https://portal.movementgyms.com/fishtown/program
+ s/summer-climbing-programs?utm_source=staging.phillyaftersch
+ ool.org&utm_medium=referral&utm_campaign=directory&utm_conte
+ nt=calendar\n\nFrom Philly After School: https://staging.phi
+ llyafterschool.org/
+URL:https://portal.movementgyms.com/fishtown/programs/summer
+ -climbing-programs
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Movement Fishtown Summer Climbing Program: Booki
+ ng for the full-day summer 2027 weeks opens
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
