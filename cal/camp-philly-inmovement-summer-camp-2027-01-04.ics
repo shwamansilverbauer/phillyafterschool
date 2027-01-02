@@ -6,7 +6,7 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:camp-philly-inmovement-summer-camp-2027-01-04@phillyafte
  rschool.org
-DTSTAMP:20270101T120000Z
+DTSTAMP:20270102T120000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Philly InMovement summer camp: Enrollment at the ret
