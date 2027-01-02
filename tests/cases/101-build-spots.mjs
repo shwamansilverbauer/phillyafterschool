@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { test, ok, eq, deepEq, includes, excludes, ROOT, TODAY } from '../lib/harness.mjs';
-import { programs, schools, camps } from '../lib/data.mjs';
+import { programs, schools, camps, dated } from '../lib/data.mjs';
 
 const slotsOf = html => html.match(/<div class="ask-pickup ask-spot"[^>]*>/g) || [];
 const pages = () => {
@@ -37,7 +37,7 @@ test('on: a slot on a program’s page, a camp’s and a camp’s inside its pro
 });
 
 test('the date emails’ feed: the words, the 14 days, and on each entry the listings it names; a day off carries its camps, an event nothing', async (ctx) => {
-  const feed = JSON.parse(ctx.site.read('data/alerts.json'));
+  const feed = JSON.parse(dated(ctx.site).feed);   // with sign-up dates and day-off camps of the tests' own
   eq(feed.space.days, 14); deepEq(Object.keys(feed.space.words).sort(), ['full', 'named', 'one', 'open', 'waitlist']);
   const off = feed.alerts.find(a => a.kind === 'dayoff' && a.space && a.space.length > 1);
   ok(off, 'a day off with camps'); for (const [k, n] of off.space) { ok(/^p:/.test(k)); includes(off.text, n); }

@@ -1,7 +1,7 @@
 // The three planners in a browser, signed in: a plan with a first name and a pick keeps itself in the profile,
 // and comes back on another device.
 import fs from 'node:fs';
-import { test, ok, eq, deepEq, includes, matches, someone, sleep, Failure } from '../lib/harness.mjs';
+import { test, ok, eq, deepEq, includes, matches, someone, sleep, Failure, TODAY } from '../lib/harness.mjs';
 import { pickupPair, dayOffProgram, upcomingDaysOff, schoolYearStart } from '../lib/data.mjs';
 
 const flat = s => s.replace(/\s+/g, ' ').trim();
@@ -202,10 +202,27 @@ test('the summer planner: “Don’t see your camp?” and a camp written in for
   await t.close();
 });
 
+// The planner with one camp posted on the first day off ahead, whatever the real listings have: the page's own data is
+// changed on its way to this browser. A real listing's camp dates pass, the monthly check takes them out, and then no
+// program is on the day's list. Gives back, once the page has loaded, the day and the program put on it.
+async function campOnFirstDay(t) {
+  const put = {};
+  await t.ctx.route(u => u.pathname === '/days-off/', async r => {
+    const res = await r.fetch(), html = await res.text();
+    await r.fulfill({ response: res, body: html.replace(/(id="off-data">)([\s\S]*?)(<\/script>)/, (_, a, text, z) => {
+      const data = JSON.parse(text), day = data.days.find(d => d.d >= TODAY);
+      put.day = day.d; put.id = Object.keys(data.programs)[0]; put.name = data.programs[put.id].name; day.camps = [put.id];
+      return a + JSON.stringify(data).replace(/</g, '\\u003c') + z;
+    }) });
+  });
+  return put;
+}
+
 test('Plan the days off: a program picked for a closed day is kept in the profile, and "signed up" is a tick', async (ctx) => {
   const b = await ctx.browser();
   const pat = ctx.api().as(someone('off'), 'Pat', 'Lee');
   const t = await b.context(ctx.site, { sid: pat.cookie });
+  const camp = await campOnFirstDay(t);
   const page = await t.open('/days-off/');
   await page.waitForSelector('#off-name');
   await page.fill('#off-name', 'Zoe');
@@ -220,6 +237,7 @@ test('Plan the days off: a program picked for a closed day is kept in the profil
   const [day, what] = Object.entries(plan.d)[0];
   ok(/^\d{4}-\d{2}-\d{2}$/.test(day), 'a date');
   if (picked === 'home') eq(what, 'home'); else ok(what !== 'home', 'a program: ' + what);
+  includes(picked, camp.name, 'the camp posted for that day, first on its list'); eq(day, camp.day); eq(what, camp.id);
   eq(t.errors.length, 0, t.errors.join(' | '));
   await t.close();
 });

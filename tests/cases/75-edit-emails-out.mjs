@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { test, ok, eq, includes, excludes, person, someone } from '../lib/harness.mjs';
+import { FEED, dated } from '../lib/data.mjs';
 
 const form = o => new URLSearchParams(o).toString();
 const sid = (site, email, first) => 'pas_s=' + site.seed(email, first).sid;
@@ -106,7 +107,12 @@ test('the morning and Sunday emails show the morning job’s totals; outreach sh
 });
 
 test('Tomorrow morning: a school’s or a listing’s dates due that morning, worded as the notification is, by the API’s own push_due(); nothing due says so; nothing about anyone', async ({ site }) => {
-  const feed = JSON.parse(site.read('data/alerts.json'));
+  // The feed dated() builds, with sign-up dates of the tests' own, in the place of the site's while this runs.
+  const was = site.read(FEED), own = dated(site).feed;
+  fs.writeFileSync(path.join(site.pub, FEED), own);
+  try { await tomorrow(site, JSON.parse(own)); } finally { fs.writeFileSync(path.join(site.pub, FEED), was); }
+});
+async function tomorrow(site, feed) {
   // The same rules as push_due() for one follow, worked out here to compare.
   const stage = a => (a.kind === 'soon' ? 1 : a.kind === 'today' ? 2 : 0), base = a => a.id.replace(/-(eve|day)$/, '');
   const dueFor = (match, day) => {
@@ -143,7 +149,7 @@ test('Tomorrow morning: a school’s or a listing’s dates due that morning, wo
   const fn = (src, name) => { const i = src.indexOf(`function ${name}(`); ok(i >= 0, name); return src.slice(i, src.indexOf('\n}\n', i)); };
   const page = site.read('edit/sent/index.php'), api = site.read('groups/api.php');
   for (const name of ['push_feed', 'push_due', 'push_note', 'push_ahead']) eq(fn(page, name), fn(api, name), name + ' is the API’s');
-});
+}
 
 test('“Send it to me”: one email to the person who asked and nobody else, in the site’s layout with the page’s made-up words and “Test” in front, uncounted; ten an hour; a stale form, an unknown email and Marketing refused', async ({ site, mail }) => {
   const t = Date.now().toString(36);

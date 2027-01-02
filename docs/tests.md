@@ -20,7 +20,9 @@ A test sets up what it needs instead of taking what the machine or the first row
 put in place, or taken away, by a script added before the page loads; a listing is picked by what the test expects of it
 (that it charges, that no other listing has its name), not for being the first one no test has used. A value a test
 gives a real listing is picked against what the listing has that day (a summer the camp isn't on yet), so a run that
-updates the listing doesn't turn the test's change into no change.
+updates the listing doesn't turn the test's change into no change. A date a test needs, ahead or gone by (a sign-up
+date, a camp on a day off), is put into its own copy of the data (`dated()` in `tests/lib/data.mjs` builds one) and
+never read off a real listing: the tests' day stays where it is, and the monthly check takes out the dates that pass.
 
 Every pull request into `main` runs them too (`.github/workflows/test.yml`), so a proposal from the monthly or weekly
 check shows a green tick or a red cross before it is merged; screenshots of a failed browser test are kept on the run
