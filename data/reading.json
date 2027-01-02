@@ -556,5 +556,35 @@
     "how": "browser",
     "why": "A plain fetch of the summer camp page got a “please wait while your request is being verified” check on 2027-01-01, while a headless browser read it.",
     "seen": "2027-01-01"
+  },
+  {
+    "match": "app.lillio.com/online_registration/apply/uykq",
+    "how": "browser",
+    "why": "A plain fetch (via the himama.com redirect) returns Lillio's generic marketing page; the UYKQ application form only shows in a browser.",
+    "seen": "2027-01-01"
+  },
+  {
+    "match": "jordanfamilylearningcenter.com/",
+    "how": "browser",
+    "why": "A plain fetch returns almost no text (the pre-read marks both pages thin); the hours, program details and the pickup request form show in a browser.",
+    "seen": "2027-01-01"
+  },
+  {
+    "match": "ct.caseworthy.net/portal",
+    "how": "browser",
+    "why": "A plain fetch returns an HTTP 500 error page; a browser loads the PYN portal's sign-in page.",
+    "seen": "2027-01-01"
+  },
+  {
+    "match": "queenrookkeep.com/product",
+    "how": "browser",
+    "why": "The shop's product pages need JavaScript and sit behind a Cloudflare check: a plain fetch returns 403 \"Just a moment...\", and a headless browser got through on the first page but was shown the check on the next two.",
+    "seen": "2027-01-01"
+  },
+  {
+    "match": "tylerarboretum.org/summer-camp",
+    "how": "browser",
+    "why": "A plain fetch failed twice today (socket closed, HTTP 000) and failed in the pre-read; a headless browser read the page.",
+    "seen": "2027-01-01"
   }
 ]
