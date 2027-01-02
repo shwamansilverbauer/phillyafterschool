@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { test, ok, eq, deepEq, includes, excludes, ROOT, TODAY } from '../lib/harness.mjs';
-import { programs, schools, camps, upcomingDaysOff, daysOn, rebuilt } from '../lib/data.mjs';
+import { programs, schools, camps, dated } from '../lib/data.mjs';
 
 const slotsOf = html => html.match(/<div class="ask-pickup ask-spot"[^>]*>/g) || [];
 const pages = () => {
@@ -37,12 +37,7 @@ test('on: a slot on a program’s page, a camp’s and a camp’s inside its pro
 });
 
 test('the date emails’ feed: the words, the 14 days, and on each entry the listings it names; a day off carries its camps, an event nothing', async (ctx) => {
-  // Two programs with a camp on the first day off ahead, and one of them with a sign-up date: this test's own.
-  const feed = JSON.parse(rebuilt(ctx.site, ['data/alerts.json'], ({ programs }) => {
-    const [a, b] = programs.filter(x => x.daysOff && !x.hidden), day = upcomingDaysOff()[0];
-    for (const x of [a, b]) x.daysOff.dates = [...new Set([...x.daysOff.dates, day])].sort();
-    a.register.dates = [{ date: daysOn(20), label: 'Winter sign-ups open', kind: 'open' }];
-  })['data/alerts.json']);
+  const feed = JSON.parse(dated(ctx.site).feed);   // with sign-up dates and day-off camps of the tests' own
   eq(feed.space.days, 14); deepEq(Object.keys(feed.space.words).sort(), ['full', 'named', 'one', 'open', 'waitlist']);
   const off = feed.alerts.find(a => a.kind === 'dayoff' && a.space && a.space.length > 1);
   ok(off, 'a day off with camps'); for (const [k, n] of off.space) { ok(/^p:/.test(k)); includes(off.text, n); }

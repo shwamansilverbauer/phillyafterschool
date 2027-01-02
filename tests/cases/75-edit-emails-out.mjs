@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { test, ok, eq, includes, excludes, person, someone } from '../lib/harness.mjs';
-import { daysOn, rebuilt } from '../lib/data.mjs';
+import { FEED, dated } from '../lib/data.mjs';
 
 const form = o => new URLSearchParams(o).toString();
 const sid = (site, email, first) => 'pas_s=' + site.seed(email, first).sid;
@@ -107,9 +107,8 @@ test('the morning and Sunday emails show the morning job’s totals; outreach sh
 });
 
 test('Tomorrow morning: a school’s or a listing’s dates due that morning, worded as the notification is, by the API’s own push_due(); nothing due says so; nothing about anyone', async ({ site }) => {
-  // The feed with a sign-up date of this test's own on a listing, in the place of the site's while this runs.
-  const FEED = 'data/alerts.json', was = site.read(FEED);
-  const own = rebuilt(site, [FEED], ({ programs }) => { programs.find(p => Object.keys(p.schools || {}).length && !p.scope).register.dates = [{ date: daysOn(20), label: 'Winter sign-ups open', kind: 'open' }]; })[FEED];
+  // The feed dated() builds, with sign-up dates of the tests' own, in the place of the site's while this runs.
+  const was = site.read(FEED), own = dated(site).feed;
   fs.writeFileSync(path.join(site.pub, FEED), own);
   try { await tomorrow(site, JSON.parse(own)); } finally { fs.writeFileSync(path.join(site.pub, FEED), was); }
 });

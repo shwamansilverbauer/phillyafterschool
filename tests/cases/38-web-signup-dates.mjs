@@ -1,27 +1,14 @@
 // The sign-up calendar (Phase 14, Part 2) in a browser: the kind-of-date filter narrows the list and says so, the
 // address keeps it, analytics hears the filter's type and value only, and a row's Follow follows that listing. A saved
 // school narrows it to what fits that school, with "Show everything" and distances; the type and area are kept.
-// The page is built from a copy of the tests' site with sign-up dates of its own on three listings, beside whatever the
-// real ones have: theirs pass, and the monthly check takes them out.
+// The page is the one dated() builds, with dates ahead of the tests' own.
 import { test, ok, eq, includes, excludes, matches, someone } from '../lib/harness.mjs';
-import { daysOn, rebuilt, serve } from '../lib/data.mjs';
+import { CALENDAR, dated, serve } from '../lib/data.mjs';
 
 const flat = s => s.replace(/\s+/g, ' ').trim();
-// The sign-up calendar with every kind of date ahead: two after-school programs that share no school (so a school's list
-// is never the whole page), each with an address (so a row has a distance), and a camp. Built once, for all three tests.
-const PAGE = 'sign-up-dates/index.html';
-let built = null;
-const calendar = site => built ||= rebuilt(site, [PAGE], ({ programs, camps }) => {
-  const ids = p => Object.keys(p.schools || {}), at = x => /^\d+ [^;,]+$/.test(x.address || '');
-  const list = programs.filter(p => ids(p).length && !p.scope && !p.clubs && !p.notPosted && at(p));
-  const one = list[0], two = list.find(p => !ids(p).some(id => ids(one).includes(id)));
-  one.register.dates = [{ date: daysOn(8), label: 'Winter sign-ups open', kind: 'open' }, { date: daysOn(15), label: 'Last day for the early-bird price', kind: 'early' }];
-  two.register.dates = [{ date: daysOn(22), label: 'Last day to enroll for winter', kind: 'last' }];
-  camps.find(c => !c.program && at(c)).dates = [{ date: daysOn(36), label: 'Financial aid applications due', kind: 'aid' }, { date: daysOn(64), label: 'Summer sign-ups open', kind: 'open' }];
-});
 
 test('the sign-up calendar: filtering by the kind of date, the count and the address, the analytics event, and Follow on a row', async (ctx) => {
-  const html = calendar(ctx.site)[PAGE];
+  const { pages } = dated(ctx.site), html = pages[CALENDAR];
   const rows = [...html.matchAll(/<div class="drow dk-\w+" id="([^"]+)"[^>]*data-dkind="(\w+)"/g)].map(m => ({ id: m[1], k: m[2] }));
   const kinds = [...new Set(rows.map(r => r.k))];
   ok(kinds.length > 1, 'the data has more than one kind of date ahead: ' + kinds.join(', '));
@@ -29,7 +16,7 @@ test('the sign-up calendar: filtering by the kind of date, the count and the add
   const b = await ctx.browser();
   const pat = ctx.api().as(someone('webdates'), 'Pat', 'Lee');
   const t = await b.context(ctx.site, { sid: pat.cookie });
-  await serve(t, calendar(ctx.site));
+  await serve(t, pages);
   const page = await t.open('/sign-up-dates/');
   await page.click('#filters-toggle');
   await page.click(`#dkind-${k}`);
@@ -57,7 +44,7 @@ test('the sign-up calendar: filtering by the kind of date, the count and the add
 });
 
 test('the sign-up calendar starts from the saved school: its after-school programs and the camps and classes in its part of the city, “Show everything” and back, distances, and the type and area kept on the device', async (ctx) => {
-  const html = calendar(ctx.site)[PAGE];
+  const { pages } = dated(ctx.site), html = pages[CALENDAR];
   const unq = v => v.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
   const fit = JSON.parse(unq(/data-fit="([^"]*)"/.exec(html)[1]));
   const attr = (a, k) => (new RegExp(`${k}="([^"]*)"`).exec(a) || [])[1] || '';
@@ -69,7 +56,7 @@ test('the sign-up calendar starts from the saved school: its after-school progra
   const want = rows.filter(r => fitsRow(sid, r)).map(r => r.id).sort();
   const b = await ctx.browser();
   const t = await b.context(ctx.site, {});
-  await serve(t, calendar(ctx.site));
+  await serve(t, pages);
   await t.ctx.addInitScript(id => { try { localStorage.setItem('pas-my-school', JSON.stringify({ id, name: 'Our School' })); } catch (e) { /* storage blocked */ } }, sid);
   const page = await t.open('/sign-up-dates/');
   const shown = async () => (await page.locator('.drow:visible').evaluateAll(els => els.map(e => e.id))).sort();
@@ -99,7 +86,7 @@ test('the sign-up calendar starts from the saved school: its after-school progra
 });
 
 test('the sign-up calendar, signed in with plans: “On my plans” and each plan narrow the list to the family’s own listings, the line says so, and the choice is kept', async (ctx) => {
-  const html = calendar(ctx.site)[PAGE];
+  const { pages } = dated(ctx.site), html = pages[CALENDAR];
   const rows = [...html.matchAll(/<div class="drow dk-\w+" id="([^"]+)"[^>]*data-kinds="(\w+)"[^>]*data-key="([^"]+)"/g)].map(m => ({ id: m[1], kinds: m[2], key: m[3] }));
   const progs = JSON.parse(ctx.site.read('data/programs.json')), list = Array.isArray(progs) ? progs : progs.programs || [];
   const camp = rows.find(r => r.key.startsWith('c:'));
@@ -115,7 +102,7 @@ test('the sign-up calendar, signed in with plans: “On my plans” and each pla
   const mine = rows.filter(r => r.key === camp.key || r.key === prog.key).map(r => r.id).sort();
   const b = await ctx.browser();
   const t = await b.context(ctx.site, { sid: pat.cookie });
-  await serve(t, calendar(ctx.site));
+  await serve(t, pages);
   const page = await t.open('/sign-up-dates/');
   await page.waitForSelector('#by-plan', { state: 'attached' });
   const shown = async () => (await page.locator('.drow:visible').evaluateAll(els => els.map(e => e.id))).sort();

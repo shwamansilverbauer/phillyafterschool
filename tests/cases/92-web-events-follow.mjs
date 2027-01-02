@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import { test, ok, eq, deepEq, includes, excludes, matches, someone, TODAY, codeIn } from '../lib/harness.mjs';
 import { OPEN, NIGHT, ONLINE, PAC, LATE, MADE } from '../lib/events.mjs';
 import { openPart } from '../lib/managers.mjs';
-import { daysOn, rebuilt, serve } from '../lib/data.mjs';
+import { CALENDAR, dated, serve } from '../lib/data.mjs';
 
 const flat = s => s.replace(/\s+/g, ' ').trim();
 const EV = { 'X-PAS-Test-EvDay': TODAY };   // the server's day, for the pages' made-up one
@@ -43,15 +43,13 @@ test('following events in a browser (step B3): on a phone, the Events tick on a 
 
 test('following events in a browser (step B3): a listing with nothing coming up, stopped from its row on the sign-up calendar or from the profile’s Following row, stops its events with it; the email list is told about both', async (ctx) => {
   const { site, api } = ctx, pat = api().as(someone('evd'), 'Pat', 'Lee'), b = await ctx.browser(), t = await b.context(site, { sid: pat.cookie, mobile: true });
-  // two listings on the calendar, a program and a camp, whose own pages have no Events tick: each with a date of this test's own
-  const quiet = p => Object.keys(p.schools || {}).length && !p.scope && !site.read(`programs/${p.id}/index.html`).includes('data-follow-events');
-  const calendar = rebuilt(site, ['sign-up-dates/index.html'], ({ programs, camps }) => { programs.find(quiet).register.dates = [{ date: daysOn(20), label: 'Winter sign-ups open', kind: 'open' }]; camps.find(c => !c.program).dates = [{ date: daysOn(40), label: 'Summer sign-ups open', kind: 'open' }]; });
-  const rows = [...calendar['sign-up-dates/index.html'].matchAll(/class="follow follow-mini" data-follow="([pc]):([a-z0-9-]+)"/g)].map(m => ({ key: m[1] + ':' + m[2], id: m[2], prop: m[1] === 'p' ? 'programs' : 'camps' }));
+  // two listings on the calendar dated() builds, a program and a camp, whose own pages have no Events tick
+  const { pages } = dated(site), rows = [...pages[CALENDAR].matchAll(/class="follow follow-mini" data-follow="([pc]):([a-z0-9-]+)"/g)].map(m => ({ key: m[1] + ':' + m[2], id: m[2], prop: m[1] === 'p' ? 'programs' : 'camps' }));
   const prog = rows.find(r => r.prop === 'programs' && !site.read(`programs/${r.id}/index.html`).includes('data-follow-events')), camp = rows.find(r => r.prop === 'camps'); ok(prog && camp, 'a program and a camp with a date ahead');
   const told = (prop, value) => klaviyo(t).some(x => { const patch = ((JSON.parse(x).data || {}).meta || {}).patch_properties; return !!patch && !!patch.unappend && patch.unappend[prop] === value; });
   const both = async r => { for (let i = 0; i < 100 && !(told(r.prop, r.id) && told('events', r.key)); i++) await new Promise(go => setTimeout(go, 50)); ok(told(r.prop, r.id), 'told the listing stopped'); ok(told('events', r.key), 'and its events'); };
   try {
-    await serve(t, calendar); await listAnswers(t); await t.ctx.setExtraHTTPHeaders(EV);
+    await serve(t, pages); await listAnswers(t); await t.ctx.setExtraHTTPHeaders(EV);
     for (const r of [prog, camp]) { await pat.okay('POST', 'follow', { key: r.key, on: true }); await pat.okay('POST', 'follow', { key: 'e:' + r.key, on: true }); } await pat.okay('POST', 'follow_synced', { keys: (await pat.okay('GET', 'marks')).sync });
     // the row's own button on the sign-up calendar
     const page = await t.open('/sign-up-dates/'), row = page.locator(`.follow-mini[data-follow="${prog.key}"]`).first(), button = row.locator('[data-follow-btn]'); await row.locator('[data-follow-btn].following').waitFor(); eq(await row.locator('[data-follow-ev]').count(), 0, 'no Events tick here');

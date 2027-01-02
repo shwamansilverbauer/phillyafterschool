@@ -21,7 +21,7 @@ put in place, or taken away, by a script added before the page loads; a listing 
 (that it charges, that no other listing has its name), not for being the first one no test has used. A value a test
 gives a real listing is picked against what the listing has that day (a summer the camp isn't on yet), so a run that
 updates the listing doesn't turn the test's change into no change. A date a test needs, ahead or gone by (a sign-up
-date, a camp on a day off), is put into its own copy of the data (`rebuilt()` in `tests/lib/data.mjs` builds one) and
+date, a camp on a day off), is put into its own copy of the data (`dated()` in `tests/lib/data.mjs` builds one) and
 never read off a real listing: the tests' day stays where it is, and the monthly check takes out the dates that pass.
 
 Every pull request into `main` runs them too (`.github/workflows/test.yml`), so a proposal from the monthly or weekly
