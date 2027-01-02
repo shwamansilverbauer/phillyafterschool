@@ -1,0 +1,331 @@
+{
+ "run": "camps-2027-01-01-held",
+ "items": [
+  {
+   "item": "camp:movement-fishtown-summer-camp",
+   "kind": "new-listing",
+   "listing": "c:movement-fishtown-summer-camp",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Movement Fishtown Summer Climbing Program",
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "Join us for Summer Program 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Week-long climbing camps at an indoor gym: knot tying and belaying, climbing games and team activities, for beginners and experienced climbers.",
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "Kids will learn essential climbing skills like knot tying and belaying, while enjoying climbing games and activities.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "Kids will learn essential climbing skills like knot tying and belaying, while enjoying climbing games and activities.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "ages",
+     "old": null,
+     "new": "Ages 6–13; a separate half-day program for ages 4–6",
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "Open to youth ages 6–13.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "ages",
+     "old": null,
+     "new": "Ages 6–13; a separate half-day program for ages 4–6",
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "Click here for half day programs for youth ages 4-6.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "ageMin",
+     "old": null,
+     "new": 4,
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "Click here for half day programs for youth ages 4-6.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "ageMax",
+     "old": null,
+     "new": 13,
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "Open to youth ages 6–13.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "season",
+     "old": null,
+     "new": 2027,
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "Join us for Summer Program 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 14 to August 20, 2027, in one-week sessions, Monday to Friday",
+     "source": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+     "quote": "1 of 5 — June 14, 2027, 9:00 AM – 3:00 PM",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 14 to August 20, 2027, in one-week sessions, Monday to Friday",
+     "source": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs?date=2027-08-16&course=Q291cnNlOjljNTRiODc3ODgyYzk3YmIyMzdmOTJiOWMxOTI1OTI5",
+     "quote": "5 of 5 — August 20, 2027, 9:00 AM – 3:00 PM",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "9 am to 3 pm; 9 am to noon for the half-day program",
+     "source": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+     "quote": "1 of 5 — June 14, 2027, 9:00 AM – 3:00 PM",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "9 am to 3 pm; 9 am to noon for the half-day program",
+     "source": "https://portal.movementgyms.com/fishtown/programs/half-day-summer-camp",
+     "quote": "This camp program runs 9:00 AM-12:00 PM.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$620 a week, or $125 for a single day; a half-day week for ages 4–6 is $310",
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "6-13 LEVEL All levels 9 AM - 3 PM $620 /week",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$620 a week, or $125 for a single day; a half-day week for ages 4–6 is $310",
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "$125 /day",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$620 a week, or $125 for a single day; a half-day week for ages 4–6 is $310",
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "4-6 9 AM - 12 PM $310 /half day",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "weekly",
+     "old": null,
+     "new": 620,
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "6-13 LEVEL All levels 9 AM - 3 PM $620 /week",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "paid",
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "6-13 LEVEL All levels 9 AM - 3 PM $620 /week",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "1700 N American St",
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "(215) 970-7889 1700 N American St, Philadelphia, PA 19122",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "neighborhoods",
+     "old": null,
+     "new": [
+      "South Kensington"
+     ],
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "(215) 970-7889 1700 N American St, Philadelphia, PA 19122",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "phone",
+     "old": null,
+     "new": "215-970-7889",
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "(215) 970-7889 1700 N American St, Philadelphia, PA 19122",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "Join us for Summer Program 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "registerUrl",
+     "old": null,
+     "new": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+     "source": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+     "quote": "Booking opens Jan 13",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Booking for the full-day summer 2027 weeks opens January 13. The half-day week of June 14 could already be booked when we checked.",
+     "source": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+     "quote": "Booking opens Jan 13",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Booking for the full-day summer 2027 weeks opens January 13. The half-day week of June 14 could already be booked when we checked.",
+     "source": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+     "quote": "Join us for Summer Climbing Programs 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Booking for the full-day summer 2027 weeks opens January 13. The half-day week of June 14 could already be booked when we checked.",
+     "source": "https://portal.movementgyms.com/fishtown/programs/half-day-summer-camp",
+     "quote": "JUNE 14, 2027 8 spaces available",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "dates[2027-01-13]",
+     "old": null,
+     "new": {
+      "date": "2027-01-13",
+      "label": "Booking for the full-day summer 2027 weeks opens",
+      "kind": "open"
+     },
+     "source": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+     "quote": "Booking opens Jan 13",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "dates[2027-01-13]",
+     "old": null,
+     "new": {
+      "date": "2027-01-13",
+      "label": "Booking for the full-day summer 2027 weeks opens",
+      "kind": "open"
+     },
+     "source": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+     "quote": "Join us for Summer Climbing Programs 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://movementgyms.com/fishtown/climbing/youth-programs/]",
+     "old": null,
+     "new": {
+      "label": "Movement Fishtown youth programs",
+      "url": "https://movementgyms.com/fishtown/climbing/youth-programs/"
+     },
+     "source": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+     "quote": "Join us for Summer Program 2027 and experience a week full of fun, challenges, and teamwork.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs]",
+     "old": null,
+     "new": {
+      "label": "Movement Fishtown summer program booking page",
+      "url": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs"
+     },
+     "source": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+     "quote": "Booking opens Jan 13",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://portal.movementgyms.com/fishtown/programs/half-day-summer-camp]",
+     "old": null,
+     "new": {
+      "label": "Movement Fishtown half-day summer program",
+      "url": "https://portal.movementgyms.com/fishtown/programs/half-day-summer-camp"
+     },
+     "source": "https://portal.movementgyms.com/fishtown/programs/half-day-summer-camp",
+     "quote": "This camp program runs 9:00 AM-12:00 PM.",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The booking page marks weeks from June 14 to August 20 for the full-day program; the half-day program has its own booking page, so check its weeks there.",
+     "source": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+     "quote": "1 of 5 — June 14, 2027, 9:00 AM – 3:00 PM",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The booking page marks weeks from June 14 to August 20 for the full-day program; the half-day program has its own booking page, so check its weeks there.",
+     "source": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs?date=2027-08-16&course=Q291cnNlOjljNTRiODc3ODgyYzk3YmIyMzdmOTJiOWMxOTI1OTI5",
+     "quote": "5 of 5 — August 20, 2027, 9:00 AM – 3:00 PM",
+     "read": "2027-01-01",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The booking page marks weeks from June 14 to August 20 for the full-day program; the half-day program has its own booking page, so check its weeks there.",
+     "source": "https://portal.movementgyms.com/fishtown/programs/half-day-summer-camp",
+     "quote": "This camp program runs 9:00 AM-12:00 PM.",
+     "read": "2027-01-01",
+     "how": "browser"
+    }
+   ]
+  }
+ ]
+}

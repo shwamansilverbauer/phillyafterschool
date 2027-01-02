@@ -1,0 +1,85 @@
+{
+  "run": "new-schools-2026-12-31",
+  "items": [
+    {
+      "item": "school:bache-martin",
+      "kind": "update",
+      "listing": "p:clemente-playground",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "note",
+          "old": "The City’s finder has two after-school entries here, both open for registration: one free, for ages 5–12, and one at $25 a month for ages 6–12. Call to ask which is running and the hours.",
+          "new": "The City’s finder has two after-school entries here, both open for registration: one free, for ages 5–12, and one at $25 a month for ages 6–12, which says it picks up from Laura W. Waring School. Call to ask which is running and the hours.",
+          "source": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+          "quote": "This program picks up from Laura W. Waring School.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9].label",
+          "old": null,
+          "new": "City Parks & Rec finder: Clemente’s $25-a-month after school program",
+          "source": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+          "quote": "This program picks up from Laura W. Waring School.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "sources[https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9].url",
+          "old": null,
+          "new": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+          "source": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+          "quote": "This program picks up from Laura W. Waring School.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "schools.bache-martin.note",
+          "old": "The City’s listing doesn’t mention pickup from any school, so plan on walking over or ask the center.",
+          "new": "The City’s listing names pickup from Laura W. Waring School only, so plan on walking over or ask the center.",
+          "source": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+          "quote": "This program picks up from Laura W. Waring School.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "pickupLists[https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9].where",
+          "old": null,
+          "new": "City finder listing for Clemente’s after school program",
+          "source": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+          "quote": "This program picks up from Laura W. Waring School.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "pickupLists[https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9].text",
+          "old": null,
+          "new": "This program picks up from Laura W. Waring School.",
+          "source": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+          "quote": "This program picks up from Laura W. Waring School.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "pickupLists[https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9].url",
+          "old": null,
+          "new": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+          "source": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+          "quote": "This program picks up from Laura W. Waring School.",
+          "read": "2026-12-31",
+          "how": "browser"
+        },
+        {
+          "path": "pickupLists[https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9].how",
+          "old": null,
+          "new": "browser",
+          "source": "https://www.phila.gov/parks-rec-finder/#/activity/after-school-program/62fa87ff9fba720021b4d5e9",
+          "quote": "This program picks up from Laura W. Waring School.",
+          "read": "2026-12-31",
+          "how": "browser"
+        }
+      ]
+    }
+  ]
+}

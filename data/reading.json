@@ -534,6 +534,18 @@
     "seen": "2026-12-31"
   },
   {
+    "match": "portal.movementgyms.com/fishtown/programs",
+    "how": "browser",
+    "why": "The camp calendar is a JavaScript widget, as on the Callowhill gym’s pages, so the weeks show only in a browser.",
+    "seen": "2027-01-01"
+  },
+  {
+    "match": "oldpinecommunitycenter.org",
+    "how": "browser",
+    "why": "A plain fetch of the summer camp page got a “please wait while your request is being verified” check on 2027-01-01, while a headless browser read it.",
+    "seen": "2027-01-01"
+  },
+  {
     "match": "app.lillio.com/online_registration/apply/uykq",
     "how": "browser",
     "why": "A plain fetch (via the himama.com redirect) returns Lillio's generic marketing page; the UYKQ application form only shows in a browser.",
