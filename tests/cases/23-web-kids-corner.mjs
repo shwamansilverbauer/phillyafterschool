@@ -419,7 +419,7 @@ test('favorites from Kids’ Playground are offered first in the planners: the w
   // another program, with camps on days off and a school too: one with no school isn't offered for a week.
   const summer = JSON.parse(/id="summer-data">([\s\S]*?)<\/script>/.exec(ctx.site.read('summer-schedule/index.html'))[1]).camps;
   const camp = Object.keys(summer).find(id => summer[id].w.some(i => i < 12) && summer[id].a[0] <= 7 && summer[id].a[1] >= 8);
-  const off = programs().find(p => p.id !== program.id && p.daysOff && (p.daysOff.dates || []).length && Object.keys(p.schools || {}).length);
+  const off = programs().find(p => p.id !== program.id && p.daysOff && Object.keys(p.schools || {}).length);
   await pat.okay('POST', 'kids_save', { kids: [{ n: 'Sam', g: '2' }] });
   const y = (await pat.okay('GET', 'passport')).year;
   await pat.okay('POST', 'passport_save', { kid: 'Sam', done: [{ k: 'p:' + program.id, kind: 'after', y, s: school }, { k: 'p:' + off.id, kind: 'off', y }, { k: 'c:' + camp, kind: 'summer', y }], fav: ['c:' + camp, 'p:' + off.id, 'p:' + program.id] });

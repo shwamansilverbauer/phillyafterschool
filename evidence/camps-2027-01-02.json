@@ -1,0 +1,42 @@
+{
+  "run": "camps-2027-01-02",
+  "items": [
+    {
+      "item": "camp:camp-beehive",
+      "kind": "update",
+      "listing": "c:camp-beehive",
+      "outcome": "published",
+      "fields": [
+        {
+          "path": "cost",
+          "old": "$500 a week at the Ethical Society, or $400 a week with early-bird booking until January 1. The Bok price isn’t posted yet.",
+          "new": "$500 a week at the Ethical Society. The Bok price isn’t posted yet.",
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Early Bird booking will last until January 1. Early booking is $100 off of the camp price per week. ($500 full price, $400 for early bird booking.)",
+          "read": "2027-01-02",
+          "how": "browser"
+        },
+        {
+          "path": "dates[2027-01-01]",
+          "old": {
+            "date": "2027-01-01",
+            "label": "Early-bird booking for the Ethical Society camp ends ($400 a week; $500 after)",
+            "kind": "early"
+          },
+          "new": null,
+          "source": "https://www.beehiveatbok.com/crafting-camp-at-ethical-society",
+          "quote": "Early Bird booking will last until January 1. Early booking is $100 off of the camp price per week. ($500 full price, $400 for early bird booking.)",
+          "read": "2027-01-02",
+          "how": "browser"
+        }
+      ]
+    },
+    {
+      "item": "camp:wissahickon-figure-skating",
+      "kind": "update",
+      "listing": "c:wissahickon-figure-skating",
+      "outcome": "no-change",
+      "fields": []
+    }
+  ]
+}

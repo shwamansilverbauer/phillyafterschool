@@ -13,7 +13,7 @@ import { test, ok, eq, includes, excludes, matches, deepEq, ROOT } from '../lib/
 
 const FREE = 'p:test-listing-free';                       // claimDomain joshsilverbauer.com; signs up online; no weekend classes
 const MADE = 'p:made-institute-sunday-sewing';            // Sunday classes and no weekday program (made-institute.com)
-const PAC = 'p:philly-art-center-qv';                     // camps on days off, and a sign-up date gone by (phillyartcenter.com)
+const PAC = 'p:philly-art-center-qv';                     // camps on days off (phillyartcenter.com); its dates are each test's own, by ownDates()
 const PAC_CAMP = 'c:philly-art-center';                   // a summer camp with one range of weeks and no "runs" (the same domain)
 const MJ_CAMP = 'c:mister-johns-music-camp';              // a camp whose weeks are "runs" (misterjohnsmusic.com)
 const fakeKey = () => ['github', 'pat', 'n'.repeat(48)].join('_');   // key-shaped, made here: nothing in the repository looks like a token
@@ -61,6 +61,24 @@ function edPage(site, where, cookie = site.adminCookie()) {
   const post = async body => { const r = await fetch(`${site.base}/edit/${where}/`, { method: 'POST', headers: { Cookie: cookie, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body).toString(), redirect: 'manual' }); return { status: r.status, said: decodeURIComponent((r.headers.get('location') || '').replace(/^.*?said=/, '')) }; };
   const csrf = h => /name="csrf" value="([0-9a-f]{64})"/.exec(h)[1];
   return { get, post, csrf };
+}
+// A listing with the dates a test needs, in a copy of its own. The real one's pass, and the monthly check takes them out.
+// The record goes to main in the stand-in GitHub, as any does; what the listing has now comes from the build, in the
+// accounts API's settings, so the same dates go in a copy of that file, and this account's calls go to the copy. (A file
+// of its own, because PHP can hold a rewritten one for a second or two.) Gives back what takes the copy away.
+function ownDates(site, who, rec) {
+  const name = `api-own-${rec.id}.php`, file = path.join(site.pub, 'groups', name);
+  fs.writeFileSync(file, site.read('groups/api.php').replace(/^(\$CFG = json_decode\(')(.*)(', true\);)$/m, (_, a, text, z) => {
+    const cfg = JSON.parse(text.replace(/\\(['\\])/g, '$1'));
+    Object.assign(cfg.listings['p:' + rec.id].x, { dates: rec.register.dates, off: rec.daysOff.dates });
+    return a + JSON.stringify(cfg).replace(/['\\]/g, '\\$&') + z;
+  }));
+  who.raw = async (method, action, body, { query = '' } = {}) => {
+    const r = await fetch(`${site.base}/groups/${name}?action=${action}${query ? '&' + query : ''}`, { method, headers: who.headers(), body: method === 'POST' ? JSON.stringify(body || {}) : undefined });
+    const text = await r.text(); let json = null; try { json = JSON.parse(text); } catch (e) { /* not json */ }
+    return { status: r.status, body: json, text };
+  };
+  return () => fs.rmSync(file, { force: true });
 }
 const drop = async (who, ...keys) => { for (const k of keys) await who.okay('POST', 'claim_drop', { listing: k }).catch(() => {}); };
 
@@ -126,10 +144,13 @@ test('more fields: weekend classes from a claim at the program’s own domain, w
 test('more fields: sign-up dates with their kinds (the ones gone by kept), the sign-up link checked for where it points and that it opens for anyone, and when next term’s sign-ups open', async ({ api, site, github }) => {
   const t = Date.now().toString(36);
   withKey(site);
+  // One sign-up date gone by, which a save keeps, and one still ahead, which the manager's own list takes the place of.
   const pac = program(PAC.slice(2));
+  pac.register.dates = [{ date: plus(today(), -25), label: 'Last day to change a fall registration', kind: 'last' }, { date: plus(today(), 30), label: 'Spring sign-ups open', kind: 'open' }];
   seedPrograms(github, pac, testListing());
   const p = api().as(`mdates${t}@phillyartcenter.com`, 'Pat', 'Lee');
   const m = api().as(`mlink${t}@joshsilverbauer.com`, 'Robin', 'Vale');
+  const away = ownDates(site, p, pac);
   try {
     eq((await p.okay('POST', 'claim_add', { listing: PAC })).status, 'ok');
     eq((await m.okay('POST', 'claim_add', { listing: FREE })).status, 'ok');
@@ -175,25 +196,30 @@ test('more fields: sign-up dates with their kinds (the ones gone by kept), the s
     eq((await mine(other, 'p:martial-posture')).fields.more.how, 'contact');
     await refused(other, 'p:martial-posture', 'link', { url: 'https://martialposture.com/sign-up' }, 'url');
     await drop(other, 'p:martial-posture');
-  } finally { await drop(p, PAC); await drop(m, FREE); noKey(site); }
+  } finally { await drop(p, PAC); await drop(m, FREE); away(); noKey(site); }
 });
 
 test('more fields: day-off camp dates ticked from the District’s days off ahead, any other day the listing has kept; a listing with no camps on days off is refused', async ({ api, site, github }) => {
   const t = Date.now().toString(36);
   withKey(site);
+  // The District's weekdays off ahead, as data/days-off.json gives them.
+  const cal = dataFile('data/days-off.json'), ahead = [];
+  for (const d of cal.days) for (let x = d.date; x <= (d.end || d.date); x = plus(x, 1)) { const w = new Date(x + 'T12:00:00Z').getUTCDay(); if (w >= 1 && w <= 5 && x >= today()) ahead.push(x); }
+  ahead.sort();
+  // Camps on the first two of them, and on two days the District doesn't offer: one gone by and one still ahead.
+  let other = plus(today(), 10); while (ahead.includes(other)) other = plus(other, 1);
   const pac = program(PAC.slice(2));
+  pac.daysOff.dates = [plus(today(), -20), other, ...ahead.slice(0, 2)].sort();
   seedPrograms(github, pac);
   const p = api().as(`moffd${t}@phillyartcenter.com`, 'Pat', 'Lee');
   const m = api().as(`moffn${t}@joshsilverbauer.com`, 'Robin', 'Vale');
+  const away = ownDates(site, p, pac);
   try {
     await p.okay('POST', 'claim_add', { listing: PAC });
     await m.okay('POST', 'claim_add', { listing: FREE });
     await refused(m, FREE, 'off', { dates: [] }, 'off');
-    // The District's weekdays off ahead, as data/days-off.json gives them.
-    const cal = dataFile('data/days-off.json'), ahead = [];
-    for (const d of cal.days) for (let x = d.date; x <= (d.end || d.date); x = plus(x, 1)) { const w = new Date(x + 'T12:00:00Z').getUTCDay(); if (w >= 1 && w <= 5 && x >= today()) ahead.push(x); }
     const f = (await mine(p, PAC)).fields;
-    deepEq(f.district.map(x => x[0]), ahead.sort(), 'the District’s days off ahead, each with its name');
+    deepEq(f.district.map(x => x[0]), ahead, 'the District’s days off ahead, each with its name');
     if (!ahead.length) return;   // the school year in data/days-off.json is over: nothing to tick until it moves on
     deepEq(f.more.off, pac.daysOff.dates);
     // Tick the ones it has, and one more (or take one off when it has them all).
@@ -203,9 +229,10 @@ test('more fields: day-off camp dates ticked from the District’s days off ahea
     ok(r.live);
     const o = await opened(api, site, github, PAC, lastEdit(site, PAC));
     const kept = pac.daysOff.dates.filter(d => !ahead.includes(d));
+    eq(kept.length, 2, 'the two days the District doesn’t offer');
     deepEq(o.rec.daysOff.dates, [...new Set([...kept, ...ticks])].sort(), 'only the District’s days ahead change; a day not offered is ignored');
     deepEq(o.told.fields, ['daysOff.dates']);
-  } finally { await drop(p, PAC); await drop(m, FREE); noKey(site); }
+  } finally { await drop(p, PAC); await drop(m, FREE); away(); noKey(site); }
 });
 
 test('more fields: a camp’s weeks written as one range, and as runs and skips with a week off; its hours, care, price and sign-up dates; and the refusals', async ({ api, site, github }) => {

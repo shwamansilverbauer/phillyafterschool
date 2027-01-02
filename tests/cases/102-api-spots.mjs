@@ -5,9 +5,11 @@
 // word at the end of a date email's entry, with a fresh, an old and no answer, the same in the notifications; the
 // owner's pages; and all of it off for a request. Uses real programs and camps given by hand to made-up accounts, in the
 // test database only. No real inbox is touched.
+import fs from 'node:fs';
+import path from 'node:path';
 import crypto from 'node:crypto';
 import { test, ok, eq, deepEq, includes, excludes, matches, person, someone } from '../lib/harness.mjs';
-import { programs, camps } from '../lib/data.mjs';
+import { programs, camps, FEED, dated } from '../lib/data.mjs';
 import { withSpace } from '../../scripts/send-alerts.mjs';
 
 const job = (api, extra = {}) => api().okay('POST', 'push_run', { spots_go: true, spots_hour: '12', spots_wait: 0, ...extra });
@@ -168,7 +170,10 @@ test('signing in from the button makes the ask, on whichever device the sign-in 
 });
 
 test('a date email’s entry ends with the program’s own word and its day while it is 14 days old or less; an old answer, or none, adds nothing; by name where there are several; the same in the notifications', async ctx => {
-  const { site } = ctx, feed = JSON.parse(site.read('data/alerts.json')), today = NY(new Date()), sec = n => Math.floor(Date.now() / 1000) - n * 86400, day = n => short(new Date(Date.now() - n * 864e5));
+  // The feed dated() builds, and in it the entry for its sign-up date under the name of a listing nobody has touched.
+  const { site } = ctx, L = fresh(site), was = site.read(FEED), own = dated(site), feed = JSON.parse(own.feed);
+  feed.alerts.push(...feed.alerts.filter(x => x.kind === 'register' && x.programs.join() === own.one).slice(0, 1).map(x => ({ ...x, id: x.id.replace(own.one, L.x.id), programs: [L.x.id], title: L.name, space: [[L.key, L.name]] })));
+  const today = NY(new Date()), sec = n => Math.floor(Date.now() / 1000) - n * 86400, day = n => short(new Date(Date.now() - n * 864e5));
   const e = (id, text, space, extra = {}) => ({ id, kind: 'register', text, space, ...extra });
   const made = { space: feed.space, alerts: [e('a', 'Fall sign-ups open.', [['p:x', 'X Arts']]), e('b', 'Fall sign-ups open.', [['p:old', 'Old']]), e('c', 'Fall sign-ups open.', [['p:none', 'None']]), e('d', '2 listed programs have posted a camp: X Arts and Old.', [['p:x', 'X Arts'], ['p:old', 'Old'], ['p:y', 'Y Dance']]), { id: 'z', kind: 'event', text: 'A show.' },
     { id: 'w', kind: 'week', text: 'Monday: Sign-ups open, X Arts: Fall. Tuesday: Picture day; Sign-ups open, Y Dance: Fall.', lines: [{ when: 'Monday', what: 'Sign-ups open, X Arts: Fall', space: [['p:x', 'X Arts']] }, { when: 'Tuesday', what: 'Picture day; Sign-ups open, Y Dance: Fall', space: [['p:y', 'Y Dance']], named: true }] }] };
@@ -180,11 +185,14 @@ test('a date email’s entry ends with the program’s own word and its day whil
   ok(!out.find(a => a.id === 'w').lines.some(l => l.space || l.named), 'only the words go to the mail service');
   deepEq(withSpace(made, {}, today).alerts.map(a => a.text), made.alerts.map(a => a.text), 'nobody has said: as it was'); const bare = { alerts: made.alerts.slice(0, 1) }; eq(withSpace(bare, space, today), bare, 'a feed from before this step');
   // the notifications and Emails out: the same rule, in the API's own code, on the real feed
-  const free = k => !site.sql(`SELECT 1 AS n FROM claims WHERE listing = '${k}'`).length, a = feed.alerts.find(x => x.kind === 'register' && x.programs.length === 1 && free('p:' + x.programs[0])); ok(a, 'a sign-up date at a listing nobody holds');
+  const free = k => !site.sql(`SELECT 1 AS n FROM claims WHERE listing = '${k}'`).length, a = feed.alerts.find(x => x.kind === 'register' && x.programs.join() === L.x.id && free(L.key)); ok(a, 'a sign-up date at a listing nobody holds');
   const key = 'p:' + a.programs[0], m = await manager(ctx, key), pick = async d => (await adminPage(site, `edit/sent/?for=${encodeURIComponent(key)}&day=${d}`));
-  excludes(await pick(a.sendOn), 'Waitlist, said '); await say(m, key, 'waitlist');
-  const recent = Date.parse(a.sendOn) <= Date.now() + 13 * 864e5; eq((await pick(a.sendOn)).includes(`Waitlist, said ${day(0)}.`), recent, 'its word as of today, ' + a.sendOn);
-  await say(m, key, ''); excludes(await pick(a.sendOn), 'Waitlist, said ');
+  try {
+    fs.writeFileSync(path.join(site.pub, FEED), JSON.stringify(feed));   // the site's feed while this runs
+    includes(await pick(a.sendOn), 'Winter sign-ups open'); excludes(await pick(a.sendOn), 'Waitlist, said '); await say(m, key, 'waitlist');
+    const recent = Date.parse(a.sendOn) <= Date.now() + 13 * 864e5; eq((await pick(a.sendOn)).includes(`Waitlist, said ${day(0)}.`), recent, 'its word as of today, ' + a.sendOn);
+    await say(m, key, ''); excludes(await pick(a.sendOn), 'Waitlist, said ');
+  } finally { fs.writeFileSync(path.join(site.pub, FEED), was); }
 });
 
 test('the team’s pages: Families asking lists asks about space at a program and a camp, with a line to copy and nobody’s name; Listings, the numbers and the listing’s own page count them', async ctx => {
