@@ -1504,6 +1504,60 @@
    }
   },
   {
+   "id": "movement-fishtown-summer-camp",
+   "name": "Movement Fishtown Summer Climbing Program",
+   "what": "Week-long climbing camps at an indoor gym: knot tying and belaying, climbing games and team activities, for beginners and experienced climbers.",
+   "types": [
+    "movement"
+   ],
+   "ages": "Ages 6–13; a separate half-day program for ages 4–6",
+   "ageMin": 4,
+   "ageMax": 13,
+   "season": 2027,
+   "weeks": "June 14 to August 20, 2027, in one-week sessions, Monday to Friday",
+   "hours": "9 am to 3 pm; 9 am to noon for the half-day program",
+   "cost": "$620 a week, or $125 for a single day; a half-day week for ages 4–6 is $310",
+   "weekly": 620,
+   "price": "paid",
+   "address": "1700 N American St",
+   "neighborhoods": [
+    "South Kensington"
+   ],
+   "phone": "215-970-7889",
+   "website": "https://movementgyms.com/fishtown/climbing/youth-programs/",
+   "registerUrl": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+   "signup": "Booking for the full-day summer 2027 weeks opens January 13. The half-day week of June 14 could already be booked when we checked.",
+   "dates": [
+    {
+     "date": "2027-01-13",
+     "label": "Booking for the full-day summer 2027 weeks opens",
+     "kind": "open"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Movement Fishtown youth programs",
+     "url": "https://movementgyms.com/fishtown/climbing/youth-programs/"
+    },
+    {
+     "label": "Movement Fishtown summer program booking page",
+     "url": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs"
+    },
+    {
+     "label": "Movement Fishtown half-day summer program",
+     "url": "https://portal.movementgyms.com/fishtown/programs/half-day-summer-camp"
+    }
+   ],
+   "checked": "2027-01-01",
+   "check": {
+    "url": "https://portal.movementgyms.com/fishtown/programs/summer-climbing-programs",
+    "how": "browser",
+    "look": "The calendar marks the first day of each week; clicking one shows its five days, the hours, the price and when booking opens. Ages and prices are also on the gym’s youth programs page, under “Camps”.",
+    "notes": "The page opens on the first week only. On 2027-01-01 each Monday from June 14 to August 16 was opened in turn, and the Mondays after it had no camp."
+   },
+   "note": "The booking page marks weeks from June 14 to August 20 for the full-day program; the half-day program has its own booking page, so check its weeks there."
+  },
+  {
    "id": "wissahickon-figure-skating",
    "name": "Wissahickon Skating Club figure skating camp",
    "what": "A week of morning figure skating training for young skaters who already have the basics.",
