@@ -1,0 +1,1250 @@
+{
+ "run": "camps-2027-01-02-held",
+ "items": [
+  {
+   "item": "camp:upenn-summer-rec-camp",
+   "kind": "new-listing",
+   "listing": "c:upenn-summer-rec-camp",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "UPenn Summer Rec Camp",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "UPENN SUMMER REC CAMP 2027- SESSION 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "A recreational day camp run by the University of Pennsylvania’s recreation program: outdoor games, team sports, rock climbing, crafts, fitness challenges and swimming.",
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Penn Rec Camp is the summer recreational day camp run through the University of Pennsylvania’s recreation program. It’s a kids’ summer camp for ages 6–12, held on and around Penn facilities in Philadelphia, PA",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "A recreational day camp run by the University of Pennsylvania’s recreation program: outdoor games, team sports, rock climbing, crafts, fitness challenges and swimming.",
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Outdoor games, team sports, rock climbing, crafts, fitness challenges, swimming, and group play designed to be active and engaging for kids.",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "daycamp",
+      "movement"
+     ],
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Penn Rec Camp is the summer recreational day camp run through the University of Pennsylvania’s recreation program. It’s a kids’ summer camp for ages 6–12, held on and around Penn facilities in Philadelphia, PA",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "daycamp",
+      "movement"
+     ],
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Outdoor games, team sports, rock climbing, crafts, fitness challenges, swimming, and group play designed to be active and engaging for kids.",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "ages",
+     "old": null,
+     "new": "Ages 6–12",
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Penn Rec Camp is the summer recreational day camp run through the University of Pennsylvania’s recreation program. It’s a kids’ summer camp for ages 6–12, held on and around Penn facilities in Philadelphia, PA",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "ageMin",
+     "old": null,
+     "new": 6,
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Penn Rec Camp is the summer recreational day camp run through the University of Pennsylvania’s recreation program. It’s a kids’ summer camp for ages 6–12, held on and around Penn facilities in Philadelphia, PA",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "ageMax",
+     "old": null,
+     "new": 12,
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Penn Rec Camp is the summer recreational day camp run through the University of Pennsylvania’s recreation program. It’s a kids’ summer camp for ages 6–12, held on and around Penn facilities in Philadelphia, PA",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "season",
+     "old": null,
+     "new": 2027,
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "UPENN SUMMER REC CAMP 2027- SESSION 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "July 5 to July 30, 2027, in 4 one-week sessions",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "UPENN SUMMER REC CAMP 2027- SESSION 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "July 5 to July 30, 2027, in 4 one-week sessions",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "7/5/27 - 7/9/27",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "July 5 to July 30, 2027, in 4 one-week sessions",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "7/26/27 - 7/30/27",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "July 5 to July 30, 2027, in 4 one-week sessions",
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Session 4: July 26th- July 30th",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "July 5 to July 30, 2027, in 4 one-week sessions",
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Session 1: July 5th- July 9th",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "9 am to 3 pm, with check-in from 8 am",
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Timing: Check-in: 8-9am, Camp 9a-3pm, Aftercare (add-on) 3-5pm",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "extended",
+     "old": null,
+     "new": "Aftercare from 3 to 5 pm, $120 a week.",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "An extension of the camp day running 3-5pm and includes coloring/movies/etc.",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "extended",
+     "old": null,
+     "new": "Aftercare from 3 to 5 pm, $120 a week.",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "Aftercare week 1 $120.00",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$388 a week, or $362 with early-bird registration until February 1. Lunch and a T-shirt are included.",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "$362 Early Bird (Until February 1st)",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$388 a week, or $362 with early-bird registration until February 1. Lunch and a T-shirt are included.",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "$388 Regular Rate (2/1- 7/5)",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$388 a week, or $362 with early-bird registration until February 1. Lunch and a T-shirt are included.",
+     "source": "https://www.pennreccamps.com/",
+     "quote": "campers get a T-shirt and lunch included",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weekly",
+     "old": null,
+     "new": 388,
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "$362 Early Bird (Until February 1st)",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weekly",
+     "old": null,
+     "new": 388,
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "$388 Regular Rate (2/1- 7/5)",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "paid",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "$362 Early Bird (Until February 1st)",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "paid",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "$388 Regular Rate (2/1- 7/5)",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "217 S 33rd St",
+     "source": "https://www.pennreccamps.com/Facilities",
+     "quote": "Shoemaker Green: 217 South 33rd Street, Philadelphia, PA 19104",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "neighborhoods",
+     "old": null,
+     "new": [
+      "University City"
+     ],
+     "source": "https://www.pennreccamps.com/Facilities",
+     "quote": "Shoemaker Green: 217 South 33rd Street, Philadelphia, PA 19104",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.pennreccamps.com/",
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Penn Rec Camp is the summer recreational day camp run through the University of Pennsylvania’s recreation program. It’s a kids’ summer camp for ages 6–12, held on and around Penn facilities in Philadelphia, PA",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "registerUrl",
+     "old": null,
+     "new": "https://www.pennreccamps.com/shop/EVENT",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "UPENN SUMMER REC CAMP 2027- SESSION 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Early-bird registration for summer 2027 is open.",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "UPENN SUMMER REC CAMP 2027- SESSION 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Early-bird registration for summer 2027 is open.",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "Early Bird Registration $362.00",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "dates[2027-02-01]",
+     "old": null,
+     "new": {
+      "date": "2027-02-01",
+      "label": "Early-bird price ends; the regular $388 rate starts the same day",
+      "kind": "early"
+     },
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "$362 Early Bird (Until February 1st)",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "dates[2027-02-01]",
+     "old": null,
+     "new": {
+      "date": "2027-02-01",
+      "label": "Early-bird price ends; the regular $388 rate starts the same day",
+      "kind": "early"
+     },
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "Registration $388.00 Available on 2/1/27",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The address is the afternoon pickup spot, Shoemaker Green. Morning drop-off is at the Pottruck Health & Fitness Center at 37th and Walnut. The site says the early-bird price runs until February 1 and the regular rate starts on February 1, so register before then to be sure of it.",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "$362 Early Bird (Until February 1st)",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The address is the afternoon pickup spot, Shoemaker Green. Morning drop-off is at the Pottruck Health & Fitness Center at 37th and Walnut. The site says the early-bird price runs until February 1 and the regular rate starts on February 1, so register before then to be sure of it.",
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "$388 Regular Rate (2/1- 7/5)",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The address is the afternoon pickup spot, Shoemaker Green. Morning drop-off is at the Pottruck Health & Fitness Center at 37th and Walnut. The site says the early-bird price runs until February 1 and the regular rate starts on February 1, so register before then to be sure of it.",
+     "source": "https://www.pennreccamps.com/Facilities",
+     "quote": "Shoemaker Green: 217 South 33rd Street, Philadelphia, PA 19104",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The address is the afternoon pickup spot, Shoemaker Green. Morning drop-off is at the Pottruck Health & Fitness Center at 37th and Walnut. The site says the early-bird price runs until February 1 and the regular rate starts on February 1, so register before then to be sure of it.",
+     "source": "https://www.pennreccamps.com/Facilities",
+     "quote": "Regular pick up takes place at 3:00PM by Shoemaker Green",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The address is the afternoon pickup spot, Shoemaker Green. Morning drop-off is at the Pottruck Health & Fitness Center at 37th and Walnut. The site says the early-bird price runs until February 1 and the regular rate starts on February 1, so register before then to be sure of it.",
+     "source": "https://www.pennreccamps.com/Facilities",
+     "quote": "David Pottruck Health & Fitness Center",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The address is the afternoon pickup spot, Shoemaker Green. Morning drop-off is at the Pottruck Health & Fitness Center at 37th and Walnut. The site says the early-bird price runs until February 1 and the regular rate starts on February 1, so register before then to be sure of it.",
+     "source": "https://www.pennreccamps.com/Facilities",
+     "quote": "Located on 37th and Walnut Street",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "vouch",
+     "old": null,
+     "new": {
+      "kind": "provider",
+      "url": "https://almanac.upenn.edu/articles/2026-summer-camps-and-programs-at-penn"
+     },
+     "source": "https://almanac.upenn.edu/articles/2026-summer-camps-and-programs-at-penn",
+     "quote": "Register: https://www.pennreccamps.com/",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.pennreccamps.com/]",
+     "old": null,
+     "new": {
+      "label": "UPenn Summer Rec Camp",
+      "url": "https://www.pennreccamps.com/"
+     },
+     "source": "https://www.pennreccamps.com/",
+     "quote": "Penn Rec Camp is the summer recreational day camp run through the University of Pennsylvania’s recreation program. It’s a kids’ summer camp for ages 6–12, held on and around Penn facilities in Philadelphia, PA",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.pennreccamps.com/shop/EVENT]",
+     "old": null,
+     "new": {
+      "label": "UPenn Summer Rec Camp: registration",
+      "url": "https://www.pennreccamps.com/shop/EVENT"
+     },
+     "source": "https://www.pennreccamps.com/shop/EVENT",
+     "quote": "UPENN SUMMER REC CAMP 2027- SESSION 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.pennreccamps.com/Facilities]",
+     "old": null,
+     "new": {
+      "label": "UPenn Summer Rec Camp: facilities",
+      "url": "https://www.pennreccamps.com/Facilities"
+     },
+     "source": "https://www.pennreccamps.com/Facilities",
+     "quote": "Shoemaker Green: 217 South 33rd Street, Philadelphia, PA 19104",
+     "read": "2027-01-02",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "camp:penn-squash-camp",
+   "kind": "new-listing",
+   "listing": "c:penn-squash-camp",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Penn Squash Camp",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "2027 PENN SQUASH CAMP WEEK 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Squash camp at the Penn Squash Center for beginner to elite players: technique and tactics, fitness training, match play and video analysis with Penn’s coaches.",
+     "source": "https://www.pennsquashcamp.com/",
+     "quote": "PENN SQUASH CAMP’S purpose is to help beginner, intermediate, and elite players develop their game in our brand new, world-class facility.",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "Squash camp at the Penn Squash Center for beginner to elite players: technique and tactics, fitness training, match play and video analysis with Penn’s coaches.",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "technique and tactics",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://www.pennsquashcamp.com/",
+     "quote": "PENN SQUASH CAMP’S purpose is to help beginner, intermediate, and elite players develop their game in our brand new, world-class facility.",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "ages",
+     "old": null,
+     "new": "Ages 8–18, all levels",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "Ages: 8-18 Open to All Levels",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "ageMin",
+     "old": null,
+     "new": 8,
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "Ages: 8-18 Open to All Levels",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "ageMax",
+     "old": null,
+     "new": 18,
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "Ages: 8-18 Open to All Levels",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "season",
+     "old": null,
+     "new": 2027,
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "2027 PENN SQUASH CAMP WEEK 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 13 to July 22, 2027, in 5 separate weeks; day campers come Monday to Thursday",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "2027 PENN SQUASH CAMP WEEK 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 13 to July 22, 2027, in 5 separate weeks; day campers come Monday to Thursday",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "6/13/27 - 6/17/27",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 13 to July 22, 2027, in 5 separate weeks; day campers come Monday to Thursday",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "7/19/27 - 7/22/27",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 13 to July 22, 2027, in 5 separate weeks; day campers come Monday to Thursday",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "2027 PENN SQUASH CAMP WEEK 5",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 13 to July 22, 2027, in 5 separate weeks; day campers come Monday to Thursday",
+     "source": "https://www.pennsquashcamp.com/Content/115774",
+     "quote": "PENN SQUASH DAY CAMP SCHEDULE",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 13 to July 22, 2027, in 5 separate weeks; day campers come Monday to Thursday",
+     "source": "https://www.pennsquashcamp.com/Content/115774",
+     "quote": "MONDAY, TUESDAY & WEDNESDAY",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "runs",
+     "old": null,
+     "new": [
+      [
+       "2027-06-13",
+       "2027-06-17"
+      ],
+      [
+       "2027-06-20",
+       "2027-06-24"
+      ],
+      [
+       "2027-06-27",
+       "2027-07-01"
+      ],
+      [
+       "2027-07-11",
+       "2027-07-15"
+      ],
+      [
+       "2027-07-19",
+       "2027-07-22"
+      ]
+     ],
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "2027 PENN SQUASH CAMP WEEK 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "runs",
+     "old": null,
+     "new": [
+      [
+       "2027-06-13",
+       "2027-06-17"
+      ],
+      [
+       "2027-06-20",
+       "2027-06-24"
+      ],
+      [
+       "2027-06-27",
+       "2027-07-01"
+      ],
+      [
+       "2027-07-11",
+       "2027-07-15"
+      ],
+      [
+       "2027-07-19",
+       "2027-07-22"
+      ]
+     ],
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "6/13/27 - 6/17/27",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "runs",
+     "old": null,
+     "new": [
+      [
+       "2027-06-13",
+       "2027-06-17"
+      ],
+      [
+       "2027-06-20",
+       "2027-06-24"
+      ],
+      [
+       "2027-06-27",
+       "2027-07-01"
+      ],
+      [
+       "2027-07-11",
+       "2027-07-15"
+      ],
+      [
+       "2027-07-19",
+       "2027-07-22"
+      ]
+     ],
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "7/19/27 - 7/22/27",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "runs",
+     "old": null,
+     "new": [
+      [
+       "2027-06-13",
+       "2027-06-17"
+      ],
+      [
+       "2027-06-20",
+       "2027-06-24"
+      ],
+      [
+       "2027-06-27",
+       "2027-07-01"
+      ],
+      [
+       "2027-07-11",
+       "2027-07-15"
+      ],
+      [
+       "2027-07-19",
+       "2027-07-22"
+      ]
+     ],
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "2027 PENN SQUASH CAMP WEEK 5",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "runs",
+     "old": null,
+     "new": [
+      [
+       "2027-06-13",
+       "2027-06-17"
+      ],
+      [
+       "2027-06-20",
+       "2027-06-24"
+      ],
+      [
+       "2027-06-27",
+       "2027-07-01"
+      ],
+      [
+       "2027-07-11",
+       "2027-07-15"
+      ],
+      [
+       "2027-07-19",
+       "2027-07-22"
+      ]
+     ],
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "6/20/27 - 6/24/27",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "runs",
+     "old": null,
+     "new": [
+      [
+       "2027-06-13",
+       "2027-06-17"
+      ],
+      [
+       "2027-06-20",
+       "2027-06-24"
+      ],
+      [
+       "2027-06-27",
+       "2027-07-01"
+      ],
+      [
+       "2027-07-11",
+       "2027-07-15"
+      ],
+      [
+       "2027-07-19",
+       "2027-07-22"
+      ]
+     ],
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "6/27/27 - 7/1/27",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "runs",
+     "old": null,
+     "new": [
+      [
+       "2027-06-13",
+       "2027-06-17"
+      ],
+      [
+       "2027-06-20",
+       "2027-06-24"
+      ],
+      [
+       "2027-06-27",
+       "2027-07-01"
+      ],
+      [
+       "2027-07-11",
+       "2027-07-15"
+      ],
+      [
+       "2027-07-19",
+       "2027-07-22"
+      ]
+     ],
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "7/11/27 - 7/15/27",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "8:45 am to 4:30 pm; Thursday ends at 3 pm",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "8:45am-4:30pm",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "8:45 am to 4:30 pm; Thursday ends at 3 pm",
+     "source": "https://www.pennsquashcamp.com/Content/115774",
+     "quote": "THURSDAY",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "8:45 am to 4:30 pm; Thursday ends at 3 pm",
+     "source": "https://www.pennsquashcamp.com/Content/115774",
+     "quote": "3:00pm:",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$1,150 a week for day campers",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "Day Camper Registration $1,150.00",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "weekly",
+     "old": null,
+     "new": 1150,
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "Day Camper Registration $1,150.00",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "paid",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "Day Camper Registration $1,150.00",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "219 S 33rd St",
+     "source": "https://www.pennsquashcamp.com/Facilities",
+     "quote": "Penn Squash Center's address is 219 South 33rd Street, Philadelphia, PA 19104.",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "neighborhoods",
+     "old": null,
+     "new": [
+      "University City"
+     ],
+     "source": "https://www.pennsquashcamp.com/Facilities",
+     "quote": "Penn Squash Center's address is 219 South 33rd Street, Philadelphia, PA 19104.",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.pennsquashcamp.com/",
+     "source": "https://www.pennsquashcamp.com/",
+     "quote": "PENN SQUASH CAMP’S purpose is to help beginner, intermediate, and elite players develop their game in our brand new, world-class facility.",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "registerUrl",
+     "old": null,
+     "new": "https://www.pennsquashcamp.com/shop/EVENT",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "2027 PENN SQUASH CAMP WEEK 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Registration for the 2027 weeks is online.",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "2027 PENN SQUASH CAMP WEEK 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The camp also has an overnight option. The Sunday dates at the start of most weeks are when overnight campers arrive.",
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "Overnight Camper Registration $2,100.00",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The camp also has an overnight option. The Sunday dates at the start of most weeks are when overnight campers arrive.",
+     "source": "https://www.pennsquashcamp.com/Content/115774",
+     "quote": "SUNDAY 3:30pm to 4:00pm Drop off for campers at Dormitories",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "vouch",
+     "old": null,
+     "new": {
+      "kind": "provider",
+      "url": "https://almanac.upenn.edu/articles/2026-summer-camps-and-programs-at-penn"
+     },
+     "source": "https://almanac.upenn.edu/articles/2026-summer-camps-and-programs-at-penn",
+     "quote": "Register: https://www.pennsquashcamp.com/",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.pennsquashcamp.com/]",
+     "old": null,
+     "new": {
+      "label": "Penn Squash Camp",
+      "url": "https://www.pennsquashcamp.com/"
+     },
+     "source": "https://www.pennsquashcamp.com/",
+     "quote": "PENN SQUASH CAMP’S purpose is to help beginner, intermediate, and elite players develop their game in our brand new, world-class facility.",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.pennsquashcamp.com/shop/EVENT]",
+     "old": null,
+     "new": {
+      "label": "Penn Squash Camp: registration",
+      "url": "https://www.pennsquashcamp.com/shop/EVENT"
+     },
+     "source": "https://www.pennsquashcamp.com/shop/EVENT",
+     "quote": "2027 PENN SQUASH CAMP WEEK 1",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.pennsquashcamp.com/Content/115774]",
+     "old": null,
+     "new": {
+      "label": "Penn Squash Camp: daily schedule",
+      "url": "https://www.pennsquashcamp.com/Content/115774"
+     },
+     "source": "https://www.pennsquashcamp.com/Content/115774",
+     "quote": "PENN SQUASH DAY CAMP SCHEDULE",
+     "read": "2027-01-02",
+     "how": "browser"
+    },
+    {
+     "path": "sources[https://www.pennsquashcamp.com/Facilities]",
+     "old": null,
+     "new": {
+      "label": "Penn Squash Camp: facilities",
+      "url": "https://www.pennsquashcamp.com/Facilities"
+     },
+     "source": "https://www.pennsquashcamp.com/Facilities",
+     "quote": "Penn Squash Center's address is 219 South 33rd Street, Philadelphia, PA 19104.",
+     "read": "2027-01-02",
+     "how": "browser"
+    }
+   ]
+  },
+  {
+   "item": "camp:penn-tennis-camp",
+   "kind": "new-listing",
+   "listing": "c:penn-tennis-camp",
+   "outcome": "published",
+   "fields": [
+    {
+     "path": "name",
+     "old": null,
+     "new": "Penn Tennis Camp",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "The Wilson Collegiate Tennis Camps / Penn Tennis Camp is the nation’s most popular tennis camp.",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "A Wilson Collegiate Tennis Camp at the University of Pennsylvania: tennis instruction, drills and match play in small groups by age and ability, from beginners up.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "The Wilson Collegiate Tennis Camps / Penn Tennis Camp is the nation’s most popular tennis camp.",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "what",
+     "old": null,
+     "new": "A Wilson Collegiate Tennis Camp at the University of Pennsylvania: tennis instruction, drills and match play in small groups by age and ability, from beginners up.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Campers receive personal attention, advanced teaching techniques, intensive drill work, and game/match play, all in a fun and competitive environment. We break the campers into small instructional groups of similar age and ability",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "types",
+     "old": null,
+     "new": [
+      "movement"
+     ],
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "The Wilson Collegiate Tennis Camps / Penn Tennis Camp is the nation’s most popular tennis camp.",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "ages",
+     "old": null,
+     "new": "Ages 5–18",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Coed ages 5-18 of all skill levels",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "ageMin",
+     "old": null,
+     "new": 5,
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Coed ages 5-18 of all skill levels",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "ageMax",
+     "old": null,
+     "new": 18,
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Coed ages 5-18 of all skill levels",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "season",
+     "old": null,
+     "new": 2027,
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "The rates for the summer of 2027 are as follows:",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 7 to August 6, 2027, in 9 one-week sessions; the session of July 6 to July 9 is 4 days",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Session I (5 days) – June 7 – June 11, 2027",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 7 to August 6, 2027, in 9 one-week sessions; the session of July 6 to July 9 is 4 days",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Session IX (5 days) – August 2 – August 6, 2027",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 7 to August 6, 2027, in 9 one-week sessions; the session of July 6 to July 9 is 4 days",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Session V (4 days) – July 6 – July 9, 2027",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "weeks",
+     "old": null,
+     "new": "June 7 to August 6, 2027, in 9 one-week sessions; the session of July 6 to July 9 is 4 days",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Each summer we host 9 weeks of camp throughout June, July, and August",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "9 am to 3 pm",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Check-In: 9:00am daily",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "hours",
+     "old": null,
+     "new": "9 am to 3 pm",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Check-Out: 3:00pm daily",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "extended",
+     "old": null,
+     "new": "Aftercare from 3 to 6 pm, run by the Penn Tennis Center: $200 a week or $60 a day.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Weekly Rate $200",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "extended",
+     "old": null,
+     "new": "Aftercare from 3 to 6 pm, run by the Penn Tennis Center: $200 a week or $60 a day.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Daily Rate $60",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "extended",
+     "old": null,
+     "new": "Aftercare from 3 to 6 pm, run by the Penn Tennis Center: $200 a week or $60 a day.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Time 3:00-6:00 M-F",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "extended",
+     "old": null,
+     "new": "Aftercare from 3 to 6 pm, run by the Penn Tennis Center: $200 a week or $60 a day.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "The Penn Tennis Center handles their own aftercare program.",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$550 a week, or $475 for the 4-day session. Lunch is included.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Full Day: $550",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$550 a week, or $475 for the 4-day session. Lunch is included.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Session V (4 days) Full Day: $475",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "cost",
+     "old": null,
+     "new": "$550 a week, or $475 for the 4-day session. Lunch is included.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Lunch is provided on campus for the Full Day Campers and is included in the camp fee.",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "weekly",
+     "old": null,
+     "new": 550,
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Full Day: $550",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "price",
+     "old": null,
+     "new": "paid",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Full Day: $550",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "address",
+     "old": null,
+     "new": "240 S 31st St",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "240 South 31st Street, Philadelphia, PA 19104",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "neighborhoods",
+     "old": null,
+     "new": [
+      "University City"
+     ],
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "240 South 31st Street, Philadelphia, PA 19104",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "website",
+     "old": null,
+     "new": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "The Wilson Collegiate Tennis Camps / Penn Tennis Camp is the nation’s most popular tennis camp.",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "registerUrl",
+     "old": null,
+     "new": "https://register.premiersportscamps.com/?locationId=EA5F34F5-B6AC-4090-8E49-A4BEE5342B45&sport=Tennis",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Register Now",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "signup",
+     "old": null,
+     "new": "Registration is online.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Register Now",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The camp is run by Premier Sports Camps. Its page offers a discount for 3 or more weeks without saying how much.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Multiple Week Discount for kids that sign up for 3 or more weeks of camp.",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "note",
+     "old": null,
+     "new": "The camp is run by Premier Sports Camps. Its page offers a discount for 3 or more weeks without saying how much.",
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "Premier Sports Camps have no involvement in the aftercare program.",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "vouch",
+     "old": null,
+     "new": {
+      "kind": "provider",
+      "url": "https://almanac.upenn.edu/articles/2026-summer-camps-and-programs-at-penn"
+     },
+     "source": "https://almanac.upenn.edu/articles/2026-summer-camps-and-programs-at-penn",
+     "quote": "Register: https://www.wilsontenniscamps.com/penn/",
+     "read": "2027-01-02",
+     "how": "fetch"
+    },
+    {
+     "path": "sources[https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/]",
+     "old": null,
+     "new": {
+      "label": "Penn Tennis Camp (Wilson Collegiate Tennis Camps)",
+      "url": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/"
+     },
+     "source": "https://www.wilsontenniscamps.com/university-of-pennsylvania-tennis-camp-philadelphia/",
+     "quote": "The Wilson Collegiate Tennis Camps / Penn Tennis Camp is the nation’s most popular tennis camp.",
+     "read": "2027-01-02",
+     "how": "fetch"
+    }
+   ]
+  }
+ ]
+}

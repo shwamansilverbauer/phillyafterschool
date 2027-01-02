@@ -120,6 +120,18 @@
     "seen": "2026-11-01"
   },
   {
+    "match": "pennreccamps.com",
+    "how": "browser",
+    "why": "The camp’s registration site is a JavaScript app: a plain fetch returns an empty page, while a headless browser reads the sessions and prices.",
+    "seen": "2027-01-02"
+  },
+  {
+    "match": "pennsquashcamp.com",
+    "how": "browser",
+    "why": "The camp’s registration site is a JavaScript app: a plain fetch returns an empty page, while a headless browser reads the sessions and prices.",
+    "seen": "2027-01-02"
+  },
+  {
     "match": "coraservices.org",
     "how": "person",
     "why": "The site answered HTTP 403 with a “confirm you are human” check to a headless browser on 2026-11-01.",
