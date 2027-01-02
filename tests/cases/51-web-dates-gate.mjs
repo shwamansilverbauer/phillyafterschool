@@ -4,20 +4,31 @@
 // dates showing; and the server keeps the new places a sign-in can come back to.
 import fs from 'node:fs';
 import { test, ok, eq, includes, someone, codeIn } from '../lib/harness.mjs';
+import { programs, daysOn, rebuilt, serve } from '../lib/data.mjs';
 
-// A program with a locked date ahead (from the calendar's own rows) whose page shows it: a weekend-only listing's page
-// has no "Next term" row.
-const datedProgram = site => [...new Set([...site.read('sign-up-dates/index.html').matchAll(/data-key="p:([a-z0-9-]+)"/g)].map(m => m[1]))]
-  .find(id => site.read(`programs/${id}/index.html`).includes('<span class="cal date-lock when-out">'));
+// A program with a day sign-ups open and a locked date ahead, both the tests' own, and the two pages that show them: the
+// calendar and its own page (a weekend-only listing's has no "Next term" row, so it is one with a school).
+const CALENDAR = 'sign-up-dates/index.html';
+let built = null;
+function dated(site) {
+  if (built) return built;
+  const { id } = programs().find(p => Object.keys(p.schools || {}).length && !p.scope && !p.clubs && !p.notPosted), own = `programs/${id}/index.html`;
+  const pages = rebuilt(site, [CALENDAR, own], data => {
+    data.programs.find(p => p.id === id).register.dates = [{ date: daysOn(8), label: 'Winter sign-ups open', kind: 'open' }, { date: daysOn(15), label: 'Last day for the early-bird price', kind: 'early' }];
+  });
+  ok(pages[CALENDAR].includes(`data-key="p:${id}"`) && pages[own].includes('<span class="cal date-lock when-out">'), 'a program with a locked date ahead');
+  return built = { id, pages };
+}
 
 test('signed out: the sign-up calendar shows every row with the locked kinds’ dates hidden, a listing shows the lock instead of a locked date, the home page has no Sign-up dates; signed in, all of it shows', async (ctx) => {
-  const id = datedProgram(ctx.site);
+  const { id, pages } = dated(ctx.site);
   ok(id, 'a program with a locked date ahead');
-  const html = ctx.site.read('sign-up-dates/index.html');
+  const html = pages[CALENDAR];
   const all = (html.match(/<div class="drow dk-/g) || []).length, locked = (html.match(/<div class="drow dk-(early|aid|last)"/g) || []).length;
   ok(locked > 0 && locked < all, `some rows are locked and some aren’t (${locked} of ${all})`);
   const b = await ctx.browser();
   const t = await b.context(ctx.site);
+  await serve(t, pages);
   const page = await t.open('/sign-up-dates/');
   eq(await page.locator('.drow:visible').count(), all, 'every row shows, for search and for parents');
   eq(await page.locator('.drow-locked:visible').count(), locked, 'the locked ones without their date');
@@ -36,6 +47,7 @@ test('signed out: the sign-up calendar shows every row with the locked kinds’ 
   // Signed in, all of it shows and no lock.
   const pat = ctx.api().as(someone('gate'), 'Pat', 'Lee');
   const s = await b.context(ctx.site, { sid: pat.cookie });
+  await serve(s, pages);
   const list = await s.open('/sign-up-dates/');
   eq(await list.locator('.drow-when:not(.drow-locked):visible').count(), all, 'every row’s date shows');
   eq(await list.locator('.drow-locked:visible').count(), 0, 'and no lock');
@@ -50,12 +62,13 @@ test('signed out: the sign-up calendar shows every row with the locked kinds’ 
 });
 
 test('“Log in to see them” on a listing: signing in with the emailed code comes back to that listing, at its dates', async (ctx) => {
-  const id = datedProgram(ctx.site);
+  const { id, pages } = dated(ctx.site);
   const email = someone('gate');
   ctx.api().as(email, 'Rae', 'Lee');   // an account that is ready, so the sign-in goes straight back
   ctx.site.unthrottleIp();   // the earlier tests' sign-in emails all came from this machine's one address
   const b = await ctx.browser();
   const t = await b.context(ctx.site);
+  await serve(t, pages);
   const prog = await t.open(`/programs/${id}/`);
   await prog.locator('.date-lock a').first().click();
   await prog.waitForURL(new RegExp(`/account/\\?next=d:p:${id}$`));

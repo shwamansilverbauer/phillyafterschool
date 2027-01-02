@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { test, ok, eq, deepEq, includes, excludes, matches, ROOT, TODAY } from '../lib/harness.mjs';
-import { programs, schools } from '../lib/data.mjs';
+import { programs, schools, daysOn, rebuilt } from '../lib/data.mjs';
 
 const plainText = html => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#039;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 const words = s => plainText(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();   // the page puts a list in bullets, the markup in a sentence
@@ -57,9 +57,11 @@ test('school search, on: a school links to its neighborhood and its kinds of pro
   real(from, s.id + '/'); const hood = from.find(h => h.startsWith('../neighborhoods/')), type = from.find(h => h.startsWith('../types/')); ok(hood && type, from.join(' '));
   const there = hood.replace('../', ''), kinds = links(site.read(`${there}index.html`), 'kinds-here'); real(kinds, there); ok(kinds.length && kinds.every(h => h.startsWith('../../types/')), kinds.join(' '));
   const kind = kinds[0].replace('../../', ''), hoods = links(site.read(`${kind}index.html`), 'type-hoods'); real(hoods, kind); includes(hoods, `../../${there}`, 'and back');
-  const mark = f => (/data-filters[^>]* data-leads="(\w+)"/.exec(site.read(f)) || [])[1];
+  const markOf = html => (/data-filters[^>]* data-leads="(\w+)"/.exec(html) || [])[1], mark = f => markOf(site.read(f));
   eq(mark(`${s.id}/index.html`), 'after'); eq(mark('programs/index.html'), 'after'); eq(mark('weekends/index.html'), 'weekend'); eq(mark('day-camps/index.html'), 'off'); eq(mark('summer-camps/index.html'), 'summer'); eq(mark(`${kind}index.html`), 'all');
-  for (const f of ['sign-up-dates/index.html', 'bulletin/index.html']) { includes(site.read(f), 'data-filters'); eq(mark(f), undefined, f + ' isn’t a list of what the site has'); }
+  // (The sign-up calendar has its filters once a date is ahead: one of this test's own.)
+  const CAL = 'sign-up-dates/index.html', dated = rebuilt(site, [CAL], data => { data.programs[0].register.dates = [{ date: daysOn(20), label: 'Winter sign-ups open', kind: 'open' }]; });
+  for (const f of [CAL, 'bulletin/index.html']) { const html = dated[f] || site.read(f); includes(html, 'data-filters'); eq(markOf(html), undefined, f + ' isn’t a list of what the site has'); }
   includes(plainText(site.read('privacy/index.html')), LINE); includes(site.read('groups/api.php'), '"schoolSearch":true'); includes(site.read('edit/switches/index.php'), '"id":"schoolSearch"');
 });
 

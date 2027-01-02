@@ -199,7 +199,9 @@ goes through the real emailed code), `mail` (`waitFor(to, /subject/)`, `to(addr)
 `push.posts`, `github.calls`, and `browser()` (Playwright; `const t = await b.context(site, { sid })` gives a page on
 the fixed day, signed in when given a session cookie, with every outside request recorded in `t.outside` and refused,
 and page errors in `t.errors`). `tests/lib/data.mjs` picks fixtures out of the data (a program with a school, a program
-with classes, two camps, the upcoming days off) so tests keep working as listings come and go. `tests/lib/gas.mjs`
+with classes, two camps, the upcoming days off) so tests keep working as listings come and go; for a date ahead,
+`rebuilt(site, files, change)` builds a copy with the test's own dates on real listings and gives back the files asked
+for, and `serve(t, pages)` puts those pages in the place of the site's for one browser. `tests/lib/gas.mjs`
 runs `mail/Code.gs` under Node against a stand-in Gmail, script properties and a spreadsheet; its `UrlFetchApp` reaches
 only the local test site (through curl, since Apps Script's fetch is synchronous). `tests/lib/staging.mjs` builds a
 staging copy (`buildStaging()`, step S1) and serves one at its own address with a stand-in of its own

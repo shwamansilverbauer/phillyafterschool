@@ -1,6 +1,8 @@
 // Things the tests pick out of the site's own data, so they keep working as listings come and go.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { ROOT, TODAY, Failure } from './harness.mjs';
 
 const json = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
@@ -43,9 +45,10 @@ export function weekendProgram() {
   if (!p) throw new Failure('no program with weekend classes');
   return { program: p, day: p.weekend.days[0] };
 }
-// A program that runs day-off camps.
+// A program that runs day-off camps. Whether it has a date posted now is the season's business: a test that needs one
+// puts it there (rebuilt(), below).
 export function dayOffProgram() {
-  const p = programs().find(x => x.daysOff && Array.isArray(x.daysOff.dates) && x.daysOff.dates.length);
+  const p = programs().find(x => x.daysOff);
   if (!p) throw new Failure('no program with day-off camps');
   return p;
 }
@@ -54,6 +57,27 @@ export function twoCamps() { const c = camps(); return { season: c.season, ids: 
 // District days off on or after the fixed day.
 export const upcomingDaysOff = () => daysOff().days.filter(d => d.date >= TODAY).map(d => d.date);
 export const schoolYearStart = () => parseInt(daysOff().schoolYear.slice(0, 4), 10);
+// The fixed day and so many days on, as YYYY-MM-DD.
+export const daysOn = n => new Date(Date.parse(TODAY + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+// Files of the tests' site, built again from a copy of its data with a test's own dates in it: change({ programs, camps })
+// puts them on real listings, and { file: its text } comes back. For a test that needs a sign-up date or a day-off camp
+// ahead: the ones the real listings have go by, and the monthly check takes them out.
+export function rebuilt(site, files, change) {
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pas-rebuilt-')), file = f => path.join(work, 'data', f);
+  try {
+    fs.cpSync(site.copy, work, { recursive: true });
+    const list = JSON.parse(fs.readFileSync(file('programs.json'), 'utf8')), summer = JSON.parse(fs.readFileSync(file('camps.json'), 'utf8'));
+    change({ programs: list, camps: summer.camps });
+    fs.writeFileSync(file('programs.json'), JSON.stringify(list, null, 2) + '\n'); fs.writeFileSync(file('camps.json'), JSON.stringify(summer, null, 1) + '\n');
+    const r = spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 });
+    if (r.status !== 0) throw new Failure('the copy did not build: ' + ((r.stdout || '') + (r.stderr || '')).slice(-2000));
+    return Object.fromEntries(files.map(f => [f, fs.readFileSync(path.join(work, 'dist', f), 'utf8')]));
+  } finally { fs.rmSync(work, { recursive: true, force: true }); }
+}
+// Those pages in the place of the site's own, for one browser.
+export async function serve(t, pages) {
+  for (const [f, body] of Object.entries(pages)) await t.ctx.route(u => u.pathname === '/' + f.replace(/index\.html$/, ''), r => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body }));
+}
 // The Monday of the fixed day's week and the next, as YYYY-MM-DD.
 export const monday = (offsetWeeks = 0) => { const d = new Date(TODAY + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) + offsetWeeks * 7); return d.toISOString().slice(0, 10); };
 // An account holding a hidden test listing's claim, for a test that needs the listing's manager. A listing takes five

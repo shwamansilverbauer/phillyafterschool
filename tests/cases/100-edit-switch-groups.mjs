@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { test, ok, eq, deepEq, includes, excludes, ROOT, TODAY } from '../lib/harness.mjs';
+import { programs, daysOn } from '../lib/data.mjs';
 
 const FEATURES = ['pickup', 'spot', 'space', 'sponsored', 'readBack', 'closuresWatch', 'closures', 'events', 'eventsImport', 'eventsFollow', 'groupWho', 'shareKit', 'newAtSchool', 'schoolSearch', 'datesNeedAccount'];
 const TRYING = ['listingPage', 'listingFrame', 'premiumCta'];
@@ -66,6 +67,9 @@ test('a key the build doesn’t know in data/switches.json is ignored with a not
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pas-switches-'));
   try {
     for (const f of ['build.mjs', 'site.config.json', 'data', 'src', 'email', 'scripts']) fs.cpSync(path.join(ROOT, f), path.join(work, f), { recursive: true });
+    // The sign-up calendar is in the sitemap once a date is ahead: one of this test's own.
+    const list = programs(); list[0].register.dates = [{ date: daysOn(20), label: 'Winter sign-ups open', kind: 'open' }];
+    fs.writeFileSync(path.join(work, 'data/programs.json'), JSON.stringify(list, null, 2) + '\n');
     const build = sw => { fs.writeFileSync(path.join(work, 'data/switches.json'), JSON.stringify(sw, null, 2)); return spawnSync('node', ['build.mjs'], { cwd: work, encoding: 'utf8', env: { ...process.env, PAS_TODAY: TODAY, PAS_NO_HISTORY: '1' }, maxBuffer: 64e6 }); };
     const read = rel => fs.readFileSync(path.join(work, 'dist', rel), 'utf8');
     // The three as they would be left behind turned off, and one nobody has heard of.
